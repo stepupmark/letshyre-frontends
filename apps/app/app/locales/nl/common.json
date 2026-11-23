@@ -120,5 +120,16 @@
   },
   "skills": {
     "remove": "{{skill}} verwijderen"
+  },
+  "imageCrop": {
+    "hint": "Sleep om te verplaatsen. Knijp of scrol om te zoomen.",
+    "area": "Uitsnedegebied. Pijltjestoetsen verplaatsen de afbeelding.",
+    "zoom": "Zoom",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "reset": "Herstellen",
+    "save": "Opslaan",
+    "failed": "We konden deze afbeelding niet openen. Probeer een andere.",
+    "cancel": "Annuleren"
   }
 }

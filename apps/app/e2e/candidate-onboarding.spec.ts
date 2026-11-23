@@ -1,9 +1,18 @@
 import { axe, expect, reply, test } from "./fixtures"
 
+// 3 × 2, so the crop has to turn it into a square
 const PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+  "iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGM40OAAQQxwFgBdFAkBHDemdQAAAABJRU5ErkJggg==",
   "base64"
 )
+
+/** Width and height of the JPEG after `marker`, walking its segments to the frame header. */
+const jpegSize = (body: Buffer, marker: string) => {
+  let i = body.indexOf(Buffer.from([0xff, 0xd8]), body.indexOf(marker)) + 2
+  while (body[i] === 0xff && body[i + 1] !== 0xc0 && body[i + 1] !== 0xc2)
+    i += 2 + body.readUInt16BE(i + 2)
+  return [body.readUInt16BE(i + 7), body.readUInt16BE(i + 5)]
+}
 const pdf = (name: string) => ({
   name,
   mimeType: "application/pdf",
@@ -17,12 +26,14 @@ test("a new candidate sets up their profile from photo to resume review", async 
 }) => {
   let complete = false
   let sent = ""
+  let sentBytes: Buffer = Buffer.alloc(0)
   let polls = 0
   await api({
     "POST /user/v1/candidate_profile/": async (route) => {
       const body = route.request().postData()
       if (body) {
         sent = body
+        sentBytes = route.request().postDataBuffer() ?? sentBytes
         complete = true
       }
       await reply(route, {
@@ -100,6 +111,11 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page
     .getByLabel("Upload a photo")
     .setInputFiles({ name: "me.png", mimeType: "image/png", buffer: PNG })
+  const crop = page.getByRole("dialog", { name: "Adjust your photo" })
+  await expect(crop.getByRole("button", { name: "Save" })).toBeEnabled()
+  await axe(page)
+  await crop.getByRole("button", { name: "Save" }).click()
+  await expect(crop).toBeHidden()
   await expect(
     page.getByRole("img", { name: "Your profile photo" })
   ).toBeVisible()
@@ -195,6 +211,11 @@ test("a new candidate sets up their profile from photo to resume review", async 
   expect(JSON.parse(field("parsed_resume_data") ?? "{}")).toMatchObject({
     skills: ["React", "CSS"],
   })
-  expect(sent).toContain('name="profile_photo"; filename="me.png"')
+  expect(sent).toContain(
+    'name="profile_photo"; filename="profile_photo.jpg"\r\nContent-Type: image/jpeg'
+  )
+  expect(jpegSize(sentBytes, 'filename="profile_photo.jpg"')).toEqual([
+    720, 720,
+  ])
   expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
 })

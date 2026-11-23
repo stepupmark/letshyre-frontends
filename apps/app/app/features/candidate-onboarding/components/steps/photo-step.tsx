@@ -6,8 +6,8 @@ import {
 } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { FieldError } from "@workspace/ui/components/field"
-import { Camera, CameraOff, ImageUp, RotateCcw, X } from "lucide-react"
-import { useEffect, useId, useRef, useState } from "react"
+import { Camera, CameraOff, Crop, ImageUp, RotateCcw, X } from "lucide-react"
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react"
 
 import { checkFile } from "@/lib/file-rules"
 
@@ -16,6 +16,10 @@ import { EmptyPhoto, Preview, Viewfinder } from "./photo-parts"
 
 // captured photos are square, which is how every avatar shows them
 const SIZE = 720
+const NAME = "profile_photo.jpg"
+
+const loadCrop = () => import("@/components/image-crop")
+const ImageCrop = lazy(() => loadCrop().then((m) => ({ default: m.ImageCrop })))
 
 type CameraState = "off" | "starting" | "live" | "denied" | "missing"
 
@@ -34,6 +38,9 @@ export function PhotoStep({
   const stream = useRef<MediaStream | null>(null)
   const [camera, setCamera] = useState<CameraState>("off")
   const [problem, setProblem] = useState<string | null>(null)
+  const [editing, setEditing] = useState<string | null>(null)
+  // the full upload, so adjusting again can zoom back out past the last crop
+  const [original, setOriginal] = useState<File | null>(null)
 
   const release = () => {
     stream.current?.getTracks().forEach((track) => {
@@ -98,12 +105,21 @@ export function PhotoStep({
     canvas.toBlob(
       (blob) => {
         if (!blob) return
-        onChange(new File([blob], "profile_photo.jpg", { type: "image/jpeg" }))
+        onChange(new File([blob], NAME, { type: "image/jpeg" }))
+        setOriginal(null)
         stop()
       },
       "image/jpeg",
       0.9
     )
+  }
+
+  const adjust = (file: File) => {
+    setEditing(URL.createObjectURL(file))
+  }
+  const closeAdjust = () => {
+    if (editing) URL.revokeObjectURL(editing)
+    setEditing(null)
   }
 
   const live = camera === "live" || camera === "starting"
@@ -191,6 +207,17 @@ export function PhotoStep({
               {photo ? <RotateCcw /> : <Camera />}
               {photo ? t("photo.retake") : t("photo.useCamera")}
             </Button>
+            {photo && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  adjust(original ?? photo)
+                }}
+              >
+                <Crop />
+                {t("photo.adjust")}
+              </Button>
+            )}
             <label
               htmlFor={inputId}
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border bg-background px-2.5 text-sm font-medium hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
@@ -202,6 +229,7 @@ export function PhotoStep({
                 type="file"
                 accept={PHOTO.accept.join(",")}
                 className="sr-only"
+                onClick={() => void loadCrop()}
                 onChange={(event) => {
                   const file = event.target.files?.[0]
                   event.target.value = ""
@@ -216,7 +244,8 @@ export function PhotoStep({
                     return
                   }
                   setProblem(null)
-                  onChange(file)
+                  setOriginal(file)
+                  adjust(file)
                 }}
               />
             </label>
@@ -224,6 +253,22 @@ export function PhotoStep({
         )}
       </div>
       <FieldError className="text-center">{shownError}</FieldError>
+
+      {editing && (
+        <Suspense>
+          <ImageCrop
+            image={editing}
+            title={t("photo.adjustTitle")}
+            size={SIZE}
+            name={NAME}
+            onSave={(file) => {
+              onChange(file)
+              closeAdjust()
+            }}
+            onCancel={closeAdjust}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

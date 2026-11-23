@@ -122,5 +122,16 @@
   },
   "skills": {
     "remove": "Remover {{skill}}"
+  },
+  "imageCrop": {
+    "hint": "Arraste para mover. Faça pinça ou role para ampliar.",
+    "area": "Área de corte. As setas movem a imagem.",
+    "zoom": "Zoom",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
+    "reset": "Redefinir",
+    "save": "Salvar",
+    "failed": "Não conseguimos abrir esta imagem. Tente outra.",
+    "cancel": "Cancelar"
   }
 }

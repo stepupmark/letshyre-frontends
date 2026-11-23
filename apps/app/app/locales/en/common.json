@@ -120,5 +120,16 @@
   },
   "skills": {
     "remove": "Remove {{skill}}"
+  },
+  "imageCrop": {
+    "hint": "Drag to move it. Pinch or scroll to zoom.",
+    "area": "Crop area. Arrow keys move the image.",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset",
+    "save": "Save",
+    "failed": "We couldn't open this image. Try another one.",
+    "cancel": "Cancel"
   }
 }

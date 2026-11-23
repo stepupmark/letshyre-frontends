@@ -37,6 +37,7 @@
     "react": "catalog:",
     "react-day-picker": "^10.0.2",
     "react-dom": "catalog:",
+    "react-easy-crop": "^6.2.5",
     "react-hook-form": "catalog:",
     "react-router": "catalog:",
     "sonner": "catalog:",

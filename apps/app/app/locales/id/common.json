@@ -118,5 +118,16 @@
   },
   "skills": {
     "remove": "Hapus {{skill}}"
+  },
+  "imageCrop": {
+    "hint": "Seret untuk menggeser. Cubit atau gulir untuk memperbesar.",
+    "area": "Area potong. Tombol panah menggeser gambar.",
+    "zoom": "Zoom",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "reset": "Atur ulang",
+    "save": "Simpan",
+    "failed": "Gambar ini tidak bisa dibuka. Coba gambar lain.",
+    "cancel": "Batal"
   }
 }

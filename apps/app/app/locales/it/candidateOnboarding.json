@@ -32,6 +32,8 @@
     "useCamera": "Usa la fotocamera",
     "take": "Scatta la foto",
     "retake": "Riscatta",
+    "adjust": "Regola",
+    "adjustTitle": "Regola la tua foto",
     "cancel": "Annulla",
     "upload": "Carica una foto",
     "previewAlt": "La tua foto profilo",

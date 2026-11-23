@@ -32,6 +32,8 @@
     "useCamera": "Utiliser la caméra",
     "take": "Prendre la photo",
     "retake": "Reprendre",
+    "adjust": "Ajuster",
+    "adjustTitle": "Ajustez votre photo",
     "cancel": "Annuler",
     "upload": "Importer une photo",
     "previewAlt": "Votre photo de profil",

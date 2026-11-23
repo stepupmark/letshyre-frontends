@@ -120,5 +120,16 @@
   },
   "skills": {
     "remove": "{{skill}} entfernen"
+  },
+  "imageCrop": {
+    "hint": "Ziehen zum Verschieben. Zum Zoomen zusammenziehen oder scrollen.",
+    "area": "Zuschnittbereich. Pfeiltasten verschieben das Bild.",
+    "zoom": "Zoom",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "reset": "Zurücksetzen",
+    "save": "Speichern",
+    "failed": "Dieses Bild lässt sich nicht öffnen. Versuchen Sie ein anderes.",
+    "cancel": "Abbrechen"
   }
 }

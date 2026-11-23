@@ -32,6 +32,8 @@
     "useCamera": "카메라 사용",
     "take": "사진 찍기",
     "retake": "다시 찍기",
+    "adjust": "조정",
+    "adjustTitle": "사진 조정",
     "cancel": "취소",
     "upload": "사진 업로드",
     "previewAlt": "내 프로필 사진",

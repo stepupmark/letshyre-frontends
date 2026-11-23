@@ -122,5 +122,16 @@
   },
   "skills": {
     "remove": "Rimuovi {{skill}}"
+  },
+  "imageCrop": {
+    "hint": "Trascina per spostarla. Pizzica o scorri per lo zoom.",
+    "area": "Area di ritaglio. I tasti freccia spostano l'immagine.",
+    "zoom": "Zoom",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "reset": "Ripristina",
+    "save": "Salva",
+    "failed": "Non riusciamo ad aprire questa immagine. Provane un'altra.",
+    "cancel": "Annulla"
   }
 }

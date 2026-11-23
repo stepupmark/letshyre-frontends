@@ -122,5 +122,16 @@
   },
   "skills": {
     "remove": "Quitar {{skill}}"
+  },
+  "imageCrop": {
+    "hint": "Arrastre para moverla. Pellizque o desplácese para hacer zoom.",
+    "area": "Área de recorte. Las flechas mueven la imagen.",
+    "zoom": "Zoom",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "reset": "Restablecer",
+    "save": "Guardar",
+    "failed": "No pudimos abrir esta imagen. Pruebe con otra.",
+    "cancel": "Cancelar"
   }
 }
