@@ -2,12 +2,7 @@ import type { Job } from "../schemas/candidate-jobs.schema"
 import { companyOf } from "./candidate-jobs"
 import { matches } from "./match"
 
-export const STAGES = [
-  "Applied",
-  "Shortlisted",
-  "Selected",
-  "Rejected",
-] as const
+const STAGES = ["Applied", "Shortlisted", "Selected", "Rejected"] as const
 export type Stage = (typeof STAGES)[number]
 
 // hidden for now, not dropped: add the other stages back here to show their tabs again

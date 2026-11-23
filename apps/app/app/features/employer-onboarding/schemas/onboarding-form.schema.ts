@@ -81,7 +81,7 @@ export const MESSAGES = [
 export type Messages = Record<(typeof MESSAGES)[number], string>
 
 /** A GSTIN carries the PAN in characters 3–12, so a typo in either shows here. */
-export const gstMatchesPan = (v: { pan_number: string; gst_number: string }) =>
+const gstMatchesPan = (v: { pan_number: string; gst_number: string }) =>
   v.gst_number.trim().slice(2, 12) === v.pan_number.trim()
 
 export const makeSchema = (m: Messages) => {
