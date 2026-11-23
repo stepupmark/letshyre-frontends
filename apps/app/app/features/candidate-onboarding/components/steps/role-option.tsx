@@ -18,10 +18,7 @@ export function Topics({
   return (
     <div className="flex flex-col gap-3 rounded-xl border bg-[radial-gradient(circle_at_100%_0%,var(--brand-muted),transparent_60%)] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-sm font-medium">
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-muted text-brand-text">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-          </span>
+        <p className="text-sm font-medium text-pretty">
           {t("resume.roleSkills", { role })}
         </p>
         {matched > 0 && (

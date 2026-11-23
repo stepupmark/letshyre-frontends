@@ -175,6 +175,7 @@ export function OnboardingForm({
       <div className="flex flex-col gap-4">
         <Wizard
           steps={steps}
+          hideHeadings
           pending={submit.isPending}
           onStepChange={setCurrent as (id: string) => void}
           onFinish={() =>

@@ -87,12 +87,8 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByLabel("State", { exact: true }).fill("Kerala")
   await page.getByLabel("PIN code").fill("682031")
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(
-    page.getByText("That date doesn't exist. Check the day and month.")
-  ).toBeVisible()
-  await expect(
-    page.getByText("That isn't a valid Aadhaar number. Check the 12 digits.")
-  ).toBeVisible()
+  await expect(page.getByText("Enter a valid date.")).toBeVisible()
+  await expect(page.getByText("Enter a valid Aadhaar number.")).toBeVisible()
   await dob.getByLabel("Day").fill("12")
   await expect(dob.getByLabel("Month")).toHaveValue("02")
   await page.getByLabel("Aadhaar number").fill("234567890124")

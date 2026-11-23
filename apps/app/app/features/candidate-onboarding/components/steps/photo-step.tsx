@@ -171,6 +171,17 @@ export function PhotoStep({
       )}
 
       <div className="flex flex-wrap justify-center gap-2">
+        {live && (
+          <>
+            <Button onClick={capture} disabled={camera !== "live"}>
+              <Camera />
+              {t("photo.take")}
+            </Button>
+            <Button variant="outline" onClick={stop}>
+              {t("photo.cancel")}
+            </Button>
+          </>
+        )}
         {!live && (
           <>
             <Button

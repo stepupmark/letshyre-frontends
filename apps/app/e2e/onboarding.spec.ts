@@ -66,7 +66,7 @@ test("a new employer completes company details and documents, then reaches the d
   await page.getByLabel("PIN code").fill("500081")
   await axe(page)
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page.getByText("A GSTIN has 15 characters")).toBeVisible()
+  await expect(page.getByText("Enter a valid GSTIN")).toBeVisible()
   await page.getByLabel("GSTIN", { exact: true }).fill("36ABCDE1234F1Z5")
 
   // a refresh keeps the place and the typed details

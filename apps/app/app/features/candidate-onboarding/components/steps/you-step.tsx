@@ -69,7 +69,6 @@ export function YouStep({ form }: { form: UseFormReturn<Values> }) {
       </div>
       <TextField
         label={t("you.aadhaar")}
-        hint={t("you.aadhaarHint")}
         inputMode="numeric"
         autoComplete="off"
         maxLength={14}

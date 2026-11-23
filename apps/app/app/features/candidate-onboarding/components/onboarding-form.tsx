@@ -81,15 +81,18 @@ export function CandidateOnboarding({
         dobFuture: t("errors.dobFuture"),
         dobOld: t("errors.dobOld"),
         adult: t("errors.adult"),
+        aadhaarRequired: t("errors.aadhaarRequired"),
         aadhaar: t("errors.aadhaar"),
         address: t("errors.address"),
         city: t("errors.city"),
         state: t("errors.state"),
+        pinRequired: t("errors.pinRequired"),
         pin: t("errors.pin"),
         photo: t("errors.photo"),
         company: t("errors.company"),
         lastDay: t("errors.lastDay"),
         lastDayRange: t("errors.lastDayRange"),
+        ctcRequired: t("errors.ctcRequired"),
         ctc: t("errors.ctc"),
         expectedLow: t("errors.expectedLow"),
         desiredLow: t("errors.desiredLow"),
@@ -244,6 +247,7 @@ export function CandidateOnboarding({
         {restored ? (
           <Wizard
             steps={steps}
+            hideHeadings
             pending={submit.isPending}
             onStepChange={setCurrent as (id: string) => void}
             onFinish={() =>

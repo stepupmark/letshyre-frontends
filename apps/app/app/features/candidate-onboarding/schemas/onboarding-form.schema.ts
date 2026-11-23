@@ -129,15 +129,18 @@ type Messages = Record<
   | "dobFuture"
   | "dobOld"
   | "adult"
+  | "aadhaarRequired"
   | "aadhaar"
   | "address"
   | "city"
   | "state"
+  | "pinRequired"
   | "pin"
   | "photo"
   | "company"
   | "lastDay"
   | "lastDayRange"
+  | "ctcRequired"
   | "ctc"
   | "expectedLow"
   | "desiredLow"
@@ -149,11 +152,13 @@ type Messages = Record<
   string
 >
 
-const ctc = (message: string) =>
+const ctc = (required: string, invalid: string) =>
   z
     .string()
     .trim()
-    .regex(/^\d{1,3}(\.\d{1,2})?$/, message)
+    // not aborting, so an empty field doesn't skip the pay comparison
+    .min(1, required)
+    .regex(/^\d{1,3}(\.\d{1,2})?$/, invalid)
 
 /** 12 → 16 is 0.33; 0 when there's no current pay to compare with. */
 export const payRaise = (v: { current_ctc: string; expected_ctc: string }) =>
@@ -200,11 +205,19 @@ export const makeSchema = (m: Messages) => {
         (v) => inRange(v, addMonths(startOfToday(), -1200), startOfToday()),
         m.dobOld
       ),
-    aadhar_number: z.string().refine(isAadhaar, m.aadhaar),
+    aadhar_number: z
+      .string()
+      .trim()
+      .min(1, { message: m.aadhaarRequired, abort: true })
+      .refine(isAadhaar, m.aadhaar),
     address_line: z.string().trim().min(5, m.address),
     address_city: z.string().trim().min(2, m.city),
     address_state: z.string().trim().min(2, m.state),
-    address_pin: z.string().trim().regex(PIN_CODE, m.pin),
+    address_pin: z
+      .string()
+      .trim()
+      .min(1, { message: m.pinRequired, abort: true })
+      .regex(PIN_CODE, m.pin),
     profile_photo: file(PHOTO, m.photo),
     present_or_last_working_company: z.string().trim().min(2, m.company),
     last_day_of_working: z
@@ -218,9 +231,9 @@ export const makeSchema = (m: Messages) => {
         const { min, max } = lastDayRange()
         return inRange(v, min, max)
       }, m.lastDayRange),
-    current_ctc: ctc(m.ctc),
-    expected_ctc: ctc(m.ctc),
-    desired_ctc: ctc(m.ctc),
+    current_ctc: ctc(m.ctcRequired, m.ctc),
+    expected_ctc: ctc(m.ctcRequired, m.ctc),
+    desired_ctc: ctc(m.ctcRequired, m.ctc),
     preferred_industry: z.string().min(1, m.industry),
     preferred_locations: z.array(z.string()).min(1, m.locations),
     resignation_letter: file(DOCUMENT, m.file),
