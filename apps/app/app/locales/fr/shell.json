@@ -96,11 +96,6 @@
       "body": "Les crédits débloquent les coordonnées d'un candidat. Sélectionnez-le pour en ajouter ou voir les factures."
     }
   },
-  "assistant": {
-    "open": "Demander à l'assistant",
-    "full": "Ouvrir en pleine page",
-    "lead": "Votre conversation reste ici pendant que vous changez de page."
-  },
   "closeMenu": "Fermer le menu",
   "backTo": "Retour à {{page}}"
 }

@@ -4,7 +4,7 @@ import { dirFor } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import { Outlet } from "react-router"
 
 import { locale } from "@/lib/i18n"
@@ -20,13 +20,7 @@ import { Topbar } from "./topbar"
 const sidebarWasOpen = () =>
   !document.cookie.split("; ").includes("sidebar_state=false")
 
-export function DashboardShell({
-  area,
-  actions,
-}: {
-  area: Area
-  actions?: ReactNode
-}) {
+export function DashboardShell({ area }: { area: Area }) {
   const { t } = useTranslation("shell")
   const [defaultOpen] = useState(sidebarWasOpen)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -50,7 +44,6 @@ export function DashboardShell({
         <SidebarInset className="min-w-0">
           <Topbar
             area={area}
-            actions={actions}
             onSearch={() => {
               setSearchOpen(true)
             }}

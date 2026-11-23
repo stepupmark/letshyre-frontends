@@ -94,11 +94,6 @@
       "body": "Kredit membuka kontak kandidat. Pilih ini untuk menambah atau melihat faktur."
     }
   },
-  "assistant": {
-    "open": "Tanya asisten",
-    "full": "Buka sebagai halaman penuh",
-    "lead": "Percakapan Anda tetap di sini saat Anda berpindah halaman."
-  },
   "closeMenu": "Tutup menu",
   "backTo": "Kembali ke {{page}}"
 }

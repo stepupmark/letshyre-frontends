@@ -96,11 +96,6 @@
       "body": "I crediti sbloccano i contatti di un candidato. Selezionalo per aggiungerne o vedere le fatture."
     }
   },
-  "assistant": {
-    "open": "Chiedi all'assistente",
-    "full": "Apri a pagina intera",
-    "lead": "La conversazione resta qui mentre cambi pagina."
-  },
   "closeMenu": "Chiudi menu",
   "backTo": "Torna a {{page}}"
 }

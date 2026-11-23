@@ -95,11 +95,6 @@
       "body": "Credits schalten die Kontaktdaten eines Kandidaten frei. Wählen Sie es aus, um mehr hinzuzufügen oder Rechnungen zu sehen."
     }
   },
-  "assistant": {
-    "open": "Assistenten fragen",
-    "full": "Als ganze Seite öffnen",
-    "lead": "Ihre Unterhaltung bleibt hier, während Sie zwischen Seiten wechseln."
-  },
   "closeMenu": "Menü schließen",
   "backTo": "Zurück zu {{page}}"
 }

@@ -96,11 +96,6 @@
       "body": "Los créditos desbloquean los datos de contacto de un candidato. Selecciónelo para añadir más o ver facturas."
     }
   },
-  "assistant": {
-    "open": "Preguntar al asistente",
-    "full": "Abrir a página completa",
-    "lead": "Su conversación se mantiene aquí mientras cambia de página."
-  },
   "closeMenu": "Cerrar menú",
   "backTo": "Volver a {{page}}"
 }

@@ -95,11 +95,6 @@
       "body": "Credits ontgrendelen de contactgegevens van een kandidaat. Kies dit om er meer toe te voegen of facturen te bekijken."
     }
   },
-  "assistant": {
-    "open": "Vraag de assistent",
-    "full": "Openen als volledige pagina",
-    "lead": "Uw gesprek blijft hier terwijl u tussen pagina's wisselt."
-  },
   "closeMenu": "Menu sluiten",
   "backTo": "Terug naar {{page}}"
 }

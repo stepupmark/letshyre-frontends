@@ -1,6 +1,6 @@
 import { axe, expect, reply, test } from "./fixtures"
 
-test("a candidate asks the assistant from a page and follows its link into the app", async ({
+test("a candidate asks the assistant and follows its link into the app", async ({
   page,
   api,
   signInAs,
@@ -20,33 +20,16 @@ test("a candidate asks the assistant from a page and follows its link into the a
     },
   })
   await signInAs("candidate")
-  await page.goto("/employee/profile")
+  await page.goto("/employee/assistant")
 
-  await page.getByRole("button", { name: "Ask the assistant" }).click()
-  const sheet = page.getByRole("dialog", { name: "Assistant" })
-  await expect(
-    sheet.getByRole("button", { name: "Who can see my documents?" })
-  ).toBeVisible()
-  await expect(
-    sheet.getByRole("textbox", { name: "Ask a question" })
-  ).toBeFocused()
-
-  await sheet
+  const log = page.getByRole("log", { name: "Conversation" })
+  await page
     .getByRole("textbox", { name: "Ask a question" })
     .fill("What happens after I apply?")
-  await sheet.getByRole("textbox", { name: "Ask a question" }).press("Enter")
-  await expect(sheet.getByText("Applied", { exact: true })).toBeVisible()
+  await page.getByRole("textbox", { name: "Ask a question" }).press("Enter")
+  await expect(log.getByText("Applied", { exact: true })).toBeVisible()
   expect(sent).toEqual([{ message: "What happens after I apply?" }])
   await axe(page)
-
-  await sheet.getByRole("link", { name: "Open as a full page" }).click()
-  await expect(page).toHaveURL("/employee/assistant")
-  await expect(sheet).toBeHidden()
-  await expect(
-    page.getByRole("button", { name: "Ask the assistant" })
-  ).toHaveCount(0)
-  const log = page.getByRole("log", { name: "Conversation" })
-  await expect(log.getByText("What happens after I apply?")).toBeVisible()
 
   await page
     .getByRole("textbox", { name: "Ask a question" })

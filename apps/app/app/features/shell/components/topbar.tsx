@@ -3,7 +3,7 @@ import { Button } from "@workspace/ui/components/button"
 import { Kbd } from "@workspace/ui/components/kbd"
 import { SidebarTrigger } from "@workspace/ui/components/sidebar"
 import { Search } from "lucide-react"
-import { useRef, type ReactNode } from "react"
+import { useRef } from "react"
 
 import { Tip } from "@/components/tip"
 
@@ -15,11 +15,9 @@ import { SectionTitle } from "./section-title"
 
 export function Topbar({
   area,
-  actions,
   onSearch,
 }: {
   area: Area
-  actions?: ReactNode
   onSearch: () => void
 }) {
   const { t } = useTranslation("shell")
@@ -56,7 +54,6 @@ export function Topbar({
             {shortcut}
           </Kbd>
         </Button>
-        {actions}
         {area === "employer" && <CreditsButton ref={creditsRef} />}
       </div>
       <Tip

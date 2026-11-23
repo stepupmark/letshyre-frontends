@@ -66,7 +66,7 @@ export function TopicPicker({
       defaultValue={topics[0]?.[0]}
       className="mt-8 animate-in items-center delay-100 duration-300 fill-mode-backwards fade-in motion-reduce:animate-none"
     >
-      <TabsList className="max-w-full justify-start overflow-x-auto">
+      <TabsList className="max-w-full scrollbar-none justify-start overflow-x-auto overflow-y-hidden">
         {topics.map(([topic]) => {
           const Icon = ICONS[topic]
           return (
