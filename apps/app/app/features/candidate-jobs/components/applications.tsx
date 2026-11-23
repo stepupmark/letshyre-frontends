@@ -21,7 +21,11 @@ import { buttonLink } from "@/lib/button-link"
 import { Pager } from "@/components/pager"
 
 import { useApplicationsView } from "../hooks/use-applications-view"
-import { matchesApplication, STAGES, type Stage } from "../lib/applications"
+import {
+  matchesApplication,
+  SHOWN_STAGES,
+  type Stage,
+} from "../lib/applications"
 import {
   applicationCountQuery,
   applicationsQuery,
@@ -34,7 +38,7 @@ export function Applications() {
   const { t } = useTranslation(["candidateJobs", "common"])
   const { stage, page, q, update } = useApplicationsView()
   const counts = useQueries({
-    queries: STAGES.map((item) => applicationCountQuery(item)),
+    queries: SHOWN_STAGES.map((item) => applicationCountQuery(item)),
   })
   const query = useQuery(applicationsQuery(stage, page))
   const skeleton = useDelayed(query.isPending)
@@ -54,31 +58,18 @@ export function Applications() {
       <StageNav stage={stage} counts={counts} />
 
       <section aria-labelledby={headingId} className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2
-            ref={heading}
-            id={headingId}
-            tabIndex={-1}
-            className="text-base font-semibold tracking-tight outline-none"
-          >
-            {stageLabel}
-            {total !== null && (
-              <span className="font-normal text-muted-foreground tabular-nums">
-                {" · "}
-                {t("applications.count", { count: total })}
-              </span>
-            )}
-          </h2>
-          {(total ?? 0) > 0 && (
-            <PageFind
-              key={`${stage}-${String(page)}`}
-              value={q}
-              onChange={(next) => {
-                update({ q: next }, true)
-              }}
-            />
-          )}
-        </div>
+        <h2 ref={heading} id={headingId} tabIndex={-1} className="sr-only">
+          {stageLabel}
+        </h2>
+        {(total ?? 0) > 0 && (
+          <PageFind
+            key={`${stage}-${String(page)}`}
+            value={q}
+            onChange={(next) => {
+              update({ q: next }, true)
+            }}
+          />
+        )}
         <p aria-live="polite" className="sr-only">
           {total === null
             ? t("common:state.loading")

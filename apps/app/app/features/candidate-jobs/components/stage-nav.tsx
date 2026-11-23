@@ -7,7 +7,7 @@ import { Link } from "react-router"
 import { AnimatedNumber } from "@/components/animated-number"
 import { spring } from "@/lib/motion"
 
-import { STAGES, writeView, type Stage } from "../lib/applications"
+import { SHOWN_STAGES, writeView, type Stage } from "../lib/applications"
 
 const UNDERLINE_ID = "stage-underline"
 
@@ -29,7 +29,7 @@ export function StageNav({ stage, counts }: { stage: Stage; counts: Count[] }) {
   return (
     <nav aria-label={t("applications.stages")}>
       <ul className="flex scrollbar-none overflow-x-auto border-b">
-        {STAGES.map((item, i) => {
+        {SHOWN_STAGES.map((item, i) => {
           const count = counts[i]
           const current = item === stage
           return (

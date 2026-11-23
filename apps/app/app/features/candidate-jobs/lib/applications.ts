@@ -10,6 +10,9 @@ export const STAGES = [
 ] as const
 export type Stage = (typeof STAGES)[number]
 
+// hidden for now, not dropped: add the other stages back here to show their tabs again
+export const SHOWN_STAGES: readonly Stage[] = ["Applied"]
+
 export const APPLICATIONS_PAGE = 10
 
 export interface ApplicationsView {
