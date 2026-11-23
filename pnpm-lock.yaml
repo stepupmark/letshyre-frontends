@@ -352,7 +352,7 @@ importers:
         specifier: 'catalog:'
         version: 19.2.8(react@19.2.8)
       react-easy-crop:
-        specifier: 6.2.5
+        specifier: ^6.2.5
         version: 6.2.5(@types/react@19.3.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-hook-form:
         specifier: 'catalog:'
