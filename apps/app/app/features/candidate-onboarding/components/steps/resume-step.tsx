@@ -8,7 +8,7 @@ import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { useQuery } from "@tanstack/react-query"
 import { Check, CircleAlert, FileText, LoaderCircle } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useEffectEvent, useRef, useState } from "react"
 
 import { FileDropzone } from "@/components/file-dropzone"
 import type { FileRules } from "@/lib/file-rules"
@@ -26,7 +26,6 @@ const RESUME: FileRules = {
   accept: [".pdf", ".doc", ".docx"],
   maxBytes: 5 * 1024 * 1024,
 }
-// polling gives up after about a minute
 const MAX_WAIT = 60_000
 
 export function ResumeStep({
@@ -40,6 +39,7 @@ export function ResumeStep({
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const [progress, setProgress] = useState(0)
+  const controller = useRef<AbortController | null>(null)
 
   const upload = useUploadResume({
     onProgress: setProgress,
@@ -49,6 +49,7 @@ export function ResumeStep({
   })
 
   const reset = () => {
+    controller.current?.abort()
     upload.reset()
     setProgress(0)
     onChange(EMPTY_RESUME)
@@ -84,9 +85,10 @@ export function ResumeStep({
   if (upload.isPending)
     return (
       <Stages
-        fileName={upload.variables.name}
+        fileName={upload.variables.file.name}
         current={0}
         progress={progress}
+        onCancel={reset}
       />
     )
 
@@ -100,7 +102,9 @@ export function ResumeStep({
         value={null}
         error={error}
         onSelect={(file) => {
-          if (file) upload.mutate(file)
+          if (!file) return
+          controller.current = new AbortController()
+          upload.mutate({ file, signal: controller.current.signal })
         }}
       />
       {upload.isError && (
@@ -130,24 +134,25 @@ function Reading({
   onRetry: () => void
 }) {
   const { t } = useTranslation("candidateOnboarding")
-  const status = useQuery(resumeStatusQuery(jobId))
+  const [startedAt] = useState(Date.now)
+  const [tooLong, setTooLong] = useState(false)
+  // polling stops once the note says it's slow; Upload again starts over
+  const status = useQuery({ ...resumeStatusQuery(jobId), enabled: !tooLong })
   const state = status.data?.state
   const done = state === "completed"
   const review = useQuery({ ...reviewQuery(jobId), enabled: done })
-  const [startedAt] = useState(Date.now)
-  const tooLong = !done && status.dataUpdatedAt - startedAt > MAX_WAIT
+  if (!tooLong && !done && status.dataUpdatedAt - startedAt > MAX_WAIT)
+    setTooLong(true)
 
-  const result =
-    done && review.data && status.data
-      ? {
-          resumeId: status.data.resumeId,
-          roles: status.data.roles,
-          review: review.data,
-        }
-      : null
+  const finish = useEffectEvent(onDone)
   useEffect(() => {
-    if (result) onDone(result)
-  })
+    if (done && review.data && status.data)
+      finish({
+        resumeId: status.data.resumeId,
+        roles: status.data.roles,
+        review: review.data,
+      })
+  }, [done, review.data, status.data])
 
   const failed =
     state === "failed" || status.isError || review.isError || tooLong
@@ -167,7 +172,14 @@ function Reading({
       </Alert>
     )
 
-  return <Stages fileName={fileName} current={done ? 2 : 1} progress={1} />
+  return (
+    <Stages
+      fileName={fileName}
+      current={done ? 2 : 1}
+      progress={1}
+      onCancel={onRetry}
+    />
+  )
 }
 
 const STAGES = ["upload", "read", "roles"] as const
@@ -176,17 +188,31 @@ function Stages({
   fileName,
   current,
   progress,
+  onCancel,
 }: {
   fileName: string
   current: number
   progress: number
+  onCancel: () => void
 }) {
-  const { t } = useTranslation("candidateOnboarding")
+  const { t } = useTranslation(["candidateOnboarding", "common"])
   return (
-    <div className="flex flex-col gap-4 rounded-lg border p-5" role="status">
-      <p className="flex items-center gap-2 text-sm font-medium">
-        <FileText className="size-4 text-muted-foreground" aria-hidden="true" />
-        <span className="truncate">{fileName}</span>
+    <div className="flex flex-col gap-4 rounded-lg border p-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex min-w-0 items-center gap-2 text-sm font-medium">
+          <FileText
+            className="size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <span className="truncate">{fileName}</span>
+        </p>
+        <Button variant="ghost" size="sm" onClick={onCancel}>
+          {t("common:confirm.cancel")}
+        </Button>
+      </div>
+      {/* the stage, not every percent, so a screen reader isn't flooded */}
+      <p role="status" className="sr-only">
+        {t(`resume.stages.${STAGES[current] ?? "upload"}`)}
       </p>
       <ol className="flex flex-col gap-3">
         {STAGES.map((stage, i) => (

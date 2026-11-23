@@ -176,12 +176,19 @@ test("a new candidate sets up their profile from photo to resume review", async 
     .toBe(4)
   await page.waitForTimeout(800)
   await page.reload()
+  // Aadhaar isn't kept on the device, so the refresh asks for it again
+  await expect(page.getByLabel("Aadhaar number")).toHaveValue("")
+  await page.getByLabel("Aadhaar number").fill("234567890124")
+  for (let step = 0; step < 3; step++)
+    await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("relieving.pdf")).toBeVisible()
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "Your resume" })).toBeVisible()
   await files.nth(0).setInputFiles(pdf("resume.pdf"))
-  await expect(page.getByText("Reading your resume")).toBeVisible()
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "Reading your resume" })
+  ).toBeVisible()
   await expect(
     page.getByRole("radio", { name: "Frontend Developer" })
   ).toHaveAttribute("aria-checked", "true")
@@ -218,4 +225,33 @@ test("a new candidate sets up their profile from photo to resume review", async 
     720, 720,
   ])
   expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
+})
+
+test("signing out of onboarding leaves no draft on the device", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    "POST /user/v1/candidate_profile/": (route) =>
+      reply(route, { success: true, data: { is_profile_complete: false } }),
+    // held, so the page stays put to be checked
+    "POST /user/v1/logout/": () => new Promise(() => undefined),
+  })
+  await signInAs("candidate")
+  await page.goto("/employee/onboarding")
+  await page.getByLabel("City", { exact: true }).fill("Kochi")
+  await expect(page.getByRole("status")).toHaveText(
+    "Draft saved on this device"
+  )
+
+  await page.getByRole("button", { name: "Sign out" }).click()
+  await expect(
+    page.getByRole("button", { name: "Signing out…" })
+  ).toBeDisabled()
+  expect(
+    await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => key.startsWith("draft:"))
+    )
+  ).toEqual([])
 })

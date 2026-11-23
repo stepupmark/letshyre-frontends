@@ -28,7 +28,7 @@ export default function CandidateOnboardingPage() {
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
-  }, [])
+  }, [me.isPending])
 
   if (role !== null)
     return (
@@ -37,6 +37,8 @@ export default function CandidateOnboardingPage() {
         <Submitted role={role} />
       </>
     )
+  // a finished profile goes straight on, without the form flashing first
+  if (me.isPending) return <div aria-busy="true" className="min-h-96" />
   if (me.data?.is_profile_complete)
     return <Navigate to={href("/employee/jobs")} replace />
 

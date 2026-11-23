@@ -8,8 +8,8 @@ import { useSearchParams } from "react-router"
 import { StepTransition } from "./motion/step-transition"
 import { Stepper } from "./stepper"
 
-export interface WizardStep {
-  id: string
+export interface WizardStep<Id extends string = string> {
+  id: Id
   title: string
   content: ReactNode
   /** Shown beside the content from `lg` up, in a `wide` wizard. */
@@ -24,7 +24,7 @@ export interface WizardStep {
  * Multi-step form. The step lives in the URL (?step=), so back and refresh keep
  * the place; the caller keeps the draft with lib/draft.
  */
-export function Wizard({
+export function Wizard<Id extends string>({
   steps,
   onFinish,
   pending = false,
@@ -33,11 +33,11 @@ export function Wizard({
   wide = false,
   hideHeadings = false,
 }: {
-  steps: WizardStep[]
+  steps: WizardStep<Id>[]
   /** Throw to stay on the last step; the caller reports what failed. */
   onFinish: () => void | Promise<void>
   pending?: boolean
-  onStepChange?: (id: string) => void
+  onStepChange?: (id: Id) => void
   finishLabel?: ReactNode
   /** content uses the page width; the stepper stays form width */
   wide?: boolean
@@ -48,6 +48,7 @@ export function Wizard({
   const dir = dirFor(useLocale())
   const [params, setParams] = useSearchParams()
   const [direction, setDirection] = useState<1 | -1>(1)
+  const [busy, setBusy] = useState(false)
   const moved = useRef(false)
   const focused = useRef<string | null>(null)
 
@@ -98,16 +99,17 @@ export function Wizard({
     )
   }
 
+  // busy until checks finish, so a double tap can't submit twice
   const onContinue = async () => {
-    if (step.validate && !(await step.validate())) return
-    if (!last) {
-      goTo(index + 1)
-      return
-    }
+    setBusy(true)
     try {
-      await onFinish()
+      if (step.validate && !(await step.validate())) return
+      if (last) await onFinish()
+      else goTo(index + 1)
     } catch {
       // the caller has shown what failed; stay so nothing is lost
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -179,7 +181,7 @@ export function Wizard({
         <Button
           className="ms-auto max-md:h-11"
           onClick={() => void onContinue()}
-          disabled={pending}
+          disabled={pending || busy}
         >
           {last ? (finishLabel ?? t("wizard.finish")) : t("wizard.next")}
         </Button>

@@ -1,12 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useSearchParams } from "react-router"
 
-import { Wizard, type WizardStep } from "@/components/wizard"
 import { DraftSaved } from "@/components/draft-saved"
+import { Wizard, type WizardStep } from "@/components/wizard"
+import { useUnloadWarning } from "@/hooks/use-unload-warning"
 
 import {
   discardDraft,
@@ -16,8 +17,9 @@ import {
 } from "../hooks/use-onboarding-draft"
 import {
   makeSchema,
+  MESSAGES,
   STEPS,
-  stepSchema,
+  type Messages,
   type StepId,
   type Values,
 } from "../schemas/onboarding-form.schema"
@@ -48,43 +50,20 @@ export function OnboardingForm({
   const [progress, setProgress] = useState(0)
   const [current, setCurrent] = useState<StepId>("company")
 
-  const schema = useMemo(
+  const { schema, isComplete } = useMemo(
     () =>
-      makeSchema({
-        nameRequired: t("validation.nameRequired"),
-        nameMin: t("validation.nameMin"),
-        websiteRequired: t("validation.websiteRequired"),
-        website: t("validation.website"),
-        emailRequired: t("validation.emailRequired"),
-        email: t("validation.email"),
-        industry: t("validation.industry"),
-        linkedinRequired: t("validation.linkedinRequired"),
-        linkedin: t("validation.linkedin"),
-        linkedinDomain: t("validation.linkedinDomain"),
-        descriptionRequired: t("validation.descriptionRequired"),
-        description: t("validation.description"),
-        registrationRequired: t("validation.registrationRequired"),
-        registration: t("validation.registration"),
-        panRequired: t("validation.panRequired"),
-        pan: t("validation.pan"),
-        gstRequired: t("validation.gstRequired"),
-        gst: t("validation.gst"),
-        addressRequired: t("validation.addressRequired"),
-        address: t("validation.address"),
-        cityRequired: t("validation.cityRequired"),
-        city: t("validation.city"),
-        stateRequired: t("validation.stateRequired"),
-        state: t("validation.state"),
-        pinRequired: t("validation.pinRequired"),
-        pin: t("validation.pin"),
-        fileRequired: t("validation.fileRequired"),
-        fileInvalid: t("validation.fileInvalid"),
-      }),
+      makeSchema(
+        Object.fromEntries(
+          MESSAGES.map((key) => [key, t(`validation.${key}`)])
+        ) as Messages
+      ),
     [t]
   )
+  const [start] = useState(() => startingDraft(email))
+  const [failed, setFailed] = useState<string | null>(null)
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: startingDraft(email),
+    defaultValues: start,
     mode: "onSubmit",
   })
   const saves = useDraftAutosave(form)
@@ -117,40 +96,36 @@ export function OnboardingForm({
         form.setError(fieldOf(name) as keyof Values, { message })
       const step = known[0] && stepOf(known[0][0])
       if (step) goTo(step)
+      else
+        setFailed(
+          error instanceof HttpError && error.backendMessage
+            ? error.backendMessage
+            : t("submitFailed")
+        )
     },
   })
 
   const validate = (step: StepId) => () =>
     form.trigger([...STEPS[step]], { shouldFocus: true })
 
-  const isComplete = (step: StepId) => () =>
-    stepSchema(schema, step).safeParse(form.getValues()).success
+  const complete = (step: StepId) => () => isComplete(step, form.getValues())
 
   // the upload can't resume, so leaving mid-way needs a second thought
-  useEffect(() => {
-    if (!submit.isPending) return
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault()
-    }
-    window.addEventListener("beforeunload", warn)
-    return () => {
-      window.removeEventListener("beforeunload", warn)
-    }
-  }, [submit.isPending])
+  useUnloadWarning(submit.isPending)
 
-  const steps: WizardStep[] = [
+  const steps: WizardStep<StepId>[] = [
     {
       id: "company",
       title: t("steps.company"),
       validate: validate("company"),
-      isComplete: isComplete("company"),
+      isComplete: complete("company"),
       content: <CompanyStep form={form} />,
     },
     {
       id: "legal",
       title: t("steps.legal"),
       validate: validate("legal"),
-      isComplete: isComplete("legal"),
+      isComplete: complete("legal"),
       content: <LegalStep form={form} />,
     },
     {
@@ -163,7 +138,7 @@ export function OnboardingForm({
           form={form}
           pending={submit.isPending}
           progress={progress}
-          failed={submit.isError}
+          failed={failed}
           onEdit={goTo}
         />
       ),
@@ -177,10 +152,11 @@ export function OnboardingForm({
           steps={steps}
           hideHeadings
           pending={submit.isPending}
-          onStepChange={setCurrent as (id: string) => void}
+          onStepChange={setCurrent}
           onFinish={() =>
             form.handleSubmit(
               (values) => {
+                setFailed(null)
                 submit.mutate(values)
               },
               (invalid) => {

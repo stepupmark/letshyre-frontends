@@ -34,7 +34,10 @@ const EMPTY: Pick<Values, TextField> = {
   preferred_locations: [],
   notice_period_proof_type: "",
 }
-const TEXT_FIELDS = Object.keys(EMPTY) as TextField[]
+// Aadhaar is asked again after a reload rather than kept on the device
+const KEPT = (Object.keys(EMPTY) as TextField[]).filter(
+  (key) => key !== "aadhar_number"
+)
 
 // drafts from before the address was split
 type Saved = Partial<Values> & { location?: string; address?: string }
@@ -64,7 +67,7 @@ export function startingDraft() {
     address_line: address ?? "",
     address_city: location ?? "",
     ...Object.fromEntries(
-      TEXT_FIELDS.filter((key) => key in saved).map((key) => [key, saved[key]])
+      KEPT.filter((key) => key in saved).map((key) => [key, saved[key]])
     ),
   }
   return {
@@ -87,12 +90,12 @@ export function useDraftAutosave(
   form: UseFormReturn<Values>,
   resume: ResumeState
 ) {
-  const text = useWatch({ control: form.control, name: TEXT_FIELDS })
+  const text = useWatch({ control: form.control, name: KEPT })
   const kept = { ...resume, file: null }
   return useAutosave([text, kept], () => {
     const values = form.getValues()
     saveDraft(DRAFT, {
-      values: Object.fromEntries(TEXT_FIELDS.map((key) => [key, values[key]])),
+      values: Object.fromEntries(KEPT.map((key) => [key, values[key]])),
       resume: kept,
     })
   })

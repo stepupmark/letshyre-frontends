@@ -14,8 +14,11 @@ export const useUploadResume = ({
   onUploaded: (jobId: string, file: File) => void
 }) =>
   useMutation({
-    mutationFn: (file: File) => uploadResume(file, onProgress),
-    onSuccess: onUploaded,
+    mutationFn: ({ file, signal }: { file: File; signal: AbortSignal }) =>
+      uploadResume(file, onProgress, signal),
+    onSuccess: (jobId, { file }) => {
+      onUploaded(jobId, file)
+    },
   })
 
 export const useSubmitProfile = ({

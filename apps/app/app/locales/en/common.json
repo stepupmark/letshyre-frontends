@@ -121,6 +121,9 @@
   "skills": {
     "remove": "Remove {{skill}}"
   },
+  "industries": {
+    "failed": "Industries didn't load."
+  },
   "imageCrop": {
     "hint": "Drag to move it. Pinch or scroll to zoom.",
     "area": "Crop area. Arrow keys move the image.",

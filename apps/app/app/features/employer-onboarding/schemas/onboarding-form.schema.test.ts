@@ -1,23 +1,51 @@
 import { describe, expect, it } from "vitest"
 
-import { makeSchema, stepSchema } from "./onboarding-form.schema"
+import { makeSchema, type Messages } from "./onboarding-form.schema"
 
 // each message is its own key, so the test can tell which one fired
-const schema = makeSchema(
-  new Proxy({} as Parameters<typeof makeSchema>[0], {
-    get: (_, key) => String(key),
-  })
+const { schema } = makeSchema(
+  new Proxy({} as Messages, { get: (_, key) => String(key) })
 )
-const legal = stepSchema(schema, "legal")
+
+const LEGAL = [
+  "company_registration_number",
+  "pan_number",
+  "gst_number",
+  "address_line",
+  "address_city",
+  "address_state",
+  "address_pin",
+]
+
+// the form always holds strings; documents aren't picked yet on this step
+const EMPTY = {
+  company_name: "",
+  company_website: "",
+  official_email: "",
+  company_industry: "",
+  linkedin_url: "",
+  company_description: "",
+}
 
 const messages = (values: Record<string, string>) => {
-  const result = legal.safeParse(values)
+  const result = schema.safeParse({ ...EMPTY, ...values })
   if (result.success) return {}
   return Object.fromEntries(
     result.error.issues
+      .filter((issue) => LEGAL.includes(String(issue.path[0])))
       .toReversed()
       .map((issue) => [issue.path.join("."), issue.message])
   )
+}
+
+const legal = {
+  company_registration_number: "U72900TG2024PTC123456",
+  pan_number: "ABCDE1234F",
+  gst_number: "36ABCDE1234F1Z5",
+  address_line: "12 Hitech City",
+  address_city: "Hyderabad",
+  address_state: "Telangana",
+  address_pin: "500081",
 }
 
 describe("onboarding legal step", () => {
@@ -43,25 +71,10 @@ describe("onboarding legal step", () => {
     })
   })
 
-  it("explains the format once something is typed", () => {
-    expect(
-      messages({
-        company_registration_number: "Stepupmark",
-        pan_number: "ABCDE12345",
-        gst_number: "36ABCDE1234F1X5",
-        address_line: "12",
-        address_city: "H",
-        address_state: "T",
-        address_pin: "50008",
-      })
-    ).toEqual({
-      company_registration_number: "registration",
-      pan_number: "pan",
-      gst_number: "gst",
-      address_line: "address",
-      address_city: "city",
-      address_state: "state",
-      address_pin: "pin",
+  it("wants the GSTIN to carry the PAN", () => {
+    expect(messages(legal)).toEqual({})
+    expect(messages({ ...legal, pan_number: "ABCDE1234G" })).toEqual({
+      gst_number: "gstPan",
     })
   })
 })

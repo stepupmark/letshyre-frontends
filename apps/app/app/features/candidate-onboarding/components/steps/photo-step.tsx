@@ -7,7 +7,15 @@ import {
 import { Button } from "@workspace/ui/components/button"
 import { FieldError } from "@workspace/ui/components/field"
 import { Camera, CameraOff, Crop, ImageUp, RotateCcw, X } from "lucide-react"
-import { lazy, Suspense, useEffect, useId, useRef, useState } from "react"
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type Ref,
+} from "react"
 
 import { checkFile } from "@/lib/file-rules"
 
@@ -26,10 +34,12 @@ type CameraState = "off" | "starting" | "live" | "denied" | "missing"
 export function PhotoStep({
   photo,
   error,
+  inputRef,
   onChange,
 }: {
   photo: File | null
   error?: string
+  inputRef?: Ref<HTMLInputElement>
   onChange: (file: File) => void
 }) {
   const { t } = useTranslation("candidateOnboarding")
@@ -226,7 +236,10 @@ export function PhotoStep({
               {t("photo.upload")}
               <input
                 id={inputId}
+                ref={inputRef}
                 type="file"
+                aria-invalid={Boolean(shownError)}
+                aria-describedby={shownError ? `${inputId}-error` : undefined}
                 accept={PHOTO.accept.join(",")}
                 className="sr-only"
                 onClick={() => void loadCrop()}
@@ -252,7 +265,9 @@ export function PhotoStep({
           </>
         )}
       </div>
-      <FieldError className="text-center">{shownError}</FieldError>
+      <FieldError id={`${inputId}-error`} className="text-center">
+        {shownError}
+      </FieldError>
 
       {editing && (
         <Suspense>

@@ -7,21 +7,13 @@ import {
   FieldLabel,
   FieldSet,
 } from "@workspace/ui/components/field"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@workspace/ui/components/select"
 import { Textarea } from "@workspace/ui/components/textarea"
-import { useQuery } from "@tanstack/react-query"
 import { useId } from "react"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
+import { IndustryField } from "@/components/industry-field"
 import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
-import { industriesQuery } from "@/lib/industries"
 import { useFieldValid } from "@/hooks/use-field-valid"
 import { withScheme } from "@/lib/company-ids"
 
@@ -30,7 +22,6 @@ import type { Values } from "../../schemas/onboarding-form.schema"
 export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
   const id = useId()
-  const industries = useQuery(industriesQuery())
   const isValid = useFieldValid(form)
   const { errors } = form.formState
   const description = useWatch({
@@ -56,6 +47,7 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
           <TextField
             label={t("fields.companyName")}
             autoComplete="organization"
+            maxLength={100}
             valid={isValid("company_name")}
             error={errors.company_name?.message}
             {...checkOnBlur(form, "company_name")}
@@ -64,50 +56,15 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
             control={form.control}
             name="company_industry"
             render={({ field }) => (
-              <Field data-invalid={Boolean(errors.company_industry)}>
-                <FieldLabel htmlFor={`${id}-industry`}>
-                  {t("fields.industry")}
-                </FieldLabel>
-                <Select
-                  items={industries.data ?? []}
-                  value={field.value || null}
-                  onValueChange={(value) => {
-                    field.onChange(value ?? "")
-                  }}
-                  disabled={!industries.data}
-                >
-                  <SelectTrigger
-                    id={`${id}-industry`}
-                    ref={field.ref}
-                    className="w-full"
-                    aria-invalid={Boolean(errors.company_industry)}
-                    aria-describedby={
-                      errors.company_industry
-                        ? `${id}-industry-error`
-                        : undefined
-                    }
-                    onBlur={field.onBlur}
-                  >
-                    <SelectValue
-                      placeholder={
-                        industries.isError
-                          ? t("fields.industryFailed")
-                          : t("fields.industryPlaceholder")
-                      }
-                    />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {(industries.data ?? []).map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FieldError id={`${id}-industry-error`}>
-                  {errors.company_industry?.message}
-                </FieldError>
-              </Field>
+              <IndustryField
+                label={t("fields.industry")}
+                placeholder={t("fields.industryPlaceholder")}
+                value={field.value}
+                error={errors.company_industry?.message}
+                inputRef={field.ref}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              />
             )}
           />
           <Field data-invalid={Boolean(errors.company_description)}>
@@ -134,7 +91,9 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
             >
               <span>{t("fields.descriptionHint")}</span>
               <span className="shrink-0 tabular-nums">
-                {t("fields.descriptionCount", { count: description.length })}
+                {t("fields.descriptionCount", {
+                  count: description.trim().length,
+                })}
               </span>
             </FieldDescription>
             <FieldError id={`${id}-description-error`}>

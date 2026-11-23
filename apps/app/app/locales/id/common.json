@@ -119,6 +119,9 @@
   "skills": {
     "remove": "Hapus {{skill}}"
   },
+  "industries": {
+    "failed": "Daftar industri tidak termuat."
+  },
   "imageCrop": {
     "hint": "Seret untuk menggeser. Cubit atau gulir untuk memperbesar.",
     "area": "Area potong. Tombol panah menggeser gambar.",

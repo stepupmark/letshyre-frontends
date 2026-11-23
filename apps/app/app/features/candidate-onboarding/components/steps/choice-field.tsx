@@ -12,20 +12,18 @@ import { Controller, type UseFormReturn } from "react-hook-form"
 
 import type { Values } from "../../schemas/onboarding-form.schema"
 
-type ChoiceName = "gender" | "preferred_industry" | "notice_period_proof_type"
+type ChoiceName = "gender" | "notice_period_proof_type"
 
 export function ChoiceField({
   form,
   name,
   label,
   items,
-  disabled = false,
 }: {
   form: UseFormReturn<Values>
   name: ChoiceName
   label: string
   items: { value: string; label: string }[]
-  disabled?: boolean
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const id = useId()
@@ -41,7 +39,6 @@ export function ChoiceField({
           <Select
             items={items}
             value={field.value || null}
-            disabled={disabled}
             onValueChange={(value) => {
               field.onChange(value ?? "")
               if (error) void form.trigger(name)
@@ -52,6 +49,7 @@ export function ChoiceField({
               ref={field.ref}
               className="w-full"
               aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${id}-error` : undefined}
             >
               <SelectValue placeholder={t("you.choose")} />
             </SelectTrigger>
@@ -63,7 +61,7 @@ export function ChoiceField({
               ))}
             </SelectContent>
           </Select>
-          <FieldError>{error}</FieldError>
+          <FieldError id={`${id}-error`}>{error}</FieldError>
         </Field>
       )}
     />

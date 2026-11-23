@@ -7,17 +7,16 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
-import { useQuery } from "@tanstack/react-query"
 import { Plus, X } from "lucide-react"
-import { useId, useState } from "react"
+import { useId, useRef, useState, type ChangeEvent } from "react"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { DateField } from "@/components/date-field"
+import { IndustryField } from "@/components/industry-field"
 import { TextField } from "@/components/text-field"
 import { parseIsoDate, relativeDay } from "@/lib/date"
 import { formatPercent } from "@/lib/format"
-import { afterPress, checkOnBlur } from "@/lib/forms"
-import { industriesQuery } from "@/lib/industries"
+import { afterPress, asciiDecimal, checkOnBlur } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import {
@@ -25,11 +24,9 @@ import {
   payRaise,
   type Values,
 } from "../../schemas/onboarding-form.schema"
-import { ChoiceField } from "./choice-field"
 
 export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
-  const industries = useQuery(industriesQuery())
   const isValid = useFieldValid(form)
   const { errors } = form.formState
   const [now, next, home] = useWatch({
@@ -45,6 +42,14 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
     isValid("current_ctc") && isValid("expected_ctc")
       ? payRaise({ current_ctc: now, expected_ctc: next })
       : 0
+  const payField = (name: "current_ctc" | "expected_ctc" | "desired_ctc") => ({
+    ...checkOnBlur(form, name),
+    onChange: (event: ChangeEvent<HTMLInputElement>) => {
+      form.setValue(name, asciiDecimal(event.target.value), {
+        shouldValidate: Boolean(errors[name]),
+      })
+    },
+  })
 
   return (
     <FieldGroup>
@@ -88,7 +93,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
           className="tabular-nums"
           valid={isValid("current_ctc")}
           error={errors.current_ctc?.message}
-          {...checkOnBlur(form, "current_ctc")}
+          {...payField("current_ctc")}
         />
         <TextField
           label={t("work.expected")}
@@ -105,7 +110,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
           className="tabular-nums"
           valid={isValid("expected_ctc")}
           error={errors.expected_ctc?.message}
-          {...checkOnBlur(form, "expected_ctc")}
+          {...payField("expected_ctc")}
         />
         <TextField
           label={t("work.desired")}
@@ -115,18 +120,27 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
           className="tabular-nums"
           valid={isValid("desired_ctc")}
           error={errors.desired_ctc?.message}
-          {...checkOnBlur(form, "desired_ctc")}
+          {...payField("desired_ctc")}
         />
       </div>
-      <ChoiceField
-        form={form}
+      <Controller
+        control={form.control}
         name="preferred_industry"
-        label={t("work.industry")}
-        disabled={!industries.data}
-        items={(industries.data ?? []).map((item) => ({
-          value: item.label,
-          label: item.label,
-        }))}
+        render={({ field }) => (
+          <IndustryField
+            label={t("work.industry")}
+            placeholder={t("you.choose")}
+            valueKey="label"
+            value={field.value}
+            error={errors.preferred_industry?.message}
+            inputRef={field.ref}
+            onChange={(value) => {
+              field.onChange(value)
+              if (errors.preferred_industry)
+                void form.trigger("preferred_industry")
+            }}
+          />
+        )}
       />
       <Controller
         control={form.control}
@@ -162,6 +176,7 @@ function Places({
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const id = useId()
+  const input = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState("")
   const addPlaces = (text: string) => {
     const parts = text
@@ -193,9 +208,10 @@ function Places({
                 <button
                   type="button"
                   aria-label={t("work.removePlace", { place })}
-                  className="rounded-full p-0.5 hover:bg-background"
+                  className="-my-1 grid size-6 place-items-center rounded-full outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50"
                   onClick={() => {
                     onChange(value.filter((p) => p !== place))
+                    input.current?.focus()
                   }}
                 >
                   <X className="size-3" aria-hidden="true" />
@@ -207,9 +223,11 @@ function Places({
       )}
       <Input
         id={id}
+        ref={input}
         value={draft}
         placeholder={t("work.placesPlaceholder")}
         aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => {
           setDraft(event.target.value)
         }}
@@ -236,7 +254,7 @@ function Places({
           </button>
         </div>
       )}
-      <FieldError>{error}</FieldError>
+      <FieldError id={`${id}-error`}>{error}</FieldError>
     </Field>
   )
 }

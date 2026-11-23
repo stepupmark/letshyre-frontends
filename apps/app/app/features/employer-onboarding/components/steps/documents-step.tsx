@@ -1,6 +1,5 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
-import { Progress } from "@workspace/ui/components/progress"
 import {
   CircleAlert,
   FileBadge,
@@ -11,6 +10,7 @@ import {
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { FileDropzone } from "@/components/file-dropzone"
+import { SubmitProgress } from "@/components/submit-progress"
 
 import {
   DOCUMENTS,
@@ -38,12 +38,11 @@ export function DocumentsStep({
   form: UseFormReturn<Values>
   pending: boolean
   progress: number
-  failed: boolean
+  failed: string | null
   onEdit: (step: StepId) => void
 }) {
   const { t } = useTranslation("onboarding")
   const { errors } = form.formState
-  const percent = Math.round(progress * 100)
   const files = useWatch({
     control: form.control,
     name: DOCUMENTS.map((doc) => doc.name),
@@ -71,6 +70,7 @@ export function DocumentsStep({
                   layout="row"
                   icon={ICONS[name]}
                   value={field.value}
+                  inputRef={field.ref}
                   error={errors[name]?.message}
                   onSelect={(file) => {
                     field.onChange(file ?? undefined)
@@ -88,24 +88,15 @@ export function DocumentsStep({
       <ReviewSummary form={form} onEdit={onEdit} />
 
       {pending && (
-        <div className="flex flex-col gap-2">
-          <p
-            aria-hidden="true"
-            className="text-sm text-muted-foreground tabular-nums"
-          >
-            {t("submitting", { percent })}
-          </p>
-          <Progress value={percent} aria-hidden="true" />
-          {/* announce halfway marks, not every percent */}
-          <p role="status" className="sr-only">
-            {t("submitting", { percent: Math.floor(progress * 2) * 50 })}
-          </p>
-        </div>
+        <SubmitProgress
+          progress={progress}
+          label={(percent) => t("submitting", { percent })}
+        />
       )}
       {failed && (
         <Alert variant="destructive">
           <CircleAlert />
-          <AlertDescription>{t("submitFailed")}</AlertDescription>
+          <AlertDescription>{failed}</AlertDescription>
         </Alert>
       )}
     </div>

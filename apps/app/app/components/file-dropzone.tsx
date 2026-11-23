@@ -3,7 +3,7 @@ import { Button } from "@workspace/ui/components/button"
 import { Progress } from "@workspace/ui/components/progress"
 import { cn } from "@workspace/ui/lib/utils"
 import { Check, FileUp, RotateCw, X, type LucideIcon } from "lucide-react"
-import { useId } from "react"
+import { useId, type Ref } from "react"
 
 import { UPLOAD_FAILED, useFileUpload } from "@/hooks/use-file-upload"
 import { formatBytes, type FileRules } from "@/lib/file-rules"
@@ -29,6 +29,8 @@ export interface FileDropzoneProps {
   /** "row" is a compact line for stacking several in one list */
   layout?: "box" | "row"
   icon?: LucideIcon
+  /** lets a form focus the picker when the file is missing */
+  inputRef?: Ref<HTMLInputElement>
 }
 
 /**
@@ -48,6 +50,7 @@ export function FileDropzone({
   onRemove,
   layout = "box",
   icon: Icon = FileUp,
+  inputRef,
 }: FileDropzoneProps) {
   const { t } = useTranslation("common")
   const locale = useLocale()
@@ -72,6 +75,23 @@ export function FileDropzone({
             max,
           })
       : error
+
+  const picker = (
+    <input
+      id={id}
+      ref={inputRef}
+      type="file"
+      aria-invalid={Boolean(problem)}
+      aria-describedby={problem ? `${id}-error` : undefined}
+      accept={rules.accept.join(",")}
+      className="sr-only"
+      onChange={(event) => {
+        const file = event.target.files?.[0]
+        event.target.value = ""
+        if (file) void start(file)
+      }}
+    />
+  )
 
   if (layout === "row") {
     if (state.status !== "idle" && state.status !== "invalid") {
@@ -174,20 +194,14 @@ export function FileDropzone({
           >
             {t("upload.choose")}
           </span>
-          <input
-            id={id}
-            type="file"
-            accept={rules.accept.join(",")}
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0]
-              event.target.value = ""
-              if (file) void start(file)
-            }}
-          />
+          {picker}
         </label>
         {problem && (
-          <p role="alert" className="ps-17.5 pe-4 pb-3.5 text-sm text-danger">
+          <p
+            id={`${id}-error`}
+            role="alert"
+            className="ps-17.5 pe-4 pb-3.5 text-sm text-danger"
+          >
             {problem}
           </p>
         )}
@@ -274,20 +288,10 @@ export function FileDropzone({
           {description ? `${description} · ` : ""}
           {t("upload.hint", { types, size: max })}
         </span>
-        <input
-          id={id}
-          type="file"
-          accept={rules.accept.join(",")}
-          className="sr-only"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            event.target.value = ""
-            if (file) void start(file)
-          }}
-        />
+        {picker}
       </label>
       {problem && (
-        <p role="alert" className="text-sm text-danger">
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
           {problem}
         </p>
       )}

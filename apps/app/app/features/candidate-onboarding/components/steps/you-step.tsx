@@ -5,14 +5,14 @@ import { Controller, type UseFormReturn } from "react-hook-form"
 import { DateField } from "@/components/date-field"
 import { TextField } from "@/components/text-field"
 import { parseIsoDate, startOfToday, yearsBetween } from "@/lib/date"
-import { afterPress, checkOnBlur } from "@/lib/forms"
+import { afterPress, asciiDecimal, checkOnBlur } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import { GENDERS, type Values } from "../../schemas/onboarding-form.schema"
 import { ChoiceField } from "./choice-field"
 
 const formatAadhaar = (value: string) =>
-  value
+  asciiDecimal(value)
     .replace(/\D/g, "")
     .slice(0, 12)
     .replace(/(\d{4})(?=\d)/g, "$1 ")

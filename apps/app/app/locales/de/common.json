@@ -121,6 +121,9 @@
   "skills": {
     "remove": "{{skill}} entfernen"
   },
+  "industries": {
+    "failed": "Die Branchen wurden nicht geladen."
+  },
   "imageCrop": {
     "hint": "Ziehen zum Verschieben. Zum Zoomen zusammenziehen oder scrollen.",
     "area": "Zuschnittbereich. Pfeiltasten verschieben das Bild.",

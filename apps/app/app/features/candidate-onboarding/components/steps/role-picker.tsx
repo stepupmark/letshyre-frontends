@@ -24,6 +24,9 @@ export function RolePicker({
   const { t } = useTranslation("candidateOnboarding")
   const customId = useId()
   const reasonId = useId()
+  const errorId = `${customId}-error`
+  const roleMissing = Boolean(error) && !value.role
+  const reasonMissing = Boolean(error) && !value.otherReason.trim()
   const [typed, setTyped] = useState(value.custom ? value.role : "")
   const [debounced, setDebounced] = useState(typed)
   useEffect(() => {
@@ -116,25 +119,29 @@ export function RolePicker({
 
       {value.custom && (
         <div className="grid gap-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1">
-          <Field data-invalid={Boolean(error) && !value.role}>
+          <Field data-invalid={roleMissing}>
             <FieldLabel htmlFor={customId}>{t("resume.customRole")}</FieldLabel>
             <Input
               id={customId}
               value={typed}
               placeholder={t("resume.customRolePlaceholder")}
+              aria-invalid={roleMissing}
+              aria-describedby={roleMissing ? errorId : undefined}
               onChange={(event) => {
                 setTyped(event.target.value)
                 onChange({ ...value, role: event.target.value.trim() })
               }}
             />
           </Field>
-          <Field data-invalid={Boolean(error) && !value.otherReason.trim()}>
+          <Field data-invalid={reasonMissing}>
             <FieldLabel htmlFor={reasonId}>{t("resume.reason")}</FieldLabel>
             <Textarea
               id={reasonId}
               rows={3}
               value={value.otherReason}
               placeholder={t("resume.reasonPlaceholder")}
+              aria-invalid={reasonMissing}
+              aria-describedby={reasonMissing ? errorId : undefined}
               onChange={(event) => {
                 onChange({ ...value, otherReason: event.target.value })
               }}
@@ -181,7 +188,7 @@ export function RolePicker({
             onResume={onResume}
           />
         ) : null)}
-      <FieldError>{error}</FieldError>
+      <FieldError id={errorId}>{error}</FieldError>
     </section>
   )
 }

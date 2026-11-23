@@ -123,6 +123,9 @@
   "skills": {
     "remove": "Quitar {{skill}}"
   },
+  "industries": {
+    "failed": "No se cargaron los sectores."
+  },
   "imageCrop": {
     "hint": "Arrastre para moverla. Pellizque o desplácese para hacer zoom.",
     "area": "Área de recorte. Las flechas mueven la imagen.",

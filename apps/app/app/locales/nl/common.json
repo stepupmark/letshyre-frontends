@@ -121,6 +121,9 @@
   "skills": {
     "remove": "{{skill}} verwijderen"
   },
+  "industries": {
+    "failed": "De branches zijn niet geladen."
+  },
   "imageCrop": {
     "hint": "Sleep om te verplaatsen. Knijp of scrol om te zoomen.",
     "area": "Uitsnedegebied. Pijltjestoetsen verplaatsen de afbeelding.",

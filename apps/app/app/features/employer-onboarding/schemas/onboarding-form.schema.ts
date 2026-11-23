@@ -47,47 +47,59 @@ export const DOCUMENTS: { name: FileField; rules: FileRules }[] = [
   { name: "gst_certificate", rules: DOCUMENT },
 ]
 
-type Messages = Record<
-  | "nameRequired"
-  | "nameMin"
-  | "websiteRequired"
-  | "website"
-  | "emailRequired"
-  | "email"
-  | "industry"
-  | "linkedinRequired"
-  | "linkedin"
-  | "linkedinDomain"
-  | "descriptionRequired"
-  | "description"
-  | "registrationRequired"
-  | "registration"
-  | "panRequired"
-  | "pan"
-  | "gstRequired"
-  | "gst"
-  | "addressRequired"
-  | "address"
-  | "cityRequired"
-  | "city"
-  | "stateRequired"
-  | "state"
-  | "pinRequired"
-  | "pin"
-  | "fileRequired"
-  | "fileInvalid",
-  string
->
+export const MESSAGES = [
+  "nameRequired",
+  "nameMin",
+  "websiteRequired",
+  "website",
+  "emailRequired",
+  "email",
+  "industry",
+  "linkedinRequired",
+  "linkedin",
+  "linkedinDomain",
+  "descriptionRequired",
+  "description",
+  "registrationRequired",
+  "registration",
+  "panRequired",
+  "pan",
+  "gstRequired",
+  "gst",
+  "gstPan",
+  "addressRequired",
+  "address",
+  "cityRequired",
+  "city",
+  "stateRequired",
+  "state",
+  "pinRequired",
+  "pin",
+  "fileRequired",
+  "fileInvalid",
+] as const
+export type Messages = Record<(typeof MESSAGES)[number], string>
+
+/** A GSTIN carries the PAN in characters 3–12, so a typo in either shows here. */
+export const gstMatchesPan = (v: { pan_number: string; gst_number: string }) =>
+  v.gst_number.trim().slice(2, 12) === v.pan_number.trim()
 
 export const makeSchema = (m: Messages) => {
   const file = (rules: FileRules) =>
     z
-      .custom<File>((value) => value instanceof File, m.fileRequired)
-      .refine((value) => checkFile(value, rules) === null, m.fileInvalid)
+      // abort: false, or a missing document would skip the GSTIN check
+      .custom<File>((value) => value instanceof File, {
+        message: m.fileRequired,
+        abort: false,
+      })
+      .refine(
+        (value) => !(value instanceof File) || checkFile(value, rules) === null,
+        m.fileInvalid
+      )
   // the required message comes first, so an empty field never shows the format one
   const filled = (required: string) => z.string().trim().min(1, required)
 
-  return z.object({
+  const base = z.object({
     company_name: filled(m.nameRequired).min(2, m.nameMin).max(100),
     company_website: filled(m.websiteRequired).pipe(z.url(m.website)),
     official_email: filled(m.emailRequired).pipe(z.email(m.email)),
@@ -112,18 +124,29 @@ export const makeSchema = (m: Messages) => {
     registration_certificate: file(DOCUMENT),
     gst_certificate: file(DOCUMENT),
   })
+  return {
+    schema: base.refine(gstMatchesPan, {
+      path: ["gst_number"],
+      message: m.gstPan,
+      // only once both look right on their own
+      when: ({ issues }) =>
+        !issues.some((issue) =>
+          ["pan_number", "gst_number"].includes(String(issue.path?.[0]))
+        ),
+    }),
+    isComplete: (step: StepId, values: z.input<typeof base>) => {
+      const mask: Partial<Record<keyof typeof base.shape, true>> = {}
+      for (const key of STEPS[step]) mask[key] = true
+      return (
+        base.pick(mask).safeParse(values).success &&
+        (step !== "legal" || gstMatchesPan(values))
+      )
+    },
+  }
 }
 
-export type Schema = ReturnType<typeof makeSchema>
-export type Values = z.infer<Schema>
+export type Values = z.infer<ReturnType<typeof makeSchema>["schema"]>
 export type Draft = Pick<Values, TextField>
-
-/** The part of the schema one step covers. */
-export const stepSchema = (schema: Schema, step: StepId) => {
-  const mask: Partial<Record<keyof Values, true>> = {}
-  for (const key of STEPS[step]) mask[key] = true
-  return schema.pick(mask)
-}
 
 export const joinAddress = (values: Partial<Values>) =>
   join({

@@ -1,9 +1,11 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
-import { Progress } from "@workspace/ui/components/progress"
 import { CircleAlert } from "lucide-react"
 import type { UseFormReturn } from "react-hook-form"
+
+import { SubmitProgress } from "@/components/submit-progress"
+import { parseIsoDate } from "@/lib/date"
 
 import type { ResumeState } from "../../lib/resume-state"
 import {
@@ -29,9 +31,10 @@ export function ReviewStep({
   failed: string | null
   onEdit: (step: StepId) => void
 }) {
-  const { t } = useTranslation("candidateOnboarding")
+  const { t, i18n } = useTranslation("candidateOnboarding")
   const values = form.getValues()
-  const percent = Math.round(progress * 100)
+  const born = parseIsoDate(values.dob)
+  const aadhaar = values.aadhar_number.replace(/\D/g, "")
   const gender = GENDERS.find((g) => g === values.gender)
   const docs = REQUIRED_DOCUMENTS.filter(
     (name) => values[name] instanceof File
@@ -43,7 +46,15 @@ export function ReviewStep({
       step: "you",
       title: t("steps.you"),
       body:
-        [gender && t(`you.genders.${gender}`), values.dob, joinAddress(values)]
+        [
+          gender && t(`you.genders.${gender}`),
+          born &&
+            new Intl.DateTimeFormat(i18n.language, {
+              dateStyle: "medium",
+            }).format(born),
+          aadhaar.length === 12 && `•••• •••• ${aadhaar.slice(-4)}`,
+          joinAddress(values),
+        ]
           .filter(Boolean)
           .join(" · ") || missing,
     },
@@ -67,6 +78,7 @@ export function ReviewStep({
             }),
           values.desired_ctc &&
             t("review.desired", { value: values.desired_ctc }),
+          values.preferred_industry,
           values.preferred_locations.join(", "),
         ]
           .filter(Boolean)
@@ -122,19 +134,10 @@ export function ReviewStep({
       </dl>
 
       {pending && (
-        <div className="flex flex-col gap-2">
-          <p
-            aria-hidden="true"
-            className="text-sm text-muted-foreground tabular-nums"
-          >
-            {t("submitting", { percent })}
-          </p>
-          <Progress value={percent} aria-hidden="true" />
-          {/* announce halfway marks, not every percent */}
-          <p role="status" className="sr-only">
-            {t("submitting", { percent: Math.floor(progress * 2) * 50 })}
-          </p>
-        </div>
+        <SubmitProgress
+          progress={progress}
+          label={(percent) => t("submitting", { percent })}
+        />
       )}
       {failed && (
         <Alert variant="destructive">

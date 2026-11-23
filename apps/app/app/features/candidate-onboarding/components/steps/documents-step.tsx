@@ -7,6 +7,7 @@ import {
   FileText,
   type LucideIcon,
 } from "lucide-react"
+import { useId } from "react"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { FileDropzone } from "@/components/file-dropzone"
@@ -31,6 +32,7 @@ const ICONS: Record<DocumentField, LucideIcon> = {
 
 export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("candidateOnboarding")
+  const headingId = useId()
   const { errors } = form.formState
   const files = useWatch({ control: form.control, name: REQUIRED_DOCUMENTS })
   const added = files.filter((file) => file instanceof File).length
@@ -48,11 +50,11 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
       />
 
       <section
-        aria-labelledby="documents"
+        aria-labelledby={headingId}
         className="overflow-hidden rounded-xl border"
       >
         <div className="flex items-center justify-between gap-4 border-b bg-muted/30 px-4 py-3">
-          <h3 id="documents" className="text-sm font-medium">
+          <h3 id={headingId} className="text-sm font-medium">
             {t("work.documents")}
           </h3>
           <p className="shrink-0 text-xs font-medium tabular-nums">
@@ -76,6 +78,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
                   layout="row"
                   icon={ICONS[name]}
                   value={field.value ?? null}
+                  inputRef={field.ref}
                   error={errors[name]?.message}
                   onSelect={(file) => {
                     field.onChange(file ?? undefined)

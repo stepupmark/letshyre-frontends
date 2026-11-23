@@ -1,12 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
-import { useEffect, useMemo, useState, type ReactNode } from "react"
-import { useForm, useWatch } from "react-hook-form"
+import { useMemo, useRef, useState, type ReactNode } from "react"
+import { Controller, useForm } from "react-hook-form"
 import { useSearchParams } from "react-router"
 
 import { DraftSaved } from "@/components/draft-saved"
 import { Wizard, type WizardStep } from "@/components/wizard"
+import { useUnloadWarning } from "@/hooks/use-unload-warning"
 
 import {
   discardDraft,
@@ -19,7 +20,9 @@ import { profileForm } from "../lib/candidate-onboarding"
 import type { ResumeState } from "../lib/resume-state"
 import {
   makeSchema,
+  MESSAGES,
   STEPS,
+  type Messages,
   type StepId,
   type Values,
 } from "../schemas/onboarding-form.schema"
@@ -65,7 +68,8 @@ export function CandidateOnboarding({
 }) {
   const { t } = useTranslation(["candidateOnboarding", "common"])
   const [, setParams] = useSearchParams()
-  const start = useMemo(() => startingDraft(), [])
+  const [start] = useState(startingDraft)
+  const resumeBox = useRef<HTMLDivElement>(null)
   const [resume, setResume] = useState<ResumeState>(start.resume)
   const [resumeError, setResumeError] = useState<string>()
   const [current, setCurrent] = useState<StepId>("you")
@@ -74,34 +78,11 @@ export function CandidateOnboarding({
 
   const { schema, isDone } = useMemo(
     () =>
-      makeSchema({
-        gender: t("errors.gender"),
-        dob: t("errors.dob"),
-        dateInvalid: t("errors.dateInvalid"),
-        dobFuture: t("errors.dobFuture"),
-        dobOld: t("errors.dobOld"),
-        adult: t("errors.adult"),
-        aadhaarRequired: t("errors.aadhaarRequired"),
-        aadhaar: t("errors.aadhaar"),
-        address: t("errors.address"),
-        city: t("errors.city"),
-        state: t("errors.state"),
-        pinRequired: t("errors.pinRequired"),
-        pin: t("errors.pin"),
-        photo: t("errors.photo"),
-        company: t("errors.company"),
-        lastDay: t("errors.lastDay"),
-        lastDayRange: t("errors.lastDayRange"),
-        ctcRequired: t("errors.ctcRequired"),
-        ctc: t("errors.ctc"),
-        expectedLow: t("errors.expectedLow"),
-        desiredLow: t("errors.desiredLow"),
-        industry: t("errors.industry"),
-        locations: t("errors.locations"),
-        proofType: t("errors.proofType"),
-        file: t("errors.file"),
-        fileInvalid: t("errors.fileInvalid"),
-      }),
+      makeSchema(
+        Object.fromEntries(
+          MESSAGES.map((key) => [key, t(`errors.${key}`)])
+        ) as Messages
+      ),
     [t]
   )
   const form = useForm<Values>({
@@ -109,7 +90,6 @@ export function CandidateOnboarding({
     defaultValues: start.values,
     mode: "onSubmit",
   })
-  const photo = useWatch({ control: form.control, name: "profile_photo" })
   const saves = useDraftAutosave(form, resume)
   const restored = useStoredFiles(form, (file) => {
     setResume((prev) => (prev.review ? { ...prev, file } : prev))
@@ -162,18 +142,23 @@ export function CandidateOnboarding({
   })
 
   // the upload can't resume, so leaving mid-way needs a second thought
-  useEffect(() => {
-    if (!submit.isPending) return
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault()
-    }
-    window.addEventListener("beforeunload", warn)
-    return () => {
-      window.removeEventListener("beforeunload", warn)
-    }
-  }, [submit.isPending])
+  useUnloadWarning(submit.isPending)
 
-  const fieldsStep = (id: keyof typeof STEPS, content: ReactNode) => ({
+  // after the error renders, so the invalid control is the one focused
+  const focusResume = () => {
+    requestAnimationFrame(() => {
+      resumeBox.current
+        ?.querySelector<HTMLElement>(
+          '[aria-invalid="true"], input[type="file"], [role="radio"][tabindex="0"]'
+        )
+        ?.focus()
+    })
+  }
+
+  const fieldsStep = (
+    id: keyof typeof STEPS,
+    content: ReactNode
+  ): WizardStep<StepId> => ({
     id,
     title: t(`steps.${id}`),
     validate: () => form.trigger([...STEPS[id]], { shouldFocus: true }),
@@ -193,14 +178,21 @@ export function CandidateOnboarding({
     setResumeError(undefined)
   }
 
-  const steps: WizardStep[] = [
+  const steps: WizardStep<StepId>[] = [
     fieldsStep("you", <YouStep form={form} />),
     fieldsStep(
       "photo",
-      <PhotoStep
-        photo={photo instanceof File ? photo : null}
-        error={form.formState.errors.profile_photo?.message}
-        onChange={pickPhoto}
+      <Controller
+        control={form.control}
+        name="profile_photo"
+        render={({ field }) => (
+          <PhotoStep
+            photo={field.value instanceof File ? field.value : null}
+            error={form.formState.errors.profile_photo?.message}
+            inputRef={field.ref}
+            onChange={pickPhoto}
+          />
+        )}
       />
     ),
     fieldsStep("work", <WorkStep form={form} />),
@@ -211,15 +203,18 @@ export function CandidateOnboarding({
       validate: () => {
         const problem = resumeProblem()
         setResumeError(problem)
+        if (problem) focusResume()
         return problem === undefined
       },
       isComplete: () => resumeProblem() === undefined,
       content: (
-        <ResumeStep
-          value={resume}
-          error={resumeError}
-          onChange={changeResume}
-        />
+        <div ref={resumeBox}>
+          <ResumeStep
+            value={resume}
+            error={resumeError}
+            onChange={changeResume}
+          />
+        </div>
       ),
     },
     {
@@ -249,7 +244,7 @@ export function CandidateOnboarding({
             steps={steps}
             hideHeadings
             pending={submit.isPending}
-            onStepChange={setCurrent as (id: string) => void}
+            onStepChange={setCurrent}
             onFinish={() =>
               form.handleSubmit(
                 (values) => {

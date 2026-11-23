@@ -123,6 +123,9 @@
   "skills": {
     "remove": "Remover {{skill}}"
   },
+  "industries": {
+    "failed": "Os setores não carregaram."
+  },
   "imageCrop": {
     "hint": "Arraste para mover. Faça pinça ou role para ampliar.",
     "area": "Área de corte. As setas movem a imagem.",

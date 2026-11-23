@@ -122,35 +122,35 @@ export const REQUIRED_DOCUMENTS = [
 ] as const
 export const FILE_FIELDS = ["profile_photo", ...DOCUMENTS] as const
 
-type Messages = Record<
-  | "gender"
-  | "dob"
-  | "dateInvalid"
-  | "dobFuture"
-  | "dobOld"
-  | "adult"
-  | "aadhaarRequired"
-  | "aadhaar"
-  | "address"
-  | "city"
-  | "state"
-  | "pinRequired"
-  | "pin"
-  | "photo"
-  | "company"
-  | "lastDay"
-  | "lastDayRange"
-  | "ctcRequired"
-  | "ctc"
-  | "expectedLow"
-  | "desiredLow"
-  | "industry"
-  | "locations"
-  | "proofType"
-  | "file"
-  | "fileInvalid",
-  string
->
+export const MESSAGES = [
+  "gender",
+  "dob",
+  "dateInvalid",
+  "dobFuture",
+  "dobOld",
+  "adult",
+  "aadhaarRequired",
+  "aadhaar",
+  "address",
+  "city",
+  "state",
+  "pinRequired",
+  "pin",
+  "photo",
+  "company",
+  "lastDay",
+  "lastDayRange",
+  "ctcRequired",
+  "ctc",
+  "expectedLow",
+  "desiredLow",
+  "industry",
+  "locations",
+  "proofType",
+  "file",
+  "fileInvalid",
+] as const
+export type Messages = Record<(typeof MESSAGES)[number], string>
 
 const ctc = (required: string, invalid: string) =>
   z

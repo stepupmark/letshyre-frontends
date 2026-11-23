@@ -49,3 +49,18 @@ export function checkOnBlur<T extends FieldValues>(
     },
   })
 }
+
+const DIGIT = /\p{Nd}/u
+
+/** "٨٫٥" or "8,5" → "8.5", whatever keyboard it was typed on. */
+export function asciiDecimal(text: string) {
+  return text
+    .replace(/\p{Nd}/gu, (digit) => {
+      const code = digit.codePointAt(0) ?? 0
+      // every script's digits run 0–9 in order, so the run's start is its zero
+      let zero = code
+      while (DIGIT.test(String.fromCodePoint(zero - 1))) zero--
+      return String((code - zero) % 10)
+    })
+    .replace(/[,٫]/g, ".")
+}

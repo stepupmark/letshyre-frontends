@@ -2,6 +2,7 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { useQuery } from "@tanstack/react-query"
 import { PencilLine } from "lucide-react"
+import { useId } from "react"
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { industriesQuery } from "@/lib/industries"
@@ -21,6 +22,7 @@ export function ReviewSummary({
   onEdit: (step: StepId) => void
 }) {
   const { t } = useTranslation("onboarding")
+  const headingId = useId()
   const industries = useQuery(industriesQuery())
   const values = useWatch({ control: form.control })
   const industry =
@@ -56,10 +58,10 @@ export function ReviewSummary({
 
   return (
     <section
-      aria-labelledby="review-heading"
+      aria-labelledby={headingId}
       className="flex flex-col gap-3 rounded-xl border bg-muted/30 p-4 sm:p-5"
     >
-      <h3 id="review-heading" className="text-base font-semibold">
+      <h3 id={headingId} className="text-base font-semibold">
         {t("review.heading")}
       </h3>
       {groups.map((group) => (

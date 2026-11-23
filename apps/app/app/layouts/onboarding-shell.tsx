@@ -1,14 +1,14 @@
-import { logout, PUBLIC_HOME } from "@workspace/auth"
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Outlet } from "react-router"
 
 import { BareHeader } from "@/components/bare-header"
 import { SessionGate } from "@/features/auth"
-import { api } from "@/lib/api"
+import { useSignOut } from "@/features/shell"
 
 export function OnboardingShell() {
   const { t } = useTranslation("shell")
+  const { leaving, signOut } = useSignOut()
 
   return (
     <SessionGate>
@@ -17,13 +17,10 @@ export function OnboardingShell() {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => {
-              void logout(api).then(() => {
-                window.location.assign(PUBLIC_HOME)
-              })
-            }}
+            disabled={leaving}
+            onClick={() => void signOut()}
           >
-            {t("user.signOut")}
+            {leaving ? t("user.signingOut") : t("user.signOut")}
           </Button>
         </BareHeader>
         <main

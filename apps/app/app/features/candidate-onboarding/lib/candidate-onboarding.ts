@@ -3,7 +3,7 @@ import { joinAddress, type Values } from "../schemas/onboarding-form.schema"
 import type { Resume } from "../types"
 
 /** "2 years 6 months" → 2.5, summed across every job. */
-const yearsOf = (experience: Review["experience"]) =>
+export const yearsOf = (experience: Review["experience"]) =>
   experience.reduce((sum, job) => {
     const years = /(\d+)\s*year/i.exec(job.duration)?.[1]
     const months = /(\d+)\s*month/i.exec(job.duration)?.[1]

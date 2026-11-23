@@ -123,6 +123,9 @@
   "skills": {
     "remove": "Retirer {{skill}}"
   },
+  "industries": {
+    "failed": "Les secteurs ne se sont pas chargés."
+  },
   "imageCrop": {
     "hint": "Faites glisser pour la déplacer. Pincez ou faites défiler pour zoomer.",
     "area": "Zone de recadrage. Les flèches déplacent l'image.",

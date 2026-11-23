@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
 import { useBlocker } from "react-router"
+
+import { useUnloadWarning } from "./use-unload-warning"
 
 export function useLeaveGuard(dirty: boolean) {
   const released = useRef(false)
@@ -10,16 +12,7 @@ export function useLeaveGuard(dirty: boolean) {
       currentLocation.pathname !== nextLocation.pathname
   )
 
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault()
-    }
-    window.addEventListener("beforeunload", warn)
-    return () => {
-      window.removeEventListener("beforeunload", warn)
-    }
-  }, [dirty])
+  useUnloadWarning(dirty)
 
   return {
     blocker,

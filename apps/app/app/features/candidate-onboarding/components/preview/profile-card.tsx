@@ -7,6 +7,7 @@ import { formatPercent, initialsOf } from "@/lib/format"
 
 import type { ResumeState } from "../../lib/resume-state"
 import {
+  isAadhaar,
   payRaise,
   REQUIRED_DOCUMENTS,
   type StepId,
@@ -45,7 +46,7 @@ export function ProfileCard({
   const skills = resume.review?.skills.slice(0, 6) ?? []
   const docCount = docs.filter((file) => file instanceof File).length
   const place = [city, state].map((part) => part.trim()).filter(Boolean)
-  const hasAadhaar = aadhaar.replace(/\D/g, "").length === 12
+  const hasAadhaar = isAadhaar(aadhaar)
   const hasPhoto = photo instanceof File
   const hasDocs = docCount === REQUIRED_DOCUMENTS.length
 
