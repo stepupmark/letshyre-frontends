@@ -9,6 +9,7 @@ import type { ResumeState } from "../../lib/resume-state"
 import {
   isAadhaar,
   payRaise,
+  DOCUMENTS,
   REQUIRED_DOCUMENTS,
   type StepId,
   type Values,
@@ -40,7 +41,7 @@ export function ProfileCard({
         "expected_ctc",
         "preferred_industry",
         "preferred_locations",
-        ...REQUIRED_DOCUMENTS,
+        ...DOCUMENTS,
       ],
     })
   const skills = resume.review?.skills.slice(0, 6) ?? []
@@ -48,7 +49,11 @@ export function ProfileCard({
   const place = [city, state].map((part) => part.trim()).filter(Boolean)
   const hasAadhaar = isAadhaar(aadhaar)
   const hasPhoto = photo instanceof File
-  const hasDocs = docCount === REQUIRED_DOCUMENTS.length
+  const hasDocs =
+    docCount > 0 &&
+    REQUIRED_DOCUMENTS.every(
+      (name) => docs[DOCUMENTS.indexOf(name)] instanceof File
+    )
 
   const parts = [
     hasAadhaar && place.length > 0,
@@ -182,7 +187,7 @@ export function ProfileCard({
               <Stamp icon={FileText} done={hasDocs}>
                 {t("work.count", {
                   added: docCount,
-                  total: REQUIRED_DOCUMENTS.length,
+                  total: DOCUMENTS.length,
                 })}
               </Stamp>
             </ul>

@@ -11,7 +11,7 @@ import type { ResumeState } from "../../lib/resume-state"
 import {
   GENDERS,
   joinAddress,
-  REQUIRED_DOCUMENTS,
+  DOCUMENTS,
   type StepId,
   type Values,
 } from "../../schemas/onboarding-form.schema"
@@ -36,9 +36,7 @@ export function ReviewStep({
   const born = parseIsoDate(values.dob)
   const aadhaar = values.aadhar_number.replace(/\D/g, "")
   const gender = GENDERS.find((g) => g === values.gender)
-  const docs = REQUIRED_DOCUMENTS.filter(
-    (name) => values[name] instanceof File
-  ).length
+  const docs = DOCUMENTS.filter((name) => values[name] instanceof File).length
   const missing = t("review.missing")
 
   const rows: { step: StepId; title: string; body: string }[] = [
@@ -87,10 +85,7 @@ export function ReviewStep({
     {
       step: "documents",
       title: t("steps.documents"),
-      body:
-        docs > 0
-          ? t("work.count", { added: docs, total: REQUIRED_DOCUMENTS.length })
-          : missing,
+      body: t("work.count", { added: docs, total: DOCUMENTS.length }),
     },
     {
       step: "resume",

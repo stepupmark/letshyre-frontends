@@ -115,11 +115,8 @@ export const DOCUMENTS = [
   "present_offer",
 ] as const
 export type DocumentField = (typeof DOCUMENTS)[number]
-export const REQUIRED_DOCUMENTS = [
-  "resignation_letter",
-  "experience_letter",
-  "notice_period_proof",
-] as const
+// every letter is optional for now; list one here to require it again
+export const REQUIRED_DOCUMENTS: readonly DocumentField[] = []
 export const FILE_FIELDS = ["profile_photo", ...DOCUMENTS] as const
 
 export const MESSAGES = [
@@ -187,6 +184,11 @@ export const makeSchema = (m: Messages) => {
         m.fileInvalid
       )
 
+  const document = (name: DocumentField) =>
+    REQUIRED_DOCUMENTS.includes(name)
+      ? file(DOCUMENT, m.file)
+      : file(DOCUMENT, m.file).nullish()
+
   const base = z.object({
     gender: z.string().refine((v) => oneOf(GENDERS, v), m.gender),
     dob: z
@@ -236,13 +238,13 @@ export const makeSchema = (m: Messages) => {
     desired_ctc: ctc(m.ctcRequired, m.ctc),
     preferred_industry: z.string().min(1, m.industry),
     preferred_locations: z.array(z.string()).min(1, m.locations),
-    resignation_letter: file(DOCUMENT, m.file),
-    experience_letter: file(DOCUMENT, m.file),
+    resignation_letter: document("resignation_letter"),
+    experience_letter: document("experience_letter"),
     notice_period_proof_type: z
       .string()
       .refine((v) => oneOf(PROOF_TYPES, v), m.proofType),
-    notice_period_proof: file(DOCUMENT, m.file),
-    present_offer: file(DOCUMENT, m.file).nullish(),
+    notice_period_proof: document("notice_period_proof"),
+    present_offer: document("present_offer"),
   })
   return {
     schema: base

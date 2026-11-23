@@ -34,7 +34,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("candidateOnboarding")
   const headingId = useId()
   const { errors } = form.formState
-  const files = useWatch({ control: form.control, name: REQUIRED_DOCUMENTS })
+  const files = useWatch({ control: form.control, name: DOCUMENTS })
   const added = files.filter((file) => file instanceof File).length
 
   return (
@@ -58,7 +58,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
             {t("work.documents")}
           </h3>
           <p className="shrink-0 text-xs font-medium tabular-nums">
-            {t("work.count", { added, total: REQUIRED_DOCUMENTS.length })}
+            {t("work.count", { added, total: DOCUMENTS.length })}
           </p>
         </div>
         <div className="divide-y">
@@ -70,9 +70,9 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
               render={({ field }) => (
                 <FileDropzone
                   label={
-                    name === "present_offer"
-                      ? t("work.optional", { label: t(`work.docs.${name}`) })
-                      : t(`work.docs.${name}`)
+                    REQUIRED_DOCUMENTS.includes(name)
+                      ? t(`work.docs.${name}`)
+                      : t("work.optional", { label: t(`work.docs.${name}`) })
                   }
                   rules={DOCUMENT}
                   layout="row"
