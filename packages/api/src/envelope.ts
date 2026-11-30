@@ -22,7 +22,10 @@ function open(json: unknown) {
   return parsed.data
 }
 
-/** Reads a response with `schema`; data that doesn't fit is a ResponseShapeError, not a ZodError. */
+/**
+ * Reads a response with `schema`; data that doesn't fit is a ResponseShapeError naming the first
+ * field, with the ZodError as its cause. Kept small: marketing pages sit at their JS budget.
+ */
 export function parseWith<T extends z.ZodType>(
   schema: T,
   json: unknown
@@ -30,7 +33,7 @@ export function parseWith<T extends z.ZodType>(
   const parsed = schema.safeParse(json)
   if (!parsed.success)
     throw new ResponseShapeError(
-      `Unexpected response data: ${z.prettifyError(parsed.error)}`,
+      `Unexpected response data at ${parsed.error.issues[0]?.path.join(".")}`,
       { cause: parsed.error }
     )
   return parsed.data
