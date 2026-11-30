@@ -13,6 +13,7 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
@@ -21,7 +22,8 @@ import {
   SidebarRail,
 } from "@workspace/ui/components/sidebar"
 
-import { navigation, type NavItem } from "@/lib/navigation"
+import { formatNumber } from "@/lib/format"
+import { navigation, type NavBadges, type NavItem } from "@/lib/navigation"
 
 function isActive(pathname: string, url: string, exact: boolean) {
   return exact
@@ -29,21 +31,28 @@ function isActive(pathname: string, url: string, exact: boolean) {
     : pathname === url || pathname.startsWith(`${url}/`)
 }
 
-function NavEntry({ item }: { item: NavItem }) {
+const badgeLabel = (count: number) => (count > 99 ? "99+" : formatNumber(count))
+
+function NavEntry({ item, count }: { item: NavItem; count?: number }) {
   const { pathname } = useLocation()
 
   if (!item.items?.length) {
+    const pending = count ? `${formatNumber(count)} pending` : undefined
     return (
       <SidebarMenuItem>
         <SidebarMenuButton
-          tooltip={item.title}
+          tooltip={pending ? `${item.title} · ${pending}` : item.title}
           isActive={isActive(pathname, item.url, item.url === "/dashboard")}
           className="data-active:bg-brand-muted data-active:text-brand-text"
           render={<NavLink to={item.url} end={item.url === "/dashboard"} />}
         >
           <item.icon />
           <span>{item.title}</span>
+          {pending && <span className="sr-only">, {pending}</span>}
         </SidebarMenuButton>
+        {count ? (
+          <SidebarMenuBadge aria-hidden>{badgeLabel(count)}</SidebarMenuBadge>
+        ) : null}
       </SidebarMenuItem>
     )
   }
@@ -86,7 +95,7 @@ function NavEntry({ item }: { item: NavItem }) {
   )
 }
 
-export function AppSidebar() {
+export function AppSidebar({ badges }: { badges: NavBadges }) {
   return (
     <Sidebar collapsible="icon" role="navigation" aria-label="Main navigation">
       <SidebarHeader>
@@ -112,7 +121,7 @@ export function AppSidebar() {
             <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             <SidebarMenu>
               {group.items.map((item) => (
-                <NavEntry key={item.url} item={item} />
+                <NavEntry key={item.url} item={item} count={badges[item.url]} />
               ))}
             </SidebarMenu>
           </SidebarGroup>

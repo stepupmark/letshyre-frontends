@@ -34,29 +34,31 @@ export const navigation: NavGroup[] = [
     items: [{ title: "Dashboard", url: "/dashboard", icon: BarChart3 }],
   },
   {
+    label: "Review",
+    items: [
+      { title: "KYC", url: "/dashboard/kyc", icon: BadgeCheck },
+      { title: "Jobs", url: "/dashboard/jobs", icon: Rows3 },
+    ],
+  },
+  {
     label: "People",
     items: [
       { title: "Candidates", url: "/dashboard/candidates", icon: Users },
       { title: "Employers", url: "/dashboard/employers", icon: Building2 },
-      { title: "KYC Verification", url: "/dashboard/kyc", icon: BadgeCheck },
       { title: "Unlocks", url: "/dashboard/unlocks", icon: Unlock },
     ],
   },
   {
-    label: "Operations",
-    items: [{ title: "Job Management", url: "/dashboard/jobs", icon: Rows3 }],
-  },
-  {
     label: "Finance",
     items: [
+      { title: "Payments", url: "/dashboard/payments", icon: History },
+      { title: "Credits", url: "/dashboard/credits", icon: Coins },
+      { title: "Coupons", url: "/dashboard/coupons", icon: Tag },
       {
-        title: "Payment Gateways",
+        title: "Gateways",
         url: "/dashboard/payment-gateways",
         icon: CreditCard,
       },
-      { title: "Payments History", url: "/dashboard/payments", icon: History },
-      { title: "Credits", url: "/dashboard/credits", icon: Coins },
-      { title: "Coupons", url: "/dashboard/coupons", icon: Tag },
     ],
   },
   {
@@ -75,3 +77,6 @@ export const navigation: NavGroup[] = [
     ],
   },
 ]
+
+/** Counts shown next to sidebar entries, keyed by the entry's url. */
+export type NavBadges = Partial<Record<string, number>>

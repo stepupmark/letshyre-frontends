@@ -7,6 +7,7 @@ import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
 
 import { useIdleTimeout } from "@/hooks/use-idle-timeout"
+import type { NavBadges } from "@/lib/navigation"
 import { endSession } from "@/lib/session"
 import type { SearchSource } from "@/lib/search"
 
@@ -15,12 +16,17 @@ import { AppSidebar } from "./app-sidebar"
 
 const IDLE_TIMEOUT_MS = 30 * 60_000
 
+// below this the sidebar starts as icons so tables keep their width
+const WIDE_SCREEN = "(min-width: 1280px)"
+
 export function AppShell({
   account,
   searches,
+  badges,
 }: {
   account: ReactNode
   searches: SearchSource[]
+  badges: NavBadges
 }) {
   useIdleTimeout(IDLE_TIMEOUT_MS, () => {
     endSession("idle")
@@ -33,10 +39,10 @@ export function AppShell({
 
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={window.matchMedia(WIDE_SCREEN).matches}>
         <SkipLink>Skip to content</SkipLink>
         <NavigationProgress label="Loading page" />
-        <AppSidebar />
+        <AppSidebar badges={badges} />
         {/* SidebarInset is the <main> landmark */}
         <SidebarInset className="min-w-0">
           <AppHeader account={account} searches={searches} />

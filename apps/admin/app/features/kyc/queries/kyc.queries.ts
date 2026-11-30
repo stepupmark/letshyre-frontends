@@ -18,6 +18,14 @@ export const kycQueries = {
       queryFn: ({ signal }) => kycService.list(page, status, signal),
       placeholderData: keepPreviousData,
     }),
+  // shares the cache with the first page of the Pending tab
+  pendingCount: () =>
+    queryOptions({
+      queryKey: kycKeys.list(1, "Pending"),
+      queryFn: ({ signal }) => kycService.list(1, "Pending", signal),
+      select: (data) => data.count,
+      staleTime: 30_000,
+    }),
   detail: (id: string) =>
     queryOptions({
       queryKey: kycKeys.detail(id),

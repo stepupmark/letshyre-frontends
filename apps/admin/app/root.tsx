@@ -18,6 +18,7 @@ import { LoaderCircle } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Toaster } from "@workspace/ui/components/sonner"
 
+import { SmallScreenNotice } from "@/components/small-screen-notice"
 import { getErrorMessage } from "@/lib/errors"
 import { queryClient } from "@/lib/query/query-client"
 
@@ -73,7 +74,10 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider switchable>
-        <Outlet />
+        <SmallScreenNotice />
+        <div className="hidden md:contents">
+          <Outlet />
+        </div>
         <Toaster position="top-right" richColors />
       </ThemeProvider>
       <Suspense>

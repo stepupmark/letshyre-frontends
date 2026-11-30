@@ -20,7 +20,7 @@ export const meta: Route.MetaFunction = () => [
   { title: "Payments · LetsHyre Admin" },
 ]
 
-export const handle = { breadcrumb: "Payments history" }
+export const handle = { breadcrumb: "Payments" }
 
 export { RouteErrorBoundary as ErrorBoundary } from "@/components/feedback/route-error-boundary"
 
