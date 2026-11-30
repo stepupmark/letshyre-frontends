@@ -210,9 +210,38 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # nightly: the app's response schemas against the real API, read-only, as one test employer and
+  # one test candidate; says so and passes until the variable and secrets exist
+  contracts:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CONTRACT_API: ${{ vars.CONTRACT_API }}
+      CONTRACT_EMPLOYER_EMAIL: ${{ secrets.CONTRACT_EMPLOYER_EMAIL }}
+      CONTRACT_EMPLOYER_PASSWORD: ${{ secrets.CONTRACT_EMPLOYER_PASSWORD }}
+      CONTRACT_CANDIDATE_EMAIL: ${{ secrets.CONTRACT_CANDIDATE_EMAIL }}
+      CONTRACT_CANDIDATE_PASSWORD: ${{ secrets.CONTRACT_CANDIDATE_PASSWORD }}
+    steps:
+      - if: env.CONTRACT_API == ''
+        run: echo "::notice::Set vars.CONTRACT_API and the CONTRACT_* secrets to check the live API"
+
+      - if: env.CONTRACT_API != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - if: env.CONTRACT_API != ''
+        uses: ./.github/actions/setup
+        with:
+          filter: app...
+
+      - if: env.CONTRACT_API != ''
+        run: pnpm --filter app exec vitest run app/contracts.live.test.ts
+
   # skipped jobs report no status, so branch protection requires this one instead
   ci:
-    needs: [changes, checks, build, lighthouse, e2e]
+    needs: [changes, checks, build, lighthouse, e2e, contracts]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
