@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Stellen",
-    "lead": "Alle Stellen, die Sie veröffentlicht haben. Neue Stellen prüft unser Team, bevor Kandidaten sie sehen.",
+    "lead": "Alle Stellen, die Sie veröffentlicht haben.",
     "postJob": "Stelle veröffentlichen",
     "tabs": {
       "all": "Alle",
@@ -82,7 +82,7 @@
     },
     "upload": {
       "title": "Beginnen Sie mit Ihrer Stellenbeschreibung",
-      "body": "Laden Sie die Beschreibung hoch, die Sie auch einem Recruiter schicken würden. Wir füllen jedes Feld, das wir können, und nichts wird veröffentlicht, bevor Sie es geprüft haben."
+      "body": "Laden Sie Ihre Stellenbeschreibung hoch. Wir füllen jedes Feld, das wir können, und nichts wird veröffentlicht, bevor Sie es geprüft haben."
     },
     "how": {
       "title": "So funktioniert es",
@@ -91,7 +91,6 @@
       "check": "Prüfen Sie jedes Feld, ändern Sie, was Sie möchten, und veröffentlichen Sie"
     },
     "jdLabel": "Stellenbeschreibung",
-    "jdHint": "Das Dokument, das Sie einem Recruiter schicken würden",
     "titleLabel": "Jobtitel",
     "titleHint": "Hilft uns, die richtige Rolle zu lesen, wenn die Datei mehrere enthält.",
     "read": "Formular aus meiner Beschreibung füllen",

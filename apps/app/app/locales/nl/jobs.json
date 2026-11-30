@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Vacatures",
-    "lead": "Alle vacatures die u hebt geplaatst. Ons team controleert nieuwe vacatures voordat kandidaten ze zien.",
+    "lead": "Alle vacatures die u hebt geplaatst.",
     "postJob": "Vacature plaatsen",
     "tabs": {
       "all": "Alle",
@@ -82,7 +82,7 @@
     },
     "upload": {
       "title": "Begin met uw functieomschrijving",
-      "body": "Upload de omschrijving die u ook naar een recruiter zou sturen. We vullen elk veld in dat we kunnen, en niets wordt geplaatst voordat u het hebt gecontroleerd."
+      "body": "Upload uw functieomschrijving. We vullen elk veld in dat we kunnen, en niets wordt geplaatst voordat u het hebt gecontroleerd."
     },
     "how": {
       "title": "Zo werkt het",
@@ -91,7 +91,6 @@
       "check": "Controleer elk veld, pas aan wat u wilt en plaats de vacature"
     },
     "jdLabel": "Functieomschrijving",
-    "jdHint": "Het document dat u naar een recruiter zou sturen",
     "titleLabel": "Functietitel",
     "titleHint": "Helpt ons de juiste functie te lezen als het bestand er meerdere bevat.",
     "read": "Formulier vullen vanuit mijn omschrijving",

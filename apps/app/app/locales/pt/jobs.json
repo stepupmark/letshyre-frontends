@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Vagas",
-    "lead": "Todas as vagas que você publicou. Nossa equipe confere as novas antes que os candidatos as vejam.",
+    "lead": "Todas as vagas que você publicou.",
     "postJob": "Publicar uma vaga",
     "tabs": {
       "all": "Todas",
@@ -87,7 +87,7 @@
     },
     "upload": {
       "title": "Comece pela descrição da vaga",
-      "body": "Envie a descrição que você mandaria a um recrutador. Preenchemos todos os campos possíveis, e nada é publicado antes da sua revisão."
+      "body": "Envie a descrição da vaga. Preenchemos todos os campos possíveis, e nada é publicado antes da sua revisão."
     },
     "how": {
       "title": "Como funciona",
@@ -96,7 +96,6 @@
       "check": "Revise cada campo, altere o que quiser e publique"
     },
     "jdLabel": "Descrição da vaga",
-    "jdHint": "O documento que você mandaria para um recrutador",
     "titleLabel": "Título da vaga",
     "titleHint": "Ajuda a ler a vaga certa se o arquivo tiver várias.",
     "read": "Preencher o formulário com minha descrição",

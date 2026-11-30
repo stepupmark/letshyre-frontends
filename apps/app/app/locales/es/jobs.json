@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Ofertas",
-    "lead": "Todas las ofertas que ha publicado. Nuestro equipo revisa las nuevas antes de que las vean los candidatos.",
+    "lead": "Todas las ofertas que ha publicado.",
     "postJob": "Publicar una oferta",
     "tabs": {
       "all": "Todas",
@@ -87,7 +87,7 @@
     },
     "upload": {
       "title": "Empiece con su descripción del puesto",
-      "body": "Suba la descripción que enviaría a un reclutador. Rellenamos todos los campos que podemos y no se publica nada hasta que usted lo revise."
+      "body": "Suba su descripción del puesto. Rellenamos todos los campos que podemos y no se publica nada hasta que usted lo revise."
     },
     "how": {
       "title": "Cómo funciona",
@@ -96,7 +96,6 @@
       "check": "Revise cada campo, cambie lo que quiera y publique"
     },
     "jdLabel": "Descripción del puesto",
-    "jdHint": "El documento que enviaría a un reclutador",
     "titleLabel": "Título del puesto",
     "titleHint": "Nos ayuda a leer el puesto correcto si el archivo incluye varios.",
     "read": "Rellenar el formulario con mi descripción",

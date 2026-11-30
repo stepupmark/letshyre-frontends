@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Offerte",
-    "lead": "Tutte le offerte che hai pubblicato. Il nostro team controlla le nuove offerte prima che i candidati le vedano.",
+    "lead": "Tutte le offerte che hai pubblicato.",
     "postJob": "Pubblica un'offerta",
     "tabs": {
       "all": "Tutte",
@@ -87,7 +87,7 @@
     },
     "upload": {
       "title": "Parti dalla descrizione del ruolo",
-      "body": "Carica la descrizione che invieresti a un recruiter. Compiliamo tutti i campi possibili e nulla viene pubblicato finché non lo controlli."
+      "body": "Carica la tua descrizione del lavoro. Compiliamo tutti i campi possibili e nulla viene pubblicato finché non lo controlli."
     },
     "how": {
       "title": "Come funziona",
@@ -96,7 +96,6 @@
       "check": "Controlla ogni campo, modifica ciò che vuoi, poi pubblica"
     },
     "jdLabel": "Descrizione del ruolo",
-    "jdHint": "Il documento che invieresti a un recruiter",
     "titleLabel": "Titolo del ruolo",
     "titleHint": "Ci aiuta a leggere il ruolo giusto se il file ne contiene più di uno.",
     "read": "Compila il modulo dalla mia descrizione",

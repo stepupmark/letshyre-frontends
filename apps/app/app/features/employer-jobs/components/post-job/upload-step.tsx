@@ -62,7 +62,6 @@ export function UploadStep({
         />
         <FileDropzone
           label={t("post.jdLabel")}
-          description={t("post.jdHint")}
           rules={JD_RULES}
           value={jd}
           error={missing === "file" ? t("post.needFile") : undefined}

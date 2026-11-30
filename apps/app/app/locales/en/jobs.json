@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Jobs",
-    "lead": "Every job you've posted. New jobs are checked by our team before candidates see them.",
+    "lead": "Every job you've posted.",
     "postJob": "Post a job",
     "tabs": {
       "all": "All",
@@ -82,7 +82,7 @@
     },
     "upload": {
       "title": "Start with your job description",
-      "body": "Upload the JD you'd send a recruiter. We fill in every field we can, and nothing is posted until you check it."
+      "body": "Upload your job description. We fill in every field we can, and nothing is posted until you check it."
     },
     "how": {
       "title": "How it works",
@@ -91,7 +91,6 @@
       "check": "Check each field, change anything, then post"
     },
     "jdLabel": "Job description",
-    "jdHint": "The document you'd send a recruiter",
     "titleLabel": "Job title",
     "titleHint": "Helps us read the right role if the file covers several.",
     "read": "Fill the form from my JD",

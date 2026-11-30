@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Offres",
-    "lead": "Toutes les offres que vous avez publiées. Notre équipe vérifie les nouvelles offres avant que les candidats ne les voient.",
+    "lead": "Toutes les offres que vous avez publiées.",
     "postJob": "Publier une offre",
     "tabs": {
       "all": "Toutes",
@@ -87,7 +87,7 @@
     },
     "upload": {
       "title": "Commencez par votre fiche de poste",
-      "body": "Importez la fiche que vous enverriez à un recruteur. Nous remplissons tous les champs possibles, et rien n'est publié avant votre vérification."
+      "body": "Importez votre fiche de poste. Nous remplissons tous les champs possibles, et rien n'est publié avant votre vérification."
     },
     "how": {
       "title": "Comment ça marche",
@@ -96,7 +96,6 @@
       "check": "Vérifiez chaque champ, modifiez ce que vous voulez, puis publiez"
     },
     "jdLabel": "Fiche de poste",
-    "jdHint": "Le document que vous enverriez à un recruteur",
     "titleLabel": "Intitulé du poste",
     "titleHint": "Nous aide à lire le bon poste si le fichier en couvre plusieurs.",
     "read": "Remplir le formulaire depuis ma fiche",

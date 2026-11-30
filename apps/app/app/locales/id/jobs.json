@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Lowongan",
-    "lead": "Semua lowongan yang Anda pasang. Tim kami memeriksa lowongan baru sebelum kandidat melihatnya.",
+    "lead": "Semua lowongan yang Anda pasang.",
     "postJob": "Pasang lowongan",
     "tabs": {
       "all": "Semua",
@@ -77,7 +77,7 @@
     },
     "upload": {
       "title": "Mulai dari deskripsi pekerjaan Anda",
-      "body": "Unggah deskripsi yang biasa Anda kirim ke perekrut. Kami mengisi semua kolom yang bisa, dan tidak ada yang dipasang sebelum Anda memeriksanya."
+      "body": "Unggah deskripsi pekerjaan Anda. Kami mengisi semua kolom yang bisa, dan tidak ada yang dipasang sebelum Anda memeriksanya."
     },
     "how": {
       "title": "Cara kerjanya",
@@ -86,7 +86,6 @@
       "check": "Periksa setiap kolom, ubah apa saja, lalu pasang"
     },
     "jdLabel": "Deskripsi pekerjaan",
-    "jdHint": "Dokumen yang akan Anda kirim ke perekrut",
     "titleLabel": "Jabatan",
     "titleHint": "Membantu kami membaca posisi yang tepat jika file berisi beberapa posisi.",
     "read": "Isi formulir dari deskripsi saya",
