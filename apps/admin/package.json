@@ -13,7 +13,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "catalog:",
+    "@fontsource-variable/schibsted-grotesk": "catalog:",
     "@hookform/resolvers": "catalog:",
     "@react-router/node": "catalog:",
     "@tanstack/react-query": "catalog:",

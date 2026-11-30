@@ -1,5 +1,18 @@
 @import "@workspace/ui/globals.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
 @source "../../../packages/blocks/src";
+
+/* marketing's typeface (ADR 0023) */
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", sans-serif;
+}
+
+/* browsers give list markers tabular figures, and Schibsted's widen the full stop in "1." */
+@layer base {
+  ::marker {
+    font-variant-numeric: normal;
+  }
+}
 
 /* charts lead with the brand blue */
 :root {

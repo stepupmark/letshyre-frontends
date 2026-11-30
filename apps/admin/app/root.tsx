@@ -1,4 +1,4 @@
-import outfitLatin from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url"
+import schibstedLatin from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url"
 import { lazy, Suspense, type ReactNode } from "react"
 import {
   isRouteErrorResponse,
@@ -39,7 +39,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");document.documentEl
 export const links: Route.LinksFunction = () => [
   {
     rel: "preload",
-    href: outfitLatin,
+    href: schibstedLatin,
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",
