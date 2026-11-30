@@ -113,7 +113,9 @@ function NumeralsCheck() {
 
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-medium">Tabular numerals in Outfit (D10)</h3>
+      <h3 className="text-sm font-medium">
+        Tabular numerals in Schibsted Grotesk (D10)
+      </h3>
       <div className="flex flex-col gap-1 font-sans text-lg tabular-nums">
         <span ref={ones} className="w-fit">
           111111

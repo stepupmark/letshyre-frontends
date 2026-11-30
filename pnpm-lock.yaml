@@ -15,6 +15,9 @@ catalogs:
     '@fontsource-variable/outfit':
       specifier: ^5.3.0
       version: 5.3.0
+    '@fontsource-variable/schibsted-grotesk':
+      specifier: ^5.3.0
+      version: 5.3.0
     '@hookform/resolvers':
       specifier: ^5.9.1
       version: 5.9.1
@@ -173,7 +176,7 @@ importers:
 
   apps/admin:
     dependencies:
-      '@fontsource-variable/outfit':
+      '@fontsource-variable/schibsted-grotesk':
         specifier: 'catalog:'
         version: 5.3.0
       '@hookform/resolvers':
@@ -285,7 +288,7 @@ importers:
       '@base-ui/react':
         specifier: 'catalog:'
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@fontsource-variable/outfit':
+      '@fontsource-variable/schibsted-grotesk':
         specifier: 'catalog:'
         version: 5.3.0
       '@hookform/resolvers':
@@ -419,7 +422,7 @@ importers:
   apps/marketing:
     dependencies:
       '@fontsource-variable/schibsted-grotesk':
-        specifier: ^5.3.0
+        specifier: 'catalog:'
         version: 5.3.0
       '@hookform/resolvers':
         specifier: 'catalog:'
