@@ -2,7 +2,7 @@ import { HttpError, NetworkError, TimeoutError } from "@workspace/api"
 
 export type SendErrorKind = "network" | "rateLimited" | "invalid" | "generic"
 
-export const CONTACT_FIELDS = ["name", "email", "subject", "message"] as const
+const CONTACT_FIELDS = ["name", "email", "subject", "message"] as const
 export type ContactField = (typeof CONTACT_FIELDS)[number]
 
 /** What went wrong, which fields the backend rejected, and its own wording for anything else. */
