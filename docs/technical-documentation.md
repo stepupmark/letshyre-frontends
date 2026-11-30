@@ -360,7 +360,8 @@ pnpm --filter app exec vitest run app/lib/date.test.ts
 pnpm --filter app exec playwright test e2e/interview-guide.spec.ts --project=chromium
 ```
 
-Playwright is paused in CI for speed and must be run locally for the journeys a change touches.
+CI runs the app's smoke, auth, roles, billing and unlocked specs on Chromium when the app changes,
+and every spec of every app nightly. Run the journeys a change touches locally.
 
 ## 10. Continuous integration
 
