@@ -13,7 +13,7 @@ export function clientLoader({ request }: Route.ClientLoaderArgs) {
   prefetch(dashboardQueries.revenueSummary())
   prefetch(dashboardQueries.monthlyRevenue(year))
   prefetch(dashboardQueries.activitySummary())
-  prefetch(dashboardQueries.dailyActivity(Number(days)))
+  prefetch(dashboardQueries.dailyActivity(Number(days) * 2))
   return null
 }
 

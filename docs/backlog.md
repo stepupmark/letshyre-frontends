@@ -31,10 +31,6 @@ now, **M** fix this cycle, **L** fix when you're next in the file.
 - **M: Nothing reports errors from production.** Route errors, `ResponseShapeError`s, unconfirmed
   payments and CSP violations go unseen. Needs a vendor or a first-party endpoint, an ADR, a
   `connect-src` entry and consent handling. CSP `report-to` waits on this too.
-- **L: Text below `text-xs`.** `text-[0.625rem]` / `text-[0.6875rem]` in
-  `candidate-onboarding/components/preview/profile-card*.tsx` and
-  `interview-guide/components/scenes/interview-scenes.tsx`. Raise to `text-xs` or mark decorative
-  text `aria-hidden`.
 
 ## Admin (`apps/admin`)
 
@@ -54,21 +50,13 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
   labels in `lib/navigation.ts`; a translucent, blurred header; `text-[13px]` and `text-[11px]`.
 - **Decide:** keep or delete the coming-soon routes `dashboard.ai-interview`, `dashboard.matching`
   and `dashboard.notifications`.
-- **Code.** The activity section fetches the range and twice the range separately
-  (`activity-section.tsx:37`); back button and skeletons are copied across detail pages; 30
+- **Code.** The back button and skeletons are copied across detail pages; 30
   `/** */` blocks to review against the comment rule; no e2e for KYC decisions or payment gateways.
 
 ## Marketing (`apps/marketing`)
 
 Open after checking the November 2026 audit against the code on 2026-11-30.
 
-- **Backend error text isn't translated.** `features/contact/lib/send-error.ts:15` shows the
-  server's 4xx message in English. Map known validation codes to translated keys.
-- **`useMemo` without a measured reason** in `features/download/download-page.tsx`. Remove it unless
-  a profile shows it helps.
-- **Tests to trim.** The launcher greeting timing cases in
-  `features/assistant/assistant-launcher.test.tsx` (keep "opens the chat and never greets again"),
-  and "ignores sub-pixel overflow" in `layouts/site-header.test.tsx`.
 - **Hard-coded drop shadows** with `rgb(15 23 42 / …)` in `features/about/components/art/hire-flow.tsx`.
   They don't change in dark mode.
 - **Check, change only if needed:** hydration waits on `requestAnimationFrame` in
