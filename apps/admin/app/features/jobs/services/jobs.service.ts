@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -16,21 +16,21 @@ export const jobsService = {
       query: { ...filters },
       signal,
     })
-    return jobsResponseSchema.parse(data).data
+    return parseWith(jobsResponseSchema, data).data
   },
 
   async detail(id: string, signal?: AbortSignal) {
     const data = await api.get(apiPath`user/v1/admin/job-detail/${id}`, {
       signal,
     })
-    return jobDetailResponseSchema.parse(data).data
+    return parseWith(jobDetailResponseSchema, data).data
   },
 
   async summary(signal?: AbortSignal) {
     const data = await api.get("user/v1/admin/jobs/dashboard/cards/", {
       signal,
     })
-    return jobsSummaryResponseSchema.parse(data).data
+    return parseWith(jobsSummaryResponseSchema, data).data
   },
 
   async act(payload: JobsAction) {

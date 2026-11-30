@@ -1,4 +1,4 @@
-import { apiPath, payloadOf } from "@workspace/api"
+import { apiPath, parseWith, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -6,7 +6,8 @@ import type { ShareValues } from "../schemas/share.schema"
 import { shareLinkSchema } from "../schemas/share.schema"
 
 export const createShareLink = async (unlockId: string, values: ShareValues) =>
-  shareLinkSchema.parse(
+  parseWith(
+    shareLinkSchema,
     payloadOf(
       await api.post(
         apiPath`user/v1/employer_unlock_candidate/${unlockId}/share/`,

@@ -1,5 +1,9 @@
-import { HttpError, NetworkError, TimeoutError } from "@workspace/api"
-import { ZodError } from "zod"
+import {
+  HttpError,
+  NetworkError,
+  ResponseShapeError,
+  TimeoutError,
+} from "@workspace/api"
 
 const FALLBACK_MESSAGE = "Something went wrong. Please try again."
 const NETWORK_MESSAGE =
@@ -14,6 +18,6 @@ export function getErrorMessage(
   if (error instanceof NetworkError || error instanceof TimeoutError)
     return NETWORK_MESSAGE
   // a schema mismatch is our bug, its message means nothing to the user
-  if (error instanceof ZodError) return fallback
+  if (error instanceof ResponseShapeError) return fallback
   return error instanceof Error && error.message ? error.message : fallback
 }

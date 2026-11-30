@@ -1,4 +1,4 @@
-import { apiPath, payloadOf } from "@workspace/api"
+import { apiPath, parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -14,7 +14,8 @@ export const resumeStatusQuery = (jobId: string) =>
   queryOptions({
     queryKey: ["candidate", "resume-ai", jobId],
     queryFn: async () => {
-      const status = statusSchema.parse(
+      const status = parseWith(
+        statusSchema,
         payloadOf(
           await api.get(apiPath`user/v1/candidate_resume_ai/status/${jobId}/`)
         )
@@ -48,7 +49,7 @@ export const reviewQuery = (jobId: string) =>
           apiPath`user/v1/candidate_resume_ai/review_data/${jobId}/`
         )
       )
-      return reviewSchema.parse(payloadOf(body) ?? {})
+      return parseWith(reviewSchema, payloadOf(body) ?? {})
     },
     staleTime: Infinity,
   })
@@ -57,7 +58,8 @@ export const skillsQuery = (role: string) =>
   queryOptions({
     queryKey: ["candidate", "skills-for-role", role.toLowerCase()],
     queryFn: async () => {
-      const body = skillsSchema.parse(
+      const body = parseWith(
+        skillsSchema,
         payloadOf(
           await api.post("user/v1/candidate_resume_ai/skills_for_role/", {
             role,
@@ -76,6 +78,9 @@ export const myProfileQuery = () =>
   queryOptions({
     queryKey: ["candidate", "me"],
     queryFn: async () =>
-      meSchema.parse(payloadOf(await api.post("user/v1/candidate_profile/"))),
+      parseWith(
+        meSchema,
+        payloadOf(await api.post("user/v1/candidate_profile/"))
+      ),
     staleTime: 5 * 60_000,
   })

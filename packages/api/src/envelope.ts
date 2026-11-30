@@ -22,15 +22,22 @@ function open(json: unknown) {
   return parsed.data
 }
 
+/** Reads a response with `schema`; data that doesn't fit is a ResponseShapeError, not a ZodError. */
+export function parseWith<T extends z.ZodType>(
+  schema: T,
+  json: unknown
+): z.output<T> {
+  const parsed = schema.safeParse(json)
+  if (!parsed.success)
+    throw new ResponseShapeError(
+      `Unexpected response data: ${z.prettifyError(parsed.error)}`,
+      { cause: parsed.error }
+    )
+  return parsed.data
+}
+
 export function unwrap<T extends z.ZodType>(schema: T) {
-  return (json: unknown): z.output<T> => {
-    const parsed = schema.safeParse(open(json).data)
-    if (!parsed.success)
-      throw new ResponseShapeError("Unexpected response data", {
-        cause: parsed.error,
-      })
-    return parsed.data
-  }
+  return (json: unknown): z.output<T> => parseWith(schema, open(json).data)
 }
 
 /**

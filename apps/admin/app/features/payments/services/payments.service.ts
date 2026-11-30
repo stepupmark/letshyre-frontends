@@ -1,3 +1,5 @@
+import { parseWith } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -11,7 +13,7 @@ export const paymentsService = {
     const data = await api.get("payment/v1/payments/dashboard/cards/", {
       signal,
     })
-    return paymentSummaryResponseSchema.parse(data).data
+    return parseWith(paymentSummaryResponseSchema, data).data
   },
 
   async list(filters: PaymentFilters, signal?: AbortSignal) {
@@ -19,6 +21,6 @@ export const paymentsService = {
       query: { ...filters },
       signal,
     })
-    return paymentsResponseSchema.parse(data).data
+    return parseWith(paymentsResponseSchema, data).data
   },
 }

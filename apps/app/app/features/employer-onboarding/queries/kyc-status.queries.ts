@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -9,7 +9,8 @@ export const kycStatusQuery = () =>
   queryOptions({
     queryKey: ["employer", "kyc-status"],
     queryFn: async () =>
-      kycStatusSchema.parse(
+      parseWith(
+        kycStatusSchema,
         payloadOf(await api.get("user/v1/employer_profile/"))
       ),
   })

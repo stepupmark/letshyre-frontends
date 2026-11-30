@@ -1,4 +1,4 @@
-import { payloadOf, xhrUpload } from "@workspace/api"
+import { parseWith, payloadOf, xhrUpload } from "@workspace/api"
 import { z } from "zod"
 
 import { api } from "@/lib/api"
@@ -16,9 +16,10 @@ export async function uploadResume(
       signal,
     })
   )
-  const id = z
-    .looseObject({ job_id: z.union([z.string(), z.number()]) })
-    .parse(body).job_id
+  const id = parseWith(
+    z.looseObject({ job_id: z.union([z.string(), z.number()]) }),
+    body
+  ).job_id
   return String(id)
 }
 

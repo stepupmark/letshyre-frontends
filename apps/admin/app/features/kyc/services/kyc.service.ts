@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 import type { KycStatus } from "@/lib/company-kyc"
@@ -17,12 +17,12 @@ export const kycService = {
       query: { page, kyc_status: status },
       signal,
     })
-    return kycListResponseSchema.parse(data).data
+    return parseWith(kycListResponseSchema, data).data
   },
 
   async detail(id: string, signal?: AbortSignal) {
     const data = await api.get(detailUrl(id), { signal })
-    return kycDetailResponseSchema.parse(data).data
+    return parseWith(kycDetailResponseSchema, data).data
   },
 
   async review(

@@ -1,4 +1,4 @@
-import { apiPath, payloadOf } from "@workspace/api"
+import { apiPath, parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -38,7 +38,7 @@ export const sharedScorecardQuery = (id: string) =>
           auth: false,
         })
       )
-      const report = scorecardSchema.parse(body)
+      const report = parseWith(scorecardSchema, body)
       remember(id, body)
       return report
     },

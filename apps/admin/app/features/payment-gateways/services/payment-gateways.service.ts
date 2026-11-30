@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -26,7 +26,7 @@ function toPayload(values: GatewayFormValues) {
 export const paymentGatewaysService = {
   async list(signal?: AbortSignal) {
     const data = await api.get(LIST_URL, { signal })
-    return gatewaysResponseSchema.parse(data).data
+    return parseWith(gatewaysResponseSchema, data).data
   },
 
   async create(values: GatewayFormValues) {

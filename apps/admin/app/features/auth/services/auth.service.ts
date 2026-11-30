@@ -1,4 +1,4 @@
-import { HttpError } from "@workspace/api"
+import { HttpError, parseWith } from "@workspace/api"
 import { login, logout, ROLES } from "@workspace/auth"
 
 import { api } from "@/lib/api"
@@ -29,7 +29,7 @@ export const authService = {
 
   async getProfile(signal?: AbortSignal) {
     const data = await api.get("user/v1/admin/profile/", { signal })
-    return envelope(adminProfileSchema).parse(data).data
+    return parseWith(envelope(adminProfileSchema), data).data
   },
 
   async changePassword(currentPassword: string, newPassword: string) {
@@ -47,7 +47,7 @@ export const authService = {
     )
     return {
       email,
-      otpSessionKey: sendOtpResultSchema.parse(data).otp_session_key,
+      otpSessionKey: parseWith(sendOtpResultSchema, data).otp_session_key,
     }
   },
 
@@ -62,7 +62,7 @@ export const authService = {
       },
       { auth: false }
     )
-    assertOk(statusResultSchema.parse(data), "Invalid code")
+    assertOk(parseWith(statusResultSchema, data), "Invalid code")
   },
 
   async resetPassword(session: OtpSession, password: string) {
@@ -76,6 +76,6 @@ export const authService = {
       },
       { auth: false }
     )
-    assertOk(statusResultSchema.parse(data), "Couldn't reset the password")
+    assertOk(parseWith(statusResultSchema, data), "Couldn't reset the password")
   },
 }

@@ -1,4 +1,4 @@
-import { apiPath, payloadOf, xhrUpload } from "@workspace/api"
+import { apiPath, parseWith, payloadOf, xhrUpload } from "@workspace/api"
 import { z } from "zod"
 
 import { api } from "@/lib/api"
@@ -19,12 +19,12 @@ export const deleteJob = (jobId: string) =>
   api.delete(apiPath`user/v1/employer_job_detail/${jobId}/`)
 
 export const createJob = async (form: FormData) =>
-  z
-    .looseObject({ id: id.nullish() })
-    .catch({ id: null })
-    .parse(payloadOf(await xhrUpload(api, "user/v1/employer_jobs/", form)))
+  parseWith(
+    z.looseObject({ id: id.nullish() }).catch({ id: null }),
+    payloadOf(await xhrUpload(api, "user/v1/employer_jobs/", form))
+  )
 
-// AI parsing can take longer than the fetch timeout; uploads have none
+// AI parsing can take longer than the fetch timeout; uploads wait up to two minutes for an answer
 export async function parseJd(
   file: File,
   title: string,
@@ -36,7 +36,8 @@ export async function parseJd(
   const body = payloadOf(
     await xhrUpload(api, "user/v1/employer_job_jd_ai/parse/", form, options)
   ) as { parse_response?: { flat?: unknown }; parsed_fields?: unknown } | null
-  return parsedJdSchema.parse(
+  return parseWith(
+    parsedJdSchema,
     body?.parse_response?.flat ?? body?.parsed_fields ?? {}
   )
 }

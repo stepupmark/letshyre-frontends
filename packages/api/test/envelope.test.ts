@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { z } from "zod"
 
-import { payloadOf, unwrap } from "../src/envelope.ts"
+import { parseWith, payloadOf, unwrap } from "../src/envelope.ts"
 import { HttpError, ResponseShapeError } from "../src/errors.ts"
 
 const read = unwrap(z.object({ n: z.number() }))
@@ -23,6 +23,17 @@ describe("unwrap", () => {
     expect(() => read({ success: true, data: { n: "1" } })).toThrow(
       ResponseShapeError
     )
+  })
+})
+
+describe("parseWith", () => {
+  it("reports data that doesn't fit as a ResponseShapeError naming the field", () => {
+    const schema = z.object({ credits: z.number() })
+    expect(parseWith(schema, { credits: 3 })).toEqual({ credits: 3 })
+    expect(() => parseWith(schema, { credits: "3" })).toThrow(
+      ResponseShapeError
+    )
+    expect(() => parseWith(schema, { credits: "3" })).toThrow(/credits/)
   })
 })
 

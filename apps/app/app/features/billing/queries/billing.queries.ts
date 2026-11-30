@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -10,7 +10,8 @@ export const quoteQuery = ({ planId, credits, coupon }: OrderRequest) =>
   queryOptions({
     queryKey: ["billing", "quote", planId, credits, coupon ?? null],
     queryFn: async ({ signal }) =>
-      quoteSchema.parse(
+      parseWith(
+        quoteSchema,
         payloadOf(
           await api.get("payment/v1/employer/calculate-token-cost/", {
             query: { tokens: credits, plan_id: planId, coupon_code: coupon },
@@ -25,7 +26,8 @@ export const invoicesQuery = (page: number) =>
   queryOptions({
     queryKey: ["billing", "invoices", page],
     queryFn: async () =>
-      invoicesPageSchema.parse(
+      parseWith(
+        invoicesPageSchema,
         payloadOf(
           await api.get("payment/v1/credit_purchase_history/", {
             query: { page, is_paid: true },

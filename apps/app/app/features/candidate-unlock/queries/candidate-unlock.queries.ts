@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import {
@@ -17,12 +17,16 @@ export const interviewsQuery = (candidateId: string) =>
   queryOptions({
     queryKey: ["employer", "candidate-interviews", candidateId],
     queryFn: async () =>
-      interviewsSchema.parse(payloadOf(await getInterviews(candidateId)) ?? []),
+      parseWith(
+        interviewsSchema,
+        payloadOf(await getInterviews(candidateId)) ?? []
+      ),
   })
 
 export const unlockedQuery = (params: UnlockedParams) =>
   queryOptions({
     queryKey: [...UNLOCKED_KEY, params],
-    queryFn: async () => unlockedPageSchema.parse(await getUnlocked(params)),
+    queryFn: async () =>
+      parseWith(unlockedPageSchema, await getUnlocked(params)),
     staleTime: 30_000,
   })

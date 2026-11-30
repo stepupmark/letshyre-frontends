@@ -1,3 +1,4 @@
+import { parseWith } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -10,6 +11,6 @@ export const membersQuery = () =>
   queryOptions({
     queryKey: TEAM_KEY,
     queryFn: async () =>
-      membersSchema.parse(await api.get("user/v1/employer_team_members/"))
+      parseWith(membersSchema, await api.get("user/v1/employer_team_members/"))
         .results,
   })

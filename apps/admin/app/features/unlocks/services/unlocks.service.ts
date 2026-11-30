@@ -1,3 +1,5 @@
+import { parseWith } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -11,7 +13,7 @@ export const unlocksService = {
     const data = await api.get("user/v1/admin/unlocked_profiles/cards/", {
       signal,
     })
-    return unlocksOverviewResponseSchema.parse(data).data
+    return parseWith(unlocksOverviewResponseSchema, data).data
   },
 
   async list(filters: UnlockedProfilesFilters, signal?: AbortSignal) {
@@ -19,6 +21,6 @@ export const unlocksService = {
       query: { ...filters },
       signal,
     })
-    return unlockedProfilesResponseSchema.parse(data).data
+    return parseWith(unlockedProfilesResponseSchema, data).data
   },
 }

@@ -1,3 +1,4 @@
+import { parseWith } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -8,7 +9,8 @@ export const sharedLinksQuery = (page: number) =>
   queryOptions({
     queryKey: ["employer", "shared-links", page],
     queryFn: async () =>
-      sharedLinksPageSchema.parse(
+      parseWith(
+        sharedLinksPageSchema,
         await api.get("user/v1/employer_shared_links/", { query: { page } })
       ),
     staleTime: 30_000,

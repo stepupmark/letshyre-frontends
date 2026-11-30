@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -19,19 +19,19 @@ export const candidatesService = {
       query: { ...filters },
       signal,
     })
-    return candidatesResponseSchema.parse(data).data
+    return parseWith(candidatesResponseSchema, data).data
   },
 
   async profile(id: string, signal?: AbortSignal) {
     const data = await api.get(profileUrl(id), { signal })
-    return candidateProfileResponseSchema.parse(data).data
+    return parseWith(candidateProfileResponseSchema, data).data
   },
 
   async summary(signal?: AbortSignal) {
     const data = await api.get("user/v1/admin/candidate/dashboard/cards/", {
       signal,
     })
-    return candidateSummaryResponseSchema.parse(data).data
+    return parseWith(candidateSummaryResponseSchema, data).data
   },
 
   async decide(id: string, decision: CandidateDecision) {

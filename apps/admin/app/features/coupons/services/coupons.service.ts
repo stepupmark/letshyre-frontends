@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -15,7 +15,7 @@ export const couponsService = {
       query: { page },
       signal,
     })
-    return couponsResponseSchema.parse(data).data
+    return parseWith(couponsResponseSchema, data).data
   },
 
   async create(payload: CouponPayload) {

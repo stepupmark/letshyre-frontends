@@ -1,3 +1,4 @@
+import { parseWith } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 import { z } from "zod"
 
@@ -19,6 +20,6 @@ export const industriesQuery = () =>
   queryOptions({
     queryKey: ["industries"],
     queryFn: async () =>
-      industriesSchema.parse(await api.get("user/v1/industries/list/")),
+      parseWith(industriesSchema, await api.get("user/v1/industries/list/")),
     staleTime: Infinity,
   })

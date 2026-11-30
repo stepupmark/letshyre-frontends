@@ -1,3 +1,5 @@
+import { parseWith } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import { emailLogsSchema, smsLogsSchema } from "../schemas/logs.schema"
@@ -8,7 +10,7 @@ export const logsService = {
       query: { page },
       signal,
     })
-    return emailLogsSchema.parse(data)
+    return parseWith(emailLogsSchema, data)
   },
 
   async sms(page: number, signal?: AbortSignal) {
@@ -16,6 +18,6 @@ export const logsService = {
       query: { page },
       signal,
     })
-    return smsLogsSchema.parse(data)
+    return parseWith(smsLogsSchema, data)
   },
 }

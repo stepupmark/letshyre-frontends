@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { keepPreviousData, queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -17,7 +17,8 @@ export const findJobsQuery = (search: JobSearch) =>
   queryOptions({
     queryKey: [...candidateJobsKeys.find, search],
     queryFn: async (): Promise<JobsPage> => {
-      const data = jobsPageSchema.parse(
+      const data = parseWith(
+        jobsPageSchema,
         payloadOf(
           await api.get("user/v1/candidate_find_jobs/", {
             query: toApiQuery(search),
@@ -35,7 +36,8 @@ export const findJobsQuery = (search: JobSearch) =>
   })
 
 const applicationsPage = async (stage: Stage, page: number, limit: number) =>
-  jobsPageSchema.parse(
+  parseWith(
+    jobsPageSchema,
     payloadOf(
       await api.get("user/v1/candidate_jobs/", {
         query: { application_status: stage, page, limit },

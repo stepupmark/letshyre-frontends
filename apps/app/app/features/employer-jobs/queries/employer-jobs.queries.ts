@@ -1,4 +1,4 @@
-import { apiPath, payloadOf } from "@workspace/api"
+import { apiPath, parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -15,7 +15,8 @@ interface PageParams {
 async function fetchJobsPage(params: PageParams) {
   const search: Record<string, string> = { page: String(params.page) }
   if (params.tab !== "all") search.status = capitalised(params.tab)
-  return jobsPageSchema.parse(
+  return parseWith(
+    jobsPageSchema,
     payloadOf(await api.get("user/v1/employer_jobs/", { query: search }))
   )
 }
@@ -31,7 +32,8 @@ export const jobQuery = (jobId: string) =>
   queryOptions({
     queryKey: ["employer", "jobs", "detail", jobId],
     queryFn: async () =>
-      jobSchema.parse(
+      parseWith(
+        jobSchema,
         payloadOf(await api.get(apiPath`user/v1/employer_job_detail/${jobId}/`))
       ),
     staleTime: 30_000,

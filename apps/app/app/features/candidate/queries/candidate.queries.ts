@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query"
-import { apiPath, HttpError, payloadOf } from "@workspace/api"
+import { apiPath, HttpError, parseWith, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -15,7 +15,8 @@ export const unlockedProfileQuery = (id: string) =>
   queryOptions({
     queryKey: ["employer", "unlocked", "profile", id],
     queryFn: async () =>
-      profileSchema.parse(
+      parseWith(
+        profileSchema,
         payloadOf(
           await api.get(apiPath`user/v1/employer_unlock_candidate/${id}/`)
         )
@@ -27,7 +28,8 @@ export const unlockedScorecardQuery = (id: string) =>
   queryOptions({
     queryKey: ["employer", "unlocked", "scorecard", id],
     queryFn: async () =>
-      scorecardSchema.parse(
+      parseWith(
+        scorecardSchema,
         payloadOf(
           await api.get(
             apiPath`user/v1/employer_unlock_candidate/${id}/scorecard/`
@@ -41,7 +43,8 @@ export const ownScorecardQuery = (id: string) =>
   queryOptions({
     queryKey: ["candidate", "scorecard", id],
     queryFn: async () =>
-      scorecardSchema.parse(
+      parseWith(
+        scorecardSchema,
         payloadOf(await api.get(apiPath`user/v1/candidate_scorecard/${id}/`))
       ),
     staleTime: 60_000,
@@ -54,7 +57,8 @@ export const ownScorecardsQuery = () =>
     queryFn: async () => {
       try {
         return newestFirst(
-          scorecardListSchema.parse(
+          parseWith(
+            scorecardListSchema,
             payloadOf(await api.get("user/v1/candidate_scorecard/"))
           )
         )
@@ -73,7 +77,8 @@ export const ownProfileQuery = () =>
   queryOptions({
     queryKey: OWN_PROFILE,
     queryFn: async () =>
-      ownProfileSchema.parse(
+      parseWith(
+        ownProfileSchema,
         payloadOf(await api.post("user/v1/candidate_profile/"))
       ),
     staleTime: 60_000,

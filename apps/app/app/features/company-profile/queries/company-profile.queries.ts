@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -9,7 +9,8 @@ export const companyQuery = () =>
   queryOptions({
     queryKey: ["employer", "company"],
     queryFn: async () =>
-      companySchema.parse(
+      parseWith(
+        companySchema,
         payloadOf(await api.get("user/v1/employer_profile/"))
       ),
     // logo and document links are signed for an hour

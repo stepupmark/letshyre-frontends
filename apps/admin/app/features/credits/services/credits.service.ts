@@ -1,4 +1,4 @@
-import { apiPath } from "@workspace/api"
+import { apiPath, parseWith } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -9,7 +9,7 @@ export const creditsService = {
     const data = await api.get("finances/v1/credits_managment/", {
       signal,
     })
-    return creditResponseSchema.parse(data).data
+    return parseWith(creditResponseSchema, data).data
   },
 
   async updatePrice(id: string, price: string) {
@@ -17,6 +17,6 @@ export const creditsService = {
       apiPath`finances/v1/credits_managment_detail/${id}/`,
       { credit_value: price }
     )
-    return creditResponseSchema.parse(data).data
+    return parseWith(creditResponseSchema, data).data
   },
 }

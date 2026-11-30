@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query"
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { z } from "zod"
 
 import { api } from "./api"
@@ -13,7 +13,8 @@ export const creditsQuery = () =>
   queryOptions({
     queryKey: ["employer", "credits"],
     queryFn: async () =>
-      creditsSchema.parse(
+      parseWith(
+        creditsSchema,
         payloadOf(await api.get("payment/v1/employer_credits/"))
       ),
     staleTime: 30_000,

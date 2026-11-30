@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -9,7 +9,8 @@ export const cardsQuery = () =>
   queryOptions({
     queryKey: ["employer", "dashboard-cards"],
     queryFn: async () =>
-      cardsSchema.parse(
+      parseWith(
+        cardsSchema,
         payloadOf(await api.get("user/v1/employer_dashboard_cards/"))
       ),
     staleTime: 30_000,

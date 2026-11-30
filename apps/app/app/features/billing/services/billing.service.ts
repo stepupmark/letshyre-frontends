@@ -1,4 +1,4 @@
-import { acknowledge, payloadOf } from "@workspace/api"
+import { acknowledge, parseWith, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -7,7 +7,8 @@ import { orderSchema } from "../schemas/billing.schema"
 import type { OrderRequest, RazorpayProof } from "../types"
 
 export const createOrder = async ({ planId, credits, coupon }: OrderRequest) =>
-  orderSchema.parse(
+  parseWith(
+    orderSchema,
     payloadOf(
       await api.post("payment/v1/create_razorpay_order/", {
         tokens: credits,
