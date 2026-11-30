@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -32,7 +32,7 @@ export const jobQuery = (jobId: string) =>
     queryKey: ["employer", "jobs", "detail", jobId],
     queryFn: async () =>
       jobSchema.parse(
-        payloadOf(await api.get(`user/v1/employer_job_detail/${jobId}/`))
+        payloadOf(await api.get(apiPath`user/v1/employer_job_detail/${jobId}/`))
       ),
     staleTime: 30_000,
   })

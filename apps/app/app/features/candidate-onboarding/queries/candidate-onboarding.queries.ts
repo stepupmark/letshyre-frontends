@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -15,7 +15,9 @@ export const resumeStatusQuery = (jobId: string) =>
     queryKey: ["candidate", "resume-ai", jobId],
     queryFn: async () => {
       const status = statusSchema.parse(
-        payloadOf(await api.get(`user/v1/candidate_resume_ai/status/${jobId}/`))
+        payloadOf(
+          await api.get(apiPath`user/v1/candidate_resume_ai/status/${jobId}/`)
+        )
       )
       const roles =
         status.suggested_roles?.suggested_roles ??
@@ -42,7 +44,9 @@ export const reviewQuery = (jobId: string) =>
     queryKey: ["candidate", "resume-review", jobId],
     queryFn: async () => {
       const body = payloadOf(
-        await api.get(`user/v1/candidate_resume_ai/review_data/${jobId}/`)
+        await api.get(
+          apiPath`user/v1/candidate_resume_ai/review_data/${jobId}/`
+        )
       )
       return reviewSchema.parse(payloadOf(body) ?? {})
     },

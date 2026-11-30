@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -18,10 +20,9 @@ export const jobsService = {
   },
 
   async detail(id: string, signal?: AbortSignal) {
-    const data = await api.get(
-      `user/v1/admin/job-detail/${encodeURIComponent(id)}`,
-      { signal }
-    )
+    const data = await api.get(apiPath`user/v1/admin/job-detail/${id}`, {
+      signal,
+    })
     return jobDetailResponseSchema.parse(data).data
   },
 

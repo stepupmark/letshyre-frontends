@@ -2,6 +2,7 @@ import { z } from "zod"
 
 import { unwrap } from "../envelope.ts"
 import type { HttpClient } from "../http.ts"
+import { apiPath } from "../path.ts"
 
 export type DesktopOs = "windows" | "mac"
 
@@ -40,7 +41,7 @@ export async function getLatestRelease(
 /** The installer is served straight from the API, so the browser downloads it with a plain link. */
 export function desktopDownloadUrl(baseUrl: string, os: DesktopOs): string {
   return new URL(
-    `commonapp/v1/desktop_app/${os}/download/`,
+    apiPath`commonapp/v1/desktop_app/${os}/download/`,
     baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
   ).href
 }

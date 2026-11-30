@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -7,7 +9,7 @@ import {
 
 const LIST_URL = "finances/v1/payment_gateway_managment/"
 const detailUrl = (id: string) =>
-  `finances/v1/payment_gateway_managment_detail/${encodeURIComponent(id)}/`
+  apiPath`finances/v1/payment_gateway_managment_detail/${id}/`
 
 function toPayload(values: GatewayFormValues) {
   return {

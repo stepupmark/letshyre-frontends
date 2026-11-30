@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -16,7 +16,7 @@ export const unlockCandidate = async (
   )
 
 export const getInterviews = (candidateId: string) =>
-  api.get(`user/v1/employer_candidate_interviews/${candidateId}/`)
+  api.get(apiPath`user/v1/employer_candidate_interviews/${candidateId}/`)
 
 export const getUnlocked = ({ page, limit, filters }: UnlockedParams) =>
   api.get("user/v1/employer_unlock_candidate/", {

@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -34,7 +34,9 @@ export const sharedScorecardQuery = (id: string) =>
     queryKey: ["shared-scorecard", id],
     queryFn: async () => {
       const body = payloadOf(
-        await api.get(`user/v1/public/shared-candidate/${id}`, { auth: false })
+        await api.get(apiPath`user/v1/public/shared-candidate/${id}`, {
+          auth: false,
+        })
       )
       const report = scorecardSchema.parse(body)
       remember(id, body)

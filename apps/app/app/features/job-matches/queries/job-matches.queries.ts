@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
@@ -15,7 +15,7 @@ export const matchesQuery = (jobId: string, appliedOnly: boolean) =>
     queryFn: async () => {
       const data = matchesSchema.parse(
         payloadOf(
-          await api.get(`user/v1/employer_job_ai/matching/${jobId}/`, {
+          await api.get(apiPath`user/v1/employer_job_ai/matching/${jobId}/`, {
             query: { applied_only: appliedOnly, engine: "v2" },
           })
         )

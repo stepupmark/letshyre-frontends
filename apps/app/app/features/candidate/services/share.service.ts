@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -8,12 +8,15 @@ import { shareLinkSchema } from "../schemas/share.schema"
 export const createShareLink = async (unlockId: string, values: ShareValues) =>
   shareLinkSchema.parse(
     payloadOf(
-      await api.post(`user/v1/employer_unlock_candidate/${unlockId}/share/`, {
-        job_id: values.job_id,
-        expires_in_days: Number(values.expires_in_days),
-        max_views: Number(values.max_views),
-        match_engine: "v1",
-      })
+      await api.post(
+        apiPath`user/v1/employer_unlock_candidate/${unlockId}/share/`,
+        {
+          job_id: values.job_id,
+          expires_in_days: Number(values.expires_in_days),
+          max_views: Number(values.max_views),
+          match_engine: "v1",
+        }
+      )
     )
   )
 
@@ -24,7 +27,10 @@ export const updateSharedLink = async (
     max_views: number
     extend_expiry_days: number
   }>
-) => payloadOf(await api.patch(`user/v1/employer_shared_links/${id}/`, body))
+) =>
+  payloadOf(
+    await api.patch(apiPath`user/v1/employer_shared_links/${id}/`, body)
+  )
 
 export const deleteSharedLink = async (id: string) =>
-  payloadOf(await api.delete(`user/v1/employer_shared_links/${id}/`))
+  payloadOf(await api.delete(apiPath`user/v1/employer_shared_links/${id}/`))

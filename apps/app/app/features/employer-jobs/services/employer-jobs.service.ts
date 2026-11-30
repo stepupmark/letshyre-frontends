@@ -1,4 +1,4 @@
-import { payloadOf, xhrUpload } from "@workspace/api"
+import { apiPath, payloadOf, xhrUpload } from "@workspace/api"
 import { z } from "zod"
 
 import { api } from "@/lib/api"
@@ -8,15 +8,15 @@ import { id, parsedJdSchema } from "../schemas/employer-jobs.schema"
 import type { JobStatus } from "../types"
 
 export const setJobStatus = (jobId: string, status: JobStatus) =>
-  api.patch(`user/v1/employer_job_detail/${jobId}/`, {
+  api.patch(apiPath`user/v1/employer_job_detail/${jobId}/`, {
     status: capitalised(status),
   })
 
 export const updateJob = (jobId: string, payload: Record<string, unknown>) =>
-  api.patch(`user/v1/employer_job_detail/${jobId}/`, payload)
+  api.patch(apiPath`user/v1/employer_job_detail/${jobId}/`, payload)
 
 export const deleteJob = (jobId: string) =>
-  api.delete(`user/v1/employer_job_detail/${jobId}/`)
+  api.delete(apiPath`user/v1/employer_job_detail/${jobId}/`)
 
 export const createJob = async (form: FormData) =>
   z

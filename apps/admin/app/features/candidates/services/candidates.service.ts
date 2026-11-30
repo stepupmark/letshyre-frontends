@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -9,7 +11,7 @@ import {
 } from "../schemas/candidates.schema"
 
 const profileUrl = (id: string) =>
-  `user/v1/admin/candidate_profile/${encodeURIComponent(id)}/`
+  apiPath`user/v1/admin/candidate_profile/${id}/`
 
 export const candidatesService = {
   async list(filters: CandidateFilters, signal?: AbortSignal) {

@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { apiPath, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -17,7 +17,10 @@ export const addMember = async (values: MemberValues) =>
 export const updateMember = async (
   id: string,
   data: Partial<{ full_name: string; email: string; status: "Active" | "Hold" }>
-) => payloadOf(await api.patch(`user/v1/employer_team_members/${id}/`, data))
+) =>
+  payloadOf(
+    await api.patch(apiPath`user/v1/employer_team_members/${id}/`, data)
+  )
 
 export const removeMember = async (id: string) =>
-  payloadOf(await api.delete(`user/v1/employer_team_members/${id}/`))
+  payloadOf(await api.delete(apiPath`user/v1/employer_team_members/${id}/`))

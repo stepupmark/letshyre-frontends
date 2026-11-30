@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import { creditResponseSchema } from "../schemas/credits.schema"
@@ -12,7 +14,7 @@ export const creditsService = {
 
   async updatePrice(id: string, price: string) {
     const data = await api.put(
-      `finances/v1/credits_managment_detail/${encodeURIComponent(id)}/`,
+      apiPath`finances/v1/credits_managment_detail/${id}/`,
       { credit_value: price }
     )
     return creditResponseSchema.parse(data).data

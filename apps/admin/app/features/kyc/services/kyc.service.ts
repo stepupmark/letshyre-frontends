@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 import type { KycStatus } from "@/lib/company-kyc"
 
@@ -7,7 +9,7 @@ import {
 } from "../schemas/kyc.schema"
 
 const detailUrl = (id: string) =>
-  `user/v1/admin_kyc_management_detail/${encodeURIComponent(id)}/`
+  apiPath`user/v1/admin_kyc_management_detail/${id}/`
 
 export const kycService = {
   async list(page: number, status: KycStatus, signal?: AbortSignal) {

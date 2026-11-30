@@ -1,3 +1,5 @@
+import { apiPath } from "@workspace/api"
+
 import { api } from "@/lib/api"
 
 import {
@@ -5,8 +7,7 @@ import {
   type CouponPayload,
 } from "../schemas/coupons.schema"
 
-const detailUrl = (id: string) =>
-  `user/v1/admin/coupon/detail/${encodeURIComponent(id)}/`
+const detailUrl = (id: string) => apiPath`user/v1/admin/coupon/detail/${id}/`
 
 export const couponsService = {
   async list(page: number, signal?: AbortSignal) {

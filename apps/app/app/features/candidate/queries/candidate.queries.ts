@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query"
-import { HttpError, payloadOf } from "@workspace/api"
+import { apiPath, HttpError, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -16,7 +16,9 @@ export const unlockedProfileQuery = (id: string) =>
     queryKey: ["employer", "unlocked", "profile", id],
     queryFn: async () =>
       profileSchema.parse(
-        payloadOf(await api.get(`user/v1/employer_unlock_candidate/${id}/`))
+        payloadOf(
+          await api.get(apiPath`user/v1/employer_unlock_candidate/${id}/`)
+        )
       ),
     staleTime: 5 * 60_000,
   })
@@ -27,7 +29,9 @@ export const unlockedScorecardQuery = (id: string) =>
     queryFn: async () =>
       scorecardSchema.parse(
         payloadOf(
-          await api.get(`user/v1/employer_unlock_candidate/${id}/scorecard/`)
+          await api.get(
+            apiPath`user/v1/employer_unlock_candidate/${id}/scorecard/`
+          )
         )
       ),
     staleTime: 5 * 60_000,
@@ -38,7 +42,7 @@ export const ownScorecardQuery = (id: string) =>
     queryKey: ["candidate", "scorecard", id],
     queryFn: async () =>
       scorecardSchema.parse(
-        payloadOf(await api.get(`user/v1/candidate_scorecard/${id}/`))
+        payloadOf(await api.get(apiPath`user/v1/candidate_scorecard/${id}/`))
       ),
     staleTime: 60_000,
   })
