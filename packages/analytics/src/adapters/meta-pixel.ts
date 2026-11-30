@@ -69,6 +69,11 @@ export function loadMetaPixel(id: string) {
   fbq("init", id)
 }
 
+/** A pixel loaded earlier in this page keeps running until told; no-op when it never loaded. */
+export function metaConsent(granted: boolean) {
+  window.fbq?.("consent", granted ? "grant" : "revoke")
+}
+
 export function metaPageView() {
   window.fbq?.("track", "PageView")
 }

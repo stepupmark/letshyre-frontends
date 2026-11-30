@@ -114,13 +114,23 @@ describe("gate", () => {
     expect(pixelScript()).not.toBeNull()
   })
 
-  it("stops tracking once consent is withdrawn", () => {
+  it("stops tracking and tells the loaded pixel once consent is withdrawn", () => {
     setConsent(true)
     pageView()
-    const queued = window.fbq?.queue.length
+    const queued = window.fbq?.queue.length ?? 0
     setConsent(false)
     pageView()
-    expect(window.fbq?.queue.length).toBe(queued)
+    expect(window.fbq?.queue.slice(queued)).toEqual([["consent", "revoke"]])
+
+    setConsent(true)
+    expect(window.fbq?.queue.at(-1)).toEqual(["consent", "grant"])
+  })
+
+  it("revokes when the choice is forgotten too", () => {
+    setConsent(true)
+    pageView()
+    clearConsent()
+    expect(window.fbq?.queue.at(-1)).toEqual(["consent", "revoke"])
   })
 })
 

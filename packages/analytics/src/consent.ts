@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react"
 
+import { metaConsent } from "./adapters/meta-pixel.ts"
 import { getConfig } from "./config.ts"
 
 export const CONSENT_COOKIE = "lh_consent"
@@ -64,6 +65,7 @@ export function setConsent(analytics: boolean) {
     .join("; ")
 
   if (!analytics) removeTrackingCookies(cookieDomain)
+  metaConsent(analytics)
   for (const listener of listeners) listener()
 }
 
@@ -79,6 +81,7 @@ export function clearConsent() {
     .filter(Boolean)
     .join("; ")
   removeTrackingCookies(cookieDomain)
+  metaConsent(false)
   for (const listener of listeners) listener()
 }
 
