@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url"
 import { test as base, expect, type Page, type Route } from "@playwright/test"
 import { loadEnv } from "vite"
 
-const API = new URL(
+export const API = new URL(
   loadEnv("production", fileURLToPath(new URL("..", import.meta.url)), "VITE_")
     .VITE_API_BASE_URL ?? "https://api.letshyre.ai"
 ).origin
@@ -42,13 +42,21 @@ export const reply = (route: Route, json: unknown, status = 200) =>
   route.fulfill({ status, json, headers: CORS })
 
 type Handler = ((route: Route) => Promise<void>) | Record<string, unknown>
-type Handlers = Record<string, Handler>
+export type Handlers = Record<string, Handler>
+
+const NOTHING = {
+  success: true,
+  data: { count: 0, total_pages: 1, current_page: 1, results: [] },
+}
 
 const DEFAULTS: Handlers = {
   "GET /user/v1/admin/profile/": {
     success: true,
     data: { id: ADMIN.id, name: "Asha Rao", email: ADMIN.email },
   },
+  // the sidebar's pending counts load on every page
+  "GET /user/v1/admin_kyc_management/": NOTHING,
+  "GET /user/v1/admin/jobs/": NOTHING,
 }
 
 /** The browser never reaches the real API; unknown calls fail the test. */
