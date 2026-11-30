@@ -41,17 +41,9 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
   as "keep"; then drop the field from `payment-gateways.schema.ts:21` and offer "Replace secret".
 - **Medium: PDFs load in an unsandboxed iframe.** Ask the backend to serve uploads with the right
   `Content-Type`, `nosniff` and `Content-Disposition`. `components/document-preview.tsx:24`
-- **Responsive.** The candidates toolbar takes 4–5 rows at 375px; 7-column tables scroll the name
-  column away at 768–1280px; charts are about 110px tall on a phone and their month links are
-  mouse-only; KYC review puts Approve below the document viewer on mobile; six revenue cards leave
-  an orphan row at `xl`.
-- **Design.** All headings use `text-brand-text`; walls of `StatCard`s with corner icons; "Active
-  today/week/month" link to the unfiltered list; no pending KYC or jobs on the dashboard; wordy nav
-  labels in `lib/navigation.ts`; a translucent, blurred header; `text-[13px]` and `text-[11px]`.
 - **Decide:** keep or delete the coming-soon routes `dashboard.ai-interview`, `dashboard.matching`
   and `dashboard.notifications`.
-- **Code.** The back button and skeletons are copied across detail pages; 30
-  `/** */` blocks to review against the comment rule; no e2e for KYC decisions or payment gateways.
+- **Code.** No e2e for payment gateways; add it once the secrets fix above changes the form.
 
 ## Marketing (`apps/marketing`)
 

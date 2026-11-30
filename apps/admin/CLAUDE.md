@@ -22,13 +22,20 @@ These differences are deliberate. Everything else, including import order, follo
 
 ## Rules
 
+- Admin supports 768px and wider. Narrower screens get `SmallScreenNotice` instead of the app, so
+  don't build phone layouts, card fallbacks or mobile sheets. Check 768, 1280 and 1536px.
+- Page headers: `PageHeader` on list pages, `DetailPage` on pages with a back link or a single
+  record (it also owns the loading and error states). Summary numbers go in a `KpiStrip`, list
+  filters in a `FilterBar`, and `DataTable` columns that can go below `lg` get `priority: "low"`.
 - Mutations set `meta.successMessage` and `meta.invalidates`; destructive actions go through
   `ConfirmDialog`.
 - Tables use `DataTable` with columns typed as `DataTableColumn<T>`.
 - User links go through `<ExternalLink>` / `safeUrl()` from `@workspace/api`; personal identifiers through
   `<SensitiveValue>`.
 - No new inline scripts: the CSP only allows the hashed ones in `index.html`.
-- E2E covers access, session, money and the CSP smoke. Every API call is mocked.
+- E2E covers access, session, money, KYC decisions and the CSP smoke, and `screens.spec.ts` opens
+  every route at 768px under axe in both themes. Every API call is mocked; `e2e/mocks.ts` holds a
+  full set, and a new route goes in its `ROUTES`.
 
 ## Budget
 

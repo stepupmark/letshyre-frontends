@@ -20,7 +20,6 @@ declare module "@tanstack/react-query" {
       successMessage?: string
       /** Fallback text for the error toast, or false to handle errors in the component. */
       errorMessage?: string | false
-      /** Query keys to invalidate once the mutation settles. */
       invalidates?: QueryKey[]
     }
   }
