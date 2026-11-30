@@ -105,10 +105,5 @@
     "lead": "Check your details before you submit.",
     "submit": "Submit for verification",
     "missing": "Not added"
-  },
-  "preview": {
-    "kyc": {
-      "caption": "Checked once by our team and kept private"
-    }
   }
 }

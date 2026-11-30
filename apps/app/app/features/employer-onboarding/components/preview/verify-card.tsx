@@ -92,9 +92,6 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
           <span className="h-2.5 w-28 rounded-full bg-muted-foreground/15" />
         )}
       </p>
-      <p className="text-xs text-muted-foreground">
-        {t("preview.kyc.caption")}
-      </p>
     </div>
   )
 }

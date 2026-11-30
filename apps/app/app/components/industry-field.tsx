@@ -71,9 +71,14 @@ export function IndustryField({
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent>
+        {/* opens below, so the empty box never looks as if the first option were chosen */}
+        <SelectContent alignItemWithTrigger={false} className="p-1.5">
           {items.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
+            <SelectItem
+              key={item.value}
+              value={item.value}
+              className="py-2.5 ps-3"
+            >
               {item.label}
             </SelectItem>
           ))}

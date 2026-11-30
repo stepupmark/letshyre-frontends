@@ -105,10 +105,5 @@
     "lead": "Confira seus dados antes de enviar.",
     "submit": "Enviar para verificação",
     "missing": "Não adicionado"
-  },
-  "preview": {
-    "kyc": {
-      "caption": "Verificado uma vez pela nossa equipe e mantido privado"
-    }
   }
 }
