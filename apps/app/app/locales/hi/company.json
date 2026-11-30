@@ -39,6 +39,13 @@
   "legal": {
     "title": "पंजीकरण",
     "note": "आपकी कंपनी के सत्यापन के समय ये जाँचे गए थे। बदलने के लिए हमसे संपर्क करें।",
+    "document": "व्यवसाय का प्रमाण",
+    "types": {
+      "gst": "GST प्रमाणपत्र",
+      "incorporation": "निगमन प्रमाणपत्र",
+      "udyam": "उद्यम रजिस्ट्रेशन नंबर"
+    },
+    "udyam": "उद्यम रजिस्ट्रेशन नंबर",
     "registration": "पंजीकरण संख्या",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} कॉपी करें"
   },
   "documents": {
-    "registration_certificate": "पंजीकरण प्रमाणपत्र",
+    "registration_certificate": "निगमन प्रमाणपत्र",
     "gst_certificate": "GST प्रमाणपत्र",
     "address_proof": "पते का प्रमाण",
     "bank_proof": "बैंक प्रमाण",

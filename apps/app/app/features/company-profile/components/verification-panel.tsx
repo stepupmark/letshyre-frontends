@@ -1,6 +1,8 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { BadgeCheck, CircleAlert, Clock } from "lucide-react"
 
+import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
+
 import { verificationOf, type Verification } from "../lib/company"
 import type { Company } from "../schemas/company-profile.schema"
 import { MaskedId } from "./masked-id"
@@ -13,11 +15,15 @@ export function VerificationPanel({ company }: { company: Company }) {
   const kyc = company.kyc ?? {}
   const state: Verification = verificationOf(kyc.kyc_status) ?? "pending"
   const Icon = ICON[state]
-  const ids = [
-    [t("legal.registration"), kyc.company_registration_number],
-    [t("legal.gst"), kyc.gst_number],
-    [t("legal.pan"), kyc.pan_number],
-  ] as const
+  const type = KYC_DOCUMENT_TYPES.find((id) => id === kyc.kyc_document_type)
+  const ids = (
+    [
+      [t("legal.udyam"), kyc.udyam_number],
+      [t("legal.registration"), kyc.company_registration_number],
+      [t("legal.gst"), kyc.gst_number],
+      [t("legal.pan"), kyc.pan_number],
+    ] as const
+  ).flatMap(([label, value]) => (value ? [{ label, value }] : []))
   return (
     <Panel
       title={t("legal.title")}
@@ -42,13 +48,18 @@ export function VerificationPanel({ company }: { company: Company }) {
       </p>
 
       <dl className="flex flex-col gap-4">
-        {ids.map(([label, value]) => (
-          <Fact key={label} label={label}>
-            {value ? (
-              <MaskedId label={label} value={value} />
+        {(type ?? !ids.length) && (
+          <Fact label={t("legal.document")}>
+            {type ? (
+              t(`legal.types.${type}`)
             ) : (
               <span className="text-muted-foreground">—</span>
             )}
+          </Fact>
+        )}
+        {ids.map(({ label, value }) => (
+          <Fact key={label} label={label}>
+            <MaskedId label={label} value={value} />
           </Fact>
         ))}
       </dl>

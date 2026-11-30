@@ -69,6 +69,8 @@ export const KYC = {
   company_description:
     "Freight forwarding and warehousing across western India.",
   company_industry: "Logistics & Supply Chain",
+  kyc_document_type: null,
+  udyam_number: null,
   company_registration_number: "U63030MH2019PTC123456",
   gst_number: "27AABCN1234F1Z5",
   pan_number: "AABCN1234F",
@@ -96,6 +98,13 @@ const KYCS = [
     company_industry: "Healthcare",
     official_email: "admin@saffronhealth.example.com",
     created_at: "2026-11-25T14:00:00Z",
+    kyc_document_type: "udyam",
+    udyam_number: "UDYAM-KA-03-0004521",
+    company_registration_number: null,
+    gst_number: null,
+    pan_number: null,
+    registration_certificate: null,
+    gst_certificate: null,
   },
 ]
 

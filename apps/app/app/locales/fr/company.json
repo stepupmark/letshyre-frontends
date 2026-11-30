@@ -41,6 +41,13 @@
   "legal": {
     "title": "Immatriculation",
     "note": "Ces informations ont été vérifiées lors de la validation de votre entreprise. Contactez-nous pour les modifier.",
+    "document": "Justificatif d'activité",
+    "types": {
+      "gst": "Certificat GST",
+      "incorporation": "Certificat de constitution",
+      "udyam": "Numéro d'enregistrement Udyam"
+    },
+    "udyam": "Numéro d'enregistrement Udyam",
     "registration": "Numéro d'immatriculation",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -49,7 +56,7 @@
     "copy": "Copier {{label}}"
   },
   "documents": {
-    "registration_certificate": "Certificat d'immatriculation",
+    "registration_certificate": "Certificat de constitution",
     "gst_certificate": "Certificat GST",
     "address_proof": "Justificatif d'adresse",
     "bank_proof": "Justificatif bancaire",

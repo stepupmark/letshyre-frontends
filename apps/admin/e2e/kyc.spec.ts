@@ -71,7 +71,7 @@ test("rejecting KYC at 768px needs remarks and shows them on the request", async
   await page.getByRole("tab", { name: "Documents" }).click()
   await expect(page).toHaveURL(/view=documents/)
   await expect(
-    page.getByRole("img", { name: "Registration certificate" })
+    page.getByRole("img", { name: "Certificate of incorporation" })
   ).toBeVisible()
 
   await page.getByRole("button", { name: "Reject" }).click()

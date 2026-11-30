@@ -39,6 +39,13 @@
   "legal": {
     "title": "ನೋಂದಣಿ",
     "note": "ನಿಮ್ಮ ಕಂಪನಿಯನ್ನು ಪರಿಶೀಲಿಸಿದಾಗ ಇವುಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಬದಲಾಯಿಸಲು ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+    "document": "ವ್ಯವಹಾರದ ಪುರಾವೆ",
+    "types": {
+      "gst": "GST ಪ್ರಮಾಣಪತ್ರ",
+      "incorporation": "ಸಂಸ್ಥಾಪನಾ ಪ್ರಮಾಣಪತ್ರ",
+      "udyam": "ಉದ್ಯಮ್ ನೋಂದಣಿ ಸಂಖ್ಯೆ"
+    },
+    "udyam": "ಉದ್ಯಮ್ ನೋಂದಣಿ ಸಂಖ್ಯೆ",
     "registration": "ನೋಂದಣಿ ಸಂಖ್ಯೆ",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} ನಕಲಿಸಿ"
   },
   "documents": {
-    "registration_certificate": "ನೋಂದಣಿ ಪ್ರಮಾಣಪತ್ರ",
+    "registration_certificate": "ಸಂಸ್ಥಾಪನಾ ಪ್ರಮಾಣಪತ್ರ",
     "gst_certificate": "GST ಪ್ರಮಾಣಪತ್ರ",
     "address_proof": "ವಿಳಾಸ ಪುರಾವೆ",
     "bank_proof": "ಬ್ಯಾಂಕ್ ಪುರಾವೆ",

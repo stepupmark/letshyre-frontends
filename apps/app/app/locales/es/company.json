@@ -41,6 +41,13 @@
   "legal": {
     "title": "Registro",
     "note": "Se comprobaron al verificar su empresa. Contáctenos para cambiarlos.",
+    "document": "Comprobante del negocio",
+    "types": {
+      "gst": "Certificado de GST",
+      "incorporation": "Certificado de constitución",
+      "udyam": "Número de registro Udyam"
+    },
+    "udyam": "Número de registro Udyam",
     "registration": "Número de registro",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -49,7 +56,7 @@
     "copy": "Copiar {{label}}"
   },
   "documents": {
-    "registration_certificate": "Certificado de registro",
+    "registration_certificate": "Certificado de constitución",
     "gst_certificate": "Certificado de GST",
     "address_proof": "Justificante de domicilio",
     "bank_proof": "Justificante bancario",

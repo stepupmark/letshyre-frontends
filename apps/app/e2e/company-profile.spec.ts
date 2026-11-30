@@ -33,7 +33,7 @@ test("an employer reviews their company and edits it, with a guard on leaving", 
   await page.getByRole("button", { name: "Show PAN" }).click()
   await expect(page.getByText("ABCDE1234F")).toBeVisible()
   await expect(
-    page.getByRole("link", { name: "Registration certificate" })
+    page.getByRole("link", { name: "Certificate of incorporation" })
   ).toBeVisible()
   await axe(page)
 
@@ -92,6 +92,44 @@ test("an empty field links straight to its input in the edit form", async ({
   await expect(page.getByText("No documents on file.")).toBeVisible()
   await page.getByRole("link", { name: "Add your LinkedIn page" }).click()
   await expect(page.getByLabel("LinkedIn page")).toBeFocused()
+})
+
+test("an employer who gave a Udyam number sees it as their proof of business", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    "GET /user/v1/employer_profile/": (route) =>
+      reply(route, {
+        data: {
+          user: "f6b4e989-32a1-47d3-ada8-5898587bc17b",
+          kyc: {
+            company_name: "Acme Labs",
+            kyc_status: "pending",
+            kyc_document_type: "udyam",
+            udyam_number: "UDYAM-KA-03-0004521",
+          },
+        },
+      }),
+  })
+  await signInAs("employer")
+  await page.goto("/employer/company")
+
+  const proof = page.getByRole("term").filter({ hasText: "Proof of business" })
+  await expect(proof).toBeVisible()
+  await expect(
+    page
+      .getByRole("definition")
+      .filter({ hasText: /^Udyam registration number$/ })
+  ).toBeVisible()
+  await expect(page.getByText("•••• 4521")).toBeVisible()
+  await page
+    .getByRole("button", { name: "Show Udyam registration number" })
+    .click()
+  await expect(page.getByText("UDYAM-KA-03-0004521")).toBeVisible()
+  // the older numbers aren't on file, so they aren't listed
+  await expect(page.getByText("GSTIN", { exact: true })).toBeHidden()
 })
 
 test("a failed save keeps the edits and says so", async ({

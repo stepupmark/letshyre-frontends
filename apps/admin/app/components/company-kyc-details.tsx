@@ -12,7 +12,11 @@ import { DocumentList } from "@/components/document-viewer"
 import { ExternalLink } from "@/components/external-link"
 import { SensitiveValue } from "@/components/sensitive-value"
 import { Copyable } from "@/components/copyable"
-import { kycDocuments, type CompanyKyc } from "@/lib/company-kyc"
+import {
+  kycDocuments,
+  kycDocumentType,
+  type CompanyKyc,
+} from "@/lib/company-kyc"
 
 function WebLink({ href }: { href: string | null | undefined }) {
   return (
@@ -79,29 +83,7 @@ export function CompanyKycDetails({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <DetailList
-            items={[
-              {
-                label: "Registration number",
-                value: (
-                  <SensitiveValue
-                    label="registration number"
-                    value={kyc.company_registration_number}
-                  />
-                ),
-              },
-              {
-                label: "GST number",
-                value: (
-                  <SensitiveValue label="GST number" value={kyc.gst_number} />
-                ),
-              },
-              {
-                label: "PAN",
-                value: <SensitiveValue label="PAN" value={kyc.pan_number} />,
-              },
-            ]}
-          />
+          <DetailList items={registrationItems(kyc)} />
         </CardContent>
       </Card>
 
@@ -120,4 +102,28 @@ export function CompanyKycDetails({
       )}
     </>
   )
+}
+
+function registrationItems(kyc: CompanyKyc) {
+  const type = kycDocumentType(kyc)
+  const numbers = [
+    ["Udyam number", "Udyam number", kyc.udyam_number],
+    [
+      "Registration number",
+      "registration number",
+      kyc.company_registration_number,
+    ],
+    ["GST number", "GST number", kyc.gst_number],
+    ["PAN", "PAN", kyc.pan_number],
+  ] as const
+  const given = numbers.filter(([, , value]) => value)
+  return [
+    ...(type || !given.length
+      ? [{ label: "Proof of business", value: type }]
+      : []),
+    ...given.map(([label, name, value]) => ({
+      label,
+      value: <SensitiveValue label={name} value={value} />,
+    })),
+  ]
 }

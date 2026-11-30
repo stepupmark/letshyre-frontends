@@ -47,6 +47,13 @@
   "legal": {
     "title": "التسجيل",
     "note": "تم التحقق من هذه البيانات عند توثيق شركتك. تواصل معنا لتغييرها.",
+    "document": "إثبات النشاط التجاري",
+    "types": {
+      "gst": "شهادة GST",
+      "incorporation": "شهادة التأسيس",
+      "udyam": "رقم تسجيل Udyam"
+    },
+    "udyam": "رقم تسجيل Udyam",
     "registration": "رقم التسجيل",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -55,7 +62,7 @@
     "copy": "نسخ {{label}}"
   },
   "documents": {
-    "registration_certificate": "شهادة التسجيل",
+    "registration_certificate": "شهادة التأسيس",
     "gst_certificate": "شهادة GST",
     "address_proof": "إثبات العنوان",
     "bank_proof": "إثبات بنكي",

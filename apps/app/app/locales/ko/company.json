@@ -37,6 +37,13 @@
   "legal": {
     "title": "등록 정보",
     "note": "회사 인증 때 확인한 정보예요. 바꾸려면 문의하세요.",
+    "document": "사업 증빙",
+    "types": {
+      "gst": "GST 증명서",
+      "incorporation": "법인 설립 증명서",
+      "udyam": "Udyam 등록 번호"
+    },
+    "udyam": "Udyam 등록 번호",
     "registration": "등록 번호",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -45,7 +52,7 @@
     "copy": "{{label}} 복사"
   },
   "documents": {
-    "registration_certificate": "등록 증명서",
+    "registration_certificate": "법인 설립 증명서",
     "gst_certificate": "GST 증명서",
     "address_proof": "주소 증빙",
     "bank_proof": "은행 증빙",

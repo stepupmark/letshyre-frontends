@@ -39,6 +39,13 @@
   "legal": {
     "title": "Registrierung",
     "note": "Diese Angaben wurden bei der Verifizierung Ihres Unternehmens geprüft. Kontaktieren Sie uns, um sie zu ändern.",
+    "document": "Geschäftsnachweis",
+    "types": {
+      "gst": "GST-Bescheinigung",
+      "incorporation": "Gründungsurkunde",
+      "udyam": "Udyam-Registrierungsnummer"
+    },
+    "udyam": "Udyam-Registrierungsnummer",
     "registration": "Registrierungsnummer",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} kopieren"
   },
   "documents": {
-    "registration_certificate": "Registrierungsurkunde",
+    "registration_certificate": "Gründungsurkunde",
     "gst_certificate": "GST-Bescheinigung",
     "address_proof": "Adressnachweis",
     "bank_proof": "Banknachweis",

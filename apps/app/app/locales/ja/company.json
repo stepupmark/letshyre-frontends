@@ -37,6 +37,13 @@
   "legal": {
     "title": "登録情報",
     "note": "会社の確認時に照合済みです。変更する場合はお問い合わせください。",
+    "document": "事業の証明",
+    "types": {
+      "gst": "GST 証明書",
+      "incorporation": "設立証明書",
+      "udyam": "Udyam登録番号"
+    },
+    "udyam": "Udyam登録番号",
     "registration": "登録番号",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -45,7 +52,7 @@
     "copy": "{{label}}をコピー"
   },
   "documents": {
-    "registration_certificate": "登記証明書",
+    "registration_certificate": "設立証明書",
     "gst_certificate": "GST 証明書",
     "address_proof": "住所証明",
     "bank_proof": "銀行証明",

@@ -39,6 +39,13 @@
   "legal": {
     "title": "నమోదు",
     "note": "మీ కంపెనీ ధృవీకరణ సమయంలో వీటిని తనిఖీ చేశాం. మార్చడానికి మమ్మల్ని సంప్రదించండి.",
+    "document": "వ్యాపార రుజువు",
+    "types": {
+      "gst": "GST ధృవపత్రం",
+      "incorporation": "ఇన్‌కార్పొరేషన్ సర్టిఫికెట్",
+      "udyam": "ఉద్యమ్ రిజిస్ట్రేషన్ నంబర్"
+    },
+    "udyam": "ఉద్యమ్ రిజిస్ట్రేషన్ నంబర్",
     "registration": "నమోదు సంఖ్య",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} కాపీ చేయి"
   },
   "documents": {
-    "registration_certificate": "నమోదు ధృవపత్రం",
+    "registration_certificate": "ఇన్‌కార్పొరేషన్ సర్టిఫికెట్",
     "gst_certificate": "GST ధృవపత్రం",
     "address_proof": "చిరునామా రుజువు",
     "bank_proof": "బ్యాంక్ రుజువు",

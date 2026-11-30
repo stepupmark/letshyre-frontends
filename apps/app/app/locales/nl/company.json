@@ -39,6 +39,13 @@
   "legal": {
     "title": "Registratie",
     "note": "Deze zijn gecontroleerd toen uw bedrijf werd geverifieerd. Neem contact op om ze te wijzigen.",
+    "document": "Bewijs van onderneming",
+    "types": {
+      "gst": "GST-certificaat",
+      "incorporation": "Oprichtingsakte",
+      "udyam": "Udyam-registratienummer"
+    },
+    "udyam": "Udyam-registratienummer",
     "registration": "Registratienummer",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} kopiëren"
   },
   "documents": {
-    "registration_certificate": "Registratiebewijs",
+    "registration_certificate": "Oprichtingsakte",
     "gst_certificate": "GST-certificaat",
     "address_proof": "Adresbewijs",
     "bank_proof": "Bankbewijs",

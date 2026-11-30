@@ -39,6 +39,13 @@
   "legal": {
     "title": "பதிவு",
     "note": "உங்கள் நிறுவனம் சரிபார்க்கப்பட்டபோது இவை சரிபார்க்கப்பட்டன. மாற்ற எங்களைத் தொடர்புகொள்ளவும்.",
+    "document": "வணிகச் சான்று",
+    "types": {
+      "gst": "GST சான்றிதழ்",
+      "incorporation": "நிறுவனப் பதிவுச் சான்றிதழ்",
+      "udyam": "உத்யம் பதிவு எண்"
+    },
+    "udyam": "உத்யம் பதிவு எண்",
     "registration": "பதிவு எண்",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} நகலெடு"
   },
   "documents": {
-    "registration_certificate": "பதிவுச் சான்றிதழ்",
+    "registration_certificate": "நிறுவனப் பதிவுச் சான்றிதழ்",
     "gst_certificate": "GST சான்றிதழ்",
     "address_proof": "முகவரிச் சான்று",
     "bank_proof": "வங்கிச் சான்று",

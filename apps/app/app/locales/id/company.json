@@ -37,6 +37,13 @@
   "legal": {
     "title": "Registrasi",
     "note": "Data ini diperiksa saat perusahaan Anda diverifikasi. Hubungi kami untuk mengubahnya.",
+    "document": "Bukti usaha",
+    "types": {
+      "gst": "Sertifikat GST",
+      "incorporation": "Akta pendirian",
+      "udyam": "Nomor registrasi Udyam"
+    },
+    "udyam": "Nomor registrasi Udyam",
     "registration": "Nomor registrasi",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -45,7 +52,7 @@
     "copy": "Salin {{label}}"
   },
   "documents": {
-    "registration_certificate": "Sertifikat registrasi",
+    "registration_certificate": "Akta pendirian",
     "gst_certificate": "Sertifikat GST",
     "address_proof": "Bukti alamat",
     "bank_proof": "Bukti bank",

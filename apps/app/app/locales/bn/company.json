@@ -39,6 +39,13 @@
   "legal": {
     "title": "নিবন্ধন",
     "note": "কোম্পানি যাচাইয়ের সময় এগুলো দেখা হয়েছিল। বদলাতে আমাদের সঙ্গে যোগাযোগ করুন।",
+    "document": "ব্যবসার প্রমাণ",
+    "types": {
+      "gst": "GST শংসাপত্র",
+      "incorporation": "নিগমন সার্টিফিকেট",
+      "udyam": "উদ্যম রেজিস্ট্রেশন নম্বর"
+    },
+    "udyam": "উদ্যম রেজিস্ট্রেশন নম্বর",
     "registration": "নিবন্ধন নম্বর",
     "gst": "GSTIN",
     "pan": "PAN",
@@ -47,7 +54,7 @@
     "copy": "{{label}} কপি করুন"
   },
   "documents": {
-    "registration_certificate": "নিবন্ধন শংসাপত্র",
+    "registration_certificate": "নিগমন সার্টিফিকেট",
     "gst_certificate": "GST শংসাপত্র",
     "address_proof": "ঠিকানার প্রমাণ",
     "bank_proof": "ব্যাংকের প্রমাণ",

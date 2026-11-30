@@ -17,6 +17,9 @@ export const companyKycSchema = z.object({
   website_url: text,
   company_description: text,
   company_industry: text,
+  kyc_document_type: text,
+  udyam_number: text,
+  // before 2026-12 employers gave all three numbers instead of one proof
   company_registration_number: text,
   gst_number: text,
   pan_number: text,
@@ -36,9 +39,24 @@ export const companyKycSchema = z.object({
 
 export type CompanyKyc = z.infer<typeof companyKycSchema>
 
+const DOCUMENT_TYPES: Partial<Record<string, string>> = {
+  gst: "GST certificate",
+  incorporation: "Certificate of incorporation",
+  udyam: "Udyam registration number",
+}
+
+/** The proof of business the employer chose; an unknown type shows as sent. */
+export const kycDocumentType = (kyc: CompanyKyc) =>
+  kyc.kyc_document_type
+    ? (DOCUMENT_TYPES[kyc.kyc_document_type] ?? kyc.kyc_document_type)
+    : null
+
 export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
   return [
-    { label: "Registration certificate", url: kyc.registration_certificate },
+    {
+      label: "Certificate of incorporation",
+      url: kyc.registration_certificate,
+    },
     { label: "GST certificate", url: kyc.gst_certificate },
     { label: "Address proof", url: kyc.address_proof },
     { label: "Authorised ID proof", url: kyc.authorized_id_proof },

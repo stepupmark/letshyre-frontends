@@ -15,6 +15,9 @@ export const companySchema = z.looseObject({
       linkedin_url: text,
       company_description: text,
       company_address: text,
+      kyc_document_type: text,
+      udyam_number: text,
+      // before 2026-12 employers gave all three numbers instead of one proof
       company_registration_number: text,
       gst_number: text,
       pan_number: text,
