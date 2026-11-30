@@ -1,37 +1,15 @@
 import { useQuery } from "@tanstack/react-query"
-import {
-  CircleCheck,
-  CircleX,
-  Clock,
-  CreditCard,
-  History,
-  Repeat,
-  SlidersHorizontal,
-  X,
-} from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
-import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
+import { History } from "lucide-react"
 import { Input } from "@workspace/ui/components/input"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@workspace/ui/components/popover"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@workspace/ui/components/select"
 
 import { DataTable } from "@/components/data-table/data-table"
 import { DateRangeFilter } from "@/components/date-range-filter"
+import { FilterBar, FilterField } from "@/components/filter-bar"
+import { FilterSelect } from "@/components/filter-select"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
+import { KpiStrip } from "@/components/kpi-strip"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
-import { StatCard } from "@/components/stat-card"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { formatNumber } from "@/lib/format"
@@ -49,43 +27,36 @@ type ParamsUpdate = Partial<
 
 function Summary() {
   const summary = useQuery(paymentsQueries.summary())
-  const data = summary.data
-  const loading = summary.isPending
   if (summary.isError) return null
+  const data = summary.data
 
   return (
-    <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      <StatCard
-        label="Total payments"
-        icon={CreditCard}
-        loading={loading}
-        value={formatNumber(data?.total_payments)}
-      />
-      <StatCard
-        label="Successful"
-        icon={CircleCheck}
-        loading={loading}
-        value={formatNumber(data?.success_payments)}
-      />
-      <StatCard
-        label="Pending"
-        icon={Clock}
-        loading={loading}
-        value={formatNumber(data?.pending_payments)}
-      />
-      <StatCard
-        label="Failed"
-        icon={CircleX}
-        loading={loading}
-        value={formatNumber(data?.failed_payments)}
-      />
-      <StatCard
-        label="Repeat customers"
-        icon={Repeat}
-        loading={loading}
-        value={formatNumber(data?.repeated_customers)}
-      />
-    </div>
+    <KpiStrip
+      className="mb-6"
+      loading={summary.isPending}
+      items={[
+        { label: "Payments", value: formatNumber(data?.total_payments) },
+        {
+          label: "Successful",
+          value: formatNumber(data?.success_payments),
+          href: "?status=Success",
+        },
+        {
+          label: "Pending",
+          value: formatNumber(data?.pending_payments),
+          href: "?status=Pending",
+        },
+        {
+          label: "Failed",
+          value: formatNumber(data?.failed_payments),
+          href: "?status=Failed",
+        },
+        {
+          label: "Repeat customers",
+          value: formatNumber(data?.repeated_customers),
+        },
+      ]}
+    />
   )
 }
 
@@ -98,12 +69,13 @@ export function PaymentsPage() {
   const filters = toPaymentFilters({ ...params, q, company, min, max })
   const payments = useQuery(paymentsQueries.list(filters))
 
-  const extraFilters = [
+  const activeCount = [
+    params.status,
     params.company,
     params.min || params.max,
     params.from || params.to,
   ].filter(Boolean).length
-  const hasFilters = Boolean(params.q || params.status || extraFilters)
+  const hasFilters = Boolean(params.q) || activeCount > 0
 
   const clearFilters = () => {
     setParams(null)
@@ -127,102 +99,78 @@ export function PaymentsPage() {
           fetchAllPages((page) => paymentsService.list({ ...filters, page }))
         }
         filters={
-          <>
-            <SearchInput
-              value={params.q}
-              placeholder="Search order ID or keyword"
-              onChange={(value) => {
-                update({ q: value || null })
-              }}
-            />
-            <Select
-              value={params.status ?? "all"}
-              items={{
-                all: "All statuses",
-                ...Object.fromEntries(PAYMENT_STATUSES.map((s) => [s, s])),
-              }}
-              onValueChange={(value) => {
-                update({
-                  status: value === "all" ? null : value,
-                })
-              }}
-            >
-              <SelectTrigger className="w-36" aria-label="Payment status">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All statuses</SelectItem>
-                {PAYMENT_STATUSES.map((status) => (
-                  <SelectItem key={status} value={status}>
-                    {status}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Popover>
-              <PopoverTrigger render={<Button variant="outline" />}>
-                <SlidersHorizontal /> Filters
-                {extraFilters > 0 && (
-                  <Badge variant="secondary">{extraFilters}</Badge>
-                )}
-              </PopoverTrigger>
-              <PopoverContent align="start" className="w-80">
-                <FieldGroup className="gap-4">
-                  <Field>
-                    <FieldLabel htmlFor="company">Company</FieldLabel>
-                    <Input
-                      id="company"
-                      value={params.company}
-                      onChange={(event) => {
-                        update({ company: event.target.value || null })
-                      }}
-                    />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="min-amount">Amount (₹)</FieldLabel>
-                    <div className="flex items-center gap-2">
-                      <Input
-                        id="min-amount"
-                        type="number"
-                        min={0}
-                        placeholder="Min"
-                        value={params.min}
-                        onChange={(event) => {
-                          update({ min: event.target.value || null })
-                        }}
-                      />
-                      <span className="text-sm text-muted-foreground">to</span>
-                      <Input
-                        type="number"
-                        min={0}
-                        placeholder="Max"
-                        aria-label="Maximum amount"
-                        value={params.max}
-                        onChange={(event) => {
-                          update({ max: event.target.value || null })
-                        }}
-                      />
-                    </div>
-                  </Field>
-                  <Field>
-                    <FieldLabel>Date</FieldLabel>
-                    <DateRangeFilter
-                      from={params.from}
-                      to={params.to}
-                      onChange={({ from, to }) => {
-                        update({ from: from || null, to: to || null })
-                      }}
-                    />
-                  </Field>
-                </FieldGroup>
-              </PopoverContent>
-            </Popover>
-            {hasFilters && (
-              <Button variant="ghost" onClick={clearFilters}>
-                <X /> Clear
-              </Button>
-            )}
-          </>
+          <FilterBar
+            search={
+              <SearchInput
+                value={params.q}
+                placeholder="Search order ID or keyword"
+                onChange={(value) => {
+                  update({ q: value || null })
+                }}
+              />
+            }
+            activeCount={activeCount}
+            canClear={hasFilters}
+            onClear={clearFilters}
+          >
+            <FilterField label="Status">
+              <FilterSelect
+                label="Status"
+                allLabel="All statuses"
+                value={params.status}
+                options={PAYMENT_STATUSES}
+                onChange={(status) => {
+                  update({ status })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="Company">
+              <Input
+                aria-label="Company"
+                value={params.company}
+                onChange={(event) => {
+                  update({ company: event.target.value || null })
+                }}
+              />
+            </FilterField>
+            <FilterField label="Amount (₹)">
+              <div className="flex items-center gap-2">
+                <Input
+                  type="number"
+                  min={0}
+                  placeholder="Min"
+                  aria-label="Minimum amount"
+                  value={params.min}
+                  onChange={(event) => {
+                    update({ min: event.target.value || null })
+                  }}
+                />
+                <span className="shrink-0 text-sm text-muted-foreground">
+                  to
+                </span>
+                <Input
+                  type="number"
+                  min={0}
+                  placeholder="Max"
+                  aria-label="Maximum amount"
+                  value={params.max}
+                  onChange={(event) => {
+                    update({ max: event.target.value || null })
+                  }}
+                />
+              </div>
+            </FilterField>
+            <FilterField label="Date">
+              <DateRangeFilter
+                from={params.from}
+                to={params.to}
+                onChange={({ from, to }) => {
+                  update({ from: from || null, to: to || null })
+                }}
+              />
+            </FilterField>
+          </FilterBar>
         }
         columns={columns}
         data={payments.data?.results}

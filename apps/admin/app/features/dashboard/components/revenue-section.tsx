@@ -1,13 +1,5 @@
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import {
-  CalendarDays,
-  CalendarRange,
-  Coins,
-  IndianRupee,
-  Receipt,
-  ShoppingCart,
-} from "lucide-react"
 import { Suspense } from "react"
 import {
   Card,
@@ -27,7 +19,7 @@ import {
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { ErrorState } from "@/components/feedback/error-state"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { Trend } from "@/components/trend"
 import { formatCurrency, formatNumber, percentChange } from "@/lib/format"
 
@@ -74,52 +66,43 @@ export function RevenueSection({
           className="rounded-xl border"
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            label="Total revenue"
-            icon={IndianRupee}
-            loading={loading}
-            value={formatCurrency(data?.total_revenue)}
-            hint={`${formatCurrency(data?.today_revenue)} today`}
-            href={paymentsUrl()}
-          />
-          <StatCard
-            label="This week"
-            icon={CalendarDays}
-            loading={loading}
-            value={formatCurrency(data?.weekly_revenue)}
-            href={paymentsUrl(startOfWeek(), today)}
-          />
-          <StatCard
-            label="This month"
-            icon={CalendarRange}
-            loading={loading}
-            value={formatCurrency(data?.monthly_revenue)}
-            href={paymentsUrl(
-              new Date(today.getFullYear(), today.getMonth(), 1),
-              today
-            )}
-          />
-          <StatCard
-            label="Transactions"
-            icon={Receipt}
-            loading={loading}
-            value={formatNumber(data?.total_transactions)}
-            href="/dashboard/payments"
-          />
-          <StatCard
-            label="Average order"
-            icon={ShoppingCart}
-            loading={loading}
-            value={formatCurrency(data?.avg_order_value)}
-          />
-          <StatCard
-            label="Credits sold"
-            icon={Coins}
-            loading={loading}
-            value={formatNumber(data?.total_credits_sold)}
-          />
-        </div>
+        <KpiStrip
+          loading={loading}
+          items={[
+            {
+              label: "Total revenue",
+              value: formatCurrency(data?.total_revenue),
+              hint: `${formatCurrency(data?.today_revenue)} today`,
+              href: paymentsUrl(),
+            },
+            {
+              label: "This week",
+              value: formatCurrency(data?.weekly_revenue),
+              href: paymentsUrl(startOfWeek(), today),
+            },
+            {
+              label: "This month",
+              value: formatCurrency(data?.monthly_revenue),
+              href: paymentsUrl(
+                new Date(today.getFullYear(), today.getMonth(), 1),
+                today
+              ),
+            },
+            {
+              label: "Transactions",
+              value: formatNumber(data?.total_transactions),
+              href: "/dashboard/payments",
+            },
+            {
+              label: "Average order",
+              value: formatCurrency(data?.avg_order_value),
+            },
+            {
+              label: "Credits sold",
+              value: formatNumber(data?.total_credits_sold),
+            },
+          ]}
+        />
       )}
 
       <Card>
@@ -175,17 +158,42 @@ export function RevenueSection({
               onRetry={() => void monthly.refetch()}
             />
           ) : !monthly.data ? (
-            <Skeleton className="aspect-3/1 w-full" />
+            <Skeleton className="aspect-3/1 min-h-56 w-full" />
           ) : (
-            <Suspense fallback={<Skeleton className="aspect-3/1 w-full" />}>
-              <RevenueChart
-                data={monthly.data}
-                onMonthClick={(month) => {
-                  const { from, to } = monthRange(year, month)
-                  void navigate(paymentsUrl(from, to))
-                }}
-              />
-            </Suspense>
+            <>
+              <Suspense
+                fallback={<Skeleton className="aspect-3/1 min-h-56 w-full" />}
+              >
+                <RevenueChart
+                  data={monthly.data}
+                  onMonthClick={(month) => {
+                    const { from, to } = monthRange(year, month)
+                    void navigate(paymentsUrl(from, to))
+                  }}
+                />
+              </Suspense>
+              <nav
+                aria-label={`Payments by month in ${year}`}
+                className="sr-only focus-within:not-sr-only focus-within:mt-4"
+              >
+                <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                  {monthly.data.map((row, month) => {
+                    const { from, to } = monthRange(year, month)
+                    return (
+                      <li key={row.month}>
+                        <Link
+                          to={paymentsUrl(from, to)}
+                          className="text-brand-text underline-offset-4 hover:underline"
+                        >
+                          {row.month.slice(0, 3)}
+                          <span className="sr-only"> {year}</span>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </nav>
+            </>
           )}
         </CardContent>
       </Card>

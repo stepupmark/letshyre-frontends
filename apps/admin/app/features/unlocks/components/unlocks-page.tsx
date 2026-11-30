@@ -1,25 +1,17 @@
 import { useQuery } from "@tanstack/react-query"
-import {
-  CalendarCheck,
-  CalendarDays,
-  CalendarRange,
-  FileText,
-  LockOpen,
-  Trophy,
-  Unlock,
-  X,
-} from "lucide-react"
+import { FileText, Unlock } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { DateRangeFilter } from "@/components/date-range-filter"
 import { ExternalLink } from "@/components/external-link"
+import { FilterBar, FilterField } from "@/components/filter-bar"
 import { ErrorState } from "@/components/feedback/error-state"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { StatusBadge } from "@/components/status-badge"
 import { RelativeTime } from "@/components/relative-time"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
@@ -129,72 +121,65 @@ function Overview() {
   const top = data?.top_performer?.top_employer
 
   return (
-    <div className="mb-6 space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          label="Total unlocks"
-          icon={LockOpen}
-          loading={loading}
-          value={formatNumber(data?.summary.total_unlocks)}
-        />
-        <StatCard
-          label="Today"
-          icon={CalendarCheck}
-          loading={loading}
-          value={formatNumber(data?.summary.today_unlocks)}
-          hint={growthHint(data?.growth?.today_vs_yesterday, "yesterday")}
-        />
-        <StatCard
-          label="This week"
-          icon={CalendarDays}
-          loading={loading}
-          value={formatNumber(data?.summary.week_unlocks)}
-          hint={growthHint(data?.growth?.week_vs_last_week, "last week")}
-        />
-        <StatCard
-          label="This month"
-          icon={CalendarRange}
-          loading={loading}
-          value={formatNumber(data?.summary.month_unlocks)}
-          hint={growthHint(data?.growth?.month_vs_last_month, "last month")}
-        />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          label="Unique employers"
-          loading={loading}
-          value={formatNumber(data?.engagement.unique_employers)}
-        />
-        <StatCard
-          label="Unique candidates"
-          loading={loading}
-          value={formatNumber(data?.engagement.unique_candidates)}
-        />
-        <StatCard
-          label="Average AI score"
-          loading={loading}
-          value={
-            <>
-              {data?.engagement.avg_ai_score ?? 0}
-              <span className="text-sm font-normal text-muted-foreground">
-                {" "}
-                / 100
+    <div className="mb-6 space-y-3">
+      <KpiStrip
+        loading={loading}
+        items={[
+          {
+            label: "Total unlocks",
+            value: formatNumber(data?.summary.total_unlocks),
+          },
+          {
+            label: "Today",
+            value: formatNumber(data?.summary.today_unlocks),
+            hint: growthHint(data?.growth?.today_vs_yesterday, "yesterday"),
+          },
+          {
+            label: "This week",
+            value: formatNumber(data?.summary.week_unlocks),
+            hint: growthHint(data?.growth?.week_vs_last_week, "last week"),
+          },
+          {
+            label: "This month",
+            value: formatNumber(data?.summary.month_unlocks),
+            hint: growthHint(data?.growth?.month_vs_last_month, "last month"),
+          },
+        ]}
+      />
+      <KpiStrip
+        loading={loading}
+        items={[
+          {
+            label: "Unique employers",
+            value: formatNumber(data?.engagement.unique_employers),
+          },
+          {
+            label: "Unique candidates",
+            value: formatNumber(data?.engagement.unique_candidates),
+          },
+          {
+            label: "Average AI score",
+            value: (
+              <>
+                {data?.engagement.avg_ai_score ?? 0}
+                <span className="text-sm font-normal text-muted-foreground">
+                  {" "}
+                  / 100
+                </span>
+              </>
+            ),
+          },
+          {
+            label: "Top employer",
+            value: (
+              <span className="block truncate text-base">
+                {top?.employer__user__name ?? "—"}
               </span>
-            </>
-          }
-        />
-        <StatCard
-          label="Top employer"
-          icon={Trophy}
-          loading={loading}
-          value={
-            <span className="block truncate text-lg">
-              {top?.employer__user__name ?? "—"}
-            </span>
-          }
-          hint={top ? `${formatNumber(top.total)} unlocks` : undefined}
-        />
-      </div>
+            ),
+            hint: top ? `${formatNumber(top.total)} unlocks` : undefined,
+          },
+        ]}
+      />
     </div>
   )
 }
@@ -204,7 +189,8 @@ export function UnlocksPage() {
   const search = useDebouncedValue(params.q)
   const filters = toUnlocksFilters({ ...params, q: search })
   const profiles = useQuery(unlocksQueries.list(filters))
-  const hasFilters = Boolean(params.q || params.from || params.to)
+  const activeCount = params.from || params.to ? 1 : 0
+  const hasFilters = Boolean(params.q) || activeCount > 0
 
   return (
     <>
@@ -219,36 +205,36 @@ export function UnlocksPage() {
           fetchAllPages((page) => unlocksService.list({ ...filters, page }))
         }
         filters={
-          <>
-            <SearchInput
-              value={params.q}
-              placeholder="Search candidates"
-              onChange={(q) => {
-                setParams({ q: q || null, page: null })
-              }}
-            />
-            <DateRangeFilter
-              from={params.from}
-              to={params.to}
-              onChange={({ from, to }) => {
-                setParams({
-                  from: from || null,
-                  to: to || null,
-                  page: null,
-                })
-              }}
-            />
-            {hasFilters && (
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setParams(null)
+          <FilterBar
+            search={
+              <SearchInput
+                value={params.q}
+                placeholder="Search candidates"
+                onChange={(q) => {
+                  setParams({ q: q || null, page: null })
                 }}
-              >
-                <X /> Clear
-              </Button>
-            )}
-          </>
+              />
+            }
+            activeCount={activeCount}
+            canClear={hasFilters}
+            onClear={() => {
+              setParams(null)
+            }}
+          >
+            <FilterField label="Unlocked">
+              <DateRangeFilter
+                from={params.from}
+                to={params.to}
+                onChange={({ from, to }) => {
+                  setParams({
+                    from: from || null,
+                    to: to || null,
+                    page: null,
+                  })
+                }}
+              />
+            </FilterField>
+          </FilterBar>
         }
         columns={columns}
         data={profiles.data?.results}

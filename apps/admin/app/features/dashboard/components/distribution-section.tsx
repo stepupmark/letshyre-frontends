@@ -66,7 +66,10 @@ function ShareCard({
                     {share.percentage}% · {formatNumber(share.count)}
                   </span>
                 </div>
-                <Progress value={Math.min(share.percentage, 100)} />
+                <Progress
+                  value={Math.min(share.percentage, 100)}
+                  aria-label={`${share.label}, ${share.percentage}% of candidates`}
+                />
               </li>
             ))}
           </ul>

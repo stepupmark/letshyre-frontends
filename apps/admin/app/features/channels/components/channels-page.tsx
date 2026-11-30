@@ -12,8 +12,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Switch } from "@workspace/ui/components/switch"
 
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
-import { ErrorState } from "@/components/feedback/error-state"
-import { PageHeader } from "@/components/page-header"
+import { DetailPage } from "@/components/detail-page"
 import { formatDateTime } from "@/lib/format"
 
 import { useUpdateChannel } from "../mutations/use-update-channel"
@@ -65,62 +64,54 @@ export function ChannelsPage() {
   }
 
   return (
-    <>
-      <PageHeader
-        title="Communication channels"
-        description={
-          settings.data?.updated_at
-            ? `Changes apply to all outbound notifications immediately. Last updated ${formatDateTime(settings.data.updated_at)}.`
-            : "Changes apply to all outbound notifications immediately."
-        }
-      />
-
-      {settings.isError ? (
-        <ErrorState
-          error={settings.error}
-          onRetry={() => void settings.refetch()}
-        />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CHANNELS.map((channel) => {
-            const { key, icon: Icon, label, description } = channel
-            return (
-              <Card key={key}>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                      <Icon className="size-4" />
-                    </div>
-                    {settings.data ? (
-                      <Switch
-                        aria-label={`${label} notifications`}
-                        checked={settings.data[key]}
-                        disabled={
-                          update.isPending && update.variables.key === key
-                        }
-                        onCheckedChange={(checked) => {
-                          toggle(channel, checked)
-                        }}
-                      />
-                    ) : (
-                      <Skeleton className="h-5 w-8 rounded-full" />
-                    )}
+    <DetailPage
+      title="Communication channels"
+      meta={
+        settings.data?.updated_at
+          ? `Changes apply to all outbound notifications immediately. Last updated ${formatDateTime(settings.data.updated_at)}.`
+          : "Changes apply to all outbound notifications immediately."
+      }
+      query={settings}
+    >
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {CHANNELS.map((channel) => {
+          const { key, icon: Icon, label, description } = channel
+          return (
+            <Card key={key}>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                    <Icon className="size-4" />
                   </div>
-                  <CardTitle className="pt-2">{label}</CardTitle>
-                  <CardDescription>{description}</CardDescription>
-                </CardHeader>
-                <CardContent className="text-xs text-muted-foreground">
-                  {settings.data
-                    ? settings.data[key]
-                      ? "Active"
-                      : "Inactive"
-                    : "Loading…"}
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
-      )}
+                  {settings.data ? (
+                    <Switch
+                      aria-label={`${label} notifications`}
+                      checked={settings.data[key]}
+                      disabled={
+                        update.isPending && update.variables.key === key
+                      }
+                      onCheckedChange={(checked) => {
+                        toggle(channel, checked)
+                      }}
+                    />
+                  ) : (
+                    <Skeleton className="h-5 w-8 rounded-full" />
+                  )}
+                </div>
+                <CardTitle className="pt-2">{label}</CardTitle>
+                <CardDescription>{description}</CardDescription>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground">
+                {settings.data
+                  ? settings.data[key]
+                    ? "Active"
+                    : "Inactive"
+                  : "Loading…"}
+              </CardContent>
+            </Card>
+          )
+        })}
+      </div>
 
       <ConfirmDialog
         open={confirmOpen}
@@ -135,6 +126,6 @@ export function ChannelsPage() {
           setConfirmOpen(false)
         }}
       />
-    </>
+    </DetailPage>
   )
 }

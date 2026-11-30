@@ -1,23 +1,17 @@
 import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import {
-  BadgeCheck,
-  CalendarPlus,
-  CircleCheck,
-  CircleDashed,
-  Users,
-  X,
-} from "lucide-react"
+import { Users } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Progress } from "@workspace/ui/components/progress"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
+import { FilterBar, FilterField } from "@/components/filter-bar"
 import { FilterSelect } from "@/components/filter-select"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { StatusBadge } from "@/components/status-badge"
 import { RelativeTime } from "@/components/relative-time"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
@@ -58,13 +52,16 @@ const columns: DataTableColumn<Candidate>[] = [
   },
   {
     id: "industry",
-    meta: { csv: (row) => ({ Industry: row.preferred_industry }) },
+    meta: {
+      priority: "low",
+      csv: (row) => ({ Industry: row.preferred_industry }),
+    },
     header: "Industry",
     cell: ({ row }) => row.original.preferred_industry || "—",
   },
   {
     id: "location",
-    meta: { csv: (row) => ({ Location: row.location }) },
+    meta: { priority: "low", csv: (row) => ({ Location: row.location }) },
     header: "Location",
     cell: ({ row }) => row.original.location || "—",
   },
@@ -122,41 +119,34 @@ function Summary() {
   const summary = useQuery(candidatesQueries.summary())
   if (summary.isError) return null
   const data = summary.data
-  const loading = summary.isPending
 
   return (
-    <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      <StatCard
-        label="Candidates"
-        icon={Users}
-        loading={loading}
-        value={formatNumber(data?.total_candidates)}
-      />
-      <StatCard
-        label="Joined today"
-        icon={CalendarPlus}
-        loading={loading}
-        value={formatNumber(data?.today_registrations)}
-      />
-      <StatCard
-        label="Complete profiles"
-        icon={CircleCheck}
-        loading={loading}
-        value={formatNumber(data?.completed_profiles)}
-      />
-      <StatCard
-        label="Incomplete profiles"
-        icon={CircleDashed}
-        loading={loading}
-        value={formatNumber(data?.in_completed_profiles)}
-      />
-      <StatCard
-        label="Verified"
-        icon={BadgeCheck}
-        loading={loading}
-        value={formatNumber(data?.verified_candidates)}
-      />
-    </div>
+    <KpiStrip
+      className="mb-6"
+      loading={summary.isPending}
+      items={[
+        { label: "Candidates", value: formatNumber(data?.total_candidates) },
+        {
+          label: "Joined today",
+          value: formatNumber(data?.today_registrations),
+        },
+        {
+          label: "Complete profiles",
+          value: formatNumber(data?.completed_profiles),
+          href: "?profile=complete",
+        },
+        {
+          label: "Incomplete profiles",
+          value: formatNumber(data?.in_completed_profiles),
+          href: "?profile=incomplete",
+        },
+        {
+          label: "KYC verified",
+          value: formatNumber(data?.verified_candidates),
+          href: "?kyc=verified",
+        },
+      ]}
+    />
   )
 }
 
@@ -165,9 +155,13 @@ export function CandidatesPage() {
   const q = useDebouncedValue(params.q)
   const filters = toCandidateFilters({ ...params, q })
   const candidates = useQuery(candidatesQueries.list(filters))
-  const hasFilters = Boolean(
-    params.q || params.gender || params.industry || params.kyc || params.profile
-  )
+  const activeCount = [
+    params.gender,
+    params.industry,
+    params.kyc,
+    params.profile,
+  ].filter(Boolean).length
+  const hasFilters = Boolean(params.q) || activeCount > 0
 
   return (
     <>
@@ -184,71 +178,77 @@ export function CandidatesPage() {
           fetchAllPages((page) => candidatesService.list({ ...filters, page }))
         }
         filters={
-          <>
-            <SearchInput
-              value={params.q}
-              placeholder="Search name, email or phone"
-              onChange={(value) => {
-                setParams({ q: value || null, page: null })
-              }}
-            />
-            <FilterSelect
-              label="Gender"
-              allLabel="All genders"
-              value={params.gender}
-              options={GENDERS}
-              onChange={(gender) => {
-                setParams({ gender, page: null })
-              }}
-              className="w-36"
-            />
-            <FilterSelect
-              label="Industry"
-              allLabel="All industries"
-              value={params.industry}
-              options={INDUSTRIES}
-              onChange={(industry) => {
-                setParams({ industry, page: null })
-              }}
-              className="w-52"
-            />
-            <FilterSelect
-              label="KYC"
-              allLabel="Any KYC"
-              value={params.kyc}
-              options={[
-                { value: "verified", label: "Verified" },
-                { value: "unverified", label: "Unverified" },
-              ]}
-              onChange={(kyc) => {
-                setParams({ kyc, page: null })
-              }}
-              className="w-36"
-            />
-            <FilterSelect
-              label="Profile"
-              allLabel="Any profile"
-              value={params.profile}
-              options={[
-                { value: "complete", label: "Complete" },
-                { value: "incomplete", label: "Incomplete" },
-              ]}
-              onChange={(profile) => {
-                setParams({ profile, page: null })
-              }}
-              className="w-36"
-            />
-            {hasFilters && (
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setParams(null)
+          <FilterBar
+            search={
+              <SearchInput
+                value={params.q}
+                placeholder="Search name, email or phone"
+                onChange={(value) => {
+                  setParams({ q: value || null, page: null })
                 }}
-              >
-                <X /> Clear
-              </Button>
-            )}
-          </>
+              />
+            }
+            activeCount={activeCount}
+            canClear={hasFilters}
+            onClear={() => {
+              setParams(null)
+            }}
+          >
+            <FilterField label="Gender">
+              <FilterSelect
+                label="Gender"
+                allLabel="All genders"
+                value={params.gender}
+                options={GENDERS}
+                onChange={(gender) => {
+                  setParams({ gender, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="Industry">
+              <FilterSelect
+                label="Industry"
+                allLabel="All industries"
+                value={params.industry}
+                options={INDUSTRIES}
+                onChange={(industry) => {
+                  setParams({ industry, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="KYC">
+              <FilterSelect
+                label="KYC"
+                allLabel="Any KYC"
+                value={params.kyc}
+                options={[
+                  { value: "verified", label: "Verified" },
+                  { value: "unverified", label: "Unverified" },
+                ]}
+                onChange={(kyc) => {
+                  setParams({ kyc, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="Profile">
+              <FilterSelect
+                label="Profile"
+                allLabel="Any profile"
+                value={params.profile}
+                options={[
+                  { value: "complete", label: "Complete" },
+                  { value: "incomplete", label: "Incomplete" },
+                ]}
+                onChange={(profile) => {
+                  setParams({ profile, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+          </FilterBar>
         }
         columns={columns}
         data={candidates.data?.results}

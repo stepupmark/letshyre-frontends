@@ -51,7 +51,9 @@ export function InterviewSection() {
           </CardHeader>
           <CardContent>
             {roles.length ? (
-              <Suspense fallback={<Skeleton className="aspect-2/1 w-full" />}>
+              <Suspense
+                fallback={<Skeleton className="aspect-2/1 min-h-56 w-full" />}
+              >
                 <RoleScoreChart data={roles} />
               </Suspense>
             ) : (
@@ -73,7 +75,10 @@ export function InterviewSection() {
                 <p className="text-4xl font-semibold tabular-nums">
                   {ratio.pass_percentage}%
                 </p>
-                <Progress value={ratio.pass_percentage} />
+                <Progress
+                  value={ratio.pass_percentage}
+                  aria-label="Pass rate"
+                />
                 <dl className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <dt className="text-muted-foreground">Passed</dt>

@@ -1,19 +1,13 @@
 import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import {
-  BadgeCheck,
-  Building2,
-  CalendarPlus,
-  Clock,
-  FileWarning,
-} from "lucide-react"
+import { Building2 } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { formatNumber } from "@/lib/format"
@@ -77,7 +71,11 @@ const columns: DataTableColumn<Employer>[] = [
   },
   {
     id: "jobs",
-    meta: { align: "end", csv: (row) => ({ Jobs: row.job_posts }) },
+    meta: {
+      align: "end",
+      priority: "low",
+      csv: (row) => ({ Jobs: row.job_posts }),
+    },
     header: "Jobs",
     cell: ({ row }) => formatNumber(row.original.job_posts),
   },
@@ -111,51 +109,29 @@ function Summary() {
   const summary = useQuery(employersQueries.summary())
   if (summary.isError) return null
   const data = summary.data
-  const loading = summary.isPending
 
   return (
-    <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      <StatCard
-        label="Employers"
-        icon={Building2}
-        loading={loading}
-        value={formatNumber(data?.total_employees)}
-      />
-      <StatCard
-        label="Joined today"
-        icon={CalendarPlus}
-        loading={loading}
-        value={formatNumber(data?.today_registerations)}
-      />
-      <StatCard
-        label="KYC verified"
-        icon={BadgeCheck}
-        loading={loading}
-        value={formatNumber(data?.verified_kycs)}
-      />
-      <StatCard
-        label="KYC pending"
-        icon={Clock}
-        loading={loading}
-        value={formatNumber(data?.pending_kycs)}
-        hint={
-          data?.pending_kycs ? (
-            <Link
-              to="/dashboard/kyc"
-              className="text-brand-text underline underline-offset-4"
-            >
-              Review requests
-            </Link>
-          ) : undefined
-        }
-      />
-      <StatCard
-        label="KYC incomplete"
-        icon={FileWarning}
-        loading={loading}
-        value={formatNumber(data?.in_completed_kycs)}
-      />
-    </div>
+    <KpiStrip
+      className="mb-6"
+      loading={summary.isPending}
+      items={[
+        { label: "Employers", value: formatNumber(data?.total_employees) },
+        {
+          label: "Joined today",
+          value: formatNumber(data?.today_registerations),
+        },
+        { label: "KYC verified", value: formatNumber(data?.verified_kycs) },
+        {
+          label: "KYC pending",
+          value: formatNumber(data?.pending_kycs),
+          href: "/dashboard/kyc",
+        },
+        {
+          label: "KYC incomplete",
+          value: formatNumber(data?.in_completed_kycs),
+        },
+      ]}
+    />
   )
 }
 

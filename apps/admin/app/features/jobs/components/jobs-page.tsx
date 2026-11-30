@@ -1,24 +1,17 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table"
-import {
-  BriefcaseBusiness,
-  CalendarPlus,
-  CircleCheck,
-  CircleX,
-  Clock,
-  Rows3,
-  X,
-} from "lucide-react"
+import { Rows3 } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
 import { DataTable } from "@/components/data-table/data-table"
 import { DateRangeFilter } from "@/components/date-range-filter"
+import { FilterBar, FilterField } from "@/components/filter-bar"
 import { FilterSelect } from "@/components/filter-select"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { formatNumber } from "@/lib/format"
@@ -34,41 +27,31 @@ function Summary() {
   const summary = useQuery(jobsQueries.summary())
   if (summary.isError) return null
   const data = summary.data
-  const loading = summary.isPending
 
   return (
-    <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      <StatCard
-        label="Job posts"
-        icon={BriefcaseBusiness}
-        loading={loading}
-        value={formatNumber(data?.total_post_jobs)}
-      />
-      <StatCard
-        label="Posted today"
-        icon={CalendarPlus}
-        loading={loading}
-        value={formatNumber(data?.today_job_posts)}
-      />
-      <StatCard
-        label="Awaiting review"
-        icon={Clock}
-        loading={loading}
-        value={formatNumber(data?.pending_approvals)}
-      />
-      <StatCard
-        label="Approved"
-        icon={CircleCheck}
-        loading={loading}
-        value={formatNumber(data?.approved_jobs)}
-      />
-      <StatCard
-        label="Rejected"
-        icon={CircleX}
-        loading={loading}
-        value={formatNumber(data?.rejected_jobs)}
-      />
-    </div>
+    <KpiStrip
+      className="mb-6"
+      loading={summary.isPending}
+      items={[
+        { label: "Job posts", value: formatNumber(data?.total_post_jobs) },
+        { label: "Posted today", value: formatNumber(data?.today_job_posts) },
+        {
+          label: "Awaiting review",
+          value: formatNumber(data?.pending_approvals),
+          href: "?approval=pending",
+        },
+        {
+          label: "Approved",
+          value: formatNumber(data?.approved_jobs),
+          href: "?approval=approved",
+        },
+        {
+          label: "Rejected",
+          value: formatNumber(data?.rejected_jobs),
+          href: "?approval=rejected",
+        },
+      ]}
+    />
   )
 }
 
@@ -104,9 +87,12 @@ export function JobsPage() {
     setSelection({ key: selectionKey, rows: {} })
   }
 
-  const hasFilters = Boolean(
-    params.q || params.status || params.approval || params.from || params.to
-  )
+  const activeCount = [
+    params.approval,
+    params.status,
+    params.from || params.to,
+  ].filter(Boolean).length
+  const hasFilters = Boolean(params.q) || activeCount > 0
 
   return (
     <>
@@ -139,63 +125,68 @@ export function JobsPage() {
           )
         }
         filters={
-          <>
-            <SearchInput
-              value={params.q}
-              placeholder="Search title or company"
-              onChange={(value) => {
-                setParams({ q: value || null, page: null })
-              }}
-            />
-            <FilterSelect
-              label="Review"
-              allLabel="Any review"
-              value={params.approval}
-              options={[
-                { value: "pending", label: "Pending review" },
-                { value: "approved", label: "Approved" },
-                { value: "rejected", label: "Rejected" },
-              ]}
-              onChange={(approval) => {
-                setParams({ approval, page: null })
-              }}
-            />
-            <FilterSelect
-              label="Status"
-              allLabel="Any status"
-              value={params.status}
-              options={[
-                { value: "open", label: "Open" },
-                { value: "paused", label: "Paused" },
-                { value: "closed", label: "Closed" },
-              ]}
-              onChange={(status) => {
-                setParams({ status, page: null })
-              }}
-              className="w-36"
-            />
-            <DateRangeFilter
-              from={params.from}
-              to={params.to}
-              onChange={({ from, to }) => {
-                setParams({
-                  from: from || null,
-                  to: to || null,
-                  page: null,
-                })
-              }}
-            />
-            {hasFilters && (
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setParams(null)
+          <FilterBar
+            search={
+              <SearchInput
+                value={params.q}
+                placeholder="Search title or company"
+                onChange={(value) => {
+                  setParams({ q: value || null, page: null })
                 }}
-              >
-                <X /> Clear
-              </Button>
-            )}
-          </>
+              />
+            }
+            activeCount={activeCount}
+            canClear={hasFilters}
+            onClear={() => {
+              setParams(null)
+            }}
+          >
+            <FilterField label="Review">
+              <FilterSelect
+                label="Review"
+                allLabel="Any review"
+                value={params.approval}
+                options={[
+                  { value: "pending", label: "Pending review" },
+                  { value: "approved", label: "Approved" },
+                  { value: "rejected", label: "Rejected" },
+                ]}
+                onChange={(approval) => {
+                  setParams({ approval, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="Status">
+              <FilterSelect
+                label="Status"
+                allLabel="Any status"
+                value={params.status}
+                options={[
+                  { value: "open", label: "Open" },
+                  { value: "paused", label: "Paused" },
+                  { value: "closed", label: "Closed" },
+                ]}
+                onChange={(status) => {
+                  setParams({ status, page: null })
+                }}
+                className="w-full"
+              />
+            </FilterField>
+            <FilterField label="Posted">
+              <DateRangeFilter
+                from={params.from}
+                to={params.to}
+                onChange={({ from, to }) => {
+                  setParams({
+                    from: from || null,
+                    to: to || null,
+                    page: null,
+                  })
+                }}
+              />
+            </FilterField>
+          </FilterBar>
         }
         columns={columns}
         data={jobs.data?.results}

@@ -7,3 +7,9 @@ export function readKycParams(params: URLSearchParams) {
     page: pageOf(params),
   }
 }
+
+const REVIEW_VIEWS = ["details", "documents"] as const
+
+export function readKycReviewParams(params: URLSearchParams) {
+  return { view: oneOf(params.get("view"), REVIEW_VIEWS) ?? "details" }
+}

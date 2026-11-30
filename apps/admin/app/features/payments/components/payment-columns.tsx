@@ -45,7 +45,11 @@ export const columns: DataTableColumn<Payment>[] = [
   },
   {
     id: "credits",
-    meta: { align: "end", csv: (row) => ({ Credits: row.tokens_credited }) },
+    meta: {
+      align: "end",
+      priority: "low",
+      csv: (row) => ({ Credits: row.tokens_credited }),
+    },
     header: "Credits",
     cell: ({ row }) => formatNumber(row.original.tokens_credited),
   },
@@ -67,7 +71,10 @@ export const columns: DataTableColumn<Payment>[] = [
   },
   {
     id: "order",
-    meta: { csv: (row) => ({ "Order ID": row.payment_order_id }) },
+    meta: {
+      priority: "low",
+      csv: (row) => ({ "Order ID": row.payment_order_id }),
+    },
     header: "Order ID",
     cell: ({ row }) => (
       <Copyable

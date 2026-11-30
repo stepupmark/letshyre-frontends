@@ -1,20 +1,13 @@
-import type { ReactNode } from "react"
-import { Link, useParams } from "react-router"
+import { useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import { ArrowLeft, FileText } from "lucide-react"
+import { FileText } from "lucide-react"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@workspace/ui/components/card"
-import { Skeleton } from "@workspace/ui/components/skeleton"
 
-import { ErrorState } from "@/components/feedback/error-state"
 import { ExternalLink } from "@/components/external-link"
 import { DetailList } from "@/components/detail-list"
+import { DetailPage } from "@/components/detail-page"
+import { SectionCard } from "@/components/section-card"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { formatDate } from "@/lib/format"
 
@@ -22,17 +15,6 @@ import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
 import { ApprovalBadge, JobStatusBadge } from "./job-badges"
 import { JobReview } from "./job-review"
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
-  )
-}
 
 function between(
   min: number | null | undefined,
@@ -64,7 +46,7 @@ function Details({ job }: { job: JobDetail }) {
   return (
     <div className="grid gap-4 xl:grid-cols-3">
       <div className="grid h-fit gap-4 xl:col-span-2">
-        <Section title="Description">
+        <SectionCard title="Description">
           <p className="text-sm whitespace-pre-line">
             {job.description || "No description."}
           </p>
@@ -87,29 +69,29 @@ function Details({ job }: { job: JobDetail }) {
               <FileText /> Job description file
             </Button>
           )}
-        </Section>
+        </SectionCard>
         {job.responsibilities.length > 0 && (
-          <Section title="Responsibilities">
+          <SectionCard title="Responsibilities">
             <ul className="list-disc space-y-1 ps-5 text-sm">
               {job.responsibilities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </Section>
+          </SectionCard>
         )}
         {job.questions.length > 0 && (
-          <Section title="Screening questions">
+          <SectionCard title="Screening questions">
             <ol className="list-decimal space-y-1 ps-5 text-sm">
               {job.questions.map((question) => (
                 <li key={question}>{question}</li>
               ))}
             </ol>
-          </Section>
+          </SectionCard>
         )}
       </div>
 
       <div className="grid h-fit gap-4">
-        <Section title="Overview">
+        <SectionCard title="Overview">
           <DetailList
             items={[
               { label: "Location", value: place },
@@ -154,16 +136,16 @@ function Details({ job }: { job: JobDetail }) {
               },
             ]}
           />
-        </Section>
+        </SectionCard>
         {job.skills_required.length > 0 && (
-          <Section title="Skills">
+          <SectionCard title="Skills">
             <Tags items={job.skills_required} />
-          </Section>
+          </SectionCard>
         )}
         {job.keywords.length > 0 && (
-          <Section title="Keywords">
+          <SectionCard title="Keywords">
             <Tags items={job.keywords} />
-          </Section>
+          </SectionCard>
         )}
       </div>
     </div>
@@ -175,58 +157,30 @@ export function JobDetailPage() {
   const job = useQuery(jobsQueries.detail(id))
   useDocumentTitle(job.data && `${job.data.title || "Untitled job"} · Jobs`)
 
-  const back = (
-    <Button
-      variant="ghost"
-      size="sm"
-      className="-ms-2 mb-4"
-      nativeButton={false}
-      render={<Link to="/dashboard/jobs" />}
-    >
-      <ArrowLeft /> Jobs
-    </Button>
-  )
-
-  if (job.isError)
-    return (
-      <>
-        {back}
-        <ErrorState error={job.error} onRetry={() => void job.refetch()} />
-      </>
-    )
-
-  if (!job.data)
-    return (
-      <>
-        {back}
-        <div className="space-y-4">
-          <Skeleton className="h-16 w-full rounded-xl" />
-          <Skeleton className="h-96 w-full rounded-xl" />
-        </div>
-      </>
-    )
-
   const data = job.data
 
   return (
-    <>
-      {back}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-brand-text">
-            {data.title || "Untitled job"}
-          </h1>
-          <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <DetailPage
+      back={{ to: "/dashboard/jobs", label: "Jobs" }}
+      query={job}
+      ready={Boolean(data)}
+      title={data?.title || "Untitled job"}
+      meta={
+        data && (
+          <>
             <ApprovalBadge status={data.approval} />
             <JobStatusBadge status={data.status} />
             <span>
               Posted {formatDate(data.job_posted_date || data.created_at)}
             </span>
-          </div>
-        </div>
-        <JobReview jobIds={[data.id]} approval={data.approval} />
-      </div>
-      <Details job={data} />
-    </>
+          </>
+        )
+      }
+      actions={
+        data && <JobReview jobIds={[data.id]} approval={data.approval} />
+      }
+    >
+      {data && <Details job={data} />}
+    </DetailPage>
   )
 }

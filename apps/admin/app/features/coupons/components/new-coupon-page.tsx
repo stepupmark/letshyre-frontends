@@ -3,7 +3,7 @@ import { LoaderCircle } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent } from "@workspace/ui/components/card"
 
-import { PageHeader } from "@/components/page-header"
+import { DetailPage } from "@/components/detail-page"
 
 import { useCreateCoupon } from "../mutations/use-coupon-mutations"
 import { CouponForm } from "./coupon-form"
@@ -13,11 +13,11 @@ export function NewCouponPage() {
   const create = useCreateCoupon()
 
   return (
-    <>
-      <PageHeader
-        title="New coupon"
-        description="Discount codes for campaigns, onboarding offers and promotions."
-      />
+    <DetailPage
+      back={{ to: "/dashboard/coupons", label: "Coupons" }}
+      title="New coupon"
+      meta="Discount codes for campaigns, onboarding offers and promotions."
+    >
       <Card className="max-w-3xl">
         <CardContent>
           <CouponForm
@@ -49,6 +49,6 @@ export function NewCouponPage() {
           />
         </CardContent>
       </Card>
-    </>
+    </DetailPage>
   )
 }

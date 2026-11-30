@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query"
-import { CalendarCheck, CalendarDays, CalendarRange } from "lucide-react"
 import { Suspense } from "react"
 import {
   Card,
@@ -13,7 +12,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
 
 import { ErrorState } from "@/components/feedback/error-state"
-import { StatCard } from "@/components/stat-card"
+import { KpiStrip } from "@/components/kpi-strip"
 import { Trend } from "@/components/trend"
 import { formatNumber } from "@/lib/format"
 
@@ -47,29 +46,23 @@ export function ActivitySection({
       description="Candidates who used the platform."
     >
       {!summary.isError && (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard
-            label="Active today"
-            icon={CalendarCheck}
-            loading={loading}
-            value={formatNumber(summary.data?.today_active)}
-            href="/dashboard/candidates"
-          />
-          <StatCard
-            label="This week"
-            icon={CalendarDays}
-            loading={loading}
-            value={formatNumber(summary.data?.weekly_active)}
-            href="/dashboard/candidates"
-          />
-          <StatCard
-            label="This month"
-            icon={CalendarRange}
-            loading={loading}
-            value={formatNumber(summary.data?.monthly_active)}
-            href="/dashboard/candidates"
-          />
-        </div>
+        <KpiStrip
+          loading={loading}
+          items={[
+            {
+              label: "Active today",
+              value: formatNumber(summary.data?.today_active),
+            },
+            {
+              label: "This week",
+              value: formatNumber(summary.data?.weekly_active),
+            },
+            {
+              label: "This month",
+              value: formatNumber(summary.data?.monthly_active),
+            },
+          ]}
+        />
       )}
       <Card>
         <CardHeader>
@@ -111,9 +104,11 @@ export function ActivitySection({
               onRetry={() => void daily.refetch()}
             />
           ) : !activity ? (
-            <Skeleton className="aspect-3/1 w-full" />
+            <Skeleton className="aspect-3/1 min-h-56 w-full" />
           ) : (
-            <Suspense fallback={<Skeleton className="aspect-3/1 w-full" />}>
+            <Suspense
+              fallback={<Skeleton className="aspect-3/1 min-h-56 w-full" />}
+            >
               <ActivityChart data={activity.shown} />
             </Suspense>
           )}

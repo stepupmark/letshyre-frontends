@@ -64,6 +64,7 @@ export const columns: DataTableColumn<Job>[] = [
   {
     id: "type",
     meta: {
+      priority: "low",
       csv: (row) => ({
         "Employment type": row.employment_type,
         Industry: row.industry_type,
@@ -104,7 +105,7 @@ export const columns: DataTableColumn<Job>[] = [
   },
   {
     id: "posted",
-    meta: { csv: (row) => ({ Posted: row.created_at }) },
+    meta: { priority: "low", csv: (row) => ({ Posted: row.created_at }) },
     header: "Posted",
     cell: ({ row }) => <RelativeTime value={row.original.created_at} />,
   },

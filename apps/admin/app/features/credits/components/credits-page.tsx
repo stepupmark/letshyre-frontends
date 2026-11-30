@@ -23,10 +23,8 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "@workspace/ui/components/input-group"
-import { Skeleton } from "@workspace/ui/components/skeleton"
 
-import { PageHeader } from "@/components/page-header"
-import { ErrorState } from "@/components/feedback/error-state"
+import { DetailPage } from "@/components/detail-page"
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard"
 import { formatCurrency } from "@/lib/format"
@@ -155,23 +153,17 @@ export function CreditsPage() {
   const credit = useQuery(creditsQueries.detail())
 
   return (
-    <>
-      <PageHeader
-        title="Credits"
-        description="Set what employers pay for the credits they use to unlock candidates."
-      />
-      <div className="max-w-3xl">
-        {credit.isError ? (
-          <ErrorState
-            error={credit.error}
-            onRetry={() => void credit.refetch()}
-          />
-        ) : credit.data ? (
+    <DetailPage
+      title="Credits"
+      meta="Set what employers pay for the credits they use to unlock candidates."
+      query={credit}
+      ready={Boolean(credit.data)}
+    >
+      {credit.data && (
+        <div className="max-w-xl">
           <PriceForm credit={credit.data} />
-        ) : (
-          <Skeleton className="h-72 w-full rounded-xl" />
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </DetailPage>
   )
 }

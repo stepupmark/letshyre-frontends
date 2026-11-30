@@ -3,7 +3,7 @@ import { LoaderCircle } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent } from "@workspace/ui/components/card"
 
-import { PageHeader } from "@/components/page-header"
+import { DetailPage } from "@/components/detail-page"
 
 import { useCreateGateway } from "../mutations/use-gateway-mutations"
 import { GatewayForm } from "./gateway-form"
@@ -13,11 +13,11 @@ export function NewGatewayPage() {
   const create = useCreateGateway()
 
   return (
-    <>
-      <PageHeader
-        title="Add payment gateway"
-        description="Connect a provider using the API keys from its dashboard."
-      />
+    <DetailPage
+      back={{ to: "/dashboard/payment-gateways", label: "Payment gateways" }}
+      title="Add payment gateway"
+      meta="Connect a provider using the API keys from its dashboard."
+    >
       <Card className="max-w-2xl">
         <CardContent>
           <GatewayForm
@@ -49,6 +49,6 @@ export function NewGatewayPage() {
           />
         </CardContent>
       </Card>
-    </>
+    </DetailPage>
   )
 }
