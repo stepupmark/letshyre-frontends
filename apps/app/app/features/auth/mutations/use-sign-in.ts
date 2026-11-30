@@ -1,6 +1,7 @@
-import { login, type Role } from "@workspace/auth"
+import type { Role } from "@workspace/auth"
 import { useMutation } from "@tanstack/react-query"
 
+import { startSession } from "@/lib/account-data"
 import { api } from "@/lib/api"
 
 export const useSignIn = ({
@@ -14,7 +15,7 @@ export const useSignIn = ({
 }) =>
   useMutation({
     mutationFn: (values: { email: string; password: string }) =>
-      login(api, values, role ? { roles: [role] } : {}),
+      startSession(api, values, role ? { roles: [role] } : {}),
     onSuccess: onSignedIn,
     onError: onFailed,
   })

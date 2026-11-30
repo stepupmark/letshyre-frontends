@@ -1,6 +1,6 @@
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
+import { clearDraft, LEGACY_DRAFTS, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
 import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
@@ -12,8 +12,7 @@ import {
 } from "../schemas/onboarding-form.schema"
 
 const DRAFT = "employer-onboarding"
-// the old form's draft, read once so nobody types it all again; drop after 2027-04
-const LEGACY_DRAFT = "employer_onboarding_draft"
+const LEGACY_DRAFT = LEGACY_DRAFTS.employerOnboarding
 const TEXT_FIELDS = [...STEPS.company, ...STEPS.legal]
 
 export const draftFiles = fileStore("employer-onboarding-files")

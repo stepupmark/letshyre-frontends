@@ -1,6 +1,6 @@
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
+import { clearDraft, LEGACY_DRAFTS, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
 import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
@@ -13,8 +13,8 @@ import {
 } from "../schemas/onboarding-form.schema"
 
 const DRAFT = "candidate-onboarding"
-// the legacy wizard's zustand draft, picked up once; drop after 2027-04
-const LEGACY_DRAFT = "employee-profile-draft"
+// the legacy wizard's zustand draft
+const LEGACY_DRAFT = LEGACY_DRAFTS.candidateOnboarding
 
 export const draftFiles = fileStore("candidate-onboarding-files")
 

@@ -1,3 +1,5 @@
+import { deviceStore } from "./storage"
+
 const PREFIX = "draft:v1:"
 
 /** Files can't be stored; they are dropped and the step asks for them again. */
@@ -50,4 +52,15 @@ export function clearAllDrafts() {
   } catch {
     /* empty */
   }
+}
+
+// the old app's onboarding drafts, read once so nobody types it all again; drop after 2027-04
+export const LEGACY_DRAFTS = {
+  employerOnboarding: "employer_onboarding_draft",
+  candidateOnboarding: "employee-profile-draft",
+} as const
+
+/** Legacy drafts name no owner, so they go whenever the account on this browser may change. */
+export function clearLegacyDrafts() {
+  for (const key of Object.values(LEGACY_DRAFTS)) deviceStore(key).remove()
 }
