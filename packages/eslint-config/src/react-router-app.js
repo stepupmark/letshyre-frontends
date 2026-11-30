@@ -66,42 +66,62 @@ const policies = [
 
 /** @param {{ tsconfigRootDir?: string, tailwindEntryPoint?: string }} [options] */
 export function reactRouterApp(options = {}) {
-  return defineConfig(react(options), {
-    files: ["app/**/*.{ts,tsx}"],
-    plugins: { boundaries },
-    settings: {
-      "import/resolver": {
-        typescript: { alwaysTryTypes: true, project: options.tsconfigRootDir },
-      },
-      "boundaries/root-path": options.tsconfigRootDir,
-      "boundaries/include": ["app/**/*"],
-      "boundaries/elements": [
-        { type: "route", pattern: "app/routes" },
-        { type: "layout", pattern: "app/layouts" },
-        { type: "feature", pattern: "app/features/*", capture: ["feature"] },
-        ...SHARED.map((dir) => ({ type: "shared", pattern: `app/${dir}` })),
-      ],
-    },
-    rules: {
-      "boundaries/dependencies": ["error", { default: "disallow", policies }],
-      // loaders throw data() and Response for 404s
-      "@typescript-eslint/only-throw-error": [
-        "error",
-        {
-          allow: [
-            { from: "lib", name: "Response" },
-            {
-              from: "package",
-              package: "react-router",
-              name: "DataWithResponseInit",
-            },
-          ],
+  return defineConfig(
+    react(options),
+    {
+      files: ["app/**/*.{ts,tsx}"],
+      plugins: { boundaries },
+      settings: {
+        "import/resolver": {
+          typescript: {
+            alwaysTryTypes: true,
+            project: options.tsconfigRootDir,
+          },
         },
-      ],
-      "react-refresh/only-export-components": [
-        "error",
-        { allowConstantExport: true, allowExportNames: ROUTE_EXPORTS },
-      ],
+        "boundaries/root-path": options.tsconfigRootDir,
+        "boundaries/include": ["app/**/*"],
+        "boundaries/elements": [
+          { type: "route", pattern: "app/routes" },
+          { type: "layout", pattern: "app/layouts" },
+          { type: "feature", pattern: "app/features/*", capture: ["feature"] },
+          ...SHARED.map((dir) => ({ type: "shared", pattern: `app/${dir}` })),
+        ],
+      },
+      rules: {
+        "boundaries/dependencies": ["error", { default: "disallow", policies }],
+        // loaders throw data() and Response for 404s
+        "@typescript-eslint/only-throw-error": [
+          "error",
+          {
+            allow: [
+              { from: "lib", name: "Response" },
+              {
+                from: "package",
+                package: "react-router",
+                name: "DataWithResponseInit",
+              },
+            ],
+          },
+        ],
+        "react-refresh/only-export-components": [
+          "error",
+          { allowConstantExport: true, allowExportNames: ROUTE_EXPORTS },
+        ],
+      },
     },
-  })
+    {
+      files: ["app/features/*/{services,queries}/**/*.ts"],
+      rules: {
+        "no-restricted-syntax": [
+          "error",
+          {
+            selector:
+              "CallExpression[callee.property.name='parse']:not([callee.object.name=/^(JSON|Date)$/])",
+            message:
+              "Read responses with parseWith(schema, json) from @workspace/api, so a mismatch is a ResponseShapeError.",
+          },
+        ],
+      },
+    }
+  )
 }
