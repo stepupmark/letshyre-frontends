@@ -17,9 +17,6 @@
     "description": "आपकी कंपनी क्या करती है?",
     "descriptionHint": "कम से कम 500 अक्षर।",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "कंपनी पंजीकरण संख्या",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "पंजीकृत पता",
     "addressLine": "गली का पता",
     "city": "शहर",
@@ -29,12 +26,6 @@
     "logoHint": "वर्गाकार लोगो सबसे अच्छा रहता है"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "पंजीकरण प्रमाणपत्र"
-    },
-    "gst_certificate": {
-      "label": "GST प्रमाणपत्र"
-    },
     "logoNotSquare": "यह लोगो {{width}} × {{height}} है। वर्गाकार लोगो सबसे अच्छा दिखता है, क्योंकि हम इसे वर्ग में दिखाते हैं।"
   },
   "submitting": "आपके दस्तावेज़ अपलोड हो रहे हैं… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "बताएँ कि आपकी कंपनी क्या करती है",
     "description": "कम से कम 500 अक्षर लिखें",
     "descriptionMax": "1000 या उससे कम अक्षर लिखें",
-    "registrationRequired": "अपना CIN दर्ज करें",
-    "registration": "सही CIN दर्ज करें",
-    "panRequired": "अपना PAN दर्ज करें",
-    "pan": "सही PAN दर्ज करें",
-    "gstRequired": "अपना GSTIN दर्ज करें",
-    "gst": "सही GSTIN दर्ज करें",
-    "gstPan": "यह GSTIN आपके PAN से मेल नहीं खाता",
+    "documentRequired": "कोई दस्तावेज़ चुनें",
+    "gstCertificateRequired": "अपना GST प्रमाणपत्र जोड़ें",
+    "incorporationRequired": "अपना निगमन प्रमाणपत्र जोड़ें",
+    "udyamRequired": "अपना उद्यम रजिस्ट्रेशन नंबर डालें",
+    "udyam": "सही उद्यम रजिस्ट्रेशन नंबर डालें",
     "addressRequired": "अपना सड़क का पता दर्ज करें",
     "address": "सही सड़क का पता दर्ज करें",
     "cityRequired": "अपना शहर दर्ज करें",
@@ -70,11 +59,18 @@
     "pinRequired": "अपना PIN कोड दर्ज करें",
     "pin": "सही PIN कोड दर्ज करें",
     "logoRequired": "अपनी कंपनी का लोगो जोड़ें",
-    "fileRequired": "यह दस्तावेज़ जोड़ें",
     "fileInvalid": "स्वीकार्य प्रकार की फ़ाइल इस्तेमाल करें, 5 MB तक"
   },
   "kyc": {
-    "documents": "दस्तावेज़"
+    "document": "व्यवसाय का प्रमाण",
+    "documentPlaceholder": "कोई दस्तावेज़ चुनें",
+    "proof": "दस्तावेज़",
+    "options": {
+      "gst": "GST प्रमाणपत्र",
+      "incorporation": "निगमन प्रमाणपत्र",
+      "udyam": "उद्यम रजिस्ट्रेशन नंबर"
+    },
+    "udyamHint": "उदाहरण: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "धन्यवाद, आपकी जानकारी मिल गई",

@@ -17,9 +17,6 @@
     "description": "どんな事業をしていますか？",
     "descriptionHint": "500文字以上。",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "会社の登録番号",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "登記上の住所",
     "addressLine": "番地",
     "city": "市区町村",
@@ -29,12 +26,6 @@
     "logoHint": "正方形がおすすめです"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "登記証明書"
-    },
-    "gst_certificate": {
-      "label": "GST 証明書"
-    },
     "logoNotSquare": "このロゴは {{width}} × {{height}} です。正方形で表示するため、正方形のロゴがおすすめです。"
   },
   "submitting": "書類をアップロード中… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "会社の事業内容を入力してください",
     "description": "500文字以上で入力してください",
     "descriptionMax": "1000文字以内で入力してください",
-    "registrationRequired": "CIN を入力してください",
-    "registration": "有効な CIN を入力してください",
-    "panRequired": "PAN を入力してください",
-    "pan": "有効な PAN を入力してください",
-    "gstRequired": "GSTIN を入力してください",
-    "gst": "有効な GSTIN を入力してください",
-    "gstPan": "このGSTINはPANと一致しません",
+    "documentRequired": "書類を選択してください",
+    "gstCertificateRequired": "GST証明書を追加してください",
+    "incorporationRequired": "設立証明書を追加してください",
+    "udyamRequired": "Udyam登録番号を入力してください",
+    "udyam": "有効なUdyam登録番号を入力してください",
     "addressRequired": "番地を入力してください",
     "address": "有効な番地を入力してください",
     "cityRequired": "市区町村を入力してください",
@@ -70,11 +59,18 @@
     "pinRequired": "PIN コードを入力してください",
     "pin": "有効な PIN コードを入力してください",
     "logoRequired": "会社のロゴを追加してください",
-    "fileRequired": "この書類を追加してください",
     "fileInvalid": "対応している形式で 5 MB までのファイルを使ってください"
   },
   "kyc": {
-    "documents": "書類"
+    "document": "事業の証明",
+    "documentPlaceholder": "書類を選択",
+    "proof": "書類",
+    "options": {
+      "gst": "GST 証明書",
+      "incorporation": "設立証明書",
+      "udyam": "Udyam登録番号"
+    },
+    "udyamHint": "例: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "ありがとうございます。情報を受け取りました",

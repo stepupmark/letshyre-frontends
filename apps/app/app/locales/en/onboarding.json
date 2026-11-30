@@ -17,9 +17,6 @@
     "description": "What does your company do?",
     "descriptionHint": "At least 500 characters.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Company registration number",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Registered address",
     "addressLine": "Street address",
     "city": "City",
@@ -29,12 +26,6 @@
     "logoHint": "Square works best"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Registration certificate"
-    },
-    "gst_certificate": {
-      "label": "GST certificate"
-    },
     "logoNotSquare": "This logo is {{width}} × {{height}}. A square one looks best, since we show it in a square."
   },
   "submitting": "Uploading your documents… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Describe what your company does",
     "description": "Write at least 500 characters",
     "descriptionMax": "Write 1000 characters or fewer",
-    "registrationRequired": "Enter your CIN",
-    "registration": "Enter a valid CIN",
-    "panRequired": "Enter your PAN",
-    "pan": "Enter a valid PAN",
-    "gstRequired": "Enter your GSTIN",
-    "gst": "Enter a valid GSTIN",
-    "gstPan": "This GSTIN doesn't match your PAN",
+    "documentRequired": "Choose a document",
+    "gstCertificateRequired": "Add your GST certificate",
+    "incorporationRequired": "Add your certificate of incorporation",
+    "udyamRequired": "Enter your Udyam registration number",
+    "udyam": "Enter a valid Udyam registration number",
     "addressRequired": "Enter your street address",
     "address": "Enter a valid street address",
     "cityRequired": "Enter your city",
@@ -70,11 +59,18 @@
     "pinRequired": "Enter your PIN code",
     "pin": "Enter a valid PIN code",
     "logoRequired": "Add your company logo",
-    "fileRequired": "Add this document",
     "fileInvalid": "Use a file of an accepted type, up to 5 MB"
   },
   "kyc": {
-    "documents": "Documents"
+    "document": "Proof of business",
+    "documentPlaceholder": "Choose a document",
+    "proof": "Document",
+    "options": {
+      "gst": "GST certificate",
+      "incorporation": "Certificate of incorporation",
+      "udyam": "Udyam registration number"
+    },
+    "udyamHint": "For example, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Thanks, your details are in",

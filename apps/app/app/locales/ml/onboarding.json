@@ -17,9 +17,6 @@
     "description": "നിങ്ങളുടെ കമ്പനി എന്താണ് ചെയ്യുന്നത്?",
     "descriptionHint": "കുറഞ്ഞത് 500 അക്ഷരങ്ങൾ.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "കമ്പനി രജിസ്ട്രേഷൻ നമ്പർ",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "രജിസ്റ്റർ ചെയ്ത വിലാസം",
     "addressLine": "തെരുവ് വിലാസം",
     "city": "നഗരം",
@@ -29,12 +26,6 @@
     "logoHint": "ചതുരാകൃതിയിലുള്ളതാണ് ഏറ്റവും നല്ലത്"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "രജിസ്ട്രേഷൻ സർട്ടിഫിക്കറ്റ്"
-    },
-    "gst_certificate": {
-      "label": "GST സർട്ടിഫിക്കറ്റ്"
-    },
     "logoNotSquare": "ഈ ലോഗോ {{width}} × {{height}} ആണ്. ചതുരത്തിൽ കാണിക്കുന്നതിനാൽ ചതുര ലോഗോയാണ് നല്ലത്."
   },
   "submitting": "നിങ്ങളുടെ രേഖകൾ അപ്‌ലോഡ് ചെയ്യുന്നു… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "നിങ്ങളുടെ കമ്പനി എന്ത് ചെയ്യുന്നു എന്ന് വിവരിക്കുക",
     "description": "കുറഞ്ഞത് 500 അക്ഷരങ്ങൾ എഴുതുക",
     "descriptionMax": "1000 അല്ലെങ്കിൽ അതിൽ കുറവ് അക്ഷരങ്ങളിൽ എഴുതുക",
-    "registrationRequired": "നിങ്ങളുടെ CIN നൽകുക",
-    "registration": "സാധുവായ CIN നൽകുക",
-    "panRequired": "നിങ്ങളുടെ PAN നൽകുക",
-    "pan": "സാധുവായ PAN നൽകുക",
-    "gstRequired": "നിങ്ങളുടെ GSTIN നൽകുക",
-    "gst": "സാധുവായ GSTIN നൽകുക",
-    "gstPan": "ഈ GSTIN നിങ്ങളുടെ PAN-മായി ചേരുന്നില്ല",
+    "documentRequired": "ഒരു രേഖ തിരഞ്ഞെടുക്കുക",
+    "gstCertificateRequired": "നിങ്ങളുടെ GST സർട്ടിഫിക്കറ്റ് ചേർക്കുക",
+    "incorporationRequired": "നിങ്ങളുടെ ഇൻകോർപ്പറേഷൻ സർട്ടിഫിക്കറ്റ് ചേർക്കുക",
+    "udyamRequired": "നിങ്ങളുടെ ഉദ്യം രജിസ്ട്രേഷൻ നമ്പർ നൽകുക",
+    "udyam": "സാധുവായ ഉദ്യം രജിസ്ട്രേഷൻ നമ്പർ നൽകുക",
     "addressRequired": "നിങ്ങളുടെ തെരുവ് വിലാസം നൽകുക",
     "address": "സാധുവായ തെരുവ് വിലാസം നൽകുക",
     "cityRequired": "നിങ്ങളുടെ നഗരം നൽകുക",
@@ -70,11 +59,18 @@
     "pinRequired": "നിങ്ങളുടെ PIN കോഡ് നൽകുക",
     "pin": "സാധുവായ PIN കോഡ് നൽകുക",
     "logoRequired": "നിങ്ങളുടെ കമ്പനിയുടെ ലോഗോ ചേർക്കുക",
-    "fileRequired": "ഈ രേഖ ചേർക്കുക",
     "fileInvalid": "സ്വീകാര്യമായ തരത്തിലുള്ള, 5 MB വരെയുള്ള ഫയൽ ഉപയോഗിക്കുക"
   },
   "kyc": {
-    "documents": "രേഖകൾ"
+    "document": "ബിസിനസിന്റെ തെളിവ്",
+    "documentPlaceholder": "ഒരു രേഖ തിരഞ്ഞെടുക്കുക",
+    "proof": "രേഖ",
+    "options": {
+      "gst": "GST സർട്ടിഫിക്കറ്റ്",
+      "incorporation": "ഇൻകോർപ്പറേഷൻ സർട്ടിഫിക്കറ്റ്",
+      "udyam": "ഉദ്യം രജിസ്ട്രേഷൻ നമ്പർ"
+    },
+    "udyamHint": "ഉദാഹരണം: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "നന്ദി, നിങ്ങളുടെ വിവരങ്ങൾ ലഭിച്ചു",

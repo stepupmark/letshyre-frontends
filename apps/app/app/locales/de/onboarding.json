@@ -17,9 +17,6 @@
     "description": "Was macht Ihr Unternehmen?",
     "descriptionHint": "Mindestens 500 Zeichen.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Registrierungsnummer des Unternehmens",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Eingetragene Adresse",
     "addressLine": "Straße und Hausnummer",
     "city": "Stadt",
@@ -29,12 +26,6 @@
     "logoHint": "Quadratisch passt am besten"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Registrierungsurkunde"
-    },
-    "gst_certificate": {
-      "label": "GST-Bescheinigung"
-    },
     "logoNotSquare": "Dieses Logo ist {{width}} × {{height}}. Quadratisch wirkt es am besten, da wir es quadratisch zeigen."
   },
   "submitting": "Ihre Dokumente werden hochgeladen… {{percent}} %",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Beschreiben Sie, was Ihr Unternehmen macht",
     "description": "Schreiben Sie mindestens 500 Zeichen",
     "descriptionMax": "Schreiben Sie höchstens 1000 Zeichen",
-    "registrationRequired": "Geben Sie Ihre CIN ein",
-    "registration": "Geben Sie eine gültige CIN ein",
-    "panRequired": "Geben Sie Ihre PAN ein",
-    "pan": "Geben Sie eine gültige PAN ein",
-    "gstRequired": "Geben Sie Ihre GSTIN ein",
-    "gst": "Geben Sie eine gültige GSTIN ein",
-    "gstPan": "Diese GSTIN passt nicht zu Ihrer PAN",
+    "documentRequired": "Wählen Sie ein Dokument aus",
+    "gstCertificateRequired": "Fügen Sie Ihre GST-Bescheinigung hinzu",
+    "incorporationRequired": "Fügen Sie Ihre Gründungsurkunde hinzu",
+    "udyamRequired": "Geben Sie Ihre Udyam-Registrierungsnummer ein",
+    "udyam": "Geben Sie eine gültige Udyam-Registrierungsnummer ein",
     "addressRequired": "Geben Sie Straße und Hausnummer ein",
     "address": "Geben Sie eine gültige Adresse ein",
     "cityRequired": "Geben Sie Ihre Stadt ein",
@@ -70,11 +59,18 @@
     "pinRequired": "Geben Sie Ihre PIN-Postleitzahl ein",
     "pin": "Geben Sie eine gültige PIN-Postleitzahl ein",
     "logoRequired": "Fügen Sie Ihr Firmenlogo hinzu",
-    "fileRequired": "Fügen Sie dieses Dokument hinzu",
     "fileInvalid": "Verwenden Sie eine Datei eines akzeptierten Typs bis 5 MB"
   },
   "kyc": {
-    "documents": "Dokumente"
+    "document": "Geschäftsnachweis",
+    "documentPlaceholder": "Dokument auswählen",
+    "proof": "Dokument",
+    "options": {
+      "gst": "GST-Bescheinigung",
+      "incorporation": "Gründungsurkunde",
+      "udyam": "Udyam-Registrierungsnummer"
+    },
+    "udyamHint": "Zum Beispiel UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Danke, Ihre Angaben sind da",

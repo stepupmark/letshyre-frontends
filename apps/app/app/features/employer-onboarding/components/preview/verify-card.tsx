@@ -1,43 +1,52 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
-import { Check, FileText, MapPin } from "lucide-react"
+import { Check, MapPin } from "lucide-react"
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { useFieldValid } from "@/hooks/use-field-valid"
-import { mask } from "@/lib/company-ids"
+import { formatUdyam, KYC_DOCUMENT_TYPES, mask, UDYAM } from "@/lib/company-ids"
 
-import {
-  KYC_DOCUMENTS,
-  type Values,
-} from "../../schemas/onboarding-form.schema"
+import { PROOF, type Values } from "../../schemas/onboarding-form.schema"
 
-/** A certificate that collects a check for each number that passes and each document added. */
+/** A certificate that collects a check once a document is chosen and once its proof is in. */
 export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
-  const isValid = useFieldValid(form)
-  const [registration, pan, gst, city, state] = useWatch({
+  const [type, gst, incorporation, udyam, city, state] = useWatch({
     control: form.control,
     name: [
-      "company_registration_number",
-      "pan_number",
-      "gst_number",
+      "kyc_document_type",
+      "gst_certificate",
+      "registration_certificate",
+      "udyam_number",
       "address_city",
       "address_state",
     ],
   })
-  const documents = useWatch({
-    control: form.control,
-    name: KYC_DOCUMENTS.map((doc) => doc.name),
-  })
+  const choice = KYC_DOCUMENT_TYPES.find((id) => id === type)
+  const file = choice === "gst" ? gst : incorporation
+  const number = formatUdyam(udyam)
+  const proof =
+    choice === "udyam"
+      ? UDYAM.test(number)
+        ? mask(number, 6)
+        : undefined
+      : choice && file instanceof File
+        ? file.name
+        : undefined
   const location = [city, state].filter((part) => part.trim()).join(", ")
   const rows = [
     {
-      label: t("fields.registration"),
-      value: registration,
-      ok: isValid("company_registration_number"),
+      key: "document",
+      label: t("kyc.document"),
+      value: choice && t(`kyc.options.${choice}`),
+      ok: Boolean(choice),
     },
-    { label: t("fields.pan"), value: pan, ok: isValid("pan_number") },
-    { label: t("fields.gst"), value: gst, ok: isValid("gst_number") },
+    {
+      key: choice ? PROOF[choice] : "proof",
+      label: choice ? t(`kyc.options.${choice}`) : t("kyc.proof"),
+      value: proof,
+      ok: Boolean(proof),
+      mono: choice === "udyam",
+    },
   ]
   const passed = rows.filter((row) => row.ok).length
 
@@ -46,7 +55,7 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
       <CertificateArt passed={passed} total={rows.length} />
       <ul className="flex flex-col gap-3">
         {rows.map((row) => (
-          <li key={row.label} className="flex items-center gap-3 text-sm">
+          <li key={row.key} className="flex items-center gap-3 text-sm">
             <span
               className={cn(
                 "grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-300",
@@ -59,40 +68,19 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
               {row.label}
             </span>
             {row.value ? (
-              <span className="font-mono text-xs tracking-wider tabular-nums">
-                {mask(row.value)}
+              <span
+                className={cn(
+                  "max-w-1/2 truncate text-xs",
+                  row.mono && "font-mono tracking-wider tabular-nums"
+                )}
+              >
+                {row.value}
               </span>
             ) : (
               <span className="h-2.5 w-16 rounded-full bg-muted-foreground/15" />
             )}
           </li>
         ))}
-      </ul>
-      <ul className="flex flex-col gap-2.5 border-t pt-4">
-        {KYC_DOCUMENTS.map(({ name }, i) => {
-          const done = documents[i] instanceof File
-          return (
-            <li key={name} className="flex items-center gap-3 text-sm">
-              <FileText
-                className={cn(
-                  "size-4 shrink-0 transition-colors duration-300",
-                  done ? "text-brand" : "text-muted-foreground/60"
-                )}
-              />
-              <span
-                className={cn(
-                  "min-w-0 flex-1 truncate",
-                  !done && "text-muted-foreground"
-                )}
-              >
-                {t(`documents.${name}.label`)}
-              </span>
-              {done && (
-                <Check className="pop size-4 text-success" strokeWidth={2.5} />
-              )}
-            </li>
-          )
-        })}
       </ul>
       <p className="flex min-w-0 items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
         <MapPin className="size-4 shrink-0" />

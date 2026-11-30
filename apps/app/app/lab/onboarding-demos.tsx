@@ -77,9 +77,8 @@ export function OnboardingPreviewDemo() {
       linkedin_url: "",
       address_city: "Hyderabad",
       address_state: "Telangana",
-      company_registration_number: "U72900TG2024PTC123456",
-      pan_number: "ABCDE1234F",
-      gst_number: "",
+      kyc_document_type: "udyam",
+      udyam_number: "UDYAM-TS-02-0001234",
     },
   })
 

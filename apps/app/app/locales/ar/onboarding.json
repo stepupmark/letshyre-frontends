@@ -17,9 +17,6 @@
     "description": "ماذا تعمل شركتك؟",
     "descriptionHint": "500 حرف على الأقل.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "رقم تسجيل الشركة",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "العنوان المسجّل",
     "addressLine": "عنوان الشارع",
     "city": "المدينة",
@@ -29,12 +26,6 @@
     "logoHint": "الشكل المربع هو الأفضل"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "شهادة التسجيل"
-    },
-    "gst_certificate": {
-      "label": "شهادة GST"
-    },
     "logoNotSquare": "مقاس هذا الشعار {{width}} × {{height}}. الشعار المربع أفضل لأننا نعرضه داخل مربع."
   },
   "submitting": "جارٍ رفع مستنداتك… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "صِف ما تقوم به شركتك",
     "description": "اكتب 500 حرف على الأقل",
     "descriptionMax": "اكتب 1000 حرف أو أقل",
-    "registrationRequired": "أدخل رقم CIN",
-    "registration": "أدخل رقم CIN صالحًا",
-    "panRequired": "أدخل رقم PAN",
-    "pan": "أدخل رقم PAN صالحًا",
-    "gstRequired": "أدخل رقم GSTIN",
-    "gst": "أدخل رقم GSTIN صالحًا",
-    "gstPan": "رقم GSTIN هذا لا يطابق رقم PAN",
+    "documentRequired": "اختر مستندًا",
+    "gstCertificateRequired": "أضف شهادة GST الخاصة بك",
+    "incorporationRequired": "أضف شهادة التأسيس الخاصة بك",
+    "udyamRequired": "أدخل رقم تسجيل Udyam",
+    "udyam": "أدخل رقم تسجيل Udyam صالحًا",
     "addressRequired": "أدخل عنوان الشارع",
     "address": "أدخل عنوان شارع صالحًا",
     "cityRequired": "أدخل مدينتك",
@@ -70,11 +59,18 @@
     "pinRequired": "أدخل الرمز البريدي PIN",
     "pin": "أدخل رمزًا بريديًا PIN صالحًا",
     "logoRequired": "أضف شعار شركتك",
-    "fileRequired": "أضف هذا المستند",
     "fileInvalid": "استخدم ملفًا من نوع مقبول، حتى 5 ميغابايت"
   },
   "kyc": {
-    "documents": "المستندات"
+    "document": "إثبات النشاط التجاري",
+    "documentPlaceholder": "اختر مستندًا",
+    "proof": "المستند",
+    "options": {
+      "gst": "شهادة GST",
+      "incorporation": "شهادة التأسيس",
+      "udyam": "رقم تسجيل Udyam"
+    },
+    "udyamHint": "مثال: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "شكرًا، وصلتنا بياناتك",

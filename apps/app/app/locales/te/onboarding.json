@@ -17,9 +17,6 @@
     "description": "మీ కంపెనీ ఏం చేస్తుంది?",
     "descriptionHint": "కనీసం 500 అక్షరాలు.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "కంపెనీ నమోదు సంఖ్య",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "నమోదిత చిరునామా",
     "addressLine": "వీధి చిరునామా",
     "city": "నగరం",
@@ -29,12 +26,6 @@
     "logoHint": "చతురస్రాకారం ఉత్తమం"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "నమోదు ధృవపత్రం"
-    },
-    "gst_certificate": {
-      "label": "GST ధృవపత్రం"
-    },
     "logoNotSquare": "ఈ లోగో {{width}} × {{height}}. మేము చతురస్రంలో చూపిస్తాం కాబట్టి చతురస్ర లోగో బాగుంటుంది."
   },
   "submitting": "మీ పత్రాలు అప్‌లోడ్ అవుతున్నాయి… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "మీ కంపెనీ ఏమి చేస్తుందో వివరించండి",
     "description": "కనీసం 500 అక్షరాలు రాయండి",
     "descriptionMax": "1000 లేదా అంతకంటే తక్కువ అక్షరాల్లో రాయండి",
-    "registrationRequired": "మీ CIN నమోదు చేయండి",
-    "registration": "సరైన CIN నమోదు చేయండి",
-    "panRequired": "మీ PAN నమోదు చేయండి",
-    "pan": "సరైన PAN నమోదు చేయండి",
-    "gstRequired": "మీ GSTIN నమోదు చేయండి",
-    "gst": "సరైన GSTIN నమోదు చేయండి",
-    "gstPan": "ఈ GSTIN మీ PAN తో సరిపోలడం లేదు",
+    "documentRequired": "ఒక పత్రాన్ని ఎంచుకోండి",
+    "gstCertificateRequired": "మీ GST సర్టిఫికెట్‌ను జోడించండి",
+    "incorporationRequired": "మీ ఇన్‌కార్పొరేషన్ సర్టిఫికెట్‌ను జోడించండి",
+    "udyamRequired": "మీ ఉద్యమ్ రిజిస్ట్రేషన్ నంబర్ నమోదు చేయండి",
+    "udyam": "చెల్లుబాటయ్యే ఉద్యమ్ రిజిస్ట్రేషన్ నంబర్ నమోదు చేయండి",
     "addressRequired": "మీ వీధి చిరునామాను నమోదు చేయండి",
     "address": "సరైన వీధి చిరునామాను నమోదు చేయండి",
     "cityRequired": "మీ నగరాన్ని నమోదు చేయండి",
@@ -70,11 +59,18 @@
     "pinRequired": "మీ PIN కోడ్‌ను నమోదు చేయండి",
     "pin": "సరైన PIN కోడ్‌ను నమోదు చేయండి",
     "logoRequired": "మీ కంపెనీ లోగోను జోడించండి",
-    "fileRequired": "ఈ పత్రాన్ని జోడించండి",
     "fileInvalid": "అంగీకరించిన రకం ఫైల్, 5 MB వరకు, ఉపయోగించండి"
   },
   "kyc": {
-    "documents": "పత్రాలు"
+    "document": "వ్యాపార రుజువు",
+    "documentPlaceholder": "ఒక పత్రాన్ని ఎంచుకోండి",
+    "proof": "పత్రం",
+    "options": {
+      "gst": "GST ధృవపత్రం",
+      "incorporation": "ఇన్‌కార్పొరేషన్ సర్టిఫికెట్",
+      "udyam": "ఉద్యమ్ రిజిస్ట్రేషన్ నంబర్"
+    },
+    "udyamHint": "ఉదాహరణకు, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "ధన్యవాదాలు, మీ వివరాలు అందాయి",

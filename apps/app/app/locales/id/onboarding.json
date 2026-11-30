@@ -17,9 +17,6 @@
     "description": "Apa yang dilakukan perusahaan Anda?",
     "descriptionHint": "Minimal 500 karakter.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Nomor registrasi perusahaan",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Alamat terdaftar",
     "addressLine": "Alamat jalan",
     "city": "Kota",
@@ -29,12 +26,6 @@
     "logoHint": "Paling bagus berbentuk persegi"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Sertifikat registrasi"
-    },
-    "gst_certificate": {
-      "label": "Sertifikat GST"
-    },
     "logoNotSquare": "Logo ini {{width}} × {{height}}. Logo persegi terlihat paling baik karena kami menampilkannya dalam persegi."
   },
   "submitting": "Mengunggah dokumen Anda… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Jelaskan apa yang dilakukan perusahaan Anda",
     "description": "Tulis minimal 500 karakter",
     "descriptionMax": "Tulis paling banyak 1000 karakter",
-    "registrationRequired": "Masukkan CIN Anda",
-    "registration": "Masukkan CIN yang valid",
-    "panRequired": "Masukkan PAN Anda",
-    "pan": "Masukkan PAN yang valid",
-    "gstRequired": "Masukkan GSTIN Anda",
-    "gst": "Masukkan GSTIN yang valid",
-    "gstPan": "GSTIN ini tidak cocok dengan PAN Anda",
+    "documentRequired": "Pilih dokumen",
+    "gstCertificateRequired": "Tambahkan sertifikat GST Anda",
+    "incorporationRequired": "Tambahkan akta pendirian Anda",
+    "udyamRequired": "Masukkan nomor registrasi Udyam Anda",
+    "udyam": "Masukkan nomor registrasi Udyam yang valid",
     "addressRequired": "Masukkan alamat jalan Anda",
     "address": "Masukkan alamat jalan yang valid",
     "cityRequired": "Masukkan kota Anda",
@@ -70,11 +59,18 @@
     "pinRequired": "Masukkan kode PIN Anda",
     "pin": "Masukkan kode PIN yang valid",
     "logoRequired": "Tambahkan logo perusahaan Anda",
-    "fileRequired": "Tambahkan dokumen ini",
     "fileInvalid": "Gunakan file dengan jenis yang diterima, hingga 5 MB"
   },
   "kyc": {
-    "documents": "Dokumen"
+    "document": "Bukti usaha",
+    "documentPlaceholder": "Pilih dokumen",
+    "proof": "Dokumen",
+    "options": {
+      "gst": "Sertifikat GST",
+      "incorporation": "Akta pendirian",
+      "udyam": "Nomor registrasi Udyam"
+    },
+    "udyamHint": "Contoh: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Terima kasih, detail Anda sudah masuk",

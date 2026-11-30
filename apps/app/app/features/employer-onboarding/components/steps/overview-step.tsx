@@ -9,12 +9,13 @@ import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { FileImage } from "@/components/file-image"
 import { SubmitProgress } from "@/components/submit-progress"
+import { formatUdyam, KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 import { formatBytes } from "@/lib/file-rules"
 import { industriesQuery } from "@/lib/industries"
 
 import {
   joinAddress,
-  KYC_DOCUMENTS,
+  PROOF,
   type StepId,
   type Values,
 } from "../../schemas/onboarding-form.schema"
@@ -47,6 +48,9 @@ export function OverviewStep({
     industries.data?.find((item) => item.value === values.company_industry)
       ?.label ?? values.company_industry
   const logo = values.company_logo
+  const choice = KYC_DOCUMENT_TYPES.find(
+    (id) => id === values.kyc_document_type
+  )
 
   const fileValue = (file: unknown) =>
     file instanceof File ? (
@@ -106,19 +110,29 @@ export function OverviewStep({
           onEdit("kyc")
         }}
         rows={[
+          ...(choice
+            ? [
+                {
+                  label: t("kyc.document"),
+                  value: t(`kyc.options.${choice}`),
+                },
+                choice === "udyam"
+                  ? {
+                      label: t("kyc.options.udyam"),
+                      value: formatUdyam(values.udyam_number ?? ""),
+                      mono: true,
+                    }
+                  : {
+                      label: t("kyc.proof"),
+                      value: fileValue(values[PROOF[choice]]),
+                    },
+              ]
+            : []),
           {
-            label: t("fields.registration"),
-            value: values.company_registration_number,
-            mono: true,
-          },
-          { label: t("fields.pan"), value: values.pan_number, mono: true },
-          { label: t("fields.gst"), value: values.gst_number, mono: true },
-          { label: t("fields.address"), value: joinAddress(values) },
-          ...KYC_DOCUMENTS.map(({ name }) => ({
-            label: t(`documents.${name}.label`),
-            value: fileValue(values[name]),
+            label: t("fields.address"),
+            value: joinAddress(values),
             wide: true,
-          })),
+          },
         ]}
       />
 

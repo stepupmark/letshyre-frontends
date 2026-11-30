@@ -17,9 +17,6 @@
     "description": "ನಿಮ್ಮ ಕಂಪನಿ ಏನು ಮಾಡುತ್ತದೆ?",
     "descriptionHint": "ಕನಿಷ್ಠ 500 ಅಕ್ಷರಗಳು.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "ಕಂಪನಿ ನೋಂದಣಿ ಸಂಖ್ಯೆ",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "ನೋಂದಾಯಿತ ವಿಳಾಸ",
     "addressLine": "ರಸ್ತೆ ವಿಳಾಸ",
     "city": "ನಗರ",
@@ -29,12 +26,6 @@
     "logoHint": "ಚೌಕಾಕಾರದ ಲೋಗೋ ಉತ್ತಮ"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "ನೋಂದಣಿ ಪ್ರಮಾಣಪತ್ರ"
-    },
-    "gst_certificate": {
-      "label": "GST ಪ್ರಮಾಣಪತ್ರ"
-    },
     "logoNotSquare": "ಈ ಲೋಗೋ {{width}} × {{height}}. ನಾವು ಚೌಕದಲ್ಲಿ ತೋರಿಸುವುದರಿಂದ ಚೌಕ ಲೋಗೋ ಉತ್ತಮ."
   },
   "submitting": "ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "ನಿಮ್ಮ ಕಂಪನಿ ಏನು ಮಾಡುತ್ತದೆ ಎಂದು ವಿವರಿಸಿ",
     "description": "ಕನಿಷ್ಠ 500 ಅಕ್ಷರಗಳನ್ನು ಬರೆಯಿರಿ",
     "descriptionMax": "1000 ಅಥವಾ ಕಡಿಮೆ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಿರಿ",
-    "registrationRequired": "ನಿಮ್ಮ CIN ನಮೂದಿಸಿ",
-    "registration": "ಮಾನ್ಯ CIN ನಮೂದಿಸಿ",
-    "panRequired": "ನಿಮ್ಮ PAN ನಮೂದಿಸಿ",
-    "pan": "ಮಾನ್ಯ PAN ನಮೂದಿಸಿ",
-    "gstRequired": "ನಿಮ್ಮ GSTIN ನಮೂದಿಸಿ",
-    "gst": "ಮಾನ್ಯ GSTIN ನಮೂದಿಸಿ",
-    "gstPan": "ಈ GSTIN ನಿಮ್ಮ PAN ಗೆ ಹೊಂದುತ್ತಿಲ್ಲ",
+    "documentRequired": "ದಾಖಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "gstCertificateRequired": "ನಿಮ್ಮ GST ಪ್ರಮಾಣಪತ್ರ ಸೇರಿಸಿ",
+    "incorporationRequired": "ನಿಮ್ಮ ಸಂಸ್ಥಾಪನಾ ಪ್ರಮಾಣಪತ್ರ ಸೇರಿಸಿ",
+    "udyamRequired": "ನಿಮ್ಮ ಉದ್ಯಮ್ ನೋಂದಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
+    "udyam": "ಮಾನ್ಯವಾದ ಉದ್ಯಮ್ ನೋಂದಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
     "addressRequired": "ನಿಮ್ಮ ರಸ್ತೆ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ",
     "address": "ಮಾನ್ಯ ರಸ್ತೆ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ",
     "cityRequired": "ನಿಮ್ಮ ನಗರವನ್ನು ನಮೂದಿಸಿ",
@@ -70,11 +59,18 @@
     "pinRequired": "ನಿಮ್ಮ PIN ಕೋಡ್ ನಮೂದಿಸಿ",
     "pin": "ಮಾನ್ಯವಾದ PIN ಕೋಡ್ ನಮೂದಿಸಿ",
     "logoRequired": "ನಿಮ್ಮ ಕಂಪನಿಯ ಲೋಗೋ ಸೇರಿಸಿ",
-    "fileRequired": "ಈ ದಾಖಲೆ ಸೇರಿಸಿ",
     "fileInvalid": "ಸ್ವೀಕಾರಾರ್ಹ ಪ್ರಕಾರದ, 5 MB ವರೆಗಿನ ಫೈಲ್ ಬಳಸಿ"
   },
   "kyc": {
-    "documents": "ದಾಖಲೆಗಳು"
+    "document": "ವ್ಯವಹಾರದ ಪುರಾವೆ",
+    "documentPlaceholder": "ದಾಖಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "proof": "ದಾಖಲೆ",
+    "options": {
+      "gst": "GST ಪ್ರಮಾಣಪತ್ರ",
+      "incorporation": "ಸಂಸ್ಥಾಪನಾ ಪ್ರಮಾಣಪತ್ರ",
+      "udyam": "ಉದ್ಯಮ್ ನೋಂದಣಿ ಸಂಖ್ಯೆ"
+    },
+    "udyamHint": "ಉದಾಹರಣೆಗೆ, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "ಧನ್ಯವಾದಗಳು, ನಿಮ್ಮ ವಿವರಗಳು ಬಂದಿವೆ",

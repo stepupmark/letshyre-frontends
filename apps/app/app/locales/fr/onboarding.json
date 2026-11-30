@@ -17,9 +17,6 @@
     "description": "Que fait votre entreprise ?",
     "descriptionHint": "Au moins 500 caractères.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Numéro d'immatriculation de l'entreprise",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Adresse du siège",
     "addressLine": "Adresse",
     "city": "Ville",
@@ -29,12 +26,6 @@
     "logoHint": "Un format carré est idéal"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Certificat d'immatriculation"
-    },
-    "gst_certificate": {
-      "label": "Certificat GST"
-    },
     "logoNotSquare": "Ce logo mesure {{width}} × {{height}}. Un logo carré rend mieux, car nous l'affichons dans un carré."
   },
   "submitting": "Import de vos documents… {{percent}} %",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Décrivez l'activité de votre entreprise",
     "description": "Écrivez au moins 500 caractères",
     "descriptionMax": "Écrivez 1000 caractères maximum",
-    "registrationRequired": "Saisissez votre CIN",
-    "registration": "Saisissez un CIN valide",
-    "panRequired": "Saisissez votre PAN",
-    "pan": "Saisissez un PAN valide",
-    "gstRequired": "Saisissez votre GSTIN",
-    "gst": "Saisissez un GSTIN valide",
-    "gstPan": "Ce GSTIN ne correspond pas à votre PAN",
+    "documentRequired": "Choisissez un document",
+    "gstCertificateRequired": "Ajoutez votre certificat GST",
+    "incorporationRequired": "Ajoutez votre certificat de constitution",
+    "udyamRequired": "Saisissez votre numéro d'enregistrement Udyam",
+    "udyam": "Saisissez un numéro d'enregistrement Udyam valide",
     "addressRequired": "Saisissez votre adresse",
     "address": "Saisissez une adresse valide",
     "cityRequired": "Saisissez votre ville",
@@ -70,11 +59,18 @@
     "pinRequired": "Saisissez votre code PIN",
     "pin": "Saisissez un code PIN valide",
     "logoRequired": "Ajoutez le logo de votre entreprise",
-    "fileRequired": "Ajoutez ce document",
     "fileInvalid": "Utilisez un fichier d'un type accepté, jusqu'à 5 Mo"
   },
   "kyc": {
-    "documents": "Documents"
+    "document": "Justificatif d'activité",
+    "documentPlaceholder": "Choisissez un document",
+    "proof": "Document",
+    "options": {
+      "gst": "Certificat GST",
+      "incorporation": "Certificat de constitution",
+      "udyam": "Numéro d'enregistrement Udyam"
+    },
+    "udyamHint": "Par exemple, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Merci, vos informations sont enregistrées",

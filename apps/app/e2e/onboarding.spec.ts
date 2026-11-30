@@ -86,36 +86,55 @@ test("a new employer completes company details and KYC, reviews them, then reach
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "KYC" })).toBeAttached()
-  await page
-    .getByLabel("Company registration number")
-    .fill("U72900TG2024PTC123456")
-  await page.getByLabel("PAN", { exact: true }).fill("abcde1234f")
-  await expect(page.getByLabel("PAN", { exact: true })).toHaveValue(
-    "ABCDE1234F"
-  )
-  await page.getByLabel("GSTIN", { exact: true }).fill("36ABCDE1234F1Z")
   await page.getByLabel("Street address").fill("1 Hitech City")
   await page.getByLabel("City").fill("Hyderabad")
   await page.getByLabel("State").fill("Telangana")
   await page.getByLabel("PIN code").fill("500081")
-  const files = page.locator('input[type="file"]')
-  await files.nth(0).setInputFiles(pdf("certificate.pdf"))
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page.getByText("Enter a valid GSTIN")).toBeVisible()
-  await expect(page.getByText("Add this document")).toBeVisible()
-  await axe(page)
-  await page.getByLabel("GSTIN", { exact: true }).fill("36ABCDE1234F1Z5")
-  await files.nth(0).setInputFiles(pdf("gst.pdf"))
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Choose a document" })
+  ).toBeVisible()
 
-  // a refresh keeps the place, the typed details and the picked files
-  await expect.poll(() => storedFiles(page)).toBe(3)
+  const choose = async (option: string) => {
+    await page.getByRole("combobox", { name: "Proof of business" }).click()
+    await page.getByRole("option", { name: option }).click()
+  }
+  const udyam = page.getByLabel("Udyam registration number")
+
+  await choose("Udyam registration number")
+  await udyam.fill("udyam ts 02 000123")
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(
+    page.getByText("Enter a valid Udyam registration number")
+  ).toBeVisible()
+  await axe(page)
+
+  // switching keeps each document's own value and drops the last one's error
+  await choose("GST certificate")
+  await expect(
+    page.getByText("Enter a valid Udyam registration number")
+  ).toBeHidden()
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByText("Add your GST certificate")).toBeVisible()
+  await page.locator('input[type="file"]').setInputFiles(pdf("gst.pdf"))
+
+  // a refresh keeps the place, the choice, the typed number and the picked files
+  await expect.poll(() => storedFiles(page)).toBe(2)
   await page.waitForTimeout(800)
   await page.reload()
   await expect(page).toHaveURL("/employer/onboarding?step=kyc")
-  await expect(page.getByLabel("GSTIN", { exact: true })).toHaveValue(
-    "36ABCDE1234F1Z5"
-  )
-  await expect(page.getByText("gst.pdf")).toBeVisible()
+  await expect(
+    page.getByRole("combobox", { name: "Proof of business" })
+  ).toContainText("GST certificate")
+  await expect(page.getByText("gst.pdf").first()).toBeVisible()
+
+  await choose("Udyam registration number")
+  await expect(udyam).toHaveValue("UDYAM TS 02 000123")
+  await udyam.fill("udyam ts 02 0001234")
+  await udyam.blur()
+  await expect(udyam).toHaveValue("UDYAM-TS-02-0001234")
+  await choose("GST certificate")
+  await expect(page.getByText("gst.pdf").first()).toBeVisible()
   await page.getByRole("button", { name: "Continue" }).click()
 
   const sections = {
@@ -126,10 +145,9 @@ test("a new employer completes company details and KYC, reviews them, then reach
       "https://in.linkedin.com/company/acme",
     ],
     KYC: [
-      "ABCDE1234F",
-      "1 Hitech City, Hyderabad, Telangana 500081",
-      "certificate.pdf",
+      "GST certificate",
       "gst.pdf",
+      "1 Hitech City, Hyderabad, Telangana 500081",
     ],
   }
   for (const [name, values] of Object.entries(sections)) {
@@ -137,10 +155,15 @@ test("a new employer completes company details and KYC, reviews them, then reach
     for (const value of values)
       await expect(section.getByText(value, { exact: true })).toBeVisible()
   }
+  await expect(
+    page.getByRole("region", { name: "KYC" }).getByText("UDYAM-TS-02-0001234")
+  ).toBeHidden()
   await axe(page)
 
   await page.getByRole("button", { name: "Edit KYC" }).click()
-  await expect(page.getByLabel("PAN", { exact: true })).toBeVisible()
+  await expect(
+    page.getByRole("combobox", { name: "Proof of business" })
+  ).toBeVisible()
   await page.getByRole("button", { name: "Continue" }).click()
   await page.getByRole("button", { name: "Submit for verification" }).click()
 
@@ -150,13 +173,16 @@ test("a new employer completes company details and KYC, reviews them, then reach
   for (const part of [
     'name="company_name"',
     "Acme Labs",
-    'name="pan_number"',
-    "ABCDE1234F",
+    'name="kyc_document_type"',
     "1 Hitech City, Hyderabad, Telangana 500081",
     'filename="logo.png"',
     'filename="gst.pdf"',
   ])
     expect(sent).toContain(part)
+  // only the chosen document's proof is sent
+  expect(sent).toMatch(/name="kyc_document_type"\r\n\r\ngst\r\n/)
+  expect(sent).not.toContain('name="udyam_number"')
+  expect(sent).not.toContain('name="registration_certificate"')
 
   await page.getByRole("link", { name: "Go to the dashboard" }).click()
   await expect(page).toHaveURL("/employer/dashboard")

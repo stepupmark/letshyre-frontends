@@ -1,7 +1,14 @@
 import { z } from "zod"
 
 import { joinAddress as join } from "@/lib/address"
-import { CIN, GSTIN, isLinkedIn, PAN, PIN_CODE } from "@/lib/company-ids"
+import {
+  formatUdyam,
+  isLinkedIn,
+  KYC_DOCUMENT_TYPES,
+  PIN_CODE,
+  UDYAM,
+  type KycDocumentType,
+} from "@/lib/company-ids"
 import type { FileRules } from "@/lib/file-rules"
 import { checkFile } from "@/lib/file-rules"
 
@@ -11,10 +18,18 @@ export const LOGO_RULES: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
   maxBytes: MAX,
 }
-const DOCUMENT: FileRules = {
-  accept: [".pdf", ".doc", ".docx"],
+// certificates are often scanned or photographed, so images count too
+export const PROOF_RULES: FileRules = {
+  accept: [".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"],
   maxBytes: MAX,
 }
+
+/** The one field that proves each option. */
+export const PROOF = {
+  gst: "gst_certificate",
+  incorporation: "registration_certificate",
+  udyam: "udyam_number",
+} as const satisfies Record<KycDocumentType, string>
 
 export const TEXT_FIELDS = [
   "company_name",
@@ -23,9 +38,8 @@ export const TEXT_FIELDS = [
   "company_industry",
   "linkedin_url",
   "company_description",
-  "company_registration_number",
-  "pan_number",
-  "gst_number",
+  "kyc_document_type",
+  "udyam_number",
   "address_line",
   "address_city",
   "address_state",
@@ -34,8 +48,8 @@ export const TEXT_FIELDS = [
 
 export const FILE_FIELDS = [
   "company_logo",
-  "registration_certificate",
   "gst_certificate",
+  "registration_certificate",
 ] as const
 
 export const STEPS = {
@@ -49,15 +63,14 @@ export const STEPS = {
     "official_email",
   ],
   kyc: [
-    "company_registration_number",
-    "pan_number",
-    "gst_number",
+    "kyc_document_type",
+    "gst_certificate",
+    "registration_certificate",
+    "udyam_number",
     "address_line",
     "address_city",
     "address_state",
     "address_pin",
-    "registration_certificate",
-    "gst_certificate",
   ],
   overview: [],
 } as const satisfies Record<
@@ -67,13 +80,6 @@ export const STEPS = {
 
 export type StepId = keyof typeof STEPS
 type TextField = (typeof TEXT_FIELDS)[number]
-type FileField = (typeof FILE_FIELDS)[number]
-export type KycDocument = Exclude<FileField, "company_logo">
-
-export const KYC_DOCUMENTS: { name: KycDocument; rules: FileRules }[] = [
-  { name: "registration_certificate", rules: DOCUMENT },
-  { name: "gst_certificate", rules: DOCUMENT },
-]
 
 export const MESSAGES = [
   "nameRequired",
@@ -90,13 +96,11 @@ export const MESSAGES = [
   "descriptionRequired",
   "description",
   "descriptionMax",
-  "registrationRequired",
-  "registration",
-  "panRequired",
-  "pan",
-  "gstRequired",
-  "gst",
-  "gstPan",
+  "documentRequired",
+  "gstCertificateRequired",
+  "incorporationRequired",
+  "udyamRequired",
+  "udyam",
   "addressRequired",
   "address",
   "cityRequired",
@@ -106,29 +110,25 @@ export const MESSAGES = [
   "pinRequired",
   "pin",
   "logoRequired",
-  "fileRequired",
   "fileInvalid",
 ] as const
 export type Messages = Record<(typeof MESSAGES)[number], string>
 
-/** A GSTIN carries the PAN in characters 3–12, so a typo in either shows here. */
-const gstMatchesPan = (v: { pan_number: string; gst_number: string }) =>
-  v.gst_number.trim().slice(2, 12) === v.pan_number.trim()
+const isFile = (value: unknown): value is File => value instanceof File
 
 export const makeSchema = (m: Messages) => {
-  const file = (rules: FileRules, required = m.fileRequired) =>
-    z
-      // abort: false, or a missing document would skip the GSTIN check
-      .custom<File>((value) => value instanceof File, {
-        message: required,
-        abort: false,
-      })
-      .refine(
-        (value) => !(value instanceof File) || checkFile(value, rules) === null,
-        m.fileInvalid
-      )
   // the required message comes first, so an empty field never shows the format one
   const filled = (required: string) => z.string().trim().min(1, required)
+  // proofs of the options not chosen are kept, so switching back restores them
+  const proofFile = z
+    .custom<File>(isFile, { message: m.fileInvalid, abort: false })
+    .refine(
+      (value) => !isFile(value) || checkFile(value, PROOF_RULES) === null,
+      m.fileInvalid
+    )
+    .optional()
+  // run even when other fields fail, so every missing proof shows on the first Continue
+  const always = { when: () => true }
 
   const base = z.object({
     company_name: filled(m.nameRequired).min(2, m.nameMin).max(100, m.nameMax),
@@ -141,36 +141,67 @@ export const makeSchema = (m: Messages) => {
     company_description: filled(m.descriptionRequired)
       .min(500, m.description)
       .max(1000, m.descriptionMax),
-    company_registration_number: filled(m.registrationRequired).regex(
-      CIN,
-      m.registration
-    ),
-    pan_number: filled(m.panRequired).regex(PAN, m.pan),
-    gst_number: filled(m.gstRequired).regex(GSTIN, m.gst),
+    // the form starts with "" until a document is chosen
+    kyc_document_type: z
+      .enum(["", ...KYC_DOCUMENT_TYPES], m.documentRequired)
+      .refine((value) => value.length > 0, m.documentRequired),
+    gst_certificate: proofFile,
+    registration_certificate: proofFile,
+    udyam_number: z.string(),
     address_line: filled(m.addressRequired).min(5, m.address),
     address_city: filled(m.cityRequired).min(2, m.city),
     address_state: filled(m.stateRequired).min(2, m.state),
     address_pin: filled(m.pinRequired).regex(PIN_CODE, m.pin),
-    company_logo: file(LOGO_RULES, m.logoRequired),
-    registration_certificate: file(DOCUMENT),
-    gst_certificate: file(DOCUMENT),
+    // abort: false, or a missing logo would skip the proof checks below
+    company_logo: z
+      .custom<File>(isFile, { message: m.logoRequired, abort: false })
+      .refine(
+        (value) => !isFile(value) || checkFile(value, LOGO_RULES) === null,
+        m.fileInvalid
+      ),
   })
+
+  type Input = z.input<typeof base>
+  const udyam = (v: Input) => v.udyam_number.trim()
+  const schema = base
+    .refine((v) => v.kyc_document_type !== "gst" || isFile(v.gst_certificate), {
+      ...always,
+      path: ["gst_certificate"],
+      message: m.gstCertificateRequired,
+    })
+    .refine(
+      (v) =>
+        v.kyc_document_type !== "incorporation" ||
+        isFile(v.registration_certificate),
+      {
+        ...always,
+        path: ["registration_certificate"],
+        message: m.incorporationRequired,
+      }
+    )
+    .refine((v) => v.kyc_document_type !== "udyam" || udyam(v) !== "", {
+      ...always,
+      path: ["udyam_number"],
+      message: m.udyamRequired,
+    })
+    .refine(
+      (v) =>
+        v.kyc_document_type !== "udyam" ||
+        udyam(v) === "" ||
+        UDYAM.test(formatUdyam(udyam(v))),
+      { ...always, path: ["udyam_number"], message: m.udyam }
+    )
+
   return {
-    schema: base.refine(gstMatchesPan, {
-      path: ["gst_number"],
-      message: m.gstPan,
-      // only once both look right on their own
-      when: ({ issues }) =>
-        !issues.some((issue) =>
-          ["pan_number", "gst_number"].includes(String(issue.path?.[0]))
-        ),
-    }),
-    isComplete: (step: StepId, values: z.input<typeof base>) => {
-      const mask: Partial<Record<keyof typeof base.shape, true>> = {}
-      for (const key of STEPS[step]) mask[key] = true
+    schema,
+    isComplete: (step: StepId, values: Input) => {
+      const result = schema.safeParse(values)
+      const fields: readonly string[] = STEPS[step]
       return (
-        base.pick(mask).safeParse(values).success &&
-        (step !== "kyc" || gstMatchesPan(values))
+        result.success ||
+        !result.error.issues.some((issue) =>
+          fields.includes(String(issue.path[0]))
+        )
       )
     },
   }

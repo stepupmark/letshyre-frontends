@@ -17,9 +17,6 @@
     "description": "آپ کی کمپنی کیا کرتی ہے؟",
     "descriptionHint": "کم از کم 500 حروف۔",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "کمپنی رجسٹریشن نمبر",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "رجسٹرڈ پتہ",
     "addressLine": "گلی کا پتا",
     "city": "شہر",
@@ -29,12 +26,6 @@
     "logoHint": "مربع شکل بہترین رہتی ہے"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "رجسٹریشن سرٹیفکیٹ"
-    },
-    "gst_certificate": {
-      "label": "GST سرٹیفکیٹ"
-    },
     "logoNotSquare": "یہ لوگو {{width}} × {{height}} ہے۔ مربع لوگو بہتر لگتا ہے کیونکہ ہم اسے مربع میں دکھاتے ہیں۔"
   },
   "submitting": "آپ کی دستاویزات اپ لوڈ ہو رہی ہیں… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "بتائیں کہ آپ کی کمپنی کیا کرتی ہے",
     "description": "کم از کم 500 حروف لکھیں",
     "descriptionMax": "1000 یا اس سے کم حروف لکھیں",
-    "registrationRequired": "اپنا CIN درج کریں",
-    "registration": "درست CIN درج کریں",
-    "panRequired": "اپنا PAN درج کریں",
-    "pan": "درست PAN درج کریں",
-    "gstRequired": "اپنا GSTIN درج کریں",
-    "gst": "درست GSTIN درج کریں",
-    "gstPan": "یہ GSTIN آپ کے PAN سے میل نہیں کھاتا",
+    "documentRequired": "کوئی دستاویز منتخب کریں",
+    "gstCertificateRequired": "اپنا GST سرٹیفکیٹ شامل کریں",
+    "incorporationRequired": "اپنا سرٹیفکیٹ آف انکارپوریشن شامل کریں",
+    "udyamRequired": "اپنا ادیم رجسٹریشن نمبر درج کریں",
+    "udyam": "درست ادیم رجسٹریشن نمبر درج کریں",
     "addressRequired": "اپنا گلی کا پتہ درج کریں",
     "address": "درست گلی کا پتہ درج کریں",
     "cityRequired": "اپنا شہر درج کریں",
@@ -70,11 +59,18 @@
     "pinRequired": "اپنا PIN کوڈ درج کریں",
     "pin": "درست PIN کوڈ درج کریں",
     "logoRequired": "اپنی کمپنی کا لوگو شامل کریں",
-    "fileRequired": "یہ دستاویز شامل کریں",
     "fileInvalid": "قابلِ قبول قسم کی فائل استعمال کریں، 5 MB تک"
   },
   "kyc": {
-    "documents": "دستاویزات"
+    "document": "کاروبار کا ثبوت",
+    "documentPlaceholder": "کوئی دستاویز منتخب کریں",
+    "proof": "دستاویز",
+    "options": {
+      "gst": "GST سرٹیفکیٹ",
+      "incorporation": "سرٹیفکیٹ آف انکارپوریشن",
+      "udyam": "ادیم رجسٹریشن نمبر"
+    },
+    "udyamHint": "مثال: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "شکریہ، آپ کی تفصیلات مل گئیں",

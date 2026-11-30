@@ -4,6 +4,7 @@ import { clearDraft, LEGACY_DRAFTS, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
 import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
+import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 
 import {
   FILE_FIELDS,
@@ -24,9 +25,8 @@ const EMPTY: Draft = {
   company_industry: "",
   linkedin_url: "",
   company_description: "",
-  company_registration_number: "",
-  pan_number: "",
-  gst_number: "",
+  kyc_document_type: "",
+  udyam_number: "",
   address_line: "",
   address_city: "",
   address_state: "",
@@ -40,12 +40,14 @@ export function startingDraft(email: string): Draft {
   const legacy = deviceStore(LEGACY_DRAFT).readJson() as Saved | null
   const { company_address, ...saved }: Saved =
     loadDraft<Saved>(DRAFT) ?? legacy ?? {}
-  return {
+  const draft = {
     ...EMPTY,
     official_email: email,
     address_line: company_address ?? "",
     ...pickText(saved),
   }
+  const option = KYC_DOCUMENT_TYPES.find((id) => id === draft.kyc_document_type)
+  return { ...draft, kyc_document_type: option ?? "" }
 }
 
 // only text goes to localStorage; a File would come back as {}

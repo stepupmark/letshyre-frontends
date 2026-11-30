@@ -11,58 +11,20 @@ import { checkOnBlur } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import type { Values } from "../../schemas/onboarding-form.schema"
-import { KycDocuments } from "./kyc-documents"
+import { KycDocumentField } from "./kyc-document-field"
+import { KycProof } from "./kyc-proof"
 
 export function KycStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
   const isValid = useFieldValid(form)
   const { errors } = form.formState
 
-  const upperField = (
-    name: "company_registration_number" | "pan_number" | "gst_number"
-  ) => ({
-    ...checkOnBlur(form, name),
-    onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
-      form.setValue(name, event.target.value.toUpperCase(), {
-        shouldValidate: Boolean(errors[name]),
-      })
-    },
-  })
-
   return (
     <FieldGroup>
-      <TextField
-        label={t("fields.registration")}
-        autoCapitalize="characters"
-        spellCheck={false}
-        maxLength={21}
-        className="font-mono tracking-wider uppercase"
-        valid={isValid("company_registration_number")}
-        error={errors.company_registration_number?.message}
-        {...upperField("company_registration_number")}
-      />
-      <div className="grid gap-5 md:grid-cols-2">
-        <TextField
-          label={t("fields.pan")}
-          autoCapitalize="characters"
-          spellCheck={false}
-          maxLength={10}
-          className="font-mono tracking-wider uppercase"
-          valid={isValid("pan_number")}
-          error={errors.pan_number?.message}
-          {...upperField("pan_number")}
-        />
-        <TextField
-          label={t("fields.gst")}
-          autoCapitalize="characters"
-          spellCheck={false}
-          maxLength={15}
-          className="font-mono tracking-wider uppercase"
-          valid={isValid("gst_number")}
-          error={errors.gst_number?.message}
-          {...upperField("gst_number")}
-        />
-      </div>
+      <FieldGroup className="gap-4">
+        <KycDocumentField form={form} />
+        <KycProof form={form} />
+      </FieldGroup>
       <FieldSet>
         <FieldLegend>{t("fields.address")}</FieldLegend>
         <FieldGroup className="gap-4">
@@ -100,10 +62,6 @@ export function KycStep({ form }: { form: UseFormReturn<Values> }) {
             />
           </div>
         </FieldGroup>
-      </FieldSet>
-      <FieldSet>
-        <FieldLegend>{t("kyc.documents")}</FieldLegend>
-        <KycDocuments form={form} />
       </FieldSet>
     </FieldGroup>
   )

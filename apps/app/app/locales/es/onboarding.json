@@ -17,9 +17,6 @@
     "description": "¿A qué se dedica su empresa?",
     "descriptionHint": "Al menos 500 caracteres.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Número de registro de la empresa",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Domicilio social",
     "addressLine": "Dirección",
     "city": "Ciudad",
@@ -29,12 +26,6 @@
     "logoHint": "Mejor si es cuadrado"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Certificado de registro"
-    },
-    "gst_certificate": {
-      "label": "Certificado de GST"
-    },
     "logoNotSquare": "Este logo mide {{width}} × {{height}}. Uno cuadrado se ve mejor, porque lo mostramos en un cuadrado."
   },
   "submitting": "Subiendo sus documentos… {{percent}} %",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Describa a qué se dedica su empresa",
     "description": "Escriba al menos 500 caracteres",
     "descriptionMax": "Escriba 1000 caracteres como máximo",
-    "registrationRequired": "Introduzca su CIN",
-    "registration": "Introduzca un CIN válido",
-    "panRequired": "Introduzca su PAN",
-    "pan": "Introduzca un PAN válido",
-    "gstRequired": "Introduzca su GSTIN",
-    "gst": "Introduzca un GSTIN válido",
-    "gstPan": "Este GSTIN no coincide con su PAN",
+    "documentRequired": "Elija un documento",
+    "gstCertificateRequired": "Añada su certificado GST",
+    "incorporationRequired": "Añada su certificado de constitución",
+    "udyamRequired": "Introduzca su número de registro Udyam",
+    "udyam": "Introduzca un número de registro Udyam válido",
     "addressRequired": "Introduzca su dirección",
     "address": "Introduzca una dirección válida",
     "cityRequired": "Introduzca su ciudad",
@@ -70,11 +59,18 @@
     "pinRequired": "Introduzca su código PIN",
     "pin": "Introduzca un código PIN válido",
     "logoRequired": "Añada el logotipo de su empresa",
-    "fileRequired": "Añada este documento",
     "fileInvalid": "Use un archivo de un tipo aceptado, de hasta 5 MB"
   },
   "kyc": {
-    "documents": "Documentos"
+    "document": "Comprobante del negocio",
+    "documentPlaceholder": "Elija un documento",
+    "proof": "Documento",
+    "options": {
+      "gst": "Certificado de GST",
+      "incorporation": "Certificado de constitución",
+      "udyam": "Número de registro Udyam"
+    },
+    "udyamHint": "Por ejemplo, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Gracias, ya tenemos sus datos",

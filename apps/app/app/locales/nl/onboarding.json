@@ -17,9 +17,6 @@
     "description": "Wat doet uw bedrijf?",
     "descriptionHint": "Minimaal 500 tekens.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Registratienummer van het bedrijf",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Statutair adres",
     "addressLine": "Straat en huisnummer",
     "city": "Plaats",
@@ -29,12 +26,6 @@
     "logoHint": "Vierkant werkt het best"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Registratiebewijs"
-    },
-    "gst_certificate": {
-      "label": "GST-certificaat"
-    },
     "logoNotSquare": "Dit logo is {{width}} × {{height}}. Een vierkant logo werkt het best, want we tonen het in een vierkant."
   },
   "submitting": "Uw documenten worden geüpload… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Beschrijf wat uw bedrijf doet",
     "description": "Schrijf minimaal 500 tekens",
     "descriptionMax": "Schrijf maximaal 1000 tekens",
-    "registrationRequired": "Voer uw CIN in",
-    "registration": "Voer een geldige CIN in",
-    "panRequired": "Voer uw PAN in",
-    "pan": "Voer een geldige PAN in",
-    "gstRequired": "Voer uw GSTIN in",
-    "gst": "Voer een geldige GSTIN in",
-    "gstPan": "Dit GSTIN komt niet overeen met uw PAN",
+    "documentRequired": "Kies een document",
+    "gstCertificateRequired": "Voeg je GST-certificaat toe",
+    "incorporationRequired": "Voeg je oprichtingsakte toe",
+    "udyamRequired": "Vul je Udyam-registratienummer in",
+    "udyam": "Vul een geldig Udyam-registratienummer in",
     "addressRequired": "Voer uw straatadres in",
     "address": "Voer een geldig straatadres in",
     "cityRequired": "Voer uw stad in",
@@ -70,11 +59,18 @@
     "pinRequired": "Voer uw pincode in",
     "pin": "Voer een geldige pincode in",
     "logoRequired": "Voeg je bedrijfslogo toe",
-    "fileRequired": "Voeg dit document toe",
     "fileInvalid": "Gebruik een bestand van een toegestaan type, tot 5 MB"
   },
   "kyc": {
-    "documents": "Documenten"
+    "document": "Bewijs van onderneming",
+    "documentPlaceholder": "Kies een document",
+    "proof": "Document",
+    "options": {
+      "gst": "GST-certificaat",
+      "incorporation": "Oprichtingsakte",
+      "udyam": "Udyam-registratienummer"
+    },
+    "udyamHint": "Bijvoorbeeld UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Bedankt, uw gegevens zijn binnen",

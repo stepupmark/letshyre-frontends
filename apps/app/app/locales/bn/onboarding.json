@@ -17,9 +17,6 @@
     "description": "আপনার কোম্পানি কী করে?",
     "descriptionHint": "কমপক্ষে ৫০০ অক্ষর।",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "কোম্পানির নিবন্ধন নম্বর",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "নিবন্ধিত ঠিকানা",
     "addressLine": "রাস্তার ঠিকানা",
     "city": "শহর",
@@ -29,12 +26,6 @@
     "logoHint": "বর্গাকার লোগো সবচেয়ে ভালো"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "নিবন্ধন শংসাপত্র"
-    },
-    "gst_certificate": {
-      "label": "GST শংসাপত্র"
-    },
     "logoNotSquare": "এই লোগো {{width}} × {{height}}। আমরা বর্গাকারে দেখাই, তাই বর্গাকার লোগো ভালো দেখায়।"
   },
   "submitting": "আপনার নথি আপলোড হচ্ছে… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "আপনার কোম্পানি কী করে তা লিখুন",
     "description": "কমপক্ষে ৫০০ অক্ষর লিখুন",
     "descriptionMax": "১০০০ বা তার কম অক্ষরে লিখুন",
-    "registrationRequired": "আপনার CIN লিখুন",
-    "registration": "একটি সঠিক CIN লিখুন",
-    "panRequired": "আপনার PAN লিখুন",
-    "pan": "একটি সঠিক PAN লিখুন",
-    "gstRequired": "আপনার GSTIN লিখুন",
-    "gst": "একটি সঠিক GSTIN লিখুন",
-    "gstPan": "এই GSTIN আপনার PAN-এর সাথে মেলে না",
+    "documentRequired": "একটি নথি বেছে নিন",
+    "gstCertificateRequired": "আপনার GST সার্টিফিকেট যোগ করুন",
+    "incorporationRequired": "আপনার নিগমন সার্টিফিকেট যোগ করুন",
+    "udyamRequired": "আপনার উদ্যম রেজিস্ট্রেশন নম্বর লিখুন",
+    "udyam": "সঠিক উদ্যম রেজিস্ট্রেশন নম্বর লিখুন",
     "addressRequired": "আপনার রাস্তার ঠিকানা লিখুন",
     "address": "একটি সঠিক রাস্তার ঠিকানা লিখুন",
     "cityRequired": "আপনার শহর লিখুন",
@@ -70,11 +59,18 @@
     "pinRequired": "আপনার PIN কোড লিখুন",
     "pin": "সঠিক PIN কোড লিখুন",
     "logoRequired": "আপনার কোম্পানির লোগো যোগ করুন",
-    "fileRequired": "এই নথি যোগ করুন",
     "fileInvalid": "গ্রহণযোগ্য ধরনের ফাইল ব্যবহার করুন, 5 MB পর্যন্ত"
   },
   "kyc": {
-    "documents": "নথি"
+    "document": "ব্যবসার প্রমাণ",
+    "documentPlaceholder": "একটি নথি বেছে নিন",
+    "proof": "নথি",
+    "options": {
+      "gst": "GST শংসাপত্র",
+      "incorporation": "নিগমন সার্টিফিকেট",
+      "udyam": "উদ্যম রেজিস্ট্রেশন নম্বর"
+    },
+    "udyamHint": "উদাহরণ: UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "ধন্যবাদ, আপনার তথ্য পেয়েছি",

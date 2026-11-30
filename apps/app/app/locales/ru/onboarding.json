@@ -17,9 +17,6 @@
     "description": "Чем занимается компания?",
     "descriptionHint": "Не менее 500 символов.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Регистрационный номер компании",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Юридический адрес",
     "addressLine": "Улица и дом",
     "city": "Город",
@@ -29,12 +26,6 @@
     "logoHint": "Лучше всего квадратный"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Свидетельство о регистрации"
-    },
-    "gst_certificate": {
-      "label": "Сертификат GST"
-    },
     "logoNotSquare": "Размер логотипа {{width}} × {{height}}. Лучше квадратный: мы показываем его в квадрате."
   },
   "submitting": "Загружаем документы… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Опишите, чем занимается ваша компания",
     "description": "Напишите не менее 500 символов",
     "descriptionMax": "Напишите не более 1000 символов",
-    "registrationRequired": "Введите CIN",
-    "registration": "Введите корректный CIN",
-    "panRequired": "Введите PAN",
-    "pan": "Введите корректный PAN",
-    "gstRequired": "Введите GSTIN",
-    "gst": "Введите корректный GSTIN",
-    "gstPan": "Этот GSTIN не совпадает с вашим PAN",
+    "documentRequired": "Выберите документ",
+    "gstCertificateRequired": "Добавьте сертификат GST",
+    "incorporationRequired": "Добавьте свидетельство о регистрации компании",
+    "udyamRequired": "Введите регистрационный номер Udyam",
+    "udyam": "Введите правильный регистрационный номер Udyam",
     "addressRequired": "Введите адрес",
     "address": "Введите корректный адрес",
     "cityRequired": "Введите город",
@@ -70,11 +59,18 @@
     "pinRequired": "Введите PIN-код",
     "pin": "Введите правильный PIN-код",
     "logoRequired": "Добавьте логотип компании",
-    "fileRequired": "Добавьте этот документ",
     "fileInvalid": "Используйте файл допустимого типа, до 5 МБ"
   },
   "kyc": {
-    "documents": "Документы"
+    "document": "Подтверждение бизнеса",
+    "documentPlaceholder": "Выберите документ",
+    "proof": "Документ",
+    "options": {
+      "gst": "Сертификат GST",
+      "incorporation": "Свидетельство о регистрации компании",
+      "udyam": "Регистрационный номер Udyam"
+    },
+    "udyamHint": "Например, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Спасибо, данные получены",

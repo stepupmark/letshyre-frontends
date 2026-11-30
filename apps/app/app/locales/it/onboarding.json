@@ -17,9 +17,6 @@
     "description": "Di cosa si occupa la tua azienda?",
     "descriptionHint": "Almeno 500 caratteri.",
     "descriptionCount": "{{count}} / 1000",
-    "registration": "Numero di registrazione dell'azienda",
-    "pan": "PAN",
-    "gst": "GSTIN",
     "address": "Sede legale",
     "addressLine": "Indirizzo",
     "city": "Città",
@@ -29,12 +26,6 @@
     "logoHint": "Meglio se quadrato"
   },
   "documents": {
-    "registration_certificate": {
-      "label": "Certificato di registrazione"
-    },
-    "gst_certificate": {
-      "label": "Certificato GST"
-    },
     "logoNotSquare": "Questo logo è {{width}} × {{height}}. Uno quadrato rende meglio, perché lo mostriamo in un quadrato."
   },
   "submitting": "Caricamento dei documenti… {{percent}}%",
@@ -54,13 +45,11 @@
     "descriptionRequired": "Descrivi di cosa si occupa la tua azienda",
     "description": "Scrivi almeno 500 caratteri",
     "descriptionMax": "Scrivi al massimo 1000 caratteri",
-    "registrationRequired": "Inserisci il tuo CIN",
-    "registration": "Inserisci un CIN valido",
-    "panRequired": "Inserisci il tuo PAN",
-    "pan": "Inserisci un PAN valido",
-    "gstRequired": "Inserisci il tuo GSTIN",
-    "gst": "Inserisci un GSTIN valido",
-    "gstPan": "Questo GSTIN non corrisponde al tuo PAN",
+    "documentRequired": "Scegli un documento",
+    "gstCertificateRequired": "Aggiungi il tuo certificato GST",
+    "incorporationRequired": "Aggiungi il tuo certificato di costituzione",
+    "udyamRequired": "Inserisci il tuo numero di registrazione Udyam",
+    "udyam": "Inserisci un numero di registrazione Udyam valido",
     "addressRequired": "Inserisci il tuo indirizzo",
     "address": "Inserisci un indirizzo valido",
     "cityRequired": "Inserisci la tua città",
@@ -70,11 +59,18 @@
     "pinRequired": "Inserisci il tuo codice PIN",
     "pin": "Inserisci un codice PIN valido",
     "logoRequired": "Aggiungi il logo della tua azienda",
-    "fileRequired": "Aggiungi questo documento",
     "fileInvalid": "Usa un file di un tipo accettato, fino a 5 MB"
   },
   "kyc": {
-    "documents": "Documenti"
+    "document": "Prova dell'attività",
+    "documentPlaceholder": "Scegli un documento",
+    "proof": "Documento",
+    "options": {
+      "gst": "Certificato GST",
+      "incorporation": "Certificato di costituzione",
+      "udyam": "Numero di registrazione Udyam"
+    },
+    "udyamHint": "Ad esempio, UDYAM-TS-02-0001234"
   },
   "done": {
     "title": "Grazie, abbiamo ricevuto i tuoi dati",
