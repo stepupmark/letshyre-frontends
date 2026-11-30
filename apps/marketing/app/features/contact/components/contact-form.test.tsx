@@ -138,6 +138,22 @@ describe("contact form", () => {
     )
   })
 
+  it("marks the fields the backend rejected in the page's language", async () => {
+    send.mockRejectedValue(
+      new HttpError(400, { email: ["Enter a valid email address."] })
+    )
+    renderForm()
+    await fillIn()
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      contact.form.errors.invalid
+    )
+    expect(
+      screen.getByRole("textbox", { name: "Email address" })
+    ).toHaveAccessibleDescription(contact.form.validation.emailInvalid)
+    expect(screen.getByRole("textbox", { name: "Full name" })).toBeValid()
+  })
+
   it("shows the backend's reason for a rejected message", async () => {
     send.mockRejectedValue(
       new HttpError(400, { message: "This email domain is blocked." })

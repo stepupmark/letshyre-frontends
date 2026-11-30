@@ -14,6 +14,9 @@ type ValidationKey =
   | "form.validation.subjectMax"
   | "form.validation.messageMin"
   | "form.validation.messageMax"
+  | "form.validation.nameInvalid"
+  | "form.validation.subjectInvalid"
+  | "form.validation.messageInvalid"
 
 /** `t` is the `contact` translator, so messages follow the page language. */
 export const makeContactSchema = (t: (key: ValidationKey) => string) =>

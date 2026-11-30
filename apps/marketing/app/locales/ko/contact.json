@@ -27,7 +27,10 @@
       "subjectMin": "제목은 최소 3자 이상이어야 합니다",
       "subjectMax": "제목은 최대 200자까지 입력할 수 있습니다",
       "messageMin": "메시지는 최소 10자 이상이어야 합니다",
-      "messageMax": "메시지는 최대 1000자까지 입력할 수 있습니다"
+      "messageMax": "메시지는 최대 1000자까지 입력할 수 있습니다",
+      "nameInvalid": "올바른 이름을 입력하세요",
+      "subjectInvalid": "올바른 제목을 입력하세요",
+      "messageInvalid": "올바른 메시지를 입력하세요"
     },
     "sendAnother": "다른 메시지 보내기",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "메시지를 보내지 못했습니다. 잠시 후 다시 시도하세요.",
       "network": "서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
-      "rateLimited": "짧은 시간에 여러 메시지를 보냈습니다. 1분 후 다시 시도하세요."
+      "rateLimited": "짧은 시간에 여러 메시지를 보냈습니다. 1분 후 다시 시도하세요.",
+      "invalid": "표시된 항목을 확인하고 다시 시도하세요."
     },
     "charCount": "{{used}} / {{max}}자",
     "successNext": "{{email}}(으)로 답변드리겠습니다.",

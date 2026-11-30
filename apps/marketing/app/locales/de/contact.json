@@ -27,7 +27,10 @@
       "subjectMin": "Der Betreff muss mindestens 3 Zeichen lang sein",
       "subjectMax": "Der Betreff darf höchstens 200 Zeichen lang sein",
       "messageMin": "Die Nachricht muss mindestens 10 Zeichen lang sein",
-      "messageMax": "Die Nachricht darf höchstens 1000 Zeichen lang sein"
+      "messageMax": "Die Nachricht darf höchstens 1000 Zeichen lang sein",
+      "nameInvalid": "Geben Sie einen gültigen Namen ein",
+      "subjectInvalid": "Geben Sie einen gültigen Betreff ein",
+      "messageInvalid": "Geben Sie eine gültige Nachricht ein"
     },
     "sendAnother": "Weitere Nachricht senden",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "Ihre Nachricht konnte nicht gesendet werden. Versuchen Sie es gleich noch einmal.",
       "network": "Unser Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-      "rateLimited": "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Warten Sie eine Minute und versuchen Sie es erneut."
+      "rateLimited": "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Warten Sie eine Minute und versuchen Sie es erneut.",
+      "invalid": "Prüfen Sie die markierten Felder und versuchen Sie es erneut."
     },
     "charCount": "{{used}} / {{max}} Zeichen",
     "successNext": "Wir antworten an {{email}}.",

@@ -27,7 +27,10 @@
       "subjectMin": "Subject must be at least 3 characters",
       "subjectMax": "Subject must be at most 200 characters",
       "messageMin": "Message must be at least 10 characters",
-      "messageMax": "Message must be at most 1000 characters"
+      "messageMax": "Message must be at most 1000 characters",
+      "nameInvalid": "Enter a valid name",
+      "subjectInvalid": "Enter a valid subject",
+      "messageInvalid": "Enter a valid message"
     },
     "sendAnother": "Send another message",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "We couldn't send your message. Try again in a moment.",
       "network": "We couldn't reach our server. Check your connection and try again.",
-      "rateLimited": "You've sent several messages in a short time. Wait a minute and try again."
+      "rateLimited": "You've sent several messages in a short time. Wait a minute and try again.",
+      "invalid": "Check the highlighted fields and try again."
     },
     "charCount": "{{used}} / {{max}} characters",
     "successNext": "We'll reply to {{email}}.",

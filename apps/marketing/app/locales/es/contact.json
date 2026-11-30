@@ -27,7 +27,10 @@
       "subjectMin": "El asunto debe tener al menos 3 caracteres",
       "subjectMax": "El asunto debe tener como máximo 200 caracteres",
       "messageMin": "El mensaje debe tener al menos 10 caracteres",
-      "messageMax": "El mensaje debe tener como máximo 1000 caracteres"
+      "messageMax": "El mensaje debe tener como máximo 1000 caracteres",
+      "nameInvalid": "Introduce un nombre válido",
+      "subjectInvalid": "Introduce un asunto válido",
+      "messageInvalid": "Introduce un mensaje válido"
     },
     "sendAnother": "Enviar otro mensaje",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento.",
       "network": "No pudimos conectar con nuestro servidor. Revisa tu conexión e inténtalo de nuevo.",
-      "rateLimited": "Has enviado varios mensajes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+      "rateLimited": "Has enviado varios mensajes en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+      "invalid": "Revisa los campos marcados e inténtalo de nuevo."
     },
     "charCount": "{{used}} / {{max}} caracteres",
     "successNext": "Te responderemos a {{email}}.",

@@ -27,7 +27,10 @@
       "subjectMin": "Subjek harus terdiri dari minimal 3 karakter",
       "subjectMax": "Subjek maksimal 200 karakter",
       "messageMin": "Pesan harus terdiri dari minimal 10 karakter",
-      "messageMax": "Pesan maksimal 1000 karakter"
+      "messageMax": "Pesan maksimal 1000 karakter",
+      "nameInvalid": "Masukkan nama yang valid",
+      "subjectInvalid": "Masukkan subjek yang valid",
+      "messageInvalid": "Masukkan pesan yang valid"
     },
     "sendAnother": "Kirim pesan lain",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "Kami tidak dapat mengirim pesan Anda. Coba lagi sebentar lagi.",
       "network": "Kami tidak dapat menjangkau server. Periksa koneksi Anda dan coba lagi.",
-      "rateLimited": "Anda mengirim beberapa pesan dalam waktu singkat. Tunggu satu menit lalu coba lagi."
+      "rateLimited": "Anda mengirim beberapa pesan dalam waktu singkat. Tunggu satu menit lalu coba lagi.",
+      "invalid": "Periksa kolom yang ditandai, lalu coba lagi."
     },
     "charCount": "{{used}} / {{max}} karakter",
     "successNext": "Kami akan membalas ke {{email}}.",

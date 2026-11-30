@@ -119,6 +119,12 @@ export function ContactForm({
                 clearDraft()
                 onSentChange?.(true)
               },
+              onError: (error) => {
+                for (const name of describeSendError(error).fields ?? [])
+                  form.setError(name, {
+                    message: t(`form.validation.${name}Invalid`),
+                  })
+              },
             }
           )
         })(event)

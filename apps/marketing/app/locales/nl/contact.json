@@ -27,7 +27,10 @@
       "subjectMin": "Onderwerp moet minimaal 3 tekens bevatten",
       "subjectMax": "Onderwerp mag maximaal 200 tekens bevatten",
       "messageMin": "Bericht moet minimaal 10 tekens bevatten",
-      "messageMax": "Bericht mag maximaal 1000 tekens bevatten"
+      "messageMax": "Bericht mag maximaal 1000 tekens bevatten",
+      "nameInvalid": "Vul een geldige naam in",
+      "subjectInvalid": "Vul een geldig onderwerp in",
+      "messageInvalid": "Vul een geldig bericht in"
     },
     "sendAnother": "Nog een bericht verzenden",
     "topics": {
@@ -36,7 +39,8 @@
     "errors": {
       "generic": "We konden uw bericht niet verzenden. Probeer het zo opnieuw.",
       "network": "We konden onze server niet bereiken. Controleer uw verbinding en probeer het opnieuw.",
-      "rateLimited": "U hebt in korte tijd meerdere berichten verzonden. Wacht een minuut en probeer het opnieuw."
+      "rateLimited": "U hebt in korte tijd meerdere berichten verzonden. Wacht een minuut en probeer het opnieuw.",
+      "invalid": "Controleer de gemarkeerde velden en probeer het opnieuw."
     },
     "charCount": "{{used}} / {{max}} tekens",
     "successNext": "We antwoorden naar {{email}}.",

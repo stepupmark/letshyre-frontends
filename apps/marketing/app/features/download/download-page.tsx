@@ -1,5 +1,5 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 
 import { Container } from "@/components/section"
 
@@ -13,15 +13,12 @@ import { DownloadState } from "./hooks/use-download-state"
 export function DownloadPage() {
   const { t } = useTranslation("download")
   const [started, setStarted] = useState(false)
-  const state = useMemo(
-    () => ({
-      started,
-      start: () => {
-        setStarted(true)
-      },
-    }),
-    [started]
-  )
+  const state = {
+    started,
+    start: () => {
+      setStarted(true)
+    },
+  }
 
   return (
     <DownloadState value={state}>
