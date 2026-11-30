@@ -15,17 +15,19 @@ export function createAuthedClient({
   onSessionExpired,
   ...options
 }: AuthedClientOptions) {
+  const refresh = createRefresher({
+    baseUrl: options.baseUrl,
+    fetch: options.fetch,
+    onExpired: onSessionExpired,
+  })
   return createHttpClient({
     ...options,
     getAuthHeader: () => {
       const token = getAccessToken()
       return token ? `Bearer ${token}` : null
     },
-    refreshAuth: createRefresher({
-      baseUrl: options.baseUrl,
-      fetch: options.fetch,
-      onExpired: onSessionExpired,
-    }),
+    refreshAuth: (sentAuth) =>
+      refresh(sentAuth?.replace(/^Bearer /, "") ?? null),
     onUnauthorized: () => {
       // still 401 after a good refresh; a failed refresh has already cleaned up
       if (!getRefreshToken()) return

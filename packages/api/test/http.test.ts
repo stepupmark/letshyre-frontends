@@ -208,6 +208,25 @@ describe("createHttpClient", () => {
     expect(calls).toBe(1)
   })
 
+  it("gives up with the real error when a throttled wait overshoots the deadline", async () => {
+    let calls = 0
+    server.use(http.get(url("down/"), () => (calls++, HttpResponse.error())))
+    const start = Date.now()
+    let skew = 0
+    vi.spyOn(Date, "now").mockImplementation(() => start + skew)
+    const retryDelayMs = () => {
+      // the tab sleeps through the deadline while it waits to retry
+      setTimeout(() => (skew = 60_000), 1)
+      return 10
+    }
+
+    await expect(
+      client({ retryDelayMs, deadlineMs: 1_000 }).get("/down/")
+    ).rejects.toBeInstanceOf(NetworkError)
+    expect(calls).toBe(1)
+    vi.restoreAllMocks()
+  })
+
   it("reports network failures and timeouts as their own errors", async () => {
     server.use(
       http.get(url("offline/"), () => HttpResponse.error()),

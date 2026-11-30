@@ -36,7 +36,7 @@ export function createRefresher({
   timeoutMs = 15_000,
   onExpired,
   fetch: fetchImpl = (...args) => globalThis.fetch(...args),
-}: RefresherOptions): () => Promise<boolean> {
+}: RefresherOptions): (failedAccess?: string | null) => Promise<boolean> {
   const root = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
   const endpoint = new URL("user/v1/login_refresh/", root)
   let inflight: Promise<boolean> | null = null
@@ -89,8 +89,8 @@ export function createRefresher({
     }
   }
 
-  return () => {
-    const failedAccess = getAccessToken()
+  // a 401 can arrive after another request already refreshed, so compare with the token it sent
+  return (failedAccess = getAccessToken()) => {
     inflight ??= withTabLock(() => run(failedAccess)).finally(() => {
       inflight = null
     })

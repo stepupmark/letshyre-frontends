@@ -24,8 +24,11 @@ export interface HttpClientOptions {
   deadlineMs?: number
   retryDelayMs?: (attempt: number) => number
   getAuthHeader?: () => string | null | undefined
-  /** Called on a 401; resolve true once a new token is stored and the request is retried once. */
-  refreshAuth?: () => Promise<boolean>
+  /**
+   * Called on a 401 with the Authorization header the failed request carried; resolve true once
+   * a new token is stored and the request is retried once.
+   */
+  refreshAuth?: (sentAuth: string | null) => Promise<boolean>
   onUnauthorized?: (error: HttpError) => void
   fetch?: typeof fetch
 }
@@ -143,6 +146,7 @@ export function createHttpClient({
     run: () => Promise<T>,
     options: RequestOptions = {}
   ): Promise<T> {
+    const sentAuth = options.auth === false ? null : (getAuthHeader?.() ?? null)
     try {
       return await run()
     } catch (error) {
@@ -158,7 +162,7 @@ export function createHttpClient({
         throw error
       }
       // false: no session to refresh, or refreshAuth has already ended it
-      if (!(await refreshAuth())) throw error
+      if (!(await refreshAuth(sentAuth))) throw error
       try {
         return await run()
       } catch (retryError) {
@@ -209,6 +213,8 @@ export function createHttpClient({
         )
         if (Date.now() + wait >= deadline) throw error
         await sleep(wait, options.signal)
+        // a hidden tab's throttled timer can wake after the deadline
+        if (Date.now() >= deadline) throw error
       }
     }
   }

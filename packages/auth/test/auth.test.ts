@@ -164,6 +164,45 @@ describe("token refresh", () => {
     expect(localStorage.getItem("refreshToken")).toBe("old-refresh")
   })
 
+  it("retries a late 401 with the token an earlier refresh saved", async () => {
+    signIn()
+    let refreshes = 0
+    let releaseSlow = () => undefined as void
+    const slowHeld = new Promise<void>((resolve) => (releaseSlow = resolve))
+    server.use(
+      http.get(url("fast/"), ({ request }) =>
+        request.headers.get("authorization") === "Bearer new-access"
+          ? HttpResponse.json({ ok: "fast" })
+          : HttpResponse.json({}, { status: 401 })
+      ),
+      http.get(url("slow/"), async ({ request }) => {
+        if (request.headers.get("authorization") === "Bearer new-access")
+          return HttpResponse.json({ ok: "slow" })
+        await slowHeld
+        return HttpResponse.json({}, { status: 401 })
+      }),
+      http.post(url("user/v1/login_refresh/"), () => {
+        refreshes++
+        return HttpResponse.json({
+          success: true,
+          data: { access_token: "new-access", refresh_token: "new-refresh" },
+        })
+      })
+    )
+    const client = createAuthedClient({
+      baseUrl: BASE,
+      onSessionExpired: vi.fn(),
+    })
+
+    const slow = client.get("/slow/")
+    await expect(client.get("/fast/")).resolves.toEqual({ ok: "fast" })
+    releaseSlow()
+
+    await expect(slow).resolves.toEqual({ ok: "slow" })
+    expect(refreshes).toBe(1)
+    expect(localStorage.getItem("refreshToken")).toBe("new-refresh")
+  })
+
   it("reuses a token another tab rotated instead of spending the refresh token", async () => {
     signIn()
     let refreshes = 0
