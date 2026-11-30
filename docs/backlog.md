@@ -25,21 +25,12 @@ and move anything still open here. Delete an item once it ships.
 Open after checking the November 2026 audit against the code on 2026-11-30. Severity: **H** fix
 now, **M** fix this cycle, **L** fix when you're next in the file.
 
-- **M: A paid order can lose its proof.** If verification fails, the Razorpay proof lives only in
-  React state, so closing the dialog or reloading loses the retry. Keep `{ order, proof }` in
-  `sessionStorage` until verification succeeds, and retry from the billing page on load.
-  `features/billing/mutations/use-checkout.ts`. Ask the backend whether a Razorpay webhook credits
-  orders when the verify call never arrives.
-- **M: `verifyPayment` trusts a missing body.** A `null` or non-object reply counts as verified.
-  Parse it with Zod and require `success: true`. `features/billing/services/billing.service.ts:20`
 - **M: No captions or transcript on interview recordings** (WCAG 1.2.1). Show the transcript if the
   API has one; otherwise ask the backend for it. `features/candidate/components/recording.tsx:49`,
   `features/candidate/components/scorecard/answer.tsx:64`
 - **M: Nothing reports errors from production.** Route errors, `ResponseShapeError`s, unconfirmed
   payments and CSP violations go unseen. Needs a vendor or a first-party endpoint, an ADR, a
   `connect-src` entry and consent handling. CSP `report-to` waits on this too.
-- **L: No tests for `useCheckout`.** Cover price change, closing Razorpay, failed verification and
-  `retryConfirm`.
 - **L: Text below `text-xs`.** `text-[0.625rem]` / `text-[0.6875rem]` in
   `candidate-onboarding/components/preview/profile-card*.tsx` and
   `interview-guide/components/scenes/interview-scenes.tsx`. Raise to `text-xs` or mark decorative
@@ -52,12 +43,8 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
 - **High: Gateway secrets reach the browser.** The API returns `client_secret` in plaintext and the
   form pre-fills it. Needs the backend to return only `has_secret` and treat an empty secret on edit
   as "keep"; then drop the field from `payment-gateways.schema.ts:21` and offer "Replace secret".
-- **Medium: CSV export has no confirmation.** One click downloads every matching candidate's email
-  and phone. Confirm with the row count first. `components/data-table/data-table-export.tsx:74`
 - **Medium: PDFs load in an unsandboxed iframe.** Ask the backend to serve uploads with the right
   `Content-Type`, `nosniff` and `Content-Disposition`. `components/document-preview.tsx:24`
-- **Low: Approve-KYC closes its dialog before the request finishes.** Close from `onSuccess`.
-  `features/kyc/components/kyc-review-page.tsx:157`
 - **Responsive.** The candidates toolbar takes 4–5 rows at 375px; 7-column tables scroll the name
   column away at 768–1280px; charts are about 110px tall on a phone and their month links are
   mouse-only; KYC review puts Approve below the document viewer on mobile; six revenue cards leave
@@ -68,9 +55,8 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
 - **Decide:** keep or delete the coming-soon routes `dashboard.ai-interview`, `dashboard.matching`
   and `dashboard.notifications`.
 - **Code.** The activity section fetches the range and twice the range separately
-  (`activity-section.tsx:37`); back button and skeletons are copied across detail pages;
-  `align: "right"` / `text-right` in the data table; 30 `/** */` blocks to review against the comment
-  rule; no e2e for KYC decisions, payment gateways or export.
+  (`activity-section.tsx:37`); back button and skeletons are copied across detail pages; 30
+  `/** */` blocks to review against the comment rule; no e2e for KYC decisions or payment gateways.
 
 ## Marketing (`apps/marketing`)
 

@@ -84,7 +84,7 @@ export const columns: DataTableColumn<Job>[] = [
   {
     id: "applications",
     meta: {
-      align: "right",
+      align: "end",
       csv: (row) => ({ Applicants: row.applications_count }),
     },
     header: "Applicants",

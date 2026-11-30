@@ -92,6 +92,7 @@ export function KycListPage() {
         description="Review the company documents employers submit before they can hire."
       />
       <DataTable
+        exportPersonal
         exportName={`kyc-${status.toLowerCase()}`}
         exportRows={() =>
           fetchAllPages((next) => kycService.list(next, status))

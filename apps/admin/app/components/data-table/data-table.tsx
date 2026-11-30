@@ -56,12 +56,14 @@ interface DataTableProps<TData extends RowData> {
   exportName?: string
   /** Fetches every row matching the filters; defaults to the loaded page. */
   exportRows?: ExportRows<TData>
+  /** The export holds contact details and asks before downloading. */
+  exportPersonal?: boolean
 }
 
 const SKELETON_ROWS = 8
 
-const alignClass = (meta?: { align?: "right" }) =>
-  meta?.align === "right" ? "text-right tabular-nums" : undefined
+const alignClass = (meta?: { align?: "end" }) =>
+  meta?.align === "end" ? "text-end tabular-nums" : undefined
 
 const EMPTY: never[] = []
 
@@ -83,6 +85,7 @@ export function DataTable<TData extends RowData>({
   banner,
   exportName,
   exportRows,
+  exportPersonal,
 }: DataTableProps<TData>) {
   const { pathname } = useLocation()
   const isMobile = useIsMobile()
@@ -149,6 +152,8 @@ export function DataTable<TData extends RowData>({
             table={table}
             filename={exportName}
             exportRows={exportRows}
+            personal={exportPersonal}
+            totalCount={totalCount}
           />
         )}
         {!isMobile && (

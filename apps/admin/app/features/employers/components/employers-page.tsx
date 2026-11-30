@@ -77,7 +77,7 @@ const columns: DataTableColumn<Employer>[] = [
   },
   {
     id: "jobs",
-    meta: { align: "right", csv: (row) => ({ Jobs: row.job_posts }) },
+    meta: { align: "end", csv: (row) => ({ Jobs: row.job_posts }) },
     header: "Jobs",
     cell: ({ row }) => formatNumber(row.original.job_posts),
   },

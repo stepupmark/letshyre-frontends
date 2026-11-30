@@ -74,7 +74,10 @@ const columns: DataTableColumn<Candidate>[] = [
     header: "Profile",
     cell: ({ row }) => (
       <div className="flex w-28 items-center gap-2">
-        <Progress value={row.original.profile_completion_score} />
+        <Progress
+          value={row.original.profile_completion_score}
+          aria-label={`Profile ${row.original.profile_completion_score}% complete`}
+        />
         <span className="text-xs text-muted-foreground tabular-nums">
           {row.original.profile_completion_score}%
         </span>
@@ -176,6 +179,7 @@ export function CandidatesPage() {
 
       <DataTable
         exportName="candidates"
+        exportPersonal
         exportRows={() =>
           fetchAllPages((page) => candidatesService.list({ ...filters, page }))
         }

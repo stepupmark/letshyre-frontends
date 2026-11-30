@@ -20,7 +20,7 @@ declare module "@tanstack/react-table" {
     in out TData extends RowData,
     TValue extends CellData = CellData,
   > {
-    align?: "right"
+    align?: "end"
     /** Fixed column width in px. */
     width?: number
     /** Column name for the view menu and CSV header when `header` isn't text. */

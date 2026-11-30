@@ -139,6 +139,7 @@ export function LogsPage() {
         <DataTable
           columns={emailColumns}
           exportName="email-logs"
+          exportPersonal
           exportRows={() => fetchAllPages((next) => logsService.email(next))}
           data={email.data?.results}
           getRowId={(row) => row.id}
@@ -148,6 +149,7 @@ export function LogsPage() {
         <DataTable
           columns={smsColumns}
           exportName="sms-logs"
+          exportPersonal
           exportRows={() => fetchAllPages((next) => logsService.sms(next))}
           data={sms.data?.results}
           getRowId={(row) => row.id}

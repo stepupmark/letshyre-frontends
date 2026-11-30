@@ -155,8 +155,11 @@ export function KycReviewPage() {
         confirmLabel="Approve"
         pending={approve.isPending}
         onConfirm={() => {
-          approve.mutate(record.id)
-          setApproveOpen(false)
+          approve.mutate(record.id, {
+            onSuccess: () => {
+              setApproveOpen(false)
+            },
+          })
         }}
       />
       <RejectKycDialog

@@ -95,7 +95,7 @@ function buildColumns({
     {
       id: "usage",
       meta: {
-        align: "right",
+        align: "end",
         csv: (row) => ({ Used: row.used_count, Limit: row.usage_limit }),
       },
       header: "Used",
