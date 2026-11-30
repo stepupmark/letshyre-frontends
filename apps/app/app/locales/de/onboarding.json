@@ -69,8 +69,7 @@
       "gst": "GST-Bescheinigung",
       "incorporation": "Gründungsurkunde",
       "udyam": "Udyam-Registrierungsnummer"
-    },
-    "udyamHint": "Zum Beispiel UDYAM-TS-02-0001234"
+    }
   },
   "done": {
     "title": "Danke, Ihre Angaben sind da",

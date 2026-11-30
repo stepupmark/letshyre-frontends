@@ -69,8 +69,7 @@
       "gst": "GST 증명서",
       "incorporation": "법인 설립 증명서",
       "udyam": "Udyam 등록 번호"
-    },
-    "udyamHint": "예: UDYAM-TS-02-0001234"
+    }
   },
   "done": {
     "title": "감사합니다. 정보를 받았어요",

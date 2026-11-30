@@ -18,9 +18,8 @@ export const LOGO_RULES: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
   maxBytes: MAX,
 }
-// certificates are often scanned or photographed, so images count too
 export const PROOF_RULES: FileRules = {
-  accept: [".pdf", ".jpg", ".jpeg", ".png", ".doc", ".docx"],
+  accept: [".pdf", ".doc", ".docx"],
   maxBytes: MAX,
 }
 

@@ -69,8 +69,7 @@
       "gst": "Certificado de GST",
       "incorporation": "Certificado de constitución",
       "udyam": "Número de registro Udyam"
-    },
-    "udyamHint": "Por ejemplo, UDYAM-TS-02-0001234"
+    }
   },
   "done": {
     "title": "Gracias, ya tenemos sus datos",

@@ -69,8 +69,7 @@
       "gst": "Sertifikat GST",
       "incorporation": "Akta pendirian",
       "udyam": "Nomor registrasi Udyam"
-    },
-    "udyamHint": "Contoh: UDYAM-TS-02-0001234"
+    }
   },
   "done": {
     "title": "Terima kasih, detail Anda sudah masuk",

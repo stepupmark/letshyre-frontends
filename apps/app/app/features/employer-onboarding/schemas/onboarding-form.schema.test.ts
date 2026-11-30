@@ -98,7 +98,7 @@ describe("onboarding kyc step", () => {
     expect(
       messages({
         kyc_document_type: "gst",
-        gst_certificate: new File(["x"], "gst.exe"),
+        gst_certificate: new File(["x"], "gst.png"),
       })
     ).toEqual({ gst_certificate: "fileInvalid" })
   })

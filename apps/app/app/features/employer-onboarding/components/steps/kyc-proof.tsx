@@ -28,7 +28,6 @@ export function KycProof({ form }: { form: UseFormReturn<Values> }) {
     return (
       <TextField
         label={t("kyc.options.udyam")}
-        hint={t("kyc.udyamHint")}
         autoCapitalize="characters"
         autoComplete="off"
         spellCheck={false}

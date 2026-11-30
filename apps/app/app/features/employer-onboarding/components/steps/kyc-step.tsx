@@ -20,7 +20,7 @@ export function KycStep({ form }: { form: UseFormReturn<Values> }) {
   const { errors } = form.formState
 
   return (
-    <FieldGroup>
+    <FieldGroup className="gap-8">
       <FieldGroup className="gap-4">
         <KycDocumentField form={form} />
         <KycProof form={form} />

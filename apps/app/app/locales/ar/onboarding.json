@@ -69,8 +69,7 @@
       "gst": "شهادة GST",
       "incorporation": "شهادة التأسيس",
       "udyam": "رقم تسجيل Udyam"
-    },
-    "udyamHint": "مثال: UDYAM-TS-02-0001234"
+    }
   },
   "done": {
     "title": "شكرًا، وصلتنا بياناتك",
