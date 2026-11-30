@@ -137,6 +137,50 @@ test("a payment that can't be confirmed keeps the reference and confirms on retr
   expect(attempts).toBe(2)
 })
 
+test("an unconfirmed payment survives a reload and a reply without success", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  const verified: unknown[] = []
+  await api({
+    "POST /payment/v1/create_razorpay_order/": (route) =>
+      reply(route, { success: true, data: ORDER }),
+    "POST /payment/v1/verify_razorpay_order/": (route) => {
+      verified.push(route.request().postDataJSON())
+      if (verified.length === 1) return reply(route, { success: false }, 502)
+      if (verified.length === 2) return reply(route, {})
+      return reply(route, { success: true })
+    },
+  })
+  await fakeRazorpay(page, ["pay"])
+  await signInAs("employer")
+  await page.goto("/employer/billing?checkout=25-credits")
+
+  await page
+    .getByRole("dialog", { name: "25 credits" })
+    .getByRole("button", { name: "Pay ₹1,445.50" })
+    .click()
+  await expect(
+    page.getByText("We couldn't confirm your payment yet")
+  ).toBeVisible()
+
+  await page.goto("/employer/billing")
+  await expect(
+    page.getByText("We couldn't confirm your payment yet")
+  ).toBeVisible()
+  await expect(page.getByText("pay_T1")).toBeVisible()
+
+  await page.getByRole("button", { name: "Try again" }).click()
+  await expect(page.getByText("25 credits added")).toBeVisible()
+  expect(verified).toHaveLength(3)
+  expect(verified[1]).toEqual(verified[0])
+
+  await page.reload()
+  await expect(page.getByRole("heading", { name: "Business" })).toBeVisible()
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
 test("a changed price stops the payment before Razorpay opens", async ({
   page,
   api,

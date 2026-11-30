@@ -16,6 +16,11 @@ import { type Order } from "../schemas/billing.schema"
 import { type OrderRequest } from "../types"
 import { toPaise, type CheckoutItem } from "../lib/checkout"
 import {
+  clearPendingPayment,
+  loadPendingPayment,
+  savePendingPayment,
+} from "../lib/pending-payment"
+import {
   loadRazorpay,
   openRazorpay,
   RazorpayLoadError,
@@ -67,7 +72,13 @@ export function useCheckout(item: CheckoutItem) {
   const { t } = useTranslation("billing")
   const queryClient = useQueryClient()
   const [coupon, setCoupon] = useState<string | null>(null)
-  const [stage, setStage] = useState<Stage>({ name: "review" })
+  const [resumed] = useState(() => {
+    const pending = loadPendingPayment()
+    return pending?.checkout === item.key ? pending : null
+  })
+  const [stage, setStage] = useState<Stage>(() =>
+    resumed ? { name: "verifying", payment: resumed } : { name: "review" }
+  )
   const placed = useRef<{ signature: string; order: Order } | null>(null)
   const paying = useRef(false)
 
@@ -97,8 +108,11 @@ export function useCheckout(item: CheckoutItem) {
 
   const confirm = async (payment: Payment) => {
     setStage({ name: "verifying", payment })
+    // charged but not yet credited: a reload must still be able to retry
+    savePendingPayment({ checkout: item.key, ...payment })
     try {
       await verifyPayment(payment.proof, payment.order)
+      clearPendingPayment()
       setStage({ name: "paid", payment })
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: creditsQuery().queryKey }),
@@ -108,6 +122,14 @@ export function useCheckout(item: CheckoutItem) {
       setStage({ name: "unconfirmed", payment })
     }
   }
+
+  const retried = useRef(false)
+  useEffect(() => {
+    if (!resumed || retried.current) return
+    retried.current = true
+    void confirm(resumed)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, for the payment found on load
+  }, [resumed])
 
   const pay = async () => {
     const shown = quote.data

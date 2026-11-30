@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { acknowledge, payloadOf } from "@workspace/api"
 
 import { api } from "@/lib/api"
 
@@ -17,16 +17,12 @@ export const createOrder = async ({ planId, credits, coupon }: OrderRequest) =>
     )
   )
 
+// only `success: true` counts as paid; an empty or unreadable reply stays unconfirmed
 export async function verifyPayment(proof: RazorpayProof, order: Order) {
-  const body: unknown = await api.post("payment/v1/verify_razorpay_order/", {
-    ...proof,
-    purchase_id: order.purchase_id,
-  })
-  if (
-    typeof body === "object" &&
-    body !== null &&
-    "success" in body &&
-    body.success !== true
+  acknowledge(
+    await api.post("payment/v1/verify_razorpay_order/", {
+      ...proof,
+      purchase_id: order.purchase_id,
+    })
   )
-    throw new Error("Payment not verified")
 }

@@ -6,7 +6,8 @@ import { clearStoredFiles } from "./file-store"
 
 const OWNER = "drafts:owner"
 
-function currentOwner() {
+/** The signed-in account's id, or its lowercased email. */
+export function currentOwner() {
   const session = readSession()
   if (session.status !== "signed-in") return null
   const { id, email } = session.user
