@@ -5,7 +5,6 @@ import {
   type CellData,
   type Column,
   type ColumnDef,
-  type Row,
   type RowData,
   type Table,
   type TableFeatures,
@@ -21,7 +20,8 @@ declare module "@tanstack/react-table" {
     TValue extends CellData = CellData,
   > {
     align?: "end"
-    /** Fixed column width in px. */
+    /** "low" hides the column below the `lg` breakpoint; it stays in the CSV. */
+    priority?: "low"
     width?: number
     /** Column name for the view menu and CSV header when `header` isn't text. */
     label?: string
@@ -39,6 +39,5 @@ export const dataTableFeatures = tableFeatures({
 type Features = typeof dataTableFeatures
 
 export type DataTableColumn<T extends RowData> = ColumnDef<Features, T>
-export type DataTableRow<T extends RowData> = Row<Features, T>
 export type DataTableInstance<T extends RowData> = Table<Features, T>
 export type DataTableColumnInstance<T extends RowData> = Column<Features, T>

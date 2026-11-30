@@ -1,0 +1,67 @@
+import type { ReactNode } from "react"
+import { Link } from "react-router"
+import { cn } from "@workspace/ui/lib/utils"
+import { Skeleton } from "@workspace/ui/components/skeleton"
+
+export interface Kpi {
+  label: string
+  value: ReactNode
+  hint?: ReactNode
+  /** The list behind the number, already filtered to match it. */
+  href?: string
+}
+
+// each item draws its own start and top border and the negative margins tuck the outer ones
+// under the strip's border, so a second row still divides cleanly
+export function KpiStrip({
+  items,
+  loading = false,
+  className,
+}: {
+  items: Kpi[]
+  loading?: boolean
+  className?: string
+}) {
+  return (
+    <dl
+      className={cn(
+        "grid overflow-hidden rounded-lg border",
+        items.length === 2 && "grid-cols-2",
+        items.length === 3 && "grid-cols-3",
+        items.length === 4 && "grid-cols-4",
+        items.length === 5 && "grid-cols-5",
+        items.length >= 6 && "grid-cols-3 2xl:grid-cols-6",
+        className
+      )}
+    >
+      {items.map((kpi) => (
+        <div
+          key={kpi.label}
+          className={cn(
+            "relative -ms-px -mt-px min-w-0 border-s border-t px-4 py-3",
+            kpi.href && "focus-within:bg-muted/50 hover:bg-muted/50"
+          )}
+        >
+          <dt className="text-sm text-muted-foreground">
+            {kpi.href ? (
+              <Link
+                to={kpi.href}
+                className="outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"
+              >
+                {kpi.label}
+              </Link>
+            ) : (
+              kpi.label
+            )}
+          </dt>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums">
+            {loading ? <Skeleton className="h-8 w-20" /> : kpi.value}
+          </dd>
+          {kpi.hint && !loading && (
+            <dd className="mt-0.5 text-xs text-muted-foreground">{kpi.hint}</dd>
+          )}
+        </div>
+      ))}
+    </dl>
+  )
+}

@@ -39,7 +39,9 @@ export function CompanyAvatar({
   return (
     <Avatar className={className}>
       <AvatarImage src={safeUrl(logo) ?? undefined} alt="" />
-      <AvatarFallback className="text-xs">{initials(name)}</AvatarFallback>
+      <AvatarFallback className="text-xs text-foreground">
+        {initials(name)}
+      </AvatarFallback>
     </Avatar>
   )
 }

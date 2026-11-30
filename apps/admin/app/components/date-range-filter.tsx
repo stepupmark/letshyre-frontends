@@ -12,18 +12,18 @@ export function DateRangeFilter({ from, to, onChange }: DateRangeFilterProps) {
       <Input
         type="date"
         aria-label="From date"
-        className="w-auto"
+        className="min-w-0 flex-1"
         value={from}
         max={to || undefined}
         onChange={(event) => {
           onChange({ from: event.target.value, to })
         }}
       />
-      <span className="text-sm text-muted-foreground">to</span>
+      <span className="shrink-0 text-sm text-muted-foreground">to</span>
       <Input
         type="date"
         aria-label="To date"
-        className="w-auto"
+        className="min-w-0 flex-1"
         value={to}
         min={from || undefined}
         onChange={(event) => {

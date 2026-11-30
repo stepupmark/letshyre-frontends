@@ -40,7 +40,10 @@ export function RevenueChart({
   onMonthClick?: (month: number) => void
 }) {
   return (
-    <ChartContainer config={revenueConfig} className="aspect-3/1 w-full">
+    <ChartContainer
+      config={revenueConfig}
+      className="aspect-3/1 min-h-56 w-full"
+    >
       <BarChart data={data} margin={{ left: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -80,7 +83,10 @@ export function ActivityChart({
   data: { date: string; active_count: number }[]
 }) {
   return (
-    <ChartContainer config={activityConfig} className="aspect-3/1 w-full">
+    <ChartContainer
+      config={activityConfig}
+      className="aspect-3/1 min-h-56 w-full"
+    >
       <AreaChart data={data} margin={{ left: 8, right: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -122,14 +128,16 @@ export function RoleScoreChart({
 }: {
   data: { role: string; avg_score: number }[]
 }) {
+  // recharts spreads each row onto its bar, and a `role` field becomes an invalid ARIA role
+  const rows = data.map(({ role, avg_score }) => ({ name: role, avg_score }))
   return (
-    <ChartContainer config={scoreConfig} className="aspect-2/1 w-full">
-      <BarChart data={data} layout="vertical" margin={{ left: 8 }}>
+    <ChartContainer config={scoreConfig} className="aspect-2/1 min-h-56 w-full">
+      <BarChart data={rows} layout="vertical" margin={{ left: 8 }}>
         <CartesianGrid horizontal={false} />
         <XAxis type="number" domain={[0, 100]} hide />
         <YAxis
           type="category"
-          dataKey="role"
+          dataKey="name"
           tickLine={false}
           axisLine={false}
           width={120}

@@ -15,18 +15,16 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableHeader,
   TableRow,
 } from "@workspace/ui/components/table"
-import { useIsMobile } from "@workspace/ui/hooks/use-mobile"
 
 import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorState } from "@/components/feedback/error-state"
 import { useHotkey } from "@/hooks/use-hotkey"
 import { useStoredState } from "@/hooks/use-stored-state"
 
-import { DataTableCards } from "./data-table-cards"
+import { DataTableCell, DataTableHead } from "./data-table-cell"
 import { DataTableExport, type ExportRows } from "./data-table-export"
 import { DataTablePagination } from "./data-table-pagination"
 import { DataTableViewOptions, type Density } from "./data-table-view-options"
@@ -62,9 +60,6 @@ interface DataTableProps<TData extends RowData> {
 
 const SKELETON_ROWS = 8
 
-const alignClass = (meta?: { align?: "end" }) =>
-  meta?.align === "end" ? "text-end tabular-nums" : undefined
-
 const EMPTY: never[] = []
 
 export function DataTable<TData extends RowData>({
@@ -88,7 +83,6 @@ export function DataTable<TData extends RowData>({
   exportPersonal,
 }: DataTableProps<TData>) {
   const { pathname } = useLocation()
-  const isMobile = useIsMobile()
   const storageKey = `table:${pathname}:${columns.map((column) => column.id).join(",")}`
   const [columnVisibility, setColumnVisibility] =
     useStoredState<ColumnVisibilityState>(`${storageKey}:columns`, {})
@@ -111,6 +105,7 @@ export function DataTable<TData extends RowData>({
   })
 
   const columnCount = table.getVisibleLeafColumns().length
+  const sticky = table.getVisibleLeafColumns()[0]?.id === "select" ? 2 : 1
   const rows = table.getRowModel().rows
   const bodyRef = useRef<HTMLTableSectionElement>(null)
   // the j/k cursor belongs to one set of rows
@@ -139,7 +134,7 @@ export function DataTable<TData extends RowData>({
         index: Math.min(Math.max(activeRow + step, 0), rows.length - 1),
       })
     },
-    rows.length > 0 && !isMobile
+    rows.length > 0
   )
 
   const toolbar = (
@@ -156,13 +151,11 @@ export function DataTable<TData extends RowData>({
             totalCount={totalCount}
           />
         )}
-        {!isMobile && (
-          <DataTableViewOptions
-            table={table}
-            density={density}
-            onDensityChange={setDensity}
-          />
-        )}
+        <DataTableViewOptions
+          table={table}
+          density={density}
+          onDensityChange={setDensity}
+        />
       </div>
     </div>
   )
@@ -193,83 +186,75 @@ export function DataTable<TData extends RowData>({
       {toolbar}
       {banner}
       <div className="overflow-hidden rounded-lg border">
-        {isMobile ? (
-          loading ? (
-            <div className="divide-y">
-              {Array.from({ length: 4 }, (_, index) => (
-                <div key={index} className="space-y-2 p-4">
-                  <Skeleton className="h-5 w-2/3" />
-                  <Skeleton className="h-4 w-full" />
-                </div>
-              ))}
-            </div>
-          ) : rows.length ? (
-            <DataTableCards rows={rows} />
-          ) : (
-            <div className="py-12 text-center">{emptyState}</div>
-          )
-        ) : (
-          <Table
-            className={cn(
-              density === "compact" && "text-[13px] [&_td]:py-1 [&_th]:h-8"
-            )}
-          >
-            <TableHeader className="bg-muted/50">
-              {table.getHeaderGroups().map((group) => (
-                <TableRow key={group.id}>
-                  {group.headers.map((header) => (
-                    <TableHead
-                      key={header.id}
-                      style={{ width: header.column.columnDef.meta?.width }}
-                      className={alignClass(header.column.columnDef.meta)}
+        <Table
+          className={cn(
+            density === "compact" && "text-xs [&_td]:py-1 [&_th]:h-8"
+          )}
+        >
+          <TableHeader className="bg-muted">
+            {table.getHeaderGroups().map((group) => (
+              <TableRow key={group.id}>
+                {group.headers.map((header, index) => (
+                  <DataTableHead
+                    key={header.id}
+                    style={{ width: header.column.columnDef.meta?.width }}
+                    meta={header.column.columnDef.meta}
+                    index={index}
+                    sticky={sticky}
+                  >
+                    {header.isPlaceholder ? null : (
+                      <FlexRender header={header} />
+                    )}
+                  </DataTableHead>
+                ))}
+              </TableRow>
+            ))}
+          </TableHeader>
+          <TableBody ref={bodyRef}>
+            {loading ? (
+              Array.from({ length: SKELETON_ROWS }, (_, index) => (
+                <TableRow key={index}>
+                  {table.getVisibleLeafColumns().map((column, cell) => (
+                    <DataTableCell
+                      key={column.id}
+                      meta={column.columnDef.meta}
+                      index={cell}
+                      sticky={sticky}
                     >
-                      {header.isPlaceholder ? null : (
-                        <FlexRender header={header} />
-                      )}
-                    </TableHead>
+                      <Skeleton className="h-5 w-full" />
+                    </DataTableCell>
                   ))}
                 </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody ref={bodyRef}>
-              {loading ? (
-                Array.from({ length: SKELETON_ROWS }, (_, index) => (
-                  <TableRow key={index}>
-                    {Array.from({ length: columnCount }, (_, cell) => (
-                      <TableCell key={cell}>
-                        <Skeleton className="h-5 w-full" />
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : rows.length ? (
-                rows.map((row, index) => (
-                  <TableRow
-                    key={row.id}
-                    data-state={row.getIsSelected() ? "selected" : undefined}
-                    data-active={index === activeRow || undefined}
-                    className="data-active:bg-brand-muted"
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        key={cell.id}
-                        className={alignClass(cell.column.columnDef.meta)}
-                      >
-                        <FlexRender cell={cell} />
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow className="hover:bg-transparent">
-                  <TableCell colSpan={columnCount} className="h-48 text-center">
-                    {emptyState}
-                  </TableCell>
+              ))
+            ) : rows.length ? (
+              rows.map((row, index) => (
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() ? "selected" : undefined}
+                  data-active={index === activeRow || undefined}
+                  className="group/row hover:bg-muted data-active:bg-brand-muted"
+                >
+                  {row.getVisibleCells().map((cell, cellIndex) => (
+                    <DataTableCell
+                      key={cell.id}
+                      meta={cell.column.columnDef.meta}
+                      index={cellIndex}
+                      sticky={sticky}
+                    >
+                      <FlexRender cell={cell} />
+                    </DataTableCell>
+                  ))}
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        )}
+              ))
+            ) : (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={columnCount} className="h-48 text-center">
+                  {emptyState}
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
       </div>
       <DataTablePagination
         page={page}
