@@ -1,9 +1,18 @@
-import { HttpError, NetworkError, ResponseShapeError } from "./errors.ts"
+import {
+  HttpError,
+  NetworkError,
+  ResponseShapeError,
+  TimeoutError,
+} from "./errors.ts"
 import type { HttpClient, RequestOptions } from "./http.ts"
 
 export interface UploadOptions extends RequestOptions {
   method?: "POST" | "PUT" | "PATCH"
   onProgress?: (fraction: number) => void
+  /** Gives up when the file stops moving for this long. */
+  stallMs?: number
+  /** Gives up when the server hasn't answered this long after the whole file is sent. */
+  responseTimeoutMs?: number
   /** for tests */
   createXhr?: () => XMLHttpRequest
 }
@@ -13,7 +22,15 @@ export function xhrUpload(
   client: HttpClient,
   path: string,
   form: FormData,
-  { method = "POST", onProgress, createXhr, ...options }: UploadOptions = {}
+  {
+    method = "POST",
+    onProgress,
+    stallMs = 30_000,
+    // AI parsing answers only after it has read the file
+    responseTimeoutMs = 120_000,
+    createXhr,
+    ...options
+  }: UploadOptions = {}
 ): Promise<unknown> {
   const send = () =>
     new Promise<unknown>((resolve, reject) => {
@@ -27,16 +44,35 @@ export function xhrUpload(
         xhr.abort()
       }
       options.signal?.addEventListener("abort", abort, { once: true })
-      const done = () => options.signal?.removeEventListener("abort", abort)
+
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let timedOut = false
+      const giveUpAfter = (ms: number) => {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          timedOut = true
+          xhr.abort()
+        }, ms)
+      }
+      const done = () => {
+        clearTimeout(timer)
+        options.signal?.removeEventListener("abort", abort)
+      }
 
       xhr.upload.onprogress = (event) => {
+        giveUpAfter(stallMs)
         if (event.lengthComputable) onProgress?.(event.loaded / event.total)
+      }
+      xhr.upload.onload = () => {
+        giveUpAfter(responseTimeoutMs)
       }
       xhr.onabort = () => {
         done()
         reject(
-          (options.signal?.reason as Error | undefined) ??
-            new DOMException("Upload aborted", "AbortError")
+          timedOut
+            ? new TimeoutError(`${method} ${path} stopped responding`)
+            : ((options.signal?.reason as Error | undefined) ??
+                new DOMException("Upload aborted", "AbortError"))
         )
       }
       xhr.onerror = () => {
@@ -69,6 +105,7 @@ export function xhrUpload(
           resolve(body)
         }
       }
+      giveUpAfter(stallMs)
       xhr.send(form)
     })
 

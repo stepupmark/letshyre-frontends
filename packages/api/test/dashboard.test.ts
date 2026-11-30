@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw"
 import { describe, expect, it, vi } from "vitest"
 
 import { errorKey } from "../src/error-key.ts"
-import { HttpError, NetworkError } from "../src/errors.ts"
+import { HttpError, NetworkError, TimeoutError } from "../src/errors.ts"
 import { xhrUpload } from "../src/upload.ts"
 import { client, server, url } from "./server.ts"
 
@@ -142,7 +142,10 @@ describe("errorKey", () => {
 
 class FakeXhr {
   static last: FakeXhr
-  upload: { onprogress: ((e: ProgressEvent) => void) | null } = {
+  upload: {
+    onprogress: ((e: ProgressEvent) => void) | null
+    onload?: (() => void) | null
+  } = {
     onprogress: null,
   }
   onload: (() => void) | null = null
@@ -174,6 +177,9 @@ class FakeXhr {
       loaded,
       total,
     } as ProgressEvent)
+  }
+  sentAll() {
+    this.upload.onload?.()
   }
   respond(status: number, body: unknown) {
     this.status = status
@@ -212,6 +218,30 @@ describe("xhrUpload", () => {
     })
     controller.abort(new Error("left the page"))
     await expect(done).rejects.toThrow("left the page")
+  })
+
+  it("times out when the file stops moving, and again when the server never answers", async () => {
+    vi.useFakeTimers()
+    const stalled = xhrUpload(client(), "/jd/", new FormData(), {
+      createXhr,
+      stallMs: 1_000,
+    })
+    FakeXhr.last.progress(10, 100)
+    vi.advanceTimersByTime(999)
+    FakeXhr.last.progress(20, 100)
+    vi.advanceTimersByTime(1_000)
+    await expect(stalled).rejects.toBeInstanceOf(TimeoutError)
+
+    const silent = xhrUpload(client(), "/jd/", new FormData(), {
+      createXhr,
+      stallMs: 1_000,
+      responseTimeoutMs: 5_000,
+    })
+    FakeXhr.last.sentAll()
+    vi.advanceTimersByTime(4_999)
+    FakeXhr.last.respond(200, { parsed: true })
+    await expect(silent).resolves.toEqual({ parsed: true })
+    vi.useRealTimers()
   })
 
   it("refreshes on a 401 and uploads again", async () => {
