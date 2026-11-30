@@ -40,6 +40,16 @@ Before writing something new, check what is already shared:
 | Form drafts that survive a reload    | `@/lib/draft`, `useAutosave` (`@/hooks`)         |
 | Anything else kept in the browser    | `accountStore` / `deviceStore` (`@/lib/storage`) |
 
+## Data
+
+- `root.tsx` creates the query client once per tree (`useState(createQueryClient)`); nothing outside
+  React reaches it. Sign-out and an account switch reload the page, which drops the cache.
+- A mutation hook invalidates the keys it changed in its own `onSuccess`, and the component that
+  calls it shows the toast or inline error. Admin routes both through mutation `meta` instead
+  (apps/admin/CLAUDE.md); don't carry one app's style into the other.
+- Responses are read with `parseWith(schema, json)`, request paths with ids are built with
+  `apiPath`, both from `@workspace/api`.
+
 ## Design
 
 Screens are reviewed against docs/design/app-design.md. The patterns live in the design lab at
