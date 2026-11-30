@@ -8,7 +8,6 @@ import { loadEnv } from "vite"
 
 import {
   initialScriptsOf,
-  injectMetaPolicy,
   nginxMap,
   pagePolicy,
   POLICY_MAX,
@@ -29,7 +28,7 @@ const media = [api]
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} kB`
 const problems: string[] = []
 
-let html = readFileSync(INDEX, "utf8")
+const html = readFileSync(INDEX, "utf8")
 
 // KYC documents preview in an iframe
 const policy = pagePolicy(html, {
@@ -37,10 +36,6 @@ const policy = pagePolicy(html, {
   img: ["blob:", ...media],
   frame: media,
 })
-if (process.env.CSP_ENFORCE === "true") {
-  html = injectMetaPolicy(html, policy)
-  writeFileSync(INDEX, html)
-}
 writeFileSync(join(ROOT, "build/csp.map"), nginxMap(new Map(), policy))
 if (policy.length > POLICY_MAX) {
   problems.push(
@@ -69,5 +64,5 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP ${process.env.CSP_ENFORCE === "true" ? "enforced" : "report-only"}`
+  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP in csp.map`
 )

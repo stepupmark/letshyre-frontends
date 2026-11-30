@@ -235,7 +235,7 @@ don't index a 404, and it has nothing worth framing. App and admin need neither:
 are missing files, which carry no metadata.
 
 Moving from report-only to enforced is a GitHub variable (`CSP_MODE=enforce`) and a redeploy. The
-meta-tag route in ADR 0012 (`CSP_ENFORCE=true`) isn't needed any more; amend the ADR.
+meta-tag route ADR 0012 first described (`CSP_ENFORCE=true`) has been removed.
 
 | Header                       | marketing                                                          | app                                                                          | admin               |
 | ---------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------- |

@@ -15,12 +15,7 @@ import { previewsOn } from "../app/lib/blog/list.ts"
 import { postPath } from "../app/lib/blog/paths.ts"
 import type { BlogRoute } from "../app/lib/blog/routes.ts"
 import { BLOG_DIR, GLOSSARY_DIR, readiness } from "../app/lib/readiness.ts"
-import {
-  initialScriptsOf,
-  injectMetaPolicy,
-  nginxMap,
-  POLICY_MAX,
-} from "../../../tooling/csp.ts"
+import { initialScriptsOf, nginxMap, POLICY_MAX } from "../../../tooling/csp.ts"
 import { pagePolicy } from "./csp.ts"
 import { type LlmsPage, renderLlms } from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
@@ -41,7 +36,6 @@ const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const site = env.VITE_SITE_URL.replace(/\/$/, "")
 const apiOrigin = new URL(env.VITE_API_BASE_URL).origin
 const indexable = env.VITE_INDEXABLE
-const enforceCsp = process.env.CSP_ENFORCE === "true"
 const indexNowKey = process.env.INDEXNOW_KEY
 
 // the code each page is built from; a shared component changing doesn't make every page new
@@ -194,7 +188,7 @@ for (const page of routes) {
     problems.push(`${route}: not prerendered`)
     continue
   }
-  let html = readFileSync(file, "utf8")
+  const html = readFileSync(file, "utf8")
 
   for (const problem of checkPage(
     { ...page, html },
@@ -210,10 +204,6 @@ for (const page of routes) {
 
   const policy = pagePolicy(html, apiOrigin)
   policies.set(route, policy)
-  if (enforceCsp) {
-    html = injectMetaPolicy(html, policy)
-    writeFileSync(file, html)
-  }
 
   const htmlSize = gzipSize(file)
   if (htmlSize > HTML_BUDGET) {
@@ -243,8 +233,6 @@ const notFound = htmlFile("/404")
 if (existsSync(notFound)) {
   const html = readFileSync(notFound, "utf8")
   fallbackPolicy = pagePolicy(html, apiOrigin)
-  if (enforceCsp)
-    writeFileSync(notFound, injectMetaPolicy(html, fallbackPolicy))
   if (!html.includes("noindex")) problems.push("/404: should be noindex")
 } else {
   problems.push("/404: not prerendered")
@@ -268,5 +256,5 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `postbuild: ${routes.length} pages checked, sitemap, robots and llms.txt written (${indexable ? "indexable" : "noindex"}), CSP ${enforceCsp ? "enforced" : "report-only"}`
+  `postbuild: ${routes.length} pages checked, sitemap, robots and llms.txt written (${indexable ? "indexable" : "noindex"}), CSP in csp.map`
 )

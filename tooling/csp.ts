@@ -60,11 +60,6 @@ export function pagePolicy(html: string, sources: Sources = {}): string {
     .join("; ")
 }
 
-export function injectMetaPolicy(html: string, policy: string): string {
-  const tag = `<meta http-equiv="Content-Security-Policy" content="${policy}"/>`
-  return html.replace(/<meta charSet="utf-8"\/>/, (charset) => charset + tag)
-}
-
 /** `map` body: request path to its policy. */
 export function nginxMap(
   policies: Map<string, string>,

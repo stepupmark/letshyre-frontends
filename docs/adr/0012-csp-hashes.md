@@ -10,9 +10,12 @@ nonce-based CSP needs a server per request; we serve static files only.
 ## Decision
 
 Each build computes the script hashes of its HTML (`tooling/csp.ts`) and writes a `csp.map` (path to policy)
-that the host turns into headers. Policies ship as `Content-Security-Policy-Report-Only`; after a clean week a build
-with `CSP_ENFORCE=true` moves the policy into a meta tag. The app's e2e server enforces it already,
-so a policy that breaks the app fails the tests.
+that the host turns into headers. Policies ship as `Content-Security-Policy-Report-Only`; after a clean week the
+host enforces them. The app's e2e server enforces them already, so a policy that breaks the app
+fails the tests.
+
+Amended 2026-11-30: enforcing is the deploy's `CSP_MODE` (ADR 0022), not a rebuild. The
+`CSP_ENFORCE=true` meta-tag route is removed; postbuild only writes `csp.map`.
 
 ## Consequences
 
@@ -20,6 +23,5 @@ so a policy that breaks the app fails the tests.
 - Adding a third-party script means adding its origin to the build's policy, on purpose.
 - `style-src` keeps `'unsafe-inline'`: React and motion write `style` attributes, which hashes
   can't cover. Don't widen any other directive to match.
-- `frame-ancestors` and the other security headers come from the host (url-contract §5), since a
-  meta-tag policy can't set them.
+- `frame-ancestors` and the other security headers come from the host (url-contract §5).
 - Nothing collects violation reports yet; `report-to` waits on an error-reporting endpoint.

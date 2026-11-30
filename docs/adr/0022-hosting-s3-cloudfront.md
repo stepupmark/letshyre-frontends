@@ -26,8 +26,8 @@ little. DNS is at GoDaddy; nobody on the team runs infrastructure-as-code.
   `apps/marketing/e2e/serve.ts` follows the same rules so e2e tests them against the build.
 - **CSP travels as S3 object metadata.** The deploy writes each HTML file's policy from `csp.map`
   into `x-amz-meta-csp`, and a viewer-response function turns it into the header, report-only or
-  enforced by `x-amz-meta-csp-mode`. Enforcing is a deploy setting, no rebuild, so the meta-tag
-  route (`CSP_ENFORCE=true`) isn't needed. Postbuild fails a policy over 1,800 bytes, since S3
+  enforced by `x-amz-meta-csp-mode`. Enforcing is a deploy setting, no rebuild; the old meta-tag
+  route (`CSP_ENFORCE=true`) is gone. Postbuild fails a policy over 1,800 bytes, since S3
   holds 2 KB of metadata.
 - **Beta is production content that search engines skip**: `VITE_ENV=production` with
   `VITE_INDEXABLE=false`, plus an `X-Robots-Tag` from the edge.

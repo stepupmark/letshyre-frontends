@@ -1,12 +1,7 @@
 import { createHash } from "node:crypto"
 import { describe, expect, it } from "vitest"
 
-import {
-  initialScriptsOf,
-  injectMetaPolicy,
-  nginxMap,
-  parseNginxMap,
-} from "../../../tooling/csp"
+import { initialScriptsOf, nginxMap, parseNginxMap } from "../../../tooling/csp"
 import { parsePost } from "../app/lib/blog/post"
 import { pagePolicy } from "./csp"
 import { renderFeed } from "../app/lib/blog/feed"
@@ -202,13 +197,6 @@ describe("csp", () => {
     expect(policy).toContain(`script-src 'self' 'sha256-${hash}' https://`)
     expect(policy.match(/sha256-/g)).toHaveLength(1)
     expect(policy).toContain("connect-src 'self' https://api.letshyre.ai")
-  })
-
-  it("puts the meta tag before any script", () => {
-    const out = injectMetaPolicy(html, "default-src 'self'")
-    expect(out.indexOf("Content-Security-Policy")).toBeLessThan(
-      out.indexOf("<script")
-    )
   })
 
   it("round-trips the nginx map", () => {

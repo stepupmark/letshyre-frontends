@@ -8,7 +8,6 @@ import { loadEnv } from "vite"
 
 import {
   initialScriptsOf,
-  injectMetaPolicy,
   nginxMap,
   pagePolicy,
   POLICY_MAX,
@@ -31,7 +30,7 @@ const emailAssets = ["https://letshyre.com"]
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} kB`
 const problems: string[] = []
 
-let html = readFileSync(INDEX, "utf8")
+const html = readFileSync(INDEX, "utf8")
 
 const policy = pagePolicy(html, {
   script: ["https://checkout.razorpay.com"],
@@ -40,10 +39,6 @@ const policy = pagePolicy(html, {
   img: ["blob:", ...media, ...emailAssets],
   media: ["blob:", ...media],
 })
-if (process.env.CSP_ENFORCE === "true") {
-  html = injectMetaPolicy(html, policy)
-  writeFileSync(INDEX, html)
-}
 writeFileSync(join(ROOT, "build/csp.map"), nginxMap(new Map(), policy))
 if (policy.length > POLICY_MAX) {
   problems.push(
@@ -72,5 +67,5 @@ if (problems.length) {
   process.exit(1)
 }
 console.log(
-  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP ${process.env.CSP_ENFORCE === "true" ? "enforced" : "report-only"}`
+  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP in csp.map`
 )
