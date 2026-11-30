@@ -11,8 +11,8 @@ S3 and CloudFront.
 | App                                  | What it is                                              | Production         | Dev                     |
 | ------------------------------------ | ------------------------------------------------------- | ------------------ | ----------------------- |
 | [`apps/marketing`](apps/marketing)   | Public site and blog, prerendered in 19 locales         | `beta.letshyre.ai` | `http://localhost:5173` |
-| [`apps/app`](apps/app)               | Employer and candidate dashboards, sign-in and register | `app.letshyre.ai`  | `http://localhost:5174` |
-| [`apps/admin`](apps/admin/README.md) | Internal admin panel, English only, never indexed       | `adm.letshyre.ai`  | `http://localhost:5175` |
+| [`apps/app`](apps/app)               | Employer and candidate dashboards, sign-in and register | `app.letshyre.ai`  | `http://localhost:5175` |
+| [`apps/admin`](apps/admin/README.md) | Internal admin panel, English only, never indexed       | `adm.letshyre.ai`  | `http://localhost:5176` |
 
 Shared packages live in `packages/`: `ui` (shadcn, never edited), `blocks`, `api`, `auth`, `i18n`,
 `analytics`, `eslint-config` and `typescript-config`. Deploy scripts are in `tooling/deploy/`,

@@ -240,8 +240,8 @@ cp apps/admin/.env.example apps/admin/.env
 | Command                       | URL                     |
 | ----------------------------- | ----------------------- |
 | `pnpm --filter marketing dev` | `http://localhost:5173` |
-| `pnpm --filter app dev`       | `http://localhost:5174` |
-| `pnpm --filter admin dev`     | `http://localhost:5175` |
+| `pnpm --filter app dev`       | `http://localhost:5175` |
+| `pnpm --filter admin dev`     | `http://localhost:5176` |
 | `pnpm dev`                    | all three via Turbo     |
 
 To serve a production build locally with the same routing and headers rules as the edge:
