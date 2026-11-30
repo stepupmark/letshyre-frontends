@@ -1,3 +1,5 @@
+import { accountStore } from "@/lib/storage"
+
 import type { JobSearch } from "../types"
 
 export const EMPLOYMENT_TYPES = [
@@ -114,21 +116,17 @@ export const toApiQuery = (search: JobSearch) => ({
   limit: PAGE_SIZE,
 })
 
-const STORE = "saved-searches:v1"
+const saved = accountStore("saved-searches", { legacyKey: "saved-searches:v1" })
 const MAX_SAVED = 6
 
 export function loadSaved(): string[] {
-  try {
-    const raw: unknown = JSON.parse(localStorage.getItem(STORE) ?? "[]")
-    if (!Array.isArray(raw)) return []
-    const keys = raw
-      .filter((item): item is string => typeof item === "string")
-      .map((item) => searchKey(readSearch(new URLSearchParams(item))))
-      .filter(Boolean)
-    return [...new Set(keys)]
-  } catch {
-    return []
-  }
+  const raw = saved.readJson()
+  if (!Array.isArray(raw)) return []
+  const keys = raw
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => searchKey(readSearch(new URLSearchParams(item))))
+    .filter(Boolean)
+  return [...new Set(keys)]
 }
 
 export interface RecentSearch {
@@ -136,7 +134,9 @@ export interface RecentSearch {
   location: string
 }
 
-const RECENT = "recent-searches:v1"
+const recent = accountStore("recent-searches", {
+  legacyKey: "recent-searches:v1",
+})
 const MAX_RECENT = 5
 
 const sameSearch = (a: RecentSearch, b: RecentSearch) =>
@@ -144,21 +144,17 @@ const sameSearch = (a: RecentSearch, b: RecentSearch) =>
   a.location.toLowerCase() === b.location.toLowerCase()
 
 export function loadRecent(): RecentSearch[] {
-  try {
-    const raw: unknown = JSON.parse(localStorage.getItem(RECENT) ?? "[]")
-    if (!Array.isArray(raw)) return []
-    return raw
-      .filter(
-        (item): item is RecentSearch =>
-          typeof item === "object" &&
-          item !== null &&
-          typeof (item as RecentSearch).q === "string" &&
-          typeof (item as RecentSearch).location === "string"
-      )
-      .slice(0, MAX_RECENT)
-  } catch {
-    return []
-  }
+  const raw = recent.readJson()
+  if (!Array.isArray(raw)) return []
+  return raw
+    .filter(
+      (item): item is RecentSearch =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof (item as RecentSearch).q === "string" &&
+        typeof (item as RecentSearch).location === "string"
+    )
+    .slice(0, MAX_RECENT)
 }
 
 export function rememberSearch(entry: RecentSearch) {
@@ -168,18 +164,10 @@ export function rememberSearch(entry: RecentSearch) {
     entry,
     ...list.filter((item) => !sameSearch(item, entry)),
   ].slice(0, MAX_RECENT)
-  try {
-    localStorage.setItem(RECENT, JSON.stringify(next))
-  } catch {
-    // private mode: recent searches last until reload
-  }
+  recent.write(JSON.stringify(next))
   return next
 }
 
 export function storeSaved(list: string[]) {
-  try {
-    localStorage.setItem(STORE, JSON.stringify(list.slice(0, MAX_SAVED)))
-  } catch {
-    // private mode: saved searches last until reload
-  }
+  saved.write(JSON.stringify(list.slice(0, MAX_SAVED)))
 }

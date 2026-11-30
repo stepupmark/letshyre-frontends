@@ -9,20 +9,15 @@ import { href } from "react-router"
 import { AppLink } from "@/components/app-link"
 import { buttonLink } from "@/lib/button-link"
 import { duration, ease } from "@/lib/motion"
+import { deviceStore } from "@/lib/storage"
 
 import { setupSteps, type Step } from "../lib/employer-dashboard"
 import { Meter } from "./meter"
 
 // per account, so someone else signing in on this browser still sees theirs
-const storageKey = (account: string) => `setup-checklist:v2:hidden:${account}`
-
-const read = (key: string) => {
-  try {
-    return localStorage.getItem(key) === "1"
-  } catch {
-    return false
-  }
-}
+// kept per account on this device, past sign-out, so a hidden checklist stays hidden
+const hiddenFor = (account: string) =>
+  deviceStore(`setup-checklist:v2:hidden:${account}`)
 
 export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
   const { t } = useTranslation("dashboard")
@@ -32,8 +27,8 @@ export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
   const owner = user?.id ?? user?.email
   const account =
     typeof owner === "string" || typeof owner === "number" ? String(owner) : ""
-  const key = storageKey(account)
-  const [hidden, setHidden] = useState(() => read(key))
+  const store = hiddenFor(account)
+  const [hidden, setHidden] = useState(() => store.read() === "1")
 
   const detail = (step: Step) => {
     switch (step.key) {
@@ -66,11 +61,7 @@ export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
           size="sm"
           onClick={() => {
             setHidden(true)
-            try {
-              localStorage.setItem(key, "1")
-            } catch {
-              // storage is off; it stays hidden for this visit
-            }
+            store.write("1")
           }}
         >
           {t("setup.hide")}

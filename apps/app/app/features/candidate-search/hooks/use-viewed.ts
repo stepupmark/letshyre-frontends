@@ -1,14 +1,12 @@
 import { useState } from "react"
 
-const KEY = "candidate-search:viewed"
+import { accountStore } from "@/lib/storage"
+
+const store = accountStore("candidate-search:viewed", { where: "session" })
 
 const load = (): ReadonlySet<string> => {
-  try {
-    const saved: unknown = JSON.parse(sessionStorage.getItem(KEY) ?? "[]")
-    return new Set(Array.isArray(saved) ? saved.map(String) : [])
-  } catch {
-    return new Set()
-  }
+  const saved = store.readJson()
+  return new Set(Array.isArray(saved) ? saved.map(String) : [])
 }
 
 export function useViewed() {
@@ -18,11 +16,7 @@ export function useViewed() {
     if (viewed.has(key)) return
     const next = new Set(viewed).add(key)
     setViewed(next)
-    try {
-      sessionStorage.setItem(KEY, JSON.stringify([...next]))
-    } catch {
-      // private mode or full storage: the marker just won't survive a reload
-    }
+    store.write(JSON.stringify([...next]))
   }
 
   return { viewed, markViewed }

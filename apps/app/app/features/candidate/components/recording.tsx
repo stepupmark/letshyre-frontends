@@ -3,21 +3,17 @@ import { Button } from "@workspace/ui/components/button"
 import { RotateCw } from "lucide-react"
 import { useRef, useState } from "react"
 
-// signed URLs change on every load, the path doesn't
-const keyOf = (src: string) => {
-  try {
-    return `recording:${new URL(src).pathname}`
-  } catch {
-    return `recording:${src}`
-  }
-}
+import { accountStore } from "@/lib/storage"
 
-const savedAt = (key: string) => {
+// signed URLs change on every load, the path doesn't
+const storeOf = (src: string) => {
+  let path = src
   try {
-    return Number(localStorage.getItem(key)) || 0
+    path = new URL(src).pathname
   } catch {
-    return 0
+    /* not a URL: key on the text itself */
   }
+  return accountStore(`recording:${path}`)
 }
 
 /** The interview recording, picking up where the viewer left off. */
@@ -25,7 +21,7 @@ export function Recording({ src }: { src: string }) {
   const { t } = useTranslation("scorecard")
   const saved = useRef(0)
   const [failed, setFailed] = useState(false)
-  const key = keyOf(src)
+  const position = storeOf(src)
 
   if (failed)
     return (
@@ -57,25 +53,17 @@ export function Recording({ src }: { src: string }) {
       className="aspect-video w-full rounded-lg bg-muted print:hidden"
       onLoadedMetadata={(event) => {
         const el = event.currentTarget
-        const at = savedAt(key)
+        const at = Number(position.read()) || 0
         if (at > 5 && at < el.duration - 5) el.currentTime = at
       }}
       onTimeUpdate={(event) => {
         const at = event.currentTarget.currentTime
         if (Math.abs(at - saved.current) < 5) return
         saved.current = at
-        try {
-          localStorage.setItem(key, String(Math.floor(at)))
-        } catch {
-          /* resuming is a nicety */
-        }
+        position.write(String(Math.floor(at)))
       }}
       onEnded={() => {
-        try {
-          localStorage.removeItem(key)
-        } catch {
-          /* nothing to clear */
-        }
+        position.remove()
       }}
       onError={() => {
         setFailed(true)

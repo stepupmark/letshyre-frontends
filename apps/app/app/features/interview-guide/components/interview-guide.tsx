@@ -1,5 +1,7 @@
 import { useEffect } from "react"
 
+import { deviceStore } from "@/lib/storage"
+
 import { useActiveStep } from "../hooks/use-active-step"
 import { STEPS } from "../lib/guide-steps"
 import { NeedCard } from "./need-card"
@@ -11,11 +13,7 @@ export function InterviewGuide() {
   const step = STEPS[active] ?? "download"
 
   useEffect(() => {
-    try {
-      localStorage.removeItem("guide:v1")
-    } catch {
-      /* empty */
-    }
+    deviceStore("guide:v1").remove()
   }, [])
 
   return (

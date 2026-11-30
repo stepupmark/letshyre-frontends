@@ -2,6 +2,7 @@ import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
+import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
 
 import { EMPTY_RESUME, type ResumeState } from "../lib/resume-state"
@@ -48,15 +49,10 @@ interface Draft {
 }
 
 function legacyDraft(): Saved {
-  try {
-    const raw = localStorage.getItem(LEGACY_DRAFT)
-    return raw
-      ? ((JSON.parse(raw) as { state?: { formData?: Saved } }).state
-          ?.formData ?? {})
-      : {}
-  } catch {
-    return {}
-  }
+  const raw = deviceStore(LEGACY_DRAFT).readJson() as {
+    state?: { formData?: Saved }
+  } | null
+  return raw?.state?.formData ?? {}
 }
 
 export function startingDraft() {
@@ -79,11 +75,7 @@ export function startingDraft() {
 export function discardDraft() {
   clearDraft(DRAFT)
   void draftFiles.clear()
-  try {
-    localStorage.removeItem(LEGACY_DRAFT)
-  } catch {
-    /* empty */
-  }
+  deviceStore(LEGACY_DRAFT).remove()
 }
 
 export function useDraftAutosave(

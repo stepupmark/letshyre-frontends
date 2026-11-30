@@ -2,27 +2,19 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Check } from "lucide-react"
 import { useEffect, useState } from "react"
 
-const ANNOUNCED = "draft-announced"
+import { deviceStore } from "@/lib/storage"
+
+const announced = deviceStore("draft-announced", "session")
 
 /** Shown on every save; read out once a session so it doesn't interrupt typing. */
 export function DraftSaved({ saves }: { saves: number }) {
   const { t } = useTranslation("common")
-  const [heardBefore] = useState(() => {
-    try {
-      return sessionStorage.getItem(ANNOUNCED) !== null
-    } catch {
-      return false
-    }
-  })
+  const [heardBefore] = useState(() => announced.read() !== null)
   const announce = saves > 0 && !heardBefore
 
   useEffect(() => {
     if (!announce) return
-    try {
-      sessionStorage.setItem(ANNOUNCED, "1")
-    } catch {
-      /* empty */
-    }
+    announced.write("1")
   }, [announce])
 
   return (

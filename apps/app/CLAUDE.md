@@ -24,20 +24,21 @@ file they test. `features/shell` owns the sidebar, topbar and command palette.
 
 Before writing something new, check what is already shared:
 
-| Need                                 | Use                                             |
-| ------------------------------------ | ----------------------------------------------- |
-| Loading, error and retry for a query | `QueryState`, `LoadError` (`@/components`)      |
-| Empty list or first-run screen       | `EmptyState`                                    |
-| Top of a page                        | `PageHeader`                                    |
-| Status, score band or count          | `StatusBadge`, `bandOf` / `toneOf`              |
-| Multi-step form                      | `Wizard`, `Stepper`                             |
-| Dates typed by hand                  | `DateField` with `@/lib/date`                   |
-| Text inputs with validation          | `TextField`, `checkOnBlur` (`@/lib/forms`)      |
-| File uploads                         | `FileDropzone`, `@/lib/file-rules`              |
-| Destructive action                   | `ConfirmDialog`, or `undoToast` when reversible |
-| Numbers that change after an action  | `AnimatedNumber`                                |
-| Tables                               | `DataTable` (ADR 0011)                          |
-| Form drafts that survive a reload    | `@/lib/draft`, `useAutosave` (`@/hooks`)        |
+| Need                                 | Use                                              |
+| ------------------------------------ | ------------------------------------------------ |
+| Loading, error and retry for a query | `QueryState`, `LoadError` (`@/components`)       |
+| Empty list or first-run screen       | `EmptyState`                                     |
+| Top of a page                        | `PageHeader`                                     |
+| Status, score band or count          | `StatusBadge`, `bandOf` / `toneOf`               |
+| Multi-step form                      | `Wizard`, `Stepper`                              |
+| Dates typed by hand                  | `DateField` with `@/lib/date`                    |
+| Text inputs with validation          | `TextField`, `checkOnBlur` (`@/lib/forms`)       |
+| File uploads                         | `FileDropzone`, `@/lib/file-rules`               |
+| Destructive action                   | `ConfirmDialog`, or `undoToast` when reversible  |
+| Numbers that change after an action  | `AnimatedNumber`                                 |
+| Tables                               | `DataTable` (ADR 0011)                           |
+| Form drafts that survive a reload    | `@/lib/draft`, `useAutosave` (`@/hooks`)         |
+| Anything else kept in the browser    | `accountStore` / `deviceStore` (`@/lib/storage`) |
 
 ## Design
 

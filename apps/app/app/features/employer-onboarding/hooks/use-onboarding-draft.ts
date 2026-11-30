@@ -2,6 +2,7 @@ import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
+import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
 
 import {
@@ -37,13 +38,7 @@ const EMPTY: Draft = {
 type Saved = Partial<Draft> & { company_address?: string }
 
 export function startingDraft(email: string): Draft {
-  let legacy: Saved | null = null
-  try {
-    const raw = localStorage.getItem(LEGACY_DRAFT)
-    legacy = raw ? (JSON.parse(raw) as Saved) : null
-  } catch {
-    /* empty */
-  }
+  const legacy = deviceStore(LEGACY_DRAFT).readJson() as Saved | null
   const { company_address, ...saved }: Saved =
     loadDraft<Saved>(DRAFT) ?? legacy ?? {}
   return {
@@ -57,11 +52,7 @@ export function startingDraft(email: string): Draft {
 export function discardDraft() {
   clearDraft(DRAFT)
   void draftFiles.clear()
-  try {
-    localStorage.removeItem(LEGACY_DRAFT)
-  } catch {
-    /* empty */
-  }
+  deviceStore(LEGACY_DRAFT).remove()
 }
 
 /** Saves the text fields a moment after typing stops. Returns a save count. */

@@ -1,25 +1,19 @@
-import { readSession } from "@workspace/auth"
 import { clearAll as clearAssistantChats } from "@workspace/blocks/assistant-store"
 
 import { clearAllDrafts } from "./draft"
 import { clearStoredFiles } from "./file-store"
+import { clearAccountStorage, currentOwner } from "./storage"
+
+export { currentOwner } from "./storage"
 
 const OWNER = "drafts:owner"
 
-/** The signed-in account's id, or its lowercased email. */
-export function currentOwner() {
-  const session = readSession()
-  if (session.status !== "signed-in") return null
-  const { id, email } = session.user
-  if (typeof id === "string" || typeof id === "number") return String(id)
-  return typeof email === "string" ? email.toLowerCase() : null
-}
-
-/** Drafts, staged files and chats this browser holds for the signed-in account. */
+/** Drafts, staged files, chats and account storage this browser holds for the signed-in account. */
 export function clearAccountData() {
   clearAssistantChats()
   clearAllDrafts()
   clearStoredFiles()
+  clearAccountStorage()
   try {
     localStorage.removeItem(OWNER)
   } catch {

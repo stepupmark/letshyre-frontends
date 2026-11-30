@@ -2,31 +2,22 @@ import { apiPath, parseWith, payloadOf } from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
+import { deviceStore } from "@/lib/storage"
 
 import { isShareId } from "../lib/shared-scorecard"
 import { scorecardSchema, type Scorecard } from "../schemas/scorecard.schema"
 
-const storageKey = (id: string) => `shared-scorecard:${id}`
+const copyOf = (id: string) => deviceStore(`shared-scorecard:${id}`, "session")
 
 // Each open of a link spends one of its limited views, so a refresh in the same
 // tab replays the copy it already has instead of asking again.
 function recall(id: string): Scorecard | undefined {
-  try {
-    const raw = sessionStorage.getItem(storageKey(id))
-    if (!raw) return undefined
-    const parsed = scorecardSchema.safeParse(JSON.parse(raw))
-    return parsed.success ? parsed.data : undefined
-  } catch {
-    return undefined
-  }
+  const parsed = scorecardSchema.safeParse(copyOf(id).readJson())
+  return parsed.success ? parsed.data : undefined
 }
 
 function remember(id: string, body: unknown) {
-  try {
-    sessionStorage.setItem(storageKey(id), JSON.stringify(body))
-  } catch {
-    /* a refresh will just spend another view */
-  }
+  copyOf(id).write(JSON.stringify(body))
 }
 
 export const sharedScorecardQuery = (id: string) =>
