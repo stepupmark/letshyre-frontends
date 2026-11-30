@@ -19,7 +19,7 @@
     "linkedin": "Pagina LinkedIn",
     "address": "Indirizzo",
     "description": "Chi siamo",
-    "descriptionHint": "I candidati lo leggono nelle tue offerte. Fino a 500 caratteri.",
+    "descriptionHint": "I candidati lo leggono nelle tue offerte. Fino a 1000 caratteri.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -61,7 +61,7 @@
     "address": "Inserisci l'indirizzo completo.",
     "industry": "Scegli un settore.",
     "linkedin": "Inserisci un link linkedin.com, oppure lascia vuoto.",
-    "description": "Resta entro 500 caratteri."
+    "description": "Resta entro 1000 caratteri."
   },
   "save": "Salva le modifiche",
   "saving": "Salvataggio…",

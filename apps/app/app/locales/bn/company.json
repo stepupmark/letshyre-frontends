@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn পেজ",
     "address": "ঠিকানা",
     "description": "কোম্পানি সম্পর্কে",
-    "descriptionHint": "প্রার্থীরা আপনার চাকরির পোস্টে এটা পড়েন। ৫০০ অক্ষর পর্যন্ত।",
+    "descriptionHint": "প্রার্থীরা আপনার চাকরির পোস্টে এটা পড়েন। ১০০০ অক্ষর পর্যন্ত।",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "পুরো ঠিকানা দিন।",
     "industry": "শিল্প বেছে নিন।",
     "linkedin": "linkedin.com-এর লিংক দিন, অথবা ফাঁকা রাখুন।",
-    "description": "৫০০ অক্ষরের মধ্যে রাখুন।"
+    "description": "১০০০ অক্ষরের মধ্যে রাখুন।"
   },
   "save": "পরিবর্তন সেভ করুন",
   "saving": "সেভ হচ্ছে…",

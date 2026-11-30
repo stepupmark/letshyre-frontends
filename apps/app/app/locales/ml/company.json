@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn പേജ്",
     "address": "വിലാസം",
     "description": "കമ്പനിയെക്കുറിച്ച്",
-    "descriptionHint": "ഉദ്യോഗാർത്ഥികൾ ഇത് നിങ്ങളുടെ ജോലി പോസ്റ്റുകളിൽ വായിക്കും. 500 അക്ഷരങ്ങൾ വരെ.",
+    "descriptionHint": "ഉദ്യോഗാർത്ഥികൾ ഇത് നിങ്ങളുടെ ജോലി പോസ്റ്റുകളിൽ വായിക്കും. 1000 അക്ഷരങ്ങൾ വരെ.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "മുഴുവൻ വിലാസം നൽകുക.",
     "industry": "ഒരു വ്യവസായം തിരഞ്ഞെടുക്കുക.",
     "linkedin": "ഒരു linkedin.com ലിങ്ക് നൽകുക, അല്ലെങ്കിൽ ശൂന്യമായി വിടുക.",
-    "description": "500 അക്ഷരങ്ങൾക്കുള്ളിൽ ഒതുക്കുക."
+    "description": "1000 അക്ഷരങ്ങൾക്കുള്ളിൽ ഒതുക്കുക."
   },
   "save": "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
   "saving": "സേവ് ചെയ്യുന്നു…",

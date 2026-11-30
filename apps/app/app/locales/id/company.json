@@ -15,7 +15,7 @@
     "linkedin": "Halaman LinkedIn",
     "address": "Alamat",
     "description": "Tentang perusahaan",
-    "descriptionHint": "Kandidat membaca ini di lowongan Anda. Maksimal 500 karakter.",
+    "descriptionHint": "Kandidat membaca ini di lowongan Anda. Maksimal 1000 karakter.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -57,7 +57,7 @@
     "address": "Masukkan alamat lengkap.",
     "industry": "Pilih industri.",
     "linkedin": "Masukkan tautan linkedin.com, atau kosongkan.",
-    "description": "Batasi hingga 500 karakter."
+    "description": "Batasi hingga 1000 karakter."
   },
   "save": "Simpan perubahan",
   "saving": "Menyimpan…",

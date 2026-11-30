@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn-pagina",
     "address": "Adres",
     "description": "Over het bedrijf",
-    "descriptionHint": "Kandidaten lezen dit bij uw vacatures. Maximaal 500 tekens.",
+    "descriptionHint": "Kandidaten lezen dit bij uw vacatures. Maximaal 1000 tekens.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "Vul het volledige adres in.",
     "industry": "Kies een sector.",
     "linkedin": "Vul een linkedin.com-link in, of laat het leeg.",
-    "description": "Houd het bij 500 tekens."
+    "description": "Houd het bij 1000 tekens."
   },
   "save": "Wijzigingen opslaan",
   "saving": "Bezig met opslaan…",

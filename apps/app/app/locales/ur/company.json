@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn صفحہ",
     "address": "پتہ",
     "description": "کمپنی کے بارے میں",
-    "descriptionHint": "امیدوار اسے آپ کی ملازمت کی پوسٹ پر پڑھتے ہیں۔ 500 حروف تک۔",
+    "descriptionHint": "امیدوار اسے آپ کی ملازمت کی پوسٹ پر پڑھتے ہیں۔ 1000 حروف تک۔",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "پورا پتہ درج کریں۔",
     "industry": "صنعت چنیں۔",
     "linkedin": "linkedin.com کا لنک درج کریں، یا خالی چھوڑ دیں۔",
-    "description": "500 حروف کے اندر رکھیں۔"
+    "description": "1000 حروف کے اندر رکھیں۔"
   },
   "save": "تبدیلیاں محفوظ کریں",
   "saving": "محفوظ ہو رہا ہے…",

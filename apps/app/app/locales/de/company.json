@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn-Seite",
     "address": "Adresse",
     "description": "Über das Unternehmen",
-    "descriptionHint": "Kandidaten lesen dies in Ihren Stellenanzeigen. Bis zu 500 Zeichen.",
+    "descriptionHint": "Kandidaten lesen dies in Ihren Stellenanzeigen. Bis zu 1000 Zeichen.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "Geben Sie die vollständige Adresse ein.",
     "industry": "Wählen Sie eine Branche.",
     "linkedin": "Geben Sie einen linkedin.com-Link ein oder lassen Sie das Feld leer.",
-    "description": "Bleiben Sie bei 500 Zeichen."
+    "description": "Bleiben Sie bei 1000 Zeichen."
   },
   "save": "Änderungen speichern",
   "saving": "Wird gespeichert…",

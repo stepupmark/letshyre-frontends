@@ -68,15 +68,16 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
               />
             )}
           />
+          <LogoField form={form} />
           <Field data-invalid={Boolean(errors.company_description)}>
             <FieldLabel htmlFor={`${id}-description`}>
               {t("fields.description")}
             </FieldLabel>
             <Textarea
               id={`${id}-description`}
-              rows={3}
-              maxLength={500}
-              className="field-sizing-content min-h-24"
+              rows={6}
+              maxLength={1000}
+              className="field-sizing-content min-h-32"
               aria-invalid={Boolean(errors.company_description)}
               aria-describedby={[
                 `${id}-description-count`,
@@ -133,8 +134,6 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
           />
         </FieldGroup>
       </FieldSet>
-
-      <LogoField form={form} />
     </FieldGroup>
   )
 }

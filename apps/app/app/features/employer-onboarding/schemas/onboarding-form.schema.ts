@@ -42,11 +42,11 @@ export const STEPS = {
   company: [
     "company_name",
     "company_industry",
+    "company_logo",
     "company_description",
     "company_website",
     "linkedin_url",
     "official_email",
-    "company_logo",
   ],
   kyc: [
     "company_registration_number",
@@ -139,8 +139,8 @@ export const makeSchema = (m: Messages) => {
       z.url(m.linkedin).refine(isLinkedIn, m.linkedinDomain)
     ),
     company_description: filled(m.descriptionRequired)
-      .min(200, m.description)
-      .max(500, m.descriptionMax),
+      .min(500, m.description)
+      .max(1000, m.descriptionMax),
     company_registration_number: filled(m.registrationRequired).regex(
       CIN,
       m.registration

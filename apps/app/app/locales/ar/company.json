@@ -25,7 +25,7 @@
     "linkedin": "صفحة LinkedIn",
     "address": "العنوان",
     "description": "عن الشركة",
-    "descriptionHint": "يقرأ المرشحون هذا في إعلانات وظائفك. حتى 500 حرف.",
+    "descriptionHint": "يقرأ المرشحون هذا في إعلانات وظائفك. حتى 1000 حرف.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -67,7 +67,7 @@
     "address": "أدخل العنوان الكامل.",
     "industry": "اختر قطاعًا.",
     "linkedin": "أدخل رابطًا من linkedin.com أو اتركه فارغًا.",
-    "description": "اجعله في حدود 500 حرف."
+    "description": "اجعله في حدود 1000 حرف."
   },
   "save": "حفظ التغييرات",
   "saving": "جارٍ الحفظ…",

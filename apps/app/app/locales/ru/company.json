@@ -21,7 +21,7 @@
     "linkedin": "Страница в LinkedIn",
     "address": "Адрес",
     "description": "О компании",
-    "descriptionHint": "Кандидаты читают это в ваших вакансиях. До 500 символов.",
+    "descriptionHint": "Кандидаты читают это в ваших вакансиях. До 1000 символов.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -63,7 +63,7 @@
     "address": "Введите полный адрес.",
     "industry": "Выберите отрасль.",
     "linkedin": "Введите ссылку на linkedin.com или оставьте поле пустым.",
-    "description": "Не больше 500 символов."
+    "description": "Не больше 1000 символов."
   },
   "save": "Сохранить изменения",
   "saving": "Сохраняем…",

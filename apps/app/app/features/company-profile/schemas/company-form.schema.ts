@@ -2,7 +2,7 @@ import { z } from "zod"
 
 import { isLinkedIn } from "@/lib/company-ids"
 
-export const DESCRIPTION_MAX = 500
+export const DESCRIPTION_MAX = 1000
 
 export const makeCompanyFormSchema = (
   m: Record<

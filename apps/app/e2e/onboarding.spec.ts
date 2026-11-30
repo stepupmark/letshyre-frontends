@@ -62,15 +62,21 @@ test("a new employer completes company details and KYC, reviews them, then reach
   await page
     .getByLabel("Company LinkedIn page")
     .fill("https://in.linkedin.com/company/acme")
-  await page
-    .getByLabel("What does your company do?")
-    .fill(
-      "We build hiring software for small teams. Our product helps founders and hiring managers " +
-        "post roles, interview candidates and compare them on one scorecard, so they can hire " +
-        "with confidence and without a recruiting team."
-    )
+  const description = page.getByLabel("What does your company do?")
+  await description.fill("We build hiring software for small teams.")
   await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByText("Write at least 500 characters")).toBeVisible()
   await expect(page.getByText("Add your company logo")).toBeVisible()
+  await description.fill(
+    "We build hiring software for small teams. Our product helps founders and hiring managers " +
+      "post roles, interview candidates and compare them on one scorecard, so they can hire " +
+      "with confidence and without a recruiting team. Most of our customers are companies of " +
+      "ten to two hundred people in India who hire a few roles each quarter and cannot justify " +
+      "an in-house recruiter. We started in Hyderabad in 2024 and now work with teams in " +
+      "software, retail, logistics and healthcare. Our own team of thirty people builds the " +
+      "product, runs customer support and helps employers write clear job posts that reach the " +
+      "right candidates quickly."
+  )
   await page.locator('input[type="file"]').setInputFiles({
     name: "logo.png",
     mimeType: "image/png",

@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn పేజీ",
     "address": "చిరునామా",
     "description": "కంపెనీ గురించి",
-    "descriptionHint": "అభ్యర్థులు దీన్ని మీ ఉద్యోగ ప్రకటనల్లో చదువుతారు. 500 అక్షరాల వరకు.",
+    "descriptionHint": "అభ్యర్థులు దీన్ని మీ ఉద్యోగ ప్రకటనల్లో చదువుతారు. 1000 అక్షరాల వరకు.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "పూర్తి చిరునామా ఇవ్వండి.",
     "industry": "రంగాన్ని ఎంచుకోండి.",
     "linkedin": "linkedin.com లింక్ ఇవ్వండి, లేదా ఖాళీగా వదిలేయండి.",
-    "description": "500 అక్షరాల లోపు ఉంచండి."
+    "description": "1000 అక్షరాల లోపు ఉంచండి."
   },
   "save": "మార్పులు సేవ్ చేయండి",
   "saving": "సేవ్ చేస్తోంది…",

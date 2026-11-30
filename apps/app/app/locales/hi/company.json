@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn पेज",
     "address": "पता",
     "description": "कंपनी के बारे में",
-    "descriptionHint": "उम्मीदवार इसे आपकी नौकरी पोस्ट पर पढ़ते हैं। 500 अक्षरों तक।",
+    "descriptionHint": "उम्मीदवार इसे आपकी नौकरी पोस्ट पर पढ़ते हैं। 1000 अक्षरों तक।",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "पूरा पता डालें।",
     "industry": "उद्योग चुनें।",
     "linkedin": "linkedin.com का लिंक डालें, या इसे खाली छोड़ें।",
-    "description": "500 अक्षरों के अंदर रखें।"
+    "description": "1000 अक्षरों के अंदर रखें।"
   },
   "save": "बदलाव सेव करें",
   "saving": "सेव हो रहा है…",

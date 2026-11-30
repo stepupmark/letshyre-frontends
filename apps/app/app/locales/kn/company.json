@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn ಪುಟ",
     "address": "ವಿಳಾಸ",
     "description": "ಕಂಪನಿಯ ಬಗ್ಗೆ",
-    "descriptionHint": "ಅಭ್ಯರ್ಥಿಗಳು ಇದನ್ನು ನಿಮ್ಮ ಉದ್ಯೋಗ ಪೋಸ್ಟ್‌ಗಳಲ್ಲಿ ಓದುತ್ತಾರೆ. 500 ಅಕ್ಷರಗಳವರೆಗೆ.",
+    "descriptionHint": "ಅಭ್ಯರ್ಥಿಗಳು ಇದನ್ನು ನಿಮ್ಮ ಉದ್ಯೋಗ ಪೋಸ್ಟ್‌ಗಳಲ್ಲಿ ಓದುತ್ತಾರೆ. 1000 ಅಕ್ಷರಗಳವರೆಗೆ.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "ಪೂರ್ಣ ವಿಳಾಸ ನಮೂದಿಸಿ.",
     "industry": "ಉದ್ಯಮ ಆರಿಸಿ.",
     "linkedin": "linkedin.com ಲಿಂಕ್ ನಮೂದಿಸಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.",
-    "description": "500 ಅಕ್ಷರಗಳೊಳಗೆ ಇರಿಸಿ."
+    "description": "1000 ಅಕ್ಷರಗಳೊಳಗೆ ಇರಿಸಿ."
   },
   "save": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
   "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",

@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn page",
     "address": "Address",
     "description": "About the company",
-    "descriptionHint": "Candidates read this on your job posts. Up to 500 characters.",
+    "descriptionHint": "Candidates read this on your job posts. Up to 1000 characters.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -59,7 +59,7 @@
     "address": "Enter the full address.",
     "industry": "Choose an industry.",
     "linkedin": "Enter a linkedin.com link, or leave it empty.",
-    "description": "Keep it to 500 characters."
+    "description": "Keep it to 1000 characters."
   },
   "save": "Save changes",
   "saving": "Saving…",
