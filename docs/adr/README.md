@@ -19,11 +19,12 @@ record that supersedes the old one; old records stay as written.
 | [0012](./0012-csp-hashes.md)                | Hash-based CSP, report-only until a clean week              | Accepted                                              |
 | [0013](./0013-marketing-file-routes.md)     | File-based routing for marketing                            | Accepted                                              |
 | [0014](./0014-app-route-config.md)          | The app keeps its explicit `routes.ts`                      | Accepted                                              |
-| [0015](./0015-admin-app.md)                 | The admin panel joins the monorepo as `apps/admin`          | Accepted                                              |
+| [0015](./0015-admin-app.md)                 | The admin panel joins the monorepo as `apps/admin`          | Accepted; typeface by [0023](./0023-one-typeface.md)  |
 | [0016](./0016-feature-folders.md)           | Features are split into layer folders                       | Accepted                                              |
-| [0017](./0017-auth-screens.md)              | Auth screens: role pages, one typeface, drawn illustrations | Accepted                                              |
+| [0017](./0017-auth-screens.md)              | Auth screens: role pages, one typeface, drawn illustrations | Accepted; typeface by [0023](./0023-one-typeface.md)  |
 | [0018](./0018-launcher-idle-loop.md)        | The marketing chat launcher may loop                        | Accepted                                              |
 | [0019](./0019-email-template-editor.md)     | Tiptap edits invitation email templates                     | Accepted                                              |
 | [0020](./0020-search-and-answer-engines.md) | Search and answer engines: what the build guarantees        | Accepted                                              |
 | [0021](./0021-marketing-blog.md)            | The blog: MDX files, prerendered in marketing               | Accepted                                              |
 | [0022](./0022-hosting-s3-cloudfront.md)     | Hosting on S3 and CloudFront, three origins, no redirects   | Accepted                                              |
+| [0023](./0023-one-typeface.md)              | Schibsted Grotesk in every app                              | Accepted                                              |
