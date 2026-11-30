@@ -4,8 +4,8 @@
   "lead": "Environ cinq minutes, en trois étapes.",
   "steps": {
     "company": "Informations sur l'entreprise",
-    "legal": "Immatriculation et fiscalité",
-    "documents": "Documents"
+    "kyc": "KYC",
+    "overview": "Récapitulatif"
   },
   "fields": {
     "companyName": "Nom de l'entreprise",
@@ -24,13 +24,11 @@
     "addressLine": "Adresse",
     "city": "Ville",
     "state": "État",
-    "pin": "Code PIN"
+    "pin": "Code PIN",
+    "logo": "Logo de l'entreprise",
+    "logoHint": "Un format carré est idéal"
   },
   "documents": {
-    "count": "{{count}} sur {{total}} ajoutés",
-    "company_logo": {
-      "label": "Logo de l'entreprise"
-    },
     "registration_certificate": {
       "label": "Certificat d'immatriculation"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Saisissez le nom de votre entreprise",
     "nameMin": "Saisissez un nom d'entreprise valide",
+    "nameMax": "Saisissez un nom d'entreprise valide",
     "websiteRequired": "Saisissez votre site web",
     "website": "Saisissez une adresse web valide",
     "emailRequired": "Saisissez votre e-mail officiel",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Utilisez la page linkedin.com de votre entreprise",
     "descriptionRequired": "Décrivez l'activité de votre entreprise",
     "description": "Écrivez au moins 200 caractères",
+    "descriptionMax": "Écrivez 500 caractères maximum",
     "registrationRequired": "Saisissez votre CIN",
     "registration": "Saisissez un CIN valide",
     "panRequired": "Saisissez votre PAN",
@@ -69,8 +69,12 @@
     "state": "Saisissez un État valide",
     "pinRequired": "Saisissez votre code PIN",
     "pin": "Saisissez un code PIN valide",
+    "logoRequired": "Ajoutez le logo de votre entreprise",
     "fileRequired": "Ajoutez ce document",
     "fileInvalid": "Utilisez un fichier d'un type accepté, jusqu'à 5 Mo"
+  },
+  "kyc": {
+    "documents": "Documents"
   },
   "done": {
     "title": "Merci, vos informations sont enregistrées",
@@ -99,16 +103,17 @@
     "fixDetails": "Mettre à jour l'entreprise"
   },
   "review": {
-    "heading": "Vérifiez vos informations",
     "edit": "Modifier",
     "editLabel": "Modifier {{section}}"
   },
+  "overview": {
+    "lead": "Vérifiez vos informations avant de les envoyer.",
+    "submit": "Envoyer pour vérification",
+    "missing": "Non renseigné"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Vérifié une fois par notre équipe, et gardé privé"
-    },
-    "documents": {
-      "caption": "Documents ajoutés : {{count}} sur {{total}}"
     }
   }
 }

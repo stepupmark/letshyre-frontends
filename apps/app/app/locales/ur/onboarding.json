@@ -4,8 +4,8 @@
   "lead": "تین قدموں میں تقریباً پانچ منٹ۔",
   "steps": {
     "company": "کمپنی کی تفصیلات",
-    "legal": "رجسٹریشن اور ٹیکس",
-    "documents": "دستاویزات"
+    "kyc": "KYC",
+    "overview": "جائزہ"
   },
   "fields": {
     "companyName": "کمپنی کا نام",
@@ -24,13 +24,11 @@
     "addressLine": "گلی کا پتا",
     "city": "شہر",
     "state": "ریاست",
-    "pin": "پن کوڈ"
+    "pin": "پن کوڈ",
+    "logo": "کمپنی کا لوگو",
+    "logoHint": "مربع شکل بہترین رہتی ہے"
   },
   "documents": {
-    "count": "{{total}} میں سے {{count}} شامل",
-    "company_logo": {
-      "label": "کمپنی کا لوگو"
-    },
     "registration_certificate": {
       "label": "رجسٹریشن سرٹیفکیٹ"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "اپنی کمپنی کا نام درج کریں",
     "nameMin": "درست کمپنی کا نام درج کریں",
+    "nameMax": "درست کمپنی کا نام درج کریں",
     "websiteRequired": "اپنی ویب سائٹ درج کریں",
     "website": "درست ویب پتہ درج کریں",
     "emailRequired": "اپنا سرکاری ای میل درج کریں",
@@ -54,6 +53,7 @@
     "linkedinDomain": "اپنی کمپنی کا linkedin.com صفحہ استعمال کریں",
     "descriptionRequired": "بتائیں کہ آپ کی کمپنی کیا کرتی ہے",
     "description": "کم از کم 200 حروف لکھیں",
+    "descriptionMax": "500 یا اس سے کم حروف لکھیں",
     "registrationRequired": "اپنا CIN درج کریں",
     "registration": "درست CIN درج کریں",
     "panRequired": "اپنا PAN درج کریں",
@@ -69,8 +69,12 @@
     "state": "درست ریاست درج کریں",
     "pinRequired": "اپنا PIN کوڈ درج کریں",
     "pin": "درست PIN کوڈ درج کریں",
+    "logoRequired": "اپنی کمپنی کا لوگو شامل کریں",
     "fileRequired": "یہ دستاویز شامل کریں",
     "fileInvalid": "قابلِ قبول قسم کی فائل استعمال کریں، 5 MB تک"
+  },
+  "kyc": {
+    "documents": "دستاویزات"
   },
   "done": {
     "title": "شکریہ، آپ کی تفصیلات مل گئیں",
@@ -99,16 +103,17 @@
     "fixDetails": "کمپنی کی تفصیلات اپڈیٹ کریں"
   },
   "review": {
-    "heading": "اپنی تفصیلات جانچیں",
     "edit": "ترمیم",
     "editLabel": "{{section}} میں ترمیم"
   },
+  "overview": {
+    "lead": "جمع کرانے سے پہلے اپنی تفصیلات دیکھ لیں۔",
+    "submit": "تصدیق کے لیے جمع کرائیں",
+    "missing": "شامل نہیں کیا گیا"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "ہماری ٹیم ایک بار جانچتی ہے اور انہیں نجی رکھتی ہے"
-    },
-    "documents": {
-      "caption": "{{total}} میں سے {{count}} دستاویزات شامل"
     }
   }
 }

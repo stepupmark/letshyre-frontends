@@ -4,8 +4,8 @@
   "lead": "তিন ধাপে প্রায় পাঁচ মিনিট।",
   "steps": {
     "company": "কোম্পানির তথ্য",
-    "legal": "নিবন্ধন ও কর",
-    "documents": "নথি"
+    "kyc": "KYC",
+    "overview": "সংক্ষিপ্ত বিবরণ"
   },
   "fields": {
     "companyName": "কোম্পানির নাম",
@@ -24,13 +24,11 @@
     "addressLine": "রাস্তার ঠিকানা",
     "city": "শহর",
     "state": "রাজ্য",
-    "pin": "পিন কোড"
+    "pin": "পিন কোড",
+    "logo": "কোম্পানির লোগো",
+    "logoHint": "বর্গাকার লোগো সবচেয়ে ভালো"
   },
   "documents": {
-    "count": "{{total}}টির মধ্যে {{count}}টি যোগ হয়েছে",
-    "company_logo": {
-      "label": "কোম্পানির লোগো"
-    },
     "registration_certificate": {
       "label": "নিবন্ধন শংসাপত্র"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "আপনার কোম্পানির নাম লিখুন",
     "nameMin": "একটি সঠিক কোম্পানির নাম লিখুন",
+    "nameMax": "একটি সঠিক কোম্পানির নাম লিখুন",
     "websiteRequired": "আপনার ওয়েবসাইট লিখুন",
     "website": "একটি সঠিক ওয়েব ঠিকানা লিখুন",
     "emailRequired": "আপনার অফিসিয়াল ইমেইল লিখুন",
@@ -54,6 +53,7 @@
     "linkedinDomain": "আপনার কোম্পানির linkedin.com পেজ ব্যবহার করুন",
     "descriptionRequired": "আপনার কোম্পানি কী করে তা লিখুন",
     "description": "কমপক্ষে ২০০ অক্ষর লিখুন",
+    "descriptionMax": "৫০০ বা তার কম অক্ষরে লিখুন",
     "registrationRequired": "আপনার CIN লিখুন",
     "registration": "একটি সঠিক CIN লিখুন",
     "panRequired": "আপনার PAN লিখুন",
@@ -69,8 +69,12 @@
     "state": "একটি সঠিক রাজ্যের নাম লিখুন",
     "pinRequired": "আপনার PIN কোড লিখুন",
     "pin": "সঠিক PIN কোড লিখুন",
+    "logoRequired": "আপনার কোম্পানির লোগো যোগ করুন",
     "fileRequired": "এই নথি যোগ করুন",
     "fileInvalid": "গ্রহণযোগ্য ধরনের ফাইল ব্যবহার করুন, 5 MB পর্যন্ত"
+  },
+  "kyc": {
+    "documents": "নথি"
   },
   "done": {
     "title": "ধন্যবাদ, আপনার তথ্য পেয়েছি",
@@ -99,16 +103,17 @@
     "fixDetails": "কোম্পানির তথ্য আপডেট করুন"
   },
   "review": {
-    "heading": "আপনার তথ্য যাচাই করুন",
     "edit": "সম্পাদনা",
     "editLabel": "{{section}} সম্পাদনা"
   },
+  "overview": {
+    "lead": "জমা দেওয়ার আগে আপনার তথ্য যাচাই করুন।",
+    "submit": "যাচাইয়ের জন্য জমা দিন",
+    "missing": "যোগ করা হয়নি"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "আমাদের টিম একবার যাচাই করে এবং গোপন রাখে"
-    },
-    "documents": {
-      "caption": "{{total}}টির মধ্যে {{count}}টি নথি যোগ হয়েছে"
     }
   }
 }

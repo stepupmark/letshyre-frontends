@@ -1,14 +1,17 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
-import { Check, MapPin } from "lucide-react"
+import { Check, FileText, MapPin } from "lucide-react"
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { useFieldValid } from "@/hooks/use-field-valid"
 import { mask } from "@/lib/company-ids"
 
-import type { Values } from "../../schemas/onboarding-form.schema"
+import {
+  KYC_DOCUMENTS,
+  type Values,
+} from "../../schemas/onboarding-form.schema"
 
-/** A certificate that collects a check for each number that passes. */
+/** A certificate that collects a check for each number that passes and each document added. */
 export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
   const isValid = useFieldValid(form)
@@ -21,6 +24,10 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
       "address_city",
       "address_state",
     ],
+  })
+  const documents = useWatch({
+    control: form.control,
+    name: KYC_DOCUMENTS.map((doc) => doc.name),
   })
   const location = [city, state].filter((part) => part.trim()).join(", ")
   const rows = [
@@ -61,6 +68,32 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
           </li>
         ))}
       </ul>
+      <ul className="flex flex-col gap-2.5 border-t pt-4">
+        {KYC_DOCUMENTS.map(({ name }, i) => {
+          const done = documents[i] instanceof File
+          return (
+            <li key={name} className="flex items-center gap-3 text-sm">
+              <FileText
+                className={cn(
+                  "size-4 shrink-0 transition-colors duration-300",
+                  done ? "text-brand" : "text-muted-foreground/60"
+                )}
+              />
+              <span
+                className={cn(
+                  "min-w-0 flex-1 truncate",
+                  !done && "text-muted-foreground"
+                )}
+              >
+                {t(`documents.${name}.label`)}
+              </span>
+              {done && (
+                <Check className="pop size-4 text-success" strokeWidth={2.5} />
+              )}
+            </li>
+          )
+        })}
+      </ul>
       <p className="flex min-w-0 items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
         <MapPin className="size-4 shrink-0" />
         {location ? (
@@ -72,7 +105,7 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
         )}
       </p>
       <p className="text-xs text-muted-foreground">
-        {t("preview.legal.caption")}
+        {t("preview.kyc.caption")}
       </p>
     </div>
   )

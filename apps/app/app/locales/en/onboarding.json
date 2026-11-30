@@ -4,8 +4,8 @@
   "lead": "About five minutes, in three steps.",
   "steps": {
     "company": "Company details",
-    "legal": "Registration and tax",
-    "documents": "Documents"
+    "kyc": "KYC",
+    "overview": "Overview"
   },
   "fields": {
     "companyName": "Company name",
@@ -24,13 +24,11 @@
     "addressLine": "Street address",
     "city": "City",
     "state": "State",
-    "pin": "PIN code"
+    "pin": "PIN code",
+    "logo": "Company logo",
+    "logoHint": "Square works best"
   },
   "documents": {
-    "count": "{{count}} of {{total}} added",
-    "company_logo": {
-      "label": "Company logo"
-    },
     "registration_certificate": {
       "label": "Registration certificate"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Enter your company's name",
     "nameMin": "Enter a valid company name",
+    "nameMax": "Enter a valid company name",
     "websiteRequired": "Enter your website",
     "website": "Enter a valid web address",
     "emailRequired": "Enter your official email",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Use your company's linkedin.com page",
     "descriptionRequired": "Describe what your company does",
     "description": "Write at least 200 characters",
+    "descriptionMax": "Write 500 characters or fewer",
     "registrationRequired": "Enter your CIN",
     "registration": "Enter a valid CIN",
     "panRequired": "Enter your PAN",
@@ -69,8 +69,12 @@
     "state": "Enter a valid state",
     "pinRequired": "Enter your PIN code",
     "pin": "Enter a valid PIN code",
+    "logoRequired": "Add your company logo",
     "fileRequired": "Add this document",
     "fileInvalid": "Use a file of an accepted type, up to 5 MB"
+  },
+  "kyc": {
+    "documents": "Documents"
   },
   "done": {
     "title": "Thanks, your details are in",
@@ -99,16 +103,17 @@
     "fixDetails": "Update company details"
   },
   "review": {
-    "heading": "Check your details",
     "edit": "Edit",
     "editLabel": "Edit {{section}}"
   },
+  "overview": {
+    "lead": "Check your details before you submit.",
+    "submit": "Submit for verification",
+    "missing": "Not added"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Checked once by our team and kept private"
-    },
-    "documents": {
-      "caption": "{{count}} of {{total}} documents added"
     }
   }
 }

@@ -26,8 +26,8 @@ import {
 import { useSubmitKyc } from "../mutations/use-submit-kyc"
 import { OnboardingPreview } from "./preview/onboarding-preview"
 import { CompanyStep } from "./steps/company-step"
-import { DocumentsStep } from "./steps/documents-step"
-import { LegalStep } from "./steps/legal-step"
+import { KycStep } from "./steps/kyc-step"
+import { OverviewStep } from "./steps/overview-step"
 
 // the API reports the address under the single field it stores
 const fieldOf = (name: string) =>
@@ -37,6 +37,15 @@ const stepOf = (name: string) =>
   (Object.keys(STEPS) as StepId[]).find((id) =>
     (STEPS[id] as readonly string[]).includes(fieldOf(name))
   )
+
+const ORDER: readonly string[] = [...STEPS.company, ...STEPS.kyc]
+
+const firstOf = (names: string[]) =>
+  names
+    .map(fieldOf)
+    .filter((name) => ORDER.includes(name))
+    .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))[0] as
+    keyof Values | undefined
 
 export function OnboardingForm({
   email,
@@ -68,6 +77,7 @@ export function OnboardingForm({
   })
   const saves = useDraftAutosave(form)
   const restored = useStoredFiles(form)
+  const [pendingFocus, setPendingFocus] = useState<keyof Values | null>(null)
 
   const goTo = (step: StepId) => {
     setParams(
@@ -80,6 +90,26 @@ export function OnboardingForm({
     )
   }
 
+  // a step mounts after the previous one animates out, so the field is focused from its step
+  const focusIn = (step: StepId) => (element: HTMLDivElement | null) => {
+    if (!element || !pendingFocus || stepOf(pendingFocus) !== step) return
+    setPendingFocus(null)
+    form.setFocus(pendingFocus)
+  }
+
+  const showFirstError = (names: string[]) => {
+    const name = firstOf(names)
+    const step = name && stepOf(name)
+    if (!name || !step) return false
+    if (step === current) {
+      form.setFocus(name)
+    } else {
+      setPendingFocus(name)
+      goTo(step)
+    }
+    return true
+  }
+
   const submit = useSubmitKyc({
     onProgress: setProgress,
     onSubmitted: () => {
@@ -89,14 +119,12 @@ export function OnboardingForm({
     onFailed: (error) => {
       setProgress(0)
       const fields = error instanceof HttpError ? error.fieldErrors : undefined
-      const known = Object.entries(fields ?? {}).filter(([name]) =>
-        stepOf(name)
-      )
+      const entries = Object.entries(fields ?? {})
+      const known = entries.filter(([name]) => stepOf(name))
       for (const [name, message] of known)
         form.setError(fieldOf(name) as keyof Values, { message })
-      const step = known[0] && stepOf(known[0][0])
-      if (step) goTo(step)
-      else
+      const moved = showFirstError(known.map(([name]) => name))
+      if (!moved || known.length < entries.length)
         setFailed(
           error instanceof HttpError && error.backendMessage
             ? error.backendMessage
@@ -119,22 +147,28 @@ export function OnboardingForm({
       title: t("steps.company"),
       validate: validate("company"),
       isComplete: complete("company"),
-      content: <CompanyStep form={form} />,
-    },
-    {
-      id: "legal",
-      title: t("steps.legal"),
-      validate: validate("legal"),
-      isComplete: complete("legal"),
-      content: <LegalStep form={form} />,
-    },
-    {
-      id: "documents",
-      title: t("steps.documents"),
-      validate: validate("documents"),
       content: (
-        <DocumentsStep
-          key={String(restored)}
+        <div ref={focusIn("company")}>
+          <CompanyStep form={form} />
+        </div>
+      ),
+    },
+    {
+      id: "kyc",
+      title: t("steps.kyc"),
+      validate: validate("kyc"),
+      isComplete: complete("kyc"),
+      content: (
+        <div ref={focusIn("kyc")}>
+          <KycStep form={form} />
+        </div>
+      ),
+    },
+    {
+      id: "overview",
+      title: t("steps.overview"),
+      content: (
+        <OverviewStep
           form={form}
           pending={submit.isPending}
           progress={progress}
@@ -145,12 +179,16 @@ export function OnboardingForm({
     },
   ]
 
+  // files come back from IndexedDB a moment after load; until then every step with one looks unfinished
+  if (!restored) return null
+
   return (
     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-20">
       <div className="flex flex-col gap-4">
         <Wizard
           steps={steps}
           hideHeadings
+          finishLabel={t("overview.submit")}
           pending={submit.isPending}
           onStepChange={setCurrent}
           onFinish={() =>
@@ -160,8 +198,7 @@ export function OnboardingForm({
                 submit.mutate(values)
               },
               (invalid) => {
-                const step = stepOf(Object.keys(invalid)[0] ?? "")
-                if (step) goTo(step)
+                showFirstError(Object.keys(invalid))
               }
             )()
           }

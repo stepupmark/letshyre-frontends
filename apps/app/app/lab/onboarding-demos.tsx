@@ -17,7 +17,7 @@ import {
   type OnboardingValues,
 } from "@/features/employer-onboarding"
 
-const STEPS: OnboardingStep[] = ["company", "legal", "documents"]
+const STEPS: OnboardingStep[] = ["company", "kyc", "overview"]
 
 export function StepperDemo() {
   const [current, setCurrent] = useState(1)
@@ -25,7 +25,7 @@ export function StepperDemo() {
     <section className="flex max-w-xl flex-col gap-3">
       <h2 className="text-base font-medium">Stepper</h2>
       <Stepper
-        titles={["Company details", "Registration and tax", "Documents"]}
+        titles={["Company details", "KYC", "Overview"]}
         current={current}
         onSelect={setCurrent}
       />

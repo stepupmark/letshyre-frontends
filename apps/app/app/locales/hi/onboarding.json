@@ -4,8 +4,8 @@
   "lead": "तीन कदमों में लगभग पाँच मिनट।",
   "steps": {
     "company": "कंपनी की जानकारी",
-    "legal": "पंजीकरण और टैक्स",
-    "documents": "दस्तावेज़"
+    "kyc": "KYC",
+    "overview": "अवलोकन"
   },
   "fields": {
     "companyName": "कंपनी का नाम",
@@ -24,13 +24,11 @@
     "addressLine": "गली का पता",
     "city": "शहर",
     "state": "राज्य",
-    "pin": "पिन कोड"
+    "pin": "पिन कोड",
+    "logo": "कंपनी का लोगो",
+    "logoHint": "वर्गाकार लोगो सबसे अच्छा रहता है"
   },
   "documents": {
-    "count": "{{total}} में से {{count}} जोड़े गए",
-    "company_logo": {
-      "label": "कंपनी का लोगो"
-    },
     "registration_certificate": {
       "label": "पंजीकरण प्रमाणपत्र"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "अपनी कंपनी का नाम दर्ज करें",
     "nameMin": "सही कंपनी का नाम दर्ज करें",
+    "nameMax": "सही कंपनी का नाम दर्ज करें",
     "websiteRequired": "अपनी वेबसाइट दर्ज करें",
     "website": "सही वेब पता दर्ज करें",
     "emailRequired": "अपना आधिकारिक ईमेल दर्ज करें",
@@ -54,6 +53,7 @@
     "linkedinDomain": "अपनी कंपनी का linkedin.com पेज इस्तेमाल करें",
     "descriptionRequired": "बताएँ कि आपकी कंपनी क्या करती है",
     "description": "कम से कम 200 अक्षर लिखें",
+    "descriptionMax": "500 या उससे कम अक्षर लिखें",
     "registrationRequired": "अपना CIN दर्ज करें",
     "registration": "सही CIN दर्ज करें",
     "panRequired": "अपना PAN दर्ज करें",
@@ -69,8 +69,12 @@
     "state": "सही राज्य दर्ज करें",
     "pinRequired": "अपना PIN कोड दर्ज करें",
     "pin": "सही PIN कोड दर्ज करें",
+    "logoRequired": "अपनी कंपनी का लोगो जोड़ें",
     "fileRequired": "यह दस्तावेज़ जोड़ें",
     "fileInvalid": "स्वीकार्य प्रकार की फ़ाइल इस्तेमाल करें, 5 MB तक"
+  },
+  "kyc": {
+    "documents": "दस्तावेज़"
   },
   "done": {
     "title": "धन्यवाद, आपकी जानकारी मिल गई",
@@ -99,16 +103,17 @@
     "fixDetails": "कंपनी विवरण अपडेट करें"
   },
   "review": {
-    "heading": "अपना विवरण जाँचें",
     "edit": "बदलें",
     "editLabel": "{{section}} बदलें"
   },
+  "overview": {
+    "lead": "सबमिट करने से पहले अपनी जानकारी जांच लें।",
+    "submit": "सत्यापन के लिए सबमिट करें",
+    "missing": "नहीं जोड़ा गया"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "हमारी टीम एक बार जाँचती है और इन्हें निजी रखती है"
-    },
-    "documents": {
-      "caption": "{{total}} में से {{count}} दस्तावेज़ जोड़े गए"
     }
   }
 }

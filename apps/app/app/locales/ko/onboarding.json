@@ -4,8 +4,8 @@
   "lead": "3단계로 약 5분 걸려요.",
   "steps": {
     "company": "회사 정보",
-    "legal": "등록과 세금",
-    "documents": "서류"
+    "kyc": "KYC",
+    "overview": "개요"
   },
   "fields": {
     "companyName": "회사 이름",
@@ -24,13 +24,11 @@
     "addressLine": "도로명 주소",
     "city": "도시",
     "state": "주",
-    "pin": "PIN 코드"
+    "pin": "PIN 코드",
+    "logo": "회사 로고",
+    "logoHint": "정사각형이 가장 좋습니다"
   },
   "documents": {
-    "count": "{{total}}개 중 {{count}}개 추가됨",
-    "company_logo": {
-      "label": "회사 로고"
-    },
     "registration_certificate": {
       "label": "등록 증명서"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "회사 이름을 입력하세요",
     "nameMin": "올바른 회사 이름을 입력하세요",
+    "nameMax": "올바른 회사 이름을 입력하세요",
     "websiteRequired": "웹사이트를 입력하세요",
     "website": "올바른 웹 주소를 입력하세요",
     "emailRequired": "공식 이메일을 입력하세요",
@@ -54,6 +53,7 @@
     "linkedinDomain": "회사의 linkedin.com 페이지를 사용하세요",
     "descriptionRequired": "회사가 하는 일을 설명해 주세요",
     "description": "200자 이상 작성하세요",
+    "descriptionMax": "500자 이내로 작성하세요",
     "registrationRequired": "CIN을 입력하세요",
     "registration": "올바른 CIN을 입력하세요",
     "panRequired": "PAN을 입력하세요",
@@ -69,8 +69,12 @@
     "state": "올바른 주를 입력하세요",
     "pinRequired": "PIN 코드를 입력하세요",
     "pin": "올바른 PIN 코드를 입력하세요",
+    "logoRequired": "회사 로고를 추가하세요",
     "fileRequired": "이 서류를 추가하세요",
     "fileInvalid": "허용되는 형식의 5 MB 이하 파일을 사용하세요"
+  },
+  "kyc": {
+    "documents": "서류"
   },
   "done": {
     "title": "감사합니다. 정보를 받았어요",
@@ -99,16 +103,17 @@
     "fixDetails": "회사 정보 수정"
   },
   "review": {
-    "heading": "입력 내용 확인",
     "edit": "수정",
     "editLabel": "{{section}} 수정"
   },
+  "overview": {
+    "lead": "제출하기 전에 정보를 확인하세요.",
+    "submit": "인증 요청하기",
+    "missing": "입력되지 않음"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "팀이 한 번 확인하고 비공개로 보관합니다"
-    },
-    "documents": {
-      "caption": "서류 {{total}}개 중 {{count}}개 추가됨"
     }
   }
 }

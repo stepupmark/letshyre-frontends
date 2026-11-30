@@ -6,7 +6,6 @@ import { duration, ease } from "@/lib/motion"
 
 import type { StepId, Values } from "../../schemas/onboarding-form.schema"
 import { CompanyCard } from "./company-card"
-import { DocumentsCard } from "./documents-card"
 import { VerifyCard } from "./verify-card"
 
 /** Mirrors the form, so it's hidden from assistive tech. */
@@ -18,19 +17,20 @@ export function OnboardingPreview({
   step: StepId
 }) {
   return (
-    <aside aria-hidden="true" className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_70%_20%,var(--brand-muted),transparent_65%)]" />
+    <aside aria-hidden="true">
       <AnimatePresence mode="wait" initial={false}>
         <m.div
-          key={step}
+          key={step === "kyc" ? "kyc" : "company"}
           initial={{ opacity: 0, y: 8, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}
           transition={{ duration: duration.slow, ease }}
         >
-          {step === "company" && <CompanyCard control={form.control} />}
-          {step === "legal" && <VerifyCard form={form} />}
-          {step === "documents" && <DocumentsCard control={form.control} />}
+          {step === "kyc" ? (
+            <VerifyCard form={form} />
+          ) : (
+            <CompanyCard control={form.control} />
+          )}
         </m.div>
       </AnimatePresence>
     </aside>

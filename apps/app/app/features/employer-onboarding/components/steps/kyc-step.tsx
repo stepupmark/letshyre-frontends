@@ -11,8 +11,9 @@ import { checkOnBlur } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import type { Values } from "../../schemas/onboarding-form.schema"
+import { KycDocuments } from "./kyc-documents"
 
-export function LegalStep({ form }: { form: UseFormReturn<Values> }) {
+export function KycStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
   const isValid = useFieldValid(form)
   const { errors } = form.formState
@@ -99,6 +100,10 @@ export function LegalStep({ form }: { form: UseFormReturn<Values> }) {
             />
           </div>
         </FieldGroup>
+      </FieldSet>
+      <FieldSet>
+        <FieldLegend>{t("kyc.documents")}</FieldLegend>
+        <KycDocuments form={form} />
       </FieldSet>
     </FieldGroup>
   )

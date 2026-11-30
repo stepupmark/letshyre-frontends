@@ -7,7 +7,7 @@ import { checkFile } from "@/lib/file-rules"
 
 const MAX = 5 * 1024 * 1024
 
-const IMAGE: FileRules = {
+export const LOGO_RULES: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
   maxBytes: MAX,
 }
@@ -16,16 +16,39 @@ const DOCUMENT: FileRules = {
   maxBytes: MAX,
 }
 
+export const TEXT_FIELDS = [
+  "company_name",
+  "company_website",
+  "official_email",
+  "company_industry",
+  "linkedin_url",
+  "company_description",
+  "company_registration_number",
+  "pan_number",
+  "gst_number",
+  "address_line",
+  "address_city",
+  "address_state",
+  "address_pin",
+] as const
+
+export const FILE_FIELDS = [
+  "company_logo",
+  "registration_certificate",
+  "gst_certificate",
+] as const
+
 export const STEPS = {
   company: [
     "company_name",
-    "company_website",
-    "official_email",
     "company_industry",
-    "linkedin_url",
     "company_description",
+    "company_website",
+    "linkedin_url",
+    "official_email",
+    "company_logo",
   ],
-  legal: [
+  kyc: [
     "company_registration_number",
     "pan_number",
     "gst_number",
@@ -33,16 +56,21 @@ export const STEPS = {
     "address_city",
     "address_state",
     "address_pin",
+    "registration_certificate",
+    "gst_certificate",
   ],
-  documents: ["company_logo", "registration_certificate", "gst_certificate"],
-} as const
+  overview: [],
+} as const satisfies Record<
+  string,
+  readonly ((typeof TEXT_FIELDS)[number] | (typeof FILE_FIELDS)[number])[]
+>
 
 export type StepId = keyof typeof STEPS
-type TextField = (typeof STEPS)["company" | "legal"][number]
-export type FileField = (typeof STEPS)["documents"][number]
+type TextField = (typeof TEXT_FIELDS)[number]
+type FileField = (typeof FILE_FIELDS)[number]
+export type KycDocument = Exclude<FileField, "company_logo">
 
-export const DOCUMENTS: { name: FileField; rules: FileRules }[] = [
-  { name: "company_logo", rules: IMAGE },
+export const KYC_DOCUMENTS: { name: KycDocument; rules: FileRules }[] = [
   { name: "registration_certificate", rules: DOCUMENT },
   { name: "gst_certificate", rules: DOCUMENT },
 ]
@@ -50,6 +78,7 @@ export const DOCUMENTS: { name: FileField; rules: FileRules }[] = [
 export const MESSAGES = [
   "nameRequired",
   "nameMin",
+  "nameMax",
   "websiteRequired",
   "website",
   "emailRequired",
@@ -60,6 +89,7 @@ export const MESSAGES = [
   "linkedinDomain",
   "descriptionRequired",
   "description",
+  "descriptionMax",
   "registrationRequired",
   "registration",
   "panRequired",
@@ -75,6 +105,7 @@ export const MESSAGES = [
   "state",
   "pinRequired",
   "pin",
+  "logoRequired",
   "fileRequired",
   "fileInvalid",
 ] as const
@@ -85,11 +116,11 @@ const gstMatchesPan = (v: { pan_number: string; gst_number: string }) =>
   v.gst_number.trim().slice(2, 12) === v.pan_number.trim()
 
 export const makeSchema = (m: Messages) => {
-  const file = (rules: FileRules) =>
+  const file = (rules: FileRules, required = m.fileRequired) =>
     z
       // abort: false, or a missing document would skip the GSTIN check
       .custom<File>((value) => value instanceof File, {
-        message: m.fileRequired,
+        message: required,
         abort: false,
       })
       .refine(
@@ -100,7 +131,7 @@ export const makeSchema = (m: Messages) => {
   const filled = (required: string) => z.string().trim().min(1, required)
 
   const base = z.object({
-    company_name: filled(m.nameRequired).min(2, m.nameMin).max(100),
+    company_name: filled(m.nameRequired).min(2, m.nameMin).max(100, m.nameMax),
     company_website: filled(m.websiteRequired).pipe(z.url(m.website)),
     official_email: filled(m.emailRequired).pipe(z.email(m.email)),
     company_industry: z.string().min(1, m.industry),
@@ -109,7 +140,7 @@ export const makeSchema = (m: Messages) => {
     ),
     company_description: filled(m.descriptionRequired)
       .min(200, m.description)
-      .max(500),
+      .max(500, m.descriptionMax),
     company_registration_number: filled(m.registrationRequired).regex(
       CIN,
       m.registration
@@ -120,7 +151,7 @@ export const makeSchema = (m: Messages) => {
     address_city: filled(m.cityRequired).min(2, m.city),
     address_state: filled(m.stateRequired).min(2, m.state),
     address_pin: filled(m.pinRequired).regex(PIN_CODE, m.pin),
-    company_logo: file(IMAGE),
+    company_logo: file(LOGO_RULES, m.logoRequired),
     registration_certificate: file(DOCUMENT),
     gst_certificate: file(DOCUMENT),
   })
@@ -139,7 +170,7 @@ export const makeSchema = (m: Messages) => {
       for (const key of STEPS[step]) mask[key] = true
       return (
         base.pick(mask).safeParse(values).success &&
-        (step !== "legal" || gstMatchesPan(values))
+        (step !== "kyc" || gstMatchesPan(values))
       )
     },
   }

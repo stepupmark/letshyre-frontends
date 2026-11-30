@@ -1,3 +1,5 @@
+import type { Page } from "@playwright/test"
+
 import { axe, expect, reply, test } from "./fixtures"
 
 const PNG = Buffer.from(
@@ -10,7 +12,25 @@ const pdf = (name: string) => ({
   buffer: Buffer.from("%PDF-1.4 test"),
 })
 
-test("a new employer completes company details and documents, then reaches the dashboard", async ({
+const storedFiles = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const open = indexedDB.open("letshyre-drafts")
+        open.onsuccess = () => {
+          const count = open.result
+            .transaction("employer-onboarding-files")
+            .objectStore("employer-onboarding-files")
+            .count()
+          count.onsuccess = () => {
+            resolve(count.result)
+            open.result.close()
+          }
+        }
+      })
+  )
+
+test("a new employer completes company details and KYC, reviews them, then reaches the dashboard", async ({
   page,
   api,
   signInAs,
@@ -28,7 +48,7 @@ test("a new employer completes company details and documents, then reaches the d
   await expect(page.getByLabel("Official email")).toHaveValue("new@test.in")
 
   // a link past unfinished steps lands on the first one
-  await page.goto("/employer/onboarding?step=documents")
+  await page.goto("/employer/onboarding?step=overview")
   await expect(
     page.getByRole("heading", { name: "Company details" })
   ).toBeVisible()
@@ -49,9 +69,17 @@ test("a new employer completes company details and documents, then reaches the d
         "post roles, interview candidates and compare them on one scorecard, so they can hire " +
         "with confidence and without a recruiting team."
     )
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByText("Add your company logo")).toBeVisible()
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "logo.png",
+    mimeType: "image/png",
+    buffer: PNG,
+  })
   await axe(page)
   await page.getByRole("button", { name: "Continue" }).click()
 
+  await expect(page.getByRole("heading", { name: "KYC" })).toBeAttached()
   await page
     .getByLabel("Company registration number")
     .fill("U72900TG2024PTC123456")
@@ -64,55 +92,51 @@ test("a new employer completes company details and documents, then reaches the d
   await page.getByLabel("City").fill("Hyderabad")
   await page.getByLabel("State").fill("Telangana")
   await page.getByLabel("PIN code").fill("500081")
-  await axe(page)
+  const files = page.locator('input[type="file"]')
+  await files.nth(0).setInputFiles(pdf("certificate.pdf"))
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("Enter a valid GSTIN")).toBeVisible()
+  await expect(page.getByText("Add this document")).toBeVisible()
+  await axe(page)
   await page.getByLabel("GSTIN", { exact: true }).fill("36ABCDE1234F1Z5")
+  await files.nth(0).setInputFiles(pdf("gst.pdf"))
 
-  // a refresh keeps the place and the typed details
+  // a refresh keeps the place, the typed details and the picked files
+  await expect.poll(() => storedFiles(page)).toBe(3)
   await page.waitForTimeout(800)
   await page.reload()
+  await expect(page).toHaveURL("/employer/onboarding?step=kyc")
   await expect(page.getByLabel("GSTIN", { exact: true })).toHaveValue(
     "36ABCDE1234F1Z5"
   )
+  await expect(page.getByText("gst.pdf")).toBeVisible()
   await page.getByRole("button", { name: "Continue" }).click()
 
-  const files = page.locator('input[type="file"]')
-  await files.nth(0).setInputFiles({
-    name: "logo.png",
-    mimeType: "image/png",
-    buffer: PNG,
-  })
-  await files.nth(0).setInputFiles(pdf("certificate.pdf"))
-  await page.getByRole("button", { name: "Finish" }).click()
-  await expect(page.getByText("Add this document")).toBeVisible()
+  const sections = {
+    "Company details": [
+      "logo.png",
+      "Acme Labs",
+      "Information technology",
+      "https://in.linkedin.com/company/acme",
+    ],
+    KYC: [
+      "ABCDE1234F",
+      "1 Hitech City, Hyderabad, Telangana 500081",
+      "certificate.pdf",
+      "gst.pdf",
+    ],
+  }
+  for (const [name, values] of Object.entries(sections)) {
+    const section = page.getByRole("region", { name })
+    for (const value of values)
+      await expect(section.getByText(value, { exact: true })).toBeVisible()
+  }
   await axe(page)
-  await files.nth(0).setInputFiles(pdf("gst.pdf"))
 
-  // picked files survive a refresh, once they're written to IndexedDB
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          new Promise<number>((resolve) => {
-            const open = indexedDB.open("letshyre-drafts")
-            open.onsuccess = () => {
-              const count = open.result
-                .transaction("employer-onboarding-files")
-                .objectStore("employer-onboarding-files")
-                .count()
-              count.onsuccess = () => {
-                resolve(count.result)
-                open.result.close()
-              }
-            }
-          })
-      )
-    )
-    .toBe(3)
-  await page.reload()
-  await expect(page.getByText("gst.pdf")).toBeVisible()
-  await page.getByRole("button", { name: "Finish" }).click()
+  await page.getByRole("button", { name: "Edit KYC" }).click()
+  await expect(page.getByLabel("PAN", { exact: true })).toBeVisible()
+  await page.getByRole("button", { name: "Continue" }).click()
+  await page.getByRole("button", { name: "Submit for verification" }).click()
 
   await expect(
     page.getByRole("heading", { name: "Thanks, your details are in" })

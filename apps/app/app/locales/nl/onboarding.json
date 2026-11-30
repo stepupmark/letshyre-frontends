@@ -4,8 +4,8 @@
   "lead": "Ongeveer vijf minuten, in drie stappen.",
   "steps": {
     "company": "Bedrijfsgegevens",
-    "legal": "Registratie en belasting",
-    "documents": "Documenten"
+    "kyc": "KYC",
+    "overview": "Overzicht"
   },
   "fields": {
     "companyName": "Bedrijfsnaam",
@@ -24,13 +24,11 @@
     "addressLine": "Straat en huisnummer",
     "city": "Plaats",
     "state": "Staat",
-    "pin": "PIN-code"
+    "pin": "PIN-code",
+    "logo": "Bedrijfslogo",
+    "logoHint": "Vierkant werkt het best"
   },
   "documents": {
-    "count": "{{count}} van {{total}} toegevoegd",
-    "company_logo": {
-      "label": "Bedrijfslogo"
-    },
     "registration_certificate": {
       "label": "Registratiebewijs"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Voer de naam van uw bedrijf in",
     "nameMin": "Voer een geldige bedrijfsnaam in",
+    "nameMax": "Voer een geldige bedrijfsnaam in",
     "websiteRequired": "Voer uw website in",
     "website": "Voer een geldig webadres in",
     "emailRequired": "Voer uw officiële e-mailadres in",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Gebruik de linkedin.com-pagina van uw bedrijf",
     "descriptionRequired": "Beschrijf wat uw bedrijf doet",
     "description": "Schrijf minimaal 200 tekens",
+    "descriptionMax": "Schrijf maximaal 500 tekens",
     "registrationRequired": "Voer uw CIN in",
     "registration": "Voer een geldige CIN in",
     "panRequired": "Voer uw PAN in",
@@ -69,8 +69,12 @@
     "state": "Voer een geldige staat in",
     "pinRequired": "Voer uw pincode in",
     "pin": "Voer een geldige pincode in",
+    "logoRequired": "Voeg je bedrijfslogo toe",
     "fileRequired": "Voeg dit document toe",
     "fileInvalid": "Gebruik een bestand van een toegestaan type, tot 5 MB"
+  },
+  "kyc": {
+    "documents": "Documenten"
   },
   "done": {
     "title": "Bedankt, uw gegevens zijn binnen",
@@ -99,16 +103,17 @@
     "fixDetails": "Bedrijfsgegevens bijwerken"
   },
   "review": {
-    "heading": "Controleer je gegevens",
     "edit": "Bewerken",
     "editLabel": "{{section}} bewerken"
   },
+  "overview": {
+    "lead": "Controleer je gegevens voordat je ze verstuurt.",
+    "submit": "Verzenden ter verificatie",
+    "missing": "Niet ingevuld"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Eén keer gecontroleerd door ons team en privé gehouden"
-    },
-    "documents": {
-      "caption": "{{count}} van {{total}} documenten toegevoegd"
     }
   }
 }

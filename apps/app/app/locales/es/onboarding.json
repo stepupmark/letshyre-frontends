@@ -4,8 +4,8 @@
   "lead": "Unos cinco minutos, en tres pasos.",
   "steps": {
     "company": "Datos de la empresa",
-    "legal": "Registro e impuestos",
-    "documents": "Documentos"
+    "kyc": "KYC",
+    "overview": "Resumen"
   },
   "fields": {
     "companyName": "Nombre de la empresa",
@@ -24,13 +24,11 @@
     "addressLine": "Dirección",
     "city": "Ciudad",
     "state": "Estado",
-    "pin": "Código PIN"
+    "pin": "Código PIN",
+    "logo": "Logotipo de la empresa",
+    "logoHint": "Mejor si es cuadrado"
   },
   "documents": {
-    "count": "{{count}} de {{total}} añadidos",
-    "company_logo": {
-      "label": "Logotipo de la empresa"
-    },
     "registration_certificate": {
       "label": "Certificado de registro"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Introduzca el nombre de su empresa",
     "nameMin": "Introduzca un nombre de empresa válido",
+    "nameMax": "Introduzca un nombre de empresa válido",
     "websiteRequired": "Introduzca su sitio web",
     "website": "Introduzca una dirección web válida",
     "emailRequired": "Introduzca su correo electrónico oficial",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Use la página de linkedin.com de su empresa",
     "descriptionRequired": "Describa a qué se dedica su empresa",
     "description": "Escriba al menos 200 caracteres",
+    "descriptionMax": "Escriba 500 caracteres como máximo",
     "registrationRequired": "Introduzca su CIN",
     "registration": "Introduzca un CIN válido",
     "panRequired": "Introduzca su PAN",
@@ -69,8 +69,12 @@
     "state": "Introduzca un estado válido",
     "pinRequired": "Introduzca su código PIN",
     "pin": "Introduzca un código PIN válido",
+    "logoRequired": "Añada el logotipo de su empresa",
     "fileRequired": "Añada este documento",
     "fileInvalid": "Use un archivo de un tipo aceptado, de hasta 5 MB"
+  },
+  "kyc": {
+    "documents": "Documentos"
   },
   "done": {
     "title": "Gracias, ya tenemos sus datos",
@@ -99,16 +103,17 @@
     "fixDetails": "Actualizar datos de la empresa"
   },
   "review": {
-    "heading": "Revisa tus datos",
     "edit": "Editar",
     "editLabel": "Editar {{section}}"
   },
+  "overview": {
+    "lead": "Revisa tus datos antes de enviarlos.",
+    "submit": "Enviar para verificación",
+    "missing": "Sin añadir"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Nuestro equipo lo revisa una vez y lo mantiene privado"
-    },
-    "documents": {
-      "caption": "{{count}} de {{total}} documentos añadidos"
     }
   }
 }

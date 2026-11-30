@@ -1,13 +1,19 @@
 import { describe, expect, it } from "vitest"
 
-import { makeSchema, type Messages } from "./onboarding-form.schema"
+import {
+  FILE_FIELDS,
+  makeSchema,
+  STEPS,
+  TEXT_FIELDS,
+  type Messages,
+} from "./onboarding-form.schema"
 
 // each message is its own key, so the test can tell which one fired
 const { schema } = makeSchema(
   new Proxy({} as Messages, { get: (_, key) => String(key) })
 )
 
-const LEGAL = [
+const KYC = [
   "company_registration_number",
   "pan_number",
   "gst_number",
@@ -32,7 +38,7 @@ const messages = (values: Record<string, string>) => {
   if (result.success) return {}
   return Object.fromEntries(
     result.error.issues
-      .filter((issue) => LEGAL.includes(String(issue.path[0])))
+      .filter((issue) => KYC.includes(String(issue.path[0])))
       .toReversed()
       .map((issue) => [issue.path.join("."), issue.message])
   )
@@ -48,7 +54,7 @@ const legal = {
   address_pin: "500081",
 }
 
-describe("onboarding legal step", () => {
+describe("onboarding kyc step", () => {
   it("asks for a value when a field is empty, not for its format", () => {
     expect(
       messages({
@@ -76,5 +82,14 @@ describe("onboarding legal step", () => {
     expect(messages({ ...legal, pan_number: "ABCDE1234G" })).toEqual({
       gst_number: "gstPan",
     })
+  })
+})
+
+describe("onboarding fields", () => {
+  // a file listed as text would be saved to localStorage and come back as {}
+  it("puts every field on exactly one step, as either text or a file", () => {
+    expect(
+      [...STEPS.company, ...STEPS.kyc, ...STEPS.overview].toSorted()
+    ).toEqual([...TEXT_FIELDS, ...FILE_FIELDS].toSorted())
   })
 })

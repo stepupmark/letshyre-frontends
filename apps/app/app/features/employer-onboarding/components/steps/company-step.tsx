@@ -18,6 +18,7 @@ import { useFieldValid } from "@/hooks/use-field-valid"
 import { withScheme } from "@/lib/company-ids"
 
 import type { Values } from "../../schemas/onboarding-form.schema"
+import { LogoField } from "./logo-field"
 
 export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
@@ -92,7 +93,7 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
               <span>{t("fields.descriptionHint")}</span>
               <span className="shrink-0 tabular-nums">
                 {t("fields.descriptionCount", {
-                  count: description.trim().length,
+                  count: description.length,
                 })}
               </span>
             </FieldDescription>
@@ -132,6 +133,8 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
           />
         </FieldGroup>
       </FieldSet>
+
+      <LogoField form={form} />
     </FieldGroup>
   )
 }

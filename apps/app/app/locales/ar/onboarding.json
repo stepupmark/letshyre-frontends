@@ -4,8 +4,8 @@
   "lead": "نحو خمس دقائق، في ثلاث خطوات.",
   "steps": {
     "company": "بيانات الشركة",
-    "legal": "التسجيل والضرائب",
-    "documents": "المستندات"
+    "kyc": "KYC",
+    "overview": "نظرة عامة"
   },
   "fields": {
     "companyName": "اسم الشركة",
@@ -24,13 +24,11 @@
     "addressLine": "عنوان الشارع",
     "city": "المدينة",
     "state": "الولاية",
-    "pin": "الرمز البريدي (PIN)"
+    "pin": "الرمز البريدي (PIN)",
+    "logo": "شعار الشركة",
+    "logoHint": "الشكل المربع هو الأفضل"
   },
   "documents": {
-    "count": "تمت إضافة {{count}} من {{total}}",
-    "company_logo": {
-      "label": "شعار الشركة"
-    },
     "registration_certificate": {
       "label": "شهادة التسجيل"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "أدخل اسم شركتك",
     "nameMin": "أدخل اسم شركة صالحًا",
+    "nameMax": "أدخل اسم شركة صالحًا",
     "websiteRequired": "أدخل موقعك الإلكتروني",
     "website": "أدخل عنوان ويب صالحًا",
     "emailRequired": "أدخل بريدك الإلكتروني الرسمي",
@@ -54,6 +53,7 @@
     "linkedinDomain": "استخدم صفحة شركتك على linkedin.com",
     "descriptionRequired": "صِف ما تقوم به شركتك",
     "description": "اكتب 200 حرف على الأقل",
+    "descriptionMax": "اكتب 500 حرف أو أقل",
     "registrationRequired": "أدخل رقم CIN",
     "registration": "أدخل رقم CIN صالحًا",
     "panRequired": "أدخل رقم PAN",
@@ -69,8 +69,12 @@
     "state": "أدخل اسم ولاية صالحًا",
     "pinRequired": "أدخل الرمز البريدي PIN",
     "pin": "أدخل رمزًا بريديًا PIN صالحًا",
+    "logoRequired": "أضف شعار شركتك",
     "fileRequired": "أضف هذا المستند",
     "fileInvalid": "استخدم ملفًا من نوع مقبول، حتى 5 ميغابايت"
+  },
+  "kyc": {
+    "documents": "المستندات"
   },
   "done": {
     "title": "شكرًا، وصلتنا بياناتك",
@@ -99,16 +103,17 @@
     "fixDetails": "تحديث بيانات الشركة"
   },
   "review": {
-    "heading": "راجع بياناتك",
     "edit": "تعديل",
     "editLabel": "تعديل {{section}}"
   },
+  "overview": {
+    "lead": "راجع بياناتك قبل الإرسال.",
+    "submit": "إرسال للتحقق",
+    "missing": "لم تتم الإضافة"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "يراجعها فريقنا مرة واحدة وتبقى خاصة"
-    },
-    "documents": {
-      "caption": "تمت إضافة {{count}} من {{total}} مستندات"
     }
   }
 }

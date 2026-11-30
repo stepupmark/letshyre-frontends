@@ -4,8 +4,8 @@
   "lead": "Etwa fünf Minuten in drei Schritten.",
   "steps": {
     "company": "Unternehmensdaten",
-    "legal": "Registrierung und Steuern",
-    "documents": "Dokumente"
+    "kyc": "KYC",
+    "overview": "Übersicht"
   },
   "fields": {
     "companyName": "Firmenname",
@@ -24,13 +24,11 @@
     "addressLine": "Straße und Hausnummer",
     "city": "Stadt",
     "state": "Bundesstaat",
-    "pin": "PIN-Code"
+    "pin": "PIN-Code",
+    "logo": "Firmenlogo",
+    "logoHint": "Quadratisch passt am besten"
   },
   "documents": {
-    "count": "{{count}} von {{total}} hinzugefügt",
-    "company_logo": {
-      "label": "Firmenlogo"
-    },
     "registration_certificate": {
       "label": "Registrierungsurkunde"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Geben Sie den Namen Ihres Unternehmens ein",
     "nameMin": "Geben Sie einen gültigen Unternehmensnamen ein",
+    "nameMax": "Geben Sie einen gültigen Unternehmensnamen ein",
     "websiteRequired": "Geben Sie Ihre Website ein",
     "website": "Geben Sie eine gültige Webadresse ein",
     "emailRequired": "Geben Sie Ihre offizielle E-Mail-Adresse ein",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Verwenden Sie die linkedin.com-Seite Ihres Unternehmens",
     "descriptionRequired": "Beschreiben Sie, was Ihr Unternehmen macht",
     "description": "Schreiben Sie mindestens 200 Zeichen",
+    "descriptionMax": "Schreiben Sie höchstens 500 Zeichen",
     "registrationRequired": "Geben Sie Ihre CIN ein",
     "registration": "Geben Sie eine gültige CIN ein",
     "panRequired": "Geben Sie Ihre PAN ein",
@@ -69,8 +69,12 @@
     "state": "Geben Sie einen gültigen Bundesstaat ein",
     "pinRequired": "Geben Sie Ihre PIN-Postleitzahl ein",
     "pin": "Geben Sie eine gültige PIN-Postleitzahl ein",
+    "logoRequired": "Fügen Sie Ihr Firmenlogo hinzu",
     "fileRequired": "Fügen Sie dieses Dokument hinzu",
     "fileInvalid": "Verwenden Sie eine Datei eines akzeptierten Typs bis 5 MB"
+  },
+  "kyc": {
+    "documents": "Dokumente"
   },
   "done": {
     "title": "Danke, Ihre Angaben sind da",
@@ -99,16 +103,17 @@
     "fixDetails": "Unternehmensdaten aktualisieren"
   },
   "review": {
-    "heading": "Angaben prüfen",
     "edit": "Bearbeiten",
     "editLabel": "{{section}} bearbeiten"
   },
+  "overview": {
+    "lead": "Prüfen Sie Ihre Angaben, bevor Sie sie absenden.",
+    "submit": "Zur Prüfung senden",
+    "missing": "Nicht angegeben"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Einmal von unserem Team geprüft und vertraulich behandelt"
-    },
-    "documents": {
-      "caption": "{{count}} von {{total}} Dokumenten hinzugefügt"
     }
   }
 }

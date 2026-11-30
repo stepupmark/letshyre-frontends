@@ -4,8 +4,8 @@
   "lead": "3ステップで約5分です。",
   "steps": {
     "company": "会社情報",
-    "legal": "登録と税務",
-    "documents": "書類"
+    "kyc": "KYC",
+    "overview": "確認"
   },
   "fields": {
     "companyName": "会社名",
@@ -24,13 +24,11 @@
     "addressLine": "番地",
     "city": "市区町村",
     "state": "州",
-    "pin": "PINコード"
+    "pin": "PINコード",
+    "logo": "会社ロゴ",
+    "logoHint": "正方形がおすすめです"
   },
   "documents": {
-    "count": "{{total}}件中{{count}}件追加済み",
-    "company_logo": {
-      "label": "会社ロゴ"
-    },
     "registration_certificate": {
       "label": "登記証明書"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "会社名を入力してください",
     "nameMin": "有効な会社名を入力してください",
+    "nameMax": "有効な会社名を入力してください",
     "websiteRequired": "ウェブサイトを入力してください",
     "website": "有効なウェブアドレスを入力してください",
     "emailRequired": "公式メールアドレスを入力してください",
@@ -54,6 +53,7 @@
     "linkedinDomain": "会社の linkedin.com ページを使ってください",
     "descriptionRequired": "会社の事業内容を入力してください",
     "description": "200文字以上で入力してください",
+    "descriptionMax": "500文字以内で入力してください",
     "registrationRequired": "CIN を入力してください",
     "registration": "有効な CIN を入力してください",
     "panRequired": "PAN を入力してください",
@@ -69,8 +69,12 @@
     "state": "有効な州を入力してください",
     "pinRequired": "PIN コードを入力してください",
     "pin": "有効な PIN コードを入力してください",
+    "logoRequired": "会社のロゴを追加してください",
     "fileRequired": "この書類を追加してください",
     "fileInvalid": "対応している形式で 5 MB までのファイルを使ってください"
+  },
+  "kyc": {
+    "documents": "書類"
   },
   "done": {
     "title": "ありがとうございます。情報を受け取りました",
@@ -99,16 +103,17 @@
     "fixDetails": "会社情報を更新"
   },
   "review": {
-    "heading": "入力内容の確認",
     "edit": "編集",
     "editLabel": "{{section}}を編集"
   },
+  "overview": {
+    "lead": "送信する前に内容を確認してください。",
+    "submit": "確認のために送信",
+    "missing": "未入力"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "チームが一度だけ確認し、非公開で保管します"
-    },
-    "documents": {
-      "caption": "{{total}}件中{{count}}件の書類を追加済み"
     }
   }
 }

@@ -4,8 +4,8 @@
   "lead": "Circa cinque minuti, in tre passaggi.",
   "steps": {
     "company": "Dati aziendali",
-    "legal": "Registrazione e tasse",
-    "documents": "Documenti"
+    "kyc": "KYC",
+    "overview": "Riepilogo"
   },
   "fields": {
     "companyName": "Nome dell'azienda",
@@ -24,13 +24,11 @@
     "addressLine": "Indirizzo",
     "city": "Città",
     "state": "Stato",
-    "pin": "Codice PIN"
+    "pin": "Codice PIN",
+    "logo": "Logo aziendale",
+    "logoHint": "Meglio se quadrato"
   },
   "documents": {
-    "count": "{{count}} di {{total}} aggiunti",
-    "company_logo": {
-      "label": "Logo aziendale"
-    },
     "registration_certificate": {
       "label": "Certificato di registrazione"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Inserisci il nome della tua azienda",
     "nameMin": "Inserisci un nome aziendale valido",
+    "nameMax": "Inserisci un nome aziendale valido",
     "websiteRequired": "Inserisci il tuo sito web",
     "website": "Inserisci un indirizzo web valido",
     "emailRequired": "Inserisci la tua email ufficiale",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Usa la pagina linkedin.com della tua azienda",
     "descriptionRequired": "Descrivi di cosa si occupa la tua azienda",
     "description": "Scrivi almeno 200 caratteri",
+    "descriptionMax": "Scrivi al massimo 500 caratteri",
     "registrationRequired": "Inserisci il tuo CIN",
     "registration": "Inserisci un CIN valido",
     "panRequired": "Inserisci il tuo PAN",
@@ -69,8 +69,12 @@
     "state": "Inserisci uno stato valido",
     "pinRequired": "Inserisci il tuo codice PIN",
     "pin": "Inserisci un codice PIN valido",
+    "logoRequired": "Aggiungi il logo della tua azienda",
     "fileRequired": "Aggiungi questo documento",
     "fileInvalid": "Usa un file di un tipo accettato, fino a 5 MB"
+  },
+  "kyc": {
+    "documents": "Documenti"
   },
   "done": {
     "title": "Grazie, abbiamo ricevuto i tuoi dati",
@@ -99,16 +103,17 @@
     "fixDetails": "Aggiorna i dati aziendali"
   },
   "review": {
-    "heading": "Controlla i tuoi dati",
     "edit": "Modifica",
     "editLabel": "Modifica {{section}}"
   },
+  "overview": {
+    "lead": "Controlla i tuoi dati prima di inviarli.",
+    "submit": "Invia per la verifica",
+    "missing": "Non aggiunto"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Verificati una volta dal nostro team e tenuti riservati"
-    },
-    "documents": {
-      "caption": "{{count}} di {{total}} documenti aggiunti"
     }
   }
 }

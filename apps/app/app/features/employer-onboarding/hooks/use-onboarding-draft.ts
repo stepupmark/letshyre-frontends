@@ -6,14 +6,14 @@ import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
 
 import {
-  STEPS,
+  FILE_FIELDS,
+  TEXT_FIELDS,
   type Draft,
   type Values,
 } from "../schemas/onboarding-form.schema"
 
 const DRAFT = "employer-onboarding"
 const LEGACY_DRAFT = LEGACY_DRAFTS.employerOnboarding
-const TEXT_FIELDS = [...STEPS.company, ...STEPS.legal]
 
 export const draftFiles = fileStore("employer-onboarding-files")
 
@@ -44,9 +44,17 @@ export function startingDraft(email: string): Draft {
     ...EMPTY,
     official_email: email,
     address_line: company_address ?? "",
-    ...saved,
+    ...pickText(saved),
   }
 }
+
+// only text goes to localStorage; a File would come back as {}
+const pickText = (values: Partial<Record<string, unknown>>) =>
+  Object.fromEntries(
+    TEXT_FIELDS.flatMap((key) =>
+      typeof values[key] === "string" ? [[key, values[key]]] : []
+    )
+  ) as Partial<Draft>
 
 export function discardDraft() {
   clearDraft(DRAFT)
@@ -58,17 +66,13 @@ export function discardDraft() {
 export function useDraftAutosave(form: UseFormReturn<Values>) {
   const text = useWatch({ control: form.control, name: TEXT_FIELDS })
   return useAutosave(text, () => {
-    const values = form.getValues()
-    saveDraft(
-      DRAFT,
-      Object.fromEntries(TEXT_FIELDS.map((key) => [key, values[key]]))
-    )
+    saveDraft(DRAFT, pickText(form.getValues()))
   })
 }
 
 /** Puts back documents picked before a refresh. True once that's done. */
 export const useStoredFiles = (form: UseFormReturn<Values>) =>
-  useRestoredFiles(draftFiles, STEPS.documents, (files) => {
+  useRestoredFiles(draftFiles, FILE_FIELDS, (files) => {
     for (const [name, file] of Object.entries(files))
       form.setValue(name as keyof Values, file)
   })

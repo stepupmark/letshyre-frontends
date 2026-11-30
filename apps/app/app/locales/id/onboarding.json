@@ -4,8 +4,8 @@
   "lead": "Sekitar lima menit, dalam tiga langkah.",
   "steps": {
     "company": "Detail perusahaan",
-    "legal": "Registrasi dan pajak",
-    "documents": "Dokumen"
+    "kyc": "KYC",
+    "overview": "Ringkasan"
   },
   "fields": {
     "companyName": "Nama perusahaan",
@@ -24,13 +24,11 @@
     "addressLine": "Alamat jalan",
     "city": "Kota",
     "state": "Negara bagian",
-    "pin": "Kode PIN"
+    "pin": "Kode PIN",
+    "logo": "Logo perusahaan",
+    "logoHint": "Paling bagus berbentuk persegi"
   },
   "documents": {
-    "count": "{{count}} dari {{total}} ditambahkan",
-    "company_logo": {
-      "label": "Logo perusahaan"
-    },
     "registration_certificate": {
       "label": "Sertifikat registrasi"
     },
@@ -44,6 +42,7 @@
   "validation": {
     "nameRequired": "Masukkan nama perusahaan Anda",
     "nameMin": "Masukkan nama perusahaan yang valid",
+    "nameMax": "Masukkan nama perusahaan yang valid",
     "websiteRequired": "Masukkan situs web Anda",
     "website": "Masukkan alamat web yang valid",
     "emailRequired": "Masukkan email resmi Anda",
@@ -54,6 +53,7 @@
     "linkedinDomain": "Gunakan halaman linkedin.com perusahaan Anda",
     "descriptionRequired": "Jelaskan apa yang dilakukan perusahaan Anda",
     "description": "Tulis minimal 200 karakter",
+    "descriptionMax": "Tulis paling banyak 500 karakter",
     "registrationRequired": "Masukkan CIN Anda",
     "registration": "Masukkan CIN yang valid",
     "panRequired": "Masukkan PAN Anda",
@@ -69,8 +69,12 @@
     "state": "Masukkan negara bagian yang valid",
     "pinRequired": "Masukkan kode PIN Anda",
     "pin": "Masukkan kode PIN yang valid",
+    "logoRequired": "Tambahkan logo perusahaan Anda",
     "fileRequired": "Tambahkan dokumen ini",
     "fileInvalid": "Gunakan file dengan jenis yang diterima, hingga 5 MB"
+  },
+  "kyc": {
+    "documents": "Dokumen"
   },
   "done": {
     "title": "Terima kasih, detail Anda sudah masuk",
@@ -99,16 +103,17 @@
     "fixDetails": "Perbarui data perusahaan"
   },
   "review": {
-    "heading": "Periksa data Anda",
     "edit": "Ubah",
     "editLabel": "Ubah {{section}}"
   },
+  "overview": {
+    "lead": "Periksa data Anda sebelum mengirim.",
+    "submit": "Kirim untuk verifikasi",
+    "missing": "Belum ditambahkan"
+  },
   "preview": {
-    "legal": {
+    "kyc": {
       "caption": "Diperiksa sekali oleh tim kami dan dijaga kerahasiaannya"
-    },
-    "documents": {
-      "caption": "{{count}} dari {{total}} dokumen ditambahkan"
     }
   }
 }
