@@ -1,7 +1,8 @@
 # Deployment: S3 + CloudFront + GitHub Actions
 
-Plan for hosting the three frontends on AWS. Status: proposed, 2026-11-18. Nothing here is built
-yet; section 9 is the order to do it in. The four open decisions were settled on 2026-11-18
+The design for hosting the three frontends on AWS, and the reasons behind it. All three apps now
+deploy this way; [deployment-runbook.md](deployment-runbook.md) is the step-by-step guide to
+setting up, running and fixing deploys. The four open decisions were settled on 2026-11-18
 (section 11).
 
 | App       | Domain now         | Domain later  | Build                                  | Bucket (proposed)             |
@@ -630,8 +631,8 @@ redirects to HTTPS, and `https://dXXXX.cloudfront.net` 301s to `adm.letshyre.ai`
    `admin-production`, each with deployment branch `main` only and its environment variables from
    section 6. Optionally require a reviewer on marketing while it's beta.
 5. **GitHub** → branch protection on `main`: require the `ci` status check, require branches to be
-   up to date before merging, and no direct pushes. The deploy trusts this: it doesn't re-run CI
-   on a push to `main`.
+   up to date before merging, and no direct pushes. A push to `main` still runs the whole of CI
+   in the Deploy run's `verify` job before anything ships.
 
 ### Phase 4: deploy tooling and workflow (repo) — done 2026-11-18
 
