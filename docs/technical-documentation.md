@@ -639,6 +639,8 @@ cannot place a CNAME or ALIAS on the apex, so the DNS approach must be decided f
 | Accessibility                    | [accessibility.md](accessibility.md)                   |
 | Blog style                       | [blog-style.md](blog-style.md)                         |
 | Adding an app                    | [new-app.md](new-app.md)                               |
+| Open work (backlog)              | [backlog.md](backlog.md)                               |
+| Active plans                     | [plans/README.md](plans/README.md)                     |
 | Contributor rules                | [`CLAUDE.md`](../CLAUDE.md) and each app's `CLAUDE.md` |
 
 ## 20. Glossary

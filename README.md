@@ -79,3 +79,5 @@ the `ci` check to pass. Contributor rules are in [`CLAUDE.md`](CLAUDE.md) and ea
 - [Production baseline](docs/baseline/README.md) and the [URL contract](docs/baseline/url-contract.md)
   the marketing e2e tests hold the site to.
 - [Token storage](docs/security/token-storage.md).
+- [Backlog](docs/backlog.md): open work carried over from finished plans and audits.
+- [Active plans](docs/plans/README.md): proposals still being decided or built.
