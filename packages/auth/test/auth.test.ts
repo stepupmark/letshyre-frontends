@@ -167,8 +167,10 @@ describe("token refresh", () => {
   it("retries a late 401 with the token an earlier refresh saved", async () => {
     signIn()
     let refreshes = 0
-    let releaseSlow = () => undefined as void
-    const slowHeld = new Promise<void>((resolve) => (releaseSlow = resolve))
+    let releaseSlow: (() => void) | undefined
+    const slowHeld = new Promise<void>((resolve) => {
+      releaseSlow = resolve
+    })
     server.use(
       http.get(url("fast/"), ({ request }) =>
         request.headers.get("authorization") === "Bearer new-access"
@@ -196,7 +198,7 @@ describe("token refresh", () => {
 
     const slow = client.get("/slow/")
     await expect(client.get("/fast/")).resolves.toEqual({ ok: "fast" })
-    releaseSlow()
+    releaseSlow?.()
 
     await expect(slow).resolves.toEqual({ ok: "slow" })
     expect(refreshes).toBe(1)
