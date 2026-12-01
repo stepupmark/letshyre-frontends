@@ -56,6 +56,13 @@ const jobSchema = z.looseObject({
 
 export type Job = z.infer<typeof jobSchema>
 
+export const jobDetailSchema = jobSchema.extend({
+  state: text,
+  country: text,
+})
+
+export type JobDetail = z.infer<typeof jobDetailSchema>
+
 const page = z.looseObject({
   results: z.array(jobSchema).catch([]),
   count: z.number().nullish(),

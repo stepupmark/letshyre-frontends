@@ -43,14 +43,20 @@ export const isNew = (job: Job, now = Date.now()) => {
   return Number.isFinite(posted) && now - posted < NEW_FOR_DAYS * DAY
 }
 
+const deadlineEnd = (job: Job) =>
+  job.deadline
+    ? Date.parse(`${job.deadline.slice(0, 10)}T23:59:59`)
+    : Number.NaN
+
 /** Whole days until the deadline closes, when that's within a week. */
 export const closingInDays = (job: Job, now = Date.now()) => {
-  if (!job.deadline) return null
-  const end = Date.parse(`${job.deadline.slice(0, 10)}T23:59:59`)
+  const end = deadlineEnd(job)
   if (!Number.isFinite(end) || end < now) return null
   const days = Math.floor((end - now) / DAY)
   return days < CLOSING_IN_DAYS ? days : null
 }
+
+export const isClosed = (job: Job, now = Date.now()) => deadlineEnd(job) < now
 
 const STATUSES = [
   "Applied",

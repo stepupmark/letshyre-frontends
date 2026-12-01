@@ -138,7 +138,6 @@
     "facts": "Detalhes da vaga",
     "experience": "Experiência",
     "salary": "Salário",
-    "location": "Local",
     "type": "Tipo de vaga",
     "industry": "Setor",
     "openings": "Vagas abertas",
@@ -171,5 +170,20 @@
     "Rejected": "Desta vez não deu certo. Há vagas parecidas abertas.",
     "guide": "Como funciona a entrevista",
     "findJobs": "Encontrar vagas"
+  },
+  "job": {
+    "back": {
+      "results": "Voltar aos resultados",
+      "applications": "Voltar às minhas candidaturas"
+    },
+    "copyLink": "Copiar link",
+    "posted": "Publicada {{time}}",
+    "application": "Sua candidatura",
+    "closed": "Candidaturas encerradas",
+    "closedBody": "O prazo para esta vaga já passou.",
+    "where": "Onde você vai trabalhar",
+    "notFoundTitle": "Esta vaga não está disponível",
+    "notFoundBody": "A empresa pode tê-la preenchido ou removido.",
+    "errorTitle": "Esta vaga não carregou"
   }
 }

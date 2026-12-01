@@ -138,7 +138,6 @@
     "facts": "Détails de l'offre",
     "experience": "Expérience",
     "salary": "Salaire",
-    "location": "Lieu",
     "type": "Type de poste",
     "industry": "Secteur",
     "openings": "Postes ouverts",
@@ -171,5 +170,20 @@
     "Rejected": "Cela n'a pas abouti cette fois. Des postes similaires sont ouverts.",
     "guide": "Comment se passe l'entretien",
     "findJobs": "Trouver des offres"
+  },
+  "job": {
+    "back": {
+      "results": "Retour aux résultats",
+      "applications": "Retour à mes candidatures"
+    },
+    "copyLink": "Copier le lien",
+    "posted": "Publiée {{time}}",
+    "application": "Votre candidature",
+    "closed": "Candidatures closes",
+    "closedBody": "La date limite pour ce poste est passée.",
+    "where": "Lieu de travail",
+    "notFoundTitle": "Cette offre n'est plus disponible",
+    "notFoundBody": "L'employeur l'a peut-être pourvue ou retirée.",
+    "errorTitle": "Cette offre ne s'est pas chargée"
   }
 }

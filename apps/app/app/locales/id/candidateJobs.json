@@ -124,7 +124,6 @@
     "facts": "Detail lowongan",
     "experience": "Pengalaman",
     "salary": "Gaji",
-    "location": "Lokasi",
     "type": "Jenis pekerjaan",
     "industry": "Industri",
     "openings": "Posisi tersedia",
@@ -157,5 +156,20 @@
     "Rejected": "Kali ini belum berhasil. Ada posisi serupa yang sedang dibuka.",
     "guide": "Cara wawancara berjalan",
     "findJobs": "Cari lowongan"
+  },
+  "job": {
+    "back": {
+      "results": "Kembali ke hasil",
+      "applications": "Kembali ke lamaran saya"
+    },
+    "copyLink": "Salin tautan",
+    "posted": "Diposting {{time}}",
+    "application": "Lamaran Anda",
+    "closed": "Lamaran ditutup",
+    "closedBody": "Batas waktu untuk posisi ini sudah lewat.",
+    "where": "Lokasi kerja",
+    "notFoundTitle": "Lowongan ini tidak tersedia",
+    "notFoundBody": "Pemberi kerja mungkin sudah mengisinya atau menghapusnya.",
+    "errorTitle": "Lowongan ini gagal dimuat"
   }
 }

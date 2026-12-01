@@ -131,7 +131,6 @@
     "facts": "Vacaturegegevens",
     "experience": "Ervaring",
     "salary": "Salaris",
-    "location": "Locatie",
     "type": "Soort baan",
     "industry": "Branche",
     "openings": "Openstaande plekken",
@@ -164,5 +163,20 @@
     "Rejected": "Deze keer niet gelukt. Er staan vergelijkbare functies open.",
     "guide": "Hoe het interview werkt",
     "findJobs": "Vacatures zoeken"
+  },
+  "job": {
+    "back": {
+      "results": "Terug naar resultaten",
+      "applications": "Terug naar mijn sollicitaties"
+    },
+    "copyLink": "Link kopiëren",
+    "posted": "Geplaatst {{time}}",
+    "application": "Uw sollicitatie",
+    "closed": "Sollicitaties gesloten",
+    "closedBody": "De deadline voor deze functie is verstreken.",
+    "where": "Waar u gaat werken",
+    "notFoundTitle": "Deze vacature is niet beschikbaar",
+    "notFoundBody": "De werkgever heeft hem misschien ingevuld of verwijderd.",
+    "errorTitle": "Deze vacature is niet geladen"
   }
 }

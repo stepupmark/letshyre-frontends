@@ -1,10 +1,11 @@
 import type { Job } from "../schemas/candidate-jobs.schema"
 
+// a string employer is the employer's username, so it's only a last resort
 export const companyOf = (job: Job) =>
+  job.company_name ??
   (typeof job.employer === "string"
     ? job.employer
     : job.employer?.company_name) ??
-  job.company_name ??
   null
 
 export const logoOf = (job: Job) =>

@@ -16,7 +16,6 @@ import { AppLink } from "@/components/app-link"
 import { EmptyState } from "@/components/empty-state"
 import { LoadError, RefreshNote } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
-import { useDetailParam } from "@/hooks/use-detail-param"
 import { buttonLink } from "@/lib/button-link"
 import { Pager } from "@/components/pager"
 
@@ -31,7 +30,6 @@ import {
   applicationsQuery,
 } from "../queries/candidate-jobs.queries"
 import { ApplicationList, ApplicationsSkeleton } from "./application-list"
-import { ApplicationSheet } from "./application-sheet"
 import { StageNav } from "./stage-nav"
 
 export function Applications() {
@@ -42,7 +40,6 @@ export function Applications() {
   })
   const query = useQuery(applicationsQuery(stage, page))
   const skeleton = useDelayed(query.isPending)
-  const [openId, setOpenId] = useDetailParam("job")
   const reduceMotion = useReducedMotion()
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
@@ -106,13 +103,7 @@ export function Applications() {
             </Button>
           </div>
         ) : (
-          <ApplicationList
-            jobs={shown}
-            stage={stage}
-            query={q}
-            stale={stale}
-            onOpen={setOpenId}
-          />
+          <ApplicationList jobs={shown} stage={stage} query={q} stale={stale} />
         )}
 
         {query.data && (
@@ -130,14 +121,6 @@ export function Applications() {
           />
         )}
       </section>
-
-      <ApplicationSheet
-        jobs={shown}
-        stage={stage}
-        openId={openId}
-        query={q}
-        onOpen={setOpenId}
-      />
     </div>
   )
 }

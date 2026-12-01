@@ -6,12 +6,20 @@ import { api } from "@/lib/api"
 import { APPLICATIONS_PAGE } from "../lib/applications"
 import { toApiQuery } from "../lib/search"
 import { jobsPageSchema } from "../schemas/candidate-jobs.schema"
+import { getJob } from "../services/candidate-jobs.service"
 import type { JobSearch, JobsPage, Stage } from "../types"
 
 export const candidateJobsKeys = {
   find: ["candidate", "find-jobs"] as const,
   applications: ["candidate", "applications"] as const,
+  job: (id: string) => ["candidate", "job", id] as const,
 }
+
+export const jobQuery = (id: string) =>
+  queryOptions({
+    queryKey: candidateJobsKeys.job(id),
+    queryFn: () => getJob(id),
+  })
 
 export const findJobsQuery = (search: JobSearch) =>
   queryOptions({

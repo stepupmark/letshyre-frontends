@@ -91,6 +91,7 @@ export default [
     ...prefix("employee", [
       index("routes/role-home.tsx", { id: "employee-home" }),
       route("jobs", "routes/employee/find-jobs.tsx"),
+      route("jobs/:jobId", "routes/employee/job.tsx"),
       route("applications", "routes/employee/applications.tsx"),
       route("scorecards", "routes/employee/scorecards.tsx"),
       route("scorecards/:scorecardId", "routes/employee/scorecard.tsx"),

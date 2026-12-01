@@ -2,13 +2,12 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { useQuery } from "@tanstack/react-query"
 import { useReducedMotion } from "motion/react"
-import { useId, useRef, useState } from "react"
+import { useId, useRef } from "react"
 
 import { EmptyState } from "@/components/empty-state"
 import { GuideLink } from "@/components/guide-link"
 import { LoadError } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
-import { useDetailParam } from "@/hooks/use-detail-param"
 import { FilterChips } from "@/components/filter-chips"
 import { Pager } from "@/components/pager"
 
@@ -17,31 +16,18 @@ import { useJobSearch, useSavedSearches } from "../hooks/use-job-search"
 import { filterCount } from "../lib/search"
 import { findJobsQuery } from "../queries/candidate-jobs.queries"
 import { FilterRail, FilterSheet } from "./filter-panel"
-import { JobSheet } from "./job-sheet"
 import { ResultsHeader } from "./results-header"
 import { ResultsList, ResultsSkeleton } from "./results-list"
 import { SavedSearches } from "./saved-searches"
 import { SearchBar } from "./search-bar"
 
-export function FindJobs({
-  interviews,
-  onRecheck,
-}: {
-  /** finished interviews; undefined while unknown, and the API still decides */
-  interviews?: number
-  onRecheck: () => void
-}) {
+export function FindJobs() {
   const { t } = useTranslation(["candidateJobs", "common"])
-  // how many interviews there were when the API refused; a new one lifts it
-  const [refusedAt, setRefusedAt] = useState<number | null>(null)
-  const needsInterview =
-    interviews === 0 || (refusedAt !== null && (interviews ?? 0) <= refusedAt)
   const { search, key, update, clear, clearAll, restore } = useJobSearch()
   const saved = useSavedSearches(key)
   const { chipsOf } = useFilterChips()
   const query = useQuery(findJobsQuery(search))
   const skeleton = useDelayed(query.isPending)
-  const [openId, setOpenId] = useDetailParam("job")
   const reduceMotion = useReducedMotion()
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
@@ -140,12 +126,7 @@ export function FindJobs({
               />
             )
           ) : (
-            <ResultsList
-              jobs={jobs}
-              query={search.q}
-              stale={stale}
-              onOpen={setOpenId}
-            />
+            <ResultsList jobs={jobs} query={search.q} stale={stale} />
           )}
 
           {query.data && (
@@ -164,18 +145,6 @@ export function FindJobs({
           )}
         </section>
       </div>
-
-      <JobSheet
-        jobs={jobs}
-        openId={openId}
-        query={search.q}
-        onOpen={setOpenId}
-        needsInterview={needsInterview}
-        onNeedsInterview={() => {
-          setRefusedAt(interviews ?? 0)
-          onRecheck()
-        }}
-      />
     </div>
   )
 }

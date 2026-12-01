@@ -6,6 +6,7 @@ import {
   AvatarImage,
 } from "@workspace/ui/components/avatar"
 import { cn } from "@workspace/ui/lib/utils"
+import { useQueryClient } from "@tanstack/react-query"
 import {
   BriefcaseBusiness,
   Layers,
@@ -13,13 +14,17 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react"
+import type { ReactNode } from "react"
+import { href, useLocation } from "react-router"
 
+import { AppLink } from "@/components/app-link"
 import { StatusBadge, type Tone } from "@/components/status-badge"
 
 import { useJobFacts } from "../hooks/use-job-facts"
 import { companyOf, logoOf } from "../lib/candidate-jobs"
 import { statusOf, type Status } from "../lib/job-facts"
 import { matches, termsOf } from "../lib/match"
+import { jobQuery } from "../queries/candidate-jobs.queries"
 import { type Job } from "../schemas/candidate-jobs.schema"
 
 const STATUS_TONE: Record<Status, Tone> = {
@@ -156,5 +161,24 @@ export function SkillList({
         </li>
       )}
     </ul>
+  )
+}
+
+export function JobLink({ id, children }: { id: string; children: ReactNode }) {
+  const client = useQueryClient()
+  const { pathname, search } = useLocation()
+  const prefetch = () => {
+    client.query(jobQuery(id)).catch(() => undefined)
+  }
+  return (
+    <AppLink
+      to={href("/employee/jobs/:jobId", { jobId: id })}
+      state={{ from: pathname + search }}
+      onPointerEnter={prefetch}
+      onFocus={prefetch}
+      className="text-start decoration-foreground/30 underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:rounded-lg"
+    >
+      {children}
+    </AppLink>
   )
 }

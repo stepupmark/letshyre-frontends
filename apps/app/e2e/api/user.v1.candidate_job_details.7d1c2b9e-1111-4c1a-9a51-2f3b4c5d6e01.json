@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "status": 200,
+  "message": "Job details fetched successfully.",
+  "data": {
+    "id": "7d1c2b9e-1111-4c1a-9a51-2f3b4c5d6e01",
+    "title": "Frontend Developer",
+    "description": "Build the hiring dashboard our customers use every day.\r\nShip accessible React components.\r\nReview pull requests with the design team.",
+    "location": "4th Floor, Baner Road, Pune, Maharashtra 411045",
+    "country": "India",
+    "state": "Maharashtra",
+    "city": "Pune",
+    "work_mode": "hybrid",
+    "employment_type": "full_time",
+    "industry_type": "Information technology",
+    "salary_range": "8 - 14 LPA",
+    "salary_min_lpa": 8,
+    "salary_max_lpa": 14,
+    "experience_required": "2-5 years",
+    "experience_min_years": 2,
+    "experience_max_years": 5,
+    "skills_required": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Testing",
+      "Accessibility"
+    ],
+    "questions": [],
+    "number_of_openings": 2,
+    "deadline": "2030-11-30",
+    "status": null,
+    "created_at": "2026-10-01T09:00:00Z",
+    "company_logo": null,
+    "employer": "finch.hr",
+    "company_name": "Finch Labs",
+    "application_id": null
+  }
+}

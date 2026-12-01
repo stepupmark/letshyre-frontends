@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { applyProblem } from "../lib/apply-error"
 import { candidateJobsKeys } from "../queries/candidate-jobs.queries"
 import { applyForJob } from "../services/candidate-jobs.service"
+import { type JobDetail } from "../schemas/candidate-jobs.schema"
 import { type JobsPage } from "../types"
 
 export function useApply({
@@ -30,6 +31,10 @@ export function useApply({
             ),
           }
       )
+      queryClient.setQueryData<JobDetail>(
+        candidateJobsKeys.job(jobId),
+        (job) => job && { ...job, status: "Applied" }
+      )
       toast.success(t("apply.done"), {
         action: {
           label: t("apply.track"),
@@ -41,7 +46,7 @@ export function useApply({
       })
     },
     onError: (error) => {
-      // retrying can't help here; the job sheet explains what to do instead
+      // retrying can't help; the apply panel explains what to do instead
       if (applyProblem(error) === "needsInterview") onNeedsInterview()
       else toast.error(t("apply.failed"))
     },

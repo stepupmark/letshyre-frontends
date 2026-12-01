@@ -1,6 +1,8 @@
 import { useTranslation } from "@workspace/i18n/react"
+import { href, Navigate, useSearchParams } from "react-router"
 
 import { PageHeader } from "@/components/page-header"
+import { isRecordId } from "@/features/candidate"
 import { Applications } from "@/features/candidate-jobs"
 import { namespaces } from "@/lib/i18n"
 
@@ -10,6 +12,13 @@ export const clientMiddleware = [namespaces(["candidateJobs"])]
 
 export default function ApplicationsPage() {
   const { t } = useTranslation("candidateJobs")
+  const [params] = useSearchParams()
+  // links shared before jobs had their own page
+  const legacy = params.get("job")
+  if (isRecordId(legacy))
+    return (
+      <Navigate replace to={href("/employee/jobs/:jobId", { jobId: legacy })} />
+    )
   return (
     <div className="flex flex-col gap-6">
       <PageHeader

@@ -12,18 +12,11 @@ import {
   CompanyLogo,
   Highlight,
   JobFacts,
+  JobLink,
   SkillList,
 } from "./job-parts"
 
-export function JobCard({
-  job,
-  query,
-  onOpen,
-}: {
-  job: Job
-  query: string
-  onOpen: () => void
-}) {
+export function JobCard({ job, query }: { job: Job; query: string }) {
   const { t } = useTranslation("candidateJobs")
   const locale = useLocale()
   const company = companyOf(job)
@@ -37,13 +30,9 @@ export function JobCard({
       <div className="flex items-start gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h3 className="text-base font-semibold tracking-tight text-pretty">
-            <button
-              type="button"
-              onClick={onOpen}
-              className="text-start decoration-foreground/30 underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:rounded-lg"
-            >
+            <JobLink id={job.id}>
               <Highlight text={job.title ?? t("untitled")} query={query} />
-            </button>
+            </JobLink>
           </h3>
           {company && (
             <p className="truncate text-sm font-medium text-muted-foreground">

@@ -131,7 +131,6 @@
     "facts": "Job details",
     "experience": "Experience",
     "salary": "Salary",
-    "location": "Location",
     "type": "Job type",
     "industry": "Industry",
     "openings": "Openings",
@@ -164,5 +163,20 @@
     "Rejected": "This one didn't work out. Similar roles are open now.",
     "guide": "How the interview works",
     "findJobs": "Find jobs"
+  },
+  "job": {
+    "back": {
+      "results": "Back to results",
+      "applications": "Back to my applications"
+    },
+    "copyLink": "Copy link",
+    "posted": "Posted {{time}}",
+    "application": "Your application",
+    "closed": "Applications closed",
+    "closedBody": "The deadline for this role has passed.",
+    "where": "Where you'll work",
+    "notFoundTitle": "This job isn't available",
+    "notFoundBody": "The employer may have filled or removed it.",
+    "errorTitle": "This job didn't load"
   }
 }

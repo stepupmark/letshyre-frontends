@@ -4,6 +4,7 @@ import type { Job } from "../schemas/candidate-jobs.schema"
 import {
   closingInDays,
   experienceOf,
+  isClosed,
   isNew,
   salaryOf,
   statusOf,
@@ -69,6 +70,12 @@ describe("dates", () => {
     expect(closingInDays(job({ deadline: "2026-10-25" }), now)).toBe(3)
     expect(closingInDays(job({ deadline: "2026-11-30" }), now)).toBeNull()
     expect(closingInDays(job({ deadline: "2026-10-01" }), now)).toBeNull()
+  })
+
+  test("a job closes after the last day of its deadline", () => {
+    expect(isClosed(job({ deadline: "2026-10-22" }), now)).toBe(false)
+    expect(isClosed(job({ deadline: "2026-10-21" }), now)).toBe(true)
+    expect(isClosed(job({}), now)).toBe(false)
   })
 })
 

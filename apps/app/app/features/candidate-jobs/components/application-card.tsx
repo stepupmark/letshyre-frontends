@@ -10,7 +10,7 @@ import { companyOf } from "../lib/candidate-jobs"
 import { statusOf } from "../lib/job-facts"
 import { type Job } from "../schemas/candidate-jobs.schema"
 import { ApplicationStepper } from "./application-stepper"
-import { ApplicationStatus, CompanyLogo, Highlight } from "./job-parts"
+import { ApplicationStatus, CompanyLogo, Highlight, JobLink } from "./job-parts"
 
 export function NextStep({ stage }: { stage: Stage }) {
   const { t } = useTranslation("candidateJobs")
@@ -49,12 +49,10 @@ export function ApplicationCard({
   job,
   stage,
   query,
-  onOpen,
 }: {
   job: Job
   stage: Stage
   query: string
-  onOpen: () => void
 }) {
   const { t } = useTranslation("candidateJobs")
   const locale = useLocale()
@@ -72,13 +70,9 @@ export function ApplicationCard({
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-base font-semibold tracking-tight text-pretty">
-              <button
-                type="button"
-                onClick={onOpen}
-                className="text-start decoration-foreground/30 underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:rounded-lg"
-              >
+              <JobLink id={job.id}>
                 <Highlight text={job.title ?? t("untitled")} query={query} />
-              </button>
+              </JobLink>
             </h3>
             {extra && (
               <span className="shrink-0">

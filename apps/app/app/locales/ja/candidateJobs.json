@@ -124,7 +124,6 @@
     "facts": "求人の詳細",
     "experience": "経験",
     "salary": "年収",
-    "location": "勤務地",
     "type": "雇用形態",
     "industry": "業界",
     "openings": "募集人数",
@@ -157,5 +156,20 @@
     "Rejected": "今回は見送りとなりました。似た求人が募集中です。",
     "guide": "面接の流れ",
     "findJobs": "求人を探す"
+  },
+  "job": {
+    "back": {
+      "results": "検索結果に戻る",
+      "applications": "応募一覧に戻る"
+    },
+    "copyLink": "リンクをコピー",
+    "posted": "{{time}}に掲載",
+    "application": "あなたの応募",
+    "closed": "応募受付終了",
+    "closedBody": "この求人の応募期限は過ぎています。",
+    "where": "勤務地",
+    "notFoundTitle": "この求人は現在ご覧いただけません",
+    "notFoundBody": "採用が決まったか、掲載が終了した可能性があります。",
+    "errorTitle": "この求人を読み込めませんでした"
   }
 }

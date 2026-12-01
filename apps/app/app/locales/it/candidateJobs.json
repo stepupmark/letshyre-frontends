@@ -138,7 +138,6 @@
     "facts": "Dettagli dell'offerta",
     "experience": "Esperienza",
     "salary": "Stipendio",
-    "location": "Sede",
     "type": "Tipo di lavoro",
     "industry": "Settore",
     "openings": "Posizioni aperte",
@@ -171,5 +170,20 @@
     "Rejected": "Questa volta non è andata. Ci sono ruoli simili aperti.",
     "guide": "Come funziona il colloquio",
     "findJobs": "Trova lavoro"
+  },
+  "job": {
+    "back": {
+      "results": "Torna ai risultati",
+      "applications": "Torna alle mie candidature"
+    },
+    "copyLink": "Copia link",
+    "posted": "Pubblicata {{time}}",
+    "application": "La tua candidatura",
+    "closed": "Candidature chiuse",
+    "closedBody": "La scadenza per questa posizione è passata.",
+    "where": "Dove lavorerai",
+    "notFoundTitle": "Questa offerta non è disponibile",
+    "notFoundBody": "Il datore di lavoro potrebbe averla coperta o rimossa.",
+    "errorTitle": "Questa offerta non si è caricata"
   }
 }

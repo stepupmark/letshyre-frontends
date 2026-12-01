@@ -15,13 +15,11 @@ export function ApplicationList({
   stage,
   query,
   stale,
-  onOpen,
 }: {
   jobs: Job[]
   stage: Stage
   query: string
   stale: boolean
-  onOpen: (id: string) => void
 }) {
   return (
     <div className="relative">
@@ -51,14 +49,7 @@ export function ApplicationList({
               exit={{ opacity: 0, transition: { duration: duration.fast } }}
               transition={spring}
             >
-              <ApplicationCard
-                job={job}
-                stage={stage}
-                query={query}
-                onOpen={() => {
-                  onOpen(job.id)
-                }}
-              />
+              <ApplicationCard job={job} stage={stage} query={query} />
             </m.li>
           ))}
         </AnimatePresence>

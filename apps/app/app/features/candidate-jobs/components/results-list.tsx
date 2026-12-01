@@ -17,12 +17,10 @@ export function ResultsList({
   jobs,
   query,
   stale,
-  onOpen,
 }: {
   jobs: Job[]
   query: string
   stale: boolean
-  onOpen: (id: string) => void
 }) {
   return (
     <div className="relative">
@@ -52,13 +50,7 @@ export function ResultsList({
               exit={{ opacity: 0, transition: { duration: duration.fast } }}
               transition={spring}
             >
-              <JobCard
-                job={job}
-                query={query}
-                onOpen={() => {
-                  onOpen(job.id)
-                }}
-              />
+              <JobCard job={job} query={query} />
             </m.li>
           ))}
         </AnimatePresence>

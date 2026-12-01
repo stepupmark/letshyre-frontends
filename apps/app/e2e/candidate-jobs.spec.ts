@@ -1,6 +1,7 @@
 import { axe, expect, fixture, reply, test } from "./fixtures"
 
 const FIND = "GET /user/v1/candidate_find_jobs/"
+const JOB_ID = "7d1c2b9e-1111-4c1a-9a51-2f3b4c5d6e01"
 
 test("a candidate searches, saves the search, applies and follows the application", async ({
   page,
@@ -70,14 +71,32 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   )
   await axe(page)
 
-  await page.getByRole("button", { name: "Frontend Developer" }).click()
-  const sheet = page.getByRole("dialog", { name: "Frontend Developer" })
-  await expect(sheet.getByText("₹8–14 LPA")).toBeVisible()
-  await sheet.getByRole("button", { name: "Apply" }).click()
+  await page.getByRole("link", { name: "Frontend Developer" }).click()
+  await expect(page).toHaveURL(`/employee/jobs/${JOB_ID}`)
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Frontend Developer" })
+  ).toBeVisible()
+  await expect(page.getByText("Finch Labs", { exact: true })).toBeVisible()
+  await expect(page.getByText("₹8–14 LPA")).toBeVisible()
+  await expect(
+    page.getByText("Ship accessible React components.")
+  ).toBeVisible()
+  await axe(page)
+
+  await page.getByRole("button", { name: "Apply" }).click()
   await expect(page.getByText("Applied. The employer can see")).toBeVisible()
-  expect(applied).toEqual({ job: "7d1c2b9e-1111-4c1a-9a51-2f3b4c5d6e01" })
-  await expect(sheet.getByText("Applied", { exact: true })).toBeVisible()
-  await sheet.getByRole("link", { name: "See my applications" }).click()
+  expect(applied).toEqual({ job: JOB_ID })
+  const application = page.getByRole("region", { name: "Your application" })
+  await expect(
+    application.getByRole("list", { name: "Application progress" })
+  ).toBeVisible()
+
+  await page.getByRole("link", { name: "Back to results" }).click()
+  await expect(page).toHaveURL(
+    "/employee/jobs?q=react&location=Pune&type=full_time&pay=6"
+  )
+  await page.goBack()
+  await application.getByRole("link", { name: "See my applications" }).click()
 
   await expect(page).toHaveURL("/employee/applications")
   const card = page.getByRole("article").filter({ hasText: "UI Engineer" })
@@ -128,19 +147,46 @@ test("without a finished interview, Apply turns into the way to take one", async
   await signInAs("candidate")
   await page.goto("/employee/jobs")
 
-  await page.getByRole("button", { name: "Frontend Developer" }).click()
-  const sheet = page.getByRole("dialog", { name: "Frontend Developer" })
-  await sheet.getByRole("button", { name: "Apply" }).click()
-  const guide = sheet.getByRole("link", { name: "How to take the interview" })
+  await page.getByRole("link", { name: "Frontend Developer" }).click()
+  await page.getByRole("button", { name: "Apply" }).click()
+  const guide = page.getByRole("link", { name: "How to take the interview" })
   await expect(guide).toBeFocused()
-  await expect(sheet.getByText("Take your AI interview first")).toBeVisible()
+  await expect(page.getByText("Take your AI interview first")).toBeVisible()
   await expect(page.getByText("didn't go through")).toHaveCount(0)
 
   // the scorecard can lag behind the interview, so applying is never blocked outright
-  await sheet.getByRole("button", { name: "Already taken it? Apply" }).click()
-  await expect(sheet.getByText("Applied", { exact: true })).toBeVisible()
+  await page.getByRole("button", { name: "Already taken it? Apply" }).click()
+  await expect(
+    page.getByRole("list", { name: "Application progress" })
+  ).toBeVisible()
   expect(attempts).toBe(2)
   await axe(page)
+})
+
+test("a link from before jobs had a page opens the job, and a removed job says so", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    "GET /user/v1/candidate_job_details/gone/": async (route) => {
+      await reply(route, { success: false, message: "Not found." }, 404)
+    },
+  })
+  await signInAs("candidate")
+  await page.goto(`/employee/jobs?job=${JOB_ID}`)
+  await expect(page).toHaveURL(`/employee/jobs/${JOB_ID}`)
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Frontend Developer" })
+  ).toBeVisible()
+
+  await page.goto("/employee/jobs/gone")
+  await expect(page.getByText("This job isn't available")).toBeVisible()
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Find jobs", exact: true })
+    .click()
+  await expect(page).toHaveURL("/employee/jobs")
 })
 
 test("on a phone, filters open in a sheet and apply as they change", async ({

@@ -124,7 +124,6 @@
     "facts": "공고 상세",
     "experience": "경력",
     "salary": "연봉",
-    "location": "근무지",
     "type": "고용 형태",
     "industry": "업종",
     "openings": "모집 인원",
@@ -157,5 +156,20 @@
     "Rejected": "이번에는 잘 안 됐어요. 비슷한 직무가 지금 열려 있어요.",
     "guide": "인터뷰 진행 방법",
     "findJobs": "일자리 찾기"
+  },
+  "job": {
+    "back": {
+      "results": "검색 결과로 돌아가기",
+      "applications": "내 지원 내역으로 돌아가기"
+    },
+    "copyLink": "링크 복사",
+    "posted": "{{time}} 게시",
+    "application": "내 지원",
+    "closed": "지원 마감",
+    "closedBody": "이 채용의 지원 기한이 지났습니다.",
+    "where": "근무지",
+    "notFoundTitle": "이 채용 공고를 볼 수 없습니다",
+    "notFoundBody": "채용이 완료되었거나 공고가 삭제되었을 수 있습니다.",
+    "errorTitle": "채용 공고를 불러오지 못했습니다"
   }
 }

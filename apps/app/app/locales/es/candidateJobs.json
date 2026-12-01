@@ -138,7 +138,6 @@
     "facts": "Detalles del empleo",
     "experience": "Experiencia",
     "salary": "Salario",
-    "location": "Ubicación",
     "type": "Tipo de empleo",
     "industry": "Sector",
     "openings": "Vacantes",
@@ -171,5 +170,20 @@
     "Rejected": "Esta vez no salió. Hay puestos similares abiertos.",
     "guide": "Cómo funciona la entrevista",
     "findJobs": "Buscar empleo"
+  },
+  "job": {
+    "back": {
+      "results": "Volver a los resultados",
+      "applications": "Volver a mis postulaciones"
+    },
+    "copyLink": "Copiar enlace",
+    "posted": "Publicado {{time}}",
+    "application": "Tu postulación",
+    "closed": "Postulaciones cerradas",
+    "closedBody": "La fecha límite para este puesto ya pasó.",
+    "where": "Dónde trabajarás",
+    "notFoundTitle": "Este empleo ya no está disponible",
+    "notFoundBody": "Es posible que la empresa lo haya cubierto o retirado.",
+    "errorTitle": "Este empleo no se cargó"
   }
 }
