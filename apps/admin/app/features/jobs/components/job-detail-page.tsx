@@ -29,8 +29,8 @@ function between(
 function Tags({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <Badge key={item} variant="secondary">
+      {items.map((item, index) => (
+        <Badge key={index} variant="secondary">
           {item}
         </Badge>
       ))}
@@ -73,8 +73,8 @@ function Details({ job }: { job: JobDetail }) {
         {job.responsibilities.length > 0 && (
           <SectionCard title="Responsibilities">
             <ul className="list-disc space-y-1 ps-5 text-sm">
-              {job.responsibilities.map((item) => (
-                <li key={item}>{item}</li>
+              {job.responsibilities.map((item, index) => (
+                <li key={index}>{item}</li>
               ))}
             </ul>
           </SectionCard>
@@ -82,8 +82,8 @@ function Details({ job }: { job: JobDetail }) {
         {job.questions.length > 0 && (
           <SectionCard title="Screening questions">
             <ol className="list-decimal space-y-1 ps-5 text-sm">
-              {job.questions.map((question) => (
-                <li key={question}>{question}</li>
+              {job.questions.map((question, index) => (
+                <li key={index}>{question}</li>
               ))}
             </ol>
           </SectionCard>
