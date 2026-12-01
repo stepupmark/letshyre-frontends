@@ -6,7 +6,7 @@ const statusTone: Record<string, StatusTone> = {
   closed: "neutral",
 }
 
-export function EmploymentType({ value }: { value: string }) {
+export function CodeLabel({ value }: { value: string }) {
   return <span className="capitalize">{value.replace(/_/g, " ")}</span>
 }
 

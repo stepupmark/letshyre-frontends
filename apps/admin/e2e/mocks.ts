@@ -189,7 +189,7 @@ const JOB_DETAIL = {
   city: "Pune",
   state: "Maharashtra",
   country: "India",
-  work_mode: "onsite",
+  work_mode: "on_site",
   employment_type: "full_time",
   industry_type: JOB.industry_type,
   salary_range: null,

@@ -14,7 +14,7 @@ import { formatDate } from "@/lib/format"
 
 import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
-import { EmploymentType, JobStatusBadge } from "./job-badges"
+import { CodeLabel, JobStatusBadge } from "./job-badges"
 
 function between(
   min: number | null | undefined,
@@ -40,8 +40,8 @@ function Tags({ items }: { items: string[] }) {
 
 function Details({ job }: { job: JobDetail }) {
   const place =
-    [job.city, job.state, job.country].filter(Boolean).join(", ") ||
-    job.location
+    job.location?.trim() ||
+    [job.city, job.state, job.country].filter(Boolean).join(", ")
 
   return (
     <div className="grid gap-4 xl:grid-cols-3">
@@ -97,14 +97,12 @@ function Details({ job }: { job: JobDetail }) {
               { label: "Location", value: place },
               {
                 label: "Work mode",
-                value: job.work_mode && (
-                  <span className="capitalize">{job.work_mode}</span>
-                ),
+                value: job.work_mode && <CodeLabel value={job.work_mode} />,
               },
               {
                 label: "Employment",
                 value: job.employment_type && (
-                  <EmploymentType value={job.employment_type} />
+                  <CodeLabel value={job.employment_type} />
                 ),
               },
               { label: "Industry", value: job.industry_type },
