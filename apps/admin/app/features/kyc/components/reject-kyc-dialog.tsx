@@ -27,6 +27,7 @@ interface RejectKycDialogProps {
   companyName: string
   open: boolean
   onOpenChange: (open: boolean) => void
+  onRejected: () => void
 }
 
 export function RejectKycDialog({
@@ -34,6 +35,7 @@ export function RejectKycDialog({
   companyName,
   open,
   onOpenChange,
+  onRejected,
 }: RejectKycDialogProps) {
   const reject = useRejectKyc()
   const form = useForm<RejectKycInput>({
@@ -60,6 +62,7 @@ export function RejectKycDialog({
                 {
                   onSuccess: () => {
                     handleOpenChange(false)
+                    onRejected()
                   },
                 }
               )

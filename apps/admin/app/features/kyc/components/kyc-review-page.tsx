@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { useParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import { Check, X } from "lucide-react"
+import { ArrowRight, Check, X } from "lucide-react"
 import {
   Alert,
   AlertDescription,
@@ -24,6 +24,12 @@ import { RejectKycDialog } from "./reject-kyc-dialog"
 
 export function KycReviewPage() {
   const { id = "" } = useParams()
+  // keyed so the next request starts with nothing revealed, opened or decided
+  return <KycReview key={id} id={id} />
+}
+
+function KycReview({ id }: { id: string }) {
+  const state: unknown = useLocation().state
   const kyc = useQuery(kycQueries.detail(id))
   useDocumentTitle(
     kyc.data && `${kyc.data.company_name || "Unnamed company"} · KYC`
@@ -31,6 +37,14 @@ export function KycReviewPage() {
   const approve = useApproveKyc()
   const [approveOpen, setApproveOpen] = useState(false)
   const [rejectOpen, setRejectOpen] = useState(false)
+  const [decided, setDecided] = useState(false)
+  const pending = useQuery({
+    ...kycQueries.list(1, "Pending"),
+    enabled: decided,
+  })
+  const next = decided
+    ? pending.data?.results.find((request) => request.id !== id)
+    : undefined
 
   const record = kyc.data
   const name = record?.company_name || "this company"
@@ -59,27 +73,36 @@ export function KycReviewPage() {
         </>
       }
       actions={
-        status !== "Verified" && (
-          <>
-            {status === "Pending" && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setRejectOpen(true)
-                }}
-              >
-                <X /> Reject
-              </Button>
-            )}
+        <>
+          {status === "Pending" && (
             <Button
+              variant="outline"
+              onClick={() => {
+                setRejectOpen(true)
+              }}
+            >
+              <X /> Reject
+            </Button>
+          )}
+          {status !== "Verified" && (
+            <Button
+              variant={next ? "outline" : "default"}
               onClick={() => {
                 setApproveOpen(true)
               }}
             >
               <Check /> Approve
             </Button>
-          </>
-        )
+          )}
+          {next && (
+            <Button
+              nativeButton={false}
+              render={<Link to={`/dashboard/kyc/${next.id}`} state={state} />}
+            >
+              Next pending request <ArrowRight />
+            </Button>
+          )}
+        </>
       }
     >
       {status === "Rejected" && record?.verification_remarks?.trim() && (
@@ -115,6 +138,7 @@ export function KycReviewPage() {
               approve.mutate(record.id, {
                 onSuccess: () => {
                   setApproveOpen(false)
+                  setDecided(true)
                 },
               })
             }}
@@ -124,6 +148,9 @@ export function KycReviewPage() {
             companyName={name}
             open={rejectOpen}
             onOpenChange={setRejectOpen}
+            onRejected={() => {
+              setDecided(true)
+            }}
           />
         </>
       )}
