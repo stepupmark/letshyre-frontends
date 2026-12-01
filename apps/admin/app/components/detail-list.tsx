@@ -11,7 +11,11 @@ export function DetailList({
         <div key={item.label} className="min-w-0">
           <dt className="text-xs text-muted-foreground">{item.label}</dt>
           <dd className="mt-0.5 text-sm wrap-break-word">
-            {item.value || <span className="text-muted-foreground">—</span>}
+            {item.value || item.value === 0 ? (
+              item.value
+            ) : (
+              <span className="text-muted-foreground">—</span>
+            )}
           </dd>
         </div>
       ))}
