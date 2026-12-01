@@ -39,9 +39,11 @@ function WebLink({ href }: { href: string | null | undefined }) {
 export function CompanyKycDetails({
   kyc,
   showDocuments = true,
+  showIndustry = true,
 }: {
   kyc: CompanyKyc
   showDocuments?: boolean
+  showIndustry?: boolean
 }) {
   return (
     <>
@@ -57,7 +59,9 @@ export function CompanyKycDetails({
         <CardContent>
           <DetailList
             items={[
-              { label: "Industry", value: kyc.company_industry },
+              ...(showIndustry
+                ? [{ label: "Industry", value: kyc.company_industry }]
+                : []),
               {
                 label: "Official email",
                 value: <Copyable value={kyc.official_email} label="Email" />,

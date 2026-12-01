@@ -113,27 +113,42 @@ const EMPLOYER = {
   phone_number: "+91 98200 00003",
   role: "Employer",
   job_posts: 4,
+  total_jobs_posted: 4,
+  open_jobs_posted: 2,
   employer_kyc: KYC,
 }
 
+const EMPLOYER_ROW = {
+  id: 3,
+  name: "Rohan Mehta",
+  email: "rohan@northwind.example.com",
+  company_name: "Northwind Logistics",
+  kyc_status: "Pending",
+  total_jobs_posted: 4,
+  open_jobs_posted: 2,
+  created_at: "2026-11-27T09:00:00Z",
+}
+
 const EMPLOYERS = [
-  EMPLOYER,
+  EMPLOYER_ROW,
   {
-    ...EMPLOYER,
+    ...EMPLOYER_ROW,
     id: 4,
-    user_name: "Divya Nair",
+    name: "Divya Nair",
     email: "divya@saffronhealth.example.com",
-    job_posts: 1,
-    employer_kyc: { ...KYCS[1], kyc_status: "Verified" },
+    company_name: "Saffron Health",
+    kyc_status: "Verified",
+    total_jobs_posted: 1,
+    open_jobs_posted: 1,
   },
   {
-    ...EMPLOYER,
+    ...EMPLOYER_ROW,
     id: 5,
-    user_name: "Arjun Shah",
+    name: "Arjun Shah",
     email: "arjun@example.com",
-    phone_number: null,
-    job_posts: 0,
-    employer_kyc: null,
+    company_name: null,
+    total_jobs_posted: 0,
+    open_jobs_posted: 0,
   },
 ]
 

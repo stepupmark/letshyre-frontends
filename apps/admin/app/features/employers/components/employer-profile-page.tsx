@@ -12,7 +12,7 @@ import { DetailList } from "@/components/detail-list"
 import { DetailPage } from "@/components/detail-page"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { CompanyKycDetails } from "@/components/company-kyc-details"
-import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
+import { KycStatusBadge } from "@/components/kyc-status-badge"
 import { Copyable } from "@/components/copyable"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { formatDate, formatNumber } from "@/lib/format"
@@ -36,13 +36,6 @@ export function EmployerProfilePage() {
       query={employer}
       ready={Boolean(data)}
       title={kyc?.company_name || data?.user_name || "Employer"}
-      media={
-        <CompanyAvatar
-          name={kyc?.company_name ?? data?.user_name}
-          logo={kyc?.company_logo}
-          className="size-14"
-        />
-      }
       meta={
         <>
           <KycStatusBadge status={kyc?.kyc_status} />
@@ -70,7 +63,7 @@ export function EmployerProfilePage() {
         <div className="grid gap-4 xl:grid-cols-3">
           <div className="grid gap-4 xl:col-span-2">
             {kyc ? (
-              <CompanyKycDetails kyc={kyc} />
+              <CompanyKycDetails kyc={kyc} showIndustry={false} />
             ) : (
               <Card>
                 <CardContent>
@@ -90,21 +83,20 @@ export function EmployerProfilePage() {
               <DetailList
                 items={[
                   { label: "Name", value: data.user_name },
+                  { label: "Role", value: data.role },
                   {
                     label: "Email",
+                    wide: true,
                     value: <Copyable value={data.email} label="Email" />,
                   },
                   {
-                    label: "Phone",
-                    value: (
-                      <Copyable
-                        value={data.phone_number}
-                        label="Phone number"
-                      />
-                    ),
+                    label: "Jobs posted",
+                    value: formatNumber(data.total_jobs_posted),
                   },
-                  { label: "Role", value: data.role },
-                  { label: "Job posts", value: formatNumber(data.job_posts) },
+                  {
+                    label: "Open jobs",
+                    value: formatNumber(data.open_jobs_posted),
+                  },
                 ]}
               />
             </CardContent>

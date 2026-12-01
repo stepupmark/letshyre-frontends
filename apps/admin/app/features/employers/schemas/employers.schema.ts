@@ -1,16 +1,28 @@
 import { z } from "zod"
 
 import { companyKycSchema } from "@/lib/company-kyc"
-import { count, envelope, id, num, paginated } from "@/lib/schemas"
+import { envelope, id, num, paginated, text } from "@/lib/schemas"
+
+// keys are required so a renamed field errors instead of showing as empty
+const employerRowSchema = z.object({
+  id,
+  name: z.string().nullable(),
+  email: z.string(),
+  company_name: z.string().nullable(),
+  kyc_status: z.string().nullable(),
+  total_jobs_posted: z.number(),
+  open_jobs_posted: z.number(),
+  created_at: z.string(),
+})
 
 const employerSchema = z.object({
   id,
-  user_name: z.string().nullish(),
-  email: z.string().nullish(),
-  phone_number: z.string().nullish(),
-  role: z.string().nullish(),
-  job_posts: count,
-  employer_kyc: companyKycSchema.nullish(),
+  user_name: z.string().nullable(),
+  email: z.string(),
+  role: text,
+  total_jobs_posted: z.number(),
+  open_jobs_posted: z.number(),
+  employer_kyc: companyKycSchema.nullable(),
 })
 
 const employerSummarySchema = z.object({
@@ -22,8 +34,8 @@ const employerSummarySchema = z.object({
   verified_kycs: num,
 })
 
-export const employersResponseSchema = envelope(paginated(employerSchema))
+export const employersResponseSchema = envelope(paginated(employerRowSchema))
 export const employerResponseSchema = envelope(employerSchema)
 export const employerSummaryResponseSchema = envelope(employerSummarySchema)
 
-export type Employer = z.infer<typeof employerSchema>
+export type EmployerRow = z.infer<typeof employerRowSchema>
