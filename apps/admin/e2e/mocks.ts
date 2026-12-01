@@ -82,8 +82,6 @@ export const KYC = {
   registration_certificate: document("registration"),
   gst_certificate: document("gst"),
   address_proof: document("address"),
-  authorized_id_proof: document("id"),
-  bank_proof: null,
 }
 
 const KYCS = [
@@ -502,7 +500,6 @@ export const MOCKS: Handlers = {
   "GET /media/kyc/registration.png": image,
   "GET /media/kyc/gst.png": image,
   "GET /media/kyc/address.png": image,
-  "GET /media/kyc/id.png": image,
 
   "GET /user/v1/admin/jobs/": page(JOBS, 64),
   "GET /user/v1/admin/jobs/dashboard/cards/": {

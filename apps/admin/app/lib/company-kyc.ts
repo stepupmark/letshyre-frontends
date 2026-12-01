@@ -31,8 +31,6 @@ export const companyKycSchema = z.object({
   registration_certificate: text,
   gst_certificate: text,
   address_proof: text,
-  authorized_id_proof: text,
-  bank_proof: text,
 })
 
 export type CompanyKyc = z.infer<typeof companyKycSchema>
@@ -57,7 +55,5 @@ export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
     },
     { label: "GST certificate", url: kyc.gst_certificate },
     { label: "Address proof", url: kyc.address_proof },
-    { label: "Authorised ID proof", url: kyc.authorized_id_proof },
-    { label: "Bank proof", url: kyc.bank_proof },
   ]
 }
