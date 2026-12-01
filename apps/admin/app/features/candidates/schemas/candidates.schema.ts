@@ -5,6 +5,13 @@ import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 const yearOrNumber = z.union([z.string(), z.number()]).nullish()
 
 export const GENDERS = ["Male", "Female", "Other"] as const
+// AI-read résumés can give a certification as an object
+const certification = z
+  .union([z.string(), z.looseObject({ name: text, title: text })])
+  .transform((item) =>
+    typeof item === "string" ? item : (item.name ?? item.title ?? "")
+  )
+
 const candidateSchema = z.object({
   id,
   name: text,
@@ -56,23 +63,26 @@ const candidateProfileSchema = z.object({
   projects: list(
     z.object({
       title: text,
+      name: text,
       description: text,
       live_url: text,
       github_url: text,
       tech_stack: list(z.string()),
     })
   ),
+  certifications: list(certification),
   skills: list(z.string()),
+  total_experience_years: yearOrNumber,
   preferred_locations: list(z.string()),
   preferred_industry: text,
   current_ctc: yearOrNumber,
   expected_ctc: yearOrNumber,
-  notice_period: text,
+  desired_ctc: yearOrNumber,
   notice_period_prof_type: text,
   notice_period_prof: text,
   present_or_last_working_company: text,
   last_day_of_working: text,
-  resume_url: text,
+  resume: text,
   resignation_letter: text,
   experience_letter: text,
   present_offer: text,

@@ -18,7 +18,7 @@ function period(duration: string | null | undefined, start: Year, end: Year) {
 
 export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
   const documents = [
-    { label: "Resume", url: profile.resume_url },
+    { label: "Resume", url: profile.resume },
     { label: "Resignation letter", url: profile.resignation_letter },
     { label: "Experience letter", url: profile.experience_letter },
     { label: "Current offer letter", url: profile.present_offer },
@@ -68,12 +68,24 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
         )}
       </SectionCard>
 
+      <SectionCard title="Certifications">
+        {profile.certifications.length ? (
+          <ul className="list-disc space-y-1 ps-5 text-sm">
+            {profile.certifications.map((name, index) => (
+              <li key={index}>{name}</li>
+            ))}
+          </ul>
+        ) : (
+          <Empty>No certifications added.</Empty>
+        )}
+      </SectionCard>
+
       <SectionCard title="Projects">
         {profile.projects.length ? (
           <Timeline
             items={profile.projects.map((project, index) => ({
               key: `${project.title}-${index}`,
-              title: project.title || "Untitled project",
+              title: project.title || project.name || "Untitled project",
               meta: (
                 <span className="flex flex-wrap gap-3">
                   {project.tech_stack.join(", ")}

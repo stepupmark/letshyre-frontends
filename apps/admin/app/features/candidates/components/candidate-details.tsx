@@ -6,6 +6,11 @@ import { formatDate, formatLpa } from "@/lib/format"
 
 import type { CandidateProfile } from "../schemas/candidates.schema"
 
+function years(value: string | number | null | undefined) {
+  if (value === null || value === undefined || value === "") return null
+  return `${value} ${Number(value) === 1 ? "year" : "years"}`
+}
+
 export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
   return (
     <>
@@ -49,9 +54,13 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
               label: "Locations",
               value: profile.preferred_locations.join(", "),
             },
+            {
+              label: "Total experience",
+              value: years(profile.total_experience_years),
+            },
             { label: "Current CTC", value: formatLpa(profile.current_ctc) },
             { label: "Expected CTC", value: formatLpa(profile.expected_ctc) },
-            { label: "Notice period", value: profile.notice_period },
+            { label: "Desired CTC", value: formatLpa(profile.desired_ctc) },
             {
               label: "Last company",
               value: profile.present_or_last_working_company,
