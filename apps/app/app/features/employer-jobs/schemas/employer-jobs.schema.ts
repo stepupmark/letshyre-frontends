@@ -30,7 +30,6 @@ export const jobSchema = z.looseObject({
   id,
   title: text,
   status: text,
-  job_status: text,
   job_posted_date: text,
   work_mode: text,
   employment_type: text,

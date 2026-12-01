@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { jobsPageSchema, type Job } from "../schemas/employer-jobs.schema"
-import { bulkTargets, ownStatus } from "./employer-jobs"
+import { bulkTargets } from "./employer-jobs"
 import { salaryOf, shortDate } from "./format"
 
 const job = (fields: Partial<Job> = {}): Job => {
@@ -39,18 +39,10 @@ describe("shortDate", () => {
   })
 })
 
-describe("ownStatus", () => {
-  it("falls back to open", () => {
-    expect(ownStatus(job({ status: "PAUSED" }))).toBe("paused")
-    expect(ownStatus(job())).toBe("open")
-  })
-})
-
 describe("bulkTargets", () => {
   const jobs = [
-    job({ id: "1", status: "Open", job_status: "approved" }),
-    job({ id: "2", status: "Paused", job_status: "approved" }),
-    job({ id: "3", status: "Open", job_status: "pending" }),
+    job({ id: "1", status: "Open" }),
+    job({ id: "2", status: "Paused" }),
   ]
 
   it("offers only statuses that change something", () => {
@@ -60,13 +52,6 @@ describe("bulkTargets", () => {
       "paused",
       "closed",
     ])
-  })
-
-  it("leaves jobs waiting for approval out", () => {
-    const picked = bulkTargets(jobs, ["1", "3"])
-    expect(picked.pending).toBe(1)
-    expect(picked.movable.map((j) => j.id)).toEqual(["1"])
-    expect(bulkTargets(jobs, ["3"]).targets).toEqual([])
   })
 })
 

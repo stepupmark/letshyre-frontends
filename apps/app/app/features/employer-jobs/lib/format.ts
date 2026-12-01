@@ -7,7 +7,6 @@ export const statusTone: Record<JobStatus, Tone> = {
   open: "success",
   paused: "neutral",
   closed: "danger",
-  pending: "warning",
 }
 
 // years as a range, max 0 for freshers, or null when not given

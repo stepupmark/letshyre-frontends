@@ -18,7 +18,7 @@
       "salary": "Salaris"
     },
     "emptyTitle": "Nog geen vacatures",
-    "emptyBody": "Upload een functieomschrijving en wij vullen het formulier voor u in. Passende kandidaten verschijnen zodra hij is goedgekeurd.",
+    "emptyBody": "Upload een functieomschrijving en wij vullen het formulier voor u in. Passende kandidaten verschijnen zodra u de vacature plaatst.",
     "bulk": {
       "open": "Heropenen",
       "pause": "Pauzeren",
@@ -37,21 +37,17 @@
     "errorTitle": "Je vacatures zijn niet geladen.",
     "errorBody": "Er is niets aan veranderd. Controleer je verbinding en probeer het opnieuw.",
     "openings_one": "{{count}} vacature",
-    "openings_other": "{{count}} vacatures",
-    "pendingSkipped_one": "{{count}} wacht op goedkeuring en verandert niet",
-    "pendingSkipped_other": "{{count}} wachten op goedkeuring en veranderen niet"
+    "openings_other": "{{count}} vacatures"
   },
   "status": {
     "open": "Open",
     "paused": "Gepauzeerd",
-    "closed": "Gesloten",
-    "pending": "Wacht op goedkeuring"
+    "closed": "Gesloten"
   },
   "statusWord": {
     "open": "open",
     "paused": "gepauzeerd",
-    "closed": "gesloten",
-    "pending": "wacht op goedkeuring"
+    "closed": "gesloten"
   },
   "workMode": {
     "on_site": "Op locatie",
@@ -200,8 +196,6 @@
     "delete": "Verwijderen",
     "statusLabel": "Status van de vacature",
     "manage": "Deze vacature beheren",
-    "pendingTitle": "Wacht op goedkeuring",
-    "pendingBody": "We controleren nieuwe vacatures voordat kandidaten ze zien, meestal binnen een werkdag. U kunt hem nog steeds bewerken.",
     "aiJd": "Ingevuld vanuit omschrijving",
     "overview": "Overzicht",
     "facts": {
@@ -239,8 +233,7 @@
     "discardBody": "U hebt deze vacature bewerkt. Als u nu weggaat, raakt u die wijzigingen kwijt.",
     "discard": "Verwerpen",
     "errorTitle": "Deze vacature is niet geladen.",
-    "errorBody": "Er is niets aan veranderd. Controleer je verbinding en probeer het opnieuw.",
-    "pendingStatus": "Na goedkeuring kun je deze vacature openen, pauzeren of sluiten."
+    "errorBody": "Er is niets aan veranderd. Controleer je verbinding en probeer het opnieuw."
   },
   "recent": {
     "heading": "Recente vacatures",

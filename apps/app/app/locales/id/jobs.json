@@ -18,7 +18,7 @@
       "salary": "Gaji"
     },
     "emptyTitle": "Belum ada lowongan",
-    "emptyBody": "Unggah deskripsi pekerjaan dan kami isi formulirnya untuk Anda. Kandidat yang cocok muncul segera setelah disetujui.",
+    "emptyBody": "Unggah deskripsi pekerjaan dan kami isi formulirnya untuk Anda. Kandidat yang cocok muncul segera setelah lowongan dipasang.",
     "bulk": {
       "open": "Buka lagi",
       "pause": "Jeda",
@@ -34,20 +34,17 @@
     "undoFailed": "Tidak bisa dibatalkan. Coba lagi.",
     "errorTitle": "Lowongan Anda gagal dimuat.",
     "errorBody": "Tidak ada yang berubah. Periksa koneksi lalu coba lagi.",
-    "openings_other": "{{count}} posisi",
-    "pendingSkipped_other": "{{count}} yang menunggu persetujuan tidak berubah"
+    "openings_other": "{{count}} posisi"
   },
   "status": {
     "open": "Dibuka",
     "paused": "Dijeda",
-    "closed": "Ditutup",
-    "pending": "Menunggu persetujuan"
+    "closed": "Ditutup"
   },
   "statusWord": {
     "open": "dibuka",
     "paused": "dijeda",
-    "closed": "ditutup",
-    "pending": "menunggu persetujuan"
+    "closed": "ditutup"
   },
   "workMode": {
     "on_site": "Di kantor",
@@ -195,8 +192,6 @@
     "delete": "Hapus",
     "statusLabel": "Status lowongan",
     "manage": "Kelola lowongan ini",
-    "pendingTitle": "Menunggu persetujuan",
-    "pendingBody": "Kami memeriksa lowongan baru sebelum kandidat melihatnya, biasanya dalam satu hari kerja. Anda masih bisa mengeditnya.",
     "aiJd": "Diisi dari deskripsi",
     "overview": "Ringkasan",
     "facts": {
@@ -234,8 +229,7 @@
     "discardBody": "Anda sudah mengedit lowongan ini. Keluar sekarang akan menghilangkan perubahan itu.",
     "discard": "Buang",
     "errorTitle": "Lowongan ini gagal dimuat.",
-    "errorBody": "Tidak ada yang berubah. Periksa koneksi lalu coba lagi.",
-    "pendingStatus": "Anda bisa membuka, menjeda, atau menutup lowongan ini setelah disetujui."
+    "errorBody": "Tidak ada yang berubah. Periksa koneksi lalu coba lagi."
   },
   "recent": {
     "heading": "Lowongan terbaru",

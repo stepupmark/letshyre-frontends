@@ -13,7 +13,6 @@ import { buttonLink } from "@/lib/button-link"
 import { industriesQuery } from "@/lib/industries"
 import { useGo } from "@/lib/navigation"
 
-import { statusOf } from "../../lib/employer-jobs"
 import { fromJob } from "../../lib/job-mapping"
 import { useDeleteJob } from "../../mutations/use-job-changes"
 import { jobQuery } from "../../queries/employer-jobs.queries"
@@ -23,7 +22,6 @@ import { EditJob } from "./edit-job"
 import { JobActions } from "./job-actions"
 import { JobDetailSkeleton } from "./job-detail-skeleton"
 import { JobHeader } from "./job-header"
-import { PendingNotice } from "./pending-notice"
 
 export function JobDetail({
   jobId,
@@ -85,7 +83,6 @@ function Loaded({
   const [deleting, setDeleting] = useState(false)
   const industries = useQuery(industriesQuery()).data ?? []
   const remove = useDeleteJob(job.id)
-  const status = statusOf(job)
   const values = fromJob(job, industries)
 
   const setEditing = (on: boolean) => {
@@ -102,8 +99,6 @@ function Loaded({
         editing={editing}
         onApplicantsIntent={onApplicantsIntent}
       />
-
-      {!editing && status === "pending" && <PendingNotice />}
 
       {editing ? (
         <EditJob

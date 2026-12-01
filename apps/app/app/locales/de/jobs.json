@@ -18,7 +18,7 @@
       "salary": "Gehalt"
     },
     "emptyTitle": "Noch keine Stellen",
-    "emptyBody": "Laden Sie eine Stellenbeschreibung hoch, und wir füllen das Formular für Sie aus. Passende Kandidaten erscheinen, sobald sie freigegeben ist.",
+    "emptyBody": "Laden Sie eine Stellenbeschreibung hoch, und wir füllen das Formular für Sie aus. Passende Kandidaten erscheinen, sobald Sie die Stelle veröffentlichen.",
     "bulk": {
       "open": "Wieder öffnen",
       "pause": "Pausieren",
@@ -37,21 +37,17 @@
     "errorTitle": "Ihre Stellen wurden nicht geladen.",
     "errorBody": "An ihnen hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "openings_one": "{{count}} offene Stelle",
-    "openings_other": "{{count}} offene Stellen",
-    "pendingSkipped_one": "{{count}} wartet auf Freigabe und bleibt unverändert",
-    "pendingSkipped_other": "{{count}} warten auf Freigabe und bleiben unverändert"
+    "openings_other": "{{count}} offene Stellen"
   },
   "status": {
     "open": "Offen",
     "paused": "Pausiert",
-    "closed": "Geschlossen",
-    "pending": "Wartet auf Freigabe"
+    "closed": "Geschlossen"
   },
   "statusWord": {
     "open": "offen",
     "paused": "pausiert",
-    "closed": "geschlossen",
-    "pending": "wartet auf Freigabe"
+    "closed": "geschlossen"
   },
   "workMode": {
     "on_site": "Vor Ort",
@@ -200,8 +196,6 @@
     "delete": "Löschen",
     "statusLabel": "Stellenstatus",
     "manage": "Diese Stelle verwalten",
-    "pendingTitle": "Wartet auf Freigabe",
-    "pendingBody": "Wir prüfen neue Stellen, bevor Kandidaten sie sehen, meist innerhalb eines Werktags. Sie können sie weiterhin bearbeiten.",
     "aiJd": "Aus der Beschreibung gefüllt",
     "overview": "Überblick",
     "facts": {
@@ -239,8 +233,7 @@
     "discardBody": "Sie haben diese Stelle bearbeitet. Wenn Sie jetzt gehen, gehen diese Änderungen verloren.",
     "discard": "Verwerfen",
     "errorTitle": "Diese Stelle wurde nicht geladen.",
-    "errorBody": "An ihr hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "pendingStatus": "Nach der Freigabe können Sie diese Stelle öffnen, pausieren oder schließen."
+    "errorBody": "An ihr hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
   "recent": {
     "heading": "Neueste Stellen",

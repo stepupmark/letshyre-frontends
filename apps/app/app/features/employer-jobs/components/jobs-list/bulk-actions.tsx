@@ -22,15 +22,10 @@ export function BulkActions({
 }) {
   const { t } = useTranslation("jobs")
   const bulk = useBulkStatus()
-  const { targets, movable, pending } = bulkTargets(jobs, ids)
+  const { targets, picked } = bulkTargets(jobs, ids)
 
   return (
     <>
-      {pending > 0 && (
-        <span className="text-xs text-muted-foreground">
-          {t("list.pendingSkipped", { count: pending })}
-        </span>
-      )}
       {targets.map((status, i) => (
         <Button
           key={status}
@@ -38,7 +33,7 @@ export function BulkActions({
           variant={i === 0 ? "default" : "outline"}
           disabled={bulk.pending}
           onClick={() => {
-            bulk.apply(movable, status, clear)
+            bulk.apply(picked, status, clear)
           }}
           className="animate-in fade-in-0 motion-reduce:animate-none"
         >
