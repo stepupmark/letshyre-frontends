@@ -1,4 +1,4 @@
-import { DocumentList } from "@/components/document-viewer"
+import { DocumentList } from "@/components/document-list"
 import { ExternalLink } from "@/components/external-link"
 import { SectionCard } from "@/components/section-card"
 import { TagList } from "@/components/tag-list"

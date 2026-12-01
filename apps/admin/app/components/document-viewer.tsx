@@ -1,10 +1,9 @@
 import { safeUrl } from "@workspace/api"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import {
   ChevronLeft,
   ChevronRight,
   ExternalLink as ExternalLinkIcon,
-  FileText,
   FileX,
 } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
@@ -173,6 +172,8 @@ function DocumentViewer({
 
 interface DocumentViewerDialogProps {
   title?: string
+  /** Shown beside the open file, for whatever it is being checked against. */
+  aside?: ReactNode
   documents: ViewerDocument[]
   index: number | null
   onIndexChange: (index: number | null) => void
@@ -180,6 +181,7 @@ interface DocumentViewerDialogProps {
 
 export function DocumentViewerDialog({
   title = "Documents",
+  aside,
   documents,
   index,
   onIndexChange,
@@ -212,7 +214,12 @@ export function DocumentViewerDialog({
         if (!next) onIndexChange(null)
       }}
     >
-      <DialogContent className="flex h-[90svh] max-w-[calc(100%-2rem)] flex-col gap-0 p-0 sm:max-w-6xl">
+      <DialogContent
+        className={cn(
+          "flex h-[90svh] max-w-[calc(100%-2rem)] flex-col gap-0 p-0 sm:max-w-6xl",
+          Boolean(aside) && "sm:max-w-7xl lg:flex-row"
+        )}
+      >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">
           {documents.length > 1
@@ -224,57 +231,23 @@ export function DocumentViewerDialog({
             documents={documents}
             index={index}
             onIndexChange={onIndexChange}
-            className="min-h-0 flex-1 rounded-none border-0 [&>div:first-child]:pe-12"
+            className={cn(
+              "min-h-0 min-w-0 flex-1 rounded-none border-0 [&>div:first-child]:pe-12",
+              // the close button sits over the details column once it is beside the file
+              Boolean(aside) && "lg:[&>div:first-child]:pe-2"
+            )}
           />
+        )}
+        {aside && (
+          <div
+            role="group"
+            aria-label="Details to check"
+            className="max-h-1/3 shrink-0 overflow-y-auto border-t p-4 lg:max-h-none lg:w-72 lg:border-s lg:border-t-0 lg:pt-12"
+          >
+            {aside}
+          </div>
         )}
       </DialogContent>
     </Dialog>
-  )
-}
-
-interface DocumentListProps {
-  documents: ViewerDocument[]
-  className?: string
-}
-
-export function DocumentList({ documents, className }: DocumentListProps) {
-  const [viewing, setViewing] = useState<number | null>(null)
-
-  return (
-    <>
-      <div className={cn("grid gap-2", className)}>
-        {documents.map((doc, index) => (
-          <div
-            key={doc.label}
-            className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2"
-          >
-            <span className="flex items-center gap-2 text-sm">
-              <FileText className="size-4 text-muted-foreground" />
-              {doc.label}
-            </span>
-            {safeUrl(doc.url) ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setViewing(index)
-                }}
-              >
-                View
-              </Button>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {doc.url ? "Invalid link" : "Not uploaded"}
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-      <DocumentViewerDialog
-        documents={documents}
-        index={viewing}
-        onIndexChange={setViewing}
-      />
-    </>
   )
 }

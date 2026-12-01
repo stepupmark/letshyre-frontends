@@ -36,9 +36,12 @@ export const companyKycSchema = z.object({
 
 export type CompanyKyc = z.infer<typeof companyKycSchema>
 
+const INCORPORATION = "Certificate of incorporation"
+const GST = "GST certificate"
+
 const DOCUMENT_TYPES: Partial<Record<string, string>> = {
-  gst: "GST certificate",
-  incorporation: "Certificate of incorporation",
+  gst: GST,
+  incorporation: INCORPORATION,
   udyam: "Udyam registration number",
 }
 
@@ -51,10 +54,10 @@ export const kycDocumentType = (kyc: CompanyKyc) =>
 /** The files that count as proof: the chosen one, listed even when it is missing. */
 export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
   const incorporation = {
-    label: "Certificate of incorporation",
+    label: INCORPORATION,
     url: kyc.registration_certificate,
   }
-  const gst = { label: "GST certificate", url: kyc.gst_certificate }
+  const gst = { label: GST, url: kyc.gst_certificate }
 
   switch (kyc.kyc_document_type) {
     case "gst":
@@ -73,17 +76,20 @@ export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
   }
 }
 
+/** `proves` names the document a number is checked against, where there is one. */
 export const registrationNumbers = (kyc: CompanyKyc) =>
   [
-    { label: "Udyam number", name: "Udyam number", value: kyc.udyam_number },
+    { label: "Udyam number", value: kyc.udyam_number },
     {
       label: "Registration number",
-      name: "registration number",
       value: kyc.company_registration_number,
+      proves: INCORPORATION,
     },
-    { label: "GST number", name: "GST number", value: kyc.gst_number },
-    { label: "PAN", name: "PAN", value: kyc.pan_number },
+    { label: "GST number", value: kyc.gst_number, proves: GST },
+    { label: "PAN", value: kyc.pan_number },
   ].filter((number) => number.value)
+
+export type RegistrationNumber = ReturnType<typeof registrationNumbers>[number]
 
 export function hasKycProof(kyc: CompanyKyc) {
   const uploaded = kycDocuments(kyc).some((doc) => safeUrl(doc.url))
