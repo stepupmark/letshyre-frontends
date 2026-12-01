@@ -10,7 +10,6 @@ interface DetailPageProps {
   back?: { to: string; label: string }
   title?: ReactNode
   media?: ReactNode
-  /** One line under the title: status, dates, counts. */
   meta?: ReactNode
   actions?: ReactNode
   /** The query behind the page; children render once it has data. */

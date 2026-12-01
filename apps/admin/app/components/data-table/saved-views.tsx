@@ -29,7 +29,6 @@ interface SavedView {
   search: string
 }
 
-// the page number isn't part of a view
 function viewSearch(search: string) {
   const params = new URLSearchParams(search)
   params.delete("page")

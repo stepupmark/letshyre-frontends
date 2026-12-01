@@ -9,7 +9,6 @@ const FALLBACK_MESSAGE = "Something went wrong. Please try again."
 const NETWORK_MESSAGE =
   "Can't reach the server. Check your connection and try again."
 
-/** Copy for an error: the server's own message where it sent one. */
 export function getErrorMessage(
   error: unknown,
   fallback = FALLBACK_MESSAGE

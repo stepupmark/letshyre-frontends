@@ -121,7 +121,6 @@ export function formatNumber(value: number | string | null | undefined) {
     : numberFormat.format(n)
 }
 
-/** Keeps the last few characters visible, e.g. "••••••••1234". */
 export function maskId(value: string | null | undefined, visible = 4) {
   const clean = value?.replace(/\s+/g, "") ?? ""
   if (!clean) return "—"
@@ -139,7 +138,6 @@ export function initials(name: string | null | undefined, fallback = "?") {
     : fallback
 }
 
-/** ISO string to the local "YYYY-MM-DDTHH:mm" value a datetime-local input expects. */
 export function toDateTimeLocal(value: string | null | undefined) {
   const date = toDate(value)
   if (!date) return ""

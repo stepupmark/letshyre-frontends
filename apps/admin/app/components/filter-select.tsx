@@ -18,7 +18,6 @@ interface FilterSelectProps<T extends string> {
   className?: string
 }
 
-/** A select whose first option clears the filter. */
 export function FilterSelect<T extends string>({
   label,
   allLabel,

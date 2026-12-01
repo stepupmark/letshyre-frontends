@@ -4,7 +4,6 @@ import { TableCell, TableHead } from "@workspace/ui/components/table"
 
 interface Placement {
   meta?: { align?: "end"; priority?: "low" }
-  /** The first column stays put while the rest scroll. */
   index: number
 }
 

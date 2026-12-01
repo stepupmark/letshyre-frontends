@@ -4,7 +4,6 @@ import { Button } from "@workspace/ui/components/button"
 
 import { maskId } from "@/lib/format"
 
-/** Masked by default; the admin reveals it on purpose. */
 export function SensitiveValue({
   value,
   label,
