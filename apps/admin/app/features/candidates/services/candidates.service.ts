@@ -21,9 +21,7 @@ export const candidatesService = {
   async profile(id: string, signal?: AbortSignal) {
     const data = await api.get(
       apiPath`user/v1/admin/candidate_profile/${id}/`,
-      {
-        signal,
-      }
+      { signal }
     )
     return parseWith(candidateProfileResponseSchema, data).data
   },

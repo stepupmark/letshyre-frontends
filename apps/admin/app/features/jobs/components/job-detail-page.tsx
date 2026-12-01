@@ -2,13 +2,13 @@ import { useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { safeUrl } from "@workspace/api"
 import { FileText } from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 
 import { ExternalLink } from "@/components/external-link"
 import { DetailList } from "@/components/detail-list"
 import { DetailPage } from "@/components/detail-page"
 import { SectionCard } from "@/components/section-card"
+import { TagList } from "@/components/tag-list"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { formatDate } from "@/lib/format"
 
@@ -24,18 +24,6 @@ function between(
   if (min == null && max == null) return null
   if (min != null && max != null) return `${min}–${max} ${unit}`
   return `${min ?? max} ${unit}`
-}
-
-function Tags({ items }: { items: string[] }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((item, index) => (
-        <Badge key={index} variant="secondary">
-          {item}
-        </Badge>
-      ))}
-    </div>
-  )
 }
 
 function Details({ job }: { job: JobDetail }) {
@@ -135,12 +123,12 @@ function Details({ job }: { job: JobDetail }) {
         </SectionCard>
         {job.skills_required.length > 0 && (
           <SectionCard title="Skills">
-            <Tags items={job.skills_required} />
+            <TagList items={job.skills_required} />
           </SectionCard>
         )}
         {job.keywords.length > 0 && (
           <SectionCard title="Keywords">
-            <Tags items={job.keywords} />
+            <TagList items={job.keywords} />
           </SectionCard>
         )}
       </div>

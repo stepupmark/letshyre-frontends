@@ -1,10 +1,6 @@
-import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { Users } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
-import { Progress } from "@workspace/ui/components/progress"
 
-import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { FilterBar, FilterField } from "@/components/filter-bar"
 import { FilterSelect } from "@/components/filter-select"
@@ -12,7 +8,6 @@ import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
 import { KpiStrip } from "@/components/kpi-strip"
-import { RelativeTime } from "@/components/relative-time"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { formatNumber } from "@/lib/format"
@@ -20,87 +15,9 @@ import { useSearchState } from "@/lib/search-params"
 
 import { candidatesService } from "../services/candidates.service"
 import { candidatesQueries } from "../queries/candidates.queries"
-import {
-  GENDERS,
-  INDUSTRIES,
-  type Candidate,
-} from "../schemas/candidates.schema"
+import { GENDERS, INDUSTRIES } from "../schemas/candidates.schema"
 import { readCandidatesParams, toCandidateFilters } from "../search-params"
-
-const columns: DataTableColumn<Candidate>[] = [
-  {
-    id: "candidate",
-    meta: {
-      csv: (row) => ({
-        Name: row.name,
-        Email: row.email,
-        Phone: row.phone_number,
-      }),
-    },
-    header: "Candidate",
-    cell: ({ row }) => (
-      <div className="flex flex-col">
-        <span className="font-medium">{row.original.name || "Unnamed"}</span>
-        <span className="text-xs text-muted-foreground">
-          {[row.original.email, row.original.phone_number]
-            .filter(Boolean)
-            .join(" · ")}
-        </span>
-      </div>
-    ),
-  },
-  {
-    id: "industry",
-    meta: {
-      priority: "low",
-      csv: (row) => ({ Industry: row.preferred_industry }),
-    },
-    header: "Industry",
-    cell: ({ row }) => row.original.preferred_industry || "—",
-  },
-  {
-    id: "location",
-    meta: { priority: "low", csv: (row) => ({ Location: row.location }) },
-    header: "Location",
-    cell: ({ row }) => row.original.location || "—",
-  },
-  {
-    id: "profile",
-    meta: { csv: (row) => ({ "Profile %": row.profile_completion_score }) },
-    header: "Profile",
-    cell: ({ row }) => (
-      <div className="flex w-28 items-center gap-2">
-        <Progress
-          value={row.original.profile_completion_score}
-          aria-label={`Profile ${row.original.profile_completion_score}% complete`}
-        />
-        <span className="text-xs text-muted-foreground tabular-nums">
-          {row.original.profile_completion_score}%
-        </span>
-      </div>
-    ),
-  },
-  {
-    id: "joined",
-    meta: { csv: (row) => ({ Joined: row.created_at }) },
-    header: "Joined",
-    cell: ({ row }) => <RelativeTime value={row.original.created_at} />,
-  },
-  {
-    id: "actions",
-    header: () => <span className="sr-only">Profile</span>,
-    cell: ({ row }) => (
-      <Button
-        variant="outline"
-        size="sm"
-        nativeButton={false}
-        render={<Link to={`/dashboard/candidates/${row.original.id}`} />}
-      >
-        View
-      </Button>
-    ),
-  },
-]
+import { columns } from "./candidate-columns"
 
 function Summary() {
   const summary = useQuery(candidatesQueries.summary())
