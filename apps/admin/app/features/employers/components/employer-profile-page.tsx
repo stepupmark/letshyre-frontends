@@ -16,7 +16,7 @@ import { DetailPage } from "@/components/detail-page"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { CompanyCard, RegistrationCard } from "@/components/company-kyc-details"
 import { DocumentList } from "@/components/document-viewer"
-import { KycStatusBadge } from "@/components/kyc-status-badge"
+import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 import { Copyable } from "@/components/copyable"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { kycDocuments, type CompanyKyc } from "@/lib/company-kyc"
@@ -71,6 +71,13 @@ export function EmployerProfilePage() {
       query={employer}
       ready={Boolean(data)}
       title={kyc?.company_name || data?.user_name || "Employer"}
+      media={
+        <CompanyAvatar
+          name={kyc?.company_name ?? data?.user_name}
+          logo={kyc?.company_logo}
+          className="size-16"
+        />
+      }
       meta={
         <>
           <KycStatusBadge status={kyc?.kyc_status} />
