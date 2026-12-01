@@ -12,7 +12,6 @@ import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
 import { KpiStrip } from "@/components/kpi-strip"
-import { StatusBadge } from "@/components/status-badge"
 import { RelativeTime } from "@/components/relative-time"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
@@ -82,18 +81,6 @@ const columns: DataTableColumn<Candidate>[] = [
     ),
   },
   {
-    id: "kyc",
-    meta: {
-      csv: (row) => ({ KYC: row.is_verified ? "Verified" : "Unverified" }),
-    },
-    header: "KYC",
-    cell: ({ row }) => (
-      <StatusBadge tone={row.original.is_verified ? "success" : "neutral"}>
-        {row.original.is_verified ? "Verified" : "Unverified"}
-      </StatusBadge>
-    ),
-  },
-  {
     id: "joined",
     meta: { csv: (row) => ({ Joined: row.created_at }) },
     header: "Joined",
@@ -141,11 +128,6 @@ function Summary() {
           value: formatNumber(data?.in_completed_profiles),
           href: "?profile=incomplete",
         },
-        {
-          label: "KYC verified",
-          value: formatNumber(data?.verified_candidates),
-          href: "?kyc=verified",
-        },
       ]}
     />
   )
@@ -156,12 +138,9 @@ export function CandidatesPage() {
   const q = useDebouncedValue(params.q)
   const filters = toCandidateFilters({ ...params, q })
   const candidates = useQuery(candidatesQueries.list(filters))
-  const activeCount = [
-    params.gender,
-    params.industry,
-    params.kyc,
-    params.profile,
-  ].filter(Boolean).length
+  const activeCount = [params.gender, params.industry, params.profile].filter(
+    Boolean
+  ).length
   const hasFilters = Boolean(params.q) || activeCount > 0
 
   return (
@@ -215,21 +194,6 @@ export function CandidatesPage() {
                 options={INDUSTRIES}
                 onChange={(industry) => {
                   setParams({ industry, page: null })
-                }}
-                className="w-full"
-              />
-            </FilterField>
-            <FilterField label="KYC">
-              <FilterSelect
-                label="KYC"
-                allLabel="Any KYC"
-                value={params.kyc}
-                options={[
-                  { value: "verified", label: "Verified" },
-                  { value: "unverified", label: "Unverified" },
-                ]}
-                onChange={(kyc) => {
-                  setParams({ kyc, page: null })
                 }}
                 className="w-full"
               />

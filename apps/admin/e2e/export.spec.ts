@@ -5,7 +5,6 @@ const CANDIDATE = {
   name: "Asha Rao",
   email: "asha@example.com",
   phone_number: "+91 90000 00000",
-  is_verified: true,
   is_profile_complete: true,
   profile_completion_score: 90,
   location: "Pune",
@@ -36,7 +35,6 @@ test("exporting candidates asks first and says how many rows hold contact detail
         today_registrations: 0,
         completed_profiles: 1,
         in_completed_profiles: 0,
-        verified_candidates: 1,
       },
     },
   })

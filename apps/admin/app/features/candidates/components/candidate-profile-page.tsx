@@ -20,7 +20,6 @@ import { formatCurrency, formatDate, initials } from "@/lib/format"
 
 import { candidatesQueries } from "../queries/candidates.queries"
 import type { CandidateProfile } from "../schemas/candidates.schema"
-import { CandidateDecision } from "./candidate-decision"
 import { Empty, Timeline } from "./profile-sections"
 
 function range(start: unknown, end: unknown) {
@@ -234,7 +233,6 @@ export function CandidateProfilePage() {
       meta={[data?.role, `${data?.profile_completion_score}% complete`]
         .filter(Boolean)
         .join(" · ")}
-      actions={data && <CandidateDecision profile={data} />}
     >
       {data && <Profile profile={data} />}
     </DetailPage>

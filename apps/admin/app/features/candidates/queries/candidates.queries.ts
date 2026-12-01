@@ -3,7 +3,7 @@ import { keepPreviousData, queryOptions } from "@tanstack/react-query"
 import type { CandidateFilters } from "../schemas/candidates.schema"
 import { candidatesService } from "../services/candidates.service"
 
-export const candidatesKeys = {
+const candidatesKeys = {
   all: ["candidates"] as const,
   list: (filters: CandidateFilters) =>
     [...candidatesKeys.all, "list", filters] as const,
@@ -22,9 +22,6 @@ export const candidatesQueries = {
     queryOptions({
       queryKey: candidatesKeys.profile(id),
       queryFn: ({ signal }) => candidatesService.profile(id, signal),
-      // older profiles don't return the approval flags, so a refetch would drop
-      // the ones merged in after a decision
-      staleTime: 10 * 60_000,
     }),
   summary: () =>
     queryOptions({

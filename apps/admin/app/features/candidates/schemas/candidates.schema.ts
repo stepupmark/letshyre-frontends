@@ -21,7 +21,6 @@ const candidateSchema = z.object({
   name: text,
   email: text,
   phone_number: text,
-  is_verified: z.boolean().nullish(),
   is_profile_complete: z.boolean().nullish(),
   profile_completion_score: count,
   location: text,
@@ -87,10 +86,7 @@ const candidateProfileSchema = z.object({
   experience_letter: text,
   present_offer: text,
   cover_letter: text,
-  is_verified: z.boolean().nullish(),
   profile_completion_score: count,
-  is_approved: z.boolean().nullish(),
-  is_rejected: z.boolean().nullish(),
   created_at: text,
   updated_at: text,
 })
@@ -100,7 +96,6 @@ const candidateSummarySchema = z.object({
   today_registrations: num,
   completed_profiles: num,
   in_completed_profiles: num,
-  verified_candidates: num,
 })
 
 export const candidatesResponseSchema = envelope(paginated(candidateSchema))
@@ -114,7 +109,5 @@ export interface CandidateFilters {
   search?: string
   gender?: string
   preferred_industry?: string
-  is_verified?: boolean
   is_profile_complete?: boolean
 }
-export type CandidateDecision = "approve" | "reject"
