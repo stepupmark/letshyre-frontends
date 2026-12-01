@@ -13,8 +13,7 @@ import { formatDate } from "@/lib/format"
 
 import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
-import { ApprovalBadge, JobStatusBadge } from "./job-badges"
-import { JobReview } from "./job-review"
+import { JobStatusBadge } from "./job-badges"
 
 function between(
   min: number | null | undefined,
@@ -168,16 +167,12 @@ export function JobDetailPage() {
       meta={
         data && (
           <>
-            <ApprovalBadge status={data.approval} />
             <JobStatusBadge status={data.status} />
             <span>
               Posted {formatDate(data.job_posted_date || data.created_at)}
             </span>
           </>
         )
-      }
-      actions={
-        data && <JobReview jobIds={[data.id]} approval={data.approval} />
       }
     >
       {data && <Details job={data} />}

@@ -1,40 +1,13 @@
 import { Link } from "react-router"
-import { Checkbox } from "@workspace/ui/components/checkbox"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { RelativeTime } from "@/components/relative-time"
 import { formatNumber } from "@/lib/format"
 
 import type { Job } from "../schemas/jobs.schema"
-import { ApprovalBadge, JobStatusBadge } from "./job-badges"
-import { JobReview } from "./job-review"
+import { JobStatusBadge } from "./job-badges"
 
 export const columns: DataTableColumn<Job>[] = [
-  {
-    id: "select",
-    meta: { width: 40 },
-    header: ({ table }) => (
-      <Checkbox
-        aria-label="Select all on this page"
-        checked={table.getIsAllPageRowsSelected()}
-        indeterminate={
-          !table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()
-        }
-        onCheckedChange={(checked) => {
-          table.toggleAllPageRowsSelected(checked)
-        }}
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        aria-label={`Select ${row.original.title ?? "job"}`}
-        checked={row.getIsSelected()}
-        onCheckedChange={(checked) => {
-          row.toggleSelected(checked)
-        }}
-      />
-    ),
-  },
   {
     id: "job",
     meta: {
@@ -98,26 +71,9 @@ export const columns: DataTableColumn<Job>[] = [
     cell: ({ row }) => <JobStatusBadge status={row.original.status} />,
   },
   {
-    id: "approval",
-    meta: { csv: (row) => ({ Review: row.approval }) },
-    header: "Review",
-    cell: ({ row }) => <ApprovalBadge status={row.original.approval} />,
-  },
-  {
     id: "posted",
     meta: { priority: "low", csv: (row) => ({ Posted: row.created_at }) },
     header: "Posted",
     cell: ({ row }) => <RelativeTime value={row.original.created_at} />,
-  },
-  {
-    id: "actions",
-    header: () => <span className="sr-only">Actions</span>,
-    cell: ({ row }) => (
-      <JobReview
-        jobIds={[row.original.id]}
-        approval={row.original.approval}
-        size="sm"
-      />
-    ),
   },
 ]

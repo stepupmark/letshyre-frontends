@@ -149,8 +149,6 @@ const JOB = {
   industry_type: "Logistics & Supply Chain",
   created_at: "2026-11-26T11:00:00Z",
   status: "Open",
-  is_approved: false,
-  is_rejected: false,
 }
 
 const JOBS = [
@@ -164,7 +162,6 @@ const JOBS = [
     applications_count: 112,
     industry_type: "Healthcare",
     created_at: "2026-11-20T09:00:00Z",
-    is_approved: true,
   },
   {
     ...JOB,
@@ -174,13 +171,11 @@ const JOBS = [
     employment_type: "contract",
     created_at: "2026-11-10T09:00:00Z",
     status: "Paused",
-    is_rejected: true,
   },
 ]
 
 const JOB_DETAIL = {
   id: 21,
-  employer: 3,
   title: JOB.title,
   description:
     "Run day-to-day operations for our Bhosari warehouse: inbound, storage and dispatch for 40 clients.",
@@ -210,7 +205,6 @@ const JOB_DETAIL = {
   keywords: ["warehouse", "operations"],
   application_deadline: "2026-12-31",
   deadline: null,
-  job_status: "Pending",
   status: "Open",
   job_posted_date: "2026-11-26",
   created_at: JOB.created_at,
@@ -498,9 +492,6 @@ export const MOCKS: Handlers = {
     data: {
       total_post_jobs: 640,
       today_job_posts: 6,
-      approved_jobs: 571,
-      rejected_jobs: 45,
-      pending_approvals: 24,
     },
   },
   "GET /user/v1/admin/job-detail/21": { success: true, data: JOB_DETAIL },

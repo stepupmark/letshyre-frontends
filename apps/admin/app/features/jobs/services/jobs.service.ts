@@ -6,7 +6,6 @@ import {
   jobDetailResponseSchema,
   jobsResponseSchema,
   jobsSummaryResponseSchema,
-  type JobsAction,
   type JobsFilters,
 } from "../schemas/jobs.schema"
 
@@ -31,9 +30,5 @@ export const jobsService = {
       signal,
     })
     return parseWith(jobsSummaryResponseSchema, data).data
-  },
-
-  async act(payload: JobsAction) {
-    await api.post("user/v1/admin/bulk_approvals/job/", payload)
   },
 }
