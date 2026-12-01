@@ -9,6 +9,8 @@ import {
   BreadcrumbSeparator,
 } from "@workspace/ui/components/breadcrumb"
 
+import { useListSearch } from "@/hooks/use-list-search"
+
 interface RouteHandle {
   breadcrumb?: string
   /** For flat detail routes whose list page isn't a parent match. */
@@ -21,6 +23,7 @@ interface Crumb {
 }
 
 export function Breadcrumbs() {
+  const listSearch = useListSearch()
   const crumbs = useMatches().flatMap((match): Crumb[] => {
     const handle = match.handle as RouteHandle | undefined
     if (!handle?.breadcrumb) return []
@@ -42,7 +45,17 @@ export function Breadcrumbs() {
               }
             >
               {index < crumbs.length - 1 ? (
-                <BreadcrumbLink render={<Link to={crumb.path} />}>
+                <BreadcrumbLink
+                  render={
+                    <Link
+                      to={
+                        index === crumbs.length - 2
+                          ? `${crumb.path}${listSearch}`
+                          : crumb.path
+                      }
+                    />
+                  }
+                >
                   {crumb.label}
                 </BreadcrumbLink>
               ) : (

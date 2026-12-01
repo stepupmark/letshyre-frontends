@@ -1,4 +1,3 @@
-import { Link } from "react-router"
 import { Button } from "@workspace/ui/components/button"
 import { Progress } from "@workspace/ui/components/progress"
 
@@ -6,6 +5,7 @@ import type { DataTableColumn } from "@/components/data-table/features"
 import { RelativeTime } from "@/components/relative-time"
 
 import type { Candidate } from "../schemas/candidates.schema"
+import { ProfileLink } from "./profile-link"
 
 export const columns: DataTableColumn<Candidate>[] = [
   {
@@ -20,7 +20,12 @@ export const columns: DataTableColumn<Candidate>[] = [
     header: "Candidate",
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="font-medium">{row.original.name || "Unnamed"}</span>
+        <ProfileLink
+          id={row.original.id}
+          className="font-medium underline-offset-4 hover:underline"
+        >
+          {row.original.name || "Unnamed"}
+        </ProfileLink>
         <span className="text-xs text-muted-foreground">
           {[row.original.email, row.original.phone_number]
             .filter(Boolean)
@@ -75,7 +80,7 @@ export const columns: DataTableColumn<Candidate>[] = [
         variant="outline"
         size="sm"
         nativeButton={false}
-        render={<Link to={`/dashboard/candidates/${row.original.id}`} />}
+        render={<ProfileLink id={row.original.id} />}
       >
         View
       </Button>
