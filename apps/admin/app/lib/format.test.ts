@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { formatCurrency, maskId } from "./format"
+import { formatCurrency, formatLpa, maskId } from "./format"
 
 it("shows only the last characters of an identifier", () => {
   expect(maskId("1234 5678 9012")).toBe("••••••••9012")
@@ -17,4 +17,10 @@ it("formats rupees, other currencies and missing amounts", () => {
   expect(formatCurrency(10, "NOT-A-CODE")).toBe("NOT-A-CODE 10")
   for (const missing of [null, undefined, "", "abc"])
     expect(formatCurrency(missing)).toBe("—")
+})
+
+it("shows candidate pay in lakhs, not rupees", () => {
+  expect(formatLpa("8.60")).toBe("₹8.6 LPA")
+  expect(formatLpa(0)).toBe("₹0 LPA")
+  expect(formatLpa(null)).toBeNull()
 })

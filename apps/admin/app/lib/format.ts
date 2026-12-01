@@ -110,6 +110,17 @@ export function formatShortDate(value: string | null | undefined) {
   return date ? shortDateFormat.format(date) : "—"
 }
 
+const lakhFormat = new Intl.NumberFormat("en-IN", {
+  maximumFractionDigits: 2,
+})
+
+// candidate pay is stored in lakhs a year, not rupees
+export function formatLpa(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === "") return null
+  const lakhs = Number(value)
+  return Number.isNaN(lakhs) ? null : `₹${lakhFormat.format(lakhs)} LPA`
+}
+
 export function percentChange(current: number, previous: number) {
   return previous > 0 ? ((current - previous) / previous) * 100 : null
 }

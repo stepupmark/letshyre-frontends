@@ -2,7 +2,7 @@ import { Copyable } from "@/components/copyable"
 import { DetailList } from "@/components/detail-list"
 import { SectionCard } from "@/components/section-card"
 import { SensitiveValue } from "@/components/sensitive-value"
-import { formatCurrency, formatDate } from "@/lib/format"
+import { formatDate, formatLpa } from "@/lib/format"
 
 import type { CandidateProfile } from "../schemas/candidates.schema"
 
@@ -49,15 +49,8 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
               label: "Locations",
               value: profile.preferred_locations.join(", "),
             },
-            {
-              label: "Current CTC",
-              value: profile.current_ctc && formatCurrency(profile.current_ctc),
-            },
-            {
-              label: "Expected CTC",
-              value:
-                profile.expected_ctc && formatCurrency(profile.expected_ctc),
-            },
+            { label: "Current CTC", value: formatLpa(profile.current_ctc) },
+            { label: "Expected CTC", value: formatLpa(profile.expected_ctc) },
             { label: "Notice period", value: profile.notice_period },
             {
               label: "Last company",
