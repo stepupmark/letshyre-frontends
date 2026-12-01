@@ -410,6 +410,13 @@ export const MOCKS: Handlers = {
   },
   "GET /user/v1/admin/candidates/activity/day-wise/": dailyActivity,
 
+  "GET /user/v1/industries/list/": {
+    success: true,
+    data: [
+      { value: "Finance", label: "Finance" },
+      { value: "Healthcare", label: "Healthcare" },
+    ],
+  },
   "GET /user/v1/admin/candidates/": page(CANDIDATES, 2481),
   "GET /user/v1/admin/candidate/dashboard/cards/": {
     success: true,

@@ -5,17 +5,6 @@ import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 const yearOrNumber = z.union([z.string(), z.number()]).nullish()
 
 export const GENDERS = ["Male", "Female", "Other"] as const
-export const INDUSTRIES = [
-  "IT / Software Development",
-  "Finance",
-  "Healthcare",
-  "Education",
-  "Manufacturing",
-  "Marketing",
-  "Design & Creative",
-  "Logistics & Supply Chain",
-] as const
-
 const candidateSchema = z.object({
   id,
   name: text,
@@ -92,6 +81,16 @@ const candidateProfileSchema = z.object({
   created_at: text,
   updated_at: text,
 })
+
+const industry = z.object({ value: z.string(), label: z.string() })
+
+// the list has come back under several envelopes
+export const industriesSchema = z.preprocess((json) => {
+  const body = json as Record<string, unknown> | null
+  const data = body?.data as Record<string, unknown> | unknown[] | undefined
+  if (Array.isArray(data)) return data
+  return data?.results ?? body?.results ?? body?.industries ?? json
+}, z.array(industry))
 
 const candidateSummarySchema = z.object({
   total_candidates: num,

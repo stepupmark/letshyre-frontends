@@ -15,9 +15,10 @@ import { useSearchState } from "@/lib/search-params"
 
 import { candidatesService } from "../services/candidates.service"
 import { candidatesQueries } from "../queries/candidates.queries"
-import { GENDERS, INDUSTRIES } from "../schemas/candidates.schema"
+import { GENDERS } from "../schemas/candidates.schema"
 import { readCandidatesParams, toCandidateFilters } from "../search-params"
 import { columns } from "./candidate-columns"
+import { IndustryFilter } from "./industry-filter"
 
 function Summary() {
   const summary = useQuery(candidatesQueries.summary())
@@ -104,15 +105,11 @@ export function CandidatesPage() {
               />
             </FilterField>
             <FilterField label="Industry">
-              <FilterSelect
-                label="Industry"
-                allLabel="All industries"
+              <IndustryFilter
                 value={params.industry}
-                options={INDUSTRIES}
                 onChange={(industry) => {
                   setParams({ industry, page: null })
                 }}
-                className="w-full"
               />
             </FilterField>
             <FilterField label="Profile">

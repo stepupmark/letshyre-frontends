@@ -1,17 +1,13 @@
 import { compactParams, oneOf, pageOf, textOf } from "@/lib/search-params"
 
-import {
-  GENDERS,
-  INDUSTRIES,
-  type CandidateFilters,
-} from "./schemas/candidates.schema"
+import { GENDERS, type CandidateFilters } from "./schemas/candidates.schema"
 
 export function readCandidatesParams(params: URLSearchParams) {
   return {
     page: pageOf(params),
     q: textOf(params, "q"),
     gender: oneOf(params.get("gender"), GENDERS),
-    industry: oneOf(params.get("industry"), INDUSTRIES),
+    industry: textOf(params, "industry") || null,
     profile: oneOf(params.get("profile"), ["complete", "incomplete"]),
   }
 }

@@ -9,6 +9,7 @@ const candidatesKeys = {
     [...candidatesKeys.all, "list", filters] as const,
   profile: (id: string) => [...candidatesKeys.all, "profile", id] as const,
   summary: () => [...candidatesKeys.all, "summary"] as const,
+  industries: () => [...candidatesKeys.all, "industries"] as const,
 }
 
 export const candidatesQueries = {
@@ -22,6 +23,12 @@ export const candidatesQueries = {
     queryOptions({
       queryKey: candidatesKeys.profile(id),
       queryFn: ({ signal }) => candidatesService.profile(id, signal),
+    }),
+  industries: () =>
+    queryOptions({
+      queryKey: candidatesKeys.industries(),
+      queryFn: ({ signal }) => candidatesService.industries(signal),
+      staleTime: Infinity,
     }),
   summary: () =>
     queryOptions({

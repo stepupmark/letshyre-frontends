@@ -6,6 +6,7 @@ import {
   candidateProfileResponseSchema,
   candidateSummaryResponseSchema,
   candidatesResponseSchema,
+  industriesSchema,
   type CandidateFilters,
 } from "../schemas/candidates.schema"
 
@@ -24,6 +25,11 @@ export const candidatesService = {
       { signal }
     )
     return parseWith(candidateProfileResponseSchema, data).data
+  },
+
+  async industries(signal?: AbortSignal) {
+    const data = await api.get("user/v1/industries/list/", { signal })
+    return parseWith(industriesSchema, data)
   },
 
   async summary(signal?: AbortSignal) {
