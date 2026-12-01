@@ -1,5 +1,7 @@
+import { DocumentList } from "@/components/document-viewer"
 import { ExternalLink } from "@/components/external-link"
 import { SectionCard } from "@/components/section-card"
+import { TagList } from "@/components/tag-list"
 import { formatDate } from "@/lib/format"
 
 import type { CandidateProfile } from "../schemas/candidates.schema"
@@ -10,6 +12,14 @@ function range(start: unknown, end: unknown) {
 }
 
 export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
+  const documents = [
+    { label: "Resume", url: profile.resume_url },
+    { label: "Resignation letter", url: profile.resignation_letter },
+    { label: "Experience letter", url: profile.experience_letter },
+    { label: "Current offer letter", url: profile.present_offer },
+    { label: "Notice period proof", url: profile.notice_period_prof },
+  ]
+
   return (
     <>
       <SectionCard title="Experience">
@@ -88,6 +98,18 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
           <p className="text-sm whitespace-pre-line">{profile.cover_letter}</p>
         </SectionCard>
       )}
+
+      <SectionCard title="Skills">
+        {profile.skills.length ? (
+          <TagList items={profile.skills} />
+        ) : (
+          <Empty>No skills added.</Empty>
+        )}
+      </SectionCard>
+
+      <SectionCard title="Documents">
+        <DocumentList documents={documents} className="sm:grid-cols-2" />
+      </SectionCard>
     </>
   )
 }

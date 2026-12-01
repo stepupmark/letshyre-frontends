@@ -424,7 +424,7 @@ export const MOCKS: Handlers = {
     success: true,
     data: {
       ...CANDIDATE,
-      profile_photo: null,
+      profile_photo: document("id"),
       dob: "1996-04-12",
       address: "Kothrud, Pune",
       role: "Financial analyst",

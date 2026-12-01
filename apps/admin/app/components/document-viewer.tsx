@@ -161,12 +161,14 @@ export function DocumentViewer({
 }
 
 interface DocumentViewerDialogProps {
+  title?: string
   documents: ViewerDocument[]
   index: number | null
   onIndexChange: (index: number | null) => void
 }
 
 export function DocumentViewerDialog({
+  title = "Documents",
   documents,
   index,
   onIndexChange,
@@ -199,7 +201,7 @@ export function DocumentViewerDialog({
       }}
     >
       <DialogContent className="flex h-[90svh] max-w-[calc(100%-2rem)] flex-col gap-0 p-0 sm:max-w-6xl">
-        <DialogTitle className="sr-only">Documents</DialogTitle>
+        <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">
           Use the arrow keys to move between documents.
         </DialogDescription>

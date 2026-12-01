@@ -1,23 +1,12 @@
 import { Copyable } from "@/components/copyable"
 import { DetailList } from "@/components/detail-list"
-import { DocumentList } from "@/components/document-viewer"
 import { SectionCard } from "@/components/section-card"
 import { SensitiveValue } from "@/components/sensitive-value"
-import { TagList } from "@/components/tag-list"
 import { formatCurrency, formatDate } from "@/lib/format"
 
 import type { CandidateProfile } from "../schemas/candidates.schema"
-import { Empty } from "./profile-sections"
 
 export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
-  const documents = [
-    { label: "Resume", url: profile.resume_url },
-    { label: "Resignation letter", url: profile.resignation_letter },
-    { label: "Experience letter", url: profile.experience_letter },
-    { label: "Current offer letter", url: profile.present_offer },
-    { label: "Notice period proof", url: profile.notice_period_prof },
-  ]
-
   return (
     <>
       <SectionCard title="Personal">
@@ -25,6 +14,7 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
           items={[
             {
               label: "Email",
+              wide: true,
               value: <Copyable value={profile.email} label="Email" />,
             },
             {
@@ -39,7 +29,7 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
             },
             { label: "Gender", value: profile.gender },
             { label: "Location", value: profile.location },
-            { label: "Address", value: profile.address },
+            { label: "Address", value: profile.address, wide: true },
             {
               label: "Aadhaar",
               value: (
@@ -81,18 +71,6 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
             },
           ]}
         />
-      </SectionCard>
-
-      <SectionCard title="Skills">
-        {profile.skills.length ? (
-          <TagList items={profile.skills} />
-        ) : (
-          <Empty>No skills added.</Empty>
-        )}
-      </SectionCard>
-
-      <SectionCard title="Documents">
-        <DocumentList documents={documents} />
       </SectionCard>
     </>
   )
