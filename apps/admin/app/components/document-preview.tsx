@@ -8,6 +8,7 @@ const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3]
 function kindOf(url: string) {
   const path = new URL(url).pathname.toLowerCase()
   if (path.endsWith(".pdf")) return "pdf"
+  if (/\.docx?$/.test(path)) return "word"
   if (/\.(png|jpe?g|webp|gif|avif|bmp)$/.test(path)) return "image"
   return "unknown"
 }
@@ -22,14 +23,15 @@ export function Preview({ url, label }: { url: string; label: string }) {
   if (kind === "pdf")
     return (
       <iframe
-        src={url}
+        // hides the browser viewer's thumbnails and fits the page to the width
+        src={`${url}#navpanes=0&view=FitH`}
         title={label}
         className="size-full bg-muted"
         referrerPolicy="no-referrer"
       />
     )
 
-  if (failed)
+  if (failed || kind === "word")
     return (
       <div className="flex size-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
         <FileX className="size-8" />
