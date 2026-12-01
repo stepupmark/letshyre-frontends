@@ -70,7 +70,7 @@ export function KpiStrip({
               kpi.label
             )}
           </dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">
+          <dd className="mt-1 text-2xl font-semibold text-brand-text tabular-nums">
             {loading ? <Skeleton className="h-8 w-20" /> : kpi.value}
           </dd>
           {kpi.hint && !loading && (

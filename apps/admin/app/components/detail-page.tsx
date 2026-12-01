@@ -34,7 +34,7 @@ export function DetailPage({
     <Button
       variant="ghost"
       size="sm"
-      className="-ms-2 mb-4"
+      className="-ms-2 mb-4 text-brand-text hover:text-brand-text"
       nativeButton={false}
       render={<Link to={`${back.to}${listSearch}`} />}
     >

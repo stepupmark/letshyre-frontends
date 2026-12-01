@@ -46,6 +46,7 @@ export function Breadcrumbs() {
             >
               {index < crumbs.length - 1 ? (
                 <BreadcrumbLink
+                  className="text-brand-text underline-offset-4 hover:text-brand-text hover:underline"
                   render={
                     <Link
                       to={

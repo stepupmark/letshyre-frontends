@@ -72,7 +72,7 @@ export function InterviewSection() {
           <CardContent className="space-y-6">
             {ratio ? (
               <>
-                <p className="text-4xl font-semibold tabular-nums">
+                <p className="text-4xl font-semibold text-brand-text tabular-nums">
                   {ratio.pass_percentage}%
                 </p>
                 <Progress

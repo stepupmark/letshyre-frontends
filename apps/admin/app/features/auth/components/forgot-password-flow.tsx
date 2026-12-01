@@ -55,7 +55,7 @@ export function ForgotPasswordFlow() {
       <div className="mb-10 flex items-center justify-between text-sm">
         <Link
           to={SIGN_IN}
-          className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-brand-text underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" />
           Back to sign in

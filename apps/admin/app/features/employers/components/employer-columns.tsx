@@ -18,7 +18,7 @@ export const columns: DataTableColumn<EmployerRow>[] = [
     cell: ({ row }) => (
       <ListLink
         to={profilePath(row.original.id)}
-        className="font-medium underline-offset-4 hover:underline"
+        className="font-medium text-brand-text underline-offset-4 hover:underline"
       >
         {row.original.company_name || "No company yet"}
       </ListLink>

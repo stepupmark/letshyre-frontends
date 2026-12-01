@@ -42,7 +42,7 @@ function JobCount({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col-reverse">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-2xl font-semibold tabular-nums">
+      <dd className="text-2xl font-semibold text-brand-text tabular-nums">
         {formatNumber(value)}
       </dd>
     </div>

@@ -22,7 +22,7 @@ export const columns: DataTableColumn<Job>[] = [
       <div className="flex flex-col">
         <Link
           to={`/dashboard/jobs/${row.original.id}`}
-          className="font-medium underline-offset-4 hover:underline"
+          className="font-medium text-brand-text underline-offset-4 hover:underline"
         >
           {row.original.title || "Untitled job"}
         </Link>

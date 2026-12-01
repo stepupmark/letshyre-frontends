@@ -21,7 +21,7 @@ export const columns: DataTableColumn<Candidate>[] = [
       <div className="flex flex-col">
         <ListLink
           to={`/dashboard/candidates/${row.original.id}`}
-          className="font-medium underline-offset-4 hover:underline"
+          className="font-medium text-brand-text underline-offset-4 hover:underline"
         >
           {row.original.name || "Unnamed"}
         </ListLink>
