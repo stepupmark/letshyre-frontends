@@ -44,7 +44,6 @@ const jobDetailSchema = z.object({
   application_deadline: text,
   deadline: text,
   status: text,
-  job_posted_date: text,
   created_at: text,
 })
 

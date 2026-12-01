@@ -167,9 +167,7 @@ export function JobDetailPage() {
         data && (
           <>
             <JobStatusBadge status={data.status} />
-            <span>
-              Posted {formatDate(data.job_posted_date || data.created_at)}
-            </span>
+            <span>Posted {formatDate(data.created_at)}</span>
           </>
         )
       }
