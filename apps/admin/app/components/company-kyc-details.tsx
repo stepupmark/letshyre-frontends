@@ -22,7 +22,14 @@ import {
   type RegistrationNumber,
 } from "@/lib/company-kyc"
 
-function WebLink({ href }: { href: string | null | undefined }) {
+function WebLink({
+  href,
+  text,
+}: {
+  href: string | null | undefined
+  /** Shown instead of the address, where the address says little. */
+  text?: string
+}) {
   return (
     <ExternalLink
       href={href}
@@ -33,9 +40,10 @@ function WebLink({ href }: { href: string | null | undefined }) {
         ) : null
       }
     >
-      {safeUrl(href, { bareDomains: true })
-        ?.replace(/^https?:\/\//, "")
-        .replace(/\/$/, "")}
+      {text ??
+        safeUrl(href, { bareDomains: true })
+          ?.replace(/^https?:\/\//, "")
+          .replace(/\/$/, "")}
     </ExternalLink>
   )
 }
@@ -70,7 +78,7 @@ export function CompanyCard({
               label: "LinkedIn",
               value: (
                 <>
-                  <WebLink href={kyc.linkedin_url} />
+                  <WebLink href={kyc.linkedin_url} text="View LinkedIn page" />
                   {isLinkedInAdminLink(kyc.linkedin_url) && (
                     <span className="mt-1 flex items-center gap-1 text-xs text-warning">
                       <TriangleAlert className="size-3.5 shrink-0" />
