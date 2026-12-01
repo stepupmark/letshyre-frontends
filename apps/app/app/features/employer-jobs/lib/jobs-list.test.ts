@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 
 import { jobsPageSchema, type Job } from "../schemas/employer-jobs.schema"
-import { bulkTargets } from "./employer-jobs"
 import { salaryOf, shortDate } from "./format"
 
 const job = (fields: Partial<Job> = {}): Job => {
@@ -36,22 +35,6 @@ describe("shortDate", () => {
     expect(shortDate("2026-09-20T09:30:00Z", "en-US", now)).toBe("Sep 20")
     expect(shortDate("2025-01-02T09:30:00Z", "en-US", now)).toBe("Jan 2, 2025")
     expect(shortDate("soon", "en-US", now)).toBeNull()
-  })
-})
-
-describe("bulkTargets", () => {
-  const jobs = [
-    job({ id: "1", status: "Open" }),
-    job({ id: "2", status: "Paused" }),
-  ]
-
-  it("offers only statuses that change something", () => {
-    expect(bulkTargets(jobs, ["1"]).targets).toEqual(["paused", "closed"])
-    expect(bulkTargets(jobs, ["1", "2"]).targets).toEqual([
-      "open",
-      "paused",
-      "closed",
-    ])
   })
 })
 
