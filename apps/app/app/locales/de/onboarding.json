@@ -42,6 +42,7 @@
     "linkedinRequired": "Geben Sie die LinkedIn-Seite Ihres Unternehmens ein",
     "linkedin": "Geben Sie eine gültige LinkedIn-Seitenadresse ein",
     "linkedinDomain": "Verwenden Sie die linkedin.com-Seite Ihres Unternehmens",
+    "linkedinAdmin": "Geben Sie die öffentliche LinkedIn-Seite Ihres Unternehmens ein",
     "descriptionRequired": "Beschreiben Sie, was Ihr Unternehmen macht",
     "description": "Schreiben Sie mindestens 500 Zeichen",
     "descriptionMax": "Schreiben Sie höchstens 1000 Zeichen",

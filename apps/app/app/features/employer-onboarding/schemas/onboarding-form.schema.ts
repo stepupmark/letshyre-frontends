@@ -4,6 +4,7 @@ import { joinAddress as join } from "@/lib/address"
 import {
   formatUdyam,
   isLinkedIn,
+  isLinkedInAdmin,
   KYC_DOCUMENT_TYPES,
   PIN_CODE,
   UDYAM,
@@ -92,6 +93,7 @@ export const MESSAGES = [
   "linkedinRequired",
   "linkedin",
   "linkedinDomain",
+  "linkedinAdmin",
   "descriptionRequired",
   "description",
   "descriptionMax",
@@ -135,7 +137,10 @@ export const makeSchema = (m: Messages) => {
     official_email: filled(m.emailRequired).pipe(z.email(m.email)),
     company_industry: z.string().min(1, m.industry),
     linkedin_url: filled(m.linkedinRequired).pipe(
-      z.url(m.linkedin).refine(isLinkedIn, m.linkedinDomain)
+      z
+        .url(m.linkedin)
+        .refine(isLinkedIn, m.linkedinDomain)
+        .refine((value) => !isLinkedInAdmin(value), m.linkedinAdmin)
     ),
     company_description: filled(m.descriptionRequired)
       .min(500, m.description)

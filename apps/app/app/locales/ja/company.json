@@ -64,6 +64,7 @@
     "address": "住所をすべて入力してください。",
     "industry": "業界を選んでください。",
     "linkedin": "linkedin.com のリンクを入力するか、空欄のままにしてください。",
+    "linkedinAdmin": "会社の公開 LinkedIn ページを入力してください。",
     "description": "1000文字以内にしてください。"
   },
   "save": "変更を保存",

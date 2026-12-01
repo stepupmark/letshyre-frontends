@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest"
 
-import { formatUdyam, isLinkedIn, PIN_CODE, UDYAM } from "./company-ids"
+import {
+  formatUdyam,
+  isLinkedIn,
+  isLinkedInAdmin,
+  PIN_CODE,
+  UDYAM,
+} from "./company-ids"
 
 describe("company ids", () => {
   it("accepts well-formed PIN codes only", () => {
@@ -35,5 +41,13 @@ describe("company ids", () => {
     expect(isLinkedIn("https://in.linkedin.com/company/acme")).toBe(true)
     expect(isLinkedIn("https://linkedin.com.evil.io/company/acme")).toBe(false)
     expect(isLinkedIn("not a url")).toBe(false)
+  })
+
+  it("tells a page's admin address from its public one", () => {
+    const page = "https://www.linkedin.com/company/acme"
+    expect(isLinkedInAdmin(`${page}/admin/dashboard`)).toBe(true)
+    expect(isLinkedInAdmin(page)).toBe(false)
+    // a company may be called "admin"
+    expect(isLinkedInAdmin("https://linkedin.com/company/admin")).toBe(false)
   })
 })

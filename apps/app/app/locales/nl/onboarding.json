@@ -42,6 +42,7 @@
     "linkedinRequired": "Voer de LinkedIn-pagina van uw bedrijf in",
     "linkedin": "Voer een geldig adres van een LinkedIn-pagina in",
     "linkedinDomain": "Gebruik de linkedin.com-pagina van uw bedrijf",
+    "linkedinAdmin": "Voer de openbare LinkedIn-pagina van uw bedrijf in",
     "descriptionRequired": "Beschrijf wat uw bedrijf doet",
     "description": "Schrijf minimaal 500 tekens",
     "descriptionMax": "Schrijf maximaal 1000 tekens",

@@ -42,6 +42,7 @@
     "linkedinRequired": "Masukkan halaman LinkedIn perusahaan Anda",
     "linkedin": "Masukkan alamat halaman LinkedIn yang valid",
     "linkedinDomain": "Gunakan halaman linkedin.com perusahaan Anda",
+    "linkedinAdmin": "Masukkan halaman LinkedIn publik perusahaan Anda",
     "descriptionRequired": "Jelaskan apa yang dilakukan perusahaan Anda",
     "description": "Tulis minimal 500 karakter",
     "descriptionMax": "Tulis paling banyak 1000 karakter",

@@ -42,6 +42,7 @@
     "linkedinRequired": "أدخل صفحة شركتك على LinkedIn",
     "linkedin": "أدخل عنوان صفحة LinkedIn صالحًا",
     "linkedinDomain": "استخدم صفحة شركتك على linkedin.com",
+    "linkedinAdmin": "أدخل صفحة LinkedIn العامة لشركتك",
     "descriptionRequired": "صِف ما تقوم به شركتك",
     "description": "اكتب 500 حرف على الأقل",
     "descriptionMax": "اكتب 1000 حرف أو أقل",

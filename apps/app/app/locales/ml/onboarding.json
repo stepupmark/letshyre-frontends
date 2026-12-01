@@ -42,6 +42,7 @@
     "linkedinRequired": "നിങ്ങളുടെ കമ്പനിയുടെ LinkedIn പേജ് നൽകുക",
     "linkedin": "സാധുവായ LinkedIn പേജ് വിലാസം നൽകുക",
     "linkedinDomain": "നിങ്ങളുടെ കമ്പനിയുടെ linkedin.com പേജ് ഉപയോഗിക്കുക",
+    "linkedinAdmin": "നിങ്ങളുടെ കമ്പനിയുടെ പൊതു LinkedIn പേജ് നൽകുക",
     "descriptionRequired": "നിങ്ങളുടെ കമ്പനി എന്ത് ചെയ്യുന്നു എന്ന് വിവരിക്കുക",
     "description": "കുറഞ്ഞത് 500 അക്ഷരങ്ങൾ എഴുതുക",
     "descriptionMax": "1000 അല്ലെങ്കിൽ അതിൽ കുറവ് അക്ഷരങ്ങളിൽ എഴുതുക",

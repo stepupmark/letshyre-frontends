@@ -66,6 +66,7 @@
     "address": "Enter the full address.",
     "industry": "Choose an industry.",
     "linkedin": "Enter a linkedin.com link, or leave it empty.",
+    "linkedinAdmin": "Enter your company's public LinkedIn page.",
     "description": "Keep it to 1000 characters."
   },
   "save": "Save changes",

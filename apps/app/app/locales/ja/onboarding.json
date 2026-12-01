@@ -42,6 +42,7 @@
     "linkedinRequired": "会社の LinkedIn ページを入力してください",
     "linkedin": "有効な LinkedIn ページのアドレスを入力してください",
     "linkedinDomain": "会社の linkedin.com ページを使ってください",
+    "linkedinAdmin": "会社の公開 LinkedIn ページを入力してください",
     "descriptionRequired": "会社の事業内容を入力してください",
     "description": "500文字以上で入力してください",
     "descriptionMax": "1000文字以内で入力してください",

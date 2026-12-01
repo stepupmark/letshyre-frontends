@@ -66,6 +66,7 @@
     "address": "Vul het volledige adres in.",
     "industry": "Kies een sector.",
     "linkedin": "Vul een linkedin.com-link in, of laat het leeg.",
+    "linkedinAdmin": "Voer de openbare LinkedIn-pagina van uw bedrijf in.",
     "description": "Houd het bij 1000 tekens."
   },
   "save": "Wijzigingen opslaan",

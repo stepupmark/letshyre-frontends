@@ -68,6 +68,7 @@
     "address": "Saisissez l'adresse complète.",
     "industry": "Choisissez un secteur.",
     "linkedin": "Saisissez un lien linkedin.com, ou laissez vide.",
+    "linkedinAdmin": "Saisissez la page LinkedIn publique de votre entreprise.",
     "description": "Limitez-vous à 1000 caractères."
   },
   "save": "Enregistrer les modifications",
