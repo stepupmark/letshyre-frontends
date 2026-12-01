@@ -19,9 +19,13 @@ export function CandidatePhoto({
   const [viewing, setViewing] = useState<number | null>(null)
   const photo = safeUrl(url)
   const avatar = (
-    <Avatar className="size-28">
-      <AvatarImage src={photo ?? undefined} alt="" />
-      <AvatarFallback className="text-2xl text-foreground">
+    <Avatar className="size-28 rounded-lg after:rounded-lg">
+      <AvatarImage
+        src={photo ?? undefined}
+        alt=""
+        className="rounded-lg object-contain"
+      />
+      <AvatarFallback className="rounded-lg text-2xl text-foreground">
         {initials(name)}
       </AvatarFallback>
     </Avatar>
@@ -33,7 +37,7 @@ export function CandidatePhoto({
       <button
         type="button"
         aria-label="View photo"
-        className="cursor-zoom-in rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="cursor-zoom-in rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         onClick={() => {
           setViewing(0)
         }}

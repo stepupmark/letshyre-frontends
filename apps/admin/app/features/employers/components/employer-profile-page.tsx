@@ -75,7 +75,7 @@ export function EmployerProfilePage() {
         <CompanyAvatar
           name={kyc?.company_name ?? data?.user_name}
           logo={kyc?.company_logo}
-          className="size-16"
+          className="size-20"
         />
       }
       meta={
