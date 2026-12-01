@@ -1,5 +1,6 @@
 import { useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
+import { safeUrl } from "@workspace/api"
 import { FileText } from "lucide-react"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
@@ -56,7 +57,7 @@ function Details({ job }: { job: JobDetail }) {
               className="mt-4"
               render={
                 <ExternalLink
-                  href={job.jd_file_url}
+                  href={safeUrl(job.jd_file_url)}
                   fallback={
                     <span className="text-xs text-muted-foreground">
                       Invalid JD link

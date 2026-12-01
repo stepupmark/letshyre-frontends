@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
+import { safeUrl } from "@workspace/api"
 import { FileText, Unlock } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
@@ -91,7 +92,7 @@ const columns: DataTableColumn<UnlockedProfile>[] = [
         size="sm"
         render={
           <ExternalLink
-            href={row.original.candidate_resume}
+            href={safeUrl(row.original.candidate_resume)}
             fallback={
               <span className="text-xs text-muted-foreground">No resume</span>
             }
