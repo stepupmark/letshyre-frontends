@@ -1,4 +1,10 @@
-import { compactParams, oneOf, pageOf, textOf } from "@/lib/search-params"
+import {
+  compactParams,
+  dateOf,
+  oneOf,
+  pageOf,
+  textOf,
+} from "@/lib/search-params"
 
 import { JOB_STATUSES, type JobsFilters } from "./schemas/jobs.schema"
 
@@ -7,8 +13,8 @@ export function readJobsParams(params: URLSearchParams) {
     page: pageOf(params),
     q: textOf(params, "q"),
     status: oneOf(params.get("status"), JOB_STATUSES),
-    from: textOf(params, "from"),
-    to: textOf(params, "to"),
+    from: dateOf(params, "from"),
+    to: dateOf(params, "to"),
   }
 }
 

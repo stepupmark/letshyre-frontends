@@ -11,6 +11,16 @@ export const pageOf = (params: URLSearchParams) =>
 export const textOf = (params: URLSearchParams, key: string) =>
   params.get(key) ?? ""
 
+export function dateOf(params: URLSearchParams, key: string) {
+  const value = textOf(params, key)
+  const date = new Date(value)
+  // the round trip rejects days that don't exist, such as 31 February
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().startsWith(`${value}T`)
+    ? value
+    : ""
+}
+
 /** The value if it's one of `options`, so a hand-edited URL can't send junk to the API. */
 export function oneOf<T extends string>(
   value: string | null,
