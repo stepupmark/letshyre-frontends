@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { count, envelope, id, list, paginated, text } from "@/lib/schemas"
+import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 
 const yearOrNumber = z.union([z.string(), z.number()]).nullish()
 
@@ -96,11 +96,11 @@ const candidateProfileSchema = z.object({
 })
 
 const candidateSummarySchema = z.object({
-  total_candidates: count,
-  today_registrations: count,
-  completed_profiles: count,
-  in_completed_profiles: count,
-  verified_candidates: count,
+  total_candidates: num,
+  today_registrations: num,
+  completed_profiles: num,
+  in_completed_profiles: num,
+  verified_candidates: num,
 })
 
 export const candidatesResponseSchema = envelope(paginated(candidateSchema))

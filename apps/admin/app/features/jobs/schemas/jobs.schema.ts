@@ -49,8 +49,8 @@ const jobDetailSchema = z.object({
 })
 
 const jobsSummarySchema = z.object({
-  total_post_jobs: count,
-  today_job_posts: count,
+  total_post_jobs: num,
+  today_job_posts: num,
 })
 
 export const jobsResponseSchema = envelope(paginated(jobSchema))

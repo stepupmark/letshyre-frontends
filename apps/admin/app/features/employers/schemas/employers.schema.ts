@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 import { companyKycSchema } from "@/lib/company-kyc"
-import { count, envelope, id, paginated } from "@/lib/schemas"
+import { count, envelope, id, num, paginated } from "@/lib/schemas"
 
 const employerSchema = z.object({
   id,
@@ -14,12 +14,12 @@ const employerSchema = z.object({
 })
 
 const employerSummarySchema = z.object({
-  total_employees: count,
-  today_registerations: count,
-  completed_kycs: count,
-  in_completed_kycs: count,
-  pending_kycs: count,
-  verified_kycs: count,
+  total_employees: num,
+  today_registerations: num,
+  completed_kycs: num,
+  in_completed_kycs: num,
+  pending_kycs: num,
+  verified_kycs: num,
 })
 
 export const employersResponseSchema = envelope(paginated(employerSchema))

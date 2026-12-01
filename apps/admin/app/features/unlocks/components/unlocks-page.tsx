@@ -159,15 +159,18 @@ function Overview() {
           },
           {
             label: "Average AI score",
-            value: (
-              <>
-                {data?.engagement.avg_ai_score ?? 0}
-                <span className="text-sm font-normal text-muted-foreground">
-                  {" "}
-                  / 100
-                </span>
-              </>
-            ),
+            value:
+              data?.engagement.avg_ai_score == null ? (
+                "—"
+              ) : (
+                <>
+                  {data.engagement.avg_ai_score}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {" "}
+                    / 100
+                  </span>
+                </>
+              ),
           },
           {
             label: "Top employer",
