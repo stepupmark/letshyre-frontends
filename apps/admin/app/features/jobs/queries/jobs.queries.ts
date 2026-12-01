@@ -3,7 +3,7 @@ import { keepPreviousData, queryOptions } from "@tanstack/react-query"
 import type { JobsFilters } from "../schemas/jobs.schema"
 import { jobsService } from "../services/jobs.service"
 
-export const jobsKeys = {
+const jobsKeys = {
   all: ["jobs"] as const,
   list: (filters: JobsFilters) => [...jobsKeys.all, "list", filters] as const,
   detail: (id: string) => [...jobsKeys.all, "detail", id] as const,
