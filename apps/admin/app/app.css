@@ -31,6 +31,18 @@
   --muted-foreground: oklch(0.74 0.04 263);
 }
 
+/* a block that stays black and white, by resetting the tokens inside it */
+[data-plain-ink] {
+  --foreground: oklch(0.145 0 0);
+  --muted-foreground: var(--foreground);
+  --brand-text: var(--foreground);
+  color: var(--foreground);
+}
+
+.dark [data-plain-ink] {
+  --foreground: oklch(0.985 0 0);
+}
+
 /* base layer, so a colour utility on a title still wins */
 @layer base {
   :is(
