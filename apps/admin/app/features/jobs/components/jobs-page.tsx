@@ -21,13 +21,14 @@ import { columns } from "./job-columns"
 
 function Summary() {
   const summary = useQuery(jobsQueries.summary())
-  if (summary.isError) return null
   const data = summary.data
 
   return (
     <KpiStrip
       className="mb-6 max-w-2xl"
       loading={summary.isPending}
+      error={data ? null : summary.error}
+      onRetry={() => void summary.refetch()}
       items={[
         { label: "Job posts", value: formatNumber(data?.total_post_jobs) },
         { label: "Posted today", value: formatNumber(data?.today_job_posts) },

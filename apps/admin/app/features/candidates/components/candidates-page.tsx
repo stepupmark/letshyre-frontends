@@ -117,13 +117,14 @@ const columns: DataTableColumn<Candidate>[] = [
 
 function Summary() {
   const summary = useQuery(candidatesQueries.summary())
-  if (summary.isError) return null
   const data = summary.data
 
   return (
     <KpiStrip
       className="mb-6"
       loading={summary.isPending}
+      error={data ? null : summary.error}
+      onRetry={() => void summary.refetch()}
       items={[
         { label: "Candidates", value: formatNumber(data?.total_candidates) },
         {

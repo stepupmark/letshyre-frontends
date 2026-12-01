@@ -3,6 +3,7 @@ import { z } from "zod"
 import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 
 export const JOB_STATUSES = ["open", "paused", "closed"] as const
+
 const jobSchema = z.object({
   id,
   title: text,
