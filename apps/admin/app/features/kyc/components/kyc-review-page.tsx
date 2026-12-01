@@ -66,10 +66,12 @@ function KycReview({ id }: { id: string }) {
       meta={
         <>
           <KycStatusBadge status={status} />
-          <span>Submitted {formatDate(record?.created_at)}</span>
-          {status === "Pending" && record?.created_at && (
-            <span>· {formatRelative(record.created_at)}</span>
-          )}
+          <span>
+            Submitted {formatDate(record?.created_at)}
+            {status === "Pending" &&
+              record?.created_at &&
+              ` · ${formatRelative(record.created_at)}`}
+          </span>
         </>
       }
       actions={
