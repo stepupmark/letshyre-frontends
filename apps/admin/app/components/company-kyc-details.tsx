@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { safeUrl } from "@workspace/api"
 import {
   Card,
@@ -12,7 +13,11 @@ import { DetailList } from "@/components/detail-list"
 import { ExternalLink } from "@/components/external-link"
 import { SensitiveValue } from "@/components/sensitive-value"
 import { Copyable } from "@/components/copyable"
-import { kycDocumentType, type CompanyKyc } from "@/lib/company-kyc"
+import {
+  kycDocumentType,
+  registrationNumbers,
+  type CompanyKyc,
+} from "@/lib/company-kyc"
 
 function WebLink({ href }: { href: string | null | undefined }) {
   return (
@@ -75,6 +80,38 @@ export function CompanyCard({
   )
 }
 
+export function RegistrationList({
+  kyc,
+  stacked = false,
+  lead = [],
+}: {
+  kyc: CompanyKyc
+  stacked?: boolean
+  lead?: { label: string; value: ReactNode }[]
+}) {
+  const numbers = registrationNumbers(kyc).map(({ label, name, value }) => {
+    const hidden = <SensitiveValue label={name} value={value} />
+    return {
+      label,
+      // a Udyam number is the proof itself, checked by pasting it into the portal
+      value:
+        value === kyc.udyam_number ? (
+          <Copyable value={value} label={name}>
+            {hidden}
+          </Copyable>
+        ) : (
+          hidden
+        ),
+    }
+  })
+
+  return (
+    <DetailList
+      items={[...lead, ...numbers].map((item) => ({ ...item, wide: stacked }))}
+    />
+  )
+}
+
 export function RegistrationCard({
   kyc,
   stacked = false,
@@ -82,6 +119,8 @@ export function RegistrationCard({
   kyc: CompanyKyc
   stacked?: boolean
 }) {
+  const type = kycDocumentType(kyc)
+
   return (
     <Card>
       <CardHeader>
@@ -91,37 +130,16 @@ export function RegistrationCard({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <DetailList
-          items={registrationItems(kyc).map((item) => ({
-            ...item,
-            wide: stacked,
-          }))}
+        <RegistrationList
+          kyc={kyc}
+          stacked={stacked}
+          lead={
+            type || !registrationNumbers(kyc).length
+              ? [{ label: "Proof of business", value: type }]
+              : []
+          }
         />
       </CardContent>
     </Card>
   )
-}
-
-function registrationItems(kyc: CompanyKyc) {
-  const type = kycDocumentType(kyc)
-  const numbers = [
-    ["Udyam number", "Udyam number", kyc.udyam_number],
-    [
-      "Registration number",
-      "registration number",
-      kyc.company_registration_number,
-    ],
-    ["GST number", "GST number", kyc.gst_number],
-    ["PAN", "PAN", kyc.pan_number],
-  ] as const
-  const given = numbers.filter(([, , value]) => value)
-  return [
-    ...(type || !given.length
-      ? [{ label: "Proof of business", value: type }]
-      : []),
-    ...given.map(([label, name, value]) => ({
-      label,
-      value: <SensitiveValue label={name} value={value} />,
-    })),
-  ]
 }

@@ -1,11 +1,9 @@
 import { Link, useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import { safeUrl } from "@workspace/api"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
@@ -26,15 +24,12 @@ import { employersQueries } from "../queries/employers.queries"
 
 function DocumentsCard({ kyc }: { kyc: CompanyKyc }) {
   const documents = kycDocuments(kyc)
-  const uploaded = documents.filter((doc) => safeUrl(doc.url)).length
+  if (!documents.length) return null
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Documents</CardTitle>
-        <CardDescription className="tabular-nums">
-          {uploaded} of {documents.length} uploaded
-        </CardDescription>
       </CardHeader>
       <CardContent>
         <DocumentList documents={documents} className="sm:grid-cols-2" />

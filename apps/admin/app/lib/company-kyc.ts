@@ -1,3 +1,4 @@
+import { safeUrl } from "@workspace/api"
 import { z } from "zod"
 
 import type { ViewerDocument } from "@/components/document-viewer"
@@ -47,13 +48,53 @@ export const kycDocumentType = (kyc: CompanyKyc) =>
     ? (DOCUMENT_TYPES[kyc.kyc_document_type] ?? kyc.kyc_document_type)
     : null
 
+/** The files that count as proof: the chosen one, listed even when it is missing. */
 export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
-  return [
+  const incorporation = {
+    label: "Certificate of incorporation",
+    url: kyc.registration_certificate,
+  }
+  const gst = { label: "GST certificate", url: kyc.gst_certificate }
+
+  switch (kyc.kyc_document_type) {
+    case "gst":
+      return [gst]
+    case "incorporation":
+      return [incorporation]
+    case "udyam":
+      return []
+    // older applications chose no proof, so anything they uploaded is shown
+    default:
+      return [
+        incorporation,
+        gst,
+        { label: "Address proof", url: kyc.address_proof },
+      ].filter((doc) => doc.url)
+  }
+}
+
+export const registrationNumbers = (kyc: CompanyKyc) =>
+  [
+    { label: "Udyam number", name: "Udyam number", value: kyc.udyam_number },
     {
-      label: "Certificate of incorporation",
-      url: kyc.registration_certificate,
+      label: "Registration number",
+      name: "registration number",
+      value: kyc.company_registration_number,
     },
-    { label: "GST certificate", url: kyc.gst_certificate },
-    { label: "Address proof", url: kyc.address_proof },
-  ]
+    { label: "GST number", name: "GST number", value: kyc.gst_number },
+    { label: "PAN", name: "PAN", value: kyc.pan_number },
+  ].filter((number) => number.value)
+
+export function hasKycProof(kyc: CompanyKyc) {
+  const uploaded = kycDocuments(kyc).some((doc) => safeUrl(doc.url))
+
+  switch (kyc.kyc_document_type) {
+    case "gst":
+    case "incorporation":
+      return uploaded
+    case "udyam":
+      return Boolean(kyc.udyam_number)
+    default:
+      return uploaded || registrationNumbers(kyc).length > 0
+  }
 }
