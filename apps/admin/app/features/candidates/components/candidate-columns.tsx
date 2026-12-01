@@ -51,6 +51,7 @@ export const columns: DataTableColumn<Candidate>[] = [
     cell: ({ row }) => (
       <div className="flex w-28 items-center gap-2">
         <Progress
+          className="flex-1"
           value={row.original.profile_completion_score}
           aria-label={`Profile ${row.original.profile_completion_score}% complete`}
         />
