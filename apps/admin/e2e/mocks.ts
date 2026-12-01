@@ -444,7 +444,7 @@ export const MOCKS: Handlers = {
     success: true,
     data: {
       ...CANDIDATE,
-      profile_photo: document("id"),
+      profile_photo: document("photo"),
       dob: "1996-04-12",
       address: "Kothrud, Pune",
       role: "Financial analyst",
@@ -500,6 +500,7 @@ export const MOCKS: Handlers = {
   "GET /media/kyc/registration.png": image,
   "GET /media/kyc/gst.png": image,
   "GET /media/kyc/address.png": image,
+  "GET /media/kyc/photo.png": image,
 
   "GET /user/v1/admin/jobs/": page(JOBS, 64),
   "GET /user/v1/admin/jobs/dashboard/cards/": {
