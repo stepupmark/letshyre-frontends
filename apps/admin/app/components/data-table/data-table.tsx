@@ -4,9 +4,7 @@ import {
   FlexRender,
   functionalUpdate,
   useTable,
-  type OnChangeFn,
   type RowData,
-  type RowSelectionState,
   type ColumnVisibilityState,
 } from "@tanstack/react-table"
 import { cn } from "@workspace/ui/lib/utils"
@@ -44,12 +42,8 @@ interface DataTableProps<TData extends RowData> {
   error?: unknown
   onRetry?: () => void
   empty?: ReactNode
-  rowSelection?: RowSelectionState
-  onRowSelectionChange?: OnChangeFn<RowSelectionState>
   /** Search and filter controls; also turns on saved views. */
   filters?: ReactNode
-  /** Shown between the toolbar and the table, e.g. bulk actions. */
-  banner?: ReactNode
   /** CSV file name, without the date or extension. */
   exportName?: string
   /** Fetches every row matching the filters; defaults to the loaded page. */
@@ -74,10 +68,7 @@ export function DataTable<TData extends RowData>({
   error,
   onRetry,
   empty,
-  rowSelection,
-  onRowSelectionChange,
   filters,
-  banner,
   exportName,
   exportRows,
   exportPersonal,
@@ -96,16 +87,13 @@ export function DataTable<TData extends RowData>({
     data: data ?? EMPTY,
     columns,
     ...(getRowId && { getRowId }),
-    enableRowSelection: Boolean(onRowSelectionChange),
-    state: { rowSelection: rowSelection ?? {}, columnVisibility },
-    ...(onRowSelectionChange && { onRowSelectionChange }),
+    state: { columnVisibility },
     onColumnVisibilityChange: (updater) => {
       setColumnVisibility(functionalUpdate(updater, columnVisibility))
     },
   })
 
   const columnCount = table.getVisibleLeafColumns().length
-  const sticky = table.getVisibleLeafColumns()[0]?.id === "select" ? 2 : 1
   const rows = table.getRowModel().rows
   const bodyRef = useRef<HTMLTableSectionElement>(null)
   // the j/k cursor belongs to one set of rows
@@ -184,7 +172,6 @@ export function DataTable<TData extends RowData>({
   return (
     <div className="space-y-3">
       {toolbar}
-      {banner}
       <div className="overflow-hidden rounded-lg border">
         <Table
           className={cn(
@@ -200,7 +187,6 @@ export function DataTable<TData extends RowData>({
                     style={{ width: header.column.columnDef.meta?.width }}
                     meta={header.column.columnDef.meta}
                     index={index}
-                    sticky={sticky}
                   >
                     {header.isPlaceholder ? null : (
                       <FlexRender header={header} />
@@ -219,7 +205,6 @@ export function DataTable<TData extends RowData>({
                       key={column.id}
                       meta={column.columnDef.meta}
                       index={cell}
-                      sticky={sticky}
                     >
                       <Skeleton className="h-5 w-full" />
                     </DataTableCell>
@@ -230,7 +215,6 @@ export function DataTable<TData extends RowData>({
               rows.map((row, index) => (
                 <TableRow
                   key={row.id}
-                  data-state={row.getIsSelected() ? "selected" : undefined}
                   data-active={index === activeRow || undefined}
                   className="group/row hover:bg-muted data-active:bg-brand-muted"
                 >
@@ -239,7 +223,6 @@ export function DataTable<TData extends RowData>({
                       key={cell.id}
                       meta={cell.column.columnDef.meta}
                       index={cellIndex}
-                      sticky={sticky}
                     >
                       <FlexRender cell={cell} />
                     </DataTableCell>

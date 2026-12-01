@@ -1,6 +1,5 @@
 import {
   columnVisibilityFeature,
-  rowSelectionFeature,
   tableFeatures,
   type CellData,
   type Column,
@@ -32,7 +31,6 @@ declare module "@tanstack/react-table" {
 /* eslint-enable @typescript-eslint/no-unused-vars */
 
 export const dataTableFeatures = tableFeatures({
-  rowSelectionFeature,
   columnVisibilityFeature,
 })
 
