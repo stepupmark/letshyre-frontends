@@ -18,7 +18,7 @@
       "salary": "Salary"
     },
     "emptyTitle": "No jobs yet",
-    "emptyBody": "Upload a job description and we'll fill in the form for you. Matching candidates show up as soon as it's approved.",
+    "emptyBody": "Upload a job description and we'll fill in the form for you. Matching candidates show up as soon as you post it.",
     "bulk": {
       "open": "Reopen",
       "pause": "Pause",
@@ -37,21 +37,17 @@
     "errorTitle": "Your jobs didn't load.",
     "errorBody": "Nothing has changed on them. Check your connection and try again.",
     "openings_one": "{{count}} opening",
-    "openings_other": "{{count}} openings",
-    "pendingSkipped_one": "{{count}} waiting for approval won't change",
-    "pendingSkipped_other": "{{count}} waiting for approval won't change"
+    "openings_other": "{{count}} openings"
   },
   "status": {
     "open": "Open",
     "paused": "Paused",
-    "closed": "Closed",
-    "pending": "Waiting for approval"
+    "closed": "Closed"
   },
   "statusWord": {
     "open": "open",
     "paused": "paused",
-    "closed": "closed",
-    "pending": "waiting for approval"
+    "closed": "closed"
   },
   "workMode": {
     "on_site": "On-site",
@@ -200,8 +196,6 @@
     "delete": "Delete",
     "statusLabel": "Job status",
     "manage": "Manage this job",
-    "pendingTitle": "Waiting for approval",
-    "pendingBody": "We check new jobs before candidates see them, usually within a working day. You can still edit it.",
     "aiJd": "Filled from JD",
     "overview": "Overview",
     "facts": {
@@ -239,8 +233,7 @@
     "discardBody": "You've edited this job. Leaving now loses those edits.",
     "discard": "Discard",
     "errorTitle": "This job didn't load.",
-    "errorBody": "Nothing changed on it. Check your connection and try again.",
-    "pendingStatus": "You can open, pause or close this job once it's approved."
+    "errorBody": "Nothing changed on it. Check your connection and try again."
   },
   "recent": {
     "heading": "Recent jobs",

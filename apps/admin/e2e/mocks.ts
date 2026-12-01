@@ -21,7 +21,6 @@ const CANDIDATE = {
   name: "Asha Rao",
   email: "asha.rao@example.com",
   phone_number: "+91 90000 00007",
-  is_verified: true,
   is_profile_complete: true,
   profile_completion_score: 90,
   location: "Pune",
@@ -38,7 +37,6 @@ const CANDIDATES = [
     name: "Vikram Iyer",
     email: "vikram.iyer@example.com",
     phone_number: "+91 90000 00008",
-    is_verified: false,
     is_profile_complete: false,
     profile_completion_score: 45,
     location: "Bengaluru",
@@ -84,8 +82,6 @@ export const KYC = {
   registration_certificate: document("registration"),
   gst_certificate: document("gst"),
   address_proof: document("address"),
-  authorized_id_proof: document("id"),
-  bank_proof: null,
 }
 
 const KYCS = [
@@ -115,27 +111,42 @@ const EMPLOYER = {
   phone_number: "+91 98200 00003",
   role: "Employer",
   job_posts: 4,
+  total_jobs_posted: 4,
+  open_jobs_posted: 2,
   employer_kyc: KYC,
 }
 
+const EMPLOYER_ROW = {
+  id: 3,
+  name: "Rohan Mehta",
+  email: "rohan@northwind.example.com",
+  company_name: "Northwind Logistics",
+  kyc_status: "Pending",
+  total_jobs_posted: 4,
+  open_jobs_posted: 2,
+  created_at: "2026-11-27T09:00:00Z",
+}
+
 const EMPLOYERS = [
-  EMPLOYER,
+  EMPLOYER_ROW,
   {
-    ...EMPLOYER,
+    ...EMPLOYER_ROW,
     id: 4,
-    user_name: "Divya Nair",
+    name: "Divya Nair",
     email: "divya@saffronhealth.example.com",
-    job_posts: 1,
-    employer_kyc: { ...KYCS[1], kyc_status: "Verified" },
+    company_name: "Saffron Health",
+    kyc_status: "Verified",
+    total_jobs_posted: 1,
+    open_jobs_posted: 1,
   },
   {
-    ...EMPLOYER,
+    ...EMPLOYER_ROW,
     id: 5,
-    user_name: "Arjun Shah",
+    name: "Arjun Shah",
     email: "arjun@example.com",
-    phone_number: null,
-    job_posts: 0,
-    employer_kyc: null,
+    company_name: null,
+    total_jobs_posted: 0,
+    open_jobs_posted: 0,
   },
 ]
 
@@ -149,8 +160,6 @@ const JOB = {
   industry_type: "Logistics & Supply Chain",
   created_at: "2026-11-26T11:00:00Z",
   status: "Open",
-  is_approved: false,
-  is_rejected: false,
 }
 
 const JOBS = [
@@ -164,7 +173,6 @@ const JOBS = [
     applications_count: 112,
     industry_type: "Healthcare",
     created_at: "2026-11-20T09:00:00Z",
-    is_approved: true,
   },
   {
     ...JOB,
@@ -174,13 +182,11 @@ const JOBS = [
     employment_type: "contract",
     created_at: "2026-11-10T09:00:00Z",
     status: "Paused",
-    is_rejected: true,
   },
 ]
 
 const JOB_DETAIL = {
   id: 21,
-  employer: 3,
   title: JOB.title,
   description:
     "Run day-to-day operations for our Bhosari warehouse: inbound, storage and dispatch for 40 clients.",
@@ -194,7 +200,7 @@ const JOB_DETAIL = {
   city: "Pune",
   state: "Maharashtra",
   country: "India",
-  work_mode: "onsite",
+  work_mode: "on_site",
   employment_type: "full_time",
   industry_type: JOB.industry_type,
   salary_range: null,
@@ -210,7 +216,6 @@ const JOB_DETAIL = {
   keywords: ["warehouse", "operations"],
   application_deadline: "2026-12-31",
   deadline: null,
-  job_status: "Pending",
   status: "Open",
   job_posted_date: "2026-11-26",
   created_at: JOB.created_at,
@@ -418,6 +423,13 @@ export const MOCKS: Handlers = {
   },
   "GET /user/v1/admin/candidates/activity/day-wise/": dailyActivity,
 
+  "GET /user/v1/industries/list/": {
+    success: true,
+    data: [
+      { value: "Finance", label: "Finance" },
+      { value: "Healthcare", label: "Healthcare" },
+    ],
+  },
   "GET /user/v1/admin/candidates/": page(CANDIDATES, 2481),
   "GET /user/v1/admin/candidate/dashboard/cards/": {
     success: true,
@@ -426,14 +438,13 @@ export const MOCKS: Handlers = {
       today_registrations: 18,
       completed_profiles: 1630,
       in_completed_profiles: 851,
-      verified_candidates: 1402,
     },
   },
   "GET /user/v1/admin/candidate_profile/7/": {
     success: true,
     data: {
       ...CANDIDATE,
-      profile_photo: null,
+      profile_photo: document("photo"),
       dob: "1996-04-12",
       address: "Kothrud, Pune",
       role: "Financial analyst",
@@ -452,21 +463,20 @@ export const MOCKS: Handlers = {
         {
           company: "Ledger & Co",
           role: "Analyst",
-          start_date: "2019-06-01",
-          end_date: null,
+          duration: "5 years 6 months",
           description: "Monthly close and variance reporting for 12 clients.",
         },
       ],
       projects: [],
+      certifications: ["Advanced Excel", "Financial Modelling"],
       skills: ["Excel", "Tally", "Forecasting"],
+      total_experience_years: "5.5",
       preferred_locations: ["Pune", "Mumbai"],
-      current_ctc: 900000,
-      expected_ctc: 1200000,
-      notice_period: "30 days",
+      current_ctc: "8.60",
+      expected_ctc: 12,
+      desired_ctc: 13,
       present_or_last_working_company: "Ledger & Co",
-      resume_url: null,
-      is_approved: false,
-      is_rejected: false,
+      resume: `${API}/media/resumes/asha.pdf`,
       updated_at: "2026-11-20T10:00:00Z",
     },
   },
@@ -490,7 +500,7 @@ export const MOCKS: Handlers = {
   "GET /media/kyc/registration.png": image,
   "GET /media/kyc/gst.png": image,
   "GET /media/kyc/address.png": image,
-  "GET /media/kyc/id.png": image,
+  "GET /media/kyc/photo.png": image,
 
   "GET /user/v1/admin/jobs/": page(JOBS, 64),
   "GET /user/v1/admin/jobs/dashboard/cards/": {
@@ -498,9 +508,6 @@ export const MOCKS: Handlers = {
     data: {
       total_post_jobs: 640,
       today_job_posts: 6,
-      approved_jobs: 571,
-      rejected_jobs: 45,
-      pending_approvals: 24,
     },
   },
   "GET /user/v1/admin/job-detail/21": { success: true, data: JOB_DETAIL },

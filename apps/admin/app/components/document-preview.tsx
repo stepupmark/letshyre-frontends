@@ -3,33 +3,49 @@ import { FileX, RotateCw, ZoomIn, ZoomOut } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
 
-const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3]
+const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
 
 function kindOf(url: string) {
   const path = new URL(url).pathname.toLowerCase()
   if (path.endsWith(".pdf")) return "pdf"
+  if (/\.docx?$/.test(path)) return "word"
   if (/\.(png|jpe?g|webp|gif|avif|bmp)$/.test(path)) return "image"
   return "unknown"
+}
+
+/**
+ * The whole picture at 100%, never above its own size; zoom scales from there.
+ * Container units do the fitting, so it follows the viewer without measuring it.
+ */
+function fitted(width: number, height: number, zoom: number) {
+  const ratio = width / height
+  return {
+    width: `calc(min(100cqw, 100cqh * ${ratio}, ${width}px) * ${zoom})`,
+    aspectRatio: ratio,
+  }
 }
 
 export function Preview({ url, label }: { url: string; label: string }) {
   const [zoom, setZoom] = useState(1)
   const [rotation, setRotation] = useState(0)
   const [failed, setFailed] = useState(false)
+  const [size, setSize] = useState<{ width: number; height: number }>()
   const kind = kindOf(url)
   const zoomIndex = ZOOM_STEPS.indexOf(zoom)
+  const sideways = rotation % 180 !== 0
 
   if (kind === "pdf")
     return (
       <iframe
-        src={url}
+        // hides the browser viewer's thumbnails and fits the page to the width
+        src={`${url}#navpanes=0&view=FitH`}
         title={label}
         className="size-full bg-muted"
         referrerPolicy="no-referrer"
       />
     )
 
-  if (failed)
+  if (failed || kind === "word")
     return (
       <div className="flex size-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
         <FileX className="size-8" />
@@ -47,25 +63,49 @@ export function Preview({ url, label }: { url: string; label: string }) {
 
   return (
     <div className="relative size-full">
-      <div className="size-full overflow-auto bg-muted/40">
+      <div
+        role="region"
+        aria-label={`${label} preview`}
+        // reachable by keyboard only while there is something to scroll
+        tabIndex={zoom > 1 ? 0 : undefined}
+        className="@container-size flex size-full overflow-auto bg-muted/40 p-4 pb-16"
+      >
         <div
-          className={cn(
-            "flex min-h-full p-4",
-            zoom <= 1 && "items-center justify-center"
-          )}
+          // min sizes off, or the turned picture would stretch the frame
+          className="m-auto flex min-h-0 min-w-0 shrink-0 items-center justify-center"
+          style={
+            size
+              ? fitted(
+                  sideways ? size.height : size.width,
+                  sideways ? size.width : size.height,
+                  zoom
+                )
+              : { width: "100%", height: "100%" }
+          }
         >
           <img
             src={url}
             alt={label}
             referrerPolicy="no-referrer"
+            onLoad={(event) => {
+              const { naturalWidth, naturalHeight } = event.currentTarget
+              if (naturalWidth && naturalHeight)
+                setSize({ width: naturalWidth, height: naturalHeight })
+            }}
             onError={() => {
               setFailed(true)
             }}
-            className="max-w-none object-contain transition-transform"
+            className="max-w-none shrink-0 object-contain"
             style={{
-              width: zoom <= 1 ? undefined : `${zoom * 100}%`,
-              maxWidth: zoom <= 1 ? `${zoom * 100}%` : undefined,
-              maxHeight: zoom <= 1 ? "100%" : undefined,
+              // turned sideways, the picture's own box is the frame's with sides swapped
+              width:
+                size && sideways
+                  ? `${(size.width / size.height) * 100}%`
+                  : "100%",
+              height:
+                size && sideways
+                  ? `${(size.height / size.width) * 100}%`
+                  : "100%",
               transform: `rotate(${rotation}deg)`,
             }}
           />

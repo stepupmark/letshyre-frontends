@@ -35,7 +35,6 @@ interface CouponFormProps {
   id: string
   defaultValues?: CouponFormValues
   onSubmit: (payload: CouponPayload) => void
-  /** Rendered after the fields, usually the submit buttons. */
   footer: ReactNode
 }
 

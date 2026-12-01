@@ -9,9 +9,17 @@ interface CopyableProps {
   label: string
   children?: ReactNode
   className?: string
+  /** Shows the copy button without waiting for hover. */
+  pinned?: boolean
 }
 
-export function Copyable({ value, label, children, className }: CopyableProps) {
+export function Copyable({
+  value,
+  label,
+  children,
+  className,
+  pinned = false,
+}: CopyableProps) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -49,7 +57,11 @@ export function Copyable({ value, label, children, className }: CopyableProps) {
         onClick={() => {
           void copy()
         }}
-        className="shrink-0 text-muted-foreground opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+        className={cn(
+          "shrink-0 text-muted-foreground",
+          !pinned &&
+            "opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+        )}
       >
         {copied ? <Check /> : <Copy />}
       </Button>

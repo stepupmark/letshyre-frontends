@@ -24,6 +24,8 @@ These differences are deliberate. Everything else, including import order, follo
 
 - Admin supports 768px and wider. Narrower screens get `SmallScreenNotice` instead of the app, so
   don't build phone layouts, card fallbacks or mobile sheets. Check 768, 1280 and 1536px.
+- Titles and the active tab are brand blue from `app/app.css`; give text links and headline numbers
+  `text-brand-text`, and leave body text on the default ink (ADR 0024).
 - Page headers: `PageHeader` on list pages, `DetailPage` on pages with a back link or a single
   record (it also owns the loading and error states). Summary numbers go in a `KpiStrip`, list
   filters in a `FilterBar`, and `DataTable` columns that can go below `lg` get `priority: "low"`.

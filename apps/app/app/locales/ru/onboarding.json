@@ -42,6 +42,7 @@
     "linkedinRequired": "Введите страницу компании в LinkedIn",
     "linkedin": "Введите корректный адрес страницы LinkedIn",
     "linkedinDomain": "Используйте страницу компании на linkedin.com",
+    "linkedinAdmin": "Введите общедоступную страницу компании в LinkedIn",
     "descriptionRequired": "Опишите, чем занимается ваша компания",
     "description": "Напишите не менее 500 символов",
     "descriptionMax": "Напишите не более 1000 символов",

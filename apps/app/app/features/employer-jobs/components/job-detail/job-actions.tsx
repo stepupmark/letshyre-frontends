@@ -16,7 +16,7 @@ import { toast } from "sonner"
 import { buttonLink } from "@/lib/button-link"
 import { undoToast } from "@/lib/undo-toast"
 
-import { ownStatus, statusOf } from "../../lib/employer-jobs"
+import { statusOf } from "../../lib/employer-jobs"
 import { useSetJobStatus } from "../../mutations/use-job-changes"
 import type { Job } from "../../schemas/employer-jobs.schema"
 import type { JobStatus } from "../../types"
@@ -39,7 +39,7 @@ export function JobActions({
   const jdFile = safeUrl(job.jd_file_url)
 
   const setStatus = (next: JobStatus) => {
-    const before = ownStatus(job)
+    const before = status
     changeStatus.mutate(next, {
       onError: () => {
         toast.error(t("detail.statusFailed"))
@@ -68,38 +68,32 @@ export function JobActions({
       <h2 id={id} className="text-sm font-semibold">
         {t("detail.manage")}
       </h2>
-      {status === "pending" ? (
-        <p className="border-b pb-4 text-sm text-pretty text-muted-foreground">
-          {t("detail.pendingStatus")}
-        </p>
-      ) : (
-        <Field className="border-b pb-4">
-          <FieldLabel htmlFor={`${id}-status`}>
-            {t("detail.statusLabel")}
-          </FieldLabel>
-          <Select
-            items={SETTABLE.map((value) => ({
-              value,
-              label: t(`status.${value}`),
-            }))}
-            value={status}
-            onValueChange={(value) => {
-              if (value && value !== status) setStatus(value)
-            }}
-          >
-            <SelectTrigger id={`${id}-status`} className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SETTABLE.map((value) => (
-                <SelectItem key={value} value={value}>
-                  {t(`status.${value}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
-      )}
+      <Field className="border-b pb-4">
+        <FieldLabel htmlFor={`${id}-status`}>
+          {t("detail.statusLabel")}
+        </FieldLabel>
+        <Select
+          items={SETTABLE.map((value) => ({
+            value,
+            label: t(`status.${value}`),
+          }))}
+          value={status}
+          onValueChange={(value) => {
+            if (value && value !== status) setStatus(value)
+          }}
+        >
+          <SelectTrigger id={`${id}-status`} className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {SETTABLE.map((value) => (
+              <SelectItem key={value} value={value}>
+                {t(`status.${value}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
       <div className="flex flex-col gap-2">
         <Button variant="outline" onClick={onEdit}>
           <Pencil />

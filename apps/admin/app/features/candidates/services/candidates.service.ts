@@ -6,12 +6,9 @@ import {
   candidateProfileResponseSchema,
   candidateSummaryResponseSchema,
   candidatesResponseSchema,
-  type CandidateDecision,
+  industriesSchema,
   type CandidateFilters,
 } from "../schemas/candidates.schema"
-
-const profileUrl = (id: string) =>
-  apiPath`user/v1/admin/candidate_profile/${id}/`
 
 export const candidatesService = {
   async list(filters: CandidateFilters, signal?: AbortSignal) {
@@ -23,8 +20,16 @@ export const candidatesService = {
   },
 
   async profile(id: string, signal?: AbortSignal) {
-    const data = await api.get(profileUrl(id), { signal })
+    const data = await api.get(
+      apiPath`user/v1/admin/candidate_profile/${id}/`,
+      { signal }
+    )
     return parseWith(candidateProfileResponseSchema, data).data
+  },
+
+  async industries(signal?: AbortSignal) {
+    const data = await api.get("user/v1/industries/list/", { signal })
+    return parseWith(industriesSchema, data)
   },
 
   async summary(signal?: AbortSignal) {
@@ -32,12 +37,5 @@ export const candidatesService = {
       signal,
     })
     return parseWith(candidateSummaryResponseSchema, data).data
-  },
-
-  async decide(id: string, decision: CandidateDecision) {
-    await api.put(
-      profileUrl(id),
-      decision === "approve" ? { is_approved: true } : { is_rejected: true }
-    )
   },
 }

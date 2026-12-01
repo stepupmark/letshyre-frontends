@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar"
+import { cn } from "@workspace/ui/lib/utils"
 
 import { StatusBadge, type StatusTone } from "@/components/status-badge"
 import { initials } from "@/lib/format"
@@ -37,9 +38,13 @@ export function CompanyAvatar({
   className?: string
 }) {
   return (
-    <Avatar className={className}>
-      <AvatarImage src={safeUrl(logo) ?? undefined} alt="" />
-      <AvatarFallback className="text-xs text-foreground">
+    <Avatar className={cn("rounded-lg after:rounded-lg", className)}>
+      <AvatarImage
+        src={safeUrl(logo) ?? undefined}
+        alt=""
+        className="rounded-lg object-contain"
+      />
+      <AvatarFallback className="rounded-lg text-xs text-foreground">
         {initials(name)}
       </AvatarFallback>
     </Avatar>

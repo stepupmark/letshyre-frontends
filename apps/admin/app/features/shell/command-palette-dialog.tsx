@@ -14,7 +14,7 @@ import {
 } from "@workspace/ui/components/command"
 
 import { navigation } from "@/lib/navigation"
-import type { SearchSource } from "@/lib/search"
+import { searchKey, type SearchSource } from "@/lib/search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 
 interface Entry {
@@ -78,7 +78,7 @@ export function CommandPaletteDialog({
 
   const results = useQueries({
     queries: sources.map((source) => ({
-      queryKey: ["search", source.heading, search],
+      queryKey: searchKey(source.heading, search),
       queryFn: ({ signal }: { signal: AbortSignal }) =>
         source.search(search, signal),
       enabled: open && searching,

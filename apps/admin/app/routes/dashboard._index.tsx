@@ -5,7 +5,6 @@ import {
   dashboardQueries,
   readDashboardParams,
 } from "@/features/dashboard"
-import { jobsQueries } from "@/features/jobs"
 import { kycQueries } from "@/features/kyc"
 import { prefetch } from "@/lib/query/query-client"
 import { searchOf } from "@/lib/search-params"
@@ -29,17 +28,8 @@ export { RouteErrorBoundary as ErrorBoundary } from "@/components/feedback/route
 
 export default function Dashboard() {
   const kyc = useQuery(kycQueries.pendingCount())
-  const jobs = useQuery(jobsQueries.pendingCount())
 
-  return (
-    <DashboardPage
-      pending={{
-        kyc: kyc.data,
-        jobs: jobs.data,
-        loading: kyc.isPending || jobs.isPending,
-      }}
-    />
-  )
+  return <DashboardPage pending={{ kyc: kyc.data, loading: kyc.isPending }} />
 }
 
 export { shouldRevalidate } from "@/lib/search-params"

@@ -1,12 +1,17 @@
 import { z } from "zod"
 
-import { isLinkedIn } from "@/lib/company-ids"
+import { isLinkedIn, isLinkedInAdmin } from "@/lib/company-ids"
 
 export const DESCRIPTION_MAX = 1000
 
 export const makeCompanyFormSchema = (
   m: Record<
-    "email" | "address" | "industry" | "linkedin" | "description",
+    | "email"
+    | "address"
+    | "industry"
+    | "linkedin"
+    | "linkedinAdmin"
+    | "description",
     string
   >
 ) =>
@@ -17,7 +22,8 @@ export const makeCompanyFormSchema = (
     linkedin_url: z
       .string()
       .trim()
-      .refine((value) => value === "" || isLinkedIn(value), m.linkedin),
+      .refine((value) => value === "" || isLinkedIn(value), m.linkedin)
+      .refine((value) => !isLinkedInAdmin(value), m.linkedinAdmin),
     company_description: z.string().trim().max(DESCRIPTION_MAX, m.description),
   })
 

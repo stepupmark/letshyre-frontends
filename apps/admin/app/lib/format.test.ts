@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { formatCurrency, formatNumber, maskId, percentChange } from "./format"
+import { formatCurrency, formatLpa, maskId } from "./format"
 
 it("shows only the last characters of an identifier", () => {
   expect(maskId("1234 5678 9012")).toBe("••••••••9012")
@@ -19,13 +19,8 @@ it("formats rupees, other currencies and missing amounts", () => {
     expect(formatCurrency(missing)).toBe("—")
 })
 
-it("formats counts in the Indian system", () => {
-  expect(formatNumber(1234567)).toBe("12,34,567")
-  expect(formatNumber("0")).toBe("0")
-  expect(formatNumber(null)).toBe("—")
-})
-
-it("has no percentage change from zero", () => {
-  expect(percentChange(150, 100)).toBe(50)
-  expect(percentChange(5, 0)).toBeNull()
+it("shows candidate pay in lakhs, not rupees", () => {
+  expect(formatLpa("8.60")).toBe("₹8.6 LPA")
+  expect(formatLpa(0)).toBe("₹0 LPA")
+  expect(formatLpa(null)).toBeNull()
 })

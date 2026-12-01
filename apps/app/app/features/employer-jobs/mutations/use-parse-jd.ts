@@ -8,7 +8,6 @@ import { parseJd } from "../services/employer-jobs.service"
 
 export type ReadStage = "uploading" | "reading"
 
-/** Uploads the JD and maps what the AI found onto the form, with progress and cancel. */
 export function useParseJd() {
   const queryClient = useQueryClient()
   const controller = useRef<AbortController | null>(null)

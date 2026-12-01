@@ -1,20 +1,20 @@
 import { useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
+import { safeUrl } from "@workspace/api"
 import { FileText } from "lucide-react"
-import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 
 import { ExternalLink } from "@/components/external-link"
 import { DetailList } from "@/components/detail-list"
 import { DetailPage } from "@/components/detail-page"
 import { SectionCard } from "@/components/section-card"
+import { TagList } from "@/components/tag-list"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { formatDate } from "@/lib/format"
 
 import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
-import { ApprovalBadge, JobStatusBadge } from "./job-badges"
-import { JobReview } from "./job-review"
+import { CodeLabel, JobStatusBadge } from "./job-badges"
 
 function between(
   min: number | null | undefined,
@@ -26,22 +26,10 @@ function between(
   return `${min ?? max} ${unit}`
 }
 
-function Tags({ items }: { items: string[] }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <Badge key={item} variant="secondary">
-          {item}
-        </Badge>
-      ))}
-    </div>
-  )
-}
-
 function Details({ job }: { job: JobDetail }) {
   const place =
-    [job.city, job.state, job.country].filter(Boolean).join(", ") ||
-    job.location
+    job.location?.trim() ||
+    [job.city, job.state, job.country].filter(Boolean).join(", ")
 
   return (
     <div className="grid gap-4 xl:grid-cols-3">
@@ -57,7 +45,7 @@ function Details({ job }: { job: JobDetail }) {
               className="mt-4"
               render={
                 <ExternalLink
-                  href={job.jd_file_url}
+                  href={safeUrl(job.jd_file_url)}
                   fallback={
                     <span className="text-xs text-muted-foreground">
                       Invalid JD link
@@ -73,8 +61,8 @@ function Details({ job }: { job: JobDetail }) {
         {job.responsibilities.length > 0 && (
           <SectionCard title="Responsibilities">
             <ul className="list-disc space-y-1 ps-5 text-sm">
-              {job.responsibilities.map((item) => (
-                <li key={item}>{item}</li>
+              {job.responsibilities.map((item, index) => (
+                <li key={index}>{item}</li>
               ))}
             </ul>
           </SectionCard>
@@ -82,8 +70,8 @@ function Details({ job }: { job: JobDetail }) {
         {job.questions.length > 0 && (
           <SectionCard title="Screening questions">
             <ol className="list-decimal space-y-1 ps-5 text-sm">
-              {job.questions.map((question) => (
-                <li key={question}>{question}</li>
+              {job.questions.map((question, index) => (
+                <li key={index}>{question}</li>
               ))}
             </ol>
           </SectionCard>
@@ -97,16 +85,12 @@ function Details({ job }: { job: JobDetail }) {
               { label: "Location", value: place },
               {
                 label: "Work mode",
-                value: job.work_mode && (
-                  <span className="capitalize">{job.work_mode}</span>
-                ),
+                value: job.work_mode && <CodeLabel value={job.work_mode} />,
               },
               {
                 label: "Employment",
                 value: job.employment_type && (
-                  <span className="capitalize">
-                    {job.employment_type.replace(/_/g, " ")}
-                  </span>
+                  <CodeLabel value={job.employment_type} />
                 ),
               },
               { label: "Industry", value: job.industry_type },
@@ -139,12 +123,12 @@ function Details({ job }: { job: JobDetail }) {
         </SectionCard>
         {job.skills_required.length > 0 && (
           <SectionCard title="Skills">
-            <Tags items={job.skills_required} />
+            <TagList items={job.skills_required} />
           </SectionCard>
         )}
         {job.keywords.length > 0 && (
           <SectionCard title="Keywords">
-            <Tags items={job.keywords} />
+            <TagList items={job.keywords} />
           </SectionCard>
         )}
       </div>
@@ -168,16 +152,10 @@ export function JobDetailPage() {
       meta={
         data && (
           <>
-            <ApprovalBadge status={data.approval} />
             <JobStatusBadge status={data.status} />
-            <span>
-              Posted {formatDate(data.job_posted_date || data.created_at)}
-            </span>
+            <span>Posted {formatDate(data.created_at)}</span>
           </>
         )
-      }
-      actions={
-        data && <JobReview jobIds={[data.id]} approval={data.approval} />
       }
     >
       {data && <Details job={data} />}

@@ -42,6 +42,7 @@
     "linkedinRequired": "Introduzca la página de LinkedIn de su empresa",
     "linkedin": "Introduzca una dirección de página de LinkedIn válida",
     "linkedinDomain": "Use la página de linkedin.com de su empresa",
+    "linkedinAdmin": "Introduzca la página pública de LinkedIn de su empresa",
     "descriptionRequired": "Describa a qué se dedica su empresa",
     "description": "Escriba al menos 500 caracteres",
     "descriptionMax": "Escriba 1000 caracteres como máximo",

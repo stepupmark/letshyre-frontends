@@ -110,6 +110,17 @@ export function formatShortDate(value: string | null | undefined) {
   return date ? shortDateFormat.format(date) : "—"
 }
 
+const lakhFormat = new Intl.NumberFormat("en-IN", {
+  maximumFractionDigits: 2,
+})
+
+// candidate pay is stored in lakhs a year, not rupees
+export function formatLpa(value: number | string | null | undefined) {
+  if (value === null || value === undefined || value === "") return null
+  const lakhs = Number(value)
+  return Number.isNaN(lakhs) ? null : `₹${lakhFormat.format(lakhs)} LPA`
+}
+
 export function percentChange(current: number, previous: number) {
   return previous > 0 ? ((current - previous) / previous) * 100 : null
 }
@@ -121,7 +132,6 @@ export function formatNumber(value: number | string | null | undefined) {
     : numberFormat.format(n)
 }
 
-/** Keeps the last few characters visible, e.g. "••••••••1234". */
 export function maskId(value: string | null | undefined, visible = 4) {
   const clean = value?.replace(/\s+/g, "") ?? ""
   if (!clean) return "—"
@@ -139,7 +149,6 @@ export function initials(name: string | null | undefined, fallback = "?") {
     : fallback
 }
 
-/** ISO string to the local "YYYY-MM-DDTHH:mm" value a datetime-local input expects. */
 export function toDateTimeLocal(value: string | null | undefined) {
   const date = toDate(value)
   if (!date) return ""

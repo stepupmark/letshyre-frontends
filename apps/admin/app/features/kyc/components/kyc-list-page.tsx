@@ -1,4 +1,3 @@
-import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { BadgeCheck } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
@@ -7,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
 import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
+import { ListLink } from "@/components/list-link"
 import { PageHeader } from "@/components/page-header"
 import { RelativeTime } from "@/components/relative-time"
 import { fetchAllPages } from "@/lib/fetch-all-pages"
@@ -73,7 +73,7 @@ const columns: DataTableColumn<CompanyKyc>[] = [
         variant="outline"
         size="sm"
         nativeButton={false}
-        render={<Link to={`/dashboard/kyc/${row.original.id}`} />}
+        render={<ListLink to={`/dashboard/kyc/${row.original.id}`} />}
       >
         Review
       </Button>
@@ -106,11 +106,7 @@ export function KycListPage() {
           >
             <TabsList>
               {KYC_STATUSES.map((value) => (
-                <TabsTrigger
-                  key={value}
-                  value={value}
-                  className="data-active:text-brand-text dark:data-active:text-brand-text"
-                >
+                <TabsTrigger key={value} value={value}>
                   {value}
                 </TabsTrigger>
               ))}

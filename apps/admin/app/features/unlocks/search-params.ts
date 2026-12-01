@@ -1,4 +1,4 @@
-import { compactParams, pageOf, textOf } from "@/lib/search-params"
+import { compactParams, dateOf, pageOf, textOf } from "@/lib/search-params"
 
 import type { UnlockedProfilesFilters } from "./schemas/unlocks.schema"
 
@@ -6,8 +6,8 @@ export function readUnlocksParams(params: URLSearchParams) {
   return {
     page: pageOf(params),
     q: textOf(params, "q"),
-    from: textOf(params, "from"),
-    to: textOf(params, "to"),
+    from: dateOf(params, "from"),
+    to: dateOf(params, "to"),
   }
 }
 

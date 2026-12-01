@@ -1,37 +1,22 @@
 import { z } from "zod"
 
-import { envelope, id, paginated } from "@/lib/schemas"
+import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 
-const text = z.string().nullish()
 const yearOrNumber = z.union([z.string(), z.number()]).nullish()
-const list = <T extends z.ZodType>(item: T) =>
-  z
-    .array(item)
-    .nullish()
-    .transform((value) => value ?? [])
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
 
 export const GENDERS = ["Male", "Female", "Other"] as const
-export const INDUSTRIES = [
-  "IT / Software Development",
-  "Finance",
-  "Healthcare",
-  "Education",
-  "Manufacturing",
-  "Marketing",
-  "Design & Creative",
-  "Logistics & Supply Chain",
-] as const
+// AI-read résumés can give a certification as an object
+const certification = z
+  .union([z.string(), z.looseObject({ name: text, title: text })])
+  .transform((item) =>
+    typeof item === "string" ? item : (item.name ?? item.title ?? "")
+  )
 
 const candidateSchema = z.object({
   id,
   name: text,
   email: text,
   phone_number: text,
-  is_verified: z.boolean().nullish(),
   is_profile_complete: z.boolean().nullish(),
   profile_completion_score: count,
   location: text,
@@ -59,6 +44,7 @@ const candidateProfileSchema = z.object({
       level: text,
       field: text,
       stream: text,
+      duration: text,
       start_year: yearOrNumber,
       end_year: yearOrNumber,
       percentage: yearOrNumber,
@@ -68,6 +54,7 @@ const candidateProfileSchema = z.object({
     z.object({
       company: text,
       role: text,
+      duration: text,
       start_date: text,
       end_date: text,
       description: text,
@@ -76,41 +63,50 @@ const candidateProfileSchema = z.object({
   projects: list(
     z.object({
       title: text,
+      name: text,
       description: text,
       live_url: text,
       github_url: text,
       tech_stack: list(z.string()),
     })
   ),
+  certifications: list(certification),
   skills: list(z.string()),
+  total_experience_years: yearOrNumber,
   preferred_locations: list(z.string()),
   preferred_industry: text,
   current_ctc: yearOrNumber,
   expected_ctc: yearOrNumber,
-  notice_period: text,
+  desired_ctc: yearOrNumber,
   notice_period_prof_type: text,
   notice_period_prof: text,
   present_or_last_working_company: text,
   last_day_of_working: text,
-  resume_url: text,
+  resume: text,
   resignation_letter: text,
   experience_letter: text,
   present_offer: text,
   cover_letter: text,
-  is_verified: z.boolean().nullish(),
   profile_completion_score: count,
-  is_approved: z.boolean().nullish(),
-  is_rejected: z.boolean().nullish(),
   created_at: text,
   updated_at: text,
 })
 
+const industry = z.object({ value: z.string(), label: z.string() })
+
+// the list has come back under several envelopes
+export const industriesSchema = z.preprocess((json) => {
+  const body = json as Record<string, unknown> | null
+  const data = body?.data as Record<string, unknown> | unknown[] | undefined
+  if (Array.isArray(data)) return data
+  return data?.results ?? body?.results ?? body?.industries ?? json
+}, z.array(industry))
+
 const candidateSummarySchema = z.object({
-  total_candidates: count,
-  today_registrations: count,
-  completed_profiles: count,
-  in_completed_profiles: count,
-  verified_candidates: count,
+  total_candidates: num,
+  today_registrations: num,
+  completed_profiles: num,
+  in_completed_profiles: num,
 })
 
 export const candidatesResponseSchema = envelope(paginated(candidateSchema))
@@ -124,7 +120,5 @@ export interface CandidateFilters {
   search?: string
   gender?: string
   preferred_industry?: string
-  is_verified?: boolean
   is_profile_complete?: boolean
 }
-export type CandidateDecision = "approve" | "reject"

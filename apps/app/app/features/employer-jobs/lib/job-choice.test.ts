@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { jobSchema, type Job } from "../schemas/employer-jobs.schema"
-import { chosenJob, toChoice } from "./job-choice"
+import { chosenJob } from "./job-choice"
 
 const job = (fields: Record<string, unknown>): Job => jobSchema.parse(fields)
 
@@ -16,15 +16,5 @@ describe("chosenJob", () => {
     expect(chosenJob(null, open)).toBe("101")
     expect(chosenJob("../admin", open)).toBe("101")
     expect(chosenJob(null, [])).toBeUndefined()
-  })
-})
-
-describe("toChoice", () => {
-  it("labels an untitled job by its id and adds the place", () => {
-    expect(toChoice(job({ id: 7, title: "  ", city: "Pune" }))).toEqual({
-      value: "7",
-      label: "7",
-      place: "Pune",
-    })
   })
 })

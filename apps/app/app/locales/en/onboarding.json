@@ -42,6 +42,7 @@
     "linkedinRequired": "Enter your company's LinkedIn page",
     "linkedin": "Enter a valid LinkedIn page address",
     "linkedinDomain": "Use your company's linkedin.com page",
+    "linkedinAdmin": "Enter your company's public LinkedIn page",
     "descriptionRequired": "Describe what your company does",
     "description": "Write at least 500 characters",
     "descriptionMax": "Write 1000 characters or fewer",

@@ -1,4 +1,10 @@
-import { compactParams, oneOf, pageOf, textOf } from "@/lib/search-params"
+import {
+  compactParams,
+  dateOf,
+  oneOf,
+  pageOf,
+  textOf,
+} from "@/lib/search-params"
 
 import {
   PAYMENT_STATUSES,
@@ -13,8 +19,8 @@ export function readPaymentsParams(params: URLSearchParams) {
     company: textOf(params, "company"),
     min: textOf(params, "min"),
     max: textOf(params, "max"),
-    from: textOf(params, "from"),
-    to: textOf(params, "to"),
+    from: dateOf(params, "from"),
+    to: dateOf(params, "to"),
   }
 }
 

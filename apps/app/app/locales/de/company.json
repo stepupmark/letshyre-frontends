@@ -66,6 +66,7 @@
     "address": "Geben Sie die vollständige Adresse ein.",
     "industry": "Wählen Sie eine Branche.",
     "linkedin": "Geben Sie einen linkedin.com-Link ein oder lassen Sie das Feld leer.",
+    "linkedinAdmin": "Geben Sie die öffentliche LinkedIn-Seite Ihres Unternehmens ein.",
     "description": "Bleiben Sie bei 1000 Zeichen."
   },
   "save": "Änderungen speichern",

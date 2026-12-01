@@ -74,6 +74,7 @@
     "address": "أدخل العنوان الكامل.",
     "industry": "اختر قطاعًا.",
     "linkedin": "أدخل رابطًا من linkedin.com أو اتركه فارغًا.",
+    "linkedinAdmin": "أدخل صفحة LinkedIn العامة لشركتك.",
     "description": "اجعله في حدود 1000 حرف."
   },
   "save": "حفظ التغييرات",

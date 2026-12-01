@@ -28,3 +28,4 @@ record that supersedes the old one; old records stay as written.
 | [0021](./0021-marketing-blog.md)            | The blog: MDX files, prerendered in marketing               | Accepted                                              |
 | [0022](./0022-hosting-s3-cloudfront.md)     | Hosting on S3 and CloudFront, three origins, no redirects   | Accepted                                              |
 | [0023](./0023-one-typeface.md)              | Schibsted Grotesk in every app                              | Accepted                                              |
+| [0024](./0024-admin-brand-text.md)          | Brand-coloured text in admin                                | Accepted                                              |

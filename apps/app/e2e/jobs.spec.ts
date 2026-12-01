@@ -1,4 +1,6 @@
-import { axe, expect, fixture, reply, test } from "./fixtures"
+import type { Route } from "@playwright/test"
+
+import { axe, expect, reply, test } from "./fixtures"
 
 const PARSED = {
   success: true,
@@ -131,11 +133,13 @@ test("jobs can be paused in bulk and the change undone", async ({
   signInAs,
 }) => {
   const sent: string[] = []
+  const record = async (route: Route) => {
+    sent.push(route.request().postData() ?? "")
+    await reply(route, { success: true })
+  }
   await api({
-    "PATCH /user/v1/employer_job_detail/101/": async (route) => {
-      sent.push(route.request().postData() ?? "")
-      await reply(route, { success: true })
-    },
+    "PATCH /user/v1/employer_job_detail/101/": record,
+    "PATCH /user/v1/employer_job_detail/103/": record,
   })
   await signInAs("employer")
   await page.goto("/employer/jobs")
@@ -149,16 +153,15 @@ test("jobs can be paused in bulk and the change undone", async ({
     .filter({ visible: true })
     .check()
   const bar = page.getByRole("toolbar")
-  await expect(
-    bar.getByText("1 waiting for approval won't change")
-  ).toBeVisible()
   await expect(bar.getByRole("button", { name: "Reopen" })).toHaveCount(0)
   await axe(page)
   await bar.getByRole("button", { name: "Pause" }).click()
-  await expect(page.getByText("1 job is now paused")).toBeVisible()
+  await expect(page.getByText("2 jobs are now paused")).toBeVisible()
   await page.getByRole("button", { name: "Undo" }).click()
   await expect(page.getByText("Changes undone")).toBeVisible()
-  expect(sent).toEqual(['{"status":"Paused"}', '{"status":"Open"}'])
+  const paused = '{"status":"Paused"}'
+  const open = '{"status":"Open"}'
+  expect(sent).toEqual([paused, paused, open, open])
 })
 
 test("a job is edited in place", async ({ page, api, signInAs }) => {
@@ -192,38 +195,6 @@ test("a job is edited in place", async ({ page, api, signInAs }) => {
       "Mentor two developers",
     ],
   })
-})
-
-test("a job waiting for approval explains why its status can't change yet", async ({
-  page,
-  api,
-  signInAs,
-}) => {
-  const job = fixture("user.v1.employer_job_detail.101.json")
-  await api({
-    "GET /user/v1/employer_job_detail/103/": {
-      ...job,
-      data: {
-        ...(job.data as object),
-        id: 103,
-        title: "Product Designer",
-        job_status: "pending",
-      },
-    },
-  })
-  await signInAs("employer")
-  await page.goto("/employer/jobs/103")
-
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Product Designer" })
-  ).toBeVisible()
-  await expect(
-    page.getByText("You can open, pause or close this job once it's approved.")
-  ).toBeVisible()
-  await expect(page.getByRole("combobox", { name: "Job status" })).toHaveCount(
-    0
-  )
-  await axe(page)
 })
 
 test("applicants are reviewed best match first, one after another", async ({

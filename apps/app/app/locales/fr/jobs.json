@@ -18,7 +18,7 @@
       "salary": "Salaire"
     },
     "emptyTitle": "Aucune offre pour l'instant",
-    "emptyBody": "Importez une fiche de poste et nous remplirons le formulaire pour vous. Les candidats correspondants apparaissent dès sa validation.",
+    "emptyBody": "Importez une fiche de poste et nous remplirons le formulaire pour vous. Les candidats correspondants apparaissent dès sa publication.",
     "bulk": {
       "open": "Rouvrir",
       "pause": "Suspendre",
@@ -40,22 +40,17 @@
     "errorBody": "Rien n'a changé pour elles. Vérifiez votre connexion et réessayez.",
     "openings_one": "{{count}} poste",
     "openings_many": "{{count}} postes",
-    "openings_other": "{{count}} postes",
-    "pendingSkipped_one": "{{count}} en attente de validation ne changera pas",
-    "pendingSkipped_many": "{{count}} en attente de validation ne changeront pas",
-    "pendingSkipped_other": "{{count}} en attente de validation ne changeront pas"
+    "openings_other": "{{count}} postes"
   },
   "status": {
     "open": "Ouverte",
     "paused": "Suspendue",
-    "closed": "Fermée",
-    "pending": "En attente de validation"
+    "closed": "Fermée"
   },
   "statusWord": {
     "open": "ouverte",
     "paused": "suspendue",
-    "closed": "fermée",
-    "pending": "en attente de validation"
+    "closed": "fermée"
   },
   "workMode": {
     "on_site": "Sur site",
@@ -205,8 +200,6 @@
     "delete": "Supprimer",
     "statusLabel": "Statut de l'offre",
     "manage": "Gérer cette offre",
-    "pendingTitle": "En attente de validation",
-    "pendingBody": "Nous vérifions les nouvelles offres avant que les candidats les voient, en général sous un jour ouvré. Vous pouvez toujours la modifier.",
     "aiJd": "Rempli depuis la fiche",
     "overview": "Aperçu",
     "facts": {
@@ -244,8 +237,7 @@
     "discardBody": "Vous avez modifié cette offre. Partir maintenant fera perdre ces modifications.",
     "discard": "Abandonner",
     "errorTitle": "Cette offre ne s'est pas chargée.",
-    "errorBody": "Rien n'a changé. Vérifiez votre connexion et réessayez.",
-    "pendingStatus": "Vous pourrez ouvrir, suspendre ou fermer cette offre une fois validée."
+    "errorBody": "Rien n'a changé. Vérifiez votre connexion et réessayez."
   },
   "recent": {
     "heading": "Offres récentes",

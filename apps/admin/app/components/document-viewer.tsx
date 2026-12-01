@@ -1,12 +1,10 @@
 import { safeUrl } from "@workspace/api"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import {
   ChevronLeft,
   ChevronRight,
   ExternalLink as ExternalLinkIcon,
-  FileText,
   FileX,
-  Maximize2,
 } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
@@ -35,20 +33,90 @@ interface DocumentViewerProps {
   documents: ViewerDocument[]
   index: number
   onIndexChange: (index: number) => void
-  onExpand?: () => void
   className?: string
 }
 
-export function DocumentViewer({
+function DocumentSwitcher({
   documents,
   index,
   onIndexChange,
-  onExpand,
+}: Omit<DocumentViewerProps, "className">) {
+  if (documents.length < 2)
+    return (
+      <span className="min-w-0 flex-1 truncate px-2 text-sm font-medium">
+        {documents[index]?.label}
+      </span>
+    )
+
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Previous document"
+        disabled={index <= 0}
+        onClick={() => {
+          onIndexChange(index - 1)
+        }}
+      >
+        <ChevronLeft />
+      </Button>
+      <Select
+        value={String(index)}
+        items={documents.map((doc, position) => ({
+          value: String(position),
+          label: doc.label,
+        }))}
+        onValueChange={(value) => {
+          onIndexChange(Number(value))
+        }}
+      >
+        <SelectTrigger
+          size="sm"
+          aria-label="Document"
+          className="min-w-0 flex-1 border-none shadow-none"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {documents.map((doc, position) => (
+            <SelectItem key={doc.label} value={String(position)}>
+              {doc.label}
+              {!safeUrl(doc.url) && (
+                <span className="text-muted-foreground">· missing</span>
+              )}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <span className="px-1 text-xs text-muted-foreground tabular-nums">
+        {index + 1} / {documents.length}
+      </span>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Next document"
+        disabled={index >= documents.length - 1}
+        onClick={() => {
+          onIndexChange(index + 1)
+        }}
+      >
+        <ChevronRight />
+      </Button>
+    </>
+  )
+}
+
+function DocumentViewer({
+  documents: latest,
+  index,
+  onIndexChange,
   className,
 }: DocumentViewerProps) {
+  // signed links change on every refetch, which would reload the open file
+  const [documents] = useState(latest)
   const current = documents[index]
   const url = safeUrl(current?.url)
-  const last = documents.length - 1
 
   return (
     <div
@@ -58,59 +126,11 @@ export function DocumentViewer({
       )}
     >
       <div className="flex items-center gap-1 border-b p-2">
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Previous document"
-          disabled={index <= 0}
-          onClick={() => {
-            onIndexChange(index - 1)
-          }}
-        >
-          <ChevronLeft />
-        </Button>
-        <Select
-          value={String(index)}
-          items={documents.map((doc, position) => ({
-            value: String(position),
-            label: doc.label,
-          }))}
-          onValueChange={(value) => {
-            onIndexChange(Number(value))
-          }}
-        >
-          <SelectTrigger
-            size="sm"
-            aria-label="Document"
-            className="min-w-0 flex-1 border-none shadow-none"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {documents.map((doc, position) => (
-              <SelectItem key={doc.label} value={String(position)}>
-                {doc.label}
-                {!safeUrl(doc.url) && (
-                  <span className="text-muted-foreground">· missing</span>
-                )}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <span className="px-1 text-xs text-muted-foreground tabular-nums">
-          {index + 1} / {documents.length}
-        </span>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Next document"
-          disabled={index >= last}
-          onClick={() => {
-            onIndexChange(index + 1)
-          }}
-        >
-          <ChevronRight />
-        </Button>
+        <DocumentSwitcher
+          documents={documents}
+          index={index}
+          onIndexChange={onIndexChange}
+        />
         {url ? (
           <a
             href={url}
@@ -133,16 +153,6 @@ export function DocumentViewer({
             <ExternalLinkIcon />
           </Button>
         )}
-        {onExpand && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Full screen"
-            onClick={onExpand}
-          >
-            <Maximize2 />
-          </Button>
-        )}
       </div>
       <div className="min-h-0 flex-1">
         {url ? (
@@ -161,12 +171,17 @@ export function DocumentViewer({
 }
 
 interface DocumentViewerDialogProps {
+  title?: string
+  /** Shown beside the open file, for whatever it is being checked against. */
+  aside?: ReactNode
   documents: ViewerDocument[]
   index: number | null
   onIndexChange: (index: number | null) => void
 }
 
 export function DocumentViewerDialog({
+  title = "Documents",
+  aside,
   documents,
   index,
   onIndexChange,
@@ -185,9 +200,10 @@ export function DocumentViewerDialog({
       if (event.key === "ArrowRight" && index < documents.length - 1)
         onIndexChange(index + 1)
     }
-    window.addEventListener("keydown", onKeyDown)
+    // the dialog stops arrow keys from bubbling, so catch them on the way down
+    window.addEventListener("keydown", onKeyDown, true)
     return () => {
-      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("keydown", onKeyDown, true)
     }
   }, [index, documents.length, onIndexChange])
 
@@ -198,67 +214,40 @@ export function DocumentViewerDialog({
         if (!next) onIndexChange(null)
       }}
     >
-      <DialogContent className="flex h-[90svh] max-w-[calc(100%-2rem)] flex-col gap-0 p-0 sm:max-w-6xl">
-        <DialogTitle className="sr-only">Documents</DialogTitle>
+      <DialogContent
+        className={cn(
+          "flex h-[90svh] max-w-[calc(100%-2rem)] flex-col gap-0 p-0 sm:max-w-6xl",
+          Boolean(aside) && "sm:max-w-7xl lg:flex-row"
+        )}
+      >
+        <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">
-          Use the arrow keys to move between documents.
+          {documents.length > 1
+            ? "Use the arrow keys to move between documents."
+            : "Document preview"}
         </DialogDescription>
         {index !== null && (
           <DocumentViewer
             documents={documents}
             index={index}
             onIndexChange={onIndexChange}
-            className="min-h-0 flex-1 rounded-none border-0 [&>div:first-child]:pe-12"
+            className={cn(
+              "min-h-0 min-w-0 flex-1 rounded-none border-0 [&>div:first-child]:pe-12",
+              // the close button sits over the details column once it is beside the file
+              Boolean(aside) && "lg:[&>div:first-child]:pe-2"
+            )}
           />
+        )}
+        {aside && (
+          <div
+            role="group"
+            aria-label="Details to check"
+            className="max-h-1/3 shrink-0 overflow-y-auto border-t p-4 lg:max-h-none lg:w-72 lg:border-s lg:border-t-0 lg:pt-12"
+          >
+            {aside}
+          </div>
         )}
       </DialogContent>
     </Dialog>
-  )
-}
-
-interface DocumentListProps {
-  documents: ViewerDocument[]
-  className?: string
-}
-
-export function DocumentList({ documents, className }: DocumentListProps) {
-  const [viewing, setViewing] = useState<number | null>(null)
-
-  return (
-    <>
-      <div className={cn("grid gap-2", className)}>
-        {documents.map((doc, index) => (
-          <div
-            key={doc.label}
-            className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2"
-          >
-            <span className="flex items-center gap-2 text-sm">
-              <FileText className="size-4 text-muted-foreground" />
-              {doc.label}
-            </span>
-            {safeUrl(doc.url) ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setViewing(index)
-                }}
-              >
-                View
-              </Button>
-            ) : (
-              <span className="text-xs text-muted-foreground">
-                {doc.url ? "Invalid link" : "Not uploaded"}
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-      <DocumentViewerDialog
-        documents={documents}
-        index={viewing}
-        onIndexChange={setViewing}
-      />
-    </>
   )
 }

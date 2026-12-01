@@ -28,6 +28,7 @@ export function useCompanyForm(
         address: t("errors.address"),
         industry: t("errors.industry"),
         linkedin: t("errors.linkedin"),
+        linkedinAdmin: t("errors.linkedinAdmin"),
         description: t("errors.description"),
       }),
     [t]

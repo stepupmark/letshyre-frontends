@@ -14,6 +14,62 @@
   }
 }
 
+/* brand-tinted ink in place of the theme's pure greys (ADR 0024) */
+:root {
+  --foreground: oklch(0.27 0.07 263);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent-foreground: var(--foreground);
+  --muted-foreground: oklch(0.5 0.045 263);
+  --sidebar: var(--background);
+}
+
+.dark {
+  --foreground: oklch(0.95 0.018 263);
+  --muted-foreground: oklch(0.74 0.04 263);
+}
+
+/* a block that stays black and white, by resetting the tokens inside it */
+[data-plain-ink] {
+  --foreground: oklch(0.145 0 0);
+  --muted-foreground: var(--foreground);
+  --brand-text: var(--foreground);
+  color: var(--foreground);
+}
+
+.dark [data-plain-ink] {
+  --foreground: oklch(0.985 0 0);
+}
+
+/* base layer, so a colour utility on a title still wins */
+@layer base {
+  :is(
+    h1,
+    h2,
+    h3,
+    [data-slot="card-title"],
+    [data-slot="dialog-title"],
+    [data-slot="alert-dialog-title"],
+    [data-slot="empty-title"]
+  ) {
+    color: var(--brand-text);
+  }
+}
+
+/* tabs, over the theme's own colour utilities; its 60% ink on idle tabs misses AA */
+@layer utilities {
+  [data-slot="tabs-trigger"][data-active] {
+    color: var(--brand-text);
+  }
+
+  [data-slot="tabs-trigger"]:not([data-active], :hover) {
+    color: var(--muted-foreground);
+  }
+}
+
 /* charts lead with the brand blue */
 :root {
   --chart-1: #2266f5;

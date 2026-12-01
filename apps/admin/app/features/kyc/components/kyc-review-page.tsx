@@ -1,99 +1,54 @@
 import { useState } from "react"
-import { useParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import { Check, X } from "lucide-react"
+import { ArrowRight, Check, X } from "lucide-react"
 import {
   Alert,
   AlertDescription,
   AlertTitle,
 } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/ui/components/tabs"
 
-import {
-  DocumentViewer,
-  DocumentViewerDialog,
-} from "@/components/document-viewer"
+import { CompanyCard } from "@/components/company-kyc-details"
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { DetailPage } from "@/components/detail-page"
-import { useDocumentTitle } from "@/hooks/use-document-title"
-import { useMediaQuery } from "@/hooks/use-media-query"
-import { formatDate } from "@/lib/format"
-import { kycDocuments } from "@/lib/company-kyc"
-import { useSearchState } from "@/lib/search-params"
-import { CompanyKycDetails } from "@/components/company-kyc-details"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
+import { useDocumentTitle } from "@/hooks/use-document-title"
+import { hasKycProof } from "@/lib/company-kyc"
+import { formatDate, formatRelative } from "@/lib/format"
 
 import { useApproveKyc } from "../mutations/use-review-kyc"
 import { kycQueries } from "../queries/kyc.queries"
-import { readKycReviewParams } from "../search-params"
+import { ProofCard } from "./proof-card"
 import { RejectKycDialog } from "./reject-kyc-dialog"
-
-// below this the details and documents become tabs, so neither is a long scroll away
-const WIDE = "(min-width: 1024px)"
 
 export function KycReviewPage() {
   const { id = "" } = useParams()
+  // keyed so the next request starts with nothing revealed, opened or decided
+  return <KycReview key={id} id={id} />
+}
+
+function KycReview({ id }: { id: string }) {
+  const state: unknown = useLocation().state
   const kyc = useQuery(kycQueries.detail(id))
   useDocumentTitle(
     kyc.data && `${kyc.data.company_name || "Unnamed company"} · KYC`
   )
   const approve = useApproveKyc()
-  const wide = useMediaQuery(WIDE)
-  const [{ view }, setParams] = useSearchState(readKycReviewParams)
   const [approveOpen, setApproveOpen] = useState(false)
   const [rejectOpen, setRejectOpen] = useState(false)
-  const [documentIndex, setDocumentIndex] = useState(0)
-  const [expanded, setExpanded] = useState<number | null>(null)
+  const [decided, setDecided] = useState(false)
+  const pending = useQuery({
+    ...kycQueries.list(1, "Pending"),
+    enabled: decided,
+  })
+  const next = decided
+    ? pending.data?.results.find((request) => request.id !== id)
+    : undefined
 
   const record = kyc.data
   const name = record?.company_name || "this company"
   const status = record?.kyc_status ?? "Pending"
-  const documents = record ? kycDocuments(record) : []
-
-  const decision = status !== "Verified" && (
-    <>
-      {status === "Pending" && (
-        <Button
-          variant="outline"
-          onClick={() => {
-            setRejectOpen(true)
-          }}
-        >
-          <X /> Reject
-        </Button>
-      )}
-      <Button
-        onClick={() => {
-          setApproveOpen(true)
-        }}
-      >
-        <Check /> Approve
-      </Button>
-    </>
-  )
-
-  const details = record && (
-    <div className="grid gap-4">
-      <CompanyKycDetails kyc={record} showDocuments={false} />
-    </div>
-  )
-  const viewer = (
-    <DocumentViewer
-      documents={documents}
-      index={documentIndex}
-      onIndexChange={setDocumentIndex}
-      onExpand={() => {
-        setExpanded(documentIndex)
-      }}
-      className="h-[70svh] lg:sticky lg:top-20 lg:h-[calc(100svh-7rem)]"
-    />
-  )
 
   return (
     <DetailPage
@@ -111,10 +66,46 @@ export function KycReviewPage() {
       meta={
         <>
           <KycStatusBadge status={status} />
-          <span>Submitted {formatDate(record?.created_at)}</span>
+          <span>
+            Submitted {formatDate(record?.created_at)}
+            {status === "Pending" &&
+              record?.created_at &&
+              ` · ${formatRelative(record.created_at)}`}
+          </span>
         </>
       }
-      actions={wide && decision}
+      actions={
+        <>
+          {status === "Pending" && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setRejectOpen(true)
+              }}
+            >
+              <X /> Reject
+            </Button>
+          )}
+          {status !== "Verified" && (
+            <Button
+              variant={next ? "outline" : "default"}
+              onClick={() => {
+                setApproveOpen(true)
+              }}
+            >
+              <Check /> Approve
+            </Button>
+          )}
+          {next && (
+            <Button
+              nativeButton={false}
+              render={<Link to={`/dashboard/kyc/${next.id}`} state={state} />}
+            >
+              Next pending request <ArrowRight />
+            </Button>
+          )}
+        </>
+      }
     >
       {status === "Rejected" && record?.verification_remarks?.trim() && (
         <Alert variant="destructive" className="mb-4">
@@ -123,38 +114,14 @@ export function KycReviewPage() {
         </Alert>
       )}
 
-      {wide ? (
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          {details}
-          {viewer}
-        </div>
-      ) : (
-        <Tabs
-          value={view}
-          onValueChange={(next) => {
-            setParams({ view: next === "details" ? null : String(next) })
-          }}
-        >
-          <div className="sticky top-14 z-20 -mx-4 mb-4 flex items-center justify-between gap-2 border-b bg-background px-4 py-2 md:-mx-6 md:px-6">
-            <TabsList>
-              <TabsTrigger value="details">Details</TabsTrigger>
-              <TabsTrigger value="documents">Documents</TabsTrigger>
-            </TabsList>
-            {decision && <div className="flex gap-2">{decision}</div>}
+      {record && (
+        <div className="grid items-start gap-4 xl:grid-cols-3">
+          <ProofCard kyc={record} className="xl:order-last" />
+          <div className="xl:col-span-2">
+            <CompanyCard kyc={record} />
           </div>
-          <TabsContent value="details">{details}</TabsContent>
-          <TabsContent value="documents">{viewer}</TabsContent>
-        </Tabs>
+        </div>
       )}
-
-      <DocumentViewerDialog
-        documents={documents}
-        index={expanded}
-        onIndexChange={(index) => {
-          setExpanded(index)
-          if (index !== null) setDocumentIndex(index)
-        }}
-      />
 
       {record && (
         <>
@@ -162,13 +129,18 @@ export function KycReviewPage() {
             open={approveOpen}
             onOpenChange={setApproveOpen}
             title={`Approve ${name}?`}
-            description="Check every document first. The employer can start posting jobs and unlocking candidates right away."
+            description={`${
+              hasKycProof(record)
+                ? "Check the proof first."
+                : "No proof of business was submitted."
+            } Once approved, the employer can post jobs and unlock candidates right away.`}
             confirmLabel="Approve"
             pending={approve.isPending}
             onConfirm={() => {
               approve.mutate(record.id, {
                 onSuccess: () => {
                   setApproveOpen(false)
+                  setDecided(true)
                 },
               })
             }}
@@ -178,6 +150,9 @@ export function KycReviewPage() {
             companyName={name}
             open={rejectOpen}
             onOpenChange={setRejectOpen}
+            onRejected={() => {
+              setDecided(true)
+            }}
           />
         </>
       )}

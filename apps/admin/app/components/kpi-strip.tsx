@@ -3,6 +3,8 @@ import { Link } from "react-router"
 import { cn } from "@workspace/ui/lib/utils"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
+import { ErrorState } from "@/components/feedback/error-state"
+
 export interface Kpi {
   label: string
   value: ReactNode
@@ -16,12 +18,26 @@ export interface Kpi {
 export function KpiStrip({
   items,
   loading = false,
+  error,
+  onRetry,
   className,
 }: {
   items: Kpi[]
   loading?: boolean
+  error?: unknown
+  onRetry?: () => void
   className?: string
 }) {
+  if (error)
+    return (
+      <ErrorState
+        title="Couldn't load the summary"
+        error={error}
+        onRetry={onRetry}
+        className={cn("rounded-lg border", className)}
+      />
+    )
+
   return (
     <dl
       className={cn(
@@ -54,7 +70,7 @@ export function KpiStrip({
               kpi.label
             )}
           </dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">
+          <dd className="mt-1 text-2xl font-semibold text-brand-text tabular-nums">
             {loading ? <Skeleton className="h-8 w-20" /> : kpi.value}
           </dd>
           {kpi.hint && !loading && (

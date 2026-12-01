@@ -18,7 +18,7 @@
       "salary": "Stipendio"
     },
     "emptyTitle": "Ancora nessuna offerta",
-    "emptyBody": "Carica una descrizione del ruolo e compiliamo noi il modulo. I candidati adatti compaiono appena viene approvata.",
+    "emptyBody": "Carica una descrizione del ruolo e compiliamo noi il modulo. I candidati adatti compaiono appena la pubblichi.",
     "bulk": {
       "open": "Riapri",
       "pause": "Metti in pausa",
@@ -40,22 +40,17 @@
     "errorBody": "Non è cambiato nulla. Controlla la connessione e riprova.",
     "openings_one": "{{count}} posizione",
     "openings_many": "{{count}} posizioni",
-    "openings_other": "{{count}} posizioni",
-    "pendingSkipped_one": "{{count}} in attesa di approvazione non cambierà",
-    "pendingSkipped_many": "{{count}} in attesa di approvazione non cambieranno",
-    "pendingSkipped_other": "{{count}} in attesa di approvazione non cambieranno"
+    "openings_other": "{{count}} posizioni"
   },
   "status": {
     "open": "Aperta",
     "paused": "In pausa",
-    "closed": "Chiusa",
-    "pending": "In attesa di approvazione"
+    "closed": "Chiusa"
   },
   "statusWord": {
     "open": "aperta",
     "paused": "in pausa",
-    "closed": "chiusa",
-    "pending": "in attesa di approvazione"
+    "closed": "chiusa"
   },
   "workMode": {
     "on_site": "In sede",
@@ -205,8 +200,6 @@
     "delete": "Elimina",
     "statusLabel": "Stato dell'offerta",
     "manage": "Gestisci questo annuncio",
-    "pendingTitle": "In attesa di approvazione",
-    "pendingBody": "Controlliamo i nuovi annunci prima che li vedano i candidati, di solito entro un giorno lavorativo. Puoi ancora modificarlo.",
     "aiJd": "Compilato dalla descrizione",
     "overview": "Panoramica",
     "facts": {
@@ -244,8 +237,7 @@
     "discardBody": "Hai modificato questa offerta. Se esci ora perdi queste modifiche.",
     "discard": "Scarta",
     "errorTitle": "Questa offerta non si è caricata.",
-    "errorBody": "Non è cambiato nulla. Controlla la connessione e riprova.",
-    "pendingStatus": "Potrai aprire, sospendere o chiudere questa offerta dopo l'approvazione."
+    "errorBody": "Non è cambiato nulla. Controlla la connessione e riprova."
   },
   "recent": {
     "heading": "Offerte recenti",

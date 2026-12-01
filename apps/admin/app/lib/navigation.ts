@@ -35,14 +35,12 @@ export const navigation: NavGroup[] = [
   },
   {
     label: "Review",
-    items: [
-      { title: "KYC", url: "/dashboard/kyc", icon: BadgeCheck },
-      { title: "Jobs", url: "/dashboard/jobs", icon: Rows3 },
-    ],
+    items: [{ title: "KYC", url: "/dashboard/kyc", icon: BadgeCheck }],
   },
   {
-    label: "People",
+    label: "Directory",
     items: [
+      { title: "Jobs", url: "/dashboard/jobs", icon: Rows3 },
       { title: "Candidates", url: "/dashboard/candidates", icon: Users },
       { title: "Employers", url: "/dashboard/employers", icon: Building2 },
       { title: "Unlocks", url: "/dashboard/unlocks", icon: Unlock },

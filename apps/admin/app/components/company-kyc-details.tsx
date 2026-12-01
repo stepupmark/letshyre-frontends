@@ -1,4 +1,6 @@
+import type { ReactNode } from "react"
 import { safeUrl } from "@workspace/api"
+import { TriangleAlert } from "lucide-react"
 import {
   Card,
   CardContent,
@@ -6,19 +8,28 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
+import { Separator } from "@workspace/ui/components/separator"
 
 import { DetailList } from "@/components/detail-list"
-import { DocumentList } from "@/components/document-viewer"
 import { ExternalLink } from "@/components/external-link"
 import { SensitiveValue } from "@/components/sensitive-value"
 import { Copyable } from "@/components/copyable"
 import {
-  kycDocuments,
+  isLinkedInAdminLink,
   kycDocumentType,
+  registrationNumbers,
   type CompanyKyc,
+  type RegistrationNumber,
 } from "@/lib/company-kyc"
 
-function WebLink({ href }: { href: string | null | undefined }) {
+function WebLink({
+  href,
+  text,
+}: {
+  href: string | null | undefined
+  /** Shown instead of the address, where the address says little. */
+  text?: string
+}) {
   return (
     <ExternalLink
       href={href}
@@ -29,101 +40,124 @@ function WebLink({ href }: { href: string | null | undefined }) {
         ) : null
       }
     >
-      {safeUrl(href, { bareDomains: true })
-        ?.replace(/^https?:\/\//, "")
-        .replace(/\/$/, "")}
+      {text ??
+        safeUrl(href, { bareDomains: true })
+          ?.replace(/^https?:\/\//, "")
+          .replace(/\/$/, "")}
     </ExternalLink>
   )
 }
 
-export function CompanyKycDetails({
+export function CompanyCard({
   kyc,
-  showDocuments = true,
+  showIndustry = true,
 }: {
   kyc: CompanyKyc
-  showDocuments?: boolean
+  showIndustry?: boolean
 }) {
   return (
-    <>
-      <Card>
-        <CardHeader>
-          <CardTitle>Company</CardTitle>
-          {kyc.company_description && (
-            <CardDescription className="whitespace-pre-line">
+    <Card>
+      <CardHeader>
+        <CardTitle>Company</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <DetailList
+          items={[
+            ...(showIndustry
+              ? [{ label: "Industry", value: kyc.company_industry }]
+              : []),
+            {
+              label: "Official email",
+              value: <Copyable value={kyc.official_email} label="Email" />,
+            },
+            {
+              label: "Website",
+              value: <WebLink href={kyc.company_website || kyc.website_url} />,
+            },
+            {
+              label: "LinkedIn",
+              value: (
+                <>
+                  <WebLink href={kyc.linkedin_url} text="View LinkedIn page" />
+                  {isLinkedInAdminLink(kyc.linkedin_url) && (
+                    <span className="mt-1 flex items-center gap-1 text-xs text-warning">
+                      <TriangleAlert className="size-3.5 shrink-0" />
+                      Admin page link, which only the company can open.
+                    </span>
+                  )}
+                </>
+              ),
+            },
+            { label: "Address", value: kyc.company_address },
+          ]}
+        />
+        {kyc.company_description && (
+          <>
+            <Separator />
+            <p className="max-w-prose text-pretty whitespace-pre-line">
               {kyc.company_description}
-            </CardDescription>
-          )}
-        </CardHeader>
-        <CardContent>
-          <DetailList
-            items={[
-              { label: "Industry", value: kyc.company_industry },
-              {
-                label: "Official email",
-                value: <Copyable value={kyc.official_email} label="Email" />,
-              },
-              {
-                label: "Website",
-                value: (
-                  <WebLink href={kyc.company_website || kyc.website_url} />
-                ),
-              },
-              { label: "LinkedIn", value: <WebLink href={kyc.linkedin_url} /> },
-              { label: "Address", value: kyc.company_address },
-            ]}
-          />
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Registration</CardTitle>
-          <CardDescription>
-            Hidden by default. Reveal only what you need to verify.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <DetailList items={registrationItems(kyc)} />
-        </CardContent>
-      </Card>
-
-      {showDocuments && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Documents</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <DocumentList
-              documents={kycDocuments(kyc)}
-              className="sm:grid-cols-2"
-            />
-          </CardContent>
-        </Card>
-      )}
-    </>
+            </p>
+          </>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 
-function registrationItems(kyc: CompanyKyc) {
+export function RegistrationList({
+  numbers,
+  stacked = false,
+  lead = [],
+}: {
+  numbers: RegistrationNumber[]
+  stacked?: boolean
+  lead?: { label: string; value: ReactNode }[]
+}) {
+  const items = numbers.map(({ label, value }) => ({
+    label,
+    value: (
+      <Copyable value={value} label={label} pinned>
+        <SensitiveValue label={label} value={value} />
+      </Copyable>
+    ),
+  }))
+
+  return (
+    <DetailList
+      items={[...lead, ...items].map((item) => ({ ...item, wide: stacked }))}
+    />
+  )
+}
+
+export function RegistrationCard({
+  kyc,
+  stacked = false,
+}: {
+  kyc: CompanyKyc
+  stacked?: boolean
+}) {
   const type = kycDocumentType(kyc)
-  const numbers = [
-    ["Udyam number", "Udyam number", kyc.udyam_number],
-    [
-      "Registration number",
-      "registration number",
-      kyc.company_registration_number,
-    ],
-    ["GST number", "GST number", kyc.gst_number],
-    ["PAN", "PAN", kyc.pan_number],
-  ] as const
-  const given = numbers.filter(([, , value]) => value)
-  return [
-    ...(type || !given.length
-      ? [{ label: "Proof of business", value: type }]
-      : []),
-    ...given.map(([label, name, value]) => ({
-      label,
-      value: <SensitiveValue label={name} value={value} />,
-    })),
-  ]
+  const numbers = registrationNumbers(kyc)
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Registration</CardTitle>
+        <CardDescription>
+          Hidden by default. Reveal only what you need to verify.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <RegistrationList
+          numbers={numbers}
+          stacked={stacked}
+          lead={
+            type || !numbers.length
+              ? [{ label: "Proof of business", value: type }]
+              : []
+          }
+        />
+      </CardContent>
+    </Card>
+  )
 }

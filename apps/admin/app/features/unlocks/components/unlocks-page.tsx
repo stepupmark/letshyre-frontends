@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
+import { safeUrl } from "@workspace/api"
 import { FileText, Unlock } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 
@@ -91,7 +92,7 @@ const columns: DataTableColumn<UnlockedProfile>[] = [
         size="sm"
         render={
           <ExternalLink
-            href={row.original.candidate_resume}
+            href={safeUrl(row.original.candidate_resume)}
             fallback={
               <span className="text-xs text-muted-foreground">No resume</span>
             }
@@ -159,15 +160,18 @@ function Overview() {
           },
           {
             label: "Average AI score",
-            value: (
-              <>
-                {data?.engagement.avg_ai_score ?? 0}
-                <span className="text-sm font-normal text-muted-foreground">
-                  {" "}
-                  / 100
-                </span>
-              </>
-            ),
+            value:
+              data?.engagement.avg_ai_score == null ? (
+                "—"
+              ) : (
+                <>
+                  {data.engagement.avg_ai_score}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {" "}
+                    / 100
+                  </span>
+                </>
+              ),
           },
           {
             label: "Top employer",

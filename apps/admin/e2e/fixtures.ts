@@ -54,9 +54,8 @@ const DEFAULTS: Handlers = {
     success: true,
     data: { id: ADMIN.id, name: "Asha Rao", email: ADMIN.email },
   },
-  // the sidebar's pending counts load on every page
+  // the sidebar's pending count loads on every page
   "GET /user/v1/admin_kyc_management/": NOTHING,
-  "GET /user/v1/admin/jobs/": NOTHING,
 }
 
 /** The browser never reaches the real API; unknown calls fail the test. */

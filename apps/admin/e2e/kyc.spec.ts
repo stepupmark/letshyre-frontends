@@ -15,6 +15,10 @@ function kycServer() {
       ...MOCKS,
       [`GET ${DETAIL}`]: (route: Route) =>
         reply(route, { success: true, data: record }),
+      "GET /user/v1/admin_kyc_management_detail/12/": {
+        success: true,
+        data: { ...KYC, id: 12, company_name: "Saffron Health" },
+      },
       [`PATCH ${DETAIL}`]: async (route: Route) => {
         const body = route.request().postDataJSON() as Record<string, unknown>
         sent.push(body)
@@ -37,6 +41,7 @@ test("approving KYC asks first, sends Verified and leaves nothing to decide", as
   await expect(
     page.getByRole("heading", { level: 1, name: "Northwind Logistics" })
   ).toBeVisible()
+  await page.getByRole("button", { name: "Show PAN" }).click()
 
   await page.getByRole("button", { name: "Approve" }).click()
   const confirm = page.getByRole("alertdialog", {
@@ -55,6 +60,12 @@ test("approving KYC asks first, sends Verified and leaves nothing to decide", as
   ])
   await expect(page.getByRole("button", { name: "Approve" })).toBeHidden()
   await expect(page.getByRole("button", { name: "Reject" })).toBeHidden()
+
+  // nothing revealed for one company may carry over to the next
+  await page.getByRole("button", { name: "Next pending request" }).click()
+  await expect(page).toHaveURL("/dashboard/kyc/12")
+  await expect(page.getByRole("button", { name: "Show PAN" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Hide PAN" })).toHaveCount(0)
 })
 
 test("rejecting KYC at 768px needs remarks and shows them on the request", async ({
@@ -68,11 +79,13 @@ test("rejecting KYC at 768px needs remarks and shows them on the request", async
   await signIn()
   await page.goto("/dashboard/kyc/11")
 
-  await page.getByRole("tab", { name: "Documents" }).click()
-  await expect(page).toHaveURL(/view=documents/)
+  await page.getByRole("button", { name: "View" }).first().click()
+  const viewer = page.getByRole("dialog", { name: "Documents" })
   await expect(
-    page.getByRole("img", { name: "Certificate of incorporation" })
+    viewer.getByRole("img", { name: "Certificate of incorporation" })
   ).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(viewer).toBeHidden()
 
   await page.getByRole("button", { name: "Reject" }).click()
   const dialog = page.getByRole("dialog", {

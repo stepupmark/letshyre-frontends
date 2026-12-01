@@ -18,7 +18,7 @@
       "salary": "Salário"
     },
     "emptyTitle": "Ainda não há vagas",
-    "emptyBody": "Envie a descrição da vaga e nós preenchemos o formulário para você. Os candidatos que combinam aparecem assim que ela for aprovada.",
+    "emptyBody": "Envie a descrição da vaga e nós preenchemos o formulário para você. Os candidatos que combinam aparecem assim que ela for publicada.",
     "bulk": {
       "open": "Reabrir",
       "pause": "Pausar",
@@ -40,22 +40,17 @@
     "errorBody": "Nada mudou nelas. Verifique a conexão e tente de novo.",
     "openings_one": "{{count}} vaga",
     "openings_many": "{{count}} vagas",
-    "openings_other": "{{count}} vagas",
-    "pendingSkipped_one": "{{count}} aguardando aprovação não vai mudar",
-    "pendingSkipped_many": "{{count}} aguardando aprovação não vão mudar",
-    "pendingSkipped_other": "{{count}} aguardando aprovação não vão mudar"
+    "openings_other": "{{count}} vagas"
   },
   "status": {
     "open": "Aberta",
     "paused": "Pausada",
-    "closed": "Encerrada",
-    "pending": "Aguardando aprovação"
+    "closed": "Encerrada"
   },
   "statusWord": {
     "open": "aberta",
     "paused": "pausada",
-    "closed": "encerrada",
-    "pending": "aguardando aprovação"
+    "closed": "encerrada"
   },
   "workMode": {
     "on_site": "Presencial",
@@ -205,8 +200,6 @@
     "delete": "Excluir",
     "statusLabel": "Status da vaga",
     "manage": "Gerenciar esta vaga",
-    "pendingTitle": "Aguardando aprovação",
-    "pendingBody": "Revisamos as vagas novas antes que os candidatos as vejam, geralmente em um dia útil. Você ainda pode editá-la.",
     "aiJd": "Preenchido pela descrição",
     "overview": "Visão geral",
     "facts": {
@@ -244,8 +237,7 @@
     "discardBody": "Você editou esta vaga. Sair agora perde essas alterações.",
     "discard": "Descartar",
     "errorTitle": "Esta vaga não carregou.",
-    "errorBody": "Nada mudou nela. Verifique a conexão e tente de novo.",
-    "pendingStatus": "Você pode abrir, pausar ou encerrar esta vaga depois que ela for aprovada."
+    "errorBody": "Nada mudou nela. Verifique a conexão e tente de novo."
   },
   "recent": {
     "heading": "Vagas recentes",

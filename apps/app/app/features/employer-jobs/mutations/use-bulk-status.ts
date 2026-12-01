@@ -3,7 +3,7 @@ import { toast } from "sonner"
 
 import { undoToast } from "@/lib/undo-toast"
 
-import { ownStatus } from "../lib/employer-jobs"
+import { statusOf } from "../lib/employer-jobs"
 import type { Job } from "../schemas/employer-jobs.schema"
 import type { JobStatus } from "../types"
 import { useSetJobsStatus } from "./use-job-changes"
@@ -13,7 +13,7 @@ export function useBulkStatus() {
   const change = useSetJobsStatus()
 
   const apply = (jobs: Job[], status: JobStatus, onDone: () => void) => {
-    const before = new Map(jobs.map((job) => [job.id, ownStatus(job)] as const))
+    const before = new Map(jobs.map((job) => [job.id, statusOf(job)] as const))
     change.mutate(
       jobs.map((job) => ({ id: job.id, status })),
       {

@@ -66,43 +66,45 @@ export function RevenueSection({
           className="rounded-xl border"
         />
       ) : (
-        <KpiStrip
-          loading={loading}
-          items={[
-            {
-              label: "Total revenue",
-              value: formatCurrency(data?.total_revenue),
-              hint: `${formatCurrency(data?.today_revenue)} today`,
-              href: paymentsUrl(),
-            },
-            {
-              label: "This week",
-              value: formatCurrency(data?.weekly_revenue),
-              href: paymentsUrl(startOfWeek(), today),
-            },
-            {
-              label: "This month",
-              value: formatCurrency(data?.monthly_revenue),
-              href: paymentsUrl(
-                new Date(today.getFullYear(), today.getMonth(), 1),
-                today
-              ),
-            },
-            {
-              label: "Transactions",
-              value: formatNumber(data?.total_transactions),
-              href: "/dashboard/payments",
-            },
-            {
-              label: "Average order",
-              value: formatCurrency(data?.avg_order_value),
-            },
-            {
-              label: "Credits sold",
-              value: formatNumber(data?.total_credits_sold),
-            },
-          ]}
-        />
+        <div data-plain-ink>
+          <KpiStrip
+            loading={loading}
+            items={[
+              {
+                label: "Total revenue",
+                value: formatCurrency(data?.total_revenue),
+                hint: `${formatCurrency(data?.today_revenue)} today`,
+                href: paymentsUrl(),
+              },
+              {
+                label: "This week",
+                value: formatCurrency(data?.weekly_revenue),
+                href: paymentsUrl(startOfWeek(), today),
+              },
+              {
+                label: "This month",
+                value: formatCurrency(data?.monthly_revenue),
+                href: paymentsUrl(
+                  new Date(today.getFullYear(), today.getMonth(), 1),
+                  today
+                ),
+              },
+              {
+                label: "Transactions",
+                value: formatNumber(data?.total_transactions),
+                href: "/dashboard/payments",
+              },
+              {
+                label: "Average order",
+                value: formatCurrency(data?.avg_order_value),
+              },
+              {
+                label: "Credits sold",
+                value: formatNumber(data?.total_credits_sold),
+              },
+            ]}
+          />
+        </div>
       )}
 
       <Card>

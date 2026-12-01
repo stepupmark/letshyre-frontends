@@ -64,6 +64,7 @@
     "address": "Masukkan alamat lengkap.",
     "industry": "Pilih industri.",
     "linkedin": "Masukkan tautan linkedin.com, atau kosongkan.",
+    "linkedinAdmin": "Masukkan halaman LinkedIn publik perusahaan Anda.",
     "description": "Batasi hingga 1000 karakter."
   },
   "save": "Simpan perubahan",

@@ -161,11 +161,11 @@
     },
     "publish": {
       "title": "Post it",
-      "body": "Press Post job. We check new jobs before candidates see them, usually within a working day, and you can still edit the job while it waits."
+      "body": "Press Post job. Candidates can see the job straight away, and you can still edit it afterwards."
     },
     "manage": {
       "title": "Keep it current",
-      "body": "Once approved, the job is open. Pause it and it leaves the candidate pool until you reopen it, close it when the role is filled, and edit it whenever the details change."
+      "body": "A posted job is open. Pause it and it leaves the candidate pool until you reopen it, close it when the role is filled, and edit it whenever the details change."
     },
     "pickJob": {
       "title": "Pick a job",
@@ -379,7 +379,7 @@
       },
       "live": {
         "q": "How long until my job is live?",
-        "a": "We check new jobs before candidates see them, usually within a working day. You can edit the job while it waits."
+        "a": "It's live as soon as you post it. You can edit it at any time."
       },
       "modes": {
         "q": "What's the difference between AI matched and Applied?",

@@ -42,6 +42,7 @@
     "linkedinRequired": "회사 LinkedIn 페이지를 입력하세요",
     "linkedin": "올바른 LinkedIn 페이지 주소를 입력하세요",
     "linkedinDomain": "회사의 linkedin.com 페이지를 사용하세요",
+    "linkedinAdmin": "회사의 공개 LinkedIn 페이지를 입력하세요",
     "descriptionRequired": "회사가 하는 일을 설명해 주세요",
     "description": "500자 이상 작성하세요",
     "descriptionMax": "1000자 이내로 작성하세요",

@@ -27,7 +27,7 @@ export function EmptyState({
   return (
     <Empty className={className}>
       <EmptyHeader>
-        <EmptyMedia variant="icon">
+        <EmptyMedia variant="icon" className="bg-brand-muted text-brand-text">
           <Icon />
         </EmptyMedia>
         <EmptyTitle>{title}</EmptyTitle>

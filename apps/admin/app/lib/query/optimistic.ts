@@ -2,7 +2,6 @@ import type { QueryKey } from "@tanstack/react-query"
 
 import { queryClient } from "./query-client"
 
-// patches every cached query under `queryKey` and returns a function that undoes it
 export async function patchQueries<T>(
   queryKey: QueryKey,
   update: (data: T) => T

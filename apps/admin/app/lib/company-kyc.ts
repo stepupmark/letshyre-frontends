@@ -1,12 +1,11 @@
+import { safeUrl } from "@workspace/api"
 import { z } from "zod"
 
 import type { ViewerDocument } from "@/components/document-viewer"
-import { id } from "@/lib/schemas"
+import { id, text } from "@/lib/schemas"
 
 export const KYC_STATUSES = ["Pending", "Verified", "Rejected"] as const
 export type KycStatus = (typeof KYC_STATUSES)[number]
-
-const text = z.string().nullish()
 
 export const companyKycSchema = z.object({
   id,
@@ -33,15 +32,16 @@ export const companyKycSchema = z.object({
   registration_certificate: text,
   gst_certificate: text,
   address_proof: text,
-  authorized_id_proof: text,
-  bank_proof: text,
 })
 
 export type CompanyKyc = z.infer<typeof companyKycSchema>
 
+const INCORPORATION = "Certificate of incorporation"
+const GST = "GST certificate"
+
 const DOCUMENT_TYPES: Partial<Record<string, string>> = {
-  gst: "GST certificate",
-  incorporation: "Certificate of incorporation",
+  gst: GST,
+  incorporation: INCORPORATION,
   udyam: "Udyam registration number",
 }
 
@@ -51,15 +51,67 @@ export const kycDocumentType = (kyc: CompanyKyc) =>
     ? (DOCUMENT_TYPES[kyc.kyc_document_type] ?? kyc.kyc_document_type)
     : null
 
+/** The files that count as proof: the chosen one, listed even when it is missing. */
 export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
-  return [
+  const incorporation = {
+    label: INCORPORATION,
+    url: kyc.registration_certificate,
+  }
+  const gst = { label: GST, url: kyc.gst_certificate }
+
+  switch (kyc.kyc_document_type) {
+    case "gst":
+      return [gst]
+    case "incorporation":
+      return [incorporation]
+    case "udyam":
+      return []
+    // older applications chose no proof, so anything they uploaded is shown
+    default:
+      return [
+        incorporation,
+        gst,
+        { label: "Address proof", url: kyc.address_proof },
+      ].filter((doc) => doc.url)
+  }
+}
+
+/** `proves` names the document a number is checked against, where there is one. */
+export const registrationNumbers = (kyc: CompanyKyc) =>
+  [
+    { label: "Udyam number", value: kyc.udyam_number },
     {
-      label: "Certificate of incorporation",
-      url: kyc.registration_certificate,
+      label: "Registration number",
+      value: kyc.company_registration_number,
+      proves: INCORPORATION,
     },
-    { label: "GST certificate", url: kyc.gst_certificate },
-    { label: "Address proof", url: kyc.address_proof },
-    { label: "Authorised ID proof", url: kyc.authorized_id_proof },
-    { label: "Bank proof", url: kyc.bank_proof },
-  ]
+    { label: "GST number", value: kyc.gst_number, proves: GST },
+    { label: "PAN", value: kyc.pan_number },
+  ].filter((number) => number.value)
+
+export type RegistrationNumber = ReturnType<typeof registrationNumbers>[number]
+
+/** A company page's /admin/ address opens only for that company's own admins. */
+export function isLinkedInAdminLink(href: string | null | undefined) {
+  const url = safeUrl(href, { bareDomains: true })
+  if (!url) return false
+  const { hostname, pathname } = new URL(url)
+  return (
+    /(^|\.)linkedin\.com$/i.test(hostname) &&
+    /^\/(company|school|showcase)\/[^/]+\/admin(\/|$)/i.test(pathname)
+  )
+}
+
+export function hasKycProof(kyc: CompanyKyc) {
+  const uploaded = kycDocuments(kyc).some((doc) => safeUrl(doc.url))
+
+  switch (kyc.kyc_document_type) {
+    case "gst":
+    case "incorporation":
+      return uploaded
+    case "udyam":
+      return Boolean(kyc.udyam_number)
+    default:
+      return uploaded || registrationNumbers(kyc).length > 0
+  }
 }

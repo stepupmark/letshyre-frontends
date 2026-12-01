@@ -1,20 +1,15 @@
 import { z } from "zod"
 
-import { envelope, id, paginated } from "@/lib/schemas"
-
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
+import { envelope, id, num, paginated } from "@/lib/schemas"
 
 const money = z.union([z.string(), z.number()]).nullish()
 
 const paymentSummarySchema = z.object({
-  total_payments: count,
-  success_payments: count,
-  pending_payments: count,
-  failed_payments: count,
-  repeated_customers: count,
+  total_payments: num,
+  success_payments: num,
+  pending_payments: num,
+  failed_payments: num,
+  repeated_customers: num,
 })
 
 const paymentSchema = z.object({

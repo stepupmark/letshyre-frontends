@@ -42,6 +42,7 @@
     "linkedinRequired": "अपनी कंपनी का LinkedIn पेज दर्ज करें",
     "linkedin": "सही LinkedIn पेज का पता दर्ज करें",
     "linkedinDomain": "अपनी कंपनी का linkedin.com पेज इस्तेमाल करें",
+    "linkedinAdmin": "अपनी कंपनी का सार्वजनिक LinkedIn पेज दर्ज करें",
     "descriptionRequired": "बताएँ कि आपकी कंपनी क्या करती है",
     "description": "कम से कम 500 अक्षर लिखें",
     "descriptionMax": "1000 या उससे कम अक्षर लिखें",

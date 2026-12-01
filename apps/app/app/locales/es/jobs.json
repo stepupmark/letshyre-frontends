@@ -18,7 +18,7 @@
       "salary": "Salario"
     },
     "emptyTitle": "Aún no hay ofertas",
-    "emptyBody": "Suba una descripción del puesto y le rellenaremos el formulario. Los candidatos que encajen aparecerán en cuanto se apruebe.",
+    "emptyBody": "Suba una descripción del puesto y le rellenaremos el formulario. Los candidatos que encajen aparecerán en cuanto publique el puesto.",
     "bulk": {
       "open": "Reabrir",
       "pause": "Pausar",
@@ -40,22 +40,17 @@
     "errorBody": "No ha cambiado nada en ellos. Revisa tu conexión e inténtalo de nuevo.",
     "openings_one": "{{count}} vacante",
     "openings_many": "{{count}} vacantes",
-    "openings_other": "{{count}} vacantes",
-    "pendingSkipped_one": "{{count}} pendiente de aprobación no cambiará",
-    "pendingSkipped_many": "{{count}} pendientes de aprobación no cambiarán",
-    "pendingSkipped_other": "{{count}} pendientes de aprobación no cambiarán"
+    "openings_other": "{{count}} vacantes"
   },
   "status": {
     "open": "Abierta",
     "paused": "En pausa",
-    "closed": "Cerrada",
-    "pending": "Pendiente de aprobación"
+    "closed": "Cerrada"
   },
   "statusWord": {
     "open": "abierta",
     "paused": "en pausa",
-    "closed": "cerrada",
-    "pending": "pendiente de aprobación"
+    "closed": "cerrada"
   },
   "workMode": {
     "on_site": "Presencial",
@@ -205,8 +200,6 @@
     "delete": "Eliminar",
     "statusLabel": "Estado de la oferta",
     "manage": "Gestionar este empleo",
-    "pendingTitle": "Pendiente de aprobación",
-    "pendingBody": "Revisamos los empleos nuevos antes de que los vean los candidatos, normalmente en un día laborable. Aún puede editarlo.",
     "aiJd": "Rellenado con la descripción",
     "overview": "Resumen",
     "facts": {
@@ -244,8 +237,7 @@
     "discardBody": "Ha editado esta oferta. Si sale ahora, perderá esos cambios.",
     "discard": "Descartar",
     "errorTitle": "Este empleo no se cargó.",
-    "errorBody": "No ha cambiado nada en él. Revisa tu conexión e inténtalo de nuevo.",
-    "pendingStatus": "Podrás abrir, pausar o cerrar este empleo cuando se apruebe."
+    "errorBody": "No ha cambiado nada en él. Revisa tu conexión e inténtalo de nuevo."
   },
   "recent": {
     "heading": "Empleos recientes",

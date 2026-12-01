@@ -27,13 +27,14 @@ type ParamsUpdate = Partial<
 
 function Summary() {
   const summary = useQuery(paymentsQueries.summary())
-  if (summary.isError) return null
   const data = summary.data
 
   return (
     <KpiStrip
       className="mb-6"
       loading={summary.isPending}
+      error={data ? null : summary.error}
+      onRetry={() => void summary.refetch()}
       items={[
         { label: "Payments", value: formatNumber(data?.total_payments) },
         {

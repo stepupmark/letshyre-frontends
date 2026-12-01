@@ -10,7 +10,6 @@ import {
 
 interface FilterBarProps {
   search?: ReactNode
-  /** Filter fields shown in the popover, usually `FilterField`s. */
   children?: ReactNode
   /** How many of the popover's filters are set. */
   activeCount?: number

@@ -1,18 +1,13 @@
 import { z } from "zod"
 
-import { envelope, paginated } from "@/lib/schemas"
-
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
+import { envelope, num, paginated } from "@/lib/schemas"
 
 const unlocksOverviewSchema = z.object({
   summary: z.object({
-    total_unlocks: count,
-    today_unlocks: count,
-    week_unlocks: count,
-    month_unlocks: count,
+    total_unlocks: num,
+    today_unlocks: num,
+    week_unlocks: num,
+    month_unlocks: num,
   }),
   growth: z
     .object({
@@ -22,16 +17,16 @@ const unlocksOverviewSchema = z.object({
     })
     .nullish(),
   engagement: z.object({
-    unique_employers: count,
-    unique_candidates: count,
-    avg_ai_score: count,
+    unique_employers: num,
+    unique_candidates: num,
+    avg_ai_score: num,
   }),
   top_performer: z
     .object({
       top_employer: z
         .object({
           employer__user__name: z.string().nullish(),
-          total: count,
+          total: num,
         })
         .nullish(),
     })
