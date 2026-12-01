@@ -15,7 +15,7 @@ import { DetailPage } from "@/components/detail-page"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 import { useDocumentTitle } from "@/hooks/use-document-title"
 import { hasKycProof } from "@/lib/company-kyc"
-import { formatDate } from "@/lib/format"
+import { formatDate, formatRelative } from "@/lib/format"
 
 import { useApproveKyc } from "../mutations/use-review-kyc"
 import { kycQueries } from "../queries/kyc.queries"
@@ -53,6 +53,9 @@ export function KycReviewPage() {
         <>
           <KycStatusBadge status={status} />
           <span>Submitted {formatDate(record?.created_at)}</span>
+          {status === "Pending" && record?.created_at && (
+            <span>· {formatRelative(record.created_at)}</span>
+          )}
         </>
       }
       actions={

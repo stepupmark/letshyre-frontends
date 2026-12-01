@@ -51,14 +51,6 @@ export function CompanyCard({
         <CardTitle>Company</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {kyc.company_description && (
-          <>
-            <p className="max-w-prose text-pretty whitespace-pre-line">
-              {kyc.company_description}
-            </p>
-            <Separator />
-          </>
-        )}
         <DetailList
           items={[
             ...(showIndustry
@@ -76,6 +68,14 @@ export function CompanyCard({
             { label: "Address", value: kyc.company_address },
           ]}
         />
+        {kyc.company_description && (
+          <>
+            <Separator />
+            <p className="max-w-prose text-pretty whitespace-pre-line">
+              {kyc.company_description}
+            </p>
+          </>
+        )}
       </CardContent>
     </Card>
   )
