@@ -48,6 +48,7 @@ const candidateProfileSchema = z.object({
       level: text,
       field: text,
       stream: text,
+      duration: text,
       start_year: yearOrNumber,
       end_year: yearOrNumber,
       percentage: yearOrNumber,
@@ -57,6 +58,7 @@ const candidateProfileSchema = z.object({
     z.object({
       company: text,
       role: text,
+      duration: text,
       start_date: text,
       end_date: text,
       description: text,

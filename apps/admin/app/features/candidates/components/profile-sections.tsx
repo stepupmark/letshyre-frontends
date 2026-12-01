@@ -16,7 +16,9 @@ export function Timeline({
         <div key={item.key}>
           {index > 0 && <Separator className="mb-4" />}
           <p className="font-medium">{item.title}</p>
-          <p className="text-xs text-muted-foreground">{item.meta}</p>
+          {item.meta && (
+            <p className="text-xs text-muted-foreground">{item.meta}</p>
+          )}
           {item.body && (
             <div className="mt-2 text-sm whitespace-pre-line text-muted-foreground">
               {item.body}

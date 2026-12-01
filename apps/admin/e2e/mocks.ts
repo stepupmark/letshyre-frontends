@@ -443,8 +443,7 @@ export const MOCKS: Handlers = {
         {
           company: "Ledger & Co",
           role: "Analyst",
-          start_date: "2019-06-01",
-          end_date: null,
+          duration: "5 years 6 months",
           description: "Monthly close and variance reporting for 12 clients.",
         },
       ],

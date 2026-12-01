@@ -7,7 +7,12 @@ import { formatDate } from "@/lib/format"
 import type { CandidateProfile } from "../schemas/candidates.schema"
 import { Empty, Timeline } from "./profile-sections"
 
-function range(start: unknown, end: unknown) {
+type Year = string | number | null | undefined
+
+// sign-up saves `duration`; only some records carry start and end instead
+function period(duration: string | null | undefined, start: Year, end: Year) {
+  if (duration) return duration
+  if (!start && !end) return null
   return [start, end || "Present"].filter(Boolean).join(" – ")
 }
 
@@ -28,7 +33,8 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
             items={profile.experience.map((job, index) => ({
               key: `${job.company}-${index}`,
               title: [job.role, job.company].filter(Boolean).join(" at "),
-              meta: range(
+              meta: period(
+                job.duration,
                 job.start_date && formatDate(job.start_date),
                 job.end_date && formatDate(job.end_date)
               ),
@@ -50,7 +56,7 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
                 [school.degree ?? school.level, school.field ?? school.stream]
                   .filter(Boolean)
                   .join(", "),
-                range(school.start_year, school.end_year),
+                period(school.duration, school.start_year, school.end_year),
                 school.percentage && `${school.percentage}%`,
               ]
                 .filter(Boolean)
