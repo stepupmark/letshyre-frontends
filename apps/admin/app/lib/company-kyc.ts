@@ -1,12 +1,10 @@
 import { z } from "zod"
 
 import type { ViewerDocument } from "@/components/document-viewer"
-import { id } from "@/lib/schemas"
+import { id, text } from "@/lib/schemas"
 
 export const KYC_STATUSES = ["Pending", "Verified", "Rejected"] as const
 export type KycStatus = (typeof KYC_STATUSES)[number]
-
-const text = z.string().nullish()
 
 export const companyKycSchema = z.object({
   id,

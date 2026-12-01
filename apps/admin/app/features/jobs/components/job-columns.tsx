@@ -5,7 +5,7 @@ import { RelativeTime } from "@/components/relative-time"
 import { formatNumber } from "@/lib/format"
 
 import type { Job } from "../schemas/jobs.schema"
-import { JobStatusBadge } from "./job-badges"
+import { EmploymentType, JobStatusBadge } from "./job-badges"
 
 export const columns: DataTableColumn<Job>[] = [
   {
@@ -46,9 +46,7 @@ export const columns: DataTableColumn<Job>[] = [
     header: "Type",
     cell: ({ row }) => (
       <div className="flex flex-col text-xs">
-        <span className="capitalize">
-          {row.original.employment_type?.replace(/_/g, " ") || "—"}
-        </span>
+        <EmploymentType value={row.original.employment_type || "—"} />
         <span className="text-muted-foreground">
           {row.original.industry_type}
         </span>

@@ -1,18 +1,6 @@
 import { z } from "zod"
 
-import { envelope, id, paginated } from "@/lib/schemas"
-
-const text = z.string().nullish()
-const num = z.number().nullish()
-const list = <T extends z.ZodType>(item: T) =>
-  z
-    .array(item)
-    .nullish()
-    .transform((value) => value ?? [])
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
+import { count, envelope, id, list, num, paginated, text } from "@/lib/schemas"
 
 export const JOB_STATUSES = ["open", "paused", "closed"] as const
 const jobSchema = z.object({

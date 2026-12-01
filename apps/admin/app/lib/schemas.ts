@@ -19,3 +19,15 @@ export const paginated = <T extends z.ZodType>(item: T) =>
   })
 
 export const id = z.union([z.string(), z.number()]).transform(String)
+
+export const text = z.string().nullish()
+
+export const num = z.number().nullish()
+
+export const list = <T extends z.ZodType>(item: T) =>
+  z
+    .array(item)
+    .nullish()
+    .transform((value) => value ?? [])
+
+export const count = num.transform((value) => value ?? 0)

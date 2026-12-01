@@ -1,11 +1,6 @@
 import { z } from "zod"
 
-import { envelope, paginated } from "@/lib/schemas"
-
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
+import { count, envelope, paginated } from "@/lib/schemas"
 
 const unlocksOverviewSchema = z.object({
   summary: z.object({

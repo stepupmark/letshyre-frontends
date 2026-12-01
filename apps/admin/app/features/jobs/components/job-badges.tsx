@@ -6,6 +6,10 @@ const statusTone: Record<string, StatusTone> = {
   closed: "neutral",
 }
 
+export function EmploymentType({ value }: { value: string }) {
+  return <span className="capitalize">{value.replace(/_/g, " ")}</span>
+}
+
 export function JobStatusBadge({
   status,
 }: {

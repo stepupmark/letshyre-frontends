@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/format"
 
 import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
-import { JobStatusBadge } from "./job-badges"
+import { EmploymentType, JobStatusBadge } from "./job-badges"
 
 function between(
   min: number | null | undefined,
@@ -103,9 +103,7 @@ function Details({ job }: { job: JobDetail }) {
               {
                 label: "Employment",
                 value: job.employment_type && (
-                  <span className="capitalize">
-                    {job.employment_type.replace(/_/g, " ")}
-                  </span>
+                  <EmploymentType value={job.employment_type} />
                 ),
               },
               { label: "Industry", value: job.industry_type },

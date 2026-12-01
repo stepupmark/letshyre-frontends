@@ -1,18 +1,8 @@
 import { z } from "zod"
 
-import { envelope, id, paginated } from "@/lib/schemas"
+import { count, envelope, id, list, paginated, text } from "@/lib/schemas"
 
-const text = z.string().nullish()
 const yearOrNumber = z.union([z.string(), z.number()]).nullish()
-const list = <T extends z.ZodType>(item: T) =>
-  z
-    .array(item)
-    .nullish()
-    .transform((value) => value ?? [])
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
 
 export const GENDERS = ["Male", "Female", "Other"] as const
 export const INDUSTRIES = [

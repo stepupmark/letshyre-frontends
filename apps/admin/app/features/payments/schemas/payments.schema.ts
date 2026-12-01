@@ -1,11 +1,6 @@
 import { z } from "zod"
 
-import { envelope, id, paginated } from "@/lib/schemas"
-
-const count = z
-  .number()
-  .nullish()
-  .transform((value) => value ?? 0)
+import { count, envelope, id, paginated } from "@/lib/schemas"
 
 const money = z.union([z.string(), z.number()]).nullish()
 
