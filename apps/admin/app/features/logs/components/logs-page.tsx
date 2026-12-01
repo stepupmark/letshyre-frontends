@@ -112,18 +112,8 @@ export function LogsPage() {
         }}
       >
         <TabsList>
-          <TabsTrigger
-            value="email"
-            className="data-active:text-brand-text dark:data-active:text-brand-text"
-          >
-            Email
-          </TabsTrigger>
-          <TabsTrigger
-            value="sms"
-            className="data-active:text-brand-text dark:data-active:text-brand-text"
-          >
-            SMS
-          </TabsTrigger>
+          <TabsTrigger value="email">Email</TabsTrigger>
+          <TabsTrigger value="sms">SMS</TabsTrigger>
         </TabsList>
       </Tabs>
     ),

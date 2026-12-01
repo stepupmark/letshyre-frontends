@@ -106,11 +106,7 @@ export function KycListPage() {
           >
             <TabsList>
               {KYC_STATUSES.map((value) => (
-                <TabsTrigger
-                  key={value}
-                  value={value}
-                  className="data-active:text-brand-text dark:data-active:text-brand-text"
-                >
+                <TabsTrigger key={value} value={value}>
                   {value}
                 </TabsTrigger>
               ))}
