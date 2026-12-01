@@ -26,7 +26,7 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 import { formatDate } from "@/lib/format"
 import { kycDocuments } from "@/lib/company-kyc"
 import { useSearchState } from "@/lib/search-params"
-import { CompanyKycDetails } from "@/components/company-kyc-details"
+import { CompanyCard, RegistrationCard } from "@/components/company-kyc-details"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 
 import { useApproveKyc } from "../mutations/use-review-kyc"
@@ -80,7 +80,8 @@ export function KycReviewPage() {
 
   const details = record && (
     <div className="grid gap-4">
-      <CompanyKycDetails kyc={record} showDocuments={false} />
+      <CompanyCard kyc={record} />
+      <RegistrationCard kyc={record} />
     </div>
   )
   const viewer = (

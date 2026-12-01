@@ -1,23 +1,58 @@
 import { Link, useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
+import { safeUrl } from "@workspace/api"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
+import { Separator } from "@workspace/ui/components/separator"
 
 import { DetailList } from "@/components/detail-list"
 import { DetailPage } from "@/components/detail-page"
 import { EmptyState } from "@/components/feedback/empty-state"
-import { CompanyKycDetails } from "@/components/company-kyc-details"
+import { CompanyCard, RegistrationCard } from "@/components/company-kyc-details"
+import { DocumentList } from "@/components/document-viewer"
 import { KycStatusBadge } from "@/components/kyc-status-badge"
 import { Copyable } from "@/components/copyable"
 import { useDocumentTitle } from "@/hooks/use-document-title"
+import { kycDocuments, type CompanyKyc } from "@/lib/company-kyc"
 import { formatDate, formatNumber } from "@/lib/format"
 
 import { employersQueries } from "../queries/employers.queries"
+
+function DocumentsCard({ kyc }: { kyc: CompanyKyc }) {
+  const documents = kycDocuments(kyc)
+  const uploaded = documents.filter((doc) => safeUrl(doc.url)).length
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Documents</CardTitle>
+        <CardDescription className="tabular-nums">
+          {uploaded} of {documents.length} uploaded
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <DocumentList documents={documents} className="sm:grid-cols-2" />
+      </CardContent>
+    </Card>
+  )
+}
+
+function JobCount({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex flex-col-reverse">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="text-2xl font-semibold tabular-nums">
+        {formatNumber(value)}
+      </dd>
+    </div>
+  )
+}
 
 export function EmployerProfilePage() {
   const { id = "" } = useParams()
@@ -50,7 +85,6 @@ export function EmployerProfilePage() {
         kyc &&
         kyc.kyc_status !== "Verified" && (
           <Button
-            variant="outline"
             nativeButton={false}
             render={<Link to={`/dashboard/kyc/${kyc.id}`} />}
           >
@@ -60,10 +94,13 @@ export function EmployerProfilePage() {
       }
     >
       {data && (
-        <div className="grid gap-4 xl:grid-cols-3">
+        <div className="grid items-start gap-4 xl:grid-cols-3">
           <div className="grid gap-4 xl:col-span-2">
             {kyc ? (
-              <CompanyKycDetails kyc={kyc} showIndustry={false} />
+              <>
+                <CompanyCard kyc={kyc} showIndustry={false} />
+                <DocumentsCard kyc={kyc} />
+              </>
             ) : (
               <Card>
                 <CardContent>
@@ -75,32 +112,35 @@ export function EmployerProfilePage() {
               </Card>
             )}
           </div>
-          <Card className="h-fit">
-            <CardHeader>
-              <CardTitle>Account</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <DetailList
-                items={[
-                  { label: "Name", value: data.user_name },
-                  { label: "Role", value: data.role },
-                  {
-                    label: "Email",
-                    wide: true,
-                    value: <Copyable value={data.email} label="Email" />,
-                  },
-                  {
-                    label: "Jobs posted",
-                    value: formatNumber(data.total_jobs_posted),
-                  },
-                  {
-                    label: "Open jobs",
-                    value: formatNumber(data.open_jobs_posted),
-                  },
-                ]}
-              />
-            </CardContent>
-          </Card>
+          <div className="grid gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Account</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <dl className="grid grid-cols-2 gap-4">
+                  <JobCount
+                    label="Jobs posted"
+                    value={data.total_jobs_posted}
+                  />
+                  <JobCount label="Open jobs" value={data.open_jobs_posted} />
+                </dl>
+                <Separator />
+                <DetailList
+                  items={[
+                    { label: "Name", value: data.user_name, wide: true },
+                    {
+                      label: "Email",
+                      value: <Copyable value={data.email} label="Email" />,
+                      wide: true,
+                    },
+                    { label: "Role", value: data.role, wide: true },
+                  ]}
+                />
+              </CardContent>
+            </Card>
+            {kyc && <RegistrationCard kyc={kyc} stacked />}
+          </div>
         </div>
       )}
     </DetailPage>
