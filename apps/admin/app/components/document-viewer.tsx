@@ -6,7 +6,6 @@ import {
   ExternalLink as ExternalLinkIcon,
   FileText,
   FileX,
-  Maximize2,
 } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
@@ -35,15 +34,13 @@ interface DocumentViewerProps {
   documents: ViewerDocument[]
   index: number
   onIndexChange: (index: number) => void
-  onExpand?: () => void
   className?: string
 }
 
-export function DocumentViewer({
+function DocumentViewer({
   documents,
   index,
   onIndexChange,
-  onExpand,
   className,
 }: DocumentViewerProps) {
   const current = documents[index]
@@ -131,16 +128,6 @@ export function DocumentViewer({
             disabled
           >
             <ExternalLinkIcon />
-          </Button>
-        )}
-        {onExpand && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Full screen"
-            onClick={onExpand}
-          >
-            <Maximize2 />
           </Button>
         )}
       </div>
