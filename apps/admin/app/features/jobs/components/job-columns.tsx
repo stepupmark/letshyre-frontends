@@ -27,7 +27,7 @@ export const columns: DataTableColumn<Job>[] = [
           {row.original.title || "Untitled job"}
         </Link>
         <span className="text-xs text-muted-foreground">
-          {[row.original.company_name, row.original.employer_name]
+          {[...new Set([row.original.company_name, row.original.employer_name])]
             .filter(Boolean)
             .join(" · ")}
         </span>
