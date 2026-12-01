@@ -91,6 +91,17 @@ export const registrationNumbers = (kyc: CompanyKyc) =>
 
 export type RegistrationNumber = ReturnType<typeof registrationNumbers>[number]
 
+/** A company page's /admin/ address opens only for that company's own admins. */
+export function isLinkedInAdminLink(href: string | null | undefined) {
+  const url = safeUrl(href, { bareDomains: true })
+  if (!url) return false
+  const { hostname, pathname } = new URL(url)
+  return (
+    /(^|\.)linkedin\.com$/i.test(hostname) &&
+    /^\/(company|school|showcase)\/[^/]+\/admin(\/|$)/i.test(pathname)
+  )
+}
+
 export function hasKycProof(kyc: CompanyKyc) {
   const uploaded = kycDocuments(kyc).some((doc) => safeUrl(doc.url))
 

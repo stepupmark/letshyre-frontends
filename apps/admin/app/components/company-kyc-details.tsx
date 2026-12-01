@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { safeUrl } from "@workspace/api"
+import { TriangleAlert } from "lucide-react"
 import {
   Card,
   CardContent,
@@ -14,6 +15,7 @@ import { ExternalLink } from "@/components/external-link"
 import { SensitiveValue } from "@/components/sensitive-value"
 import { Copyable } from "@/components/copyable"
 import {
+  isLinkedInAdminLink,
   kycDocumentType,
   registrationNumbers,
   type CompanyKyc,
@@ -64,7 +66,20 @@ export function CompanyCard({
               label: "Website",
               value: <WebLink href={kyc.company_website || kyc.website_url} />,
             },
-            { label: "LinkedIn", value: <WebLink href={kyc.linkedin_url} /> },
+            {
+              label: "LinkedIn",
+              value: (
+                <>
+                  <WebLink href={kyc.linkedin_url} />
+                  {isLinkedInAdminLink(kyc.linkedin_url) && (
+                    <span className="mt-1 flex items-center gap-1 text-xs text-warning">
+                      <TriangleAlert className="size-3.5 shrink-0" />
+                      Admin page link, which only the company can open.
+                    </span>
+                  )}
+                </>
+              ),
+            },
             { label: "Address", value: kyc.company_address },
           ]}
         />
