@@ -1,5 +1,4 @@
 import { Button } from "@workspace/ui/components/button"
-import { Progress } from "@workspace/ui/components/progress"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { RelativeTime } from "@/components/relative-time"
@@ -48,23 +47,6 @@ export const columns: DataTableColumn<Candidate>[] = [
     meta: { priority: "low", csv: (row) => ({ Location: row.location }) },
     header: "Location",
     cell: ({ row }) => row.original.location || "—",
-  },
-  {
-    id: "profile",
-    meta: { csv: (row) => ({ "Profile %": row.profile_completion_score }) },
-    header: "Profile",
-    cell: ({ row }) => (
-      <div className="flex w-28 items-center gap-2">
-        <Progress
-          className="flex-1"
-          value={row.original.profile_completion_score}
-          aria-label={`Profile ${row.original.profile_completion_score}% complete`}
-        />
-        <span className="text-xs text-muted-foreground tabular-nums">
-          {row.original.profile_completion_score}%
-        </span>
-      </div>
-    ),
   },
   {
     id: "joined",
