@@ -147,7 +147,6 @@
     "desiredLow": "Desired pay must be higher than your expected pay",
     "industry": "Choose an industry",
     "locations": "Add at least one city",
-    "proofType": "Choose which letter you'll upload",
     "file": "Upload this document",
     "fileInvalid": "Use a file of an accepted type, up to 5 MB",
     "resume": "Upload your resume",

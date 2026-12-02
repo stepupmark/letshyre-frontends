@@ -145,7 +145,6 @@ export const MESSAGES = [
   "desiredLow",
   "industry",
   "locations",
-  "proofType",
   "file",
   "fileInvalid",
 ] as const
@@ -243,9 +242,7 @@ export const makeSchema = (m: Messages) => {
     preferred_locations: z.array(z.string()).min(1, m.locations),
     resignation_letter: document("resignation_letter"),
     experience_letter: document("experience_letter"),
-    notice_period_proof_type: z
-      .string()
-      .refine((v) => oneOf(PROOF_TYPES, v), m.proofType),
+    notice_period_proof_type: z.enum(["", ...PROOF_TYPES]),
     notice_period_proof: document("notice_period_proof"),
     present_offer: document("present_offer"),
   })

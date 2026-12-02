@@ -171,7 +171,9 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(desiredLow).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
-  await page.getByLabel("Notice period proof", { exact: true }).click()
+  await page
+    .getByRole("combobox", { name: "Notice period proof (optional)" })
+    .click()
   await page.getByRole("option", { name: "Relieving letter" }).click()
   const files = page.locator('input[type="file"]')
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))

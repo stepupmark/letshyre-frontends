@@ -149,7 +149,6 @@
     "desiredLow": "La rémunération souhaitée doit être supérieure à la rémunération attendue",
     "industry": "Choisissez un secteur",
     "locations": "Ajoutez au moins une ville",
-    "proofType": "Choisissez la lettre que vous allez importer",
     "file": "Importez ce document",
     "fileInvalid": "Utilisez un fichier d'un type accepté, jusqu'à 5 Mo",
     "resume": "Importez votre CV",

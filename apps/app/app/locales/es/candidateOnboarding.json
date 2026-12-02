@@ -149,7 +149,6 @@
     "desiredLow": "El salario deseado debe ser mayor que el salario esperado",
     "industry": "Elija un sector",
     "locations": "Añada al menos una ciudad",
-    "proofType": "Elija qué carta va a subir",
     "file": "Suba este documento",
     "fileInvalid": "Use un archivo de un tipo aceptado, de hasta 5 MB",
     "resume": "Suba su currículum",
