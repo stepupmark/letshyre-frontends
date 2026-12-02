@@ -21,6 +21,7 @@ import { useFieldValid } from "@/hooks/use-field-valid"
 
 import {
   lastDayRange,
+  PAY_CHECKS,
   payRaise,
   type Values,
 } from "../../schemas/onboarding-form.schema"
@@ -43,7 +44,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
       ? payRaise({ current_ctc: now, expected_ctc: next })
       : 0
   const payField = (name: "current_ctc" | "expected_ctc" | "desired_ctc") =>
-    checkOnBlur(form, name, { format: asciiDecimal })
+    checkOnBlur(form, name, { format: asciiDecimal, also: PAY_CHECKS[name] })
 
   return (
     <FieldGroup>

@@ -22,6 +22,7 @@ import type { ResumeState } from "../lib/resume-state"
 import {
   makeSchema,
   MESSAGES,
+  PAY_CHECKS,
   STEPS,
   type Messages,
   type StepId,
@@ -83,9 +84,7 @@ export function CandidateOnboarding({
     defaultValues: start.values,
     mode: "onSubmit",
   })
-  useLiveErrors(form, {
-    recheck: { current_ctc: ["expected_ctc"], expected_ctc: ["desired_ctc"] },
-  })
+  useLiveErrors(form, { recheck: PAY_CHECKS })
   const saves = useDraftAutosave(form, resume)
   const restored = useStoredFiles(form, (file) => {
     setResume((prev) => (prev.review ? { ...prev, file } : prev))

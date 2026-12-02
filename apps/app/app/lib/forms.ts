@@ -99,7 +99,8 @@ export function checkOnLeave<T extends FieldValues>(
 
 /**
  * register() that checks a field when it's left, empty or not, never while
- * typing. `format` rewrites each keystroke, `tidy` the value on blur. Pair with
+ * typing. `format` rewrites each keystroke, `tidy` the value on blur, and `also`
+ * names filled fields whose rule compares against this one. Pair with
  * `mode: "onSubmit"` and useLiveErrors, which clears the error once fixed.
  */
 export function checkOnBlur<T extends FieldValues>(
@@ -108,9 +109,11 @@ export function checkOnBlur<T extends FieldValues>(
   {
     format,
     tidy,
+    also = [],
   }: {
     format?: (value: string) => string
     tidy?: (value: string) => string
+    also?: Path<T>[]
   } = {}
 ): UseFormRegisterReturn<Path<T>> {
   const field = form.register(name, {
@@ -123,7 +126,11 @@ export function checkOnBlur<T extends FieldValues>(
           name,
           tidy(String(event.target.value)) as PathValue<T, Path<T>>
         )
-      if (leftOnPurpose(event)) afterPress(() => void form.trigger(name))
+      if (!leftOnPurpose(event)) return
+      const filled = also.filter(
+        (other) => form.getFieldState(other).isTouched && form.getValues(other)
+      )
+      afterPress(() => void form.trigger([name, ...filled]))
     },
   })
   if (!format) return field

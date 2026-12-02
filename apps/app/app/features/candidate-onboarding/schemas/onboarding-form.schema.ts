@@ -168,6 +168,14 @@ export const payRaise = (v: { current_ctc: string; expected_ctc: string }) =>
 const payOk = (v: { current_ctc: string; expected_ctc: string }) =>
   Number(v.expected_ctc) >= Number(v.current_ctc)
 
+type Pay = "current_ctc" | "expected_ctc" | "desired_ctc"
+/** Each pay is compared with the one before it, so changing it re-checks the next. */
+export const PAY_CHECKS: Record<Pay, Pay[]> = {
+  current_ctc: ["expected_ctc"],
+  expected_ctc: ["desired_ctc"],
+  desired_ctc: [],
+}
+
 export const desiredOk = (v: { expected_ctc: string; desired_ctc: string }) =>
   Number(v.desired_ctc) > Number(v.expected_ctc)
 

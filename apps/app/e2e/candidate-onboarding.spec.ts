@@ -140,28 +140,34 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(
     page.getByRole("group", { name: "Last working day" }).getByLabel("Day")
   ).toHaveValue("28")
+  // desired filled first is still checked once expected pay is known
+  const desiredLow = page.getByText(
+    "Desired pay must be higher than your expected pay"
+  )
+  const expectedLow = page.getByText(
+    "Expected pay can't be lower than your current pay"
+  )
+  await page.getByLabel("Desired pay (LPA)").fill("2")
+  await page.getByLabel("Current pay (LPA)").fill("8.5")
+  await page.getByLabel("Expected pay (LPA)").fill("9")
+  await page.keyboard.press("Tab")
+  await expect(desiredLow).toBeVisible()
   await page.getByLabel("Current pay (LPA)").fill("12")
-  await page.getByLabel("Expected pay (LPA)").fill("10")
+  await page.keyboard.press("Tab")
+  await expect(expectedLow).toBeVisible()
   await page.getByLabel("Industry you want to work in").click()
   await page.getByRole("option", { name: "Information technology" }).click()
   await page.getByLabel("Where you'd like to work").fill("Kochi, Bengaluru")
   await page.getByLabel("Where you'd like to work").press("Enter")
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(
-    page.getByText("Expected pay can't be lower than your current pay")
-  ).toBeVisible()
+  await expect(expectedLow).toBeVisible()
   // fixing the other side of a comparison clears it too
-  await page.getByLabel("Current pay (LPA)").fill("9")
-  await expect(
-    page.getByText("Expected pay can't be lower than your current pay")
-  ).toBeHidden()
-  await page.getByLabel("Desired pay (LPA)").fill("10")
+  await page.getByLabel("Current pay (LPA)").fill("8")
+  await expect(expectedLow).toBeHidden()
+  await page.getByLabel("Desired pay (LPA)").fill("9")
   await page.getByRole("button", { name: "Continue" }).click()
-  const desiredLow = page.getByText(
-    "Desired pay must be higher than your expected pay"
-  )
   await expect(desiredLow).toBeVisible()
-  await page.getByLabel("Expected pay (LPA)").fill("9.5")
+  await page.getByLabel("Expected pay (LPA)").fill("8.5")
   await expect(desiredLow).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
