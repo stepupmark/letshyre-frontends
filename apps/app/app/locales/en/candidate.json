@@ -147,7 +147,7 @@
       "city": "City you live in"
     },
     "work": {
-      "title": "Work and pay",
+      "title": "Work",
       "company": "Current or last company",
       "lastDay": "Last working day"
     },

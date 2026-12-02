@@ -4,7 +4,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import { useQuery } from "@tanstack/react-query"
 import {
   BriefcaseBusiness,
-  IndianRupee,
+  Briefcase,
   Mail,
   MapPin,
   Target,
@@ -116,12 +116,7 @@ function Loaded({ profile }: { profile: Profile }) {
         <Section title={t("own.contact.title")} icon={Mail} boxed delay={200}>
           <ContactFacts profile={profile} />
         </Section>
-        <Section
-          title={t("own.work.title")}
-          icon={IndianRupee}
-          boxed
-          delay={260}
-        >
+        <Section title={t("own.work.title")} icon={Briefcase} boxed delay={260}>
           <WorkFacts profile={profile} />
         </Section>
         <Section
