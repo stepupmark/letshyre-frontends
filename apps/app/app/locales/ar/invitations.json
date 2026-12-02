@@ -235,7 +235,13 @@
     "reportUnread_two": "غير صالح: {{count}}",
     "reportUnread_few": "غير صالح: {{count}}",
     "reportUnread_many": "غير صالح: {{count}}",
-    "reportUnread_other": "غير صالح: {{count}}"
+    "reportUnread_other": "غير صالح: {{count}}",
+    "reportOverflow_zero": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_one": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_two": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_few": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_many": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_other": "فوق الحد، بقيت في المربع: {{count}}"
   },
   "result": {
     "titleSent_zero": "دعوات في الطريق",

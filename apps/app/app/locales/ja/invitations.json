@@ -215,7 +215,8 @@
     "notReady": "未完成",
     "fix": "修正",
     "reportRepeat_other": "重複 {{count}}件",
-    "reportUnread_other": "無効 {{count}}件"
+    "reportUnread_other": "無効 {{count}}件",
+    "reportOverflow_other": "上限超過(入力欄に残しています):{{count}}"
   },
   "result": {
     "titleSent_other": "件の招待を送信しました",

@@ -223,7 +223,10 @@
     "reportRepeat_other": "{{count}} duplicados",
     "reportUnread_one": "{{count}} inválido",
     "reportUnread_many": "{{count}} inválidos",
-    "reportUnread_other": "{{count}} inválidos"
+    "reportUnread_other": "{{count}} inválidos",
+    "reportOverflow_one": "Acima do limite, mantidos na caixa: {{count}}",
+    "reportOverflow_many": "Acima do limite, mantidos na caixa: {{count}}",
+    "reportOverflow_other": "Acima do limite, mantidos na caixa: {{count}}"
   },
   "result": {
     "titleSent_one": "convite a caminho",

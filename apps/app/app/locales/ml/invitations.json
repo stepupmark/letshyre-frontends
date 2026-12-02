@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} ആവർത്തനം",
     "reportRepeat_other": "{{count}} ആവർത്തനം",
     "reportUnread_one": "{{count}} അസാധു",
-    "reportUnread_other": "{{count}} അസാധു"
+    "reportUnread_other": "{{count}} അസാധു",
+    "reportOverflow_one": "പരിധിക്ക് മുകളിൽ, ബോക്സിൽ സൂക്ഷിച്ചു: {{count}}",
+    "reportOverflow_other": "പരിധിക്ക് മുകളിൽ, ബോക്സിൽ സൂക്ഷിച്ചു: {{count}}"
   },
   "result": {
     "titleSent_one": "ക്ഷണം വഴിയിലാണ്",

@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}}টি ডুপ্লিকেট",
     "reportRepeat_other": "{{count}}টি ডুপ্লিকেট",
     "reportUnread_one": "{{count}}টি অবৈধ",
-    "reportUnread_other": "{{count}}টি অবৈধ"
+    "reportUnread_other": "{{count}}টি অবৈধ",
+    "reportOverflow_one": "সীমার বেশি, বক্সে রাখা হয়েছে: {{count}}",
+    "reportOverflow_other": "সীমার বেশি, বক্সে রাখা হয়েছে: {{count}}"
   },
   "result": {
     "titleSent_one": "আমন্ত্রণ পথে",

@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} dubbel",
     "reportRepeat_other": "{{count}} dubbel",
     "reportUnread_one": "{{count}} ongeldig",
-    "reportUnread_other": "{{count}} ongeldig"
+    "reportUnread_other": "{{count}} ongeldig",
+    "reportOverflow_one": "Boven de limiet, in het vak bewaard: {{count}}",
+    "reportOverflow_other": "Boven de limiet, in het vak bewaard: {{count}}"
   },
   "result": {
     "titleSent_one": "uitnodiging onderweg",

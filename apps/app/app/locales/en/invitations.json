@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} duplicate",
     "reportRepeat_other": "{{count}} duplicates",
     "reportUnread_one": "{{count}} invalid",
-    "reportUnread_other": "{{count}} invalid"
+    "reportUnread_other": "{{count}} invalid",
+    "reportOverflow_one": "{{count}} over the limit, kept in the box",
+    "reportOverflow_other": "{{count}} over the limit, kept in the box"
   },
   "result": {
     "titleSent_one": "invitation on its way",

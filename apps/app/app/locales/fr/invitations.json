@@ -223,7 +223,10 @@
     "reportRepeat_other": "{{count}} doublons",
     "reportUnread_one": "{{count}} invalide",
     "reportUnread_many": "{{count}} invalides",
-    "reportUnread_other": "{{count}} invalides"
+    "reportUnread_other": "{{count}} invalides",
+    "reportOverflow_one": "Au-delà de la limite, gardés dans le champ : {{count}}",
+    "reportOverflow_many": "Au-delà de la limite, gardés dans le champ : {{count}}",
+    "reportOverflow_other": "Au-delà de la limite, gardés dans le champ : {{count}}"
   },
   "result": {
     "titleSent_one": "invitation en route",

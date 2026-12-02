@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} నకిలీ",
     "reportRepeat_other": "{{count}} నకిలీ",
     "reportUnread_one": "{{count}} చెల్లనివి",
-    "reportUnread_other": "{{count}} చెల్లనివి"
+    "reportUnread_other": "{{count}} చెల్లనివి",
+    "reportOverflow_one": "పరిమితి మించినవి, బాక్స్‌లో ఉంచబడ్డాయి: {{count}}",
+    "reportOverflow_other": "పరిమితి మించినవి, బాక్స్‌లో ఉంచబడ్డాయి: {{count}}"
   },
   "result": {
     "titleSent_one": "ఆహ్వానం దారిలో ఉంది",

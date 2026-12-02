@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} دہرائے گئے",
     "reportRepeat_other": "{{count}} دہرائے گئے",
     "reportUnread_one": "{{count}} غلط",
-    "reportUnread_other": "{{count}} غلط"
+    "reportUnread_other": "{{count}} غلط",
+    "reportOverflow_one": "حد سے زیادہ، خانے میں رکھے گئے: {{count}}",
+    "reportOverflow_other": "حد سے زیادہ، خانے میں رکھے گئے: {{count}}"
   },
   "result": {
     "titleSent_one": "دعوت نامہ روانہ",

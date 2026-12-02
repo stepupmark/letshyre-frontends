@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} நகல்",
     "reportRepeat_other": "{{count}} நகல்",
     "reportUnread_one": "{{count}} தவறானவை",
-    "reportUnread_other": "{{count}} தவறானவை"
+    "reportUnread_other": "{{count}} தவறானவை",
+    "reportOverflow_one": "வரம்பை மீறியவை, பெட்டியில் வைக்கப்பட்டன: {{count}}",
+    "reportOverflow_other": "வரம்பை மீறியவை, பெட்டியில் வைக்கப்பட்டன: {{count}}"
   },
   "result": {
     "titleSent_one": "அழைப்பு வழியில் உள்ளது",

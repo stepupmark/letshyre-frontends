@@ -113,7 +113,7 @@ export function SendSummary({
                     ))}
                   </AnimatePresence>
                   {extra > 0 && (
-                    <span className="grid size-7 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground tabular-nums ring-2 ring-card">
+                    <span className="grid size-7 place-items-center rounded-full bg-muted text-xs font-medium text-foreground tabular-nums ring-2 ring-card">
                       +{extra}
                     </span>
                   )}

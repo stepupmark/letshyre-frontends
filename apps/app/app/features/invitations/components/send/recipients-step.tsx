@@ -23,6 +23,7 @@ import { readRecipientFile, SAMPLE_FILE } from "../../lib/recipient-file"
 import {
   addRecipients,
   parseRecipients,
+  recipientLine,
   type Recipient,
 } from "../../lib/recipients"
 import { RecipientList } from "./recipient-list"
@@ -34,6 +35,7 @@ interface Report {
   added: number
   duplicates: number
   invalid: number
+  overflow: number
   at: number
 }
 
@@ -77,6 +79,7 @@ export function RecipientsStep({
       added: result.added,
       duplicates: result.duplicates,
       invalid: invalid.length,
+      overflow: result.overflow.length,
       at,
     })
     setRepeated({
@@ -85,7 +88,11 @@ export function RecipientsStep({
         .filter((email) => known.has(email)),
       at,
     })
-    setText([keep.trim(), ...invalid].filter(Boolean).join("\n"))
+    setText(
+      [keep.trim(), ...invalid, ...result.overflow.map(recipientLine)]
+        .filter(Boolean)
+        .join("\n")
+    )
   }
 
   const importFile = async (picked: File | undefined) => {
@@ -259,6 +266,8 @@ export function RecipientsStep({
                 t("send.reportRepeat", { count: report.duplicates }),
               report.invalid > 0 &&
                 t("send.reportUnread", { count: report.invalid }),
+              report.overflow > 0 &&
+                t("send.reportOverflow", { count: report.overflow }),
             ]
               .filter(Boolean)
               .join(" · ")}

@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} दोहराए गए",
     "reportRepeat_other": "{{count}} दोहराए गए",
     "reportUnread_one": "{{count}} अमान्य",
-    "reportUnread_other": "{{count}} अमान्य"
+    "reportUnread_other": "{{count}} अमान्य",
+    "reportOverflow_one": "सीमा से ज़्यादा, बॉक्स में रखे गए: {{count}}",
+    "reportOverflow_other": "सीमा से ज़्यादा, बॉक्स में रखे गए: {{count}}"
   },
   "result": {
     "titleSent_one": "आमंत्रण रास्ते में",

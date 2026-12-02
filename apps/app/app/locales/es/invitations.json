@@ -223,7 +223,10 @@
     "reportRepeat_other": "{{count}} duplicados",
     "reportUnread_one": "{{count}} no válido",
     "reportUnread_many": "{{count}} no válidos",
-    "reportUnread_other": "{{count}} no válidos"
+    "reportUnread_other": "{{count}} no válidos",
+    "reportOverflow_one": "Por encima del límite, guardados en el cuadro: {{count}}",
+    "reportOverflow_many": "Por encima del límite, guardados en el cuadro: {{count}}",
+    "reportOverflow_other": "Por encima del límite, guardados en el cuadro: {{count}}"
   },
   "result": {
     "titleSent_one": "invitación en camino",

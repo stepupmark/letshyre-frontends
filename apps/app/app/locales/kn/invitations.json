@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} ನಕಲು",
     "reportRepeat_other": "{{count}} ನಕಲು",
     "reportUnread_one": "{{count}} ಅಮಾನ್ಯ",
-    "reportUnread_other": "{{count}} ಅಮಾನ್ಯ"
+    "reportUnread_other": "{{count}} ಅಮಾನ್ಯ",
+    "reportOverflow_one": "ಮಿತಿ ಮೀರಿದವು, ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: {{count}}",
+    "reportOverflow_other": "ಮಿತಿ ಮೀರಿದವು, ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: {{count}}"
   },
   "result": {
     "titleSent_one": "ಆಹ್ವಾನ ದಾರಿಯಲ್ಲಿದೆ",

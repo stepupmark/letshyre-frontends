@@ -223,7 +223,10 @@
     "reportRepeat_other": "{{count}} duplicati",
     "reportUnread_one": "{{count}} non valido",
     "reportUnread_many": "{{count}} non validi",
-    "reportUnread_other": "{{count}} non validi"
+    "reportUnread_other": "{{count}} non validi",
+    "reportOverflow_one": "Oltre il limite, lasciati nel campo: {{count}}",
+    "reportOverflow_many": "Oltre il limite, lasciati nel campo: {{count}}",
+    "reportOverflow_other": "Oltre il limite, lasciati nel campo: {{count}}"
   },
   "result": {
     "titleSent_one": "invito in viaggio",

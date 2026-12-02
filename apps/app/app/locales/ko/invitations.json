@@ -215,7 +215,8 @@
     "notReady": "준비 안 됨",
     "fix": "수정",
     "reportRepeat_other": "중복 {{count}}개",
-    "reportUnread_other": "잘못됨 {{count}}개"
+    "reportUnread_other": "잘못됨 {{count}}개",
+    "reportOverflow_other": "한도 초과, 입력란에 남김: {{count}}"
   },
   "result": {
     "titleSent_other": "건의 초대가 발송 중",

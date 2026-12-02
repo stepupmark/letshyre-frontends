@@ -227,7 +227,11 @@
     "reportUnread_one": "Неверных: {{count}}",
     "reportUnread_few": "Неверных: {{count}}",
     "reportUnread_many": "Неверных: {{count}}",
-    "reportUnread_other": "Неверных: {{count}}"
+    "reportUnread_other": "Неверных: {{count}}",
+    "reportOverflow_one": "Сверх лимита, оставлены в поле: {{count}}",
+    "reportOverflow_few": "Сверх лимита, оставлены в поле: {{count}}",
+    "reportOverflow_many": "Сверх лимита, оставлены в поле: {{count}}",
+    "reportOverflow_other": "Сверх лимита, оставлены в поле: {{count}}"
   },
   "result": {
     "titleSent_one": "приглашение в пути",

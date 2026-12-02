@@ -219,7 +219,9 @@
     "reportRepeat_one": "{{count}} doppelt",
     "reportRepeat_other": "{{count}} doppelt",
     "reportUnread_one": "{{count}} ungültig",
-    "reportUnread_other": "{{count}} ungültig"
+    "reportUnread_other": "{{count}} ungültig",
+    "reportOverflow_one": "Über dem Limit, im Feld behalten: {{count}}",
+    "reportOverflow_other": "Über dem Limit, im Feld behalten: {{count}}"
   },
   "result": {
     "titleSent_one": "Einladung unterwegs",

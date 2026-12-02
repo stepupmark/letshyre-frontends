@@ -148,13 +148,14 @@ export function parseRecipients(input: string) {
   return { found, invalid }
 }
 
-/** Adds new people after the current ones; the same address twice is kept once. */
+/** Adds new people after the current ones up to the limit; the same address twice is kept once, and whoever doesn't fit is returned. */
 export function addRecipients(
   current: readonly Recipient[],
-  incoming: readonly Recipient[]
+  incoming: readonly Recipient[],
+  limit = RECIPIENT_LIMIT
 ) {
   const seen = new Set(current.map((r) => r.email.toLowerCase()))
-  const added: Recipient[] = []
+  const fresh: Recipient[] = []
   let duplicates = 0
   for (const recipient of incoming) {
     const key = recipient.email.toLowerCase()
@@ -163,10 +164,20 @@ export function addRecipients(
       continue
     }
     seen.add(key)
-    added.push(recipient)
+    fresh.push(recipient)
   }
-  return { list: [...current, ...added], added: added.length, duplicates }
+  const room = Math.max(0, limit - current.length)
+  return {
+    list: [...current, ...fresh.slice(0, room)],
+    added: Math.min(fresh.length, room),
+    duplicates,
+    overflow: fresh.slice(room),
+  }
 }
+
+/** How a recipient is written back into the box, so it reads in again unchanged. */
+export const recipientLine = ({ name, email }: Recipient) =>
+  name ? `${name} <${email}>` : email
 
 /** Addresses the API didn't queue, matched without regard to case. */
 export const notQueued = (

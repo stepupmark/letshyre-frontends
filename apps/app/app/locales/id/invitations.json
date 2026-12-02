@@ -215,7 +215,8 @@
     "notReady": "Belum siap",
     "fix": "Perbaiki",
     "reportRepeat_other": "{{count}} duplikat",
-    "reportUnread_other": "{{count}} tidak valid"
+    "reportUnread_other": "{{count}} tidak valid",
+    "reportOverflow_other": "Melebihi batas, tetap di kotak: {{count}}"
   },
   "result": {
     "titleSent_other": "undangan dalam perjalanan",
