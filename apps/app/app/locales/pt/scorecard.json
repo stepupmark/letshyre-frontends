@@ -26,7 +26,8 @@
     "howScoredYours": "O entrevistador de IA pontua cada resposta em relação à vaga e depois confere clareza, relevância e profundidade. Os empregadores que desbloqueiam seu perfil veem as mesmas notas, então os pontos a melhorar são um bom começo."
   },
   "ring": {
-    "label": "Pontuação geral {{score}} de 100, {{band}}"
+    "label": "Pontuação geral {{score}} de 100, {{band}}",
+    "score": "Pontuação geral {{score}} de 100"
   },
   "takeaways": {
     "heading": "Em resumo",

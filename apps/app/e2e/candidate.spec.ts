@@ -145,6 +145,7 @@ test("a candidate reads their own scorecard in their own words", async ({
   await expect(page.getByRole("heading", { name: "Recording" })).toHaveCount(0)
   await expect(page.getByRole("heading", { name: "Profile" })).toHaveCount(0)
   await expect(page.getByText("Recommendations")).toHaveCount(0)
+  await expect(page.getByText(/(Strong|Mixed|Weak) interview/)).toHaveCount(0)
 })
 
 test("a candidate sees their latest scorecard and opens an earlier one", async ({

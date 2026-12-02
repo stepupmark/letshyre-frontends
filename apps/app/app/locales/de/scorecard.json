@@ -24,7 +24,8 @@
     "howScoredYours": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Arbeitgeber, die Ihr Profil freischalten, sehen dieselben Bewertungen, die Verbesserungsbereiche sind also ein guter Startpunkt."
   },
   "ring": {
-    "label": "Gesamtergebnis {{score}} von 100, {{band}}"
+    "label": "Gesamtergebnis {{score}} von 100, {{band}}",
+    "score": "Gesamtergebnis {{score}} von 100"
   },
   "takeaways": {
     "heading": "Auf einen Blick",

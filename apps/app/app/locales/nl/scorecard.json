@@ -24,7 +24,8 @@
     "howScoredYours": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Werkgevers die uw profiel ontgrendelen zien dezelfde scores, dus de verbeterpunten zijn een goed startpunt."
   },
   "ring": {
-    "label": "Totaalscore {{score}} van 100, {{band}}"
+    "label": "Totaalscore {{score}} van 100, {{band}}",
+    "score": "Totaalscore {{score}} van 100"
   },
   "takeaways": {
     "heading": "In één oogopslag",

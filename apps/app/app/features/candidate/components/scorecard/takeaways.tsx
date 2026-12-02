@@ -75,7 +75,7 @@ export function Takeaways({
           <span className="text-xl font-semibold text-brand-text tabular-nums">
             {match}
           </span>
-          {t(`common:band.${bandOf(match)}`)}
+          {!own && t(`common:band.${bandOf(match)}`)}
         </span>
       ),
       action: report.ai_match && (

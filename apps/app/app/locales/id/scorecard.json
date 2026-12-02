@@ -22,7 +22,8 @@
     "howScoredYours": "Pewawancara AI menilai setiap jawaban terhadap posisi, lalu memeriksa kejelasan, relevansi, dan kedalamannya. Pemberi kerja yang membuka profil Anda melihat skor yang sama, jadi area yang perlu ditingkatkan adalah titik awal yang baik."
   },
   "ring": {
-    "label": "Skor keseluruhan {{score}} dari 100, {{band}}"
+    "label": "Skor keseluruhan {{score}} dari 100, {{band}}",
+    "score": "Skor keseluruhan {{score}} dari 100"
   },
   "takeaways": {
     "heading": "Sekilas",

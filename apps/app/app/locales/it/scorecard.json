@@ -26,7 +26,8 @@
     "howScoredYours": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. I datori di lavoro che sbloccano il tuo profilo vedono gli stessi punteggi, quindi le aree da migliorare sono un buon punto di partenza."
   },
   "ring": {
-    "label": "Punteggio complessivo {{score}} su 100, {{band}}"
+    "label": "Punteggio complessivo {{score}} su 100, {{band}}",
+    "score": "Punteggio complessivo {{score}} su 100"
   },
   "takeaways": {
     "heading": "In sintesi",

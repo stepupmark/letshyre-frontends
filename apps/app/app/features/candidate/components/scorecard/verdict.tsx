@@ -95,15 +95,17 @@ export function Verdict({
         <div className="flex items-center gap-4 sm:gap-5">
           <ScoreRing
             score={score ?? 0}
-            tone={score === null ? "brand" : TONE[bandOf(score)]}
+            tone={score === null || own ? "brand" : TONE[bandOf(score)]}
             className="size-20 sm:size-28"
             label={
               score === null
                 ? t("summary.notScored")
-                : t("ring.label", {
-                    score,
-                    band: t(`common:interviewBand.${bandOf(score)}`),
-                  })
+                : own
+                  ? t("ring.score", { score })
+                  : t("ring.label", {
+                      score,
+                      band: t(`common:interviewBand.${bandOf(score)}`),
+                    })
             }
           >
             {score === null ? (
@@ -124,7 +126,7 @@ export function Verdict({
           <div className="flex min-w-0 flex-col items-start gap-1.5">
             {score === null ? (
               <StatusBadge tone="neutral">{t("summary.notScored")}</StatusBadge>
-            ) : (
+            ) : own ? null : (
               <m.span
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}

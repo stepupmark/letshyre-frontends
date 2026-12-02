@@ -26,7 +26,8 @@
     "howScoredYours": "L'intervieweur IA note chaque réponse au regard du poste, puis vérifie sa clarté, sa pertinence et sa profondeur. Les employeurs qui débloquent votre profil voient les mêmes scores ; les axes d'amélioration sont donc un bon point de départ."
   },
   "ring": {
-    "label": "Score global {{score}} sur 100, {{band}}"
+    "label": "Score global {{score}} sur 100, {{band}}",
+    "score": "Score global {{score}} sur 100"
   },
   "takeaways": {
     "heading": "En un coup d’œil",

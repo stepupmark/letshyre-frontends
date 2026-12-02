@@ -20,13 +20,13 @@ const METRICS = [
 
 type Match = NonNullable<Scorecard["ai_match"]>
 
-export function JobFit({ match }: { match: Match }) {
+export function JobFit({ match, own }: { match: Match; own: boolean }) {
   const { t } = useTranslation("scorecard")
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
       <div className="flex flex-col gap-4">
-        {match.ai_matching_score !== null && (
+        {match.ai_matching_score !== null && !own && (
           <ScoreBand score={match.ai_matching_score} />
         )}
         <ul className="flex flex-col gap-3">

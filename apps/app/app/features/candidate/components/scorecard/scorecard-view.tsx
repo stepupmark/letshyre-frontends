@@ -56,7 +56,7 @@ export function ScorecardView({
       title: report.matched_job_title
         ? t("match.headingFor", { job: report.matched_job_title })
         : t("match.heading"),
-      body: <JobFit match={match} />,
+      body: <JobFit match={match} own={own} />,
     })
   chapters.push({
     id: "communication",
