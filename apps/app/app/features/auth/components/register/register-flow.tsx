@@ -3,7 +3,7 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { CircleAlert } from "lucide-react"
 import { useReducedMotion } from "motion/react"
-import { useState } from "react"
+import { useEffect, useEffectEvent, useState } from "react"
 import { Link } from "react-router"
 
 import { startSession } from "@/lib/account-data"
@@ -27,6 +27,7 @@ import {
   numberChanged,
   reachable,
   registerFlowName,
+  revisit,
   STAGES,
   verificationLost,
 } from "../../lib/register"
@@ -57,6 +58,14 @@ export function RegisterFlow({
   const signIn = signInPath(employer ? "employer" : "candidate")
   const email = data.email ?? ""
 
+  const clearOnRevisit = useEffectEvent(() => {
+    const patch = revisit(step, data)
+    if (patch) flow.update(patch)
+  })
+  useEffect(() => {
+    clearOnRevisit()
+  }, [step])
+
   const restart = (key: AuthErrorKey, code: "email" | "mobile" | null) => {
     const lost = verificationLost(code)
     flow.update(lost.patch)
@@ -76,7 +85,15 @@ export function RegisterFlow({
     direction: flow.direction,
     stages: STAGES.map((stage) => t(`stages.${stage}`)),
     current: flow.index,
-    onBack: flow.index > 0 && !data.done ? flow.back : undefined,
+    onBack:
+      flow.index > 0 && !data.done
+        ? () => {
+            // skip the email code screen; that code is already used
+            flow.go(
+              step === "mobile" ? "about" : (STAGES[flow.index - 1] ?? "about")
+            )
+          }
+        : undefined,
   }
 
   switch (step) {
@@ -96,17 +113,11 @@ export function RegisterFlow({
             role={role}
             signIn={signIn}
             defaults={{ name: data.name ?? "", email }}
-            verifiedEmail={data.emailVerified ? email : undefined}
             onDraft={flow.update}
             onSent={(values) => {
               setRestartReason(null)
               flow.update(emailCodeSent(values))
               flow.go("email")
-            }}
-            onKept={(name) => {
-              setRestartReason(null)
-              flow.update({ name })
-              flow.go("mobile")
             }}
           />
           <p className="text-sm text-muted-foreground">
@@ -150,7 +161,6 @@ export function RegisterFlow({
                 emailSentAt: Date.now(),
               })
             }}
-            alreadyVerified={Boolean(data.emailVerified)}
             onVerified={() => {
               flow.update({ emailVerified: true })
               flow.go("mobile")
@@ -174,7 +184,6 @@ export function RegisterFlow({
             phone={data.phone ?? ""}
             mobileKey={data.mobileKey ?? ""}
             sentAt={data.mobileSentAt}
-            verified={Boolean(data.mobileVerified)}
             onSent={(values) => {
               setRestartReason(null)
               flow.update({ ...values, mobileVerified: false })

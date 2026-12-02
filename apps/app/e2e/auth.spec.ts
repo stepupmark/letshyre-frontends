@@ -138,22 +138,16 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
     page.getByRole("heading", { name: "Set a password" })
   ).toBeVisible()
 
-  // going back shows finished steps as done, not as codes to type again
+  // the server takes each code once, so going back means new codes
   await page.getByRole("button", { name: "Back" }).click()
-  await expect(page.getByText("Verified")).toBeVisible()
+  await expect(page.getByLabel("Mobile number")).toHaveValue("9876543210")
   await expect(page.getByLabel("6-digit code")).toBeHidden()
   await page.getByRole("button", { name: "Back" }).click()
-  await expect(
-    page.getByRole("heading", { name: "Check your email" })
-  ).toBeVisible()
-  await page.getByRole("button", { name: "Change" }).click()
 
-  // a new email means a new SMS too, to the same number
   await page.getByLabel("Work email").fill("priya@acme.co")
   await page.getByRole("button", { name: "Continue" }).click()
   await enterCode(page)
   await expect(page.getByLabel("Mobile number")).toHaveValue("9876543210")
-  await expect(page.getByLabel("6-digit code")).toBeHidden()
   await page.getByRole("button", { name: "Send code" }).click()
   expect(smsSent).toBe(2)
   await enterCode(page)

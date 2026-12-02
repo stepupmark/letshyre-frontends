@@ -31,7 +31,6 @@ export function CodeStep({
   onChangeDestination,
   verify,
   resend,
-  alreadyVerified = false,
   onVerified,
   onLost,
 }: {
@@ -43,8 +42,6 @@ export function CodeStep({
   onChangeDestination: () => void
   verify: (code: string) => Promise<unknown>
   resend: () => Promise<unknown>
-  /** coming back to a step that's done: no code to type, just continue */
-  alreadyVerified?: boolean
   onVerified: () => void
   /** the code's session is gone; the flow should start again */
   onLost: (key: AuthErrorKey) => void
@@ -99,20 +96,6 @@ export function CodeStep({
       },
     })
   }
-
-  if (alreadyVerified)
-    return (
-      <div className="flex flex-col gap-6">
-        <SentTo destination={destination} onChange={onChangeDestination} />
-        <p className="flex items-center gap-2 text-sm font-medium text-success">
-          <Check aria-hidden="true" strokeWidth={2.5} className="size-4" />
-          {t("code.verified")}
-        </p>
-        <Button type="button" size="lg" onClick={onVerified}>
-          {t("register.continue")}
-        </Button>
-      </div>
-    )
 
   const message = !locked && error ? t(error) : undefined
   const describedBy = locked

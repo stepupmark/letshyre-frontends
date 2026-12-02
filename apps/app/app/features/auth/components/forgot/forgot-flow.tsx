@@ -1,13 +1,18 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { CircleAlert } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useEffectEvent, useState } from "react"
 import { Link } from "react-router"
 
 import { resetPassword, verifyEmailCode } from "../../services/auth.service"
 import { CodeStep } from "../shared/code-step"
 import type { AuthErrorKey } from "../../lib/errors"
-import { FORGOT_FLOW, FORGOT_STEPS, forgotReachable } from "../../lib/forgot"
+import {
+  FORGOT_FLOW,
+  FORGOT_STEPS,
+  forgotReachable,
+  forgotRevisit,
+} from "../../lib/forgot"
 import { type ForgotAnswers, type ForgotStep } from "../../types"
 import { maskEmail } from "../../lib/mask"
 import { StepFrame } from "../shared/step-frame"
@@ -33,6 +38,14 @@ export function ForgotFlow({
   const { step, data } = flow
   const [restartReason, setRestartReason] = useState<AuthErrorKey | null>(null)
   const email = data.email ?? ""
+
+  const clearOnRevisit = useEffectEvent(() => {
+    const patch = forgotRevisit(step, data)
+    if (patch) flow.update(patch)
+  })
+  useEffect(() => {
+    clearOnRevisit()
+  }, [step])
 
   const restart = (key: AuthErrorKey) => {
     flow.update({ key: "", verified: false })
@@ -106,7 +119,6 @@ export function ForgotFlow({
                 sentAt: Date.now(),
               })
             }}
-            alreadyVerified={Boolean(data.verified)}
             onVerified={() => {
               flow.update({ verified: true })
               flow.go("password")

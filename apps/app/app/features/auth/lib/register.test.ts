@@ -5,6 +5,7 @@ import {
   emailCodeSent,
   numberChanged,
   reachable,
+  revisit,
   verificationLost,
 } from "./register"
 
@@ -62,5 +63,15 @@ describe("register answers", () => {
       emailVerified: false,
       mobileVerified: false,
     })
+  })
+
+  it("asks for new codes when coming back, since each is taken once", () => {
+    const toEmail = apply(revisit("email", verified) ?? {})
+    expect(reachable("email", toEmail)).toBe(false)
+    expect(toEmail.mobileVerified).toBe(false)
+
+    const toMobile = apply(revisit("mobile", verified) ?? {})
+    expect(toMobile).toMatchObject({ emailVerified: true, mobileKey: "" })
+    expect(revisit("password", verified)).toBeNull()
   })
 })

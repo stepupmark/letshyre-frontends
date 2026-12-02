@@ -31,6 +31,20 @@ export const emailCodeSent = (values: {
 
 export const numberChanged = (): Patch => MOBILE_UNVERIFIED
 
+/**
+ * The server takes each code once, so coming back to a step means new codes
+ * from there on. Clearing the email key also moves the flow back to "about".
+ */
+export function revisit(
+  stage: Stage,
+  d: Partial<RegisterAnswers>
+): Patch | null {
+  if ((stage === "about" || stage === "email") && d.emailVerified)
+    return { emailKey: "", emailVerified: false, ...MOBILE_UNVERIFIED }
+  if (stage === "mobile" && d.mobileVerified) return MOBILE_UNVERIFIED
+  return null
+}
+
 /** Where to send someone whose verification the server no longer accepts. */
 export function verificationLost(code: "email" | "mobile" | null): {
   patch: Patch
