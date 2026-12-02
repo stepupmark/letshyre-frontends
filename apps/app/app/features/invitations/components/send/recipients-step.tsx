@@ -14,6 +14,7 @@ import { duration, ease } from "@/lib/motion"
 
 import { useFileDrop } from "../../hooks/use-file-drop"
 import { RECIPIENT_FILE } from "../../lib/limits"
+import { readRecipientFile } from "../../lib/recipient-file"
 import {
   addRecipients,
   parseRecipients,
@@ -93,7 +94,7 @@ export function RecipientsStep({
       return
     }
     try {
-      add(await picked.text(), text)
+      add(await readRecipientFile(picked), text)
     } catch {
       setFileError(t("send.fileUnreadable"))
     }

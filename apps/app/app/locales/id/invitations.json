@@ -184,7 +184,7 @@
     "import": "Impor file",
     "dropHere": "Lepaskan file untuk mengimpornya",
     "fileTooLarge": "File lebih dari 1 MB. Bagi dan unggah bagian-bagiannya.",
-    "fileWrongType": "Gunakan file .csv atau .txt.",
+    "fileWrongType": "Gunakan file .csv, .txt, atau .xlsx.",
     "fileUnreadable": "File tidak bisa dibaca. Simpan sebagai CSV lalu coba lagi.",
     "reportAdded_other": "{{count}} ditambahkan",
     "clear": "Kosongkan daftar",

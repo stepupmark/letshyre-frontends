@@ -184,7 +184,7 @@
     "import": "ಫೈಲ್ ಆಮದು ಮಾಡಿ",
     "dropHere": "ಆಮದು ಮಾಡಲು ಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ಬಿಡಿ",
     "fileTooLarge": "ಈ ಫೈಲ್ 1 MB ಗಿಂತ ದೊಡ್ಡದು. ವಿಭಜಿಸಿ ಭಾಗಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
-    "fileWrongType": ".csv ಅಥವಾ .txt ಫೈಲ್ ಬಳಸಿ.",
+    "fileWrongType": ".csv, .txt ಅಥವಾ .xlsx ಫೈಲ್ ಬಳಸಿ.",
     "fileUnreadable": "ಫೈಲ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅದನ್ನು CSV ಆಗಿ ಉಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "reportAdded_one": "{{count}} ಸೇರಿಸಲಾಗಿದೆ",
     "reportAdded_other": "{{count}} ಸೇರಿಸಲಾಗಿದೆ",

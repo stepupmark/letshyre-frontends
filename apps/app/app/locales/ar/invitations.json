@@ -184,7 +184,7 @@
     "import": "استيراد ملف",
     "dropHere": "أفلت الملف لاستيراده",
     "fileTooLarge": "حجم الملف أكبر من 1 ميغابايت. قسّمه وارفع الأجزاء.",
-    "fileWrongType": "استخدم ملف .csv أو .txt.",
+    "fileWrongType": "استخدم ملف .csv أو .txt أو .xlsx.",
     "fileUnreadable": "تعذّرت قراءة الملف. احفظه بصيغة CSV وحاول مرة أخرى.",
     "reportAdded_zero": "لم يُضف أحد",
     "reportAdded_one": "أُضيف واحد",

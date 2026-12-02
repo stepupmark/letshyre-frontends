@@ -184,7 +184,7 @@
     "import": "Importa file",
     "dropHere": "Rilascia il file per importarlo",
     "fileTooLarge": "Il file supera 1 MB. Dividilo e carica le parti.",
-    "fileWrongType": "Usa un file .csv o .txt.",
+    "fileWrongType": "Usa un file .csv, .txt o .xlsx.",
     "fileUnreadable": "Impossibile leggere il file. Salvalo come CSV e riprova.",
     "reportAdded_one": "{{count}} aggiunto",
     "reportAdded_many": "{{count}} aggiunti",

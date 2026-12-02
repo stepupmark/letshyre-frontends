@@ -184,7 +184,7 @@
     "import": "فائل امپورٹ کریں",
     "dropHere": "امپورٹ کرنے کے لیے فائل یہاں چھوڑیں",
     "fileTooLarge": "یہ فائل 1 MB سے بڑی ہے۔ اسے تقسیم کر کے حصے اپ لوڈ کریں۔",
-    "fileWrongType": ".csv یا .txt فائل استعمال کریں۔",
+    "fileWrongType": ".csv، .txt یا .xlsx فائل استعمال کریں۔",
     "fileUnreadable": "فائل پڑھی نہیں جا سکی۔ اسے CSV کے طور پر محفوظ کر کے دوبارہ کوشش کریں۔",
     "reportAdded_one": "{{count}} شامل ہوا",
     "reportAdded_other": "{{count}} شامل ہوئے",

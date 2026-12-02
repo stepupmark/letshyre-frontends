@@ -184,7 +184,7 @@
     "import": "ফাইল ইমপোর্ট করুন",
     "dropHere": "ইমপোর্ট করতে ফাইলটি এখানে ছাড়ুন",
     "fileTooLarge": "ফাইলটি 1 MB-এর বেশি। ভাগ করে অংশগুলো আপলোড করুন।",
-    "fileWrongType": ".csv বা .txt ফাইল ব্যবহার করুন।",
+    "fileWrongType": ".csv, .txt বা .xlsx ফাইল ব্যবহার করুন।",
     "fileUnreadable": "ফাইলটি পড়া যায়নি। CSV হিসেবে সেভ করে আবার চেষ্টা করুন।",
     "reportAdded_one": "{{count}} জন যোগ হয়েছে",
     "reportAdded_other": "{{count}} জন যোগ হয়েছে",

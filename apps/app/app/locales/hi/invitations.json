@@ -184,7 +184,7 @@
     "import": "फ़ाइल इंपोर्ट करें",
     "dropHere": "इंपोर्ट करने के लिए फ़ाइल यहाँ छोड़ें",
     "fileTooLarge": "यह फ़ाइल 1 MB से बड़ी है। इसे बांटकर हिस्से अपलोड करें।",
-    "fileWrongType": ".csv या .txt फ़ाइल इस्तेमाल करें।",
+    "fileWrongType": ".csv, .txt या .xlsx फ़ाइल इस्तेमाल करें।",
     "fileUnreadable": "फ़ाइल पढ़ी नहीं जा सकी। इसे CSV के रूप में सेव करके फिर कोशिश करें।",
     "reportAdded_one": "{{count}} जोड़ा गया",
     "reportAdded_other": "{{count}} जोड़े गए",

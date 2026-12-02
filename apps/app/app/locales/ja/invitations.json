@@ -184,7 +184,7 @@
     "import": "ファイルを読み込む",
     "dropHere": "ここにファイルをドロップして読み込む",
     "fileTooLarge": "ファイルが1 MBを超えています。分割してアップロードしてください。",
-    "fileWrongType": ".csv または .txt ファイルを使ってください。",
+    "fileWrongType": ".csv、.txt、または .xlsx ファイルを使ってください。",
     "fileUnreadable": "ファイルを読み込めませんでした。CSV で保存してもう一度お試しください。",
     "reportAdded_other": "{{count}}件追加",
     "clear": "リストを空にする",

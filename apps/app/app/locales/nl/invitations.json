@@ -184,7 +184,7 @@
     "import": "Bestand importeren",
     "dropHere": "Zet het bestand neer om het te importeren",
     "fileTooLarge": "Dat bestand is groter dan 1 MB. Splits het en upload de delen.",
-    "fileWrongType": "Gebruik een .csv- of .txt-bestand.",
+    "fileWrongType": "Gebruik een .csv-, .txt- of .xlsx-bestand.",
     "fileUnreadable": "Het bestand kon niet worden gelezen. Sla het op als CSV en probeer het opnieuw.",
     "reportAdded_one": "{{count}} toegevoegd",
     "reportAdded_other": "{{count}} toegevoegd",

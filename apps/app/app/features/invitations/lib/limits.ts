@@ -5,6 +5,6 @@ export const SUBJECT_LIMIT = 200
 export const BODY_LIMIT = 20_000
 
 export const RECIPIENT_FILE: FileRules = {
-  accept: [".csv", ".txt"],
+  accept: [".csv", ".txt", ".xlsx"],
   maxBytes: 1024 * 1024,
 }

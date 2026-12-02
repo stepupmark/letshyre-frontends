@@ -184,7 +184,7 @@
     "import": "ഫയൽ ഇമ്പോർട്ട് ചെയ്യുക",
     "dropHere": "ഇമ്പോർട്ട് ചെയ്യാൻ ഫയൽ ഇവിടെ ഇടുക",
     "fileTooLarge": "ഈ ഫയൽ 1 MB-യിൽ കൂടുതലാണ്. ഭാഗങ്ങളാക്കി അപ്‌ലോഡ് ചെയ്യൂ.",
-    "fileWrongType": ".csv അല്ലെങ്കിൽ .txt ഫയൽ ഉപയോഗിക്കുക.",
+    "fileWrongType": ".csv, .txt അല്ലെങ്കിൽ .xlsx ഫയൽ ഉപയോഗിക്കുക.",
     "fileUnreadable": "ഫയൽ വായിക്കാനായില്ല. CSV ആയി സേവ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
     "reportAdded_one": "{{count}} ചേർത്തു",
     "reportAdded_other": "{{count}} ചേർത്തു",
