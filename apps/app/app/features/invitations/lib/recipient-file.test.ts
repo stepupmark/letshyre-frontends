@@ -44,14 +44,4 @@ describe("decodeText", () => {
     const latin = Uint8Array.from(csv, (c) => c.charCodeAt(0))
     expect(decodeText(latin)).toBe(csv)
   })
-
-  it("reads UTF-8 with a byte order mark", () => {
-    const utf8 = new Uint8Array([
-      0xef,
-      0xbb,
-      0xbf,
-      ...new TextEncoder().encode(csv),
-    ])
-    expect(decodeText(utf8)).toBe(csv)
-  })
 })

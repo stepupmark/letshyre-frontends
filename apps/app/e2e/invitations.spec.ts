@@ -41,14 +41,6 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
       }
       await reply(route, { success: true, status: 201, data: copy }, 201)
     },
-    ...Object.fromEntries(
-      list.data.results.map((t) => [
-        `GET ${BASE}/${String(t.id)}/`,
-        fixture(
-          `commonapp.v1.employer.email_templates.${String(t.id)}.preview.json`
-        ),
-      ])
-    ),
     [`GET ${BASE}/${COPY}/`]: fixture(
       `commonapp.v1.employer.email_templates.${STANDARD}.preview.json`
     ),
@@ -158,8 +150,8 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
   // a failed send keeps everyone on the review step to try again
   await tab.getByRole("button", { name: "Send 2 invitations" }).click()
   await expect(
-    tab.getByText("Nothing was sent. Check your connection and try again.")
-  ).toBeVisible()
+    tab.getByRole("alert").filter({ hasText: "Nothing was sent" })
+  ).toContainText("Something went wrong on our side.")
   await tab.getByRole("button", { name: "Send 2 invitations" }).click()
   const request = {
     recipients: [

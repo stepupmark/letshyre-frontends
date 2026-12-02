@@ -10,13 +10,12 @@ import { ConfirmDialog } from "@/components/confirm-dialog"
 import { PageHeader } from "@/components/page-header"
 import { StatusBadge } from "@/components/status-badge"
 import { TextField } from "@/components/text-field"
-import { useAutosave } from "@/hooks/use-draft"
 import { useLeaveGuard } from "@/hooks/use-leave-guard"
-import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 import { checkOnBlur } from "@/lib/forms"
 import { useGo } from "@/lib/navigation"
-import { useLiveErrors } from "@/hooks/use-live-errors"
 
+import { useTemplateDraft } from "../../hooks/use-template-draft"
 import { issuesOf } from "../../lib/readiness"
 import { useUpdateTemplate } from "../../mutations/use-update-template"
 import {
@@ -34,15 +33,6 @@ import { SaveState } from "./save-state"
 
 const TemplateFields = lazy(() => import("../editor/template-fields"))
 
-interface Draft {
-  name: string
-  subject: string
-  body: string
-  base: string | null
-}
-
-const draftKey = (id: string) => `invitation-template:${id}`
-
 export function EditorForm({
   template,
   taken,
@@ -54,19 +44,11 @@ export function EditorForm({
   const formId = useId()
   const go = useGo()
   const owned = !template.is_system
-  const base = template.updated_at ?? null
   const saved = {
     name: template.name,
     subject: template.subject_template,
     body: template.body_html_template,
   }
-  const [initial, setInitial] = useState(saved)
-  const [mount, setMount] = useState(0)
-  const [draft, setDraft] = useState(() => {
-    if (!owned) return null
-    const stored = loadDraft<Draft>(draftKey(template.id))
-    return stored?.base === base && stored.body !== undefined ? stored : null
-  })
   const [exact, setExact] = useState(true)
   const [convert, setConvert] = useState(false)
   const [copying, setCopying] = useState(false)
@@ -92,12 +74,12 @@ export function EditorForm({
     control: form.control,
     name: ["subject", "body"],
   })
-  const values = useWatch({ control: form.control })
+  const draft = useTemplateDraft(template, form, saved)
   const dirty = form.formState.isDirty
   const save = useUpdateTemplate({
     form,
     onSaved: (next) => {
-      clearDraft(draftKey(template.id))
+      draft.clear()
       form.reset({
         name: next.name,
         subject: next.subject_template,
@@ -108,26 +90,6 @@ export function EditorForm({
   const guard = useLeaveGuard(dirty && !save.isPending)
   const bodyLocked = owned && !exact && !convert
   const issues = owned ? issuesOf(subject, body) : []
-
-  useAutosave(values, () => {
-    if (!owned || draft) return
-    if (dirty) saveDraft(draftKey(template.id), { ...values, base })
-    else clearDraft(draftKey(template.id))
-  })
-
-  const restore = (from: Partial<Draft>) => {
-    const next = {
-      name: from.name ?? saved.name,
-      subject: from.subject ?? saved.subject,
-      body: from.body ?? saved.body,
-    }
-    for (const name of ["name", "subject", "body"] as const)
-      if (next[name] !== saved[name])
-        form.setValue(name, next[name], { shouldDirty: true })
-    setInitial(next)
-    setMount((n) => n + 1)
-    setDraft(null)
-  }
 
   const submit = form.handleSubmit((values) => {
     const changed = form.formState.dirtyFields
@@ -194,16 +156,8 @@ export function EditorForm({
         }
       />
 
-      {draft && (
-        <DraftNotice
-          onRestore={() => {
-            restore(draft)
-          }}
-          onDiscard={() => {
-            clearDraft(draftKey(template.id))
-            setDraft(null)
-          }}
-        />
+      {draft.pending && (
+        <DraftNotice onRestore={draft.restore} onDiscard={draft.discard} />
       )}
       {bodyLocked && (
         <FidelityNotice
@@ -232,9 +186,9 @@ export function EditorForm({
         <ReadinessIssues issues={issues} />
         <Suspense fallback={<EditorSkeleton />}>
           <TemplateFields
-            key={mount}
+            key={draft.mount}
             form={form}
-            initial={initial}
+            initial={draft.initial}
             readOnly={!owned}
             bodyLocked={bodyLocked}
             onFidelity={setExact}
@@ -277,7 +231,7 @@ export function EditorForm({
         confirmLabel={t("leave.confirm")}
         destructive
         onConfirm={() => {
-          clearDraft(draftKey(template.id))
+          draft.clear()
           guard.blocker.proceed?.()
         }}
       />

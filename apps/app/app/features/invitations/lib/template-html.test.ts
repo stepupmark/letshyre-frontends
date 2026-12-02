@@ -55,6 +55,11 @@ describe("template HTML through the editor", () => {
         '<div data-lh-button data-href="javascript:alert(1)" data-label="Go"></div>'
       )
     ).toContain('href="{{invite_link}}"')
+    expect(
+      roundTrip(
+        '<div data-lh-button data-href="{{invite_link}}" data-label="Go" data-style="color:#fff;background:url(https://x.test/t.png)"></div>'
+      )
+    ).toContain('style="color:#fff;"')
   })
 
   test("formatting the editor can't hold is reported, not silently kept", () => {

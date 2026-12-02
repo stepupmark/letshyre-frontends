@@ -11,10 +11,12 @@ import { QueryState } from "@/components/query-state"
 import { Wizard } from "@/components/wizard"
 
 import { SEND_STEP, useSendPlan } from "../../hooks/use-send-plan"
+import { failureOf } from "../../lib/failure"
 import { notQueued, type Recipient } from "../../lib/recipients"
 import { useSendInvitations } from "../../mutations/use-send-invitations"
 import { templatesQuery } from "../../queries/templates.queries"
 import type { Template } from "../../schemas/template.schema"
+import { LeftoverNotice } from "./leftover-notice"
 import { RecipientsStep } from "./recipients-step"
 import { ReviewStep } from "./review-step"
 import { SendResult } from "./send-result"
@@ -63,8 +65,11 @@ function SendFlow({
     at: Date
   } | null>(null)
 
+  const failure = send.error ? failureOf(send.error) : null
+
   const startOver = (recipients: Recipient[]) => {
     setResult(null)
+    send.reset()
     update({ recipients })
     flow.showStep(SEND_STEP.candidates)
   }
@@ -98,6 +103,13 @@ function SendFlow({
   return (
     <>
       <PageHeader title={t("send.title")} />
+      {flow.leftover > 0 && (
+        <LeftoverNotice
+          count={flow.leftover}
+          onKeep={flow.keepLeftover}
+          onClear={flow.startFresh}
+        />
+      )}
       <Wizard
         wide
         hideHeadings
@@ -182,6 +194,7 @@ function SendFlow({
                 template={template}
                 recipients={plan.recipients}
                 role={plan.role.trim()}
+                problem={failure && (failure.reason ?? t(failure.key))}
               />
             ),
           },

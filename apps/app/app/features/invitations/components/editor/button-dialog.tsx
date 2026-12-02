@@ -18,7 +18,7 @@ import { duration, ease } from "@/lib/motion"
 
 import type { ButtonValues } from "../../lib/editor/commands"
 import { BUTTON_TONES, toneOf, type ButtonTone } from "../../lib/email-styles"
-import { INVITE_HREF, isWebAddress } from "../../lib/link"
+import { INVITE_HREF, isLinkAddress } from "../../lib/link"
 import { LinkTarget } from "./link-target"
 
 const LABEL_LIMIT = 60
@@ -59,7 +59,7 @@ export function ButtonDialog({
             const next = {
               label: label.trim() ? undefined : t("button.labelError"),
               href:
-                href === INVITE_HREF || isWebAddress(href)
+                href === INVITE_HREF || isLinkAddress(href)
                   ? undefined
                   : t("link.urlError"),
             }

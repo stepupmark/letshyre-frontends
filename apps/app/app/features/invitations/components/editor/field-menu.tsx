@@ -1,7 +1,6 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
-import { useId } from "react"
 import { createPortal } from "react-dom"
 
 import { duration, ease } from "@/lib/motion"
@@ -14,14 +13,15 @@ const GAP = 6
 const WIDTH = 256
 
 export function FieldMenu({
+  id,
   menu,
   labelOf,
 }: {
+  id: string
   menu: FieldMenuState | null
   labelOf: (key: string) => string | null
 }) {
   const { t } = useTranslation("invitations")
-  const id = useId()
   const rect = menu?.rect
   const rtl = document.documentElement.dir === "rtl"
   const estimate = Math.max(menu?.items.length ?? 0, 1) * ROW + 8
@@ -65,6 +65,7 @@ export function FieldMenu({
             menu.items.map((key, i) => (
               <div
                 key={key}
+                id={`${id}-${i}`}
                 role="option"
                 tabIndex={-1}
                 aria-selected={i === menu.active}

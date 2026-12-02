@@ -29,6 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { useRovingFocus } from "../../hooks/use-roving-focus"
 import { insertCallout, insertField } from "../../lib/editor/commands"
 import { MERGE_FIELDS } from "../../lib/merge-fields"
 
@@ -57,9 +58,11 @@ export function EditorToolbar({
     }),
   })
   const chain = () => editor.chain().focus()
+  const roving = useRovingFocus<HTMLDivElement>()
 
   return (
     <div
+      {...roving}
       role="toolbar"
       aria-label={t("toolbar.label")}
       className="sticky top-14 z-1 flex flex-wrap items-center gap-0.5 rounded-t-lg border-b bg-card p-1"

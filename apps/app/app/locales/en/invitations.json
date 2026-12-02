@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” is ready to edit",
-    "copyFailed": "The copy wasn't made. Try again.",
     "deleted": "“{{name}}” deleted",
-    "deleteFailed": "The template wasn't deleted. Try again.",
-    "saved": "Template saved",
-    "saveFailed": "Your changes weren't saved. Try again.",
-    "sendFailed": "Nothing was sent. Check your connection and try again."
+    "saved": "Template saved"
   },
   "editor": {
     "name": "Template name",
@@ -221,7 +217,12 @@
     "reportUnread_one": "{{count}} invalid",
     "reportUnread_other": "{{count}} invalid",
     "reportOverflow_one": "{{count}} over the limit, kept in the box",
-    "reportOverflow_other": "{{count}} over the limit, kept in the box"
+    "reportOverflow_other": "{{count}} over the limit, kept in the box",
+    "leftover_one": "{{count}} candidate from your last draft is still on the list.",
+    "leftover_other": "{{count}} candidates from your last draft are still on the list.",
+    "leftoverKeep": "Keep them",
+    "leftoverClear": "Start fresh",
+    "removed": "Removed {{email}}"
   },
   "result": {
     "titleSent_one": "invitation on its way",
@@ -234,5 +235,17 @@
     "done": "Back to invitations",
     "missedNote": "Already invited or can't receive email.",
     "tryAgain": "Try again"
+  },
+  "failed": {
+    "copy": "The copy wasn't made",
+    "delete": "The template wasn't deleted",
+    "save": "Your changes weren't saved",
+    "send": "Nothing was sent"
+  },
+  "failure": {
+    "network": "Check your connection and try again.",
+    "busy": "Too many requests. Wait a minute and try again.",
+    "server": "Something went wrong on our side. Try again in a moment.",
+    "refused": "Check the details and try again."
   }
 }

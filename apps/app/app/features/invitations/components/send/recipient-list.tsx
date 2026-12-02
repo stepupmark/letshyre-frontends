@@ -26,6 +26,7 @@ export function RecipientList({
   const locale = useLocale()
   const id = useId()
   const list = useRef<HTMLUListElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const over = recipients.length > RECIPIENT_LIMIT
 
   useEffect(() => {
@@ -38,13 +39,39 @@ export function RecipientList({
     onChange(recipients.map((r) => (r.email === email ? { ...r, name } : r)))
   }
 
+  const remove = (recipient: Recipient) => {
+    const previous = recipients
+    const at = previous.indexOf(recipient)
+    const neighbour = previous[at + 1] ?? previous[at - 1]
+    onChange(previous.filter((r) => r !== recipient))
+    // the removed row's button takes focus with it, so hand it to the next row
+    const target = neighbour
+      ? list.current?.querySelector<HTMLElement>(
+          `[data-remove="${CSS.escape(neighbour.email.toLowerCase())}"]`
+        )
+      : heading.current
+    target?.focus()
+    undoToast(
+      t("send.removed", { email: recipient.email }),
+      t("common:undo"),
+      () => {
+        onChange(previous)
+      }
+    )
+  }
+
   return (
     <section
       aria-labelledby={id}
       className="flex min-w-0 flex-col overflow-hidden rounded-lg border"
     >
       <div className="flex min-h-11 items-center justify-between gap-3 border-b bg-muted/30 px-4 py-1.5">
-        <h3 id={id} className="flex items-center gap-2 text-sm font-medium">
+        <h3
+          ref={heading}
+          id={id}
+          tabIndex={-1}
+          className="flex items-center gap-2 text-sm font-medium outline-none"
+        >
           {t("send.steps.candidates")}
           <span className="text-xs text-muted-foreground tabular-nums">
             <AnimatedNumber value={recipients.length} locale={locale} />
@@ -147,11 +174,10 @@ export function RecipientList({
                   variant="ghost"
                   size="icon-sm"
                   aria-label={t("send.remove", { email: recipient.email })}
+                  data-remove={key}
                   className="relative text-muted-foreground max-md:size-11"
                   onClick={() => {
-                    onChange(
-                      recipients.filter((r) => r.email !== recipient.email)
-                    )
+                    remove(recipient)
                   }}
                 >
                   <X />

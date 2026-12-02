@@ -7,7 +7,6 @@ import { duration, ease } from "@/lib/motion"
 
 import type { Issue } from "../../lib/readiness"
 
-/** Only what blocks sending; nothing when the template is ready. */
 export function ReadinessIssues({ issues }: { issues: Issue[] }) {
   const { t } = useTranslation("invitations")
   const label = (issue: Issue) =>

@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "„{{name}}“ ist bereit zum Bearbeiten",
-    "copyFailed": "Die Kopie wurde nicht erstellt. Versuchen Sie es erneut.",
     "deleted": "„{{name}}“ gelöscht",
-    "deleteFailed": "Die Vorlage wurde nicht gelöscht. Versuchen Sie es erneut.",
-    "saved": "Vorlage gespeichert",
-    "saveFailed": "Ihre Änderungen wurden nicht gespeichert. Versuchen Sie es erneut.",
-    "sendFailed": "Es wurde nichts gesendet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "saved": "Vorlage gespeichert"
   },
   "editor": {
     "name": "Name der Vorlage",
@@ -221,7 +217,12 @@
     "reportUnread_one": "{{count}} ungültig",
     "reportUnread_other": "{{count}} ungültig",
     "reportOverflow_one": "Über dem Limit, im Feld behalten: {{count}}",
-    "reportOverflow_other": "Über dem Limit, im Feld behalten: {{count}}"
+    "reportOverflow_other": "Über dem Limit, im Feld behalten: {{count}}",
+    "leftover_one": "{{count}} Kandidat aus Ihrem letzten Entwurf steht noch auf der Liste.",
+    "leftover_other": "{{count}} Kandidaten aus Ihrem letzten Entwurf stehen noch auf der Liste.",
+    "leftoverKeep": "Behalten",
+    "leftoverClear": "Neu beginnen",
+    "removed": "{{email}} entfernt"
   },
   "result": {
     "titleSent_one": "Einladung unterwegs",
@@ -234,5 +235,17 @@
     "done": "Zurück zu den Einladungen",
     "missedNote": "Bereits eingeladen oder kein E-Mail-Empfang möglich.",
     "tryAgain": "Erneut versuchen"
+  },
+  "failed": {
+    "copy": "Die Kopie wurde nicht erstellt",
+    "delete": "Die Vorlage wurde nicht gelöscht",
+    "save": "Ihre Änderungen wurden nicht gespeichert",
+    "send": "Es wurde nichts gesendet"
+  },
+  "failure": {
+    "network": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "busy": "Zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es erneut.",
+    "server": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+    "refused": "Prüfen Sie die Angaben und versuchen Sie es erneut."
   }
 }

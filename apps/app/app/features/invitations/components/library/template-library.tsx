@@ -43,10 +43,12 @@ export function TemplateLibrary() {
   const templates = useQuery(templatesQuery())
   const go = useGo()
   const [copying, setCopying] = useState<Template | null>(null)
+  // kept after the dialog closes so its title doesn't empty mid-animation
   const [deleting, setDeleting] = useState<Template | null>(null)
+  const [confirming, setConfirming] = useState(false)
   const remove = useDeleteTemplate({
     onDeleted: () => {
-      setDeleting(null)
+      setConfirming(false)
     },
   })
 
@@ -79,7 +81,10 @@ export function TemplateLibrary() {
               owned={list.filter((template) => !template.is_system)}
               starters={list.filter((template) => template.is_system)}
               onCopy={setCopying}
-              onDelete={setDeleting}
+              onDelete={(template) => {
+                setDeleting(template)
+                setConfirming(true)
+              }}
             />
             {copying && (
               <CopyDialog
@@ -102,10 +107,8 @@ export function TemplateLibrary() {
       </QueryState>
 
       <ConfirmDialog
-        open={Boolean(deleting)}
-        onOpenChange={(open) => {
-          if (!open) setDeleting(null)
-        }}
+        open={confirming}
+        onOpenChange={setConfirming}
         title={t("delete.title", { name: deleting?.name ?? "" })}
         description={t("delete.note")}
         confirmLabel={t("delete.confirm")}

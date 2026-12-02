@@ -33,7 +33,6 @@ export const SAMPLE_FILE = {
 
 const isSpreadsheet = (file: File) => file.name.toLowerCase().endsWith(".xlsx")
 
-/** Text of a .csv or .txt file, or the first sheet of an .xlsx file. */
 export async function readRecipientFile(file: File) {
   if (!isSpreadsheet(file))
     return decodeText(new Uint8Array(await file.arrayBuffer()))

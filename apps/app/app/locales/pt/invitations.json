@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” está pronto para editar",
-    "copyFailed": "A cópia não foi feita. Tente de novo.",
     "deleted": "“{{name}}” excluído",
-    "deleteFailed": "O modelo não foi excluído. Tente de novo.",
-    "saved": "Modelo salvo",
-    "saveFailed": "Suas alterações não foram salvas. Tente de novo.",
-    "sendFailed": "Nada foi enviado. Verifique sua conexão e tente de novo."
+    "saved": "Modelo salvo"
   },
   "editor": {
     "name": "Nome do modelo",
@@ -226,7 +222,13 @@
     "reportUnread_other": "{{count}} inválidos",
     "reportOverflow_one": "Acima do limite, mantidos na caixa: {{count}}",
     "reportOverflow_many": "Acima do limite, mantidos na caixa: {{count}}",
-    "reportOverflow_other": "Acima do limite, mantidos na caixa: {{count}}"
+    "reportOverflow_other": "Acima do limite, mantidos na caixa: {{count}}",
+    "leftover_one": "{{count}} candidato do seu último rascunho ainda está na lista.",
+    "leftover_many": "{{count}} candidatos do seu último rascunho ainda estão na lista.",
+    "leftover_other": "{{count}} candidatos do seu último rascunho ainda estão na lista.",
+    "leftoverKeep": "Manter",
+    "leftoverClear": "Começar do zero",
+    "removed": "{{email}} removido"
   },
   "result": {
     "titleSent_one": "convite a caminho",
@@ -241,5 +243,17 @@
     "done": "Voltar aos convites",
     "missedNote": "Já convidado ou não pode receber e-mails.",
     "tryAgain": "Tentar de novo"
+  },
+  "failed": {
+    "copy": "A cópia não foi criada",
+    "delete": "O modelo não foi excluído",
+    "save": "Suas alterações não foram salvas",
+    "send": "Nada foi enviado"
+  },
+  "failure": {
+    "network": "Verifique sua conexão e tente de novo.",
+    "busy": "Muitas solicitações. Aguarde um minuto e tente de novo.",
+    "server": "Algo deu errado do nosso lado. Tente de novo em instantes.",
+    "refused": "Confira os dados e tente de novo."
   }
 }

@@ -5,7 +5,6 @@ export type Issue =
   | { kind: "invite" }
   | { kind: "unknown"; fields: string[] }
 
-/** What stops a template from being sent. */
 export function issuesOf(subject: string, body: string): Issue[] {
   const issues: Issue[] = []
   if (!subject.trim()) issues.push({ kind: "subject" })

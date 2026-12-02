@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” 편집 준비 완료",
-    "copyFailed": "사본을 만들지 못했습니다. 다시 시도하세요.",
     "deleted": "“{{name}}” 삭제됨",
-    "deleteFailed": "템플릿을 삭제하지 못했습니다. 다시 시도하세요.",
-    "saved": "템플릿 저장됨",
-    "saveFailed": "변경 사항이 저장되지 않았습니다. 다시 시도하세요.",
-    "sendFailed": "아무것도 보내지 않았습니다. 연결을 확인하고 다시 시도하세요."
+    "saved": "템플릿 저장됨"
   },
   "editor": {
     "name": "템플릿 이름",
@@ -216,7 +212,11 @@
     "fix": "수정",
     "reportRepeat_other": "중복 {{count}}개",
     "reportUnread_other": "잘못됨 {{count}}개",
-    "reportOverflow_other": "한도 초과, 입력란에 남김: {{count}}"
+    "reportOverflow_other": "한도 초과, 입력란에 남김: {{count}}",
+    "leftover_other": "지난 초안의 후보자 {{count}}명이 아직 목록에 있습니다.",
+    "leftoverKeep": "유지",
+    "leftoverClear": "새로 시작",
+    "removed": "{{email}} 삭제됨"
   },
   "result": {
     "titleSent_other": "건의 초대가 발송 중",
@@ -227,5 +227,17 @@
     "done": "초대로 돌아가기",
     "missedNote": "이미 초대했거나 이메일을 받을 수 없습니다.",
     "tryAgain": "다시 시도"
+  },
+  "failed": {
+    "copy": "사본을 만들지 못했습니다",
+    "delete": "템플릿을 삭제하지 못했습니다",
+    "save": "변경 사항을 저장하지 못했습니다",
+    "send": "아무것도 보내지 않았습니다"
+  },
+  "failure": {
+    "network": "연결을 확인하고 다시 시도하세요.",
+    "busy": "요청이 너무 많습니다. 1분 후 다시 시도하세요.",
+    "server": "저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도하세요.",
+    "refused": "내용을 확인하고 다시 시도하세요."
   }
 }

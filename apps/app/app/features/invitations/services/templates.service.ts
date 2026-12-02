@@ -7,7 +7,8 @@ import {
   parsePreview,
   parseSent,
   parseTemplate,
-  parseTemplates,
+  parseTemplatePage,
+  type Template,
 } from "../schemas/template.schema"
 
 const BASE = "commonapp/v1/employer/email_templates/"
@@ -18,9 +19,17 @@ export interface TemplateChanges {
   body_html_template?: string
 }
 
-// templates are few, so one large page saves paging through the library
-export const listTemplates = async () =>
-  parseTemplates(await api.get(BASE, { query: { page_size: 100 } }))
+// the editor and send steps look templates up in this list, so it must hold every one
+export async function listTemplates() {
+  const all: Template[] = []
+  for (let page = 1; ; page++) {
+    const { results, next } = parseTemplatePage(
+      await api.get(BASE, { query: { page_size: 100, page } })
+    )
+    all.push(...results)
+    if (!next || results.length === 0) return all
+  }
+}
 
 export const copyTemplate = async (sourceId: string, name: string) =>
   parseTemplate(await api.post(BASE, { source_template_id: sourceId, name }))
@@ -38,7 +47,6 @@ export const deleteTemplate = async (id: string) =>
     await api.delete(apiPath`commonapp/v1/employer/email_templates/${id}/`)
   )
 
-// the server renders its own sample candidate; the app fills in real names over that frame
 export const previewTemplate = async (id: string) =>
   parsePreview(
     await api.get(apiPath`commonapp/v1/employer/email_templates/${id}/`)

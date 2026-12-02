@@ -8,7 +8,7 @@ import { previewQuery } from "../queries/templates.queries"
 
 /**
  * The email for one candidate. Company, sender and link come from the server's sample when it
- * loads; `person` always wins, so switching candidates changes the whole email.
+ * loads; `person` always wins. Small previews pass `server: false` to skip one request per template.
  */
 export function useEmailPreview({
   templateId,
@@ -16,15 +16,21 @@ export function useEmailPreview({
   body,
   person,
   mark = false,
+  server: fetch = true,
 }: {
   templateId: string
   subject: string
   body: string
   person: { candidate_name: string; job_role: string }
   mark?: boolean
+  server?: boolean
 }) {
   const { t } = useTranslation("invitations")
-  const server = useQuery({ ...previewQuery(templateId), retry: false })
+  const server = useQuery({
+    ...previewQuery(templateId),
+    retry: false,
+    enabled: fetch,
+  })
   const values = {
     employer_company_name: t("preview.sampleCompany"),
     sender_name: t("preview.sampleSender"),

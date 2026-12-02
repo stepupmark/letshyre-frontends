@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” è pronto da modificare",
-    "copyFailed": "La copia non è stata creata. Riprova.",
     "deleted": "“{{name}}” eliminato",
-    "deleteFailed": "Il modello non è stato eliminato. Riprova.",
-    "saved": "Modello salvato",
-    "saveFailed": "Le modifiche non sono state salvate. Riprova.",
-    "sendFailed": "Non è stato inviato nulla. Controlla la connessione e riprova."
+    "saved": "Modello salvato"
   },
   "editor": {
     "name": "Nome del modello",
@@ -226,7 +222,13 @@
     "reportUnread_other": "{{count}} non validi",
     "reportOverflow_one": "Oltre il limite, lasciati nel campo: {{count}}",
     "reportOverflow_many": "Oltre il limite, lasciati nel campo: {{count}}",
-    "reportOverflow_other": "Oltre il limite, lasciati nel campo: {{count}}"
+    "reportOverflow_other": "Oltre il limite, lasciati nel campo: {{count}}",
+    "leftover_one": "{{count}} candidato della tua ultima bozza è ancora nell’elenco.",
+    "leftover_many": "{{count}} candidati della tua ultima bozza sono ancora nell’elenco.",
+    "leftover_other": "{{count}} candidati della tua ultima bozza sono ancora nell’elenco.",
+    "leftoverKeep": "Mantienili",
+    "leftoverClear": "Ricomincia da capo",
+    "removed": "{{email}} rimosso"
   },
   "result": {
     "titleSent_one": "invito in viaggio",
@@ -241,5 +243,17 @@
     "done": "Torna agli inviti",
     "missedNote": "Già invitato o non può ricevere email.",
     "tryAgain": "Riprova"
+  },
+  "failed": {
+    "copy": "La copia non è stata creata",
+    "delete": "Il modello non è stato eliminato",
+    "save": "Le modifiche non sono state salvate",
+    "send": "Non è stato inviato nulla"
+  },
+  "failure": {
+    "network": "Controlla la connessione e riprova.",
+    "busy": "Troppe richieste. Attendi un minuto e riprova.",
+    "server": "Si è verificato un problema da parte nostra. Riprova tra poco.",
+    "refused": "Controlla i dati e riprova."
   }
 }

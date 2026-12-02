@@ -1,5 +1,5 @@
 import type { Editor } from "@tiptap/react"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 /** Keeps a live editor in step with props, without rebuilding it and losing the text. */
 export function useSyncedEditor(
@@ -8,24 +8,39 @@ export function useSyncedEditor(
     editable,
     invalid,
     describedBy,
-  }: { editable: boolean; invalid: boolean; describedBy?: string }
+    extra = {},
+  }: {
+    editable: boolean
+    invalid: boolean
+    describedBy?: string
+    extra?: Record<string, string>
+  }
 ) {
+  const more = JSON.stringify(extra)
+  const previous = useRef<string[]>([])
+
   useEffect(() => {
     if (!editor || editor.isDestroyed) return
     editor.setEditable(editable, false)
     const { editorProps } = editor.options
-    const attributes =
-      typeof editorProps.attributes === "object" ? editorProps.attributes : {}
+    const attributes = Object.fromEntries(
+      Object.entries(
+        typeof editorProps.attributes === "object" ? editorProps.attributes : {}
+      ).filter(([key]) => !previous.current.includes(key))
+    )
+    const added = JSON.parse(more) as Record<string, string>
+    previous.current = Object.keys(added)
     editor.setOptions({
       editorProps: {
         ...editorProps,
         attributes: {
           ...attributes,
+          ...added,
           "aria-invalid": String(invalid),
           "aria-readonly": String(!editable),
           "aria-describedby": describedBy ?? "",
         },
       },
     })
-  }, [editor, editable, invalid, describedBy])
+  }, [editor, editable, invalid, describedBy, more])
 }

@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” siap diedit",
-    "copyFailed": "Salinan tidak dibuat. Coba lagi.",
     "deleted": "“{{name}}” dihapus",
-    "deleteFailed": "Template tidak dihapus. Coba lagi.",
-    "saved": "Template disimpan",
-    "saveFailed": "Perubahan Anda tidak tersimpan. Coba lagi.",
-    "sendFailed": "Tidak ada yang terkirim. Periksa koneksi Anda dan coba lagi."
+    "saved": "Template disimpan"
   },
   "editor": {
     "name": "Nama template",
@@ -216,7 +212,11 @@
     "fix": "Perbaiki",
     "reportRepeat_other": "{{count}} duplikat",
     "reportUnread_other": "{{count}} tidak valid",
-    "reportOverflow_other": "Melebihi batas, tetap di kotak: {{count}}"
+    "reportOverflow_other": "Melebihi batas, tetap di kotak: {{count}}",
+    "leftover_other": "{{count}} kandidat dari draf terakhir Anda masih ada di daftar.",
+    "leftoverKeep": "Simpan",
+    "leftoverClear": "Mulai dari awal",
+    "removed": "{{email}} dihapus"
   },
   "result": {
     "titleSent_other": "undangan dalam perjalanan",
@@ -227,5 +227,17 @@
     "done": "Kembali ke undangan",
     "missedNote": "Sudah diundang atau tidak bisa menerima email.",
     "tryAgain": "Coba lagi"
+  },
+  "failed": {
+    "copy": "Salinan tidak dibuat",
+    "delete": "Template tidak dihapus",
+    "save": "Perubahan Anda tidak disimpan",
+    "send": "Tidak ada yang terkirim"
+  },
+  "failure": {
+    "network": "Periksa koneksi Anda dan coba lagi.",
+    "busy": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+    "server": "Terjadi masalah di sisi kami. Coba lagi sebentar lagi.",
+    "refused": "Periksa detailnya dan coba lagi."
   }
 }
