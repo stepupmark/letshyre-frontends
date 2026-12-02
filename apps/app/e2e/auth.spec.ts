@@ -77,6 +77,7 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
 }) => {
   let registered: Record<string, unknown> = {}
   let emailCodeRequest: Record<string, unknown> = {}
+  let smsSent = 0
   await api({
     "POST /commonapp/v1/send_otp/": async (route) => {
       emailCodeRequest = route.request().postDataJSON() as Record<
@@ -91,7 +92,10 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
     "POST /commonapp/v1/verify_otp/": (route) =>
       reply(route, { success: true }),
     "POST /commonapp/v1/mobile_send_otp/": (route) =>
-      reply(route, { success: true, data: { otp_session_key: "mobile-key" } }),
+      reply(route, {
+        success: true,
+        data: { otp_session_key: `mobile-key-${String(++smsSent)}` },
+      }),
     "POST /commonapp/v1/mobile_verify_otp/": (route) =>
       reply(route, { success: true }),
     "POST /user/v1/user_register/": async (route) => {
@@ -130,6 +134,29 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
   await page.getByLabel("Mobile number").fill("+91 98765 43210")
   await page.getByRole("button", { name: "Send code" }).click()
   await enterCode(page)
+  await expect(
+    page.getByRole("heading", { name: "Set a password" })
+  ).toBeVisible()
+
+  // going back shows finished steps as done, not as codes to type again
+  await page.getByRole("button", { name: "Back" }).click()
+  await expect(page.getByText("Verified")).toBeVisible()
+  await expect(page.getByLabel("6-digit code")).toBeHidden()
+  await page.getByRole("button", { name: "Back" }).click()
+  await expect(
+    page.getByRole("heading", { name: "Check your email" })
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Change" }).click()
+
+  // a new email means a new SMS too, to the same number
+  await page.getByLabel("Work email").fill("priya@acme.co")
+  await page.getByRole("button", { name: "Continue" }).click()
+  await enterCode(page)
+  await expect(page.getByLabel("Mobile number")).toHaveValue("9876543210")
+  await expect(page.getByLabel("6-digit code")).toBeHidden()
+  await page.getByRole("button", { name: "Send code" }).click()
+  expect(smsSent).toBe(2)
+  await enterCode(page)
 
   await page.getByLabel("Password", { exact: true }).fill("Long-Passw0rd")
   await page.getByLabel("Confirm password").fill("Long-Passw0rd")
@@ -144,10 +171,10 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
   expect(registered).toMatchObject({
     role: "Employer",
     name: "Priya Shah",
-    email: "priya@acme.in",
+    email: "priya@acme.co",
     emailOtpSessionKey: "email-key",
     phone_number: "9876543210",
-    mobileOtpSessionKey: "mobile-key",
+    mobileOtpSessionKey: "mobile-key-2",
     agreed_to_terms: true,
   })
   const stored = await page.evaluate(() => JSON.stringify(sessionStorage))

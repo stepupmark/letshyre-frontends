@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query"
 import {
   authErrorKey,
   isVerificationLost,
+  lostCode,
   type AuthErrorKey,
 } from "../lib/errors"
 
@@ -15,7 +16,7 @@ export function usePasswordSubmit<R>({
 }: {
   submit: (password: string) => Promise<R>
   onDone: (result: R) => void
-  onLost: (key: AuthErrorKey) => void
+  onLost: (key: AuthErrorKey, code: "email" | "mobile" | null) => void
   fallback: AuthErrorKey
 }) {
   const mutation = useMutation({
@@ -23,7 +24,7 @@ export function usePasswordSubmit<R>({
     onSuccess: onDone,
     onError: (error) => {
       const key = authErrorKey(error, fallback)
-      if (isVerificationLost(key)) onLost(key)
+      if (isVerificationLost(key)) onLost(key, lostCode(error))
     },
   })
   return {

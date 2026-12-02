@@ -1,4 +1,4 @@
-import { errorKey } from "@workspace/api"
+import { errorKey, HttpError, normalizeMessage } from "@workspace/api"
 import { AccountInactiveError } from "@workspace/auth"
 
 // exact backend messages, normalised (lowercase, no punctuation)
@@ -77,6 +77,20 @@ export function authErrorKey(
 /** After the code step: the verification is gone and the flow starts over. */
 export const isVerificationLost = (key: AuthErrorKey) =>
   key === "errors.otpSessionInvalid" || key === "errors.otpExpired"
+
+/** Which code the server stopped accepting, when its message says. */
+export function lostCode(error: unknown): "email" | "mobile" | null {
+  if (!(error instanceof HttpError)) return null
+  const words = new Set(
+    [...error.reasons, error.backendMessage]
+      .map(normalizeMessage)
+      .join(" ")
+      .split(" ")
+  )
+  if (words.has("phone") || words.has("mobile")) return "mobile"
+  if (words.has("email")) return "email"
+  return null
+}
 
 /** Errors that belong to one field rather than the whole form. */
 export const FIELD_OF: Partial<Record<AuthErrorKey, "email" | "phone">> = {

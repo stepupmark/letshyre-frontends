@@ -21,12 +21,16 @@ export function AboutStage({
   role,
   signIn,
   defaults,
+  verifiedEmail,
   onDraft,
   onSent,
+  onKept,
 }: {
   role: Role
   signIn: string
   defaults: { name: string; email: string }
+  /** already verified: continuing with it unchanged skips a new code */
+  verifiedEmail?: string
   onDraft: (draft: { name: string; draftEmail: string }) => void
   onSent: (values: {
     name: string
@@ -34,6 +38,7 @@ export function AboutStage({
     emailKey: string
     emailSentAt: number
   }) => void
+  onKept: (name: string) => void
 }) {
   const employer = role === "Employer"
   const { form, t } = useAuthForm(
@@ -86,7 +91,8 @@ export function AboutStage({
       className="flex flex-col gap-6"
       onSubmit={(event) => {
         void form.handleSubmit((values) => {
-          send(values)
+          if (values.email === verifiedEmail) onKept(values.name.trim())
+          else send(values)
         })(event)
       }}
     >

@@ -30,7 +30,7 @@ export function PasswordStage({
 }: {
   onCreate: (password: string) => Promise<string | null>
   onCreated: (to: string | null) => void
-  onLost: (key: AuthErrorKey) => void
+  onLost: (key: AuthErrorKey, code: "email" | "mobile" | null) => void
 }) {
   const termsId = useId()
   const { form, t } = useAuthForm(

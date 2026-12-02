@@ -106,6 +106,7 @@ export function ForgotFlow({
                 sentAt: Date.now(),
               })
             }}
+            alreadyVerified={Boolean(data.verified)}
             onVerified={() => {
               flow.update({ verified: true })
               flow.go("password")

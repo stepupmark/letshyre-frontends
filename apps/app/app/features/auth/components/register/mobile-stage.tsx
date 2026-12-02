@@ -35,6 +35,7 @@ export function MobileStage({
   phone,
   mobileKey,
   sentAt,
+  verified,
   onSent,
   onChangeNumber,
   onVerified,
@@ -43,6 +44,7 @@ export function MobileStage({
   phone: string
   mobileKey: string
   sentAt?: number
+  verified: boolean
   onSent: (values: {
     phone: string
     mobileKey: string
@@ -150,6 +152,7 @@ export function MobileStage({
               mobileSentAt: Date.now(),
             })
           }}
+          alreadyVerified={verified}
           onVerified={onVerified}
           onLost={onLost}
         />

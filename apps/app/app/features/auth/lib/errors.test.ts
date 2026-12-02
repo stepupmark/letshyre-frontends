@@ -1,7 +1,7 @@
 import { HttpError } from "@workspace/api"
 import { describe, expect, it } from "vitest"
 
-import { authErrorKey, FIELD_OF } from "./errors"
+import { authErrorKey, FIELD_OF, lostCode } from "./errors"
 
 const refusal = (message: string) =>
   authErrorKey(new HttpError(400, { message }), "errors.sendFailed")
@@ -30,5 +30,14 @@ describe("authErrorKey on registration refusals", () => {
 
   it("falls back to the generic send error for anything else", () => {
     expect(refusal("Something unexpected")).toBe("errors.sendFailed")
+  })
+})
+
+describe("lostCode", () => {
+  it("tells which code the server stopped accepting", () => {
+    const lost = (message: string) => lostCode(new HttpError(400, { message }))
+    expect(lost("Invalid or unverified OTP for email.")).toBe("email")
+    expect(lost("Invalid or unverified OTP for phone number.")).toBe("mobile")
+    expect(lost("The OTP has expired.")).toBeNull()
   })
 })

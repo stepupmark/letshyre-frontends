@@ -22,7 +22,14 @@ import { maskEmail } from "../../lib/mask"
 import { StepFrame } from "../shared/step-frame"
 import { useFlow } from "../../hooks/use-flow"
 import { AboutStage } from "./about-stage"
-import { reachable, registerFlowName, STAGES } from "../../lib/register"
+import {
+  emailCodeSent,
+  numberChanged,
+  reachable,
+  registerFlowName,
+  STAGES,
+  verificationLost,
+} from "../../lib/register"
 import { type RegisterAnswers, type Stage } from "../../types"
 import { MobileStage } from "./mobile-stage"
 import { PasswordStage } from "./password-stage"
@@ -50,16 +57,19 @@ export function RegisterFlow({
   const signIn = signInPath(employer ? "employer" : "candidate")
   const email = data.email ?? ""
 
-  const restart = (key: AuthErrorKey) => {
-    flow.update({
-      emailKey: "",
-      emailVerified: false,
-      mobileKey: "",
-      mobileVerified: false,
-    })
+  const restart = (key: AuthErrorKey, code: "email" | "mobile" | null) => {
+    const lost = verificationLost(code)
+    flow.update(lost.patch)
     setRestartReason(key)
-    flow.go("about", { replace: true })
+    flow.go(lost.stage, { replace: true })
   }
+
+  const restartAlert = restartReason && (
+    <Alert>
+      <CircleAlert />
+      <AlertDescription>{t(restartReason)}</AlertDescription>
+    </Alert>
+  )
 
   const frame = {
     stepKey: step,
@@ -81,21 +91,22 @@ export function RegisterFlow({
             employer ? "register.employerLead" : "register.candidateLead"
           )}
         >
-          {restartReason && (
-            <Alert>
-              <CircleAlert />
-              <AlertDescription>{t(restartReason)}</AlertDescription>
-            </Alert>
-          )}
+          {restartAlert}
           <AboutStage
             role={role}
             signIn={signIn}
             defaults={{ name: data.name ?? "", email }}
+            verifiedEmail={data.emailVerified ? email : undefined}
             onDraft={flow.update}
             onSent={(values) => {
               setRestartReason(null)
-              flow.update({ ...values, emailVerified: false })
+              flow.update(emailCodeSent(values))
               flow.go("email")
+            }}
+            onKept={(name) => {
+              setRestartReason(null)
+              flow.update({ name })
+              flow.go("mobile")
             }}
           />
           <p className="text-sm text-muted-foreground">
@@ -139,11 +150,14 @@ export function RegisterFlow({
                 emailSentAt: Date.now(),
               })
             }}
+            alreadyVerified={Boolean(data.emailVerified)}
             onVerified={() => {
               flow.update({ emailVerified: true })
               flow.go("mobile")
             }}
-            onLost={restart}
+            onLost={(key) => {
+              restart(key, "email")
+            }}
           />
         </StepFrame>
       )
@@ -155,21 +169,26 @@ export function RegisterFlow({
           title={t("register.mobileTitle")}
           description={t("register.mobileLead")}
         >
+          {restartAlert}
           <MobileStage
             phone={data.phone ?? ""}
             mobileKey={data.mobileKey ?? ""}
             sentAt={data.mobileSentAt}
+            verified={Boolean(data.mobileVerified)}
             onSent={(values) => {
+              setRestartReason(null)
               flow.update({ ...values, mobileVerified: false })
             }}
             onChangeNumber={() => {
-              flow.update({ mobileKey: "", mobileSentAt: 0 })
+              flow.update(numberChanged())
             }}
             onVerified={() => {
               flow.update({ mobileVerified: true })
               flow.go("password")
             }}
-            onLost={restart}
+            onLost={(key) => {
+              restart(key, "mobile")
+            }}
           />
         </StepFrame>
       )
