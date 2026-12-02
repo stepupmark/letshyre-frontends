@@ -1,6 +1,6 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
-import { Plus, Sparkles } from "lucide-react"
+import { Plus } from "lucide-react"
 
 /** What the AI interview for the chosen role asks about. */
 export function Topics({ role, topics }: { role: string; topics: string[] }) {
@@ -72,8 +72,7 @@ export function RoleOption({
         />
       ) : (
         tag && (
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-brand-muted px-2 py-0.5 text-xs font-medium text-brand-text">
-            <Sparkles className="size-3" aria-hidden="true" />
+          <span className="shrink-0 rounded-full bg-brand-muted px-2 py-0.5 text-xs font-medium text-brand-text">
             {tag}
           </span>
         )
