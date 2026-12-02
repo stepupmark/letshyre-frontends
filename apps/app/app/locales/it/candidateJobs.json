@@ -149,7 +149,6 @@
   "apply": {
     "button": "Candidati",
     "sending": "Invio candidatura…",
-    "note": "Il datore di lavoro vede il tuo profilo e la tua scheda più recente.",
     "done": "Candidatura inviata. Il datore di lavoro può ora vedere il tuo profilo.",
     "track": "Vedi le mie candidature",
     "failed": "La candidatura non è andata a buon fine. Riprova tra poco.",

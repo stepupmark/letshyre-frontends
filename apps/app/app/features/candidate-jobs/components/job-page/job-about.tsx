@@ -15,19 +15,19 @@ export function JobAbout({ job }: { job: JobDetail }) {
     <>
       <Section title={t("detail.about")}>
         {lines.length > 1 ? (
-          <ul className="flex flex-col gap-2.5 text-sm text-pretty text-muted-foreground">
+          <ul className="flex flex-col gap-2.5 text-sm text-pretty text-foreground/80">
             {lines.map((line, i) => (
               <li key={i} className="flex gap-3">
                 <span
                   aria-hidden="true"
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground/30"
+                  className="mt-1.75 size-1.5 shrink-0 rounded-full bg-foreground/30"
                 />
                 <span>{line}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-pretty text-muted-foreground">
+          <p className="text-sm text-pretty text-foreground/80">
             {lines[0] ?? t("detail.noDescription")}
           </p>
         )}
@@ -46,13 +46,13 @@ export function JobAbout({ job }: { job: JobDetail }) {
 
 function WorkPlace({ job }: { job: JobDetail }) {
   const { t } = useTranslation("candidateJobs")
-  const region = regionOf(job)
+  const address = [job.location, regionOf(job)].filter(Boolean).join(", ")
   const mode = job.work_mode
     ? t(`workModes.${job.work_mode.toLowerCase()}` as "workModes.hybrid", {
         defaultValue: job.work_mode,
       })
     : null
-  if (!job.location && !region && !mode) return null
+  if (!address && !mode) return null
 
   return (
     <Section title={t("job.where")}>
@@ -63,12 +63,11 @@ function WorkPlace({ job }: { job: JobDetail }) {
         />
         <address className="flex min-w-0 flex-col gap-1 text-sm not-italic">
           {mode && <span className="font-medium">{mode}</span>}
-          {job.location && (
+          {address && (
             <span className="text-pretty wrap-break-word text-muted-foreground">
-              {job.location}
+              {address}
             </span>
           )}
-          {region && <span className="text-muted-foreground">{region}</span>}
         </address>
       </div>
     </Section>

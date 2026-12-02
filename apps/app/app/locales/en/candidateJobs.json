@@ -142,7 +142,6 @@
   "apply": {
     "button": "Apply",
     "sending": "Applying…",
-    "note": "The employer sees your profile and latest scorecard.",
     "done": "Applied. The employer can see your profile now.",
     "track": "See my applications",
     "failed": "Your application didn't go through. Try again in a moment.",

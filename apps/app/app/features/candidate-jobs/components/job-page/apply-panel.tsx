@@ -75,7 +75,7 @@ export function ApplyPanel({
             />
           </m.div>
         ) : (
-          <m.div key="apply" {...enter} className="flex flex-col gap-2">
+          <m.div key="apply" {...enter}>
             <Button
               className="h-10 w-full"
               disabled={apply.isPending}
@@ -86,9 +86,6 @@ export function ApplyPanel({
               {apply.isPending && <Spinner />}
               {apply.isPending ? t("apply.sending") : t("apply.button")}
             </Button>
-            <p className="text-center text-xs text-pretty text-muted-foreground">
-              {t("apply.note")}
-            </p>
           </m.div>
         )}
       </AnimatePresence>

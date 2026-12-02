@@ -142,7 +142,6 @@
   "apply": {
     "button": "Bewerben",
     "sending": "Bewerbung läuft…",
-    "note": "Der Arbeitgeber sieht Ihr Profil und Ihre neueste Scorecard.",
     "done": "Beworben. Der Arbeitgeber kann Ihr Profil jetzt sehen.",
     "track": "Meine Bewerbungen ansehen",
     "failed": "Ihre Bewerbung ist nicht durchgegangen. Versuchen Sie es gleich noch einmal.",

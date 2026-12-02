@@ -22,7 +22,7 @@ export function JobPageSkeleton() {
           </div>
         </div>
       </div>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1">
           <Skeleton className="h-28 rounded-lg" />
           <Skeleton className="h-64 rounded-lg max-lg:h-36" />

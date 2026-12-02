@@ -149,7 +149,6 @@
   "apply": {
     "button": "Candidatar-se",
     "sending": "Enviando…",
-    "note": "O empregador vê seu perfil e sua avaliação mais recente.",
     "done": "Candidatura enviada. O empregador já pode ver seu perfil.",
     "track": "Ver minhas candidaturas",
     "failed": "Sua candidatura não foi enviada. Tente de novo em instantes.",

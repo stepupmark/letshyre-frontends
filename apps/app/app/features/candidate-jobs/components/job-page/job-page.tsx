@@ -90,7 +90,7 @@ function Loaded({
         <JobHeader job={job} />
       </Rise>
 
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
         <Rise
           index={1}
           className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1"

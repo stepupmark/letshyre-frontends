@@ -149,7 +149,6 @@
   "apply": {
     "button": "Postuler",
     "sending": "Envoi…",
-    "note": "L'employeur voit votre profil et votre grille la plus récente.",
     "done": "Candidature envoyée. L'employeur peut maintenant voir votre profil.",
     "track": "Voir mes candidatures",
     "failed": "Votre candidature n'est pas passée. Réessayez dans un instant.",

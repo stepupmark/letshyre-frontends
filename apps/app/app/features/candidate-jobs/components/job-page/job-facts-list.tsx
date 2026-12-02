@@ -65,7 +65,7 @@ export function JobFactsList({ job }: { job: JobDetail }) {
               {t(`detail.${key}`)}
             </dt>
             <dd
-              className="ps-5.5 text-sm font-medium wrap-break-word tabular-nums"
+              className="ps-5.5 text-sm font-medium wrap-break-word"
               dir={key === "salary" ? "ltr" : undefined}
             >
               {value}
