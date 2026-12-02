@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Sus fichas de evaluación",
-    "lead": "Cómo fue cada entrevista con IA.",
+    "lead": "Revise su desempeño en las entrevistas y los comentarios generados por IA.",
     "interview": "Entrevista",
     "open": "Abrir ficha",
     "more": "+{{count}} más",

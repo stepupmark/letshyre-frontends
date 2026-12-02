@@ -168,7 +168,7 @@
   },
   "list": {
     "title": "Your scorecards",
-    "lead": "How each AI interview went.",
+    "lead": "Review your interview performances and AI-generated feedback.",
     "interview": "Interview",
     "open": "Open scorecard",
     "more": "+{{count}} more",

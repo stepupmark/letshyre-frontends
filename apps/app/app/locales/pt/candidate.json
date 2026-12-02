@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Suas avaliações",
-    "lead": "Como foi cada entrevista com IA.",
+    "lead": "Revise seu desempenho nas entrevistas e o feedback gerado por IA.",
     "interview": "Entrevista",
     "open": "Abrir avaliação",
     "more": "+{{count}} mais",

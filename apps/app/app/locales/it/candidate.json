@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Le tue schede di valutazione",
-    "lead": "Com'è andato ogni colloquio con IA.",
+    "lead": "Rivedi le tue prestazioni nei colloqui e il feedback generato dall'IA.",
     "interview": "Colloquio",
     "open": "Apri la scheda",
     "more": "+{{count}} altre",

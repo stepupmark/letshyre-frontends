@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Vos grilles",
-    "lead": "Le déroulé de chaque entretien IA.",
+    "lead": "Consultez vos performances en entretien et les retours générés par l'IA.",
     "interview": "Entretien",
     "open": "Ouvrir la grille",
     "more": "+{{count}} de plus",
