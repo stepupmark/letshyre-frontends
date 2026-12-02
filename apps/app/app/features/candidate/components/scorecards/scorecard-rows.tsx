@@ -11,7 +11,6 @@ import { duration, ease } from "@/lib/motion"
 import { roleOf, takenOn } from "../../lib/scorecards"
 import { ownScorecardQuery } from "../../queries/candidate.queries"
 import type { ScorecardItem } from "../../schemas/candidate.schema"
-import { ItemBand } from "./band"
 
 export function ScorecardRows({
   items,
@@ -79,7 +78,6 @@ function Row({ item }: { item: ScorecardItem }) {
           )}
         </span>
       </span>
-      <ItemBand item={item} />
       <ChevronRight
         aria-hidden="true"
         className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 rtl:group-focus-visible:-translate-x-0.5"

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { ScorecardItem } from "../schemas/candidate.schema"
-import { historyOf, newestFirst, roleOf, takenOn } from "./scorecards"
+import { newestFirst, roleOf, takenOn } from "./scorecards"
 
 const item = (fields: Partial<ScorecardItem>) =>
   ({ id: "1", overall_score: null, ...fields }) as ScorecardItem
@@ -32,16 +32,5 @@ describe("roleOf", () => {
     expect(roleOf(item({ category_scores: { candidate_role: "  " } }))).toBe(
       null
     )
-  })
-})
-
-describe("historyOf", () => {
-  it("keeps scored interviews, oldest first", () => {
-    const history = historyOf([
-      item({ id: "new", overall_score: 80 }),
-      item({ id: "unscored" }),
-      item({ id: "old", overall_score: 30 }),
-    ])
-    expect(history.map((s) => s.id)).toEqual(["old", "new"])
   })
 })

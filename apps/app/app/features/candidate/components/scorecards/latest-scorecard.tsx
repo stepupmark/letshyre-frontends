@@ -14,17 +14,14 @@ import { relativeTime } from "@/lib/relative-time"
 import { roleOf, takenOn, timeOf } from "../../lib/scorecards"
 import { ownScorecardQuery } from "../../queries/candidate.queries"
 import type { ScorecardItem } from "../../schemas/candidate.schema"
-import { BandHistory } from "./band-history"
 
 const SKILLS = 4
 
 export function LatestScorecard({
   item,
-  history,
   enter,
 }: {
   item: ScorecardItem
-  history: ScorecardItem[]
   enter: boolean
 }) {
   const { t } = useTranslation("candidate")
@@ -45,62 +42,58 @@ export function LatestScorecard({
       initial={enter ? { opacity: 0, y: 6 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: duration.base, ease }}
-      className="grid gap-8 rounded-lg border bg-card p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-12"
+      className="flex flex-col gap-5 rounded-lg border bg-card p-5 sm:p-6"
     >
-      <div className="flex min-w-0 flex-col gap-5">
-        <div className="flex flex-col gap-1">
-          <p className="text-xs font-medium text-muted-foreground">
-            {t("list.latest")}
+      <div className="flex flex-col gap-1">
+        <p className="text-xs font-medium text-muted-foreground">
+          {t("list.latest")}
+        </p>
+        <h2
+          id={titleId}
+          className="text-lg font-semibold tracking-tight text-pretty first-letter:uppercase"
+        >
+          {role}
+        </h2>
+        {date && time !== null && (
+          <p className="text-sm text-muted-foreground">
+            <time dateTime={new Date(time).toISOString()}>{date}</time>
+            {" · "}
+            {relativeTime(new Date(time).toISOString(), locale)}
           </p>
-          <h2
-            id={titleId}
-            className="text-lg font-semibold tracking-tight text-pretty first-letter:uppercase"
-          >
-            {role}
-          </h2>
-          {date && time !== null && (
-            <p className="text-sm text-muted-foreground">
-              <time dateTime={new Date(time).toISOString()}>{date}</time>
-              {" · "}
-              {relativeTime(new Date(time).toISOString(), locale)}
-            </p>
-          )}
-        </div>
-
-        {skills.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5">
-            {skills.slice(0, SKILLS).map((skill) => (
-              <li key={skill}>
-                <Badge variant="outline">{skill}</Badge>
-              </li>
-            ))}
-            {skills.length > SKILLS && (
-              <li>
-                <Badge variant="ghost" className="text-muted-foreground">
-                  {t("list.more", { count: skills.length - SKILLS })}
-                </Badge>
-              </li>
-            )}
-          </ul>
         )}
-
-        <div className="mt-auto border-t pt-4">
-          <AppLink
-            to={href("/employee/scorecards/:scorecardId", {
-              scorecardId: item.id,
-            })}
-            onPointerEnter={prefetch}
-            onFocus={prefetch}
-            className={buttonLink({ className: "group max-sm:h-11" })}
-          >
-            {t("list.open")}
-            <span className="sr-only">{role}</span>
-            <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-          </AppLink>
-        </div>
       </div>
 
-      {history.length > 1 && <BandHistory items={history} />}
+      {skills.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5">
+          {skills.slice(0, SKILLS).map((skill) => (
+            <li key={skill}>
+              <Badge variant="outline">{skill}</Badge>
+            </li>
+          ))}
+          {skills.length > SKILLS && (
+            <li>
+              <Badge variant="ghost" className="text-muted-foreground">
+                {t("list.more", { count: skills.length - SKILLS })}
+              </Badge>
+            </li>
+          )}
+        </ul>
+      )}
+
+      <div className="border-t pt-4">
+        <AppLink
+          to={href("/employee/scorecards/:scorecardId", {
+            scorecardId: item.id,
+          })}
+          onPointerEnter={prefetch}
+          onFocus={prefetch}
+          className={buttonLink({ className: "group max-sm:h-11" })}
+        >
+          {t("list.open")}
+          <span className="sr-only">{role}</span>
+          <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+        </AppLink>
+      </div>
     </m.section>
   )
 }

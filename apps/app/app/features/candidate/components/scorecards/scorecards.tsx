@@ -11,7 +11,6 @@ import { useDelayed } from "@/hooks/use-delayed"
 import { buttonLink } from "@/lib/button-link"
 import { sitePage } from "@/lib/site"
 
-import { historyOf } from "../../lib/scorecards"
 import { ownScorecardsQuery } from "../../queries/candidate.queries"
 import { LatestScorecard } from "./latest-scorecard"
 import { ScorecardRows } from "./scorecard-rows"
@@ -48,11 +47,7 @@ export function Scorecards() {
           retrying={query.isRefetching}
         />
       )}
-      <LatestScorecard
-        item={latest}
-        history={historyOf(query.data)}
-        enter={enter}
-      />
+      <LatestScorecard item={latest} enter={enter} />
       {earlier.length > 0 && <ScorecardRows items={earlier} enter={enter} />}
     </div>
   )

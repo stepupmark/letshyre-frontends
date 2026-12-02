@@ -168,7 +168,6 @@ test("a candidate sees their latest scorecard and opens an earlier one", async (
 
   const earlier = page.getByRole("region", { name: "Earlier interviews" })
   await expect(earlier.getByRole("link")).toHaveCount(2)
-  await expect(earlier.getByText("Not scored")).toBeVisible()
   await axe(page)
 
   await earlier.getByRole("link", { name: /UI engineer/ }).click()
