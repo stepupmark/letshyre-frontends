@@ -2,7 +2,6 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
-import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Textarea } from "@workspace/ui/components/textarea"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useId, useState, type KeyboardEvent } from "react"
@@ -153,14 +152,7 @@ export function RolePicker({
 
       {asked.length > 1 &&
         (skills.isFetching && !skills.data ? (
-          <div
-            className="flex flex-wrap gap-1.5 rounded-xl border p-4"
-            aria-hidden="true"
-          >
-            {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-7 w-24 rounded-full" />
-            ))}
-          </div>
+          <Topics role={asked} />
         ) : skills.data?.kind === "clarify" ? (
           <div className="flex flex-col gap-2 text-sm">
             <p>{t("resume.clarify")}</p>

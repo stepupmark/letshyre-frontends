@@ -1,26 +1,42 @@
 import { useTranslation } from "@workspace/i18n/react"
+import { Skeleton } from "@workspace/ui/components/skeleton"
 import { cn } from "@workspace/ui/lib/utils"
 import { Plus } from "lucide-react"
 
-/** What the AI interview for the chosen role asks about. */
-export function Topics({ role, topics }: { role: string; topics: string[] }) {
+// rem, uneven like real topic names, so loading doesn't look like a row of buttons
+const PLACEHOLDERS = [4, 6, 5, 7, 3.5, 5.5]
+
+/** What the AI interview for the chosen role asks about; without topics, their placeholders. */
+export function Topics({ role, topics }: { role: string; topics?: string[] }) {
   const { t } = useTranslation("candidateOnboarding")
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border bg-[radial-gradient(circle_at_100%_0%,var(--brand-muted),transparent_60%)] p-4">
+    <div
+      aria-busy={!topics}
+      className="flex flex-col gap-3 rounded-xl border bg-[radial-gradient(circle_at_100%_0%,var(--brand-muted),transparent_60%)] p-4"
+    >
       <p className="text-sm font-medium text-pretty">
         {t("resume.roleSkills", { role })}
       </p>
       <ul className="flex flex-wrap gap-1.5">
-        {topics.map((topic, i) => (
-          <li
-            key={topic}
-            style={{ animationDelay: `${i * 50}ms` }}
-            className="rounded-full border bg-card px-2.5 py-1 text-xs font-medium motion-safe:animate-in motion-safe:fill-mode-both motion-safe:zoom-in-95 motion-safe:fade-in"
-          >
-            {topic}
-          </li>
-        ))}
+        {topics
+          ? topics.map((topic, i) => (
+              <li
+                key={topic}
+                style={{ animationDelay: `${i * 50}ms` }}
+                className="rounded-full border bg-card px-2.5 py-1 text-xs font-medium motion-safe:animate-in motion-safe:fill-mode-both motion-safe:zoom-in-95 motion-safe:fade-in"
+              >
+                {topic}
+              </li>
+            ))
+          : PLACEHOLDERS.map((width) => (
+              <li key={width} aria-hidden="true">
+                <Skeleton
+                  style={{ width: `${width}rem` }}
+                  className="h-6.5 rounded-full border motion-reduce:animate-none"
+                />
+              </li>
+            ))}
       </ul>
     </div>
   )
