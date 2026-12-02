@@ -10,11 +10,33 @@ export const rowsToText = (rows: readonly (readonly unknown[])[]) =>
     )
     .join("\n")
 
+/** Excel's "Unicode text" export is UTF-16 and older Windows CSVs are Windows-1252; reading either as UTF-8 garbles every line. */
+export function decodeText(bytes: Uint8Array) {
+  const [a, b] = bytes
+  if (a === 0xff && b === 0xfe) return new TextDecoder("utf-16le").decode(bytes)
+  if (a === 0xfe && b === 0xff) return new TextDecoder("utf-16be").decode(bytes)
+  if (a !== undefined && a !== 0 && b === 0)
+    return new TextDecoder("utf-16le").decode(bytes)
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes)
+  } catch {
+    return new TextDecoder("windows-1252").decode(bytes)
+  }
+}
+
+export const SAMPLE_FILE = {
+  name: "candidates.csv",
+  href: `data:text/csv;charset=utf-8,${encodeURIComponent(
+    "name,email\nJane Doe,jane@example.com\nJohn Smith,john@example.com\n"
+  )}`,
+}
+
 const isSpreadsheet = (file: File) => file.name.toLowerCase().endsWith(".xlsx")
 
 /** Text of a .csv or .txt file, or the first sheet of an .xlsx file. */
 export async function readRecipientFile(file: File) {
-  if (!isSpreadsheet(file)) return file.text()
+  if (!isSpreadsheet(file))
+    return decodeText(new Uint8Array(await file.arrayBuffer()))
   // the browser build reads in a blob: worker, which the CSP blocks
   const { readSheet } = await import("read-excel-file/universal")
   return rowsToText(await readSheet(file))

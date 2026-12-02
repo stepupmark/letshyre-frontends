@@ -35,6 +35,33 @@ describe("parseRecipients", () => {
     expect(invalid).toEqual([])
   })
 
+  test("reads people by the header's columns, whatever their order", () => {
+    const { found, invalid } = parseRecipients(
+      [
+        "Title;E-mail address;Last name;First name",
+        'Engineer;jane@acme.com;Doe;"Jane, Dr"',
+        "Designer;mailto:wei@acme.com;Chen;Wei",
+        "Manager;;Raman;Priya",
+      ].join("\n")
+    )
+    expect(found).toEqual([
+      { email: "jane@acme.com", name: "Jane, Dr Doe" },
+      { email: "wei@acme.com", name: "Wei Chen" },
+    ])
+    expect(invalid).toEqual(["Manager;;Raman;Priya"])
+  })
+
+  test("finds an address inside other text", () => {
+    const { found, invalid } = parseRecipients(
+      "Contact: jane.doe@acme.com (HR)\n<li>bo@acme.co.uk</li>"
+    )
+    expect(found).toEqual([
+      { email: "jane.doe@acme.com", name: "Jane Doe" },
+      { email: "bo@acme.co.uk", name: "Bo" },
+    ])
+    expect(invalid).toEqual([])
+  })
+
   test("reports what isn't an address instead of guessing", () => {
     const { found, invalid } = parseRecipients("jane@acme\nJohn <john@>\nhello")
     expect(found).toEqual([])

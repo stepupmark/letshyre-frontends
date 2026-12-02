@@ -1,6 +1,11 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@workspace/ui/components/field"
 import { Textarea } from "@workspace/ui/components/textarea"
 import { FileUp, UserPlus } from "lucide-react"
 import { AnimatePresence } from "motion/react"
@@ -14,7 +19,7 @@ import { duration, ease } from "@/lib/motion"
 
 import { useFileDrop } from "../../hooks/use-file-drop"
 import { RECIPIENT_FILE } from "../../lib/limits"
-import { readRecipientFile } from "../../lib/recipient-file"
+import { readRecipientFile, SAMPLE_FILE } from "../../lib/recipient-file"
 import {
   addRecipients,
   parseRecipients,
@@ -60,8 +65,10 @@ export function RecipientsStep({
     .filter((title) => !typed || title.toLocaleLowerCase().includes(typed))
     .slice(0, SUGGESTIONS)
 
-  const add = (input: string, keep = "") => {
-    const { found, invalid } = parseRecipients(input)
+  const add = (
+    { found, invalid }: ReturnType<typeof parseRecipients>,
+    keep = ""
+  ) => {
     const known = new Set(recipients.map((r) => r.email.toLowerCase()))
     const result = addRecipients(recipients, found)
     const at = Date.now()
@@ -93,11 +100,19 @@ export function RecipientsStep({
       )
       return
     }
+    let parsed
     try {
-      add(await readRecipientFile(picked), text)
+      parsed = parseRecipients(await readRecipientFile(picked))
     } catch {
       setFileError(t("send.fileUnreadable"))
+      return
     }
+    if (parsed.found.length === 0) {
+      setReport(null)
+      setFileError(t("send.fileNoEmails", { name: picked.name }))
+      return
+    }
+    add(parsed, text)
   }
 
   const { dragging, zone } = useFileDrop((picked) => {
@@ -153,6 +168,7 @@ export function RecipientsStep({
               rows={5}
               dir="ltr"
               placeholder={t("send.pastePlaceholder")}
+              aria-describedby={`${id}-hint`}
               aria-keyshortcuts={ENTER}
               className="resize-none rounded-none border-0 font-mono text-sm shadow-none focus-visible:ring-0"
               onChange={(event) => {
@@ -162,7 +178,7 @@ export function RecipientsStep({
                 if (event.key !== "Enter" || event.shiftKey || !text.trim())
                   return
                 event.preventDefault()
-                add(text)
+                add(parseRecipients(text))
               }}
             />
             <div className="flex items-center justify-between gap-2 border-t bg-muted/30 px-2 py-1.5">
@@ -182,7 +198,7 @@ export function RecipientsStep({
                 className="max-md:h-11"
                 disabled={!text.trim()}
                 onClick={() => {
-                  add(text)
+                  add(parseRecipients(text))
                 }}
               >
                 <UserPlus />
@@ -226,6 +242,12 @@ export function RecipientsStep({
             void importFile(picked)
           }}
         />
+        <FieldDescription id={`${id}-hint`}>
+          {t("send.importHint")}{" "}
+          <a href={SAMPLE_FILE.href} download={SAMPLE_FILE.name}>
+            {t("send.sample")}
+          </a>
+        </FieldDescription>
         <p
           aria-live="polite"
           className="text-sm text-muted-foreground tabular-nums empty:hidden"
