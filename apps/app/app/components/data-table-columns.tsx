@@ -17,6 +17,7 @@ export function selectionColumn<T extends RowData>(
     header: ({ table }) => (
       <Checkbox
         aria-label={allLabel}
+        className="border-muted-foreground/60 bg-background"
         checked={table.getIsAllPageRowsSelected()}
         indeterminate={table.getIsSomePageRowsSelected()}
         onCheckedChange={(checked) => {

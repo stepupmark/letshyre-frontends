@@ -194,6 +194,7 @@ export function RowCheckbox({
   return (
     <Checkbox
       aria-label={label}
+      className="border-muted-foreground/60 bg-background"
       checked={row.getIsSelected()}
       onCheckedChange={(checked) => {
         row.toggleSelected(checked)
