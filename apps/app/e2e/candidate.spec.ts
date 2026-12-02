@@ -147,7 +147,7 @@ test("a candidate reads their own scorecard in their own words", async ({
   await expect(page.getByText("Recommendations")).toHaveCount(0)
 })
 
-test("a candidate sees which scorecard employers get and opens an earlier one", async ({
+test("a candidate sees their latest scorecard and opens an earlier one", async ({
   page,
   api,
   signInAs,
@@ -162,10 +162,7 @@ test("a candidate sees which scorecard employers get and opens an earlier one", 
 
   const latest = page.getByRole("region", { name: "frontend developer" })
   await expect(
-    latest.getByText("Strong interview", { exact: true })
-  ).toBeVisible()
-  await expect(
-    latest.getByText("Employers you apply to see this one.")
+    latest.getByRole("link", { name: /Open scorecard/ })
   ).toBeVisible()
   await expect(page.getByText("1 of 3 interviews used (2 left)")).toBeVisible()
 

@@ -168,7 +168,7 @@
   },
   "list": {
     "title": "Ihre Scorecards",
-    "lead": "Wie jedes KI-Interview gelaufen ist. Arbeitgeber, bei denen Sie sich bewerben, sehen die neueste.",
+    "lead": "Wie jedes KI-Interview gelaufen ist.",
     "interview": "Interview",
     "open": "Scorecard öffnen",
     "more": "+{{count}} weitere",
@@ -177,15 +177,9 @@
     "download": "App herunterladen",
     "guide": "So funktioniert es",
     "latest": "Letztes Interview",
-    "shared": "Arbeitgeber, bei denen Sie sich bewerben, sehen dieses.",
     "earlier": "Frühere Interviews",
     "history": "Ihre Interviews im Verlauf",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Schwach",
-      "partial": "Gemischt",
-      "strong": "Stark"
-    },
     "notScored": "Nicht bewertet",
     "noDate": "Datum unbekannt",
     "errorTitle": "Ihre Scorecards wurden nicht geladen.",

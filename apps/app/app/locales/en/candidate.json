@@ -168,7 +168,7 @@
   },
   "list": {
     "title": "Your scorecards",
-    "lead": "How each AI interview went. Employers you apply to see the latest one.",
+    "lead": "How each AI interview went.",
     "interview": "Interview",
     "open": "Open scorecard",
     "more": "+{{count}} more",
@@ -177,15 +177,9 @@
     "download": "Download the app",
     "guide": "How it works",
     "latest": "Latest interview",
-    "shared": "Employers you apply to see this one.",
     "earlier": "Earlier interviews",
     "history": "Your interviews over time",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Weak",
-      "partial": "Mixed",
-      "strong": "Strong"
-    },
     "notScored": "Not scored",
     "noDate": "Date unknown",
     "errorTitle": "Your scorecards didn't load.",

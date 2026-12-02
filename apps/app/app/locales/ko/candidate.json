@@ -163,7 +163,7 @@
   },
   "list": {
     "title": "내 평가표",
-    "lead": "AI 인터뷰별 결과예요. 지원한 고용주는 가장 최근 평가표를 봐요.",
+    "lead": "AI 인터뷰별 결과예요.",
     "interview": "인터뷰",
     "open": "평가표 열기",
     "more": "외 {{count}}개",
@@ -172,15 +172,9 @@
     "download": "앱 다운로드",
     "guide": "이용 방법",
     "latest": "최근 면접",
-    "shared": "지원한 기업은 이 결과를 봅니다.",
     "earlier": "이전 면접",
     "history": "면접 결과 추이",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "약함",
-      "partial": "보통",
-      "strong": "강함"
-    },
     "notScored": "미채점",
     "noDate": "날짜 없음",
     "errorTitle": "스코어카드를 불러오지 못했습니다.",

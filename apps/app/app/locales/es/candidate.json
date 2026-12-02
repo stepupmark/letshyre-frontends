@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Sus fichas de evaluación",
-    "lead": "Cómo fue cada entrevista con IA. Los empleadores a los que se postula ven la más reciente.",
+    "lead": "Cómo fue cada entrevista con IA.",
     "interview": "Entrevista",
     "open": "Abrir ficha",
     "more": "+{{count}} más",
@@ -182,15 +182,9 @@
     "download": "Descargar la aplicación",
     "guide": "Cómo funciona",
     "latest": "Última entrevista",
-    "shared": "Las empresas a las que te postulas ven esta.",
     "earlier": "Entrevistas anteriores",
     "history": "Tus entrevistas a lo largo del tiempo",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Débil",
-      "partial": "Irregular",
-      "strong": "Sólida"
-    },
     "notScored": "Sin puntuar",
     "noDate": "Fecha desconocida",
     "errorTitle": "Tus scorecards no se cargaron.",

@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Le tue schede di valutazione",
-    "lead": "Com'è andato ogni colloquio con IA. I datori di lavoro a cui ti candidi vedono la più recente.",
+    "lead": "Com'è andato ogni colloquio con IA.",
     "interview": "Colloquio",
     "open": "Apri la scheda",
     "more": "+{{count}} altre",
@@ -182,15 +182,9 @@
     "download": "Scarica l'app",
     "guide": "Come funziona",
     "latest": "Ultimo colloquio",
-    "shared": "I datori di lavoro a cui ti candidi vedono questo.",
     "earlier": "Colloqui precedenti",
     "history": "I tuoi colloqui nel tempo",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Debole",
-      "partial": "Altalenante",
-      "strong": "Solido"
-    },
     "notScored": "Senza punteggio",
     "noDate": "Data sconosciuta",
     "errorTitle": "Le tue scorecard non si sono caricate.",

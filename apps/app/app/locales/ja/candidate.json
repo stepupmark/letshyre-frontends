@@ -163,7 +163,7 @@
   },
   "list": {
     "title": "あなたのスコアカード",
-    "lead": "AI 面接ごとの結果です。応募先の雇用主には最新のものが表示されます。",
+    "lead": "AI 面接ごとの結果です。",
     "interview": "面接",
     "open": "スコアカードを開く",
     "more": "ほか {{count}} 件",
@@ -172,15 +172,9 @@
     "download": "アプリをダウンロード",
     "guide": "使い方",
     "latest": "最新の面接",
-    "shared": "応募先の企業にはこの結果が表示されます。",
     "earlier": "過去の面接",
     "history": "面接の推移",
     "historyItem": "{{date}}：{{band}}",
-    "scale": {
-      "low": "弱い",
-      "partial": "ばらつきあり",
-      "strong": "強い"
-    },
     "notScored": "未採点",
     "noDate": "日付不明",
     "errorTitle": "スコアカードを読み込めませんでした。",

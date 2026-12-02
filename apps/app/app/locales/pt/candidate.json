@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Suas avaliações",
-    "lead": "Como foi cada entrevista com IA. Os empregadores para quem você se candidata veem a mais recente.",
+    "lead": "Como foi cada entrevista com IA.",
     "interview": "Entrevista",
     "open": "Abrir avaliação",
     "more": "+{{count}} mais",
@@ -182,15 +182,9 @@
     "download": "Baixar o aplicativo",
     "guide": "Como funciona",
     "latest": "Última entrevista",
-    "shared": "As empresas para as quais você se candidata veem esta.",
     "earlier": "Entrevistas anteriores",
     "history": "Suas entrevistas ao longo do tempo",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Fraca",
-      "partial": "Irregular",
-      "strong": "Forte"
-    },
     "notScored": "Sem nota",
     "noDate": "Data desconhecida",
     "errorTitle": "Seus scorecards não carregaram.",

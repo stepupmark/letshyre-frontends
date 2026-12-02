@@ -163,7 +163,7 @@
   },
   "list": {
     "title": "Kartu skor Anda",
-    "lead": "Hasil setiap wawancara AI. Pemberi kerja yang Anda lamar melihat yang terbaru.",
+    "lead": "Hasil setiap wawancara AI.",
     "interview": "Wawancara",
     "open": "Buka kartu skor",
     "more": "+{{count}} lagi",
@@ -172,15 +172,9 @@
     "download": "Unduh aplikasinya",
     "guide": "Cara kerjanya",
     "latest": "Wawancara terbaru",
-    "shared": "Pemberi kerja yang Anda lamar melihat yang ini.",
     "earlier": "Wawancara sebelumnya",
     "history": "Wawancara Anda dari waktu ke waktu",
     "historyItem": "{{date}}: {{band}}",
-    "scale": {
-      "low": "Lemah",
-      "partial": "Campuran",
-      "strong": "Kuat"
-    },
     "notScored": "Belum dinilai",
     "noDate": "Tanggal tidak diketahui",
     "errorTitle": "Scorecard Anda gagal dimuat.",

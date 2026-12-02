@@ -173,7 +173,7 @@
   },
   "list": {
     "title": "Vos grilles",
-    "lead": "Le déroulé de chaque entretien IA. Les employeurs auxquels vous postulez voient la plus récente.",
+    "lead": "Le déroulé de chaque entretien IA.",
     "interview": "Entretien",
     "open": "Ouvrir la grille",
     "more": "+{{count}} de plus",
@@ -182,15 +182,9 @@
     "download": "Télécharger l'application",
     "guide": "Comment ça marche",
     "latest": "Dernier entretien",
-    "shared": "Les employeurs auxquels vous postulez voient celui-ci.",
     "earlier": "Entretiens précédents",
     "history": "Vos entretiens dans le temps",
     "historyItem": "{{date}} : {{band}}",
-    "scale": {
-      "low": "Faible",
-      "partial": "Mitigé",
-      "strong": "Solide"
-    },
     "notScored": "Non noté",
     "noDate": "Date inconnue",
     "errorTitle": "Vos scorecards ne se sont pas chargées.",

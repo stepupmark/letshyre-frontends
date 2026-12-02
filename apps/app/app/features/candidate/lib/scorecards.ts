@@ -1,8 +1,6 @@
-import { bandOf, type Band } from "@/lib/score-band"
+import { bandOf } from "@/lib/score-band"
 
 import type { ScorecardItem } from "../schemas/candidate.schema"
-
-export const BANDS = ["low", "partial", "strong"] as const satisfies Band[]
 
 const HISTORY = 12
 
