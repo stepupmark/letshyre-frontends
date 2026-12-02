@@ -1,16 +1,21 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { cn } from "@workspace/ui/lib/utils"
+import { Check } from "lucide-react"
 import { useWatch, type Path, type UseFormReturn } from "react-hook-form"
 
 import { PasswordField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 
-import type { PasswordValues } from "../../schemas/password.schema"
-import { passwordStrength } from "../../lib/strength"
+import {
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  PASSWORD_RULES,
+  type PasswordRule,
+  type PasswordValues,
+} from "../../schemas/password.schema"
 
-const LEVELS = ["weak", "weak", "fair", "good", "strong"] as const
+const RULES = Object.keys(PASSWORD_RULES) as PasswordRule[]
 
-/** Password and confirm, with a strength meter that reads as you type. */
+/** Password and confirm, with the rules ticking off as you type. */
 export function NewPasswordFields<T extends PasswordValues>({
   form,
   label,
@@ -25,55 +30,47 @@ export function NewPasswordFields<T extends PasswordValues>({
     control: form.control,
     name: passwordName,
   }) as string
-  const strength = passwordStrength(password)
-  const level = LEVELS[strength]
   const { errors } = form.formState
 
   return (
     <>
-      <div className="flex flex-col gap-2">
-        <PasswordField
-          label={label}
-          autoComplete="new-password"
-          autoFocus
-          error={errors.password?.message as string | undefined}
-          {...checkOnBlur(form, passwordName)}
-        />
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            data-level={level}
-            className="group grid flex-1 grid-cols-4 gap-1"
-          >
-            {[1, 2, 3, 4].map((step) => (
-              <span
-                key={step}
-                className={cn(
-                  "h-1 rounded-full bg-muted transition-colors motion-reduce:transition-none",
-                  strength >= step &&
-                    "group-data-[level=fair]:bg-warning group-data-[level=good]:bg-brand group-data-[level=strong]:bg-success group-data-[level=weak]:bg-danger"
-                )}
-              />
-            ))}
+      <PasswordField
+        label={label}
+        autoComplete="new-password"
+        autoFocus
+        error={errors.password?.message as string | undefined}
+        hint={
+          <span role="list" className="flex flex-wrap gap-1.5 pt-1">
+            {RULES.map((rule) => {
+              const met = PASSWORD_RULES[rule](password)
+              const range = { min: PASSWORD_MIN, max: PASSWORD_MAX }
+              return (
+                <span
+                  key={rule}
+                  role="listitem"
+                  data-met={met}
+                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs tabular-nums transition-colors data-[met=true]:border-transparent data-[met=true]:bg-success-muted data-[met=true]:text-success motion-reduce:transition-none"
+                >
+                  {met && (
+                    <Check
+                      aria-hidden="true"
+                      strokeWidth={2.5}
+                      className="size-3 shrink-0"
+                    />
+                  )}
+                  <span aria-hidden="true">
+                    {t(`passwordRules.short.${rule}`, range)}
+                  </span>
+                  <span className="sr-only">
+                    {t(`passwordRules.${rule}`, range)}
+                  </span>
+                </span>
+              )
+            })}
           </span>
-          <span
-            aria-live="polite"
-            className="min-w-14 text-end text-xs text-muted-foreground"
-          >
-            {strength > 0 && (
-              <>
-                <span className="sr-only">{t("strength.label")} </span>
-                {t(`strength.${level}`)}
-              </>
-            )}
-          </span>
-        </div>
-        {(level === "weak" || level === "fair") && strength > 0 && (
-          <p className="text-xs text-muted-foreground">
-            {t(`strength.tip.${level}`)}
-          </p>
-        )}
-      </div>
+        }
+        {...checkOnBlur(form, passwordName)}
+      />
       <PasswordField
         label={t("fields.confirmPassword")}
         autoComplete="new-password"
