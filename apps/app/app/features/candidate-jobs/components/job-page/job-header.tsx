@@ -1,9 +1,8 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Building2, MapPin } from "lucide-react"
-import { href, useLocation } from "react-router"
+import { useLocation } from "react-router"
 
 import { BackLink } from "@/components/back-link"
-import { CopyButton } from "@/components/copy-button"
 import { StatusBadge } from "@/components/status-badge"
 import { relativeTime } from "@/lib/relative-time"
 
@@ -22,21 +21,10 @@ export function JobHeader({ job }: { job: JobDetail }) {
   const facts = useJobFacts({ ...job, location: job.city ?? job.location })
   const company = companyOf(job)
   const closing = closingInDays(job)
-  const link = new URL(
-    href("/employee/jobs/:jobId", { jobId: job.id }),
-    window.location.origin
-  ).toString()
 
   return (
     <header className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-3">
-        {back && (
-          <BackLink to={back.to}>{t(`job.back.${back.label}`)}</BackLink>
-        )}
-        <span className="ms-auto">
-          <CopyButton value={link} label={t("job.copyLink")} />
-        </span>
-      </div>
+      {back && <BackLink to={back.to}>{t(`job.back.${back.label}`)}</BackLink>}
 
       <div className="flex items-start gap-4">
         <CompanyLogo job={job} size="lg" />
