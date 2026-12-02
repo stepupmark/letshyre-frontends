@@ -34,8 +34,8 @@ export function afterPress(check: () => void) {
 }
 
 /**
- * register() that checks a field when it loses focus, but only once something
- * is typed: leaving an empty field isn't an error until submit. Pair with
+ * register() that waits for blur to show an error, then clears it as soon as the
+ * value is fixed. Leaving an empty field isn't an error until submit. Pair with
  * `mode: "onSubmit"`.
  */
 export function checkOnBlur<T extends FieldValues>(
@@ -46,6 +46,9 @@ export function checkOnBlur<T extends FieldValues>(
     onBlur: (event: { target: { value?: unknown } }) => {
       if (!event.target.value) return
       afterPress(() => void form.trigger(name))
+    },
+    onChange: () => {
+      if (form.getFieldState(name).error) void form.trigger(name)
     },
   })
 }

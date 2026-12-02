@@ -1,5 +1,4 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { Trans, useTranslation } from "@workspace/i18n/react"
+import { Trans } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import {
@@ -9,14 +8,15 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Spinner } from "@workspace/ui/components/spinner"
-import { useId, useMemo } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { useId } from "react"
+import { Controller } from "react-hook-form"
 import { Link } from "react-router"
 import { z } from "zod"
 
 import { locale } from "@/lib/i18n"
 import { sitePage } from "@/lib/site"
 
+import { useAuthForm } from "../../hooks/use-auth-form"
 import { type AuthErrorKey } from "../../lib/errors"
 import { usePasswordSubmit } from "../../mutations/use-password-submit"
 import { FormAlert } from "../shared/form-alert"
@@ -32,24 +32,17 @@ export function PasswordStage({
   onCreated: (to: string | null) => void
   onLost: (key: AuthErrorKey) => void
 }) {
-  const { t } = useTranslation("auth")
   const termsId = useId()
-  const form = useForm({
-    resolver: zodResolver(
-      useMemo(
-        () =>
-          z
-            .object({
-              ...newPasswordShape(t),
-              terms: z.boolean().refine(Boolean, t("validation.terms")),
-            })
-            .refine(...passwordsMatch(t)),
-        [t]
-      )
-    ),
-    defaultValues: { password: "", confirm: "", terms: false },
-    mode: "onSubmit",
-  })
+  const { form, t } = useAuthForm(
+    (t) =>
+      z
+        .object({
+          ...newPasswordShape(t),
+          terms: z.boolean().refine(Boolean, t("validation.terms")),
+        })
+        .refine(...passwordsMatch(t)),
+    { password: "", confirm: "", terms: false }
+  )
   const { errors } = form.formState
 
   const create = usePasswordSubmit({
@@ -83,6 +76,7 @@ export function PasswordStage({
             >
               <Checkbox
                 id={termsId}
+                ref={field.ref}
                 checked={field.value}
                 onCheckedChange={(checked) => {
                   field.onChange(checked)

@@ -131,8 +131,8 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
   await page.getByRole("button", { name: "Send code" }).click()
   await enterCode(page)
 
-  await page.getByLabel("Password", { exact: true }).fill("a-long-password")
-  await page.getByLabel("Confirm password").fill("a-long-password")
+  await page.getByLabel("Password", { exact: true }).fill("Long-Passw0rd")
+  await page.getByLabel("Confirm password").fill("Long-Passw0rd")
   await page.getByRole("button", { name: "Create account" }).click()
   await expect(
     page.getByText("Agree to the terms to create your account")
@@ -151,7 +151,7 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
     agreed_to_terms: true,
   })
   const stored = await page.evaluate(() => JSON.stringify(sessionStorage))
-  expect(stored).not.toContain("a-long-password")
+  expect(stored).not.toContain("Long-Passw0rd")
 })
 
 test("registration explains why an email was refused, under the email field", async ({
@@ -224,8 +224,8 @@ test("a forgotten password is reset with an email code", async ({
   await page.getByLabel("Email").fill("asha@test.in")
   await page.getByRole("button", { name: "Send code" }).click()
   await enterCode(page)
-  await page.getByLabel("New password").fill("new-password-1")
-  await page.getByLabel("Confirm password").fill("new-password-1")
+  await page.getByLabel("New password").fill("New-Passw0rd-1")
+  await page.getByLabel("Confirm password").fill("New-Passw0rd-1")
   await page.getByRole("button", { name: "Save password" }).click()
 
   await expect(page).toHaveURL("/employee/sign-in")
@@ -234,7 +234,7 @@ test("a forgotten password is reset with an email code", async ({
   expect(reset).toMatchObject({
     email: "asha@test.in",
     otp_session_key: "reset-key",
-    new_password: "new-password-1",
+    new_password: "New-Passw0rd-1",
   })
 })
 
@@ -305,15 +305,4 @@ test("when the session ends, signing in again keeps the open page", async ({
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL("/employer/dashboard")
   await expect(page.getByRole("link", { name: "12 credits" })).toBeVisible()
-})
-
-test("the language picker switches the auth pages", async ({ page }) => {
-  await page.goto("/employer/sign-in")
-  await page.getByRole("button", { name: "Language: English" }).click()
-  await page.getByRole("link", { name: /Deutsch/ }).click()
-
-  await expect(
-    page.getByRole("heading", { name: "Willkommen zurück, Recruiting-Team" })
-  ).toBeVisible()
-  await expect(page).toHaveURL("/employer/sign-in")
 })

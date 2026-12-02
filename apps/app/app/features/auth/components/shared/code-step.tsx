@@ -4,11 +4,12 @@ import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { ArrowUpRight, Check, ShieldAlert } from "lucide-react"
 import { useReducedMotion } from "motion/react"
-import { useEffect, useEffectEvent, useId, useState } from "react"
+import { useEffect, useEffectEvent, useId, useReducer } from "react"
 
 import { Shake } from "@/components/motion/shake"
 
 import { useSecondsLeft } from "../../hooks/use-seconds-left"
+import { attempts, initialAttempts, isLocked } from "../../lib/code-attempts"
 import { authErrorKey, type AuthErrorKey } from "../../lib/errors"
 import { inboxFor } from "../../lib/identity"
 import { useResendCode, useVerifyCode } from "../../mutations/use-code-check"
@@ -17,7 +18,6 @@ import { ResendTimer } from "./resend-timer"
 
 const LENGTH = 6
 const RESEND_AFTER = 30
-const MAX_TRIES = 5
 
 /**
  * A code sent by email or SMS. The last digit submits; a rejected code isn't
@@ -49,15 +49,10 @@ export function CodeStep({
   const { t } = useTranslation("auth")
   const id = useId()
   const reduce = useReducedMotion()
-  const [code, setCode] = useState("")
-  const [tried, setTried] = useState<string | null>(null)
-  const [failures, setFailures] = useState(0)
-  const [error, setError] = useState<AuthErrorKey | "code.incomplete" | null>(
-    null
-  )
-  const [notice, setNotice] = useState(false)
+  const [state, dispatch] = useReducer(attempts, initialAttempts)
+  const { code, tried, error, resent } = state
   const wait = useSecondsLeft(sentAt + RESEND_AFTER * 1000, RESEND_AFTER)
-  const locked = failures >= MAX_TRIES
+  const locked = isLocked(state)
   const inbox = email ? inboxFor(email) : null
 
   const check = useVerifyCode(verify)
@@ -76,24 +71,20 @@ export function CodeStep({
   const again = useResendCode({
     resend,
     onSent: () => {
-      setCode("")
-      setTried(null)
-      setFailures(0)
-      setError(null)
-      setNotice(true)
+      dispatch({ type: "resent" })
     },
-    onFailed: setError,
+    onFailed: (key) => {
+      dispatch({ type: "resendFailed", error: key })
+    },
   })
 
   const submit = (value: string) => {
     if (locked || check.isPending || verified) return
     if (value.length !== LENGTH) {
-      setError("code.incomplete")
+      dispatch({ type: "incomplete" })
       return
     }
-    setTried(value)
-    setError(null)
-    setNotice(false)
+    dispatch({ type: "submitted", code: value })
     check.mutate(value, {
       onError: (err) => {
         const key = authErrorKey(err, "errors.otpIncorrect")
@@ -101,11 +92,7 @@ export function CodeStep({
           onLost(key)
           return
         }
-        setError(key)
-        if (key === "errors.otpIncorrect") {
-          setFailures((n) => n + 1)
-          setCode("")
-        }
+        dispatch({ type: "rejected", error: key })
       },
     })
   }
@@ -167,12 +154,7 @@ export function CodeStep({
             disabled={locked || verified}
             describedBy={describedBy}
             onChange={(value) => {
-              setCode(value)
-              if (
-                error === "errors.otpIncorrect" ||
-                error === "code.incomplete"
-              )
-                setError(null)
+              dispatch({ type: "typed", code: value })
             }}
             onComplete={(value) => {
               if (value !== tried) submit(value)
@@ -189,7 +171,7 @@ export function CodeStep({
             aria-live="polite"
             className="text-sm text-muted-foreground"
           >
-            {notice ? t("code.resent") : hint}
+            {resent ? t("code.resent") : hint}
           </p>
         )}
       </div>

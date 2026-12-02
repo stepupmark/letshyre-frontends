@@ -1,16 +1,17 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useTranslation } from "@workspace/i18n/react"
+import { Trans } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { Spinner } from "@workspace/ui/components/spinner"
-import { useEffect, useEffectEvent, useMemo } from "react"
-import { useForm } from "react-hook-form"
+import { useEffect, useEffectEvent } from "react"
+import { useWatch } from "react-hook-form"
 import { Link } from "react-router"
 import { z } from "zod"
 
 import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 
+import { useAuthForm } from "../../hooks/use-auth-form"
+import { suggestEmail } from "../../lib/email-typo"
 import { sendEmailCode } from "../../services/auth.service"
 import type { Role } from "../../types"
 import { FormAlert } from "../shared/form-alert"
@@ -34,22 +35,15 @@ export function AboutStage({
     emailSentAt: number
   }) => void
 }) {
-  const { t } = useTranslation("auth")
   const employer = role === "Employer"
-  const form = useForm({
-    resolver: zodResolver(
-      useMemo(
-        () =>
-          z.object({
-            name: z.string().trim().min(2, t("validation.nameRequired")),
-            email: z.email(t("validation.emailInvalid")),
-          }),
-        [t]
-      )
-    ),
-    defaultValues: defaults,
-    mode: "onSubmit",
-  })
+  const { form, t } = useAuthForm(
+    (t) =>
+      z.object({
+        name: z.string().trim().min(2, t("validation.nameRequired")),
+        email: z.email(t("validation.emailInvalid")),
+      }),
+    defaults
+  )
   const { errors } = form.formState
 
   const draft = useEffectEvent(onDraft)
@@ -80,6 +74,11 @@ export function AboutStage({
     onSent,
   })
   const emailTaken = errors.email?.message === t("errors.emailExists")
+  const email = useWatch({ control: form.control, name: "email" })
+  const suggestion =
+    form.formState.touchedFields.email && !errors.email
+      ? suggestEmail(email)
+      : null
 
   return (
     <form
@@ -111,6 +110,25 @@ export function AboutStage({
               <Link to={signIn} className="underline underline-offset-4">
                 {t("register.signInInstead")}
               </Link>
+            ) : suggestion ? (
+              <Trans
+                t={t}
+                i18nKey="register.emailSuggest"
+                values={{ email: suggestion }}
+                components={{
+                  fix: (
+                    <button
+                      type="button"
+                      className="font-medium text-foreground underline underline-offset-4"
+                      onClick={() => {
+                        form.setValue("email", suggestion, {
+                          shouldValidate: true,
+                        })
+                      }}
+                    />
+                  ),
+                }}
+              />
             ) : (
               t("register.emailHint")
             )

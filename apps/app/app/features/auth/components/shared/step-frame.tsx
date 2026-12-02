@@ -9,7 +9,6 @@ import { StepTransition } from "@/components/motion/step-transition"
 
 import { AuthHeading } from "./auth-heading"
 
-/** Named stages, back, and the heading for one screen of an auth flow. */
 export function StepFrame({
   stepKey,
   direction,

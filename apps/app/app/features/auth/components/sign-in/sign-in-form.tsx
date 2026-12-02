@@ -1,18 +1,14 @@
-import { zodResolver } from "@hookform/resolvers/zod"
 import {
   homeFor,
   readSession,
   RoleNotAllowedError,
   safeNext,
 } from "@workspace/auth"
-import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlert } from "lucide-react"
-import { useMemo } from "react"
-import { useForm } from "react-hook-form"
 import { href, Link } from "react-router"
 import { z } from "zod"
 
@@ -21,6 +17,7 @@ import { PasswordField, TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 
 import { ROLE_OF, type Audience } from "../../lib/audience"
+import { useAuthForm } from "../../hooks/use-auth-form"
 import { authErrorKey } from "../../lib/errors"
 import { useSignIn } from "../../mutations/use-sign-in"
 
@@ -47,12 +44,7 @@ export function SignInForm({
   next?: string | null
   onSignedIn: (to: string) => void
 }) {
-  const { t } = useTranslation("auth")
-  const form = useForm({
-    resolver: zodResolver(useMemo(() => schema(t), [t])),
-    defaultValues: { email, password: "" },
-    mode: "onSubmit",
-  })
+  const { form, t } = useAuthForm(schema, { email, password: "" })
   const { errors } = form.formState
 
   const signIn = useSignIn({
@@ -79,6 +71,9 @@ export function SignInForm({
     <form
       noValidate
       className="flex flex-col gap-6"
+      onChange={() => {
+        if (signIn.isError) signIn.reset()
+      }}
       onSubmit={(event) => {
         void form.handleSubmit((values) => {
           signIn.mutate(values)

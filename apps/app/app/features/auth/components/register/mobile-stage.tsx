@@ -1,5 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
   Field,
@@ -14,12 +12,15 @@ import {
   InputGroupText,
 } from "@workspace/ui/components/input-group"
 import { Spinner } from "@workspace/ui/components/spinner"
-import { useEffect, useId, useMemo } from "react"
-import { useForm } from "react-hook-form"
+import { Check } from "lucide-react"
+import { useEffect, useId } from "react"
+import { useWatch } from "react-hook-form"
 import { z } from "zod"
 
 import { checkOnBlur } from "@/lib/forms"
 
+import { useAuthForm } from "../../hooks/use-auth-form"
+import { MOBILE, toLocalMobile } from "../../lib/phone"
 import { sendMobileCode, verifyMobileCode } from "../../services/auth.service"
 import { CodeStep } from "../shared/code-step"
 import type { AuthErrorKey } from "../../lib/errors"
@@ -29,7 +30,7 @@ import { useSendCode } from "../../mutations/use-send-code"
 
 const COUNTRY_CODE = "+91"
 
-/** Number and its code on one screen: the ticket appears once a code is sent. */
+/** Number and code on one screen; the code step appears once a code is sent. */
 export function MobileStage({
   phone,
   mobileKey,
@@ -51,27 +52,18 @@ export function MobileStage({
   onVerified: () => void
   onLost: (key: AuthErrorKey) => void
 }) {
-  const { t } = useTranslation("auth")
   const id = useId()
   const sent = Boolean(mobileKey)
-  const form = useForm({
-    resolver: zodResolver(
-      useMemo(
-        () =>
-          z.object({
-            // Indian mobiles start with 6 to 9
-            phone: z
-              .string()
-              .regex(/^[6-9]\d{9}$/, t("validation.mobileInvalid")),
-          }),
-        [t]
-      )
-    ),
-    defaultValues: { phone },
-    mode: "onSubmit",
-  })
+  const { form, t } = useAuthForm(
+    (t) =>
+      z.object({
+        phone: z.string().regex(MOBILE, t("validation.mobileInvalid")),
+      }),
+    { phone }
+  )
   const error = form.formState.errors.phone?.message
   const phoneField = checkOnBlur(form, "phone")
+  const valid = MOBILE.test(useWatch({ control: form.control, name: "phone" }))
 
   useEffect(() => {
     if (!sent) form.setFocus("phone")
@@ -116,14 +108,21 @@ export function MobileStage({
               aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
               {...phoneField}
               onChange={(event) => {
-                // pasted numbers often carry spaces or a +91
-                event.target.value = event.target.value
-                  .replace(/\D/g, "")
-                  .replace(/^91(?=\d{10}$)/, "")
-                  .slice(0, 10)
+                event.target.value = toLocalMobile(event.target.value)
                 void phoneField.onChange(event)
+                if (/^[0-5]/.test(event.target.value))
+                  void form.trigger("phone")
               }}
             />
+            {valid && !error && (
+              <InputGroupAddon align="inline-end">
+                <Check
+                  aria-hidden="true"
+                  strokeWidth={2.5}
+                  className="pop text-success"
+                />
+              </InputGroupAddon>
+            )}
           </InputGroup>
           <FieldDescription id={`${id}-hint`}>
             {t("register.mobileHint")}

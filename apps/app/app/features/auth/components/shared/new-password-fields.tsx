@@ -15,7 +15,6 @@ import {
 
 const RULES = Object.keys(PASSWORD_RULES) as PasswordRule[]
 
-/** Password and confirm, with the rules ticking off as you type. */
 export function NewPasswordFields<T extends PasswordValues>({
   form,
   label,
@@ -26,10 +25,11 @@ export function NewPasswordFields<T extends PasswordValues>({
   const { t } = useTranslation("auth")
   const passwordName = "password" as Path<T>
   const confirmName = "confirm" as Path<T>
-  const password = useWatch({
+  const [password, confirm] = useWatch({
     control: form.control,
-    name: passwordName,
-  }) as string
+    name: [passwordName, confirmName],
+  }) as [string, string]
+  const passwordField = checkOnBlur(form, passwordName)
   const { errors } = form.formState
 
   return (
@@ -69,11 +69,17 @@ export function NewPasswordFields<T extends PasswordValues>({
             })}
           </span>
         }
-        {...checkOnBlur(form, passwordName)}
+        {...passwordField}
+        onChange={(event) => {
+          void passwordField.onChange(event)
+          if (form.getFieldState(confirmName).error)
+            void form.trigger(confirmName)
+        }}
       />
       <PasswordField
         label={t("fields.confirmPassword")}
         autoComplete="new-password"
+        valid={Boolean(confirm) && confirm === password}
         error={errors.confirm?.message as string | undefined}
         {...checkOnBlur(form, confirmName)}
       />

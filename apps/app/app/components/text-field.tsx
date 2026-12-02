@@ -81,8 +81,9 @@ export function PasswordField({
   error,
   hint,
   labelAside,
+  valid = false,
   ...input
-}: FieldProps & InputProps) {
+}: FieldProps & InputProps & { valid?: boolean }) {
   const { t } = useTranslation("common")
   const id = useId()
   const [shown, setShown] = useState(false)
@@ -105,6 +106,13 @@ export function PasswordField({
           {...input}
         />
         <InputGroupAddon align="inline-end">
+          {valid && (
+            <Check
+              aria-hidden="true"
+              strokeWidth={2.5}
+              className="pop text-success"
+            />
+          )}
           <InputGroupButton
             size="icon-xs"
             aria-label={shown ? t("password.hide") : t("password.show")}

@@ -1,49 +1,20 @@
-import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
-import { Button } from "@workspace/ui/components/button"
-import { FieldGroup } from "@workspace/ui/components/field"
-import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlert } from "lucide-react"
-import { useMemo, useState } from "react"
-import { useForm } from "react-hook-form"
+import { useState } from "react"
 import { Link } from "react-router"
-import { z } from "zod"
 
-import { TextField } from "@/components/text-field"
-import { checkOnBlur } from "@/lib/forms"
-
-import {
-  resetPassword,
-  sendEmailCode,
-  verifyEmailCode,
-} from "../../services/auth.service"
-import { usePasswordSubmit } from "../../mutations/use-password-submit"
+import { resetPassword, verifyEmailCode } from "../../services/auth.service"
 import { CodeStep } from "../shared/code-step"
-import { authErrorKey, type AuthErrorKey } from "../../lib/errors"
+import type { AuthErrorKey } from "../../lib/errors"
 import { FORGOT_FLOW, FORGOT_STEPS, forgotReachable } from "../../lib/forgot"
 import { type ForgotAnswers, type ForgotStep } from "../../types"
-import { FormAlert } from "../shared/form-alert"
 import { maskEmail } from "../../lib/mask"
-import { NewPasswordFields } from "../shared/new-password-fields"
-import { newPasswordShape, passwordsMatch } from "../../schemas/password.schema"
 import { StepFrame } from "../shared/step-frame"
 import { useFlow } from "../../hooks/use-flow"
-import { useSendCode } from "../../mutations/use-send-code"
-
-// an unknown email still gets a code step, so this page can't be used to
-// check who has an account
-const NO_ACCOUNT = "no-account"
-
-async function sendResetCode(email: string) {
-  try {
-    return await sendEmailCode({ email, purpose: "Forgot Password" })
-  } catch (error) {
-    if (authErrorKey(error, "errors.sendFailed") === "errors.emailNotFound")
-      return NO_ACCOUNT
-    throw error
-  }
-}
+import { EmailForm } from "./email-form"
+import { NO_ACCOUNT, sendResetCode } from "./reset-code"
+import { NewPasswordForm } from "./new-password-form"
 
 export function ForgotFlow({
   signIn,
@@ -164,111 +135,4 @@ export function ForgotFlow({
         </StepFrame>
       )
   }
-}
-
-function EmailForm({
-  defaultEmail,
-  onSent,
-}: {
-  defaultEmail: string
-  onSent: (values: { email: string; key: string; sentAt: number }) => void
-}) {
-  const { t } = useTranslation("auth")
-  const form = useForm({
-    resolver: zodResolver(
-      useMemo(
-        () => z.object({ email: z.email(t("validation.emailInvalid")) }),
-        [t]
-      )
-    ),
-    defaultValues: { email: defaultEmail },
-    mode: "onSubmit",
-  })
-  const { send, sending, formError } = useSendCode({
-    form,
-    field: "email",
-    send: async ({ email }) => ({
-      email,
-      key: await sendResetCode(email),
-      sentAt: Date.now(),
-    }),
-    onSent,
-  })
-
-  return (
-    <form
-      noValidate
-      className="flex flex-col gap-6"
-      onSubmit={(event) => {
-        void form.handleSubmit((values) => {
-          send(values)
-        })(event)
-      }}
-    >
-      {formError && <FormAlert message={formError} />}
-      <TextField
-        label={t("fields.email")}
-        type="email"
-        autoComplete="email"
-        inputMode="email"
-        autoFocus
-        error={form.formState.errors.email?.message}
-        {...checkOnBlur(form, "email")}
-      />
-      <Button type="submit" size="lg" disabled={sending}>
-        {sending && <Spinner />}
-        {sending ? t("register.sending") : t("forgot.sendCode")}
-      </Button>
-    </form>
-  )
-}
-
-function NewPasswordForm({
-  onSave,
-  onSaved,
-  onLost,
-}: {
-  onSave: (password: string) => Promise<void>
-  onSaved: () => void
-  onLost: (key: AuthErrorKey) => void
-}) {
-  const { t } = useTranslation("auth")
-  const form = useForm({
-    resolver: zodResolver(
-      useMemo(
-        () => z.object(newPasswordShape(t)).refine(...passwordsMatch(t)),
-        [t]
-      )
-    ),
-    defaultValues: { password: "", confirm: "" },
-    mode: "onSubmit",
-  })
-
-  const save = usePasswordSubmit({
-    submit: onSave,
-    onDone: onSaved,
-    onLost,
-    fallback: "errors.resetFailed",
-  })
-
-  return (
-    <form
-      noValidate
-      className="flex flex-col gap-6"
-      onSubmit={(event) => {
-        void form.handleSubmit((values) => {
-          save.mutate(values.password)
-        })(event)
-      }}
-    >
-      {save.errorKey && <FormAlert message={t(save.errorKey)} />}
-      <FieldGroup>
-        <NewPasswordFields form={form} label={t("fields.newPassword")} />
-      </FieldGroup>
-      <Button type="submit" size="lg" disabled={save.isPending}>
-        {save.isPending && <Spinner />}
-        {save.isPending ? t("forgot.saving") : t("forgot.save")}
-      </Button>
-    </form>
-  )
 }

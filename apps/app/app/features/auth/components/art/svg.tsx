@@ -38,7 +38,6 @@ export function Panel({
   )
 }
 
-/** A line of text, sketched. */
 export function Line({
   x,
   y,

@@ -69,7 +69,7 @@ function Slots({
       )}
       <div
         className={cn(
-          "relative grid h-13 w-11 place-items-center rounded-xl border bg-background text-xl font-semibold tabular-nums shadow-xs transition-[border-color,box-shadow,background-color] duration-150 sm:h-14 sm:w-12",
+          "relative grid h-13 w-11 place-items-center rounded-xl border bg-background text-xl font-semibold tabular-nums transition-[border-color,box-shadow,background-color] duration-120 motion-reduce:transition-none sm:h-14 sm:w-12",
           slot.char && "border-foreground/30",
           slot.isActive && "z-10 border-ring ring-3 ring-ring/30",
           state === "invalid" && "border-danger",
