@@ -3,8 +3,7 @@
     "title": "البحث عن وظائف",
     "titleFor": "وظائف {{q}}",
     "titleIn": "وظائف {{q}} في {{location}}",
-    "titleWhere": "وظائف في {{location}}",
-    "lead": "أدوار مفتوحة الآن. التقديم خطوة واحدة، ويرى صاحب العمل ملفك وبطاقة تقييمك."
+    "titleWhere": "وظائف في {{location}}"
   },
   "applications": {
     "title": "طلباتي",

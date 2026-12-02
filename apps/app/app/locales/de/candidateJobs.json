@@ -3,8 +3,7 @@
     "title": "Jobs finden",
     "titleFor": "{{q}}-Jobs",
     "titleIn": "{{q}}-Jobs in {{location}}",
-    "titleWhere": "Jobs in {{location}}",
-    "lead": "Jetzt offene Rollen. Die Bewerbung ist ein Schritt, und der Arbeitgeber sieht Ihr Profil und Ihre Scorecard."
+    "titleWhere": "Jobs in {{location}}"
   },
   "applications": {
     "title": "Meine Bewerbungen",

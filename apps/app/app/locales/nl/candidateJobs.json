@@ -3,8 +3,7 @@
     "title": "Vacatures zoeken",
     "titleFor": "{{q}}-vacatures",
     "titleIn": "{{q}}-vacatures in {{location}}",
-    "titleWhere": "Vacatures in {{location}}",
-    "lead": "Nu open functies. Solliciteren is één stap, en de werkgever ziet uw profiel en scorekaart."
+    "titleWhere": "Vacatures in {{location}}"
   },
   "applications": {
     "title": "Mijn sollicitaties",

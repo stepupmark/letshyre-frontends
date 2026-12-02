@@ -3,8 +3,7 @@
     "title": "Find jobs",
     "titleFor": "{{q}} jobs",
     "titleIn": "{{q}} jobs in {{location}}",
-    "titleWhere": "Jobs in {{location}}",
-    "lead": "Roles open now. Applying takes one step, and the employer sees your profile and scorecard."
+    "titleWhere": "Jobs in {{location}}"
   },
   "applications": {
     "title": "My applications",

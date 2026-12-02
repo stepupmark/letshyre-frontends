@@ -3,8 +3,7 @@
     "title": "求人を探す",
     "titleFor": "{{q}}の求人",
     "titleIn": "{{location}}の{{q}}の求人",
-    "titleWhere": "{{location}}の求人",
-    "lead": "いま募集中の求人です。応募は1ステップで、雇用主にはあなたのプロフィールとスコアカードが届きます。"
+    "titleWhere": "{{location}}の求人"
   },
   "applications": {
     "title": "応募状況",

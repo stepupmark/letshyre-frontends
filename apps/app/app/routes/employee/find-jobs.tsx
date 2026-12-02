@@ -21,7 +21,7 @@ export default function FindJobsPage() {
     )
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={t("find.title")} description={t("find.lead")} />
+      <PageHeader title={t("find.title")} />
       <FindJobs />
     </div>
   )

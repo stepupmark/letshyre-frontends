@@ -3,8 +3,7 @@
     "title": "Trouver des offres",
     "titleFor": "Offres {{q}}",
     "titleIn": "Offres {{q}} à {{location}}",
-    "titleWhere": "Offres à {{location}}",
-    "lead": "Postes ouverts maintenant. Postuler se fait en une étape, et l'employeur voit votre profil et votre grille."
+    "titleWhere": "Offres à {{location}}"
   },
   "applications": {
     "title": "Mes candidatures",

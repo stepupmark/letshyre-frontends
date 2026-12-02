@@ -3,8 +3,7 @@
     "title": "Trova lavoro",
     "titleFor": "Offerte {{q}}",
     "titleIn": "Offerte {{q}} a {{location}}",
-    "titleWhere": "Offerte a {{location}}",
-    "lead": "Ruoli aperti ora. Candidarsi richiede un passaggio, e il datore di lavoro vede il tuo profilo e la tua scheda."
+    "titleWhere": "Offerte a {{location}}"
   },
   "applications": {
     "title": "Le mie candidature",

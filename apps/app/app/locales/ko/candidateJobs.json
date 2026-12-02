@@ -3,8 +3,7 @@
     "title": "일자리 찾기",
     "titleFor": "{{q}} 채용",
     "titleIn": "{{location}} {{q}} 채용",
-    "titleWhere": "{{location}} 채용",
-    "lead": "지금 채용 중인 직무예요. 지원은 한 번이면 되고, 고용주는 내 프로필과 평가표를 봐요."
+    "titleWhere": "{{location}} 채용"
   },
   "applications": {
     "title": "내 지원 현황",

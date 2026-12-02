@@ -3,8 +3,7 @@
     "title": "Encontrar vagas",
     "titleFor": "Vagas de {{q}}",
     "titleIn": "Vagas de {{q}} em {{location}}",
-    "titleWhere": "Vagas em {{location}}",
-    "lead": "Vagas abertas agora. A candidatura leva um passo, e o empregador vê seu perfil e sua avaliação."
+    "titleWhere": "Vagas em {{location}}"
   },
   "applications": {
     "title": "Minhas candidaturas",

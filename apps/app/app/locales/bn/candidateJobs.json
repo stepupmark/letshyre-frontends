@@ -3,8 +3,7 @@
     "title": "চাকরি খুঁজুন",
     "titleFor": "{{q}} চাকরি",
     "titleIn": "{{location}}-এ {{q}} চাকরি",
-    "titleWhere": "{{location}}-এ চাকরি",
-    "lead": "এখন খোলা পদ। আবেদন এক ধাপে হয়, আর নিয়োগকর্তা আপনার প্রোফাইল ও স্কোরকার্ড দেখেন।"
+    "titleWhere": "{{location}}-এ চাকরি"
   },
   "applications": {
     "title": "আমার আবেদন",

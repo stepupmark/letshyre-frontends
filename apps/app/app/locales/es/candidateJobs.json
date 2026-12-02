@@ -3,8 +3,7 @@
     "title": "Buscar empleo",
     "titleFor": "Empleos de {{q}}",
     "titleIn": "Empleos de {{q}} en {{location}}",
-    "titleWhere": "Empleos en {{location}}",
-    "lead": "Puestos abiertos ahora. Postularse lleva un paso, y el empleador ve su perfil y su ficha de evaluación."
+    "titleWhere": "Empleos en {{location}}"
   },
   "applications": {
     "title": "Mis candidaturas",

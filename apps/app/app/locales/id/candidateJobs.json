@@ -3,8 +3,7 @@
     "title": "Cari lowongan",
     "titleFor": "Lowongan {{q}}",
     "titleIn": "Lowongan {{q}} di {{location}}",
-    "titleWhere": "Lowongan di {{location}}",
-    "lead": "Posisi yang dibuka sekarang. Melamar cukup satu langkah, dan pemberi kerja melihat profil serta kartu skor Anda."
+    "titleWhere": "Lowongan di {{location}}"
   },
   "applications": {
     "title": "Lamaran saya",
