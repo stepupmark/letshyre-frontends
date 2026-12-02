@@ -246,6 +246,7 @@ export function CompanyForm({
         <Button
           type="button"
           variant="outline"
+          formNoValidate
           disabled={save.isPending}
           onClick={() => void navigate(profile)}
         >

@@ -39,6 +39,7 @@ export function StepFrame({
           <Button
             variant="ghost"
             size="sm"
+            formNoValidate
             className="-ms-2 w-fit"
             onClick={onBack}
           >

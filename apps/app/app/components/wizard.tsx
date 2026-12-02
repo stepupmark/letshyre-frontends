@@ -170,6 +170,7 @@ export function Wizard<Id extends string>({
         {index > 0 && (
           <Button
             variant="outline"
+            formNoValidate
             className="max-md:h-11"
             onClick={() => {
               goTo(index - 1)

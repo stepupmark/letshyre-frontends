@@ -171,7 +171,9 @@ function FieldFooter({
   return (
     <>
       {hint && <FieldDescription id={`${id}-hint`}>{hint}</FieldDescription>}
-      <FieldError id={`${id}-error`}>{error}</FieldError>
+      <FieldError role="status" id={`${id}-error`}>
+        {error}
+      </FieldError>
     </>
   )
 }

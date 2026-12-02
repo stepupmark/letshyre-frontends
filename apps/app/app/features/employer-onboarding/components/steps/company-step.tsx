@@ -13,7 +13,7 @@ import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { IndustryField } from "@/components/industry-field"
 import { TextField } from "@/components/text-field"
-import { checkOnBlur } from "@/lib/forms"
+import { checkOnBlur, checkOnLeave } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 import { withScheme } from "@/lib/company-ids"
 
@@ -56,7 +56,10 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
                 error={errors.company_industry?.message}
                 inputRef={field.ref}
                 onChange={field.onChange}
-                onBlur={field.onBlur}
+                onBlur={(event) => {
+                  field.onBlur()
+                  checkOnLeave(form, "company_industry")(event)
+                }}
               />
             )}
           />
@@ -94,7 +97,7 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
                 })}
               </span>
             </FieldDescription>
-            <FieldError id={`${id}-description-error`}>
+            <FieldError role="status" id={`${id}-description-error`}>
               {errors.company_description?.message}
             </FieldError>
           </Field>

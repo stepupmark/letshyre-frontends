@@ -51,9 +51,6 @@ const RESUME_FIELDS = [
   "role_other_reason",
 ]
 
-const DATES: string[] = ["dob", "last_day_of_working"]
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
-
 const fieldOf = (name: string) => ALIASES[name] ?? name
 
 export function CandidateOnboarding({
@@ -88,8 +85,6 @@ export function CandidateOnboarding({
   })
   useLiveErrors(form, {
     recheck: { current_ctc: ["expected_ctc"], expected_ctc: ["desired_ctc"] },
-    typing: (field, value) =>
-      DATES.includes(field) && value !== "" && !ISO_DATE.test(String(value)),
   })
   const saves = useDraftAutosave(form, resume)
   const restored = useStoredFiles(form, (file) => {

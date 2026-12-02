@@ -88,7 +88,8 @@ export function DateField({
   calendar?: CalendarRange
   inputRef?: Ref<HTMLInputElement>
   onChange: (value: string) => void
-  onBlur: () => void
+  /** without an event when the calendar closes */
+  onBlur: (event?: FocusEvent) => void
 }) {
   const { t } = useTranslation("common")
   const locale = useLocale()
@@ -149,7 +150,7 @@ export function DateField({
   }
 
   const leave = (event: FocusEvent) => {
-    if (!group.current?.contains(event.relatedTarget) && !open) onBlur()
+    if (!group.current?.contains(event.relatedTarget) && !open) onBlur(event)
   }
 
   return (
@@ -252,7 +253,9 @@ export function DateField({
         )}
       </div>
       {hint && <FieldDescription id={`${id}-hint`}>{hint}</FieldDescription>}
-      <FieldError id={`${id}-error`}>{error}</FieldError>
+      <FieldError role="status" id={`${id}-error`}>
+        {error}
+      </FieldError>
     </Field>
   )
 }

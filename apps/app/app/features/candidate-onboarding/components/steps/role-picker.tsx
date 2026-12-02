@@ -191,7 +191,9 @@ export function RolePicker({
             onResume={onResume}
           />
         ) : null)}
-      <FieldError id={errorId}>{error}</FieldError>
+      <FieldError role="status" id={errorId}>
+        {error}
+      </FieldError>
     </section>
   )
 }

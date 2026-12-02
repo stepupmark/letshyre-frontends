@@ -11,6 +11,7 @@ import { useId } from "react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 
 import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
+import { checkOnLeave } from "@/lib/forms"
 
 import { PROOF, type Values } from "../../schemas/onboarding-form.schema"
 
@@ -45,7 +46,10 @@ export function KycDocumentField({ form }: { form: UseFormReturn<Values> }) {
               className="w-full"
               aria-invalid={fieldState.invalid}
               aria-describedby={fieldState.error ? `${id}-error` : undefined}
-              onBlur={field.onBlur}
+              onBlur={(event) => {
+                field.onBlur()
+                checkOnLeave(form, "kyc_document_type")(event)
+              }}
             >
               <SelectValue placeholder={t("kyc.documentPlaceholder")} />
             </SelectTrigger>
@@ -62,7 +66,7 @@ export function KycDocumentField({ form }: { form: UseFormReturn<Values> }) {
               ))}
             </SelectContent>
           </Select>
-          <FieldError id={`${id}-error`}>
+          <FieldError role="status" id={`${id}-error`}>
             {fieldState.error?.message}
           </FieldError>
         </Field>

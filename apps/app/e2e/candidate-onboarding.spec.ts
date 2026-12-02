@@ -86,6 +86,12 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.goto("/employee/jobs")
   await expect(page).toHaveURL("/employee/onboarding")
 
+  // leaving a field empty flags that field only
+  await page.getByLabel("Aadhaar number").click()
+  await page.keyboard.press("Tab")
+  await expect(page.getByText("Enter your Aadhaar number")).toBeVisible()
+  await expect(page.getByText("Enter your street address")).toBeHidden()
+
   await page.getByLabel("Gender").click()
   await page.getByRole("option", { name: "Female" }).click()
   const dob = page.getByRole("group", { name: "Date of birth" })
@@ -123,6 +129,11 @@ test("a new candidate sets up their profile from photo to resume review", async 
   ).toBeVisible()
   await page.getByRole("button", { name: "Continue" }).click()
 
+  // going Back from a field doesn't flag it
+  await page.getByLabel("Current or last company").click()
+  await page.getByRole("button", { name: "Back" }).click()
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByText("Enter the company name")).toBeHidden()
   await page.getByLabel("Current or last company").fill("Finch")
   await page.getByRole("button", { name: "Choose from a calendar" }).click()
   await page.getByRole("gridcell").filter({ hasText: /^28$/ }).first().click()

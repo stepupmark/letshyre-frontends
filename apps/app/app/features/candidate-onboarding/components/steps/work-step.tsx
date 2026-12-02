@@ -8,7 +8,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Plus, X } from "lucide-react"
-import { useId, useRef, useState } from "react"
+import { useId, useRef, useState, type FocusEvent } from "react"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { DateField } from "@/components/date-field"
@@ -16,7 +16,7 @@ import { IndustryField } from "@/components/industry-field"
 import { TextField } from "@/components/text-field"
 import { parseIsoDate, relativeDay } from "@/lib/date"
 import { formatPercent } from "@/lib/format"
-import { afterPress, asciiDecimal, checkOnBlur } from "@/lib/forms"
+import { asciiDecimal, checkOnBlur, checkOnLeave } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import {
@@ -70,10 +70,9 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
                 error={errors.last_day_of_working?.message}
                 inputRef={field.ref}
                 onChange={field.onChange}
-                onBlur={() => {
+                onBlur={(event) => {
                   field.onBlur()
-                  if (form.getValues("last_day_of_working"))
-                    afterPress(() => void form.trigger("last_day_of_working"))
+                  checkOnLeave(form, "last_day_of_working")(event)
                 }}
               />
             )
@@ -129,6 +128,10 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
             error={errors.preferred_industry?.message}
             inputRef={field.ref}
             onChange={field.onChange}
+            onBlur={(event) => {
+              field.onBlur()
+              checkOnLeave(form, "preferred_industry")(event)
+            }}
           />
         )}
       />
@@ -141,6 +144,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
             suggest={home.trim()}
             error={errors.preferred_locations?.message}
             onChange={field.onChange}
+            onLeave={checkOnLeave(form, "preferred_locations")}
           />
         )}
       />
@@ -153,12 +157,14 @@ function Places({
   suggest,
   error,
   onChange,
+  onLeave,
 }: {
   value: string[]
   /** offered as a one-tap chip until it's added */
   suggest: string
   error?: string
   onChange: (value: string[]) => void
+  onLeave: (event: FocusEvent) => void
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const id = useId()
@@ -223,7 +229,10 @@ function Places({
             add()
           }
         }}
-        onBlur={add}
+        onBlur={(event) => {
+          add()
+          onLeave(event)
+        }}
       />
       {offer && (
         <div>
@@ -240,7 +249,9 @@ function Places({
           </button>
         </div>
       )}
-      <FieldError id={`${id}-error`}>{error}</FieldError>
+      <FieldError role="status" id={`${id}-error`}>
+        {error}
+      </FieldError>
     </Field>
   )
 }

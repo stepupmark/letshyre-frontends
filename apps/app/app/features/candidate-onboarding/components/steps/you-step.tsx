@@ -6,7 +6,7 @@ import { AddressFields } from "@/components/address-fields"
 import { DateField } from "@/components/date-field"
 import { TextField } from "@/components/text-field"
 import { parseIsoDate, startOfToday, yearsBetween } from "@/lib/date"
-import { afterPress, asciiDecimal, checkOnBlur } from "@/lib/forms"
+import { asciiDecimal, checkOnBlur, checkOnLeave } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 
 import { GENDERS, type Values } from "../../schemas/onboarding-form.schema"
@@ -21,6 +21,7 @@ const formatAadhaar = (value: string) =>
 export function YouStep({ form }: { form: UseFormReturn<Values> }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
   const isValid = useFieldValid(form)
+  const leaveDob = checkOnLeave(form, "dob")
   const { errors } = form.formState
   const ageNote = (dob: string) => {
     const born = parseIsoDate(dob)
@@ -59,10 +60,9 @@ export function YouStep({ form }: { form: UseFormReturn<Values> }) {
               error={errors.dob?.message}
               inputRef={field.ref}
               onChange={field.onChange}
-              onBlur={() => {
+              onBlur={(event) => {
                 field.onBlur()
-                if (form.getValues("dob"))
-                  afterPress(() => void form.trigger("dob"))
+                leaveDob(event)
               }}
             />
           )}

@@ -10,6 +10,8 @@ import {
 import { useId } from "react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 
+import { checkOnLeave } from "@/lib/forms"
+
 import type { Values } from "../../schemas/onboarding-form.schema"
 
 type ChoiceName = "gender" | "notice_period_proof_type"
@@ -49,6 +51,10 @@ export function ChoiceField({
               className="w-full"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? `${id}-error` : undefined}
+              onBlur={(event) => {
+                field.onBlur()
+                checkOnLeave(form, name)(event)
+              }}
             >
               <SelectValue placeholder={t("you.choose")} />
             </SelectTrigger>
@@ -60,7 +66,9 @@ export function ChoiceField({
               ))}
             </SelectContent>
           </Select>
-          <FieldError id={`${id}-error`}>{error}</FieldError>
+          <FieldError role="status" id={`${id}-error`}>
+            {error}
+          </FieldError>
         </Field>
       )}
     />

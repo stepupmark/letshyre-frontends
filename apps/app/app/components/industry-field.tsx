@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 import { useQuery } from "@tanstack/react-query"
-import { useId, type Ref } from "react"
+import { useId, type FocusEvent, type Ref } from "react"
 
 import { industriesQuery } from "@/lib/industries"
 
@@ -36,7 +36,7 @@ export function IndustryField({
   error?: string
   inputRef?: Ref<HTMLButtonElement>
   onChange: (value: string) => void
-  onBlur?: () => void
+  onBlur?: (event: FocusEvent) => void
 }) {
   const { t } = useTranslation("common")
   const id = useId()
@@ -101,7 +101,9 @@ export function IndustryField({
           </Button>
         </FieldDescription>
       )}
-      <FieldError id={`${id}-error`}>{error}</FieldError>
+      <FieldError role="status" id={`${id}-error`}>
+        {error}
+      </FieldError>
     </Field>
   )
 }

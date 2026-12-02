@@ -57,6 +57,12 @@ test("a new employer completes company details and KYC, reviews them, then reach
   await page.getByLabel("Website").fill("acme.in")
   await page.getByLabel("Website").blur()
   await expect(page.getByLabel("Website")).toHaveValue("https://acme.in")
+  // opening the list and closing it isn't leaving the field
+  await page.getByLabel("Industry").click()
+  await page.keyboard.press("Escape")
+  await expect(
+    page.getByRole("status").filter({ hasText: "Choose an industry" })
+  ).toBeHidden()
   await page.getByLabel("Industry").click()
   await page.getByRole("option", { name: "Information technology" }).click()
   await page
@@ -95,7 +101,7 @@ test("a new employer completes company details and KYC, reviews them, then reach
   await page.getByLabel("PIN code").fill("500081")
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(
-    page.getByRole("alert").filter({ hasText: "Choose a document" })
+    page.getByRole("status").filter({ hasText: "Choose a document" })
   ).toBeVisible()
 
   const choose = async (option: string) => {

@@ -77,6 +77,7 @@ export function Stepper({
             {done ? (
               <button
                 type="button"
+                formNoValidate
                 onClick={() => {
                   onSelect(i)
                 }}

@@ -49,51 +49,86 @@ describe("asciiDecimal", () => {
 
 describe("checkOnBlur with liveErrors", () => {
   const schema = z
-    .object({ date: z.iso.date("bad date"), from: z.string(), to: z.string() })
+    .object({
+      email: z
+        .string()
+        .min(1, "Enter your email")
+        .pipe(z.email("Enter a valid email")),
+      from: z.string(),
+      to: z.string(),
+    })
     .refine((v) => v.to > v.from, { path: ["to"], message: "too early" })
   type Values = z.input<typeof schema>
 
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   const setup = () => {
+    const windowFocus = vi.spyOn(document, "hasFocus").mockReturnValue(true)
     const form = createFormControl({
       resolver: zodResolver(schema),
-      defaultValues: { date: "", from: "2", to: "3" },
+      defaultValues: { email: "", from: "2", to: "3" },
       mode: "onSubmit",
     }) as unknown as UseFormReturn<Values>
-    liveErrors(form, () => ({
-      recheck: { from: ["to"] },
-      typing: (name, value) => name === "date" && String(value).length < 10,
-    }))
-    const field = checkOnBlur(form, "date")
+    liveErrors(form, () => ({ recheck: { from: ["to"] } }))
+    const field = checkOnBlur(form, "email")
     const input = document.createElement("input")
-    input.name = "date"
+    input.name = "email"
+    document.body.append(input)
     field.ref(input)
     const type = async (value: string) => {
       input.value = value
+      input.dispatchEvent(new Event("input", { bubbles: true }))
       await field.onChange({ target: input, type: "change" })
     }
-    const leave = () => field.onBlur({ target: input, type: "blur" })
+    const leave = (to: Element | null = null) => {
+      const event = { target: input, relatedTarget: to, type: "blur" }
+      return field.onBlur(event)
+    }
+    const tabAway = () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }))
+      return leave()
+    }
     const error = (name: keyof Values) =>
       form.getFieldState(name).error?.message
-    return { form, type, leave, error }
+    return { form, type, leave, tabAway, error, windowFocus }
   }
 
-  it("stays quiet while typing, flags on blur, and clears the moment it's fixed", async () => {
-    const { type, leave, error } = setup()
-    await type("2026-13-01")
-    expect(error("date")).toBeUndefined()
+  it("flags a field left empty, hides a message typing would change, and clears it once fixed", async () => {
+    const { type, tabAway, leave, error } = setup()
+    await tabAway()
+    await vi.waitFor(() => {
+      expect(error("email")).toBe("Enter your email")
+    })
 
+    await type("anna@")
+    await vi.waitFor(() => {
+      expect(error("email")).toBeUndefined()
+    })
     await leave()
     await vi.waitFor(() => {
-      expect(error("date")).toBe("bad date")
+      expect(error("email")).toBe("Enter a valid email")
     })
 
-    // half a date keeps the old message instead of judging it mid-typing
-    await type("2026-1")
-    expect(error("date")).toBe("bad date")
-    await type("2026-11-01")
+    await type("anna@acme.in")
     await vi.waitFor(() => {
-      expect(error("date")).toBeUndefined()
+      expect(error("email")).toBeUndefined()
     })
+  })
+
+  it("doesn't flag a field left for Back, another window, or never used", async () => {
+    const { leave, error, windowFocus } = setup()
+    const back = document.createElement("button")
+    back.formNoValidate = true
+
+    // autofocused and never typed in, then a click elsewhere
+    await leave()
+    await leave(back)
+    windowFocus.mockReturnValue(false)
+    await leave()
+    await new Promise((resolve) => setTimeout(resolve, 10))
+    expect(error("email")).toBeUndefined()
   })
 
   it("re-checks a field whose rule reads the one that changed", async () => {
