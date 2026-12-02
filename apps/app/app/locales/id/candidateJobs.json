@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "Cari lowongan",
+    "lead": "Mulai temukan peluang yang sesuai dengan keahlian dan ambisi Anda.",
     "titleFor": "Lowongan {{q}}",
     "titleIn": "Lowongan {{q}} di {{location}}",
     "titleWhere": "Lowongan di {{location}}"

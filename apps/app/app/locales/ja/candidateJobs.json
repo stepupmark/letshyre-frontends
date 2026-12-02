@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "求人を探す",
+    "lead": "スキルや目標に合う求人を探してみましょう。",
     "titleFor": "{{q}}の求人",
     "titleIn": "{{location}}の{{q}}の求人",
     "titleWhere": "{{location}}の求人"

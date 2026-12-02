@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "Encontrar vagas",
+    "lead": "Comece a descobrir oportunidades que combinam com suas habilidades e ambições.",
     "titleFor": "Vagas de {{q}}",
     "titleIn": "Vagas de {{q}} em {{location}}",
     "titleWhere": "Vagas em {{location}}"

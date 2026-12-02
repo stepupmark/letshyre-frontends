@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "Find jobs",
+    "lead": "Start discovering opportunities that match your skills and ambitions.",
     "titleFor": "{{q}} jobs",
     "titleIn": "{{q}} jobs in {{location}}",
     "titleWhere": "Jobs in {{location}}"

@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "Vacatures zoeken",
+    "lead": "Ontdek vacatures die passen bij uw vaardigheden en ambities.",
     "titleFor": "{{q}}-vacatures",
     "titleIn": "{{q}}-vacatures in {{location}}",
     "titleWhere": "Vacatures in {{location}}"

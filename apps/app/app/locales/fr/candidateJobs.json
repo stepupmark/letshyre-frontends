@@ -1,6 +1,7 @@
 {
   "find": {
     "title": "Trouver des offres",
+    "lead": "Découvrez des opportunités qui correspondent à vos compétences et à vos ambitions.",
     "titleFor": "Offres {{q}}",
     "titleIn": "Offres {{q}} à {{location}}",
     "titleWhere": "Offres à {{location}}"
