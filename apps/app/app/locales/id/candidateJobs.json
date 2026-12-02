@@ -134,11 +134,11 @@
   "apply": {
     "button": "Lamar",
     "sending": "Mengirim lamaran…",
-    "done": "Lamaran terkirim. Pemberi kerja kini bisa melihat profil Anda.",
+    "done": "Lamaran terkirim.",
     "track": "Lihat lamaran saya",
     "failed": "Lamaran Anda tidak terkirim. Coba lagi sebentar lagi.",
     "needsInterviewTitle": "Ikuti wawancara AI Anda dulu",
-    "needsInterviewBody": "Pemberi kerja melihat kartu skor Anda saat Anda melamar.",
+    "needsInterviewBody": "Anda bisa melamar setelah menyelesaikan wawancara AI.",
     "takeInterview": "Cara mengikuti wawancara",
     "alreadyTaken": "Sudah ikut? Lamar"
   },

@@ -148,11 +148,11 @@
   "apply": {
     "button": "Candidatar-se",
     "sending": "Enviando…",
-    "done": "Candidatura enviada. O empregador já pode ver seu perfil.",
+    "done": "Candidatura enviada.",
     "track": "Ver minhas candidaturas",
     "failed": "Sua candidatura não foi enviada. Tente de novo em instantes.",
     "needsInterviewTitle": "Faça primeiro sua entrevista com IA",
-    "needsInterviewBody": "Os empregadores veem sua avaliação quando você se candidata.",
+    "needsInterviewBody": "Você pode se candidatar depois de concluir uma entrevista com IA.",
     "takeInterview": "Como fazer a entrevista",
     "alreadyTaken": "Já fez? Candidatar-se"
   },

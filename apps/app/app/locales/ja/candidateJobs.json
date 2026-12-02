@@ -134,11 +134,11 @@
   "apply": {
     "button": "応募する",
     "sending": "応募中…",
-    "done": "応募しました。雇用主があなたのプロフィールを見られるようになりました。",
+    "done": "応募しました。",
     "track": "応募状況を見る",
     "failed": "応募できませんでした。少ししてからもう一度お試しください。",
     "needsInterviewTitle": "まず AI 面接を受けましょう",
-    "needsInterviewBody": "応募すると、企業はあなたのスコアカードを確認します。",
+    "needsInterviewBody": "AI面接を終えると応募できます。",
     "takeInterview": "面接の受け方",
     "alreadyTaken": "受験済みですか？応募する"
   },

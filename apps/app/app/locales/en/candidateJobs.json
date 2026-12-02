@@ -141,11 +141,11 @@
   "apply": {
     "button": "Apply",
     "sending": "Applying…",
-    "done": "Applied. The employer can see your profile now.",
+    "done": "Applied.",
     "track": "See my applications",
     "failed": "Your application didn't go through. Try again in a moment.",
     "needsInterviewTitle": "Take your AI interview first",
-    "needsInterviewBody": "Employers see your scorecard when you apply.",
+    "needsInterviewBody": "You can apply once you've finished an AI interview.",
     "takeInterview": "How to take the interview",
     "alreadyTaken": "Already taken it? Apply"
   },

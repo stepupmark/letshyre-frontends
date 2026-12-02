@@ -148,11 +148,11 @@
   "apply": {
     "button": "Candidati",
     "sending": "Invio candidatura…",
-    "done": "Candidatura inviata. Il datore di lavoro può ora vedere il tuo profilo.",
+    "done": "Candidatura inviata.",
     "track": "Vedi le mie candidature",
     "failed": "La candidatura non è andata a buon fine. Riprova tra poco.",
     "needsInterviewTitle": "Prima fai il colloquio con IA",
-    "needsInterviewBody": "I datori di lavoro vedono la tua valutazione quando ti candidi.",
+    "needsInterviewBody": "Puoi candidarti dopo aver completato un colloquio con IA.",
     "takeInterview": "Come fare il colloquio",
     "alreadyTaken": "Già fatto? Candidati"
   },

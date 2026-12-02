@@ -141,11 +141,11 @@
   "apply": {
     "button": "Solliciteren",
     "sending": "Bezig met solliciteren…",
-    "done": "Gesolliciteerd. De werkgever kan uw profiel nu zien.",
+    "done": "Gesolliciteerd.",
     "track": "Mijn sollicitaties bekijken",
     "failed": "Uw sollicitatie is niet doorgekomen. Probeer het zo opnieuw.",
     "needsInterviewTitle": "Doe eerst je AI-gesprek",
-    "needsInterviewBody": "Werkgevers zien je scorekaart als je solliciteert.",
+    "needsInterviewBody": "U kunt solliciteren zodra u een AI-interview hebt afgerond.",
     "takeInterview": "Zo doe je het gesprek",
     "alreadyTaken": "Al gedaan? Solliciteren"
   },
