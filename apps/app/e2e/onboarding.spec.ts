@@ -82,6 +82,9 @@ test("a new employer completes company details and KYC, reviews them, then reach
     mimeType: "image/png",
     buffer: PNG,
   })
+  // both errors clear as soon as they're fixed
+  await expect(page.getByText("Write at least 500 characters")).toBeHidden()
+  await expect(page.getByText("Add your company logo")).toBeHidden()
   await axe(page)
   await page.getByRole("button", { name: "Continue" }).click()
 

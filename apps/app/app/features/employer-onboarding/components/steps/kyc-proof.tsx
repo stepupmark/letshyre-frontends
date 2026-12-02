@@ -15,7 +15,6 @@ import {
   type Values,
 } from "../../schemas/onboarding-form.schema"
 
-/** The upload or number for the document chosen above it. */
 export function KycProof({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
   const isValid = useFieldValid(form)
@@ -24,7 +23,6 @@ export function KycProof({ form }: { form: UseFormReturn<Values> }) {
   if (!choice) return null
 
   if (choice === "udyam") {
-    const field = checkOnBlur(form, "udyam_number")
     return (
       <TextField
         label={t("kyc.options.udyam")}
@@ -35,16 +33,10 @@ export function KycProof({ form }: { form: UseFormReturn<Values> }) {
         className="font-mono tracking-wider uppercase"
         valid={isValid("udyam_number")}
         error={form.formState.errors.udyam_number?.message}
-        {...field}
-        onChange={(event) => {
-          form.setValue("udyam_number", event.target.value.toUpperCase(), {
-            shouldValidate: Boolean(form.formState.errors.udyam_number),
-          })
-        }}
-        onBlur={(event) => {
-          form.setValue("udyam_number", formatUdyam(event.target.value))
-          void field.onBlur(event)
-        }}
+        {...checkOnBlur(form, "udyam_number", {
+          format: (value) => value.toUpperCase(),
+          tidy: formatUdyam,
+        })}
       />
     )
   }
@@ -69,7 +61,6 @@ export function KycProof({ form }: { form: UseFormReturn<Values> }) {
             onSelect={(file) => {
               field.onChange(file ?? undefined)
               void draftFiles.save(name, file)
-              if (file) form.clearErrors(name)
             }}
           />
         </div>

@@ -16,7 +16,7 @@
     "linkedin": "Página da empresa no LinkedIn",
     "description": "O que sua empresa faz?",
     "descriptionHint": "Pelo menos 500 caracteres.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "Endereço registrado",
     "addressLine": "Endereço",
     "city": "Cidade",

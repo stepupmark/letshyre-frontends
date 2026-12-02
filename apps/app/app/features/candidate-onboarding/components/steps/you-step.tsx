@@ -2,6 +2,7 @@ import { useTranslation } from "@workspace/i18n/react"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { Controller, type UseFormReturn } from "react-hook-form"
 
+import { AddressFields } from "@/components/address-fields"
 import { DateField } from "@/components/date-field"
 import { TextField } from "@/components/text-field"
 import { parseIsoDate, startOfToday, yearsBetween } from "@/lib/date"
@@ -76,48 +77,17 @@ export function YouStep({ form }: { form: UseFormReturn<Values> }) {
         className="tabular-nums"
         valid={isValid("aadhar_number")}
         error={errors.aadhar_number?.message}
-        {...checkOnBlur(form, "aadhar_number")}
-        onChange={(event) => {
-          form.setValue("aadhar_number", formatAadhaar(event.target.value), {
-            shouldValidate: Boolean(errors.aadhar_number),
-          })
+        {...checkOnBlur(form, "aadhar_number", { format: formatAadhaar })}
+      />
+      <AddressFields
+        form={form}
+        labels={{
+          line: t("you.addressLine"),
+          city: t("you.city"),
+          state: t("you.state"),
+          pin: t("you.pin"),
         }}
       />
-      <FieldGroup className="gap-4">
-        <TextField
-          label={t("you.addressLine")}
-          autoComplete="address-line1"
-          valid={isValid("address_line")}
-          error={errors.address_line?.message}
-          {...checkOnBlur(form, "address_line")}
-        />
-        <TextField
-          label={t("you.city")}
-          autoComplete="address-level2"
-          valid={isValid("address_city")}
-          error={errors.address_city?.message}
-          {...checkOnBlur(form, "address_city")}
-        />
-        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
-          <TextField
-            label={t("you.state")}
-            autoComplete="address-level1"
-            valid={isValid("address_state")}
-            error={errors.address_state?.message}
-            {...checkOnBlur(form, "address_state")}
-          />
-          <TextField
-            label={t("you.pin")}
-            autoComplete="postal-code"
-            inputMode="numeric"
-            maxLength={6}
-            className="tabular-nums"
-            valid={isValid("address_pin")}
-            error={errors.address_pin?.message}
-            {...checkOnBlur(form, "address_pin")}
-          />
-        </div>
-      </FieldGroup>
     </FieldGroup>
   )
 }

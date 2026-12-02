@@ -16,7 +16,7 @@
     "linkedin": "কোম্পানির LinkedIn পেজ",
     "description": "আপনার কোম্পানি কী করে?",
     "descriptionHint": "কমপক্ষে ৫০০ অক্ষর।",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "নিবন্ধিত ঠিকানা",
     "addressLine": "রাস্তার ঠিকানা",
     "city": "শহর",

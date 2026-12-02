@@ -16,7 +16,7 @@
     "linkedin": "ಕಂಪನಿಯ LinkedIn ಪುಟ",
     "description": "ನಿಮ್ಮ ಕಂಪನಿ ಏನು ಮಾಡುತ್ತದೆ?",
     "descriptionHint": "ಕನಿಷ್ಠ 500 ಅಕ್ಷರಗಳು.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "ನೋಂದಾಯಿತ ವಿಳಾಸ",
     "addressLine": "ರಸ್ತೆ ವಿಳಾಸ",
     "city": "ನಗರ",

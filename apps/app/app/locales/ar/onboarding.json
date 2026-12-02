@@ -16,7 +16,7 @@
     "linkedin": "صفحة الشركة على LinkedIn",
     "description": "ماذا تعمل شركتك؟",
     "descriptionHint": "500 حرف على الأقل.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "العنوان المسجّل",
     "addressLine": "عنوان الشارع",
     "city": "المدينة",

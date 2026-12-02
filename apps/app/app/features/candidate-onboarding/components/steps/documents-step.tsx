@@ -83,7 +83,6 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
                   onSelect={(file) => {
                     field.onChange(file ?? undefined)
                     void draftFiles.save(name, file)
-                    if (file) form.clearErrors(name)
                   }}
                 />
               )}

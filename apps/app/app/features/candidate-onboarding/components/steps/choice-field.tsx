@@ -41,7 +41,6 @@ export function ChoiceField({
             value={field.value || null}
             onValueChange={(value) => {
               field.onChange(value ?? "")
-              if (error) void form.trigger(name)
             }}
           >
             <SelectTrigger

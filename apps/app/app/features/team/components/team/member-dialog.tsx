@@ -19,6 +19,7 @@ import { CopyButton } from "@/components/copy-button"
 import { PasswordField, TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 import { duration, ease } from "@/lib/motion"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { generatePassword } from "../../lib/team"
 import { useSaveMember } from "../../mutations/use-save-member"
@@ -61,6 +62,7 @@ export function MemberDialog({
     },
     mode: "onSubmit",
   })
+  useLiveErrors(form)
   const errors = form.formState.errors
   const [password, email] = useWatch({
     control: form.control,

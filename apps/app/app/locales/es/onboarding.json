@@ -16,7 +16,7 @@
     "linkedin": "Página de LinkedIn de la empresa",
     "description": "¿A qué se dedica su empresa?",
     "descriptionHint": "Al menos 500 caracteres.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "Domicilio social",
     "addressLine": "Dirección",
     "city": "Ciudad",

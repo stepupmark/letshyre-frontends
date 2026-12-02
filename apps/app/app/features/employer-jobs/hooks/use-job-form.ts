@@ -4,6 +4,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 import { useForm, type FieldPath } from "react-hook-form"
 
+import { useLiveErrors } from "@/hooks/use-live-errors"
+
 import { EMPTY, makeJobSchema, type JobValues } from "../lib/job-values"
 
 // API field names that map to a form field
@@ -65,6 +67,7 @@ export function useJobForm(
     defaultValues: { ...EMPTY, ...defaultValues },
     mode: "onSubmit",
   })
+  useLiveErrors(form)
 
   /** Puts the server's field errors on their fields; true if any landed. */
   const showServerErrors = (error: unknown) => {

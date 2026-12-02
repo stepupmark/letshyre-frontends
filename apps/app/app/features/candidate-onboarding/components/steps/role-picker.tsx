@@ -26,7 +26,8 @@ export function RolePicker({
   const reasonId = useId()
   const errorId = `${customId}-error`
   const roleMissing = Boolean(error) && !value.role
-  const reasonMissing = Boolean(error) && !value.otherReason.trim()
+  const reasonMissing =
+    Boolean(error) && !roleMissing && !value.otherReason.trim()
   const [typed, setTyped] = useState(value.custom ? value.role : "")
   const [debounced, setDebounced] = useState(typed)
   useEffect(() => {
@@ -90,6 +91,8 @@ export function RolePicker({
       <div
         role="radiogroup"
         aria-label={t("resume.roleTitle")}
+        aria-invalid={roleMissing}
+        aria-describedby={error ? errorId : undefined}
         tabIndex={-1}
         onKeyDown={moveFocus}
         className="grid gap-2 sm:grid-cols-2"

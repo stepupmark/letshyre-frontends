@@ -12,9 +12,9 @@ import { SubmitProgress } from "@/components/submit-progress"
 import { formatUdyam, KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 import { formatBytes } from "@/lib/file-rules"
 import { industriesQuery } from "@/lib/industries"
+import { joinAddress } from "@/lib/address"
 
 import {
-  joinAddress,
   PROOF,
   type StepId,
   type Values,

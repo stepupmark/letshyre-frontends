@@ -3,11 +3,12 @@ import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import { useSearchParams } from "react-router"
 
 import { DraftSaved } from "@/components/draft-saved"
 import { Wizard, type WizardStep } from "@/components/wizard"
+import { useStepErrors } from "@/hooks/use-step-errors"
 import { useUnloadWarning } from "@/hooks/use-unload-warning"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import {
   discardDraft,
@@ -33,20 +34,6 @@ import { OverviewStep } from "./steps/overview-step"
 const fieldOf = (name: string) =>
   name === "company_address" ? "address_line" : name
 
-const stepOf = (name: string) =>
-  (Object.keys(STEPS) as StepId[]).find((id) =>
-    (STEPS[id] as readonly string[]).includes(fieldOf(name))
-  )
-
-const ORDER: readonly string[] = [...STEPS.company, ...STEPS.kyc]
-
-const firstOf = (names: string[]) =>
-  names
-    .map(fieldOf)
-    .filter((name) => ORDER.includes(name))
-    .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))[0] as
-    keyof Values | undefined
-
 export function OnboardingForm({
   email,
   onSubmitted,
@@ -55,7 +42,6 @@ export function OnboardingForm({
   onSubmitted: () => void
 }) {
   const { t } = useTranslation("onboarding")
-  const [, setParams] = useSearchParams()
   const [progress, setProgress] = useState(0)
   const [current, setCurrent] = useState<StepId>("company")
 
@@ -75,40 +61,15 @@ export function OnboardingForm({
     defaultValues: start,
     mode: "onSubmit",
   })
+  useLiveErrors(form)
   const saves = useDraftAutosave(form)
   const restored = useStoredFiles(form)
-  const [pendingFocus, setPendingFocus] = useState<keyof Values | null>(null)
 
-  const goTo = (step: StepId) => {
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev)
-        next.set("step", step)
-        return next
-      },
-      { preventScrollReset: true }
-    )
-  }
-
-  // a step mounts after the previous one animates out, so the field is focused from its step
-  const focusIn = (step: StepId) => (element: HTMLDivElement | null) => {
-    if (!element || !pendingFocus || stepOf(pendingFocus) !== step) return
-    setPendingFocus(null)
-    form.setFocus(pendingFocus)
-  }
-
-  const showFirstError = (names: string[]) => {
-    const name = firstOf(names)
-    const step = name && stepOf(name)
-    if (!name || !step) return false
-    if (step === current) {
-      form.setFocus(name)
-    } else {
-      setPendingFocus(name)
-      goTo(step)
-    }
-    return true
-  }
+  const { goTo, showFirst, focusIn, stepOf } = useStepErrors({
+    form,
+    steps: STEPS,
+    current,
+  })
 
   const submit = useSubmitKyc({
     onProgress: setProgress,
@@ -120,10 +81,12 @@ export function OnboardingForm({
       setProgress(0)
       const fields = error instanceof HttpError ? error.fieldErrors : undefined
       const entries = Object.entries(fields ?? {})
-      const known = entries.filter(([name]) => stepOf(name))
+      const known = entries
+        .map(([name, message]) => [fieldOf(name), message] as const)
+        .filter(([name]) => stepOf(name))
       for (const [name, message] of known)
-        form.setError(fieldOf(name) as keyof Values, { message })
-      const moved = showFirstError(known.map(([name]) => name))
+        form.setError(name as keyof Values, { message })
+      const moved = showFirst(known.map(([name]) => name))
       if (!moved || known.length < entries.length)
         setFailed(
           error instanceof HttpError && error.backendMessage
@@ -198,7 +161,7 @@ export function OnboardingForm({
                 submit.mutate(values)
               },
               (invalid) => {
-                showFirstError(Object.keys(invalid))
+                showFirst(Object.keys(invalid))
               }
             )()
           }

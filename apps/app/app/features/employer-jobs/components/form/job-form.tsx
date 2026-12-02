@@ -147,10 +147,7 @@ export function JobForm({
                   id={id}
                   ref={field.ref}
                   value={field.value}
-                  onChange={(skills) => {
-                    field.onChange(skills)
-                    if (errors.skills) void form.trigger("skills")
-                  }}
+                  onChange={field.onChange}
                   onBlur={field.onBlur}
                   invalid={Boolean(errors.skills)}
                   describedBy={describedBy}

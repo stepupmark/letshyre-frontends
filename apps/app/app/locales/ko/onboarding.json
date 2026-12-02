@@ -16,7 +16,7 @@
     "linkedin": "회사 LinkedIn 페이지",
     "description": "회사는 어떤 일을 하나요?",
     "descriptionHint": "500자 이상.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "등록 주소",
     "addressLine": "도로명 주소",
     "city": "도시",

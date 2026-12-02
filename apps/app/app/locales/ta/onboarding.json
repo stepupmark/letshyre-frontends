@@ -16,7 +16,7 @@
     "linkedin": "நிறுவனத்தின் LinkedIn பக்கம்",
     "description": "உங்கள் நிறுவனம் என்ன செய்கிறது?",
     "descriptionHint": "குறைந்தது 500 எழுத்துகள்.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "பதிவு செய்யப்பட்ட முகவரி",
     "addressLine": "தெரு முகவரி",
     "city": "நகரம்",

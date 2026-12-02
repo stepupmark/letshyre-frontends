@@ -2,12 +2,9 @@ import { payloadOf, xhrUpload } from "@workspace/api"
 
 import { api } from "@/lib/api"
 import { formatUdyam } from "@/lib/company-ids"
+import { joinAddress } from "@/lib/address"
 
-import {
-  joinAddress,
-  PROOF,
-  type Values,
-} from "../schemas/onboarding-form.schema"
+import { PROOF, type Values } from "../schemas/onboarding-form.schema"
 
 /** Everything in one multipart PATCH, with only the proof that was chosen. */
 export async function submitKyc(

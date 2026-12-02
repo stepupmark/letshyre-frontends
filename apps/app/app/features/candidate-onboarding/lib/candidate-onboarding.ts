@@ -1,5 +1,7 @@
+import { joinAddress } from "@/lib/address"
+
 import type { Review } from "../schemas/candidate-onboarding.schema"
-import { joinAddress, type Values } from "../schemas/onboarding-form.schema"
+import type { Values } from "../schemas/onboarding-form.schema"
 import type { Resume } from "../types"
 
 /** "2 years 6 months" → 2.5, summed across every job. */

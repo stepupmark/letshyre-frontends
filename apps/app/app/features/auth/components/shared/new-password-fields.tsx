@@ -29,7 +29,6 @@ export function NewPasswordFields<T extends PasswordValues>({
     control: form.control,
     name: [passwordName, confirmName],
   }) as [string, string]
-  const passwordField = checkOnBlur(form, passwordName)
   const { errors } = form.formState
 
   return (
@@ -69,12 +68,7 @@ export function NewPasswordFields<T extends PasswordValues>({
             })}
           </span>
         }
-        {...passwordField}
-        onChange={(event) => {
-          void passwordField.onChange(event)
-          if (form.getFieldState(confirmName).error)
-            void form.trigger(confirmName)
-        }}
+        {...checkOnBlur(form, passwordName)}
       />
       <PasswordField
         label={t("fields.confirmPassword")}

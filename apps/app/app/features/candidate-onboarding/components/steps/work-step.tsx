@@ -8,7 +8,7 @@ import {
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Plus, X } from "lucide-react"
-import { useId, useRef, useState, type ChangeEvent } from "react"
+import { useId, useRef, useState } from "react"
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { DateField } from "@/components/date-field"
@@ -42,14 +42,8 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
     isValid("current_ctc") && isValid("expected_ctc")
       ? payRaise({ current_ctc: now, expected_ctc: next })
       : 0
-  const payField = (name: "current_ctc" | "expected_ctc" | "desired_ctc") => ({
-    ...checkOnBlur(form, name),
-    onChange: (event: ChangeEvent<HTMLInputElement>) => {
-      form.setValue(name, asciiDecimal(event.target.value), {
-        shouldValidate: Boolean(errors[name]),
-      })
-    },
-  })
+  const payField = (name: "current_ctc" | "expected_ctc" | "desired_ctc") =>
+    checkOnBlur(form, name, { format: asciiDecimal })
 
   return (
     <FieldGroup>
@@ -134,11 +128,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
             value={field.value}
             error={errors.preferred_industry?.message}
             inputRef={field.ref}
-            onChange={(value) => {
-              field.onChange(value)
-              if (errors.preferred_industry)
-                void form.trigger("preferred_industry")
-            }}
+            onChange={field.onChange}
           />
         )}
       />
@@ -150,11 +140,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
             value={field.value}
             suggest={home.trim()}
             error={errors.preferred_locations?.message}
-            onChange={(next) => {
-              field.onChange(next)
-              if (errors.preferred_locations)
-                void form.trigger("preferred_locations")
-            }}
+            onChange={field.onChange}
           />
         )}
       />

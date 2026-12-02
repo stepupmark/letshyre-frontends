@@ -3,11 +3,12 @@ import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMemo, useRef, useState, type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
-import { useSearchParams } from "react-router"
 
 import { DraftSaved } from "@/components/draft-saved"
 import { Wizard, type WizardStep } from "@/components/wizard"
+import { useStepErrors } from "@/hooks/use-step-errors"
 import { useUnloadWarning } from "@/hooks/use-unload-warning"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import {
   discardDraft,
@@ -50,14 +51,10 @@ const RESUME_FIELDS = [
   "role_other_reason",
 ]
 
-const fieldOf = (name: string) => ALIASES[name] ?? name
+const DATES: string[] = ["dob", "last_day_of_working"]
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
-const stepOf = (name: string): StepId | undefined =>
-  RESUME_FIELDS.includes(name)
-    ? "resume"
-    : (Object.keys(STEPS) as (keyof typeof STEPS)[]).find((id) =>
-        (STEPS[id] as readonly string[]).includes(fieldOf(name))
-      )
+const fieldOf = (name: string) => ALIASES[name] ?? name
 
 export function CandidateOnboarding({
   name,
@@ -67,7 +64,6 @@ export function CandidateOnboarding({
   onDone: (role: string) => void
 }) {
   const { t } = useTranslation(["candidateOnboarding", "common"])
-  const [, setParams] = useSearchParams()
   const [start] = useState(startingDraft)
   const resumeBox = useRef<HTMLDivElement>(null)
   const [resume, setResume] = useState<ResumeState>(start.resume)
@@ -90,28 +86,28 @@ export function CandidateOnboarding({
     defaultValues: start.values,
     mode: "onSubmit",
   })
+  useLiveErrors(form, {
+    recheck: { current_ctc: ["expected_ctc"], expected_ctc: ["desired_ctc"] },
+    typing: (field, value) =>
+      DATES.includes(field) && value !== "" && !ISO_DATE.test(String(value)),
+  })
   const saves = useDraftAutosave(form, resume)
   const restored = useStoredFiles(form, (file) => {
     setResume((prev) => (prev.review ? { ...prev, file } : prev))
   })
 
-  const goTo = (step: StepId) => {
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev)
-        next.set("step", step)
-        return next
-      },
-      { preventScrollReset: true }
-    )
-  }
+  const { goTo, showFirst, focusIn, stepOf } = useStepErrors({
+    form,
+    steps: STEPS,
+    current,
+  })
 
-  const resumeProblem = () =>
-    !resume.review
+  const resumeProblem = (state = resume) =>
+    !state.review
       ? t("errors.resume")
-      : !resume.role.trim()
+      : !state.role.trim()
         ? t("errors.role")
-        : resume.custom && !resume.otherReason.trim()
+        : state.custom && !state.otherReason.trim()
           ? t("errors.reason")
           : undefined
 
@@ -124,15 +120,22 @@ export function CandidateOnboarding({
     onFailed: (error) => {
       setProgress(0)
       const fields = error instanceof HttpError ? error.fieldErrors : undefined
-      const known = Object.entries(fields ?? {}).filter(([field]) =>
-        stepOf(field)
-      )
+      const entries = Object.entries(fields ?? {})
+      const forResume = entries.find(([field]) =>
+        RESUME_FIELDS.includes(field)
+      )?.[1]
+      const known = entries
+        .map(([field, message]) => [fieldOf(field), message] as const)
+        .filter(([field]) => stepOf(field))
       for (const [field, message] of known)
-        if (RESUME_FIELDS.includes(field)) setResumeError(message)
-        else form.setError(fieldOf(field) as keyof Values, { message })
-      const step = known[0] && stepOf(known[0][0])
-      if (step) goTo(step)
-      else
+        form.setError(field as keyof Values, { message })
+      setResumeError(forResume)
+      const moved = showFirst(known.map(([field]) => field))
+      if (!moved && forResume) goTo("resume")
+      const unknown = entries.some(
+        ([field]) => !RESUME_FIELDS.includes(field) && !stepOf(fieldOf(field))
+      )
+      if ((!moved && !forResume) || unknown)
         setFailed(
           error instanceof HttpError && error.backendMessage
             ? error.backendMessage
@@ -163,19 +166,18 @@ export function CandidateOnboarding({
     title: t(`steps.${id}`),
     validate: () => form.trigger([...STEPS[id]], { shouldFocus: true }),
     isComplete: () => isDone(id, form.getValues()),
-    content,
+    content: <div ref={focusIn(id)}>{content}</div>,
   })
 
   const pickPhoto = (file: File) => {
     form.setValue("profile_photo", file)
-    form.clearErrors("profile_photo")
     void draftFiles.save("profile_photo", file)
   }
 
   const changeResume = (next: ResumeState) => {
     if (next.file !== resume.file) void draftFiles.save("resume", next.file)
     setResume(next)
-    setResumeError(undefined)
+    setResumeError((shown) => shown && resumeProblem(next))
   }
 
   const steps: WizardStep<StepId>[] = [
@@ -268,8 +270,7 @@ export function CandidateOnboarding({
                   )
                 },
                 (invalid) => {
-                  const step = stepOf(Object.keys(invalid)[0] ?? "")
-                  if (step) goTo(step)
+                  showFirst(Object.keys(invalid))
                 }
               )()
             }

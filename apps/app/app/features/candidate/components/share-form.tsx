@@ -24,6 +24,7 @@ import { toast } from "sonner"
 
 import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { useCreateShareLink } from "../mutations/use-shared-links"
 import {
@@ -73,6 +74,7 @@ export function ShareForm({
     defaultValues: DEFAULTS,
     mode: "onSubmit",
   })
+  useLiveErrors(form)
   const errors = form.formState.errors
   const locale = useLocale()
   const days = Number(form.watch("expires_in_days"))

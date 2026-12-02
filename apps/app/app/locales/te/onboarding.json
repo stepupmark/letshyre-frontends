@@ -16,7 +16,7 @@
     "linkedin": "కంపెనీ LinkedIn పేజీ",
     "description": "మీ కంపెనీ ఏం చేస్తుంది?",
     "descriptionHint": "కనీసం 500 అక్షరాలు.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "నమోదిత చిరునామా",
     "addressLine": "వీధి చిరునామా",
     "city": "నగరం",

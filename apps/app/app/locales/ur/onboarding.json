@@ -16,7 +16,7 @@
     "linkedin": "کمپنی کا LinkedIn صفحہ",
     "description": "آپ کی کمپنی کیا کرتی ہے؟",
     "descriptionHint": "کم از کم 500 حروف۔",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "رجسٹرڈ پتہ",
     "addressLine": "گلی کا پتا",
     "city": "شہر",

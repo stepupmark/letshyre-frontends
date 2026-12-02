@@ -62,7 +62,7 @@ export function MobileStage({
     { phone }
   )
   const error = form.formState.errors.phone?.message
-  const phoneField = checkOnBlur(form, "phone")
+  const phoneField = checkOnBlur(form, "phone", { format: toLocalMobile })
   const valid = MOBILE.test(useWatch({ control: form.control, name: "phone" }))
 
   useEffect(() => {
@@ -108,7 +108,6 @@ export function MobileStage({
               aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
               {...phoneField}
               onChange={(event) => {
-                event.target.value = toLocalMobile(event.target.value)
                 void phoneField.onChange(event)
                 if (/^[0-5]/.test(event.target.value))
                   void form.trigger("phone")

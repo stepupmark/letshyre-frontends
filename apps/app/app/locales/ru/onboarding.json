@@ -16,7 +16,7 @@
     "linkedin": "Страница компании в LinkedIn",
     "description": "Чем занимается компания?",
     "descriptionHint": "Не менее 500 символов.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "Юридический адрес",
     "addressLine": "Улица и дом",
     "city": "Город",

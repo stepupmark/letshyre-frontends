@@ -6,11 +6,11 @@ import type { UseFormReturn } from "react-hook-form"
 
 import { SubmitProgress } from "@/components/submit-progress"
 import { parseIsoDate } from "@/lib/date"
+import { joinAddress } from "@/lib/address"
 
 import type { ResumeState } from "../../lib/resume-state"
 import {
   GENDERS,
-  joinAddress,
   DOCUMENTS,
   type StepId,
   type Values,

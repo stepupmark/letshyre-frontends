@@ -16,7 +16,7 @@
     "linkedin": "कंपनी का LinkedIn पेज",
     "description": "आपकी कंपनी क्या करती है?",
     "descriptionHint": "कम से कम 500 अक्षर।",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "पंजीकृत पता",
     "addressLine": "गली का पता",
     "city": "शहर",

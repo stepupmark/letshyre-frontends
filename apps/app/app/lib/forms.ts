@@ -1,6 +1,7 @@
 import type {
   FieldValues,
   Path,
+  PathValue,
   UseFormRegisterReturn,
   UseFormReturn,
 } from "react-hook-form"
@@ -34,21 +35,71 @@ export function afterPress(check: () => void) {
 }
 
 /**
- * register() that waits for blur to show an error, then clears it as soon as the
- * value is fixed. Leaving an empty field isn't an error until submit. Pair with
- * `mode: "onSubmit"`.
+ * register() that shows an error on blur, not while typing; an empty field
+ * waits for submit. `format` rewrites each keystroke, `tidy` the value on blur.
+ * Pair with `mode: "onSubmit"` and useLiveErrors, which clears the error once fixed.
  */
 export function checkOnBlur<T extends FieldValues>(
   form: UseFormReturn<T>,
-  name: Path<T>
+  name: Path<T>,
+  {
+    format,
+    tidy,
+  }: {
+    format?: (value: string) => string
+    tidy?: (value: string) => string
+  } = {}
 ): UseFormRegisterReturn<Path<T>> {
-  return form.register(name, {
+  const field = form.register(name, {
     onBlur: (event: { target: { value?: unknown } }) => {
-      if (!event.target.value) return
+      if (tidy)
+        form.setValue(
+          name,
+          tidy(String(event.target.value)) as PathValue<T, Path<T>>
+        )
+      if (!form.getValues(name)) return
       afterPress(() => void form.trigger(name))
     },
-    onChange: () => {
-      if (form.getFieldState(name).error) void form.trigger(name)
+  })
+  if (!format) return field
+  return {
+    ...field,
+    onChange: (event: { target: { value: string } }) => {
+      event.target.value = format(event.target.value)
+      return field.onChange(event)
+    },
+  }
+}
+
+export interface LiveErrorOptions<T extends FieldValues> {
+  /** fields whose check reads this one, e.g. password → confirm */
+  recheck?: Partial<Record<Path<T>, Path<T>[]>>
+  /** a value still being typed, like half a date, isn't checked yet */
+  typing?: (name: Path<T>, value: unknown) => boolean
+}
+
+export type LiveForm<T extends FieldValues> = Pick<
+  UseFormReturn<T>,
+  "subscribe" | "getFieldState" | "getValues" | "trigger"
+>
+
+/** Re-checks a field showing an error whenever it, or a field it depends on, changes. */
+export function liveErrors<T extends FieldValues>(
+  form: LiveForm<T>,
+  options: () => LiveErrorOptions<T>
+) {
+  return form.subscribe({
+    formState: { values: true },
+    callback: ({ name }) => {
+      if (!name) return
+      const { recheck, typing } = options()
+      const changed = name as Path<T>
+      const names = [changed, ...(recheck?.[changed] ?? [])].filter(
+        (field) =>
+          form.getFieldState(field).error &&
+          !typing?.(field, form.getValues(field))
+      )
+      if (names.length > 0) void form.trigger(names)
     },
   })
 }

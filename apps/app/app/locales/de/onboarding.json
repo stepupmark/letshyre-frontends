@@ -16,7 +16,7 @@
     "linkedin": "LinkedIn-Seite des Unternehmens",
     "description": "Was macht Ihr Unternehmen?",
     "descriptionHint": "Mindestens 500 Zeichen.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "Eingetragene Adresse",
     "addressLine": "Straße und Hausnummer",
     "city": "Stadt",

@@ -3,6 +3,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { useEffect, useMemo } from "react"
 import { useForm } from "react-hook-form"
 
+import { useLiveErrors } from "@/hooks/use-live-errors"
+
 import {
   FORM_FIELDS,
   makeCompanyFormSchema,
@@ -44,6 +46,7 @@ export function useCompanyForm(
     },
     mode: "onSubmit",
   })
+  useLiveErrors(form)
 
   useEffect(() => {
     if (isField(focus)) form.setFocus(focus)

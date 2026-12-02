@@ -29,7 +29,6 @@ export function LogoField({ form }: { form: UseFormReturn<Values> }) {
             onSelect={(file) => {
               field.onChange(file ?? undefined)
               void draftFiles.save(field.name, file)
-              if (file) form.clearErrors(field.name)
             }}
           />
           <LogoNote file={field.value} />

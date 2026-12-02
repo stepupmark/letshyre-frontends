@@ -16,7 +16,7 @@
     "linkedin": "Company LinkedIn page",
     "description": "What does your company do?",
     "descriptionHint": "At least 500 characters.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "Registered address",
     "addressLine": "Street address",
     "city": "City",

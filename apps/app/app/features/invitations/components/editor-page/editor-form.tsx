@@ -15,6 +15,7 @@ import { useLeaveGuard } from "@/hooks/use-leave-guard"
 import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
 import { checkOnBlur } from "@/lib/forms"
 import { useGo } from "@/lib/navigation"
+import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { issuesOf } from "../../lib/readiness"
 import { useUpdateTemplate } from "../../mutations/use-update-template"
@@ -86,6 +87,7 @@ export function EditorForm({
     defaultValues: saved,
     mode: "onSubmit",
   })
+  useLiveErrors(form)
   const [subject, body] = useWatch({
     control: form.control,
     name: ["subject", "body"],

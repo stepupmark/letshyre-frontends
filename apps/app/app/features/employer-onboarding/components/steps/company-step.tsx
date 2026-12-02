@@ -17,7 +17,7 @@ import { checkOnBlur } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 import { withScheme } from "@/lib/company-ids"
 
-import type { Values } from "../../schemas/onboarding-form.schema"
+import { DESCRIPTION, type Values } from "../../schemas/onboarding-form.schema"
 import { LogoField } from "./logo-field"
 
 export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
@@ -30,16 +30,8 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
     name: "company_description",
   })
 
-  const urlField = (name: "company_website" | "linkedin_url") => {
-    const field = checkOnBlur(form, name)
-    return {
-      ...field,
-      onBlur: (event: React.FocusEvent<HTMLInputElement>) => {
-        form.setValue(name, withScheme(event.target.value))
-        return field.onBlur(event)
-      },
-    }
-  }
+  const urlField = (name: "company_website" | "linkedin_url") =>
+    checkOnBlur(form, name, { tidy: withScheme })
 
   return (
     <FieldGroup className="gap-8">
@@ -76,7 +68,7 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
             <Textarea
               id={`${id}-description`}
               rows={6}
-              maxLength={1000}
+              maxLength={DESCRIPTION.max}
               className="field-sizing-content min-h-32"
               aria-invalid={Boolean(errors.company_description)}
               aria-describedby={[
@@ -95,6 +87,10 @@ export function CompanyStep({ form }: { form: UseFormReturn<Values> }) {
               <span className="shrink-0 tabular-nums">
                 {t("fields.descriptionCount", {
                   count: description.length,
+                  limit:
+                    description.length < DESCRIPTION.min
+                      ? DESCRIPTION.min
+                      : DESCRIPTION.max,
                 })}
               </span>
             </FieldDescription>

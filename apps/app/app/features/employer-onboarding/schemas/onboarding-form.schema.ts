@@ -1,12 +1,11 @@
 import { z } from "zod"
 
-import { joinAddress as join } from "@/lib/address"
+import { addressShape } from "@/lib/address"
 import {
   formatUdyam,
   isLinkedIn,
   isLinkedInAdmin,
   KYC_DOCUMENT_TYPES,
-  PIN_CODE,
   UDYAM,
   type KycDocumentType,
 } from "@/lib/company-ids"
@@ -14,6 +13,8 @@ import type { FileRules } from "@/lib/file-rules"
 import { checkFile } from "@/lib/file-rules"
 
 const MAX = 5 * 1024 * 1024
+
+export const DESCRIPTION = { min: 500, max: 1000 }
 
 export const LOGO_RULES: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
@@ -143,8 +144,8 @@ export const makeSchema = (m: Messages) => {
         .refine((value) => !isLinkedInAdmin(value), m.linkedinAdmin)
     ),
     company_description: filled(m.descriptionRequired)
-      .min(500, m.description)
-      .max(1000, m.descriptionMax),
+      .min(DESCRIPTION.min, m.description)
+      .max(DESCRIPTION.max, m.descriptionMax),
     // the form starts with "" until a document is chosen
     kyc_document_type: z
       .enum(["", ...KYC_DOCUMENT_TYPES], m.documentRequired)
@@ -152,10 +153,7 @@ export const makeSchema = (m: Messages) => {
     gst_certificate: proofFile,
     registration_certificate: proofFile,
     udyam_number: z.string(),
-    address_line: filled(m.addressRequired).min(5, m.address),
-    address_city: filled(m.cityRequired).min(2, m.city),
-    address_state: filled(m.stateRequired).min(2, m.state),
-    address_pin: filled(m.pinRequired).regex(PIN_CODE, m.pin),
+    ...addressShape(m),
     // abort: false, or a missing logo would skip the proof checks below
     company_logo: z
       .custom<File>(isFile, { message: m.logoRequired, abort: false })
@@ -213,11 +211,3 @@ export const makeSchema = (m: Messages) => {
 
 export type Values = z.infer<ReturnType<typeof makeSchema>["schema"]>
 export type Draft = Pick<Values, TextField>
-
-export const joinAddress = (values: Partial<Values>) =>
-  join({
-    line: values.address_line,
-    city: values.address_city,
-    state: values.address_state,
-    pin: values.address_pin,
-  })

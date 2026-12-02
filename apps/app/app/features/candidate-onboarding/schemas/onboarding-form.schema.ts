@@ -1,7 +1,6 @@
 import { z } from "zod"
 
-import { joinAddress as join } from "@/lib/address"
-import { PIN_CODE } from "@/lib/company-ids"
+import { addressShape } from "@/lib/address"
 import {
   addMonths,
   parseIsoDate,
@@ -128,8 +127,11 @@ export const MESSAGES = [
   "adult",
   "aadhaarRequired",
   "aadhaar",
+  "addressRequired",
   "address",
+  "cityRequired",
   "city",
+  "stateRequired",
   "state",
   "pinRequired",
   "pin",
@@ -212,14 +214,7 @@ export const makeSchema = (m: Messages) => {
       .trim()
       .min(1, { message: m.aadhaarRequired, abort: true })
       .refine(isAadhaar, m.aadhaar),
-    address_line: z.string().trim().min(5, m.address),
-    address_city: z.string().trim().min(2, m.city),
-    address_state: z.string().trim().min(2, m.state),
-    address_pin: z
-      .string()
-      .trim()
-      .min(1, { message: m.pinRequired, abort: true })
-      .regex(PIN_CODE, m.pin),
+    ...addressShape(m),
     profile_photo: file(PHOTO, m.photo),
     present_or_last_working_company: z.string().trim().min(2, m.company),
     last_day_of_working: z
@@ -271,11 +266,3 @@ export const makeSchema = (m: Messages) => {
 
 export type Values = z.infer<ReturnType<typeof makeSchema>["schema"]>
 export type TextField = Exclude<keyof Values, (typeof FILE_FIELDS)[number]>
-
-export const joinAddress = (values: Partial<Values>) =>
-  join({
-    line: values.address_line,
-    city: values.address_city,
-    state: values.address_state,
-    pin: values.address_pin,
-  })

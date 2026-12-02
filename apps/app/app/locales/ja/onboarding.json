@@ -16,7 +16,7 @@
     "linkedin": "会社の LinkedIn ページ",
     "description": "どんな事業をしていますか？",
     "descriptionHint": "500文字以上。",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "登記上の住所",
     "addressLine": "番地",
     "city": "市区町村",

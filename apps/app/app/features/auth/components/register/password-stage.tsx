@@ -41,7 +41,8 @@ export function PasswordStage({
           terms: z.boolean().refine(Boolean, t("validation.terms")),
         })
         .refine(...passwordsMatch(t)),
-    { password: "", confirm: "", terms: false }
+    { password: "", confirm: "", terms: false },
+    { recheck: { password: ["confirm"] } }
   )
   const { errors } = form.formState
 

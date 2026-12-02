@@ -16,7 +16,7 @@
     "linkedin": "കമ്പനിയുടെ LinkedIn പേജ്",
     "description": "നിങ്ങളുടെ കമ്പനി എന്താണ് ചെയ്യുന്നത്?",
     "descriptionHint": "കുറഞ്ഞത് 500 അക്ഷരങ്ങൾ.",
-    "descriptionCount": "{{count}} / 1000",
+    "descriptionCount": "{{count}} / {{limit}}",
     "address": "രജിസ്റ്റർ ചെയ്ത വിലാസം",
     "addressLine": "തെരുവ് വിലാസം",
     "city": "നഗരം",

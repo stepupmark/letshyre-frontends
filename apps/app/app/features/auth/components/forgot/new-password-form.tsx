@@ -21,7 +21,8 @@ export function NewPasswordForm({
 }) {
   const { form, t } = useAuthForm(
     (t) => z.object(newPasswordShape(t)).refine(...passwordsMatch(t)),
-    { password: "", confirm: "" }
+    { password: "", confirm: "" },
+    { recheck: { password: ["confirm"] } }
   )
 
   const save = usePasswordSubmit({

@@ -98,16 +98,18 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByLabel("State", { exact: true }).fill("Kerala")
   await page.getByLabel("PIN code").fill("682031")
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page.getByText("Enter a valid date.")).toBeVisible()
-  await expect(page.getByText("Enter a valid Aadhaar number.")).toBeVisible()
+  await expect(page.getByText("Enter a valid date")).toBeVisible()
+  await expect(page.getByText("Enter a valid Aadhaar number")).toBeVisible()
   await dob.getByLabel("Day").fill("12")
   await expect(dob.getByLabel("Month")).toHaveValue("02")
+  // a fixed error goes as soon as the value is right, without leaving the field
+  await expect(page.getByText("Enter a valid date")).toBeHidden()
   await page.getByLabel("Aadhaar number").fill("234567890124")
   await expect(page.getByLabel("Aadhaar number")).toHaveValue("2345 6789 0124")
   await page.getByRole("button", { name: "Continue" }).click()
 
   await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page.getByText("Add a photo to continue.")).toBeVisible()
+  await expect(page.getByText("Add your photo")).toBeVisible()
   await page
     .getByLabel("Upload a photo")
     .setInputFiles({ name: "me.png", mimeType: "image/png", buffer: PNG })
@@ -135,15 +137,21 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByLabel("Where you'd like to work").press("Enter")
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(
-    page.getByText("Expected pay can't be lower than your current pay.")
+    page.getByText("Expected pay can't be lower than your current pay")
   ).toBeVisible()
-  await page.getByLabel("Expected pay (LPA)").fill("16")
-  await page.getByLabel("Desired pay (LPA)").fill("14")
-  await page.getByRole("button", { name: "Continue" }).click()
+  // fixing the other side of a comparison clears it too
+  await page.getByLabel("Current pay (LPA)").fill("9")
   await expect(
-    page.getByText("Desired pay must be higher than your expected pay.")
-  ).toBeVisible()
-  await page.getByLabel("Desired pay (LPA)").fill("18")
+    page.getByText("Expected pay can't be lower than your current pay")
+  ).toBeHidden()
+  await page.getByLabel("Desired pay (LPA)").fill("10")
+  await page.getByRole("button", { name: "Continue" }).click()
+  const desiredLow = page.getByText(
+    "Desired pay must be higher than your expected pay"
+  )
+  await expect(desiredLow).toBeVisible()
+  await page.getByLabel("Expected pay (LPA)").fill("9.5")
+  await expect(desiredLow).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
   await page.getByLabel("Notice period proof", { exact: true }).click()
