@@ -8,53 +8,9 @@ import { duration, ease } from "@/lib/motion"
 
 import { stepsOf, type Stage, type StepState } from "../lib/applications"
 
-export function ApplicationStepper({
-  stage,
-  vertical = false,
-  notes,
-}: {
-  stage: Stage
-  vertical?: boolean
-  notes?: Partial<Record<Stage, ReactNode>>
-}) {
+export function ApplicationStepper({ stage }: { stage: Stage }) {
   const { t } = useTranslation("candidateJobs")
   const steps = stepsOf(stage)
-
-  if (vertical)
-    return (
-      <ol aria-label={t("timeline.label")} className="flex flex-col">
-        {steps.map((step, i) => (
-          <li
-            key={step.stage}
-            aria-current={step.state === "now" ? "step" : undefined}
-            className="relative flex gap-3 pb-5 last:pb-0"
-          >
-            {i < steps.length - 1 && (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute inset-s-2 top-5 bottom-0 w-px -translate-x-1/2 rtl:translate-x-1/2",
-                  steps[i + 1]?.state === "todo"
-                    ? "bg-border"
-                    : "bg-foreground/30"
-                )}
-              />
-            )}
-            <Dot state={step.state} />
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <StepLabel state={step.state}>
-                {t(`status.${step.stage}`)}
-              </StepLabel>
-              {notes?.[step.stage] && (
-                <span className="text-sm text-pretty text-muted-foreground">
-                  {notes[step.stage]}
-                </span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    )
 
   return (
     <ol

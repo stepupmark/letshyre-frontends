@@ -88,8 +88,9 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   expect(applied).toEqual({ job: JOB_ID })
   const application = page.getByRole("region", { name: "Your application" })
   await expect(
-    application.getByRole("list", { name: "Application progress" })
+    application.getByRole("status").filter({ hasText: "Applied" })
   ).toBeVisible()
+  await expect(application.getByText("Shortlisted")).toHaveCount(0)
 
   await page.getByRole("link", { name: "Back to results" }).click()
   await expect(page).toHaveURL(
@@ -157,7 +158,10 @@ test("without a finished interview, Apply turns into the way to take one", async
   // the scorecard can lag behind the interview, so applying is never blocked outright
   await page.getByRole("button", { name: "Already taken it? Apply" }).click()
   await expect(
-    page.getByRole("list", { name: "Application progress" })
+    page
+      .getByRole("region", { name: "Your application" })
+      .getByRole("status")
+      .filter({ hasText: "Applied" })
   ).toBeVisible()
   expect(attempts).toBe(2)
   await axe(page)

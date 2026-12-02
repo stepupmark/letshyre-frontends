@@ -1,7 +1,7 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
-import { CalendarX2 } from "lucide-react"
+import { CalendarX2, CircleCheck } from "lucide-react"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useId } from "react"
@@ -13,11 +13,8 @@ import { duration, ease } from "@/lib/motion"
 
 import { appliedOn } from "../../lib/applications"
 import { isClosed } from "../../lib/job-facts"
-import { stageOf } from "../../lib/job-page"
 import { useApply } from "../../mutations/use-apply"
 import { type JobDetail } from "../../schemas/candidate-jobs.schema"
-import { NextStep } from "../application-card"
-import { ApplicationStepper } from "../application-stepper"
 import { InterviewFirst } from "../interview-first"
 
 const enter = {
@@ -96,23 +93,28 @@ export function ApplyPanel({
 function Applied({ job }: { job: JobDetail }) {
   const { t } = useTranslation("candidateJobs")
   const locale = useLocale()
-  const stage = stageOf(job.status)
   const applied = appliedOn(job, locale)
 
   return (
-    <div role="status" className="flex flex-col gap-4 text-sm">
-      <p className="font-medium">{t("job.application")}</p>
-      <ApplicationStepper
-        stage={stage}
-        vertical
-        notes={
-          applied
-            ? { Applied: t("applications.appliedOn", { date: applied }) }
-            : undefined
-        }
-      />
-      <div className="border-t pt-3">
-        <NextStep stage={stage} />
+    <div role="status" className="flex flex-col gap-3">
+      <div className="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-success-muted text-success"
+        >
+          <CircleCheck className="size-4" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-medium">{t("status.Applied")}</p>
+          {applied && job.applied_at && (
+            <time
+              dateTime={job.applied_at}
+              className="text-sm text-muted-foreground tabular-nums"
+            >
+              {applied}
+            </time>
+          )}
+        </div>
       </div>
       <AppLink
         to={href("/employee/applications")}

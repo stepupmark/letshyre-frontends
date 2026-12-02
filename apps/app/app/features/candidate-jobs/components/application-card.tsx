@@ -12,7 +12,7 @@ import { type Job } from "../schemas/candidate-jobs.schema"
 import { ApplicationStepper } from "./application-stepper"
 import { ApplicationStatus, CompanyLogo, Highlight, JobLink } from "./job-parts"
 
-export function NextStep({ stage }: { stage: Stage }) {
+function NextStep({ stage }: { stage: Stage }) {
   const { t } = useTranslation("candidateJobs")
   const link =
     stage === "Applied"

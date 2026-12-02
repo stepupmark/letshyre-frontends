@@ -1,6 +1,4 @@
 import type { JobDetail } from "../schemas/candidate-jobs.schema"
-import type { Stage } from "./applications"
-import { statusOf } from "./job-facts"
 
 const BULLET = /^(?:[-*•·▪◦]|\d+[.)])\s+/
 
@@ -10,13 +8,6 @@ export const linesOf = (description: string | null | undefined) =>
     .split(/\r?\n/)
     .map((line) => line.trim().replace(BULLET, "").trim())
     .filter(Boolean)
-
-export const stageOf = (status: string | null | undefined): Stage => {
-  const known = statusOf(status)
-  if (known === "Hired") return "Selected"
-  if (known === "Reserved") return "Shortlisted"
-  return known ?? "Applied"
-}
 
 export const regionOf = (job: JobDetail) => {
   const address = (job.location ?? "").toLowerCase()
