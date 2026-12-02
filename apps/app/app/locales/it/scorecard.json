@@ -23,7 +23,7 @@
     "basedOn_other": "Basata su {{count}} domande con risposta",
     "howScored": "Come viene valutato?",
     "howScoredBody": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. Usa il punteggio come punto di partenza per la tua decisione, non come sostituto.",
-    "howScoredYours": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. I datori di lavoro vedono gli stessi punteggi, quindi le aree da migliorare sono un buon punto di partenza."
+    "howScoredYours": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. I datori di lavoro che sbloccano il tuo profilo vedono gli stessi punteggi, quindi le aree da migliorare sono un buon punto di partenza."
   },
   "ring": {
     "label": "Punteggio complessivo {{score}} su 100, {{band}}"

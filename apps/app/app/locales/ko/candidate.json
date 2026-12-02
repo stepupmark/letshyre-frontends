@@ -133,7 +133,7 @@
   },
   "own": {
     "title": "내 프로필",
-    "fromResume": "이력서에서 가져왔어요. AI가 나를 공고와 매칭하면 고용주에게 보여요.",
+    "fromResume": "이력서에서 가져왔어요. 고용주가 내 프로필을 열람하면 보여요.",
     "completion": "프로필 완성도",
     "interviewsUsed": "{{max}}회 중 {{used}}회 사용",
     "interviewsLeft_other": "({{count}}회 남음)",

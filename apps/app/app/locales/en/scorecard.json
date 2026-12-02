@@ -21,7 +21,7 @@
     "basedOn_other": "Based on {{count}} answered questions",
     "howScored": "How is this scored?",
     "howScoredBody": "The AI interviewer scores each answer against the role, then checks it for clarity, relevance and depth. Use the score as a starting point for your decision, not a replacement for it.",
-    "howScoredYours": "The AI interviewer scores each answer against the role, then checks it for clarity, relevance and depth. Employers see the same scores, so the areas to improve are a good place to start."
+    "howScoredYours": "The AI interviewer scores each answer against the role, then checks it for clarity, relevance and depth. Employers who unlock your profile see the same scores, so the areas to improve are a good place to start."
   },
   "ring": {
     "label": "Overall score {{score}} out of 100, {{band}}"

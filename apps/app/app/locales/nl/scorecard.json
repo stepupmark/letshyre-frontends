@@ -21,7 +21,7 @@
     "basedOn_other": "Gebaseerd op {{count}} beantwoorde vragen",
     "howScored": "Hoe wordt dit gescoord?",
     "howScoredBody": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Gebruik de score als startpunt voor uw beslissing, niet als vervanging ervan.",
-    "howScoredYours": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Werkgevers zien dezelfde scores, dus de verbeterpunten zijn een goed startpunt."
+    "howScoredYours": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Werkgevers die uw profiel ontgrendelen zien dezelfde scores, dus de verbeterpunten zijn een goed startpunt."
   },
   "ring": {
     "label": "Totaalscore {{score}} van 100, {{band}}"

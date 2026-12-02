@@ -137,7 +137,7 @@
   },
   "own": {
     "title": "Ihr Profil",
-    "fromResume": "Aus Ihrem Lebenslauf. Arbeitgeber sehen dies, wenn unsere KI Sie zu einer Stelle matcht.",
+    "fromResume": "Aus Ihrem Lebenslauf. Arbeitgeber sehen dies, sobald sie Ihr Profil freischalten.",
     "completion": "Profil vollständig",
     "interviewsUsed": "{{used}} von {{max}} genutzt",
     "interviewsLeft_one": "(noch {{count}})",

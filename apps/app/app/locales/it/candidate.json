@@ -141,7 +141,7 @@
   },
   "own": {
     "title": "Il tuo profilo",
-    "fromResume": "Dal tuo curriculum. I datori di lavoro lo vedono quando la nostra IA ti abbina a un'offerta.",
+    "fromResume": "Dal tuo curriculum. I datori di lavoro lo vedono dopo aver sbloccato il tuo profilo.",
     "completion": "Profilo completato",
     "interviewsUsed": "{{used}} di {{max}} usati",
     "interviewsLeft_one": "(ne resta {{count}})",

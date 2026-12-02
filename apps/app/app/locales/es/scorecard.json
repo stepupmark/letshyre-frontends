@@ -23,7 +23,7 @@
     "basedOn_other": "Basado en {{count}} preguntas respondidas",
     "howScored": "¿Cómo se puntúa?",
     "howScoredBody": "El entrevistador de IA puntúa cada respuesta según el puesto y luego comprueba su claridad, relevancia y profundidad. Use la puntuación como punto de partida para su decisión, no como sustituto.",
-    "howScoredYours": "El entrevistador de IA puntúa cada respuesta según el puesto y luego comprueba su claridad, relevancia y profundidad. Los empleadores ven las mismas puntuaciones, así que las áreas de mejora son un buen punto de partida."
+    "howScoredYours": "El entrevistador de IA puntúa cada respuesta según el puesto y luego comprueba su claridad, relevancia y profundidad. Los empleadores que desbloquean su perfil ven las mismas puntuaciones, así que las áreas de mejora son un buen punto de partida."
   },
   "ring": {
     "label": "Puntuación general {{score}} de 100, {{band}}"

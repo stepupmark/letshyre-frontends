@@ -137,7 +137,7 @@
   },
   "own": {
     "title": "Your profile",
-    "fromResume": "From your resume. Employers see this when our AI matches you to a job.",
+    "fromResume": "From your resume. Employers see this once they unlock your profile.",
     "completion": "Profile complete",
     "interviewsUsed": "{{used}} of {{max}} used",
     "interviewsLeft_one": "({{count}} left)",

@@ -141,7 +141,7 @@
   },
   "own": {
     "title": "Votre profil",
-    "fromResume": "Issu de votre CV. Les employeurs le voient quand notre IA vous associe à une offre.",
+    "fromResume": "Issu de votre CV. Les employeurs le voient une fois votre profil débloqué.",
     "completion": "Profil complété",
     "interviewsUsed": "{{used}} sur {{max}} utilisés",
     "interviewsLeft_one": "({{count}} restant)",

@@ -133,7 +133,7 @@
   },
   "own": {
     "title": "あなたのプロフィール",
-    "fromResume": "履歴書からの情報です。AI が求人とマッチさせると、雇用主に表示されます。",
+    "fromResume": "履歴書からの情報です。雇用主があなたのプロフィールを解除すると表示されます。",
     "completion": "プロフィールの完成度",
     "interviewsUsed": "{{max}} 回中 {{used}} 回使用",
     "interviewsLeft_other": "（残り {{count}} 回）",

@@ -21,7 +21,7 @@
     "basedOn_other": "Basiert auf {{count}} beantworteten Fragen",
     "howScored": "Wie wird bewertet?",
     "howScoredBody": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Nutzen Sie die Bewertung als Ausgangspunkt für Ihre Entscheidung, nicht als Ersatz dafür.",
-    "howScoredYours": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Arbeitgeber sehen dieselben Bewertungen, die Verbesserungsbereiche sind also ein guter Startpunkt."
+    "howScoredYours": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Arbeitgeber, die Ihr Profil freischalten, sehen dieselben Bewertungen, die Verbesserungsbereiche sind also ein guter Startpunkt."
   },
   "ring": {
     "label": "Gesamtergebnis {{score}} von 100, {{band}}"

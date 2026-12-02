@@ -141,7 +141,7 @@
   },
   "own": {
     "title": "Seu perfil",
-    "fromResume": "Do seu currículo. Os empregadores veem isto quando nossa IA liga você a uma vaga.",
+    "fromResume": "Do seu currículo. Os empregadores veem isto quando desbloqueiam seu perfil.",
     "completion": "Perfil completo",
     "interviewsUsed": "{{used}} de {{max}} usadas",
     "interviewsLeft_one": "(resta {{count}})",

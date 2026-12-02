@@ -133,7 +133,7 @@
   },
   "own": {
     "title": "Profil Anda",
-    "fromResume": "Dari CV Anda. Pemberi kerja melihat ini saat AI kami mencocokkan Anda dengan lowongan.",
+    "fromResume": "Dari CV Anda. Pemberi kerja melihat ini setelah membuka profil Anda.",
     "completion": "Kelengkapan profil",
     "interviewsUsed": "{{used}} dari {{max}} terpakai",
     "interviewsLeft_other": "(sisa {{count}})",

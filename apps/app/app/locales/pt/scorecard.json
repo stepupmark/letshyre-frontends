@@ -23,7 +23,7 @@
     "basedOn_other": "Com base em {{count}} perguntas respondidas",
     "howScored": "Como é a pontuação?",
     "howScoredBody": "O entrevistador de IA pontua cada resposta em relação à vaga e depois confere clareza, relevância e profundidade. Use a nota como ponto de partida para sua decisão, não como substituta.",
-    "howScoredYours": "O entrevistador de IA pontua cada resposta em relação à vaga e depois confere clareza, relevância e profundidade. Os empregadores veem as mesmas notas, então os pontos a melhorar são um bom começo."
+    "howScoredYours": "O entrevistador de IA pontua cada resposta em relação à vaga e depois confere clareza, relevância e profundidade. Os empregadores que desbloqueiam seu perfil veem as mesmas notas, então os pontos a melhorar são um bom começo."
   },
   "ring": {
     "label": "Pontuação geral {{score}} de 100, {{band}}"

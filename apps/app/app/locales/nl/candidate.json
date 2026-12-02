@@ -137,7 +137,7 @@
   },
   "own": {
     "title": "Uw profiel",
-    "fromResume": "Uit uw cv. Werkgevers zien dit wanneer onze AI u aan een vacature koppelt.",
+    "fromResume": "Uit uw cv. Werkgevers zien dit zodra ze uw profiel ontgrendelen.",
     "completion": "Profiel compleet",
     "interviewsUsed": "{{used}} van {{max}} gebruikt",
     "interviewsLeft_one": "(nog {{count}})",
