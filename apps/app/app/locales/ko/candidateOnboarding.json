@@ -102,7 +102,6 @@
     "reasonPlaceholder": "이 직무와 관련된 경험을 한두 줄로.",
     "clarify": "범위가 넓어요. 가장 가까운 것은 무엇인가요?",
     "roleSkills": "{{role}} 인터뷰에서 다루는 내용:",
-    "onResume": "{{total}}개 중 {{count}}개가 이력서에 있음",
     "skills": "역량",
     "experience": "경력",
     "noExperience": "이력서에서 경력을 찾지 못했습니다.",

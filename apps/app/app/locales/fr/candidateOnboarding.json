@@ -102,7 +102,6 @@
     "reasonPlaceholder": "Une ligne ou deux sur votre expérience dans ce domaine.",
     "clarify": "C'est assez large. Lequel de ces postes s'en rapproche le plus ?",
     "roleSkills": "Votre entretien pour {{role}} couvre :",
-    "onResume": "{{count}} sur {{total}} dans votre CV",
     "skills": "Compétences",
     "experience": "Expérience",
     "noExperience": "Aucune expérience trouvée dans votre CV.",

@@ -102,7 +102,6 @@
     "reasonPlaceholder": "A line or two about your experience with it.",
     "clarify": "That's broad. Which of these is closest?",
     "roleSkills": "Your interview for {{role}} covers:",
-    "onResume": "{{count}} of {{total}} on your resume",
     "skills": "Skills",
     "experience": "Experience",
     "noExperience": "None found on your resume.",

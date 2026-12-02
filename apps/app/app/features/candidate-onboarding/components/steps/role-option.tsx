@@ -1,62 +1,26 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
-import { Check, Plus, Sparkles } from "lucide-react"
+import { Plus, Sparkles } from "lucide-react"
 
-/** What the AI interview asks about, marking topics their resume already backs. */
-export function Topics({
-  role,
-  topics,
-  onResume,
-}: {
-  role: string
-  topics: string[]
-  onResume: (topic: string) => boolean
-}) {
+/** What the AI interview for the chosen role asks about. */
+export function Topics({ role, topics }: { role: string; topics: string[] }) {
   const { t } = useTranslation("candidateOnboarding")
-  const matched = topics.filter(onResume).length
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border bg-[radial-gradient(circle_at_100%_0%,var(--brand-muted),transparent_60%)] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-medium text-pretty">
-          {t("resume.roleSkills", { role })}
-        </p>
-        {matched > 0 && (
-          <p className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-12 overflow-hidden rounded-full bg-muted"
-            >
-              <span
-                className="grow-x block h-full rounded-full bg-success"
-                style={{ width: `${(matched / topics.length) * 100}%` }}
-              />
-            </span>
-            {t("resume.onResume", { count: matched, total: topics.length })}
-          </p>
-        )}
-      </div>
+      <p className="text-sm font-medium text-pretty">
+        {t("resume.roleSkills", { role })}
+      </p>
       <ul className="flex flex-wrap gap-1.5">
-        {topics.map((topic, i) => {
-          const backed = onResume(topic)
-          return (
-            <li
-              key={topic}
-              style={{ animationDelay: `${i * 50}ms` }}
-              className={cn(
-                "flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium motion-safe:animate-in motion-safe:fill-mode-both motion-safe:zoom-in-95 motion-safe:fade-in",
-                backed
-                  ? "border-success/30 bg-success/10 text-success"
-                  : "bg-card"
-              )}
-            >
-              {backed && (
-                <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-              )}
-              {topic}
-            </li>
-          )
-        })}
+        {topics.map((topic, i) => (
+          <li
+            key={topic}
+            style={{ animationDelay: `${i * 50}ms` }}
+            className="rounded-full border bg-card px-2.5 py-1 text-xs font-medium motion-safe:animate-in motion-safe:fill-mode-both motion-safe:zoom-in-95 motion-safe:fade-in"
+          >
+            {topic}
+          </li>
+        ))}
       </ul>
     </div>
   )

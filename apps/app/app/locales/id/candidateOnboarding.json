@@ -102,7 +102,6 @@
     "reasonPlaceholder": "Satu atau dua kalimat tentang pengalaman Anda di bidang ini.",
     "clarify": "Itu terlalu luas. Mana yang paling mendekati?",
     "roleSkills": "Wawancara Anda untuk {{role}} mencakup:",
-    "onResume": "{{count}} dari {{total}} ada di CV Anda",
     "skills": "Keterampilan",
     "experience": "Pengalaman",
     "noExperience": "Tidak ada pengalaman yang ditemukan di resume Anda.",

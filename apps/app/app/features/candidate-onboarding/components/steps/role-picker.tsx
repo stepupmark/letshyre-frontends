@@ -8,7 +8,6 @@ import { useQuery } from "@tanstack/react-query"
 import { useEffect, useId, useState, type KeyboardEvent } from "react"
 
 import type { ResumeState } from "../../lib/resume-state"
-import { topicMatcher } from "../../lib/topic-match"
 import { skillsQuery } from "../../queries/candidate-onboarding.queries"
 import { RoleOption, Topics } from "./role-option"
 
@@ -51,7 +50,6 @@ export function RolePicker({
     })
   }
 
-  const onResume = topicMatcher(value.review?.skills ?? [])
   const checkedAt = value.custom
     ? value.roles.length
     : value.roles.indexOf(value.role)
@@ -184,12 +182,7 @@ export function RolePicker({
             </div>
           </div>
         ) : skills.data?.kind === "skills" && skills.data.skills.length > 0 ? (
-          <Topics
-            key={asked}
-            role={asked}
-            topics={skills.data.skills}
-            onResume={onResume}
-          />
+          <Topics key={asked} role={asked} topics={skills.data.skills} />
         ) : null)}
       <FieldError role="status" id={errorId}>
         {error}

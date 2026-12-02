@@ -102,7 +102,6 @@
     "reasonPlaceholder": "その仕事での経験を1〜2行で。",
     "clarify": "範囲が広すぎます。いちばん近いものはどれですか？",
     "roleSkills": "{{role}} の面接で扱う内容：",
-    "onResume": "{{total}}件中{{count}}件が履歴書にあります",
     "skills": "スキル",
     "experience": "職歴",
     "noExperience": "履歴書に職歴が見つかりませんでした。",
