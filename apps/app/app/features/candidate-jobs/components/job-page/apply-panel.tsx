@@ -96,32 +96,26 @@ function Applied({ job }: { job: JobDetail }) {
   const applied = appliedOn(job, locale)
 
   return (
-    <div role="status" className="flex flex-col gap-3">
-      <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-success-muted text-success"
-        >
-          <CircleCheck className="size-4" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-sm font-medium">{t("status.Applied")}</p>
-          {applied && job.applied_at && (
-            <time
-              dateTime={job.applied_at}
-              className="text-sm text-muted-foreground tabular-nums"
-            >
-              {applied}
-            </time>
-          )}
-        </div>
-      </div>
-      <AppLink
-        to={href("/employee/applications")}
-        className={buttonLink({ variant: "outline", className: "w-full" })}
+    <div role="status" className="flex items-center gap-3">
+      <span
+        aria-hidden="true"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-success-muted text-success"
       >
-        {t("apply.track")}
-      </AppLink>
+        <CircleCheck className="size-4" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-pretty">
+          {t("job.alreadyApplied")}
+        </p>
+        {applied && job.applied_at && (
+          <time
+            dateTime={job.applied_at}
+            className="text-sm text-muted-foreground tabular-nums"
+          >
+            {t("applications.appliedOn", { date: applied })}
+          </time>
+        )}
+      </div>
     </div>
   )
 }

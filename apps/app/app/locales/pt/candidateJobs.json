@@ -170,6 +170,7 @@
     "application": "Sua candidatura",
     "closed": "Candidaturas encerradas",
     "closedBody": "O prazo para esta vaga já passou.",
+    "alreadyApplied": "Você já se candidatou a esta vaga",
     "where": "Onde você vai trabalhar",
     "notFoundTitle": "Esta vaga não está disponível",
     "notFoundBody": "A empresa pode tê-la preenchido ou removido.",

@@ -156,6 +156,7 @@
     "application": "내 지원",
     "closed": "지원 마감",
     "closedBody": "이 채용의 지원 기한이 지났습니다.",
+    "alreadyApplied": "이 채용에 지원했습니다",
     "where": "근무지",
     "notFoundTitle": "이 채용 공고를 볼 수 없습니다",
     "notFoundBody": "채용이 완료되었거나 공고가 삭제되었을 수 있습니다.",

@@ -163,6 +163,7 @@
     "application": "Uw sollicitatie",
     "closed": "Sollicitaties gesloten",
     "closedBody": "De deadline voor deze functie is verstreken.",
+    "alreadyApplied": "Je hebt op deze vacature gesolliciteerd",
     "where": "Waar u gaat werken",
     "notFoundTitle": "Deze vacature is niet beschikbaar",
     "notFoundBody": "De werkgever heeft hem misschien ingevuld of verwijderd.",

@@ -170,6 +170,7 @@
     "application": "Tu postulación",
     "closed": "Postulaciones cerradas",
     "closedBody": "La fecha límite para este puesto ya pasó.",
+    "alreadyApplied": "Ya te postulaste a este empleo",
     "where": "Dónde trabajarás",
     "notFoundTitle": "Este empleo ya no está disponible",
     "notFoundBody": "Es posible que la empresa lo haya cubierto o retirado.",

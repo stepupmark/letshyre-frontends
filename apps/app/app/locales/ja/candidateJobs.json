@@ -156,6 +156,7 @@
     "application": "あなたの応募",
     "closed": "応募受付終了",
     "closedBody": "この求人の応募期限は過ぎています。",
+    "alreadyApplied": "この求人に応募済みです",
     "where": "勤務地",
     "notFoundTitle": "この求人は現在ご覧いただけません",
     "notFoundBody": "採用が決まったか、掲載が終了した可能性があります。",

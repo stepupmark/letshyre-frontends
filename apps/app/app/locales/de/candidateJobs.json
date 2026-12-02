@@ -163,6 +163,7 @@
     "application": "Ihre Bewerbung",
     "closed": "Bewerbung geschlossen",
     "closedBody": "Die Bewerbungsfrist für diese Stelle ist abgelaufen.",
+    "alreadyApplied": "Sie haben sich auf diese Stelle beworben",
     "where": "Arbeitsort",
     "notFoundTitle": "Diese Stelle ist nicht mehr verfügbar",
     "notFoundBody": "Der Arbeitgeber hat sie vielleicht besetzt oder entfernt.",

@@ -163,6 +163,7 @@
     "application": "Your application",
     "closed": "Applications closed",
     "closedBody": "The deadline for this role has passed.",
+    "alreadyApplied": "You've applied for this job",
     "where": "Where you'll work",
     "notFoundTitle": "This job isn't available",
     "notFoundBody": "The employer may have filled or removed it.",

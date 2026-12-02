@@ -156,6 +156,7 @@
     "application": "Lamaran Anda",
     "closed": "Lamaran ditutup",
     "closedBody": "Batas waktu untuk posisi ini sudah lewat.",
+    "alreadyApplied": "Anda sudah melamar pekerjaan ini",
     "where": "Lokasi kerja",
     "notFoundTitle": "Lowongan ini tidak tersedia",
     "notFoundBody": "Pemberi kerja mungkin sudah mengisinya atau menghapusnya.",
