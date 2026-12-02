@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (optioneel)",
     "proofType": "Soort bewijs van opzegtermijn",
+    "noProofType": "Geen",
     "proofTypes": {
       "Relieving Letter": "Ontslagbevestiging",
       "Offer Letter": "Aanbiedingsbrief"

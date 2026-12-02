@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (선택)",
     "proofType": "퇴직 통보 증빙 종류",
+    "noProofType": "없음",
     "proofTypes": {
       "Relieving Letter": "퇴직 확인서",
       "Offer Letter": "오퍼 레터"

@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (ঐচ্ছিক)",
     "proofType": "নোটিস পিরিয়ডের প্রমাণের ধরন",
+    "noProofType": "কোনোটিই না",
     "proofTypes": {
       "Relieving Letter": "রিলিভিং লেটার",
       "Offer Letter": "অফার লেটার"

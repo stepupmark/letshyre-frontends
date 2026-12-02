@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (ఐచ్ఛికం)",
     "proofType": "నోటీస్ పీరియడ్ రుజువు రకం",
+    "noProofType": "ఏదీ లేదు",
     "proofTypes": {
       "Relieving Letter": "రిలీవింగ్ లేఖ",
       "Offer Letter": "ఆఫర్ లేఖ"

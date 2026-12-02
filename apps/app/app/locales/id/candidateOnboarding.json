@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (opsional)",
     "proofType": "Jenis bukti masa pemberitahuan",
+    "noProofType": "Tidak ada",
     "proofTypes": {
       "Relieving Letter": "Surat pelepasan",
       "Offer Letter": "Surat tawaran"

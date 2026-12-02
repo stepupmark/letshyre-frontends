@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (விருப்பத்தேர்வு)",
     "proofType": "அறிவிப்புக் காலச் சான்றின் வகை",
+    "noProofType": "ஏதுமில்லை",
     "proofTypes": {
       "Relieving Letter": "விடுவிப்புக் கடிதம்",
       "Offer Letter": "வேலை வாய்ப்புக் கடிதம்"

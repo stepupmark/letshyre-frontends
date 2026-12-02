@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (اختیاری)",
     "proofType": "نوٹس پیریڈ کے ثبوت کی قسم",
+    "noProofType": "کوئی نہیں",
     "proofTypes": {
       "Relieving Letter": "ریلیونگ لیٹر",
       "Offer Letter": "آفر لیٹر"

@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (facoltativo)",
     "proofType": "Tipo di prova del preavviso",
+    "noProofType": "Nessuno",
     "proofTypes": {
       "Relieving Letter": "Lettera di fine rapporto",
       "Offer Letter": "Lettera di offerta"

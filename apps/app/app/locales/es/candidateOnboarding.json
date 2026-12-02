@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (opcional)",
     "proofType": "Tipo de justificante de preaviso",
+    "noProofType": "Ninguno",
     "proofTypes": {
       "Relieving Letter": "Carta de baja",
       "Offer Letter": "Carta de oferta"

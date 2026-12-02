@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (optional)",
     "proofType": "Art des Nachweises der Kündigungsfrist",
+    "noProofType": "Keiner",
     "proofTypes": {
       "Relieving Letter": "Aufhebungsschreiben",
       "Offer Letter": "Angebotsschreiben"

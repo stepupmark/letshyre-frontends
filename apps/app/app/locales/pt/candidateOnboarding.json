@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (opcional)",
     "proofType": "Tipo de comprovante de aviso prévio",
+    "noProofType": "Nenhum",
     "proofTypes": {
       "Relieving Letter": "Carta de desligamento",
       "Offer Letter": "Carta de proposta"

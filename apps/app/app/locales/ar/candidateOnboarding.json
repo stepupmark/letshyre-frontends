@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (اختياري)",
     "proofType": "نوع إثبات فترة الإشعار",
+    "noProofType": "لا شيء",
     "proofTypes": {
       "Relieving Letter": "خطاب إخلاء طرف",
       "Offer Letter": "خطاب عرض"

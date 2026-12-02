@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (необязательно)",
     "proofType": "Тип подтверждения срока уведомления",
+    "noProofType": "Нет",
     "proofTypes": {
       "Relieving Letter": "Письмо об увольнении",
       "Offer Letter": "Письмо-предложение"

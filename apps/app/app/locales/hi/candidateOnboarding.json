@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (वैकल्पिक)",
     "proofType": "नोटिस पीरियड के सबूत का प्रकार",
+    "noProofType": "कोई नहीं",
     "proofTypes": {
       "Relieving Letter": "रिलीविंग लेटर",
       "Offer Letter": "ऑफ़र लेटर"

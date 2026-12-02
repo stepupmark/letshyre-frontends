@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (ഐച്ഛികം)",
     "proofType": "നോട്ടീസ് കാലയളവിന്റെ തെളിവിന്റെ തരം",
+    "noProofType": "ഒന്നുമില്ല",
     "proofTypes": {
       "Relieving Letter": "റിലീവിംഗ് ലെറ്റർ",
       "Offer Letter": "ഓഫർ ലെറ്റർ"

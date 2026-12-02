@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (optional)",
     "proofType": "Type of notice period proof",
+    "noProofType": "None",
     "proofTypes": {
       "Relieving Letter": "Relieving letter",
       "Offer Letter": "Offer letter"

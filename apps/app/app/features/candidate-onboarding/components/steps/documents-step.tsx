@@ -43,6 +43,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
         form={form}
         name="notice_period_proof_type"
         label={t("work.optional", { label: t("work.proofType") })}
+        none={t("work.noProofType")}
         items={PROOF_TYPES.map((p) => ({
           value: p,
           label: t(`work.proofTypes.${p}`),

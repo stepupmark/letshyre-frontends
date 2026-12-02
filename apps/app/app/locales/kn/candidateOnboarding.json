@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (ಐಚ್ಛಿಕ)",
     "proofType": "ನೋಟಿಸ್ ಅವಧಿಯ ಪುರಾವೆಯ ಪ್ರಕಾರ",
+    "noProofType": "ಯಾವುದೂ ಇಲ್ಲ",
     "proofTypes": {
       "Relieving Letter": "ರಿಲೀವಿಂಗ್ ಪತ್ರ",
       "Offer Letter": "ಆಫರ್ ಪತ್ರ"

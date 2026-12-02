@@ -21,15 +21,19 @@ export function ChoiceField({
   name,
   label,
   items,
+  none,
 }: {
   form: UseFormReturn<Values>
   name: ChoiceName
   label: string
   items: { value: string; label: string }[]
+  /** for an optional choice: a first option that clears it */
+  none?: string
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const id = useId()
   const error = form.formState.errors[name]?.message
+  const options = none ? [{ value: null, label: none }, ...items] : items
 
   return (
     <Controller
@@ -39,7 +43,7 @@ export function ChoiceField({
         <Field data-invalid={Boolean(error)}>
           <FieldLabel htmlFor={id}>{label}</FieldLabel>
           <Select
-            items={items}
+            items={options}
             value={field.value || null}
             onValueChange={(value) => {
               field.onChange(value ?? "")
@@ -59,8 +63,8 @@ export function ChoiceField({
               <SelectValue placeholder={t("you.choose")} />
             </SelectTrigger>
             <SelectContent>
-              {items.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
+              {options.map((item) => (
+                <SelectItem key={item.label} value={item.value}>
                   {item.label}
                 </SelectItem>
               ))}

@@ -63,6 +63,7 @@
     },
     "optional": "{{label}} (facultatif)",
     "proofType": "Type de justificatif de préavis",
+    "noProofType": "Aucun",
     "proofTypes": {
       "Relieving Letter": "Lettre de fin de contrat",
       "Offer Letter": "Lettre d'offre"

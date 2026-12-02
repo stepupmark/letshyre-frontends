@@ -171,9 +171,16 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(desiredLow).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
-  await page
-    .getByRole("combobox", { name: "Type of notice period proof (optional)" })
-    .click()
+  const proofType = page.getByRole("combobox", {
+    name: "Type of notice period proof (optional)",
+  })
+  // a choice made by mistake can be taken back
+  await proofType.click()
+  await page.getByRole("option", { name: "Offer letter" }).click()
+  await proofType.click()
+  await page.getByRole("option", { name: "None" }).click()
+  await expect(proofType).toContainText("None")
+  await proofType.click()
   await page.getByRole("option", { name: "Relieving letter" }).click()
   const files = page.locator('input[type="file"]')
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))

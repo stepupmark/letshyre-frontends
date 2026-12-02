@@ -63,6 +63,7 @@
     },
     "optional": "{{label}}（任意）",
     "proofType": "退職予告期間の証明の種類",
+    "noProofType": "なし",
     "proofTypes": {
       "Relieving Letter": "退職証明書",
       "Offer Letter": "内定通知書"
