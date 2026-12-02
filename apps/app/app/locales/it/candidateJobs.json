@@ -157,16 +157,7 @@
     "takeInterview": "Come fare il colloquio",
     "alreadyTaken": "Già fatto? Candidati"
   },
-  "timeline": {
-    "label": "Avanzamento della candidatura",
-    "done": "(fatto)"
-  },
   "next": {
-    "label": "Prossimo passo:",
-    "Applied": "Il datore di lavoro sta valutando i candidati. Un colloquio con IA recente per questo ruolo ti fa salire nella sua lista.",
-    "Shortlisted": "Sei in rosa. Il datore di lavoro ti contatterà via email o telefono, quindi resta raggiungibile su entrambi.",
-    "Selected": "Il datore di lavoro ti ha scelto. Ti contatterà per la proposta.",
-    "Rejected": "Questa volta non è andata. Ci sono ruoli simili aperti.",
     "guide": "Come funziona il colloquio",
     "findJobs": "Trova lavoro"
   },

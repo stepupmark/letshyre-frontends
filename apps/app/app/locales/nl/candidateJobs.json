@@ -150,16 +150,7 @@
     "takeInterview": "Zo doe je het gesprek",
     "alreadyTaken": "Al gedaan? Solliciteren"
   },
-  "timeline": {
-    "label": "Voortgang van de sollicitatie",
-    "done": "(klaar)"
-  },
   "next": {
-    "label": "Volgende stap:",
-    "Applied": "De werkgever bekijkt de sollicitanten. Een recent AI-interview voor deze functie brengt u hoger in de lijst.",
-    "Shortlisted": "U staat op de shortlist. De werkgever neemt contact op per e-mail of telefoon, dus blijf op beide bereikbaar.",
-    "Selected": "De werkgever heeft u gekozen. Verwacht contact over het aanbod.",
-    "Rejected": "Deze keer niet gelukt. Er staan vergelijkbare functies open.",
     "guide": "Hoe het interview werkt",
     "findJobs": "Vacatures zoeken"
   },

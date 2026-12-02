@@ -150,16 +150,7 @@
     "takeInterview": "How to take the interview",
     "alreadyTaken": "Already taken it? Apply"
   },
-  "timeline": {
-    "label": "Application progress",
-    "done": "(done)"
-  },
   "next": {
-    "label": "Next:",
-    "Applied": "The employer is reviewing applicants. A recent AI interview for this role moves you up their list.",
-    "Shortlisted": "You're on the shortlist. The employer contacts you by email or phone, so keep both reachable.",
-    "Selected": "The employer chose you. Expect them to contact you about the offer.",
-    "Rejected": "This one didn't work out. Similar roles are open now.",
     "guide": "How the interview works",
     "findJobs": "Find jobs"
   },

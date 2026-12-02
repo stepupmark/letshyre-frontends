@@ -1,59 +1,14 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import { ChevronRight, CornerDownRight } from "lucide-react"
-import { href } from "react-router"
-
-import { AppLink } from "@/components/app-link"
+import { ChevronRight } from "lucide-react"
 
 import { useJobFacts } from "../hooks/use-job-facts"
-import { appliedOn, type Stage } from "../lib/applications"
+import { appliedOn } from "../lib/applications"
 import { companyOf } from "../lib/candidate-jobs"
 import { statusOf } from "../lib/job-facts"
 import { type Job } from "../schemas/candidate-jobs.schema"
-import { ApplicationStepper } from "./application-stepper"
 import { ApplicationStatus, CompanyLogo, Highlight, JobLink } from "./job-parts"
 
-function NextStep({ stage }: { stage: Stage }) {
-  const { t } = useTranslation("candidateJobs")
-  const link =
-    stage === "Applied"
-      ? { to: href("/employee/interview-guide"), label: t("next.guide") }
-      : stage === "Rejected"
-        ? { to: href("/employee/jobs"), label: t("next.findJobs") }
-        : null
-  return (
-    <p className="flex items-start gap-2 text-sm text-pretty">
-      <CornerDownRight
-        aria-hidden="true"
-        className="mt-0.5 size-4 shrink-0 text-muted-foreground rtl:-scale-x-100"
-      />
-      <span>
-        <span className="sr-only">{t("next.label")} </span>
-        <span className="text-muted-foreground">{t(`next.${stage}`)}</span>
-        {link && (
-          <>
-            {" "}
-            <AppLink
-              to={link.to}
-              className="relative z-10 font-medium underline-offset-4 hover:underline"
-            >
-              {link.label}
-            </AppLink>
-          </>
-        )}
-      </span>
-    </p>
-  )
-}
-
-export function ApplicationCard({
-  job,
-  stage,
-  query,
-}: {
-  job: Job
-  stage: Stage
-  query: string
-}) {
+export function ApplicationCard({ job, query }: { job: Job; query: string }) {
   const { t } = useTranslation("candidateJobs")
   const locale = useLocale()
   const facts = useJobFacts(job)
@@ -92,9 +47,6 @@ export function ApplicationCard({
           )}
         </div>
       </div>
-
-      <ApplicationStepper stage={stage} />
-      <NextStep stage={stage} />
 
       <div className="flex items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
         {applied && job.applied_at ? (

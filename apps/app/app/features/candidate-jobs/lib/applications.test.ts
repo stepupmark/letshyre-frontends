@@ -1,11 +1,6 @@
 import { describe, expect, test } from "vitest"
 
-import {
-  matchesApplication,
-  readView,
-  stepsOf,
-  writeView,
-} from "./applications"
+import { matchesApplication, readView, writeView } from "./applications"
 
 const read = (query: string) => readView(new URLSearchParams(query))
 
@@ -35,23 +30,6 @@ describe("readView", () => {
         new URLSearchParams()
       ).toString()
     ).toBe("status=selected&page=2&q=pay")
-  })
-})
-
-describe("stepsOf", () => {
-  test("marks the steps before the stage done and the rest to do", () => {
-    expect(stepsOf("Shortlisted").map((step) => step.state)).toEqual([
-      "done",
-      "now",
-      "todo",
-    ])
-  })
-
-  test("stops a rejection after Applied", () => {
-    expect(stepsOf("Rejected")).toEqual([
-      { stage: "Applied", state: "done" },
-      { stage: "Rejected", state: "stopped" },
-    ])
   })
 })
 

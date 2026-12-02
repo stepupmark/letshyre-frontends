@@ -143,16 +143,7 @@
     "takeInterview": "Cara mengikuti wawancara",
     "alreadyTaken": "Sudah ikut? Lamar"
   },
-  "timeline": {
-    "label": "Perkembangan lamaran",
-    "done": "(selesai)"
-  },
   "next": {
-    "label": "Berikutnya:",
-    "Applied": "Pemberi kerja sedang meninjau pelamar. Wawancara AI terbaru untuk posisi ini membuat Anda naik di daftarnya.",
-    "Shortlisted": "Anda masuk daftar pendek. Pemberi kerja akan menghubungi lewat email atau telepon, jadi pastikan keduanya bisa dihubungi.",
-    "Selected": "Pemberi kerja memilih Anda. Tunggu kabar dari mereka tentang tawaran.",
-    "Rejected": "Kali ini belum berhasil. Ada posisi serupa yang sedang dibuka.",
     "guide": "Cara wawancara berjalan",
     "findJobs": "Cari lowongan"
   },

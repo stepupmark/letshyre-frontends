@@ -157,16 +157,7 @@
     "takeInterview": "Comment passer l'entretien",
     "alreadyTaken": "Déjà passé ? Postuler"
   },
-  "timeline": {
-    "label": "Avancement de la candidature",
-    "done": "(fait)"
-  },
   "next": {
-    "label": "Ensuite :",
-    "Applied": "L'employeur examine les candidats. Un entretien IA récent pour ce poste vous fait remonter dans sa liste.",
-    "Shortlisted": "Vous êtes présélectionné. L'employeur vous contacte par e-mail ou par téléphone, restez joignable sur les deux.",
-    "Selected": "L'employeur vous a retenu. Il va vous contacter au sujet de l'offre.",
-    "Rejected": "Cela n'a pas abouti cette fois. Des postes similaires sont ouverts.",
     "guide": "Comment se passe l'entretien",
     "findJobs": "Trouver des offres"
   },

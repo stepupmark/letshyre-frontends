@@ -101,16 +101,11 @@ test("a candidate searches, saves the search, applies and follows the applicatio
 
   await expect(page).toHaveURL("/employee/applications")
   const card = page.getByRole("article").filter({ hasText: "UI Engineer" })
-  await expect(
-    card.getByRole("list", { name: "Application progress" })
-  ).toBeVisible()
   await expect(card.getByText("Kestrel Pay", { exact: true })).toBeVisible()
   await expect(card.getByText("Applied Oct 12, 2026")).toBeVisible()
+  await expect(card.getByText("Shortlisted")).toHaveCount(0)
   await expect(
     page.getByRole("navigation", { name: "Application stages" })
-  ).toBeVisible()
-  await expect(
-    card.getByRole("link", { name: "How the interview works" })
   ).toBeVisible()
   await axe(page)
 })

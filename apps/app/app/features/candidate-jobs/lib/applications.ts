@@ -37,24 +37,6 @@ export function writeView(view: ApplicationsView, params: URLSearchParams) {
   return next
 }
 
-export type StepState = "done" | "now" | "todo" | "stopped"
-
-const PIPELINE = ["Applied", "Shortlisted", "Selected"] as const
-
-/** Where a stage sits on Applied → Shortlisted → Selected; a rejection stops after Applied. */
-export function stepsOf(stage: Stage): { stage: Stage; state: StepState }[] {
-  if (stage === "Rejected")
-    return [
-      { stage: "Applied", state: "done" },
-      { stage: "Rejected", state: "stopped" },
-    ]
-  const at = PIPELINE.indexOf(stage)
-  return PIPELINE.map((item, i) => ({
-    stage: item,
-    state: i < at ? "done" : i === at ? "now" : "todo",
-  }))
-}
-
 export const matchesApplication = (job: Job, q: string) =>
   !q || matches([job.title, companyOf(job)].filter(Boolean).join(" "), q)
 

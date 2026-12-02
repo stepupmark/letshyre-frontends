@@ -157,16 +157,7 @@
     "takeInterview": "Como fazer a entrevista",
     "alreadyTaken": "Já fez? Candidatar-se"
   },
-  "timeline": {
-    "label": "Andamento da candidatura",
-    "done": "(feito)"
-  },
   "next": {
-    "label": "Próximo passo:",
-    "Applied": "O empregador está analisando os candidatos. Uma entrevista com IA recente para esta vaga faz você subir na lista.",
-    "Shortlisted": "Você foi pré-selecionado. O empregador vai entrar em contato por e-mail ou telefone, então fique disponível nos dois.",
-    "Selected": "O empregador escolheu você. Aguarde o contato sobre a proposta.",
-    "Rejected": "Desta vez não deu certo. Há vagas parecidas abertas.",
     "guide": "Como funciona a entrevista",
     "findJobs": "Encontrar vagas"
   },

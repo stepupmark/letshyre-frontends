@@ -5,19 +5,16 @@ import * as m from "motion/react-m"
 
 import { duration, ease, spring } from "@/lib/motion"
 
-import { type Stage } from "../lib/applications"
 import { type Job } from "../schemas/candidate-jobs.schema"
 import { ApplicationCard } from "./application-card"
 import { LoadingBar } from "./results-list"
 
 export function ApplicationList({
   jobs,
-  stage,
   query,
   stale,
 }: {
   jobs: Job[]
-  stage: Stage
   query: string
   stale: boolean
 }) {
@@ -49,7 +46,7 @@ export function ApplicationList({
               exit={{ opacity: 0, transition: { duration: duration.fast } }}
               transition={spring}
             >
-              <ApplicationCard job={job} stage={stage} query={query} />
+              <ApplicationCard job={job} query={query} />
             </m.li>
           ))}
         </AnimatePresence>

@@ -157,16 +157,7 @@
     "takeInterview": "Cómo hacer la entrevista",
     "alreadyTaken": "¿Ya la hiciste? Postúlate"
   },
-  "timeline": {
-    "label": "Progreso de la candidatura",
-    "done": "(hecho)"
-  },
   "next": {
-    "label": "Siguiente:",
-    "Applied": "El empleador está revisando candidatos. Una entrevista con IA reciente para este puesto le hace subir en su lista.",
-    "Shortlisted": "Está preseleccionado. El empleador le contactará por correo o teléfono, así que manténgase localizable en ambos.",
-    "Selected": "El empleador le ha elegido. Espere su contacto sobre la oferta.",
-    "Rejected": "Esta vez no salió. Hay puestos similares abiertos.",
     "guide": "Cómo funciona la entrevista",
     "findJobs": "Buscar empleo"
   },

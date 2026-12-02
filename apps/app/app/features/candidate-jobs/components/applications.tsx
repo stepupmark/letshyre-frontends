@@ -103,7 +103,7 @@ export function Applications() {
             </Button>
           </div>
         ) : (
-          <ApplicationList jobs={shown} stage={stage} query={q} stale={stale} />
+          <ApplicationList jobs={shown} query={q} stale={stale} />
         )}
 
         {query.data && (

@@ -150,16 +150,7 @@
     "takeInterview": "So machen Sie das Interview",
     "alreadyTaken": "Schon erledigt? Bewerben"
   },
-  "timeline": {
-    "label": "Bewerbungsstand",
-    "done": "(erledigt)"
-  },
   "next": {
-    "label": "Als Nächstes:",
-    "Applied": "Der Arbeitgeber prüft die Bewerber. Ein aktuelles KI-Interview für diese Rolle bringt Sie in seiner Liste nach oben.",
-    "Shortlisted": "Sie sind in der engeren Wahl. Der Arbeitgeber meldet sich per E-Mail oder Telefon, halten Sie also beides erreichbar.",
-    "Selected": "Der Arbeitgeber hat Sie ausgewählt. Er meldet sich wegen des Angebots bei Ihnen.",
-    "Rejected": "Das hat diesmal nicht geklappt. Ähnliche Rollen sind gerade offen.",
     "guide": "So funktioniert das Interview",
     "findJobs": "Jobs finden"
   },
