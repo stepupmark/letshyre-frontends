@@ -62,7 +62,7 @@
       "present_offer": "Current offer letter"
     },
     "optional": "{{label}} (optional)",
-    "proofType": "Notice period proof",
+    "proofType": "Type of notice period proof",
     "proofTypes": {
       "Relieving Letter": "Relieving letter",
       "Offer Letter": "Offer letter"

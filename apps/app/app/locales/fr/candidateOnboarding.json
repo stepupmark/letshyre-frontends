@@ -62,7 +62,7 @@
       "present_offer": "Offre d'emploi actuelle"
     },
     "optional": "{{label}} (facultatif)",
-    "proofType": "Justificatif de préavis",
+    "proofType": "Type de justificatif de préavis",
     "proofTypes": {
       "Relieving Letter": "Lettre de fin de contrat",
       "Offer Letter": "Lettre d'offre"

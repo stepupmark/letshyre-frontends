@@ -62,7 +62,7 @@
       "present_offer": "Tawaran kerja saat ini"
     },
     "optional": "{{label}} (opsional)",
-    "proofType": "Bukti masa pemberitahuan",
+    "proofType": "Jenis bukti masa pemberitahuan",
     "proofTypes": {
       "Relieving Letter": "Surat pelepasan",
       "Offer Letter": "Surat tawaran"

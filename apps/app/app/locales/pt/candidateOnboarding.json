@@ -62,7 +62,7 @@
       "present_offer": "Proposta atual"
     },
     "optional": "{{label}} (opcional)",
-    "proofType": "Comprovante de aviso prévio",
+    "proofType": "Tipo de comprovante de aviso prévio",
     "proofTypes": {
       "Relieving Letter": "Carta de desligamento",
       "Offer Letter": "Carta de proposta"

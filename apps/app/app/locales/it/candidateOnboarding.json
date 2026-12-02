@@ -62,7 +62,7 @@
       "present_offer": "Offerta attuale"
     },
     "optional": "{{label}} (facoltativo)",
-    "proofType": "Prova del preavviso",
+    "proofType": "Tipo di prova del preavviso",
     "proofTypes": {
       "Relieving Letter": "Lettera di fine rapporto",
       "Offer Letter": "Lettera di offerta"

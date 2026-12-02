@@ -62,7 +62,7 @@
       "present_offer": "Aktuelles Angebotsschreiben"
     },
     "optional": "{{label}} (optional)",
-    "proofType": "Nachweis der Kündigungsfrist",
+    "proofType": "Art des Nachweises der Kündigungsfrist",
     "proofTypes": {
       "Relieving Letter": "Aufhebungsschreiben",
       "Offer Letter": "Angebotsschreiben"

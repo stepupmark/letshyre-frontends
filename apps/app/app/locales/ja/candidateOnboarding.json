@@ -62,7 +62,7 @@
       "present_offer": "現在の内定通知"
     },
     "optional": "{{label}}（任意）",
-    "proofType": "退職予告期間の証明",
+    "proofType": "退職予告期間の証明の種類",
     "proofTypes": {
       "Relieving Letter": "退職証明書",
       "Offer Letter": "内定通知書"

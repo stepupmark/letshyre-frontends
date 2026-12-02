@@ -62,7 +62,7 @@
       "present_offer": "Oferta actual"
     },
     "optional": "{{label}} (opcional)",
-    "proofType": "Justificante de preaviso",
+    "proofType": "Tipo de justificante de preaviso",
     "proofTypes": {
       "Relieving Letter": "Carta de baja",
       "Offer Letter": "Carta de oferta"

@@ -62,7 +62,7 @@
       "present_offer": "मौजूदा ऑफ़र पत्र"
     },
     "optional": "{{label}} (वैकल्पिक)",
-    "proofType": "नोटिस पीरियड का सबूत",
+    "proofType": "नोटिस पीरियड के सबूत का प्रकार",
     "proofTypes": {
       "Relieving Letter": "रिलीविंग लेटर",
       "Offer Letter": "ऑफ़र लेटर"

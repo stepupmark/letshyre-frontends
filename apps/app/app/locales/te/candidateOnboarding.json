@@ -62,7 +62,7 @@
       "present_offer": "ప్రస్తుత ఆఫర్ లేఖ"
     },
     "optional": "{{label}} (ఐచ్ఛికం)",
-    "proofType": "నోటీస్ పీరియడ్ రుజువు",
+    "proofType": "నోటీస్ పీరియడ్ రుజువు రకం",
     "proofTypes": {
       "Relieving Letter": "రిలీవింగ్ లేఖ",
       "Offer Letter": "ఆఫర్ లేఖ"

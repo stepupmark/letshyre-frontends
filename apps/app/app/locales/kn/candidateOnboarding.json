@@ -62,7 +62,7 @@
       "present_offer": "ಪ್ರಸ್ತುತ ಆಫರ್ ಪತ್ರ"
     },
     "optional": "{{label}} (ಐಚ್ಛಿಕ)",
-    "proofType": "ನೋಟಿಸ್ ಅವಧಿಯ ಪುರಾವೆ",
+    "proofType": "ನೋಟಿಸ್ ಅವಧಿಯ ಪುರಾವೆಯ ಪ್ರಕಾರ",
     "proofTypes": {
       "Relieving Letter": "ರಿಲೀವಿಂಗ್ ಪತ್ರ",
       "Offer Letter": "ಆಫರ್ ಪತ್ರ"

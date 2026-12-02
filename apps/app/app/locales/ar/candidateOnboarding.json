@@ -62,7 +62,7 @@
       "present_offer": "العرض الحالي"
     },
     "optional": "{{label}} (اختياري)",
-    "proofType": "إثبات فترة الإشعار",
+    "proofType": "نوع إثبات فترة الإشعار",
     "proofTypes": {
       "Relieving Letter": "خطاب إخلاء طرف",
       "Offer Letter": "خطاب عرض"

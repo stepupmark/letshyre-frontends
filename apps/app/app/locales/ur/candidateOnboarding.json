@@ -62,7 +62,7 @@
       "present_offer": "موجودہ آفر لیٹر"
     },
     "optional": "{{label}} (اختیاری)",
-    "proofType": "نوٹس پیریڈ کا ثبوت",
+    "proofType": "نوٹس پیریڈ کے ثبوت کی قسم",
     "proofTypes": {
       "Relieving Letter": "ریلیونگ لیٹر",
       "Offer Letter": "آفر لیٹر"

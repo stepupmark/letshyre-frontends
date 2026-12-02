@@ -62,7 +62,7 @@
       "present_offer": "നിലവിലെ ഓഫർ ലെറ്റർ"
     },
     "optional": "{{label}} (ഐച്ഛികം)",
-    "proofType": "നോട്ടീസ് കാലയളവിന്റെ തെളിവ്",
+    "proofType": "നോട്ടീസ് കാലയളവിന്റെ തെളിവിന്റെ തരം",
     "proofTypes": {
       "Relieving Letter": "റിലീവിംഗ് ലെറ്റർ",
       "Offer Letter": "ഓഫർ ലെറ്റർ"

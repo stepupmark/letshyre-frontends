@@ -172,7 +172,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("button", { name: "Continue" }).click()
 
   await page
-    .getByRole("combobox", { name: "Notice period proof (optional)" })
+    .getByRole("combobox", { name: "Type of notice period proof (optional)" })
     .click()
   await page.getByRole("option", { name: "Relieving letter" }).click()
   const files = page.locator('input[type="file"]')

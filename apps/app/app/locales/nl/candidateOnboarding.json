@@ -62,7 +62,7 @@
       "present_offer": "Huidig aanbod"
     },
     "optional": "{{label}} (optioneel)",
-    "proofType": "Bewijs van opzegtermijn",
+    "proofType": "Soort bewijs van opzegtermijn",
     "proofTypes": {
       "Relieving Letter": "Ontslagbevestiging",
       "Offer Letter": "Aanbiedingsbrief"
