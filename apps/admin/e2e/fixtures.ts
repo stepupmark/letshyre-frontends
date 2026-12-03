@@ -8,7 +8,7 @@ export const API = new URL(
     .VITE_API_BASE_URL ?? "https://api.letshyre.ai"
 ).origin
 
-// shape of POST user/v1/login/ for an admin
+// shape of POST user/v1/login_cookie/ for an admin
 export const ADMIN = {
   id: "8d1f6c2e-0000-4000-8000-000000000001",
   name: null,
@@ -29,17 +29,23 @@ export const CREDIT = {
 export const signedIn = (user: Record<string, unknown>) => ({
   success: true,
   message: "Login successful",
-  data: { ...user, access_token: "new-access", refresh_token: "new-refresh" },
+  data: { ...user, csrf_token: "e2e-csrf" },
 })
 
-const CORS = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-headers": "*",
-  "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+// credentialed calls need the exact origin echoed back, not *
+async function cors(route: Route) {
+  const request = route.request()
+  return {
+    "access-control-allow-origin": (await request.headerValue("origin")) ?? "",
+    "access-control-allow-credentials": "true",
+    "access-control-allow-headers":
+      (await request.headerValue("access-control-request-headers")) ?? "",
+    "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  }
 }
 
-export const reply = (route: Route, json: unknown, status = 200) =>
-  route.fulfill({ status, json, headers: CORS })
+export const reply = async (route: Route, json: unknown, status = 200) =>
+  route.fulfill({ status, json, headers: await cors(route) })
 
 type Handler = ((route: Route) => Promise<void>) | Record<string, unknown>
 export type Handlers = Record<string, Handler>
@@ -64,15 +70,19 @@ async function mockApi(page: Page, overrides: Handlers, unhandled: string[]) {
   await page.route(`${API}/**`, async (route) => {
     const request = route.request()
     if (request.method() === "OPTIONS")
-      return route.fulfill({ status: 204, headers: CORS })
+      return route.fulfill({ status: 204, headers: await cors(route) })
     const key = `${request.method()} ${new URL(request.url()).pathname}`
     const handler = handlers[key]
     if (typeof handler === "function") return handler(route)
     if (handler === undefined) {
       unhandled.push(key)
-      return route.fulfill({ status: 501, headers: CORS, json: {} })
+      return route.fulfill({
+        status: 501,
+        headers: await cors(route),
+        json: {},
+      })
     }
-    return route.fulfill({ status: 200, headers: CORS, json: handler })
+    return reply(route, handler)
   })
 }
 
@@ -109,8 +119,7 @@ export const test = base.extend<{
         // once per tab, so a sign-out in the test sticks across reloads
         if (sessionStorage.getItem("e2e-seeded")) return
         sessionStorage.setItem("e2e-seeded", "1")
-        localStorage.setItem("accessToken", "e2e-access")
-        localStorage.setItem("refreshToken", "e2e-refresh")
+        localStorage.setItem("csrfToken", "e2e-csrf")
         localStorage.setItem("user", JSON.stringify(user))
       }, ADMIN)
     })

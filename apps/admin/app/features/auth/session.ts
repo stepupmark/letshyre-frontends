@@ -34,7 +34,7 @@ export const requireAdmin: ClientMiddleware = async ({ request }, next) => {
   try {
     await queryClient.query({ ...authQueries.me(), staleTime: "static" })
   } catch (error) {
-    // the token is fine but admin access was taken away
+    // signed in, but admin access was taken away
     if (error instanceof HttpError && error.status === 403)
       endSession("forbidden")
     throw error

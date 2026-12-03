@@ -6,7 +6,7 @@ test("only admins get in, and land on the page they asked for", async ({
 }) => {
   let revoked = 0
   await api({
-    "POST /user/v1/login/": async (route) => {
+    "POST /user/v1/login_cookie/": async (route) => {
       const { email } = route.request().postDataJSON() as { email: string }
       await reply(
         route,
@@ -15,7 +15,7 @@ test("only admins get in, and land on the page they asked for", async ({
         )
       )
     },
-    "POST /user/v1/logout/": async (route) => {
+    "POST /user/v1/logout_cookie/": async (route) => {
       revoked++
       await reply(route, { success: true })
     },
@@ -34,9 +34,7 @@ test("only admins get in, and land on the page they asked for", async ({
   await expect(page.getByRole("alert")).toContainText(
     "This account doesn't have admin access."
   )
-  expect(
-    await page.evaluate(() => localStorage.getItem("accessToken"))
-  ).toBeNull()
+  expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull()
   expect(revoked).toBe(1)
 
   await page.getByLabel("Email").fill(ADMIN.email)

@@ -9,7 +9,7 @@ test("an expired session that can't be refreshed goes back to sign-in", async ({
   await api({
     "GET /user/v1/admin/profile/": (route) =>
       reply(route, { detail: "Token expired" }, 401),
-    "POST /user/v1/login_refresh/": async (route) => {
+    "POST /user/v1/login_refresh_cookie/": async (route) => {
       refreshed++
       await reply(route, { detail: "Token is invalid" }, 401)
     },
@@ -23,8 +23,8 @@ test("an expired session that can't be refreshed goes back to sign-in", async ({
   expect(refreshed).toBe(1)
   expect(
     await page.evaluate(() => [
-      localStorage.getItem("accessToken"),
-      localStorage.getItem("refreshToken"),
+      localStorage.getItem("user"),
+      localStorage.getItem("csrfToken"),
     ])
   ).toEqual([null, null])
 })
