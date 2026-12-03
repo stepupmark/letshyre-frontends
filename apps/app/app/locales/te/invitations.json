@@ -222,7 +222,16 @@
     "leftover_other": "మీ చివరి డ్రాఫ్ట్‌లోని {{count}} అభ్యర్థులు ఇంకా జాబితాలో ఉన్నారు.",
     "leftoverKeep": "ఉంచండి",
     "leftoverClear": "కొత్తగా ప్రారంభించండి",
-    "removed": "{{email}} తీసివేయబడింది"
+    "removed": "{{email}} తీసివేయబడింది",
+    "imported_one": "{{name}} నుండి {{count}} అభ్యర్థి దిగుమతి అయ్యారు",
+    "imported_other": "{{name}} నుండి {{count}} అభ్యర్థులు దిగుమతి అయ్యారు",
+    "importedSome_one": "{{name}} నుండి {{total}} లో {{count}} దిగుమతి అయ్యారు",
+    "importedSome_other": "{{name}} నుండి {{total}} లో {{count}} దిగుమతి అయ్యారు",
+    "importedNone": "{{name}} లోని అందరూ ఇప్పటికే జాబితాలో ఉన్నారు",
+    "importFull": "జాబితా నిండిపోయింది, కాబట్టి {{name}} నుండి ఎవరూ జోడించబడలేదు",
+    "importing": "దిగుమతి అవుతోంది…",
+    "oneFileOnly": "మొదటి ఫైల్ మాత్రమే దిగుమతి అయింది",
+    "fileEmpty": "{{name}} ఖాళీగా ఉంది."
   },
   "result": {
     "titleSent_one": "ఆహ్వానం దారిలో ఉంది",

@@ -228,7 +228,18 @@
     "leftover_other": "{{count}} candidatos de tu último borrador siguen en la lista.",
     "leftoverKeep": "Conservarlos",
     "leftoverClear": "Empezar de cero",
-    "removed": "Se quitó {{email}}"
+    "removed": "Se quitó {{email}}",
+    "imported_one": "Se importó {{count}} candidato de {{name}}",
+    "imported_many": "Se importaron {{count}} candidatos de {{name}}",
+    "imported_other": "Se importaron {{count}} candidatos de {{name}}",
+    "importedSome_one": "Se importaron {{count}} de {{total}} de {{name}}",
+    "importedSome_many": "Se importaron {{count}} de {{total}} de {{name}}",
+    "importedSome_other": "Se importaron {{count}} de {{total}} de {{name}}",
+    "importedNone": "Todos los de {{name}} ya están en la lista",
+    "importFull": "La lista está llena; no se añadió a nadie de {{name}}",
+    "importing": "Importando…",
+    "oneFileOnly": "Solo se importó el primer archivo",
+    "fileEmpty": "{{name}} está vacío."
   },
   "result": {
     "titleSent_one": "invitación en camino",

@@ -7,19 +7,20 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Textarea } from "@workspace/ui/components/textarea"
-import { FileUp, UserPlus } from "lucide-react"
+import { FileUp, Loader2, UserPlus } from "lucide-react"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useId, useRef, useState } from "react"
 
 import { Shake } from "@/components/motion/shake"
 import { TextField } from "@/components/text-field"
-import { checkFile } from "@/lib/file-rules"
 import { duration, ease } from "@/lib/motion"
 
 import { useFileDrop } from "../../hooks/use-file-drop"
+import { useRecipientImport } from "../../hooks/use-recipient-import"
+import { type ImportCounts } from "../../lib/import-outcome"
 import { RECIPIENT_FILE } from "../../lib/limits"
-import { readRecipientFile, SAMPLE_FILE } from "../../lib/recipient-file"
+import { SAMPLE_FILE } from "../../lib/recipient-file"
 import {
   addRecipients,
   parseRecipients,
@@ -31,12 +32,9 @@ import { RecipientList } from "./recipient-list"
 const SUGGESTIONS = 6
 const ENTER = "Enter"
 
-interface Report {
-  added: number
-  duplicates: number
-  invalid: number
-  overflow: number
+interface Report extends ImportCounts {
   at: number
+  fromFile: boolean
 }
 
 export function RecipientsStep({
@@ -59,7 +57,6 @@ export function RecipientsStep({
   const file = useRef<HTMLInputElement>(null)
   const [text, setText] = useState("")
   const [report, setReport] = useState<Report | null>(null)
-  const [fileError, setFileError] = useState<string>()
   const [repeated, setRepeated] = useState<{ emails: string[]; at: number }>()
 
   const typed = role.trim().toLocaleLowerCase()
@@ -67,21 +64,30 @@ export function RecipientsStep({
     .filter((title) => !typed || title.toLocaleLowerCase().includes(typed))
     .slice(0, SUGGESTIONS)
 
+  const {
+    error: fileError,
+    clearError,
+    importing,
+    importFile,
+  } = useRecipientImport()
+
   const add = (
     { found, invalid }: ReturnType<typeof parseRecipients>,
-    keep = ""
-  ) => {
+    keep = "",
+    fromFile = false
+  ): ImportCounts => {
     const known = new Set(recipients.map((r) => r.email.toLowerCase()))
     const result = addRecipients(recipients, found)
     const at = Date.now()
-    onRecipients(result.list)
-    setReport({
+    const counts = {
       added: result.added,
       duplicates: result.duplicates,
       invalid: invalid.length,
       overflow: result.overflow.length,
-      at,
-    })
+    }
+    onRecipients(result.list)
+    clearError()
+    setReport({ ...counts, at, fromFile })
     setRepeated({
       emails: found
         .map((r) => r.email.toLowerCase())
@@ -93,37 +99,11 @@ export function RecipientsStep({
         .filter(Boolean)
         .join("\n")
     )
+    return counts
   }
 
-  const importFile = async (picked: File | undefined) => {
-    setFileError(undefined)
-    if (!picked) return
-    const problem = checkFile(picked, RECIPIENT_FILE)
-    if (problem) {
-      setFileError(
-        problem.kind === "tooLarge"
-          ? t("send.fileTooLarge")
-          : t("send.fileWrongType")
-      )
-      return
-    }
-    let parsed
-    try {
-      parsed = parseRecipients(await readRecipientFile(picked))
-    } catch {
-      setFileError(t("send.fileUnreadable"))
-      return
-    }
-    if (parsed.found.length === 0) {
-      setReport(null)
-      setFileError(t("send.fileNoEmails", { name: picked.name }))
-      return
-    }
-    add(parsed, text)
-  }
-
-  const { dragging, zone } = useFileDrop((picked) => {
-    void importFile(picked)
+  const { dragging, zone } = useFileDrop((picked, more) => {
+    void importFile(picked, (parsed) => add(parsed, text, true), more)
   })
   const problem = errors.recipients ?? fileError
 
@@ -194,10 +174,16 @@ export function RecipientsStep({
                 variant="ghost"
                 size="sm"
                 className="text-muted-foreground max-md:h-11"
+                disabled={importing}
+                aria-busy={importing}
                 onClick={() => file.current?.click()}
               >
-                <FileUp />
-                {t("send.import")}
+                {importing ? (
+                  <Loader2 className="animate-spin motion-reduce:animate-none" />
+                ) : (
+                  <FileUp />
+                )}
+                {importing ? t("send.importing") : t("send.import")}
               </Button>
               <Button
                 type="button"
@@ -246,7 +232,7 @@ export function RecipientsStep({
           onChange={(event) => {
             const picked = event.target.files?.[0]
             event.target.value = ""
-            void importFile(picked)
+            void importFile(picked, (parsed) => add(parsed, text, true))
           }}
         />
         <FieldDescription id={`${id}-hint`}>
@@ -256,7 +242,7 @@ export function RecipientsStep({
           </a>
         </FieldDescription>
         <p
-          aria-live="polite"
+          aria-live={report?.fromFile ? "off" : "polite"}
           className="text-sm text-muted-foreground tabular-nums empty:hidden"
         >
           {report &&

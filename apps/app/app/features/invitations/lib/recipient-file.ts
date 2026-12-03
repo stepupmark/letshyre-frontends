@@ -31,12 +31,20 @@ export const SAMPLE_FILE = {
   )}`,
 }
 
+export class ReaderUnavailable extends Error {}
+
 const isSpreadsheet = (file: File) => file.name.toLowerCase().endsWith(".xlsx")
 
 export async function readRecipientFile(file: File) {
   if (!isSpreadsheet(file))
     return decodeText(new Uint8Array(await file.arrayBuffer()))
   // the browser build reads in a blob: worker, which the CSP blocks
-  const { readSheet } = await import("read-excel-file/universal")
+  const { readSheet } = await import("read-excel-file/universal").catch(
+    (cause: unknown) => {
+      throw new ReaderUnavailable("spreadsheet reader failed to load", {
+        cause,
+      })
+    }
+  )
   return rowsToText(await readSheet(file))
 }

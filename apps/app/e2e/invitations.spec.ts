@@ -120,11 +120,19 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
   await expect(tab.getByText("Acme invite", { exact: true })).toBeVisible()
 
   await tab.getByRole("textbox", { name: "Job role" }).fill("Backend Engineer")
+  await tab.locator('input[type="file"]').setInputFiles({
+    name: "people.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("name,email\nJane Doe,jane@acme.test\n"),
+  })
+  await expect(
+    tab.getByText("Imported 1 candidate from people.csv")
+  ).toBeVisible()
   await tab
     .getByLabel("Add candidates")
-    .fill("Jane Doe <jane@acme.test>\njohn.smith@acme.test\nJANE@acme.test")
+    .fill("john.smith@acme.test\nJANE@acme.test")
   await tab.getByRole("button", { name: "Add to list" }).click()
-  await expect(tab.getByText("2 added · 1 duplicate")).toBeVisible()
+  await expect(tab.getByText("1 added · 1 duplicate")).toBeVisible()
   await expect(tab.getByLabel("Name for john.smith@acme.test")).toHaveValue(
     "John Smith"
   )

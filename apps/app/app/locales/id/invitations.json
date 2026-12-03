@@ -216,7 +216,14 @@
     "leftover_other": "{{count}} kandidat dari draf terakhir Anda masih ada di daftar.",
     "leftoverKeep": "Simpan",
     "leftoverClear": "Mulai dari awal",
-    "removed": "{{email}} dihapus"
+    "removed": "{{email}} dihapus",
+    "imported_other": "{{count}} kandidat diimpor dari {{name}}",
+    "importedSome_other": "{{count}} dari {{total}} diimpor dari {{name}}",
+    "importedNone": "Semua orang di {{name}} sudah ada di daftar",
+    "importFull": "Daftar sudah penuh, tidak ada yang ditambahkan dari {{name}}",
+    "importing": "Mengimpor…",
+    "oneFileOnly": "Hanya file pertama yang diimpor",
+    "fileEmpty": "{{name}} kosong."
   },
   "result": {
     "titleSent_other": "undangan dalam perjalanan",

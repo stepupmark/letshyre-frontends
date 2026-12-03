@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
 /** Lets a file be dropped on an element; native listeners keep the element a plain box. */
-export function useFileDrop(onFile: (file: File) => void) {
+export function useFileDrop(onFile: (file: File, more: boolean) => void) {
   const [dragging, setDragging] = useState(false)
   const latest = useRef(onFile)
   useEffect(() => {
@@ -21,8 +21,9 @@ export function useFileDrop(onFile: (file: File) => void) {
     const drop = (event: DragEvent) => {
       event.preventDefault()
       setDragging(false)
-      const file = event.dataTransfer?.files[0]
-      if (file) latest.current(file)
+      const files = event.dataTransfer?.files
+      const file = files?.[0]
+      if (file) latest.current(file, files.length > 1)
     }
     element.addEventListener("dragover", over)
     element.addEventListener("dragleave", leave)

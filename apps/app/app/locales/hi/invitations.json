@@ -222,7 +222,16 @@
     "leftover_other": "आपके पिछले ड्राफ़्ट के {{count}} उम्मीदवार अब भी सूची में हैं।",
     "leftoverKeep": "इन्हें रखें",
     "leftoverClear": "नए सिरे से शुरू करें",
-    "removed": "{{email}} हटाया गया"
+    "removed": "{{email}} हटाया गया",
+    "imported_one": "{{name}} से {{count}} उम्मीदवार इंपोर्ट किया गया",
+    "imported_other": "{{name}} से {{count}} उम्मीदवार इंपोर्ट किए गए",
+    "importedSome_one": "{{name}} से {{total}} में से {{count}} इंपोर्ट किए गए",
+    "importedSome_other": "{{name}} से {{total}} में से {{count}} इंपोर्ट किए गए",
+    "importedNone": "{{name}} के सभी लोग पहले से सूची में हैं",
+    "importFull": "सूची भरी हुई है, इसलिए {{name}} से कोई नहीं जोड़ा गया",
+    "importing": "इंपोर्ट हो रहा है…",
+    "oneFileOnly": "सिर्फ़ पहली फ़ाइल इंपोर्ट की गई",
+    "fileEmpty": "{{name}} खाली है।"
   },
   "result": {
     "titleSent_one": "आमंत्रण रास्ते में",

@@ -228,7 +228,18 @@
     "leftover_other": "{{count}} candidatos do seu último rascunho ainda estão na lista.",
     "leftoverKeep": "Manter",
     "leftoverClear": "Começar do zero",
-    "removed": "{{email}} removido"
+    "removed": "{{email}} removido",
+    "imported_one": "{{count}} candidato importado de {{name}}",
+    "imported_many": "{{count}} candidatos importados de {{name}}",
+    "imported_other": "{{count}} candidatos importados de {{name}}",
+    "importedSome_one": "{{count}} de {{total}} importados de {{name}}",
+    "importedSome_many": "{{count}} de {{total}} importados de {{name}}",
+    "importedSome_other": "{{count}} de {{total}} importados de {{name}}",
+    "importedNone": "Todos em {{name}} já estão na lista",
+    "importFull": "A lista está cheia; ninguém de {{name}} foi adicionado",
+    "importing": "Importando…",
+    "oneFileOnly": "Só o primeiro arquivo foi importado",
+    "fileEmpty": "{{name}} está vazio."
   },
   "result": {
     "titleSent_one": "convite a caminho",

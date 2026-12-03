@@ -234,7 +234,20 @@
     "leftover_other": "{{count}} кандидата из прошлого черновика всё ещё в списке.",
     "leftoverKeep": "Оставить",
     "leftoverClear": "Начать заново",
-    "removed": "{{email}} удалён"
+    "removed": "{{email}} удалён",
+    "imported_one": "Импортировано кандидатов из {{name}}: {{count}}",
+    "imported_few": "Импортировано кандидатов из {{name}}: {{count}}",
+    "imported_many": "Импортировано кандидатов из {{name}}: {{count}}",
+    "imported_other": "Импортировано кандидатов из {{name}}: {{count}}",
+    "importedSome_one": "Импортировано из {{name}}: {{count}} из {{total}}",
+    "importedSome_few": "Импортировано из {{name}}: {{count}} из {{total}}",
+    "importedSome_many": "Импортировано из {{name}}: {{count}} из {{total}}",
+    "importedSome_other": "Импортировано из {{name}}: {{count}} из {{total}}",
+    "importedNone": "Все из {{name}} уже в списке",
+    "importFull": "Список заполнен, никто из {{name}} не добавлен",
+    "importing": "Импорт…",
+    "oneFileOnly": "Импортирован только первый файл",
+    "fileEmpty": "Файл {{name}} пуст."
   },
   "result": {
     "titleSent_one": "приглашение в пути",

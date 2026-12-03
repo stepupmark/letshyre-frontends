@@ -228,7 +228,18 @@
     "leftover_other": "{{count}} candidati della tua ultima bozza sono ancora nell’elenco.",
     "leftoverKeep": "Mantienili",
     "leftoverClear": "Ricomincia da capo",
-    "removed": "{{email}} rimosso"
+    "removed": "{{email}} rimosso",
+    "imported_one": "Importato {{count}} candidato da {{name}}",
+    "imported_many": "Importati {{count}} candidati da {{name}}",
+    "imported_other": "Importati {{count}} candidati da {{name}}",
+    "importedSome_one": "Importati {{count}} su {{total}} da {{name}}",
+    "importedSome_many": "Importati {{count}} su {{total}} da {{name}}",
+    "importedSome_other": "Importati {{count}} su {{total}} da {{name}}",
+    "importedNone": "Tutti quelli in {{name}} sono già nell’elenco",
+    "importFull": "L’elenco è pieno, nessuno da {{name}} è stato aggiunto",
+    "importing": "Importazione…",
+    "oneFileOnly": "È stato importato solo il primo file",
+    "fileEmpty": "{{name}} è vuoto."
   },
   "result": {
     "titleSent_one": "invito in viaggio",

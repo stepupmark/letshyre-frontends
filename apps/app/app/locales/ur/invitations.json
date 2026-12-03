@@ -222,7 +222,16 @@
     "leftover_other": "آپ کے پچھلے ڈرافٹ کے {{count}} امیدوار ابھی فہرست میں ہیں۔",
     "leftoverKeep": "انہیں رکھیں",
     "leftoverClear": "نئے سرے سے شروع کریں",
-    "removed": "{{email}} ہٹا دیا گیا"
+    "removed": "{{email}} ہٹا دیا گیا",
+    "imported_one": "{{name}} سے {{count}} امیدوار درآمد کیا گیا",
+    "imported_other": "{{name}} سے {{count}} امیدوار درآمد کیے گئے",
+    "importedSome_one": "{{name}} سے {{total}} میں سے {{count}} درآمد کیے گئے",
+    "importedSome_other": "{{name}} سے {{total}} میں سے {{count}} درآمد کیے گئے",
+    "importedNone": "{{name}} کے سب لوگ پہلے سے فہرست میں ہیں",
+    "importFull": "فہرست بھری ہوئی ہے، اس لیے {{name}} سے کوئی شامل نہیں ہوا",
+    "importing": "درآمد ہو رہا ہے…",
+    "oneFileOnly": "صرف پہلی فائل درآمد کی گئی",
+    "fileEmpty": "{{name}} خالی ہے۔"
   },
   "result": {
     "titleSent_one": "دعوت نامہ روانہ",

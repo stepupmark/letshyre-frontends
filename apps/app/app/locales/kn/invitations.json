@@ -222,7 +222,16 @@
     "leftover_other": "ನಿಮ್ಮ ಕೊನೆಯ ಡ್ರಾಫ್ಟ್‌ನ {{count}} ಅಭ್ಯರ್ಥಿಗಳು ಇನ್ನೂ ಪಟ್ಟಿಯಲ್ಲಿದ್ದಾರೆ.",
     "leftoverKeep": "ಇರಿಸಿಕೊಳ್ಳಿ",
     "leftoverClear": "ಹೊಸದಾಗಿ ಪ್ರಾರಂಭಿಸಿ",
-    "removed": "{{email}} ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+    "removed": "{{email}} ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "imported_one": "{{name}} ನಿಂದ {{count}} ಅಭ್ಯರ್ಥಿಯನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ",
+    "imported_other": "{{name}} ನಿಂದ {{count}} ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ",
+    "importedSome_one": "{{name}} ನಿಂದ {{total}} ರಲ್ಲಿ {{count}} ಆಮದು ಮಾಡಲಾಗಿದೆ",
+    "importedSome_other": "{{name}} ನಿಂದ {{total}} ರಲ್ಲಿ {{count}} ಆಮದು ಮಾಡಲಾಗಿದೆ",
+    "importedNone": "{{name}} ನಲ್ಲಿರುವ ಎಲ್ಲರೂ ಈಗಾಗಲೇ ಪಟ್ಟಿಯಲ್ಲಿದ್ದಾರೆ",
+    "importFull": "ಪಟ್ಟಿ ತುಂಬಿದೆ, ಆದ್ದರಿಂದ {{name}} ನಿಂದ ಯಾರನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ",
+    "importing": "ಆಮದು ಮಾಡಲಾಗುತ್ತಿದೆ…",
+    "oneFileOnly": "ಮೊದಲ ಫೈಲ್ ಮಾತ್ರ ಆಮದು ಮಾಡಲಾಗಿದೆ",
+    "fileEmpty": "{{name}} ಖಾಲಿಯಾಗಿದೆ."
   },
   "result": {
     "titleSent_one": "ಆಹ್ವಾನ ದಾರಿಯಲ್ಲಿದೆ",

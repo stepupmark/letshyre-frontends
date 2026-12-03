@@ -216,7 +216,14 @@
     "leftover_other": "지난 초안의 후보자 {{count}}명이 아직 목록에 있습니다.",
     "leftoverKeep": "유지",
     "leftoverClear": "새로 시작",
-    "removed": "{{email}} 삭제됨"
+    "removed": "{{email}} 삭제됨",
+    "imported_other": "{{name}}에서 후보자 {{count}}명을 가져왔습니다",
+    "importedSome_other": "{{name}}에서 {{total}}명 중 {{count}}명을 가져왔습니다",
+    "importedNone": "{{name}}의 모든 사람이 이미 목록에 있습니다",
+    "importFull": "목록이 가득 차서 {{name}}에서 아무도 추가되지 않았습니다",
+    "importing": "가져오는 중…",
+    "oneFileOnly": "첫 번째 파일만 가져왔습니다",
+    "fileEmpty": "{{name}} 파일이 비어 있습니다."
   },
   "result": {
     "titleSent_other": "건의 초대가 발송 중",

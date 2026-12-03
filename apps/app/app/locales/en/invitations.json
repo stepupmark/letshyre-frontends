@@ -222,7 +222,16 @@
     "leftover_other": "{{count}} candidates from your last draft are still on the list.",
     "leftoverKeep": "Keep them",
     "leftoverClear": "Start fresh",
-    "removed": "Removed {{email}}"
+    "removed": "Removed {{email}}",
+    "imported_one": "Imported {{count}} candidate from {{name}}",
+    "imported_other": "Imported {{count}} candidates from {{name}}",
+    "importedSome_one": "Imported {{count}} of {{total}} from {{name}}",
+    "importedSome_other": "Imported {{count}} of {{total}} from {{name}}",
+    "importedNone": "Everyone in {{name}} is already on the list",
+    "importFull": "The list is full, so no one from {{name}} was added",
+    "importing": "Importing…",
+    "oneFileOnly": "Only the first file was imported",
+    "fileEmpty": "{{name}} is empty."
   },
   "result": {
     "titleSent_one": "invitation on its way",

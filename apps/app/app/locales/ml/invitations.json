@@ -222,7 +222,16 @@
     "leftover_other": "നിങ്ങളുടെ കഴിഞ്ഞ ഡ്രാഫ്റ്റിലെ {{count}} ഉദ്യോഗാർത്ഥികൾ ഇപ്പോഴും പട്ടികയിലുണ്ട്.",
     "leftoverKeep": "നിലനിർത്തുക",
     "leftoverClear": "പുതുതായി തുടങ്ങുക",
-    "removed": "{{email}} നീക്കം ചെയ്തു"
+    "removed": "{{email}} നീക്കം ചെയ്തു",
+    "imported_one": "{{name}} ൽ നിന്ന് {{count}} ഉദ്യോഗാർത്ഥിയെ ഇംപോർട്ട് ചെയ്തു",
+    "imported_other": "{{name}} ൽ നിന്ന് {{count}} ഉദ്യോഗാർത്ഥികളെ ഇംപോർട്ട് ചെയ്തു",
+    "importedSome_one": "{{name}} ൽ നിന്ന് {{total}} ൽ {{count}} ഇംപോർട്ട് ചെയ്തു",
+    "importedSome_other": "{{name}} ൽ നിന്ന് {{total}} ൽ {{count}} ഇംപോർട്ട് ചെയ്തു",
+    "importedNone": "{{name}} ലെ എല്ലാവരും ഇതിനകം പട്ടികയിലുണ്ട്",
+    "importFull": "പട്ടിക നിറഞ്ഞു, അതിനാൽ {{name}} ൽ നിന്ന് ആരെയും ചേർത്തില്ല",
+    "importing": "ഇംപോർട്ട് ചെയ്യുന്നു…",
+    "oneFileOnly": "ആദ്യ ഫയൽ മാത്രം ഇംപോർട്ട് ചെയ്തു",
+    "fileEmpty": "{{name}} ശൂന്യമാണ്."
   },
   "result": {
     "titleSent_one": "ക്ഷണം വഴിയിലാണ്",

@@ -228,7 +228,18 @@
     "leftover_other": "{{count}} candidats de votre dernier brouillon sont toujours dans la liste.",
     "leftoverKeep": "Les garder",
     "leftoverClear": "Repartir de zéro",
-    "removed": "{{email}} retiré"
+    "removed": "{{email}} retiré",
+    "imported_one": "{{count}} candidat importé depuis {{name}}",
+    "imported_many": "{{count}} candidats importés depuis {{name}}",
+    "imported_other": "{{count}} candidats importés depuis {{name}}",
+    "importedSome_one": "{{count}} sur {{total}} importés depuis {{name}}",
+    "importedSome_many": "{{count}} sur {{total}} importés depuis {{name}}",
+    "importedSome_other": "{{count}} sur {{total}} importés depuis {{name}}",
+    "importedNone": "Tout le monde dans {{name}} est déjà dans la liste",
+    "importFull": "La liste est pleine, personne de {{name}} n’a été ajouté",
+    "importing": "Importation…",
+    "oneFileOnly": "Seul le premier fichier a été importé",
+    "fileEmpty": "{{name}} est vide."
   },
   "result": {
     "titleSent_one": "invitation en route",

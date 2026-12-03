@@ -222,7 +222,16 @@
     "leftover_other": "{{count}} kandidaten uit je laatste concept staan nog op de lijst.",
     "leftoverKeep": "Behouden",
     "leftoverClear": "Opnieuw beginnen",
-    "removed": "{{email}} verwijderd"
+    "removed": "{{email}} verwijderd",
+    "imported_one": "{{count}} kandidaat geïmporteerd uit {{name}}",
+    "imported_other": "{{count}} kandidaten geïmporteerd uit {{name}}",
+    "importedSome_one": "{{count}} van {{total}} geïmporteerd uit {{name}}",
+    "importedSome_other": "{{count}} van {{total}} geïmporteerd uit {{name}}",
+    "importedNone": "Iedereen in {{name}} staat al op de lijst",
+    "importFull": "De lijst is vol, niemand uit {{name}} is toegevoegd",
+    "importing": "Importeren…",
+    "oneFileOnly": "Alleen het eerste bestand is geïmporteerd",
+    "fileEmpty": "{{name}} is leeg."
   },
   "result": {
     "titleSent_one": "uitnodiging onderweg",

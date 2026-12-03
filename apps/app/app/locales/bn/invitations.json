@@ -222,7 +222,16 @@
     "leftover_other": "আপনার শেষ খসড়ার {{count}} জন প্রার্থী এখনও তালিকায় আছেন।",
     "leftoverKeep": "রেখে দিন",
     "leftoverClear": "নতুন করে শুরু করুন",
-    "removed": "{{email}} সরানো হয়েছে"
+    "removed": "{{email}} সরানো হয়েছে",
+    "imported_one": "{{name}} থেকে {{count}} জন প্রার্থী ইমপোর্ট হয়েছে",
+    "imported_other": "{{name}} থেকে {{count}} জন প্রার্থী ইমপোর্ট হয়েছে",
+    "importedSome_one": "{{name}} থেকে {{total}} জনের মধ্যে {{count}} জন ইমপোর্ট হয়েছে",
+    "importedSome_other": "{{name}} থেকে {{total}} জনের মধ্যে {{count}} জন ইমপোর্ট হয়েছে",
+    "importedNone": "{{name}}-এর সবাই আগে থেকেই তালিকায় আছেন",
+    "importFull": "তালিকা পূর্ণ, তাই {{name}} থেকে কাউকে যোগ করা হয়নি",
+    "importing": "ইমপোর্ট হচ্ছে…",
+    "oneFileOnly": "শুধু প্রথম ফাইলটি ইমপোর্ট হয়েছে",
+    "fileEmpty": "{{name}} খালি।"
   },
   "result": {
     "titleSent_one": "আমন্ত্রণ পথে",

@@ -222,7 +222,16 @@
     "leftover_other": "{{count}} Kandidaten aus Ihrem letzten Entwurf stehen noch auf der Liste.",
     "leftoverKeep": "Behalten",
     "leftoverClear": "Neu beginnen",
-    "removed": "{{email}} entfernt"
+    "removed": "{{email}} entfernt",
+    "imported_one": "{{count}} Kandidat aus {{name}} importiert",
+    "imported_other": "{{count}} Kandidaten aus {{name}} importiert",
+    "importedSome_one": "{{count}} von {{total}} aus {{name}} importiert",
+    "importedSome_other": "{{count}} von {{total}} aus {{name}} importiert",
+    "importedNone": "Alle aus {{name}} stehen bereits auf der Liste",
+    "importFull": "Die Liste ist voll, niemand aus {{name}} wurde hinzugefügt",
+    "importing": "Wird importiert…",
+    "oneFileOnly": "Nur die erste Datei wurde importiert",
+    "fileEmpty": "{{name}} ist leer."
   },
   "result": {
     "titleSent_one": "Einladung unterwegs",

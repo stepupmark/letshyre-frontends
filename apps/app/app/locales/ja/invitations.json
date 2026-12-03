@@ -216,7 +216,14 @@
     "leftover_other": "前回の下書きの候補者 {{count}} 人がまだリストにいます。",
     "leftoverKeep": "このまま使う",
     "leftoverClear": "最初からやり直す",
-    "removed": "{{email}} を削除しました"
+    "removed": "{{email}} を削除しました",
+    "imported_other": "{{name}} から候補者を {{count}} 人インポートしました",
+    "importedSome_other": "{{name}} から {{total}} 人中 {{count}} 人をインポートしました",
+    "importedNone": "{{name}} の全員がすでにリストにいます",
+    "importFull": "リストが上限に達しているため、{{name}} から誰も追加されませんでした",
+    "importing": "インポート中…",
+    "oneFileOnly": "最初のファイルだけをインポートしました",
+    "fileEmpty": "{{name}} は空です。"
   },
   "result": {
     "titleSent_other": "件の招待を送信しました",
