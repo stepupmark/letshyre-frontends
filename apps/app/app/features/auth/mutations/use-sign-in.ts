@@ -15,7 +15,10 @@ export const useSignIn = ({
 }) =>
   useMutation({
     mutationFn: (values: { email: string; password: string }) =>
-      startSession(api, values, role ? { roles: [role] } : {}),
+      // the API refuses a wrong role itself, so no session cookie is set for it
+      role
+        ? startSession(api, { ...values, role }, { roles: [role] })
+        : startSession(api, values),
     onSuccess: onSignedIn,
     onError: onFailed,
   })

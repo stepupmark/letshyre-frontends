@@ -37,7 +37,7 @@ const closeServerSession = (client: HttpClient) =>
 /** Signs in and stores the session. The returned role decides where to go. */
 export async function login(
   client: HttpClient,
-  credentials: { email: string; password: string },
+  credentials: { email: string; password: string; role?: Role },
   { roles = [ROLES.employer, ROLES.candidate] }: { roles?: Role[] } = {}
 ): Promise<User> {
   const json = record(

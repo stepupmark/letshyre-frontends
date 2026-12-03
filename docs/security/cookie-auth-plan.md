@@ -68,8 +68,8 @@ From the backend engineer's notes and the dev API, 2026-12-03:
 
 ### Everything else that signs a person in or out
 
-9. Login takes a `role`. Does the wrong role or an inactive account refuse without setting the
-   cookies? Today the frontend calls `logout_cookie/` after such a login.
+9. The app now sends the page's `role`, and a wrong one answers "Invalid credentials." Does that,
+   and an inactive account, refuse without setting cookies? Should admin send `role: "Admin"`?
 10. Do registration, OTP verification or password reset ever return tokens? Each needs a cookie
     version too.
 11. Do password reset, password change, deactivation and role changes revoke the user's refresh
