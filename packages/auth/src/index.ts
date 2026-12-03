@@ -1,9 +1,4 @@
-export {
-  createAuthedClient,
-  type AuthedClient,
-  type AuthedClientOptions,
-  type AuthMode,
-} from "./client.ts"
+export { createAuthedClient, type AuthedClientOptions } from "./client.ts"
 export {
   authRedirect,
   guestRedirect,
@@ -15,7 +10,6 @@ export {
   safeNext,
   SIGN_IN,
 } from "./guards.ts"
-export { createRefresher, type RefresherOptions } from "./refresh.ts"
 export {
   AccountInactiveError,
   isSigningOut,

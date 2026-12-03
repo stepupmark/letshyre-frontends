@@ -1,4 +1,4 @@
-// Same localStorage keys as the legacy app, so people stay signed in across the switch.
+// accessToken and refreshToken are the legacy app's, kept only to sign those sessions out
 const KEYS = {
   access: "accessToken",
   refresh: "refreshToken",
@@ -61,8 +61,6 @@ function remove(key: string) {
   }
 }
 
-export const getAccessToken = () => read(KEYS.access)
-export const getRefreshToken = () => read(KEYS.refresh)
 export const hasLegacyTokens = () =>
   read(KEYS.access) !== null || read(KEYS.refresh) !== null
 
@@ -82,13 +80,7 @@ const notify = () => {
   for (const listener of listeners) listener()
 }
 
-export function saveTokens(access: string, refresh?: string) {
-  write(KEYS.access, access)
-  if (refresh) write(KEYS.refresh, refresh)
-  notify()
-}
-
-/** Refresh tokens live under their own key, never inside the user record. */
+/** Older records carried tokens; they never reach the session. */
 function withoutTokens(record: Record<string, unknown>) {
   const {
     refresh_token: _r,

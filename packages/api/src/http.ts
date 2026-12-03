@@ -11,7 +11,7 @@ export interface RequestOptions {
   query?: Query
   signal?: AbortSignal
   headers?: Record<string, string>
-  /** false for endpoints that must go out without a token, e.g. login. */
+  /** false where a 401 means wrong credentials, not an expired session, e.g. login. */
   auth?: boolean
 }
 
@@ -23,15 +23,14 @@ export interface HttpClientOptions {
   /** A GET gives up once its attempts and waits together pass this. */
   deadlineMs?: number
   retryDelayMs?: (attempt: number) => number
-  getAuthHeader?: () => string | null | undefined
   credentials?: RequestCredentials
   /** Sent as X-CSRFToken on unsafe requests. */
   getCsrfToken?: () => string | null | undefined
   /**
-   * Called on a 401 with the Authorization header the failed request carried and when it was sent;
-   * resolve true once the session is renewed and the request is retried once.
+   * Called on a 401 with the time the failed request was sent; resolve true once the session is
+   * renewed and the request is retried once.
    */
-  refreshAuth?: (sentAuth: string | null, sentAt: number) => Promise<boolean>
+  refreshAuth?: (sentAt: number) => Promise<boolean>
   onUnauthorized?: (error: HttpError) => void
   fetch?: typeof fetch
 }
@@ -53,7 +52,7 @@ export interface HttpClient {
   ) => Promise<unknown>
   delete: (path: string, options?: RequestOptions) => Promise<unknown>
   getBlob: (path: string, options?: RequestOptions) => Promise<Blob>
-  /** Builds the full URL and auth headers, for callers that can't use fetch (uploads with progress). */
+  /** Builds the full URL and CSRF header, for callers that can't use fetch (uploads with progress). */
   prepare: (
     path: string,
     options?: RequestOptions,
@@ -88,7 +87,6 @@ export function createHttpClient({
   retries = 2,
   deadlineMs = 20_000,
   retryDelayMs = backoff,
-  getAuthHeader,
   credentials = "same-origin",
   getCsrfToken,
   refreshAuth,
@@ -110,8 +108,6 @@ export function createHttpClient({
       Accept: "application/json",
       ...options.headers,
     }
-    const auth = options.auth === false ? undefined : getAuthHeader?.()
-    if (auth) headers.Authorization = auth
     const csrf = SAFE.has(method) ? undefined : getCsrfToken?.()
     if (csrf) headers["X-CSRFToken"] = csrf
     return { url: url(path, options.query), headers, credentials }
@@ -167,19 +163,17 @@ export function createHttpClient({
     run: () => Promise<T>,
     options: RequestOptions = {}
   ): Promise<T> {
-    const sentAuth = options.auth === false ? null : (getAuthHeader?.() ?? null)
     const sentAt = Date.now()
     try {
       return await run()
     } catch (error) {
-      // a 401 on a request sent without a token is a wrong password, not an expired session
       if (!needsRefresh(error) || options.auth === false) throw error
       if (!refreshAuth) {
         if (error.status === 401) onUnauthorized?.(error)
         throw error
       }
       // false: no session to refresh, or refreshAuth has already ended it
-      if (!(await refreshAuth(sentAuth, sentAt))) throw error
+      if (!(await refreshAuth(sentAt))) throw error
       try {
         return await run()
       } catch (retryError) {

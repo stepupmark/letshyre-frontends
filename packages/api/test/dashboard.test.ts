@@ -7,29 +7,23 @@ import { xhrUpload } from "../src/upload.ts"
 import { client, server, url } from "./server.ts"
 
 describe("401 refresh", () => {
-  it("refreshes once and retries with the new token", async () => {
-    let token = "old"
-    const seen: (string | null)[] = []
+  it("refreshes once and retries", async () => {
+    let renewed = false
     server.use(
-      http.patch(url("me/"), ({ request }) => {
-        seen.push(request.headers.get("authorization"))
-        return request.headers.get("authorization") === "Bearer new"
+      http.patch(url("me/"), () =>
+        renewed
           ? HttpResponse.json({ ok: true })
           : HttpResponse.json({}, { status: 401 })
-      })
+      )
     )
     const refreshAuth = vi.fn(() => {
-      token = "new"
+      renewed = true
       return Promise.resolve(true)
     })
 
-    const result = await client({
-      getAuthHeader: () => `Bearer ${token}`,
-      refreshAuth,
-    }).patch("/me/", { name: "A" })
+    const result = await client({ refreshAuth }).patch("/me/", { name: "A" })
 
     expect(result).toEqual({ ok: true })
-    expect(seen).toEqual(["Bearer old", "Bearer new"])
     expect(refreshAuth).toHaveBeenCalledOnce()
   })
 
@@ -41,38 +35,28 @@ describe("401 refresh", () => {
     const onUnauthorized = vi.fn()
 
     await expect(
-      client({
-        getAuthHeader: () => "Bearer t",
-        refreshAuth,
-        onUnauthorized,
-      }).get("/me/")
+      client({ refreshAuth, onUnauthorized }).get("/me/")
     ).rejects.toBeInstanceOf(HttpError)
     expect(refreshAuth).toHaveBeenCalledOnce()
     expect(onUnauthorized).toHaveBeenCalledOnce()
   })
 
-  it("sends public calls without a token and never refreshes them", async () => {
-    let auth: string | null = "unset"
+  it("never refreshes a sign-in's 401", async () => {
     server.use(
-      http.post(url("login/"), ({ request }) => {
-        auth = request.headers.get("authorization")
-        return HttpResponse.json(
-          { message: "Invalid credentials" },
-          { status: 401 }
-        )
-      })
+      http.post(url("login/"), () =>
+        HttpResponse.json({ message: "Invalid credentials" }, { status: 401 })
+      )
     )
     const refreshAuth = vi.fn(() => Promise.resolve(true))
     const onUnauthorized = vi.fn()
 
     await expect(
-      client({
-        getAuthHeader: () => "Bearer t",
-        refreshAuth,
-        onUnauthorized,
-      }).post("/login/", {}, { auth: false })
+      client({ refreshAuth, onUnauthorized }).post(
+        "/login/",
+        {},
+        { auth: false }
+      )
     ).rejects.toBeInstanceOf(HttpError)
-    expect(auth).toBeNull()
     expect(refreshAuth).not.toHaveBeenCalled()
     expect(onUnauthorized).not.toHaveBeenCalled()
   })

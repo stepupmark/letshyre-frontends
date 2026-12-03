@@ -31,20 +31,6 @@ describe("createHttpClient", () => {
     expect(await seen?.json()).toEqual({ a: 1 })
   })
 
-  it("adds the auth header only when one is provided", async () => {
-    const auth: (string | null)[] = []
-    server.use(
-      http.get(url("me/"), ({ request }) => {
-        auth.push(request.headers.get("authorization"))
-        return HttpResponse.json({})
-      })
-    )
-
-    await client().get("/me/")
-    await client({ getAuthHeader: () => "Bearer t" }).get("/me/")
-    expect(auth).toEqual([null, "Bearer t"])
-  })
-
   it("sends cookies, and the CSRF token on unsafe calls only", async () => {
     const seen: [string, string | null][] = []
     server.use(

@@ -2,12 +2,10 @@ import { HttpError, ResponseShapeError, type HttpClient } from "@workspace/api"
 
 import {
   clearSession,
-  getRefreshToken,
   isRole,
   markRefreshed,
   readSession,
   saveCsrfToken,
-  saveTokens,
   saveUser,
   ROLES,
   type Role,
@@ -33,63 +31,39 @@ const record = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : {}
 
-type Client = HttpClient & { mode?: "bearer" | "cookie" }
-
-const usesCookies = (client: Client) => client.mode === "cookie"
-
-const closeCookieSession = (client: Client) =>
-  client
-    .post("user/v1/logout_cookie/", undefined, { auth: false })
-    .catch(() => undefined)
+// auth: false skips the 401 refresh; the server finds the session by its refresh cookie
+const closeServerSession = (client: HttpClient) =>
+  client.post("user/v1/logout_cookie/", undefined, { auth: false })
 
 /** Signs in and stores the session. The returned role decides where to go. */
 export async function login(
-  client: Client,
+  client: HttpClient,
   credentials: { email: string; password: string },
   { roles = [ROLES.employer, ROLES.candidate] }: { roles?: Role[] } = {}
 ): Promise<User> {
-  const cookies = usesCookies(client)
   const json = record(
-    await client.post(
-      cookies ? "user/v1/login_cookie/" : "user/v1/login/",
-      credentials,
-      { auth: false }
-    )
+    await client.post("user/v1/login_cookie/", credentials, { auth: false })
   )
   if (json.success === false) throw new HttpError(200, json)
   const data = record(json.data ?? json)
 
-  const access = data.access_token ?? data.access ?? data.token
-  if (!cookies && typeof access !== "string")
-    throw new ResponseShapeError("Login returned no token")
-  if (data.is_active === false) {
-    if (cookies) await closeCookieSession(client)
-    throw new AccountInactiveError("Account inactive")
-  }
-
   // checked before anything is stored, so other tabs never see a stray session
-  if (!isRole(data.role))
-    throw new ResponseShapeError("Login returned an unknown role")
-  const refresh = data.refresh_token ?? data.refresh
-  if (!roles.includes(data.role)) {
-    // the server already opened a session, so close it before refusing
-    if (cookies) await closeCookieSession(client)
-    else if (typeof refresh === "string" && typeof access === "string")
-      await client
-        .post(
-          "user/v1/logout/",
-          { refresh_token: refresh },
-          { auth: false, headers: { Authorization: `Bearer ${access}` } }
-        )
-        .catch(() => undefined)
-    throw new RoleNotAllowedError(data.role)
+  const refusal =
+    data.is_active === false
+      ? new AccountInactiveError("Account inactive")
+      : !isRole(data.role)
+        ? new ResponseShapeError("Login returned an unknown role")
+        : roles.includes(data.role)
+          ? null
+          : new RoleNotAllowedError(data.role)
+  if (refusal) {
+    // the server already set its cookies, so close that session before refusing
+    await closeServerSession(client).catch(() => undefined)
+    throw refusal
   }
 
-  if (cookies) {
-    saveCsrfToken(data.csrf_token)
-    markRefreshed()
-  } else if (typeof access === "string")
-    saveTokens(access, typeof refresh === "string" ? refresh : undefined)
+  saveCsrfToken(data.csrf_token)
+  markRefreshed()
   saveUser(data)
 
   const session = readSession()
@@ -100,19 +74,16 @@ export async function login(
   return session.user
 }
 
-/** Revokes the refresh token on the server, then clears the session regardless. */
 let signingOut = false
 
 /** True once this tab chose to sign out, so the expired-session prompt stays shut. */
 export const isSigningOut = () => signingOut
 
-export async function logout(client: Client) {
+/** Ends the session on the server, then clears it here regardless. */
+export async function logout(client: HttpClient) {
   signingOut = true
-  const refresh = getRefreshToken()
   try {
-    if (usesCookies(client)) await closeCookieSession(client)
-    else if (refresh)
-      await client.post("user/v1/logout/", { refresh_token: refresh })
+    await closeServerSession(client)
   } catch {
     /* the local session goes either way */
   } finally {
