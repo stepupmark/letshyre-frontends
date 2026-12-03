@@ -154,6 +154,7 @@ class FakeXhr {
   status = 0
   responseText = ""
   headers: Record<string, string> = {}
+  withCredentials = false
   sent: unknown
   constructor() {
     FakeXhr.last = this
@@ -194,7 +195,7 @@ describe("xhrUpload", () => {
   it("reports progress and resolves with the JSON body", async () => {
     const progress: number[] = []
     const done = xhrUpload(
-      client({ getAuthHeader: () => "Bearer t" }),
+      client({ credentials: "include", getCsrfToken: () => "csrf" }),
       "/jd/",
       new FormData(),
       {
@@ -207,7 +208,8 @@ describe("xhrUpload", () => {
 
     expect(await done).toEqual({ parsed: true })
     expect(progress).toEqual([0.5, 1])
-    expect(FakeXhr.last.headers.Authorization).toBe("Bearer t")
+    expect(FakeXhr.last.headers["X-CSRFToken"]).toBe("csrf")
+    expect(FakeXhr.last.withCredentials).toBe(true)
   })
 
   it("rejects with the caller's reason when aborted", async () => {
