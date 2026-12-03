@@ -58,8 +58,10 @@ From the backend engineer's notes and the dev API, 2026-12-03:
 4. Can `refresh_token` be `SameSite=Strict` with a path limited to the refresh and logout
    endpoints? It is sent on every API call today.
 5. `refresh_csrf` on `.letshyre.ai` can be read, and overwritten, by any `letshyre.ai` subdomain,
-   including the public site. Please also check `Origin` against the app and admin origins on
-   refresh and logout.
+   including the public site. A page there can set its own value and send the same header, so the
+   header-equals-cookie check passes. Please tie the CSRF value to the refresh token (store it with
+   the token, or sign it with the token's ID) and refuse a value that wasn't issued with that token.
+   Please also check `Origin` against the app and admin origins on refresh and logout.
 6. App and admin share one cookie name on one API host, so signing in to admin replaces the app
    session in that browser. Can the cookie be chosen by `Origin` (or admin get its own host)?
 7. Is reuse of an old refresh token treated as theft (revoke the family)? How many seconds of grace
@@ -94,7 +96,8 @@ Done on `feat/cookie-auth`:
 
 - [ ] No refresh token in any response body; no token in `localStorage` or `sessionStorage`.
 - [ ] The refresh cookie has the attributes agreed in question 4.
-- [ ] A refresh without the CSRF header, or from an unknown origin, is refused.
+- [ ] A refresh without the CSRF header, with a CSRF value not issued for that refresh token, or
+      from an unknown origin, is refused.
 - [ ] An idle tab refreshes and retries without the user noticing; two tabs refreshing at once
       don't sign each other out.
 - [ ] A refresh cookie copied before logout or password reset gets 401 afterwards.
