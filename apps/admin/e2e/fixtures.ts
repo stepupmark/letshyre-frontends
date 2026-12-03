@@ -29,7 +29,7 @@ export const CREDIT = {
 export const signedIn = (user: Record<string, unknown>) => ({
   success: true,
   message: "Login successful",
-  data: { ...user, access_token: "e2e-access", csrf_token: "e2e-csrf" },
+  data: { ...user, access_token: "e2e-access" },
 })
 
 // credentialed calls need the exact origin echoed back, not *
@@ -119,7 +119,6 @@ export const test = base.extend<{
         // once per tab, so a sign-out in the test sticks across reloads
         if (sessionStorage.getItem("e2e-seeded")) return
         sessionStorage.setItem("e2e-seeded", "1")
-        localStorage.setItem("csrfToken", "e2e-csrf")
         localStorage.setItem("user", JSON.stringify(user))
       }, ADMIN)
     })

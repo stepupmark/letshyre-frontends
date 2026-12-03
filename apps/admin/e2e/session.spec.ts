@@ -21,10 +21,5 @@ test("an expired session that can't be refreshed goes back to sign-in", async ({
   await expect(page).toHaveURL("/sign-in?reason=expired")
   await expect(page.getByRole("alert")).toContainText("Your session expired")
   expect(refreshed).toBe(1)
-  expect(
-    await page.evaluate(() => [
-      localStorage.getItem("user"),
-      localStorage.getItem("csrfToken"),
-    ])
-  ).toEqual([null, null])
+  expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull()
 })

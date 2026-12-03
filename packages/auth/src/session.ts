@@ -3,7 +3,6 @@ const KEYS = {
   access: "accessToken",
   refresh: "refreshToken",
   user: "user",
-  csrf: "csrfToken",
 } as const
 
 const CHAT_PREFIX = "chat:v1:"
@@ -70,16 +69,13 @@ export function saveAccessToken(token: string) {
   accessToken = token
 }
 
-const csrfCookie = () => {
+// set by the API on .letshyre.ai without HttpOnly, rotated on every refresh
+export function getCsrfToken() {
   try {
-    return /(?:^|;\s*)csrftoken=([^;]+)/.exec(document.cookie)?.[1] ?? null
+    return /(?:^|;\s*)refresh_csrf=([^;]+)/.exec(document.cookie)?.[1] ?? null
   } catch {
     return null
   }
-}
-export const getCsrfToken = () => csrfCookie() ?? read(KEYS.csrf)
-export function saveCsrfToken(token: unknown) {
-  if (typeof token === "string" && token) write(KEYS.csrf, token)
 }
 
 const listeners = new Set<() => void>()
@@ -95,7 +91,6 @@ function withoutTokens(record: Record<string, unknown>) {
     access_token: _a,
     access: _aa,
     token: _t,
-    csrf_token: _c,
     ...user
   } = record
   return user

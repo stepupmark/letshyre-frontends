@@ -2,11 +2,9 @@ import { HttpError, ResponseShapeError, type HttpClient } from "@workspace/api"
 
 import {
   clearSession,
-  getCsrfToken,
   isRole,
   readSession,
   saveAccessToken,
-  saveCsrfToken,
   saveUser,
   ROLES,
   type Role,
@@ -33,13 +31,8 @@ const record = (value: unknown): Record<string, unknown> =>
     : {}
 
 // the server finds the session by its refresh cookie, so no access token is needed
-function closeServerSession(client: HttpClient) {
-  const csrf = getCsrfToken()
-  return client.post("user/v1/logout_cookie/", undefined, {
-    auth: false,
-    headers: csrf ? { "X-CSRFToken": csrf } : {},
-  })
-}
+const closeServerSession = (client: HttpClient) =>
+  client.post("user/v1/logout_cookie/", undefined, { auth: false })
 
 /** Signs in and stores the session. The returned role decides where to go. */
 export async function login(
@@ -73,7 +66,6 @@ export async function login(
     throw new ResponseShapeError("Login returned no access token")
   }
   saveAccessToken(data.access_token)
-  saveCsrfToken(data.csrf_token)
   saveUser(data)
 
   const session = readSession()

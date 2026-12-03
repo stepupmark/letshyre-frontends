@@ -4,7 +4,7 @@ import { axe, expect, reply, test, USERS } from "./fixtures"
 
 const signedIn = (user: Record<string, unknown>) => ({
   success: true,
-  data: { access_token: "e2e-access", csrf_token: "e2e-csrf", ...user },
+  data: { access_token: "e2e-access", ...user },
 })
 
 const enterCode = async (page: Page) => {

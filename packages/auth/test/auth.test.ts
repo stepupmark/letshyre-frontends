@@ -50,7 +50,7 @@ beforeEach(() => {
 
 function signIn(user: Record<string, unknown> = { id: "1", role: "Employer" }) {
   localStorage.setItem("user", JSON.stringify(user))
-  localStorage.setItem("csrfToken", "old-csrf")
+  document.cookie = "refresh_csrf=old-csrf"
 }
 
 const authed = (onSessionExpired = vi.fn()) =>
@@ -71,10 +71,10 @@ describe("session refresh", () => {
       }),
       http.post(url("user/v1/login_refresh_cookie/"), async ({ request }) => {
         refreshes++
-        expect(request.headers.get("x-csrftoken")).toBe("old-csrf")
+        expect(request.headers.get("x-refresh-csrf")).toBe("old-csrf")
         await delay(20)
         return HttpResponse.json({
-          data: { access_token: "new", csrf_token: "new-csrf" },
+          data: { access_token: "new" },
         })
       })
     )
@@ -84,7 +84,6 @@ describe("session refresh", () => {
 
     expect(refreshes).toBe(1)
     expect(sent).toEqual([null, null, "Bearer new", "Bearer new"])
-    expect(localStorage.getItem("csrfToken")).toBe("new-csrf")
     expect(JSON.stringify(localStorage)).not.toContain('"new"')
   })
 
@@ -107,7 +106,6 @@ describe("session refresh", () => {
     await expect(client.get("/jobs/")).rejects.toBeInstanceOf(HttpError)
     expect(onSessionExpired).toHaveBeenCalledOnce()
     expect(readSession().status).toBe("guest")
-    expect(localStorage.getItem("csrfToken")).toBeNull()
   })
 
   it("lets a guest's 401 through without refreshing or expiring", async () => {
@@ -143,7 +141,6 @@ describe("login and logout", () => {
             id: "1",
             role: "Candidate",
             access_token: "acc",
-            csrf_token: "csrf",
           },
         })
       ),
@@ -157,7 +154,6 @@ describe("login and logout", () => {
 
     expect(readSession().status).toBe("signed-in")
     expect(await client.get("/jobs/")).toEqual({ auth: "Bearer acc" })
-    expect(localStorage.getItem("csrfToken")).toBe("csrf")
     expect(JSON.stringify(localStorage)).not.toContain("acc")
   })
 
@@ -226,7 +222,6 @@ describe("login and logout", () => {
     await logout(authed())
 
     expect(readSession().status).toBe("guest")
-    expect(localStorage.getItem("csrfToken")).toBeNull()
     expect(localStorage.getItem("onboardingDraft")).toBe("keep")
     expect(sessionStorage.getItem("chat:v1:42")).toBeNull()
     expect(sessionStorage.getItem("chat:v1:public")).toBe("[]")
@@ -323,7 +318,6 @@ describe("session store", () => {
     clearSession()
 
     expect(readSession().status).toBe("guest")
-    expect(localStorage.getItem("csrfToken")).toBeNull()
     expect(sessionStorage.getItem("chat:v1:employer")).toBeNull()
     expect(sessionStorage.getItem("chat:v1:public")).toBe("[]")
     expect(localStorage.getItem("draft:post-job")).toBe("{}")

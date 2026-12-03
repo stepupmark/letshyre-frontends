@@ -126,7 +126,6 @@ export const test = base.extend<{
           // once per tab, so a sign-out in the test sticks across reloads
           if (sessionStorage.getItem("e2e-seeded")) return
           sessionStorage.setItem("e2e-seeded", "1")
-          localStorage.setItem("csrfToken", "e2e-csrf")
           localStorage.setItem("user", JSON.stringify(user))
           if (!tips) localStorage.setItem("tips:v1:seen", "search,credits")
         },

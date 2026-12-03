@@ -6,7 +6,6 @@ import {
   getCsrfToken,
   readSession,
   saveAccessToken,
-  saveCsrfToken,
 } from "./session.ts"
 
 export interface RefresherOptions {
@@ -61,7 +60,7 @@ export function createRefresher({
         credentials: "include",
         headers: {
           Accept: "application/json",
-          ...(csrf ? { "X-CSRFToken": csrf } : {}),
+          ...(csrf ? { "X-Refresh-CSRF": csrf } : {}),
         },
         signal: AbortSignal.timeout(timeoutMs),
       })
@@ -80,7 +79,6 @@ export function createRefresher({
     const access = data?.access_token ?? data?.access
     if (typeof access !== "string" || !access) return expire()
     saveAccessToken(access)
-    saveCsrfToken(data?.csrf_token)
     return true
   }
 

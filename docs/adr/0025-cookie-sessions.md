@@ -16,10 +16,10 @@ API calls still authenticate with `Authorization: Bearer`; the API ignores cooki
 - Every client call sends `credentials: "include"` and `Authorization: Bearer <access>` when the tab
   has a token.
 - A 401, including the first call after a reload or in a new tab, posts to
-  `login_refresh_cookie/` with `X-CSRFToken`, takes the new access token from the body and retries
+  `login_refresh_cookie/` with `X-Refresh-CSRF`, takes the new access token from the body and retries
   once. A Web Lock makes tabs take turns, because the backend rotates the refresh cookie.
-- The CSRF token is read from a `csrftoken` cookie when the page can see one, otherwise from
-  `csrf_token` in the login or refresh body, kept in `localStorage` as `csrfToken`.
+- The CSRF token is the `refresh_csrf` cookie, which the API sets on `.letshyre.ai` without
+  `HttpOnly` and rotates on every refresh. The apps read it and send it back as `X-Refresh-CSRF`.
 - The user record, without tokens, stays in `localStorage` under `user`, so guards stay synchronous
   and tabs hear each other sign in and out. A tab reloads when another signs in as someone else,
   because the refresh cookie is shared.
@@ -33,6 +33,6 @@ API calls still authenticate with `Authorization: Bearer`; the API ignores cooki
   memory or call refresh, so the access token must be short-lived (it is 5 hours today).
 - A reload costs one extra request: the first call gets a 401 and refreshes.
 - The backend must answer credentialed CORS for the exact app and admin origins, including
-  `Authorization` and `X-CSRFToken` in the allowed headers.
+  `Authorization` and `X-Refresh-CSRF` in the allowed headers.
 - Everyone signed in before the switch signs in once more.
 - Open backend questions are in [cookie-auth-plan.md](../security/cookie-auth-plan.md).
