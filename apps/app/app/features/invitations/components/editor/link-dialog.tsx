@@ -11,7 +11,7 @@ import {
 } from "@workspace/ui/components/dialog"
 import { useState } from "react"
 
-import { INVITE_HREF, isWebAddress } from "../../lib/link"
+import { INVITE_HREF, isLinkAddress } from "../../lib/link"
 import { LinkTarget } from "./link-target"
 
 export function LinkDialog({
@@ -42,7 +42,7 @@ export function LinkDialog({
           className="flex flex-col gap-6"
           onSubmit={(event) => {
             event.preventDefault()
-            if (href !== INVITE_HREF && !isWebAddress(href)) {
+            if (href !== INVITE_HREF && !isLinkAddress(href)) {
               setError(t("link.urlError"))
               return
             }

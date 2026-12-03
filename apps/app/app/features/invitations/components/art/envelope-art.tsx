@@ -1,4 +1,3 @@
-/** A letter sliding into its envelope, with a merge field already filled. */
 export function EnvelopeArt() {
   return (
     <svg viewBox="0 0 200 140" aria-hidden="true" className="w-40">

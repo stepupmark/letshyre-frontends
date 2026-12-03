@@ -142,12 +142,13 @@ function TemplateOption({
 }) {
   const { t } = useTranslation("invitations")
   const reasonId = useId()
+  const radioId = useId()
   const block = sendBlock(template)
 
   return (
-    <label
+    <div
       data-blocked={Boolean(block)}
-      className="group relative flex cursor-pointer items-center gap-3 rounded-lg border bg-card px-4 py-3 transition-colors hover:bg-muted/40 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-[blocked=true]:cursor-default data-[blocked=true]:bg-muted/30"
+      className="group relative flex items-center gap-3 rounded-lg border bg-card pe-4 transition-colors hover:bg-muted/40 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-[blocked=true]:bg-muted/30"
     >
       {selected && (
         <m.span
@@ -157,29 +158,35 @@ function TemplateOption({
           className="pointer-events-none absolute -inset-px rounded-lg border-2 border-brand"
         />
       )}
-      <RadioGroupItem
-        value={template.id}
-        disabled={Boolean(block)}
-        aria-describedby={block ? reasonId : undefined}
-        className="sr-only absolute"
-      />
-      <span
-        aria-hidden="true"
-        className="flex size-5 shrink-0 items-center justify-center rounded-full border bg-background transition-colors group-has-data-checked:border-brand group-has-data-checked:bg-brand group-has-data-checked:text-background group-data-[blocked=true]:opacity-40"
+      <label
+        htmlFor={radioId}
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-3 ps-4 group-data-[blocked=true]:cursor-default"
       >
-        <Check
-          className="size-3 scale-0 transition-transform duration-200 group-has-data-checked:scale-100 motion-reduce:transition-none"
-          strokeWidth={3}
+        <RadioGroupItem
+          id={radioId}
+          value={template.id}
+          disabled={Boolean(block)}
+          aria-describedby={block ? reasonId : undefined}
+          className="sr-only absolute"
         />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate font-medium group-data-[blocked=true]:text-muted-foreground">
-          {template.name}
+        <span
+          aria-hidden="true"
+          className="flex size-5 shrink-0 items-center justify-center rounded-full border bg-background transition-colors group-has-data-checked:border-brand group-has-data-checked:bg-brand group-has-data-checked:text-background group-data-[blocked=true]:opacity-40"
+        >
+          <Check
+            className="size-3 scale-0 transition-transform duration-200 group-has-data-checked:scale-100 motion-reduce:transition-none"
+            strokeWidth={3}
+          />
         </span>
-        <span className="truncate text-sm text-muted-foreground">
-          <TokenText text={template.subject_template} />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate font-medium group-data-[blocked=true]:text-muted-foreground">
+            {template.name}
+          </span>
+          <span className="truncate text-sm text-muted-foreground">
+            <TokenText text={template.subject_template} />
+          </span>
         </span>
-      </span>
+      </label>
       {block && (
         <span id={reasonId} className="flex shrink-0 items-center gap-2">
           <StatusBadge tone="neutral">
@@ -195,6 +202,6 @@ function TemplateOption({
           </AppLink>
         </span>
       )}
-    </label>
+    </div>
   )
 }

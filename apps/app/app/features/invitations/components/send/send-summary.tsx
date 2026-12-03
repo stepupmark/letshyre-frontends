@@ -2,7 +2,7 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
-import type { ReactNode } from "react"
+import { useDeferredValue, type ReactNode } from "react"
 
 import { AnimatedNumber } from "@/components/animated-number"
 import { duration, ease } from "@/lib/motion"
@@ -16,7 +16,6 @@ import { Monogram } from "../shared/monogram"
 
 const STACK = 4
 
-/** The invitation as it stands; rows appear as they're filled in. */
 export function SendSummary({
   template,
   role,
@@ -113,7 +112,7 @@ export function SendSummary({
                     ))}
                   </AnimatePresence>
                   {extra > 0 && (
-                    <span className="grid size-7 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground tabular-nums ring-2 ring-card">
+                    <span className="grid size-7 place-items-center rounded-full bg-muted text-xs font-medium text-foreground tabular-nums ring-2 ring-card">
                       +{extra}
                     </span>
                   )}
@@ -227,11 +226,13 @@ function MiniEmail({
   person: { candidate_name: string; job_role: string }
 }) {
   const { t } = useTranslation("invitations")
+  const deferred = useDeferredValue(person)
   const { html } = useEmailPreview({
     templateId: template.id,
     subject: template.subject_template,
     body: template.body_html_template,
-    person,
+    person: deferred,
+    server: false,
   })
   return (
     <div className="absolute inset-x-0 top-0 w-[200%] origin-top-left scale-50 rtl:origin-top-right">

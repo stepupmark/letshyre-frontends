@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” está lista para editar",
-    "copyFailed": "No se hizo la copia. Inténtalo de nuevo.",
     "deleted": "“{{name}}” eliminada",
-    "deleteFailed": "No se eliminó la plantilla. Inténtalo de nuevo.",
-    "saved": "Plantilla guardada",
-    "saveFailed": "Tus cambios no se guardaron. Inténtalo de nuevo.",
-    "sendFailed": "No se envió nada. Revisa tu conexión e inténtalo de nuevo."
+    "saved": "Plantilla guardada"
   },
   "editor": {
     "name": "Nombre de la plantilla",
@@ -184,8 +180,11 @@
     "import": "Importar archivo",
     "dropHere": "Suelta el archivo para importarlo",
     "fileTooLarge": "El archivo supera 1 MB. Divídelo y sube las partes.",
-    "fileWrongType": "Usa un archivo .csv o .txt.",
+    "fileWrongType": "Usa un archivo .csv, .txt o .xlsx.",
     "fileUnreadable": "No se pudo leer el archivo. Guárdalo como CSV e inténtalo de nuevo.",
+    "fileNoEmails": "No se encontraron direcciones de correo en {{name}}.",
+    "importHint": "Una persona por línea, con nombre y correo. CSV, TXT o Excel, hasta 1 MB.",
+    "sample": "Descargar un ejemplo",
     "reportAdded_one": "{{count}} añadido",
     "reportAdded_many": "{{count}} añadidos",
     "reportAdded_other": "{{count}} añadidos",
@@ -220,7 +219,16 @@
     "reportRepeat_other": "{{count}} duplicados",
     "reportUnread_one": "{{count}} no válido",
     "reportUnread_many": "{{count}} no válidos",
-    "reportUnread_other": "{{count}} no válidos"
+    "reportUnread_other": "{{count}} no válidos",
+    "reportOverflow_one": "Por encima del límite, guardados en el cuadro: {{count}}",
+    "reportOverflow_many": "Por encima del límite, guardados en el cuadro: {{count}}",
+    "reportOverflow_other": "Por encima del límite, guardados en el cuadro: {{count}}",
+    "leftover_one": "{{count}} candidato de tu último borrador sigue en la lista.",
+    "leftover_many": "{{count}} candidatos de tu último borrador siguen en la lista.",
+    "leftover_other": "{{count}} candidatos de tu último borrador siguen en la lista.",
+    "leftoverKeep": "Conservarlos",
+    "leftoverClear": "Empezar de cero",
+    "removed": "Se quitó {{email}}"
   },
   "result": {
     "titleSent_one": "invitación en camino",
@@ -235,5 +243,17 @@
     "done": "Volver a invitaciones",
     "missedNote": "Ya invitado o no puede recibir correos.",
     "tryAgain": "Reintentar"
+  },
+  "failed": {
+    "copy": "No se hizo la copia",
+    "delete": "No se eliminó la plantilla",
+    "save": "No se guardaron tus cambios",
+    "send": "No se envió nada"
+  },
+  "failure": {
+    "network": "Revisa tu conexión e inténtalo de nuevo.",
+    "busy": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
+    "server": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
+    "refused": "Revisa los datos e inténtalo de nuevo."
   }
 }

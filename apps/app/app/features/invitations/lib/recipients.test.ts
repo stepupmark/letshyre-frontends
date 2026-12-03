@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest"
 
-import { addRecipients, notQueued, parseRecipients } from "./recipients"
+import {
+  addRecipients,
+  notQueued,
+  parseRecipients,
+  recipientLine,
+} from "./recipients"
 
 describe("parseRecipients", () => {
   test("reads the formats people paste", () => {
@@ -35,6 +40,33 @@ describe("parseRecipients", () => {
     expect(invalid).toEqual([])
   })
 
+  test("reads people by the header's columns, whatever their order", () => {
+    const { found, invalid } = parseRecipients(
+      [
+        "Title;E-mail address;Last name;First name",
+        'Engineer;jane@acme.com;Doe;"Jane, Dr"',
+        "Designer;mailto:wei@acme.com;Chen;Wei",
+        "Manager;;Raman;Priya",
+      ].join("\n")
+    )
+    expect(found).toEqual([
+      { email: "jane@acme.com", name: "Jane, Dr Doe" },
+      { email: "wei@acme.com", name: "Wei Chen" },
+    ])
+    expect(invalid).toEqual(["Manager;;Raman;Priya"])
+  })
+
+  test("finds an address inside other text", () => {
+    const { found, invalid } = parseRecipients(
+      "Contact: jane.doe@acme.com (HR)\n<li>bo@acme.co.uk</li>"
+    )
+    expect(found).toEqual([
+      { email: "jane.doe@acme.com", name: "Jane Doe" },
+      { email: "bo@acme.co.uk", name: "Bo" },
+    ])
+    expect(invalid).toEqual([])
+  })
+
   test("reports what isn't an address instead of guessing", () => {
     const { found, invalid } = parseRecipients("jane@acme\nJohn <john@>\nhello")
     expect(found).toEqual([])
@@ -56,6 +88,22 @@ test("the same address in another case is added once", () => {
     "bo@acme.com",
   ])
   expect(result.duplicates).toBe(2)
+})
+
+test("fills the list to the limit and hands back whoever doesn't fit", () => {
+  const person = (n: number) => ({ email: `p${n}@acme.com`, name: `P${n}` })
+  const current = [person(1), person(2)]
+  const result = addRecipients(
+    current,
+    [person(2), person(3), person(4), person(5)],
+    3
+  )
+  expect(result.list).toEqual([person(1), person(2), person(3)])
+  expect(result).toMatchObject({ added: 1, duplicates: 1 })
+  expect(result.overflow).toEqual([person(4), person(5)])
+  expect(
+    parseRecipients(result.overflow.map(recipientLine).join("\n")).found
+  ).toEqual(result.overflow)
 })
 
 test("anyone the API didn't queue is reported as not sent", () => {

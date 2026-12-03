@@ -1,8 +1,13 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Switch } from "@workspace/ui/components/switch"
-import { ChevronLeft, ChevronRight, Info } from "lucide-react"
+import { ChevronLeft, ChevronRight, CircleAlert, Info } from "lucide-react"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useId, useState, type KeyboardEvent } from "react"
@@ -19,10 +24,12 @@ export function ReviewStep({
   template,
   recipients,
   role,
+  problem,
 }: {
   template: Template
   recipients: Recipient[]
   role: string
+  problem?: string | null
 }) {
   const { t } = useTranslation("invitations")
   const locale = useLocale()
@@ -59,6 +66,13 @@ export function ReviewStep({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
+      {problem && (
+        <Alert variant="destructive" className="lg:col-span-2">
+          <CircleAlert />
+          <AlertTitle>{t("failed.send")}</AlertTitle>
+          <AlertDescription>{problem}</AlertDescription>
+        </Alert>
+      )}
       <aside className="min-w-0 overflow-hidden rounded-lg border max-lg:hidden lg:sticky lg:top-20">
         <h3
           id={listId}

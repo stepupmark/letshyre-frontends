@@ -40,6 +40,7 @@
     "react-easy-crop": "^6.2.5",
     "react-hook-form": "catalog:",
     "react-router": "catalog:",
+    "read-excel-file": "^9.3.20",
     "sonner": "catalog:",
     "zod": "catalog:"
   },

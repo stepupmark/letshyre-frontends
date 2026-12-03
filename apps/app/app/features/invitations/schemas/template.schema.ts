@@ -15,9 +15,7 @@ export type Template = z.infer<typeof templateSchema>
 
 export const parseTemplate = unwrap(templateSchema)
 
-export const parseTemplates = unwrap(
-  paginated(templateSchema).transform((page) => page.results)
-)
+export const parseTemplatePage = unwrap(paginated(templateSchema))
 
 const previewSchema = z.looseObject({
   subject: z.string(),

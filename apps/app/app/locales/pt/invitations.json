@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "“{{name}}” está pronto para editar",
-    "copyFailed": "A cópia não foi feita. Tente de novo.",
     "deleted": "“{{name}}” excluído",
-    "deleteFailed": "O modelo não foi excluído. Tente de novo.",
-    "saved": "Modelo salvo",
-    "saveFailed": "Suas alterações não foram salvas. Tente de novo.",
-    "sendFailed": "Nada foi enviado. Verifique sua conexão e tente de novo."
+    "saved": "Modelo salvo"
   },
   "editor": {
     "name": "Nome do modelo",
@@ -184,8 +180,11 @@
     "import": "Importar arquivo",
     "dropHere": "Solte o arquivo para importá-lo",
     "fileTooLarge": "O arquivo passa de 1 MB. Divida e envie as partes.",
-    "fileWrongType": "Use um arquivo .csv ou .txt.",
+    "fileWrongType": "Use um arquivo .csv, .txt ou .xlsx.",
     "fileUnreadable": "Não foi possível ler o arquivo. Salve como CSV e tente de novo.",
+    "fileNoEmails": "Nenhum endereço de e-mail encontrado em {{name}}.",
+    "importHint": "Uma pessoa por linha, com nome e e-mail. CSV, TXT ou Excel, até 1 MB.",
+    "sample": "Baixar um exemplo",
     "reportAdded_one": "{{count}} adicionado",
     "reportAdded_many": "{{count}} adicionados",
     "reportAdded_other": "{{count}} adicionados",
@@ -220,7 +219,16 @@
     "reportRepeat_other": "{{count}} duplicados",
     "reportUnread_one": "{{count}} inválido",
     "reportUnread_many": "{{count}} inválidos",
-    "reportUnread_other": "{{count}} inválidos"
+    "reportUnread_other": "{{count}} inválidos",
+    "reportOverflow_one": "Acima do limite, mantidos na caixa: {{count}}",
+    "reportOverflow_many": "Acima do limite, mantidos na caixa: {{count}}",
+    "reportOverflow_other": "Acima do limite, mantidos na caixa: {{count}}",
+    "leftover_one": "{{count}} candidato do seu último rascunho ainda está na lista.",
+    "leftover_many": "{{count}} candidatos do seu último rascunho ainda estão na lista.",
+    "leftover_other": "{{count}} candidatos do seu último rascunho ainda estão na lista.",
+    "leftoverKeep": "Manter",
+    "leftoverClear": "Começar do zero",
+    "removed": "{{email}} removido"
   },
   "result": {
     "titleSent_one": "convite a caminho",
@@ -235,5 +243,17 @@
     "done": "Voltar aos convites",
     "missedNote": "Já convidado ou não pode receber e-mails.",
     "tryAgain": "Tentar de novo"
+  },
+  "failed": {
+    "copy": "A cópia não foi criada",
+    "delete": "O modelo não foi excluído",
+    "save": "Suas alterações não foram salvas",
+    "send": "Nada foi enviado"
+  },
+  "failure": {
+    "network": "Verifique sua conexão e tente de novo.",
+    "busy": "Muitas solicitações. Aguarde um minuto e tente de novo.",
+    "server": "Algo deu errado do nosso lado. Tente de novo em instantes.",
+    "refused": "Confira os dados e tente de novo."
   }
 }

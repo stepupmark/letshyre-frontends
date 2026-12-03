@@ -14,7 +14,6 @@ import { INVITE_HREF } from "../../lib/link"
 const INVITE = "invite"
 const WEB = "web"
 
-/** Where a link or button goes: the candidate's invite link, or a web address. */
 export function LinkTarget({
   href,
   error,

@@ -15,7 +15,6 @@ function FieldToken({ field }: { field: string }) {
   )
 }
 
-/** A subject line with its merge fields drawn as tokens. */
 export function TokenText({ text }: { text: string }) {
   return piecesOf(text).map((piece, i) =>
     "field" in piece ? (

@@ -4,7 +4,6 @@ import { useEmailPreview } from "../../hooks/use-email-preview"
 import type { Template } from "../../schemas/template.schema"
 import { EmailFrame } from "../preview/email-frame"
 
-/** The email as a candidate sees it, at half size. */
 export function TemplateThumbnail({ template }: { template: Template }) {
   const { t } = useTranslation("invitations")
   const { html } = useEmailPreview({
@@ -15,6 +14,7 @@ export function TemplateThumbnail({ template }: { template: Template }) {
       candidate_name: t("preview.sampleName"),
       job_role: t("preview.sampleRole"),
     },
+    server: false,
   })
 
   return (

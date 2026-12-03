@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
+import { failureOf } from "../lib/failure"
 import { previewKey, templatesQuery } from "../queries/templates.queries"
 import type { TemplateValues } from "../schemas/template-form.schema"
 import type { Template } from "../schemas/template.schema"
@@ -49,7 +50,11 @@ export function useUpdateTemplate({
           shown = true
         }
       }
-      if (!shown) toast.error(t("toast.saveFailed"))
+      if (shown) return
+      const failure = failureOf(error)
+      toast.error(t("failed.save"), {
+        description: failure.reason ?? t(failure.key),
+      })
     },
   })
 }

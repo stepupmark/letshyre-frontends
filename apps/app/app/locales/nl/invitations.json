@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "‘{{name}}’ staat klaar om te bewerken",
-    "copyFailed": "De kopie is niet gemaakt. Probeer het opnieuw.",
     "deleted": "‘{{name}}’ verwijderd",
-    "deleteFailed": "Het sjabloon is niet verwijderd. Probeer het opnieuw.",
-    "saved": "Sjabloon opgeslagen",
-    "saveFailed": "Je wijzigingen zijn niet opgeslagen. Probeer het opnieuw.",
-    "sendFailed": "Er is niets verzonden. Controleer je verbinding en probeer het opnieuw."
+    "saved": "Sjabloon opgeslagen"
   },
   "editor": {
     "name": "Naam sjabloon",
@@ -184,8 +180,11 @@
     "import": "Bestand importeren",
     "dropHere": "Zet het bestand neer om het te importeren",
     "fileTooLarge": "Dat bestand is groter dan 1 MB. Splits het en upload de delen.",
-    "fileWrongType": "Gebruik een .csv- of .txt-bestand.",
+    "fileWrongType": "Gebruik een .csv-, .txt- of .xlsx-bestand.",
     "fileUnreadable": "Het bestand kon niet worden gelezen. Sla het op als CSV en probeer het opnieuw.",
+    "fileNoEmails": "Geen e-mailadressen gevonden in {{name}}.",
+    "importHint": "Eén persoon per regel, met naam en e-mailadres. CSV, TXT of Excel, tot 1 MB.",
+    "sample": "Voorbeeld downloaden",
     "reportAdded_one": "{{count}} toegevoegd",
     "reportAdded_other": "{{count}} toegevoegd",
     "clear": "Lijst leegmaken",
@@ -216,7 +215,14 @@
     "reportRepeat_one": "{{count}} dubbel",
     "reportRepeat_other": "{{count}} dubbel",
     "reportUnread_one": "{{count}} ongeldig",
-    "reportUnread_other": "{{count}} ongeldig"
+    "reportUnread_other": "{{count}} ongeldig",
+    "reportOverflow_one": "Boven de limiet, in het vak bewaard: {{count}}",
+    "reportOverflow_other": "Boven de limiet, in het vak bewaard: {{count}}",
+    "leftover_one": "{{count}} kandidaat uit je laatste concept staat nog op de lijst.",
+    "leftover_other": "{{count}} kandidaten uit je laatste concept staan nog op de lijst.",
+    "leftoverKeep": "Behouden",
+    "leftoverClear": "Opnieuw beginnen",
+    "removed": "{{email}} verwijderd"
   },
   "result": {
     "titleSent_one": "uitnodiging onderweg",
@@ -229,5 +235,17 @@
     "done": "Terug naar uitnodigingen",
     "missedNote": "Al uitgenodigd of kan geen e-mail ontvangen.",
     "tryAgain": "Opnieuw proberen"
+  },
+  "failed": {
+    "copy": "De kopie is niet gemaakt",
+    "delete": "De sjabloon is niet verwijderd",
+    "save": "Je wijzigingen zijn niet opgeslagen",
+    "send": "Er is niets verzonden"
+  },
+  "failure": {
+    "network": "Controleer je verbinding en probeer het opnieuw.",
+    "busy": "Te veel verzoeken. Wacht een minuut en probeer het opnieuw.",
+    "server": "Er ging bij ons iets mis. Probeer het zo opnieuw.",
+    "refused": "Controleer de gegevens en probeer het opnieuw."
   }
 }

@@ -44,12 +44,8 @@
   },
   "toast": {
     "copied": "«{{name}}» جاهز للتعديل",
-    "copyFailed": "لم تُنشأ النسخة. حاول مرة أخرى.",
     "deleted": "حُذف «{{name}}»",
-    "deleteFailed": "لم يُحذف القالب. حاول مرة أخرى.",
-    "saved": "حُفظ القالب",
-    "saveFailed": "لم تُحفظ تغييراتك. حاول مرة أخرى.",
-    "sendFailed": "لم يُرسَل شيء. تحقق من اتصالك وحاول مرة أخرى."
+    "saved": "حُفظ القالب"
   },
   "editor": {
     "name": "اسم القالب",
@@ -184,8 +180,11 @@
     "import": "استيراد ملف",
     "dropHere": "أفلت الملف لاستيراده",
     "fileTooLarge": "حجم الملف أكبر من 1 ميغابايت. قسّمه وارفع الأجزاء.",
-    "fileWrongType": "استخدم ملف .csv أو .txt.",
+    "fileWrongType": "استخدم ملف .csv أو .txt أو .xlsx.",
     "fileUnreadable": "تعذّرت قراءة الملف. احفظه بصيغة CSV وحاول مرة أخرى.",
+    "fileNoEmails": "لم يُعثر على عناوين بريد إلكتروني في {{name}}.",
+    "importHint": "شخص واحد في كل سطر، مع الاسم والبريد الإلكتروني. CSV أو TXT أو Excel، حتى 1 ميغابايت.",
+    "sample": "تنزيل نموذج",
     "reportAdded_zero": "لم يُضف أحد",
     "reportAdded_one": "أُضيف واحد",
     "reportAdded_two": "أُضيف اثنان",
@@ -232,7 +231,22 @@
     "reportUnread_two": "غير صالح: {{count}}",
     "reportUnread_few": "غير صالح: {{count}}",
     "reportUnread_many": "غير صالح: {{count}}",
-    "reportUnread_other": "غير صالح: {{count}}"
+    "reportUnread_other": "غير صالح: {{count}}",
+    "reportOverflow_zero": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_one": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_two": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_few": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_many": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_other": "فوق الحد، بقيت في المربع: {{count}}",
+    "leftover_zero": "لا يوجد مرشحون من مسودتك الأخيرة في القائمة.",
+    "leftover_one": "لا يزال مرشح واحد من مسودتك الأخيرة في القائمة.",
+    "leftover_two": "لا يزال مرشحان من مسودتك الأخيرة في القائمة.",
+    "leftover_few": "لا يزال {{count}} مرشحين من مسودتك الأخيرة في القائمة.",
+    "leftover_many": "لا يزال {{count}} مرشحًا من مسودتك الأخيرة في القائمة.",
+    "leftover_other": "لا يزال {{count}} مرشح من مسودتك الأخيرة في القائمة.",
+    "leftoverKeep": "الإبقاء عليهم",
+    "leftoverClear": "البدء من جديد",
+    "removed": "تمت إزالة {{email}}"
   },
   "result": {
     "titleSent_zero": "دعوات في الطريق",
@@ -253,5 +267,17 @@
     "done": "العودة إلى الدعوات",
     "missedNote": "مدعو مسبقًا أو لا يمكنه استلام البريد.",
     "tryAgain": "حاول مرة أخرى"
+  },
+  "failed": {
+    "copy": "لم تُنشأ النسخة",
+    "delete": "لم يُحذف القالب",
+    "save": "لم تُحفظ تغييراتك",
+    "send": "لم يُرسَل شيء"
+  },
+  "failure": {
+    "network": "تحقق من اتصالك وحاول مرة أخرى.",
+    "busy": "طلبات كثيرة جدًا. انتظر دقيقة وحاول مرة أخرى.",
+    "server": "حدث خطأ من جهتنا. حاول مرة أخرى بعد قليل.",
+    "refused": "تحقق من البيانات وحاول مرة أخرى."
   }
 }

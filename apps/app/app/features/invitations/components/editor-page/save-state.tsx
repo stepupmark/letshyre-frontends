@@ -17,7 +17,7 @@ export function SaveState({
   return (
     <span
       aria-live="polite"
-      className="relative hidden text-sm text-muted-foreground sm:grid"
+      className="relative grid text-sm text-muted-foreground"
     >
       <AnimatePresence initial={false} mode="popLayout">
         {state && (
@@ -37,7 +37,9 @@ export function SaveState({
             ) : (
               <Check aria-hidden="true" className="size-4 text-success" />
             )}
-            {state === "dirty" ? t("editor.unsaved") : t("editor.saved")}
+            <span className="max-sm:sr-only">
+              {state === "dirty" ? t("editor.unsaved") : t("editor.saved")}
+            </span>
           </m.span>
         )}
       </AnimatePresence>

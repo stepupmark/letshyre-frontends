@@ -30,7 +30,7 @@ export function CopyDialog({
 }) {
   const { t } = useTranslation(["invitations", "common"])
   const [name, setName] = useState(() =>
-    copyName(source.name, taken, t("copy.suffix"))
+    copyName(source.name, taken, t("copy.suffix"), NAME_LIMIT)
   )
   const [error, setError] = useState<string>()
   const copy = useCopyTemplate({
@@ -72,7 +72,6 @@ export function CopyDialog({
             label={t("copy.name")}
             value={name}
             autoComplete="off"
-            maxLength={NAME_LIMIT + 20}
             error={error}
             onChange={(event) => {
               setName(event.target.value)

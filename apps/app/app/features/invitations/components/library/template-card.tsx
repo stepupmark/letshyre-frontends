@@ -1,4 +1,5 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { Button } from "@workspace/ui/components/button"
 import { PenLine, Send } from "lucide-react"
 import type { ReactNode } from "react"
 import { href } from "react-router"
@@ -7,6 +8,7 @@ import { AppLink } from "@/components/app-link"
 import { StatusBadge } from "@/components/status-badge"
 import { buttonLink } from "@/lib/button-link"
 
+import { sendBlock } from "../../lib/sendable"
 import type { Template } from "../../schemas/template.schema"
 import { TokenText } from "../shared/field-token"
 import { TemplateThumbnail } from "./template-thumbnail"
@@ -26,7 +28,7 @@ export function TemplateCard({
 }) {
   const { t } = useTranslation("invitations")
   const locale = useLocale()
-  const inactive = template.is_active === false
+  const block = sendBlock(template)
   const edited = template.updated_at
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
         new Date(template.updated_at)
@@ -47,8 +49,12 @@ export function TemplateCard({
             >
               {template.name}
             </AppLink>
-            {inactive && (
-              <StatusBadge tone="neutral">{t("library.inactive")}</StatusBadge>
+            {block && (
+              <StatusBadge tone="neutral">
+                {block === "inactive"
+                  ? t("library.inactive")
+                  : t("send.notReady")}
+              </StatusBadge>
             )}
           </h2>
           {menu}
@@ -73,13 +79,20 @@ export function TemplateCard({
             {t("library.edit")}
           </AppLink>
         )}
-        <AppLink
-          to={`${href("/employer/invitations/send")}?template=${template.id}&step=candidates`}
-          className={buttonLink()}
-        >
-          <Send className="rtl:-scale-x-100" />
-          {t("library.sendOne")}
-        </AppLink>
+        {block ? (
+          <Button disabled>
+            <Send className="rtl:-scale-x-100" />
+            {t("library.sendOne")}
+          </Button>
+        ) : (
+          <AppLink
+            to={`${href("/employer/invitations/send")}?template=${template.id}&step=candidates`}
+            className={buttonLink()}
+          >
+            <Send className="rtl:-scale-x-100" />
+            {t("library.sendOne")}
+          </AppLink>
+        )}
       </div>
     </article>
   )

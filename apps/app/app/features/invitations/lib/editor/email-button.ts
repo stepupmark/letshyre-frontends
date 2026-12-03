@@ -1,7 +1,13 @@
 import { Node } from "@tiptap/react"
 
 import { allowedHref, INVITE_HREF } from "../link"
-import { BUTTON_TONES, BUTTON_WRAP, styled, toneOf } from "../email-styles"
+import {
+  BUTTON_TONES,
+  BUTTON_WRAP,
+  safeStyle,
+  styled,
+  toneOf,
+} from "../email-styles"
 
 export interface EmailButtonOptions {
   onEdit: (pos: number) => void
@@ -39,8 +45,11 @@ export const EmailButton = Node.create<EmailButtonOptions>({
           ? element.dataset.href
           : INVITE_HREF,
         label: element.dataset.label ?? "",
-        style: element.dataset.style ?? BUTTON_TONES.primary,
-        wrap: element.dataset.wrap ?? null,
+        style: safeStyle(element.dataset.style) ?? BUTTON_TONES.primary,
+        wrap:
+          element.dataset.wrap === undefined
+            ? null
+            : (safeStyle(element.dataset.wrap) ?? ""),
       }),
     },
   ],
