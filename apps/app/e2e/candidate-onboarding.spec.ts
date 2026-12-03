@@ -270,7 +270,7 @@ test("signing out of onboarding leaves no draft on the device", async ({
     "POST /user/v1/candidate_profile/": (route) =>
       reply(route, { success: true, data: { is_profile_complete: false } }),
     // held, so the page stays put to be checked
-    "POST /user/v1/logout/": () => new Promise(() => undefined),
+    "POST /user/v1/logout_cookie/": () => new Promise(() => undefined),
   })
   await signInAs("candidate")
   await page.goto("/employee/onboarding")

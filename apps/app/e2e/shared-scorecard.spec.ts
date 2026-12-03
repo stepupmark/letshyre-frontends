@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 
-import { axe, expect, test, watch } from "./fixtures"
+import { axe, expect, reply, test, watch } from "./fixtures"
 
 const ID = "a1b2c3d4e5f6"
 const ENDPOINT = `GET /user/v1/public/shared-candidate/${ID}`
@@ -20,10 +20,7 @@ test("a shared scorecard opens without a session and a refresh doesn't spend ano
   await api({
     [ENDPOINT]: async (route) => {
       views++
-      await route.fulfill({
-        json: report,
-        headers: { "access-control-allow-origin": "*" },
-      })
+      await reply(route, report)
     },
   })
 
@@ -54,11 +51,11 @@ test("a shared scorecard opens without a session and a refresh doesn't spend ano
 test("an expired link says so and what to do", async ({ page, api }) => {
   await api({
     [ENDPOINT]: async (route) => {
-      await route.fulfill({
-        status: 404,
-        json: { success: false, message: "This share link has expired." },
-        headers: { "access-control-allow-origin": "*" },
-      })
+      await reply(
+        route,
+        { success: false, message: "This share link has expired." },
+        404
+      )
     },
   })
 

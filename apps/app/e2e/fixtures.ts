@@ -45,15 +45,21 @@ const DEFAULTS: Handlers = {
 type Handler = ((route: Route) => Promise<void>) | Record<string, unknown>
 type Handlers = Record<string, Handler>
 
-const CORS = {
-  "access-control-allow-origin": "*",
-  "access-control-allow-headers": "*",
-  "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+// credentialed calls need the exact origin echoed back, not *
+async function cors(route: Route) {
+  const request = route.request()
+  return {
+    "access-control-allow-origin": (await request.headerValue("origin")) ?? "",
+    "access-control-allow-credentials": "true",
+    "access-control-allow-headers":
+      (await request.headerValue("access-control-request-headers")) ?? "",
+    "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  }
 }
 
 /** Answers a mocked call from a handler, with the CORS headers the browser needs. */
-export const reply = (route: Route, json: unknown, status = 200) =>
-  route.fulfill({ status, json, headers: CORS })
+export const reply = async (route: Route, json: unknown, status = 200) =>
+  route.fulfill({ status, json, headers: await cors(route) })
 
 /** The browser never reaches the real API; unknown calls fail the test. */
 async function mockApi(page: Page, overrides: Handlers, unhandled: string[]) {
@@ -61,15 +67,19 @@ async function mockApi(page: Page, overrides: Handlers, unhandled: string[]) {
   await page.route(`${API}/**`, async (route) => {
     const request = route.request()
     if (request.method() === "OPTIONS")
-      return route.fulfill({ status: 204, headers: CORS })
+      return route.fulfill({ status: 204, headers: await cors(route) })
     const key = `${request.method()} ${new URL(request.url()).pathname}`
     const handler = handlers[key]
     if (typeof handler === "function") return handler(route)
     if (handler === undefined) {
       unhandled.push(key)
-      return route.fulfill({ status: 501, headers: CORS, json: {} })
+      return route.fulfill({
+        status: 501,
+        headers: await cors(route),
+        json: {},
+      })
     }
-    return route.fulfill({ status: 200, headers: CORS, json: handler })
+    return reply(route, handler)
   })
 }
 
@@ -116,8 +126,7 @@ export const test = base.extend<{
           // once per tab, so a sign-out in the test sticks across reloads
           if (sessionStorage.getItem("e2e-seeded")) return
           sessionStorage.setItem("e2e-seeded", "1")
-          localStorage.setItem("accessToken", "e2e-access")
-          localStorage.setItem("refreshToken", "e2e-refresh")
+          localStorage.setItem("csrfToken", "e2e-csrf")
           localStorage.setItem("user", JSON.stringify(user))
           if (!tips) localStorage.setItem("tips:v1:seen", "search,credits")
         },

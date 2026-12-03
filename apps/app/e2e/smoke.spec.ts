@@ -1,4 +1,4 @@
-import { axe, expect, test, watch } from "./fixtures"
+import { axe, expect, reply, test, watch } from "./fixtures"
 
 test("the employer shell renders under the production CSP", async ({
   page,
@@ -47,11 +47,11 @@ test("sign out ends the session on the server and here", async ({
   api,
   signInAs,
 }) => {
-  let revoked: unknown
+  let revoked = 0
   await api({
-    "POST /user/v1/logout/": async (route) => {
-      revoked = route.request().postDataJSON()
-      await route.fulfill({ json: { success: true } })
+    "POST /user/v1/logout_cookie/": async (route) => {
+      revoked++
+      await reply(route, { success: true })
     },
   })
   await signInAs("employer")
@@ -85,6 +85,6 @@ test("sign out ends the session on the server and here", async ({
   await expect(page).toHaveURL("/")
   expect(prompted).toBe(false)
   await expect(page.getByRole("link", { name: /I'm hiring/ })).toBeVisible()
-  expect(revoked).toEqual({ refresh_token: "e2e-refresh" })
+  expect(revoked).toBe(1)
   expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull()
 })

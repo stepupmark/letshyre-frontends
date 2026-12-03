@@ -4,7 +4,7 @@ import { axe, expect, reply, test, USERS } from "./fixtures"
 
 const signedIn = (user: Record<string, unknown>) => ({
   success: true,
-  data: { access_token: "new-access", refresh_token: "new-refresh", ...user },
+  data: { csrf_token: "e2e-csrf", ...user },
 })
 
 const enterCode = async (page: Page) => {
@@ -16,7 +16,7 @@ test("an employer page asks employers to sign in and returns to it", async ({
   api,
 }) => {
   await api({
-    "POST /user/v1/login/": async (route) => {
+    "POST /user/v1/login_cookie/": async (route) => {
       const { password } = route.request().postDataJSON() as {
         password: string
       }
@@ -53,8 +53,9 @@ test("a job seeker on the employer page gets the same error as a wrong password"
   api,
 }) => {
   await api({
-    "POST /user/v1/login/": (route) => reply(route, signedIn(USERS.candidate)),
-    "POST /user/v1/logout/": (route) => reply(route, {}),
+    "POST /user/v1/login_cookie/": (route) =>
+      reply(route, signedIn(USERS.candidate)),
+    "POST /user/v1/logout_cookie/": (route) => reply(route, {}),
   })
 
   await page.goto("/employer/sign-in")
@@ -66,9 +67,7 @@ test("a job seeker on the employer page gets the same error as a wrong password"
     "That email and password don't match"
   )
   await expect(page.getByLabel("Password", { exact: true })).toBeFocused()
-  expect(
-    await page.evaluate(() => localStorage.getItem("accessToken"))
-  ).toBeNull()
+  expect(await page.evaluate(() => localStorage.getItem("user"))).toBeNull()
 })
 
 test("an employer registers, verifies email and mobile, and lands on onboarding", async ({
@@ -102,7 +101,7 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
       registered = route.request().postDataJSON() as Record<string, unknown>
       await reply(route, { success: true })
     },
-    "POST /user/v1/login/": (route) =>
+    "POST /user/v1/login_cookie/": (route) =>
       reply(route, signedIn(USERS.employerNew)),
   })
 
@@ -307,9 +306,9 @@ test("when the session ends, signing in again keeps the open page", async ({
       expired
         ? reply(route, { detail: "token expired" }, 401)
         : reply(route, { success: true, data: { available_credits: 12 } }),
-    "POST /user/v1/login_refresh/": (route) =>
+    "POST /user/v1/login_refresh_cookie/": (route) =>
       reply(route, { detail: "refresh expired" }, 401),
-    "POST /user/v1/login/": async (route) => {
+    "POST /user/v1/login_cookie/": async (route) => {
       expired = false
       await reply(route, signedIn(USERS.employer))
     },

@@ -1,14 +1,34 @@
 // Saves real staging responses as e2e fixtures, with personal data replaced.
-// usage: STAGING_API=... STAGING_TOKEN=... node scripts/capture-fixtures.ts
+// usage: STAGING_API=... STAGING_EMAIL=... STAGING_PASSWORD=... node scripts/capture-fixtures.ts
 
 import { writeFileSync } from "node:fs"
 
 const ENDPOINTS = ["/payment/v1/employer_credits/"]
 
-const api = process.env.STAGING_API
-const token = process.env.STAGING_TOKEN
-if (!api || !token) {
-  console.error("Set STAGING_API and STAGING_TOKEN (a staging test account)")
+const {
+  STAGING_API: api,
+  STAGING_EMAIL: email,
+  STAGING_PASSWORD: password,
+} = process.env
+if (!api || !email || !password) {
+  console.error(
+    "Set STAGING_API, STAGING_EMAIL and STAGING_PASSWORD (a staging test account)"
+  )
+  process.exit(1)
+}
+const ORIGIN = "https://app.letshyre.ai"
+
+const login = await fetch(new URL("/user/v1/login_cookie/", api), {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Origin: ORIGIN },
+  body: JSON.stringify({ email, password }),
+})
+const cookie = login.headers
+  .getSetCookie()
+  .map((line) => line.split(";")[0])
+  .join("; ")
+if (!login.ok || !cookie) {
+  console.error(`sign-in failed: ${String(login.status)}`)
   process.exit(1)
 }
 
@@ -27,7 +47,7 @@ function scrub(value: unknown, key = ""): unknown {
 
 for (const path of ENDPOINTS) {
   const response = await fetch(new URL(path, api), {
-    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    headers: { Cookie: cookie, Origin: ORIGIN, Accept: "application/json" },
   })
   if (!response.ok) {
     console.error(`${path}: ${response.status}`)
