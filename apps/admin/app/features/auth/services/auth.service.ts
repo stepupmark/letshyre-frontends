@@ -23,7 +23,8 @@ function assertOk(
 }
 
 export const authService = {
-  login: (input: LoginInput) => login(api, input, { roles: [ROLES.admin] }),
+  login: (input: LoginInput) =>
+    login(api, { ...input, role: ROLES.admin }, { roles: [ROLES.admin] }),
 
   logout: () => logout(api),
 
