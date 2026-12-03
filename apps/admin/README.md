@@ -6,7 +6,7 @@ packages, English only and never indexed. Background in [ADR 0015](../../docs/ad
 
 ```bash
 cp .env.example .env
-pnpm dev            # http://localhost:5176
+pnpm dev            # http://localhost:5175
 pnpm build          # build/client, then postbuild checks
 pnpm preview        # serves the build with its CSP as a header
 pnpm test:e2e       # playwright + axe against the build
@@ -15,7 +15,7 @@ pnpm test:e2e       # playwright + axe against the build
 | Variable            | Notes                                                                                                                                        |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `VITE_API_BASE_URL` | API root, `https://api.letshyre.ai/`. Must be https in production builds.                                                                    |
-| `DEV_API_TARGET`    | Dev only. With `VITE_API_BASE_URL=http://localhost:5176/api/`, the dev server forwards `/api` here so the session cookies land on localhost. |
+| `DEV_API_TARGET`    | Dev only. With `VITE_API_BASE_URL=http://localhost:5175/api/`, the dev server forwards `/api` here so the session cookies land on localhost. |
 
 ## How a page works
 

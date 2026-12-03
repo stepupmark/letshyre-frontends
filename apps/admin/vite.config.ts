@@ -25,6 +25,7 @@ function devProxy(mode: string): Record<string, ProxyOptions> | undefined {
     "/api": {
       target,
       changeOrigin: true,
+      cookieDomainRewrite: "",
       rewrite: (path) => path.replace(/^\/api/, ""),
     },
   }

@@ -39,7 +39,7 @@ Problems found on 2026-12-03:
 1. Remove `access_token` (and any refresh token) from the bodies of `login_cookie/` and
    `login_refresh_cookie/`. Keep the user fields; add `csrf_token` (question 9).
 2. Which host serves the new endpoints today, and which non-production API can we proxy to in local
-   development? It must accept `Origin: http://localhost:5175` (app) and `http://localhost:5176`
+   development? It must accept `Origin: http://localhost:5174` (app) and `http://localhost:5175`
    (admin).
 3. Use separate cookies for the app and admin, chosen by the request's `Origin`, and refuse an app
    cookie on admin endpoints and the reverse. Both apps call the same API host, so one cookie name
@@ -148,8 +148,8 @@ before the backend answers; step 6 needs questions 1 to 9 answered.
 
 - Each app's `vite.config.ts` proxies `/api` to `DEV_API_TARGET` (read with `loadEnv`, not a
   `VITE_` variable, so it never reaches the bundle), strips the `/api` prefix, and keeps the
-  browser's `Origin`. `.env.example` sets `VITE_API_BASE_URL=http://localhost:5175/api/` (admin
-  `5176`).
+  browser's `Origin`. `.env.example` sets `VITE_API_BASE_URL=http://localhost:5174/api/` (admin
+  `5175`).
 - Chrome and Firefox keep `Secure` cookies on `http://localhost`; Safari doesn't, so develop sign-in
   in Chrome or Firefox. Note this in each app's README.
 
