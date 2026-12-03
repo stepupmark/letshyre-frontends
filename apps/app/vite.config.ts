@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { reactRouter } from "@react-router/dev/vite"
 import tailwindcss from "@tailwindcss/vite"
 import { computeReadiness } from "@workspace/i18n/node"
-import { defineConfig, loadEnv, type Plugin } from "vite"
+import { defineConfig, loadEnv, type Plugin, type ProxyOptions } from "vite"
 
 import { parseEnv } from "./app/lib/env.schema.ts"
 
@@ -71,6 +71,19 @@ export default map`
   }
 }
 
+// the API's cookies only reach localhost when its calls go through the dev server
+function devProxy(mode: string): Record<string, ProxyOptions> | undefined {
+  const target = loadEnv(mode, import.meta.dirname, "DEV_").DEV_API_TARGET
+  if (!target) return undefined
+  return {
+    "/api": {
+      target,
+      changeOrigin: true,
+      rewrite: (path) => path.replace(/^\/api/, ""),
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   parseEnv(loadEnv(mode, import.meta.dirname, "VITE_"))
   const locales = readyLocales()
@@ -79,7 +92,7 @@ export default defineConfig(({ mode }) => {
     resolve: { tsconfigPaths: true },
     plugins: [tailwindcss(), reactRouter(), catalogs(locales)],
     define: { __APP_LOCALES__: JSON.stringify(locales) },
-    server: { port: 5175 },
+    server: { port: 5175, proxy: devProxy(mode) },
     // "localhost" races ::1 and times out on Windows
     preview: { host: "127.0.0.1" },
   }

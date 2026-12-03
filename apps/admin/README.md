@@ -12,9 +12,10 @@ pnpm preview        # serves the build with its CSP as a header
 pnpm test:e2e       # playwright + axe against the build
 ```
 
-| Variable            | Notes                                                                     |
-| ------------------- | ------------------------------------------------------------------------- |
-| `VITE_API_BASE_URL` | API root, `https://api.letshyre.ai/`. Must be https in production builds. |
+| Variable            | Notes                                                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL` | API root, `https://api.letshyre.ai/`. Must be https in production builds.                                                                    |
+| `DEV_API_TARGET`    | Dev only. With `VITE_API_BASE_URL=http://localhost:5176/api/`, the dev server forwards `/api` here so the session cookies land on localhost. |
 
 ## How a page works
 
