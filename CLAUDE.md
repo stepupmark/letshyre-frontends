@@ -119,7 +119,8 @@ Motion explains a change; it doesn't decorate (ADR 0008).
 - Each app's `scripts/postbuild.ts` checks the CSP and an initial JS budget (gzip): marketing
   280 kB (plus 60 kB per HTML page), app 180 kB, admin 175 kB. Lazy-load anything a first screen
   doesn't need.
-- Tokens stay in `localStorage` under the legacy keys (ADR 0005, docs/security/token-storage.md).
+- Sessions live in the API's HttpOnly cookies; no token is ever stored or read by our code (ADR 0025,
+  docs/security/token-storage.md).
 - User-supplied links go through `safeUrl` from `@workspace/api`; redirect targets through `safeNext`.
 
 ## Components and functions

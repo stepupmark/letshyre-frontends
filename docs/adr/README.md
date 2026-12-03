@@ -9,7 +9,7 @@ record that supersedes the old one; old records stay as written.
 | [0002](./0002-react-router-rendering.md)    | React Router 8: prerendered marketing, SPA app              | Accepted                                              |
 | [0003](./0003-shadcn-defaults.md)           | shadcn defaults, never edited; status tokens beside them    | Accepted                                              |
 | [0004](./0004-incremental-rollout.md)       | Incremental rollout on `letshyre.ai`; subdomain later       | Superseded by [0022](./0022-hosting-s3-cloudfront.md) |
-| [0005](./0005-session-storage.md)           | Tokens stay in `localStorage` under the legacy keys         | Accepted                                              |
+| [0005](./0005-session-storage.md)           | Tokens stay in `localStorage` under the legacy keys         | Superseded by [0025](./0025-cookie-sessions.md)       |
 | [0006](./0006-data-layer.md)                | `ky` + Zod-parsed responses, TanStack Query, RHF + Zod      | Accepted                                              |
 | [0007](./0007-i18n-readiness.md)            | A locale ships whole and reviewed, or not at all            | Accepted                                              |
 | [0008](./0008-motion.md)                    | Motion only where it explains a change                      | Accepted                                              |
@@ -29,3 +29,4 @@ record that supersedes the old one; old records stay as written.
 | [0022](./0022-hosting-s3-cloudfront.md)     | Hosting on S3 and CloudFront, three origins, no redirects   | Accepted                                              |
 | [0023](./0023-one-typeface.md)              | Schibsted Grotesk in every app                              | Accepted                                              |
 | [0024](./0024-admin-brand-text.md)          | Brand-coloured text in admin                                | Accepted                                              |
+| [0025](./0025-cookie-sessions.md)           | Sessions live in HttpOnly cookies                           | Accepted                                              |
