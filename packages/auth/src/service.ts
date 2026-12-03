@@ -4,7 +4,9 @@ import {
   clearSession,
   getRefreshToken,
   isRole,
+  markRefreshed,
   readSession,
+  saveCsrfToken,
   saveTokens,
   saveUser,
   ROLES,
@@ -31,23 +33,39 @@ const record = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : {}
 
+type Client = HttpClient & { mode?: "bearer" | "cookie" }
+
+const usesCookies = (client: Client) => client.mode === "cookie"
+
+const closeCookieSession = (client: Client) =>
+  client
+    .post("user/v1/logout_cookie/", undefined, { auth: false })
+    .catch(() => undefined)
+
 /** Signs in and stores the session. The returned role decides where to go. */
 export async function login(
-  client: HttpClient,
+  client: Client,
   credentials: { email: string; password: string },
   { roles = [ROLES.employer, ROLES.candidate] }: { roles?: Role[] } = {}
 ): Promise<User> {
+  const cookies = usesCookies(client)
   const json = record(
-    await client.post("user/v1/login/", credentials, { auth: false })
+    await client.post(
+      cookies ? "user/v1/login_cookie/" : "user/v1/login/",
+      credentials,
+      { auth: false }
+    )
   )
   if (json.success === false) throw new HttpError(200, json)
   const data = record(json.data ?? json)
 
   const access = data.access_token ?? data.access ?? data.token
-  if (typeof access !== "string")
+  if (!cookies && typeof access !== "string")
     throw new ResponseShapeError("Login returned no token")
-  if (data.is_active === false)
+  if (data.is_active === false) {
+    if (cookies) await closeCookieSession(client)
     throw new AccountInactiveError("Account inactive")
+  }
 
   // checked before anything is stored, so other tabs never see a stray session
   if (!isRole(data.role))
@@ -55,7 +73,8 @@ export async function login(
   const refresh = data.refresh_token ?? data.refresh
   if (!roles.includes(data.role)) {
     // the server already opened a session, so close it before refusing
-    if (typeof refresh === "string")
+    if (cookies) await closeCookieSession(client)
+    else if (typeof refresh === "string" && typeof access === "string")
       await client
         .post(
           "user/v1/logout/",
@@ -66,7 +85,11 @@ export async function login(
     throw new RoleNotAllowedError(data.role)
   }
 
-  saveTokens(access, typeof refresh === "string" ? refresh : undefined)
+  if (cookies) {
+    saveCsrfToken(data.csrf_token)
+    markRefreshed()
+  } else if (typeof access === "string")
+    saveTokens(access, typeof refresh === "string" ? refresh : undefined)
   saveUser(data)
 
   const session = readSession()
@@ -83,11 +106,12 @@ let signingOut = false
 /** True once this tab chose to sign out, so the expired-session prompt stays shut. */
 export const isSigningOut = () => signingOut
 
-export async function logout(client: HttpClient) {
+export async function logout(client: Client) {
   signingOut = true
   const refresh = getRefreshToken()
   try {
-    if (refresh)
+    if (usesCookies(client)) await closeCookieSession(client)
+    else if (refresh)
       await client.post("user/v1/logout/", { refresh_token: refresh })
   } catch {
     /* the local session goes either way */

@@ -22,6 +22,7 @@ import {
 } from "../src/service.ts"
 import {
   clearSession,
+  onAccountSwitch,
   readSession,
   subscribe,
   updateUser,
@@ -260,6 +261,161 @@ describe("token refresh", () => {
     ).rejects.toBeInstanceOf(HttpError)
     expect(onSessionExpired).toHaveBeenCalledOnce()
     expect(readSession().status).toBe("guest")
+  })
+})
+
+describe("cookie sessions", () => {
+  const cookieClient = (onSessionExpired = vi.fn()) =>
+    createAuthedClient({
+      baseUrl: BASE,
+      mode: "cookie",
+      retries: 0,
+      onSessionExpired,
+    })
+  const signInWithCookie = () => {
+    localStorage.setItem("user", JSON.stringify({ id: "1", role: "Employer" }))
+    localStorage.setItem("csrfToken", "old-csrf")
+  }
+
+  it("renews once for concurrent 401s, keeps the new CSRF token and retries", async () => {
+    signInWithCookie()
+    let renewed = false
+    let refreshes = 0
+    server.use(
+      http.get(url("jobs/"), () =>
+        renewed
+          ? HttpResponse.json({ ok: true })
+          : HttpResponse.json({}, { status: 401 })
+      ),
+      http.post(url("user/v1/login_refresh_cookie/"), async ({ request }) => {
+        refreshes++
+        expect(request.headers.get("x-csrftoken")).toBe("old-csrf")
+        await delay(20)
+        renewed = true
+        return HttpResponse.json({ data: { csrf_token: "new-csrf" } })
+      })
+    )
+    const client = cookieClient()
+
+    await Promise.all([client.get("/jobs/"), client.get("/jobs/")])
+
+    expect(refreshes).toBe(1)
+    expect(localStorage.getItem("csrfToken")).toBe("new-csrf")
+    expect(Object.keys(localStorage)).not.toContain("accessToken")
+  })
+
+  it("retries without renewing when another tab renewed after the request went out", async () => {
+    signInWithCookie()
+    let refreshes = 0
+    let calls = 0
+    server.use(
+      http.get(url("jobs/"), () => {
+        calls++
+        if (calls > 1) return HttpResponse.json({ ok: true })
+        localStorage.setItem("refreshedAt", String(Date.now() + 1))
+        return HttpResponse.json({}, { status: 401 })
+      }),
+      http.post(url("user/v1/login_refresh_cookie/"), () => {
+        refreshes++
+        return HttpResponse.json({})
+      })
+    )
+
+    await expect(cookieClient().get("/jobs/")).resolves.toEqual({ ok: true })
+    expect(refreshes).toBe(0)
+  })
+
+  it("ends the session when renewing is refused, but keeps it when the server is down", async () => {
+    signInWithCookie()
+    let status = 503
+    server.use(
+      http.get(url("jobs/"), () => HttpResponse.json({}, { status: 401 })),
+      http.post(url("user/v1/login_refresh_cookie/"), () =>
+        HttpResponse.json({}, { status })
+      )
+    )
+    const onSessionExpired = vi.fn()
+    const client = cookieClient(onSessionExpired)
+
+    await expect(client.get("/jobs/")).rejects.toThrow()
+    expect(readSession().status).toBe("signed-in")
+
+    status = 401
+    await expect(client.get("/jobs/")).rejects.toBeInstanceOf(HttpError)
+    expect(onSessionExpired).toHaveBeenCalledOnce()
+    expect(readSession().status).toBe("guest")
+    expect(localStorage.getItem("csrfToken")).toBeNull()
+  })
+
+  it("signs out a session that still holds the old tokens", () => {
+    signIn()
+    cookieClient()
+    expect(readSession().status).toBe("guest")
+    expect(localStorage.getItem("refreshToken")).toBeNull()
+  })
+
+  it("stores the user and CSRF token, never the token in the body", async () => {
+    server.use(
+      http.post(url("user/v1/login_cookie/"), () =>
+        HttpResponse.json({
+          success: true,
+          data: {
+            id: "1",
+            role: "Candidate",
+            access_token: "acc",
+            csrf_token: "csrf",
+          },
+        })
+      )
+    )
+
+    await login(cookieClient(), { email: "a@b.in", password: "x" })
+
+    expect(readSession().status).toBe("signed-in")
+    expect(localStorage.getItem("csrfToken")).toBe("csrf")
+    expect(JSON.stringify(localStorage)).not.toContain("acc")
+  })
+
+  it("closes the server session when the role doesn't belong here", async () => {
+    const closed = vi.fn()
+    server.use(
+      http.post(url("user/v1/login_cookie/"), () =>
+        HttpResponse.json({ data: { id: "1", role: "Employer" } })
+      ),
+      http.post(url("user/v1/logout_cookie/"), () => {
+        closed()
+        return new HttpResponse(null, { status: 204 })
+      })
+    )
+
+    await expect(
+      login(
+        cookieClient(),
+        { email: "a@b.in", password: "x" },
+        { roles: ["Candidate"] }
+      )
+    ).rejects.toBeInstanceOf(RoleNotAllowedError)
+    expect(closed).toHaveBeenCalledOnce()
+    expect(readSession().status).toBe("guest")
+  })
+
+  it("tells a tab when another tab signs in as someone else", () => {
+    signInWithCookie()
+    const switched = vi.fn()
+    const stop = onAccountSwitch(switched)
+    const write = (user: Record<string, unknown> | null) => {
+      if (user) localStorage.setItem("user", JSON.stringify(user))
+      else localStorage.removeItem("user")
+      window.dispatchEvent(new StorageEvent("storage", { key: "user" }))
+    }
+
+    write({ id: "1", role: "Employer", name: "renamed" })
+    write(null)
+    expect(switched).not.toHaveBeenCalled()
+
+    write({ id: "2", role: "Candidate" })
+    expect(switched).toHaveBeenCalledOnce()
+    stop()
   })
 })
 

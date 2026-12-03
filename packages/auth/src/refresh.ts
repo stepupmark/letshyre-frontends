@@ -3,8 +3,12 @@ import { HttpError, NetworkError } from "@workspace/api"
 import {
   clearSession,
   getAccessToken,
+  getCsrfToken,
   getRefreshToken,
+  lastRefreshAt,
+  markRefreshed,
   readSession,
+  saveCsrfToken,
   saveTokens,
 } from "./session.ts"
 
@@ -92,6 +96,64 @@ export function createRefresher({
   // a 401 can arrive after another request already refreshed, so compare with the token it sent
   return (failedAccess = getAccessToken()) => {
     inflight ??= withTabLock(() => run(failedAccess)).finally(() => {
+      inflight = null
+    })
+    return inflight
+  }
+}
+
+/**
+ * Renews the cookie session on a 401. Resolves false when it is over; rejects, keeping it, when
+ * the network or server failed.
+ */
+export function createCookieRefresher({
+  baseUrl,
+  timeoutMs = 15_000,
+  onExpired,
+  fetch: fetchImpl = (...args) => globalThis.fetch(...args),
+}: RefresherOptions): (sentAt: number) => Promise<boolean> {
+  const root = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
+  const endpoint = new URL("user/v1/login_refresh_cookie/", root)
+  let inflight: Promise<boolean> | null = null
+
+  async function run(sentAt: number) {
+    if (lastRefreshAt() > sentAt) return true
+    if (readSession().status !== "signed-in") return false
+
+    const csrf = getCsrfToken()
+    let response: Response
+    try {
+      response = await fetchImpl(endpoint, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          Accept: "application/json",
+          ...(csrf ? { "X-CSRFToken": csrf } : {}),
+        },
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    } catch (error) {
+      throw new NetworkError("Session refresh failed", { cause: error })
+    }
+    if (isTransient(response.status)) throw new HttpError(response.status)
+    if (!response.ok) {
+      clearSession()
+      onExpired?.()
+      return false
+    }
+
+    const json = (await response.json().catch(() => null)) as Record<
+      string,
+      unknown
+    > | null
+    const data = (json?.data ?? json) as Record<string, unknown> | null
+    saveCsrfToken(data?.csrf_token)
+    markRefreshed()
+    return true
+  }
+
+  return (sentAt) => {
+    inflight ??= withTabLock(() => run(sentAt)).finally(() => {
       inflight = null
     })
     return inflight

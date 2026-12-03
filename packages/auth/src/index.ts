@@ -1,4 +1,9 @@
-export { createAuthedClient, type AuthedClientOptions } from "./client.ts"
+export {
+  createAuthedClient,
+  type AuthedClient,
+  type AuthedClientOptions,
+  type AuthMode,
+} from "./client.ts"
 export {
   authRedirect,
   guestRedirect,
@@ -20,6 +25,7 @@ export {
 } from "./service.ts"
 export {
   clearSession,
+  onAccountSwitch,
   readSession,
   ROLES,
   subscribe,

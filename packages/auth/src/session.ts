@@ -3,6 +3,8 @@ const KEYS = {
   access: "accessToken",
   refresh: "refreshToken",
   user: "user",
+  csrf: "csrfToken",
+  refreshedAt: "refreshedAt",
 } as const
 
 const CHAT_PREFIX = "chat:v1:"
@@ -61,6 +63,19 @@ function remove(key: string) {
 
 export const getAccessToken = () => read(KEYS.access)
 export const getRefreshToken = () => read(KEYS.refresh)
+export const hasLegacyTokens = () =>
+  read(KEYS.access) !== null || read(KEYS.refresh) !== null
+
+export const getCsrfToken = () => read(KEYS.csrf)
+export function saveCsrfToken(token: unknown) {
+  if (typeof token === "string" && token) write(KEYS.csrf, token)
+}
+
+/** Shared by tabs, so a request sent before another tab's refresh just retries. */
+export const lastRefreshAt = () => Number(read(KEYS.refreshedAt) ?? 0)
+export const markRefreshed = () => {
+  write(KEYS.refreshedAt, String(Date.now()))
+}
 
 const listeners = new Set<() => void>()
 const notify = () => {
@@ -81,6 +96,7 @@ function withoutTokens(record: Record<string, unknown>) {
     access_token: _a,
     access: _aa,
     token: _t,
+    csrf_token: _c,
     ...user
   } = record
   return user
@@ -125,9 +141,7 @@ export function readSession(): Session {
 
 /** Removes the auth keys and signed-in chats; drafts and other app storage stay. */
 export function clearSession() {
-  remove(KEYS.access)
-  remove(KEYS.refresh)
-  remove(KEYS.user)
+  for (const key of Object.values(KEYS)) remove(key)
   try {
     const chats = window.sessionStorage
     const keys = Array.from({ length: chats.length }, (_, i) => chats.key(i))
@@ -141,7 +155,12 @@ export function clearSession() {
   notify()
 }
 
-const AUTH_KEYS = new Set<string | null>([...Object.values(KEYS), null])
+const AUTH_KEYS = new Set<string | null>([
+  KEYS.access,
+  KEYS.refresh,
+  KEYS.user,
+  null,
+])
 
 /** Fires on changes in this tab and, through the storage event, in every other tab. */
 export function subscribe(listener: () => void) {
@@ -152,6 +171,33 @@ export function subscribe(listener: () => void) {
   window.addEventListener("storage", onStorage)
   return () => {
     listeners.delete(listener)
+    window.removeEventListener("storage", onStorage)
+  }
+}
+
+const idOf = (raw: string | null): unknown => {
+  try {
+    const parsed: unknown = raw ? JSON.parse(raw) : null
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, unknown>).id
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** Calls back when another tab signs in as someone else; the cookie is shared, so this tab now acts as them. */
+export function onAccountSwitch(callback: () => void) {
+  let known = idOf(read(KEYS.user))
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== KEYS.user && event.key !== null) return
+    const next = idOf(read(KEYS.user))
+    if (next == null) return
+    if (known != null && next !== known) callback()
+    known = next
+  }
+  window.addEventListener("storage", onStorage)
+  return () => {
     window.removeEventListener("storage", onStorage)
   }
 }
