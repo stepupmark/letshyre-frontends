@@ -10,6 +10,11 @@ import { readRecipientFile, ReaderUnavailable } from "../lib/recipient-file"
 import { parseRecipients } from "../lib/recipients"
 
 const TOAST = "recipient-import"
+const PLACEMENT = {
+  id: TOAST,
+  position: "top-center",
+  richColors: true,
+} as const
 // quick reads finish before a loading toast would only flicker
 const LOADING_DELAY = 300
 
@@ -45,7 +50,7 @@ export function useRecipientImport() {
       [more && t("send.oneFileOnly"), summary(counts)]
         .filter(Boolean)
         .join(" · ") || undefined
-    const options = { id: TOAST, description }
+    const options = { ...PLACEMENT, description }
     const total = counts.added + counts.duplicates + counts.overflow
     switch (importOutcome(counts)) {
       case "all":
@@ -92,7 +97,7 @@ export function useRecipientImport() {
     const run = ++latest.current
     setImporting(true)
     const loading = setTimeout(() => {
-      toast.loading(t("send.importing"), { id: TOAST })
+      toast.loading(t("send.importing"), PLACEMENT)
     }, LOADING_DELAY)
     try {
       const parsed = parseRecipients(await readRecipientFile(picked))
