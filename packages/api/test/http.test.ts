@@ -31,47 +31,18 @@ describe("createHttpClient", () => {
     expect(await seen?.json()).toEqual({ a: 1 })
   })
 
-  it("sends cookies, and the CSRF token on unsafe calls only", async () => {
-    const seen: [string, string | null][] = []
+  it("adds the auth header only when one is provided", async () => {
+    const auth: (string | null)[] = []
     server.use(
-      http.all(url("me/"), ({ request }) => {
-        seen.push([request.method, request.headers.get("x-csrftoken")])
+      http.get(url("me/"), ({ request }) => {
+        auth.push(request.headers.get("authorization"))
         return HttpResponse.json({})
       })
     )
-    const fetchSpy = vi.fn((...args: Parameters<typeof fetch>) =>
-      globalThis.fetch(...args)
-    )
-    const api = client({
-      credentials: "include",
-      getCsrfToken: () => "csrf",
-      fetch: fetchSpy,
-    })
 
-    await api.get("/me/")
-    await api.delete("/me/")
-
-    expect(seen).toEqual([
-      ["GET", null],
-      ["DELETE", "csrf"],
-    ])
-    expect(fetchSpy.mock.calls[0]?.[1]?.credentials).toBe("include")
-  })
-
-  it("renews the session once on a CSRF failure, then gives up", async () => {
-    server.use(
-      http.post(url("me/"), () =>
-        HttpResponse.json({ code: "csrf_failed" }, { status: 403 })
-      )
-    )
-    const refreshAuth = vi.fn(() => Promise.resolve(true))
-    const onUnauthorized = vi.fn()
-
-    await expect(
-      client({ refreshAuth, onUnauthorized }).post("/me/")
-    ).rejects.toMatchObject({ status: 403 })
-    expect(refreshAuth).toHaveBeenCalledOnce()
-    expect(onUnauthorized).not.toHaveBeenCalled()
+    await client().get("/me/")
+    await client({ getAuthHeader: () => "Bearer t" }).get("/me/")
+    expect(auth).toEqual([null, "Bearer t"])
   })
 
   it("returns null for an empty body", async () => {

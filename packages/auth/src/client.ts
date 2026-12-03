@@ -3,25 +3,24 @@ import { createHttpClient, type HttpClientOptions } from "@workspace/api"
 import { createRefresher } from "./refresh.ts"
 import {
   clearSession,
-  getCsrfToken,
+  getAccessToken,
   hasLegacyTokens,
   readSession,
 } from "./session.ts"
 
 export interface AuthedClientOptions extends Omit<
   HttpClientOptions,
-  "credentials" | "getCsrfToken" | "refreshAuth" | "onUnauthorized"
+  "credentials" | "getAuthHeader" | "refreshAuth" | "onUnauthorized"
 > {
   /** The session ended: send the user to sign in. Not called for guests. */
   onSessionExpired: () => void
 }
 
-/** Talks to the API with its session cookies; the browser holds the session, never our code. */
 export function createAuthedClient({
   onSessionExpired,
   ...options
 }: AuthedClientOptions) {
-  // signed in before cookies: those tokens go, and the person signs in again
+  // tokens left in storage by the old flow: drop them and sign in again
   if (hasLegacyTokens()) clearSession()
   const refresh = createRefresher({
     baseUrl: options.baseUrl,
@@ -31,8 +30,12 @@ export function createAuthedClient({
   return createHttpClient({
     ...options,
     credentials: "include",
-    getCsrfToken,
-    refreshAuth: refresh,
+    getAuthHeader: () => {
+      const token = getAccessToken()
+      return token ? `Bearer ${token}` : null
+    },
+    refreshAuth: (sentAuth) =>
+      refresh(sentAuth?.replace(/^Bearer /, "") ?? null),
     onUnauthorized: () => {
       // still 401 after a good refresh; a failed refresh has already cleaned up
       if (readSession().status !== "signed-in") return

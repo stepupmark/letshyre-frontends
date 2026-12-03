@@ -4,7 +4,6 @@ const KEYS = {
   refresh: "refreshToken",
   user: "user",
   csrf: "csrfToken",
-  refreshedAt: "refreshedAt",
 } as const
 
 const CHAT_PREFIX = "chat:v1:"
@@ -64,15 +63,23 @@ function remove(key: string) {
 export const hasLegacyTokens = () =>
   read(KEYS.access) !== null || read(KEYS.refresh) !== null
 
-export const getCsrfToken = () => read(KEYS.csrf)
-export function saveCsrfToken(token: unknown) {
-  if (typeof token === "string" && token) write(KEYS.csrf, token)
+// memory only, so an injected script can't lift it from storage; each tab refreshes for its own
+let accessToken: string | null = null
+export const getAccessToken = () => accessToken
+export function saveAccessToken(token: string) {
+  accessToken = token
 }
 
-/** Shared by tabs, so a request sent before another tab's refresh just retries. */
-export const lastRefreshAt = () => Number(read(KEYS.refreshedAt) ?? 0)
-export const markRefreshed = () => {
-  write(KEYS.refreshedAt, String(Date.now()))
+const csrfCookie = () => {
+  try {
+    return /(?:^|;\s*)csrftoken=([^;]+)/.exec(document.cookie)?.[1] ?? null
+  } catch {
+    return null
+  }
+}
+export const getCsrfToken = () => csrfCookie() ?? read(KEYS.csrf)
+export function saveCsrfToken(token: unknown) {
+  if (typeof token === "string" && token) write(KEYS.csrf, token)
 }
 
 const listeners = new Set<() => void>()
@@ -133,6 +140,7 @@ export function readSession(): Session {
 
 /** Removes the auth keys and signed-in chats; drafts and other app storage stay. */
 export function clearSession() {
+  accessToken = null
   for (const key of Object.values(KEYS)) remove(key)
   try {
     const chats = window.sessionStorage
@@ -178,7 +186,7 @@ const idOf = (raw: string | null): unknown => {
   }
 }
 
-/** Calls back when another tab signs in as someone else; the cookie is shared, so this tab now acts as them. */
+/** Calls back when another tab signs in as someone else; the refresh cookie is shared, so this tab would act as them. */
 export function onAccountSwitch(callback: () => void) {
   let known = idOf(read(KEYS.user))
   const onStorage = (event: StorageEvent) => {

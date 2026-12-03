@@ -34,11 +34,7 @@ export function xhrUpload(
 ): Promise<unknown> {
   const send = () =>
     new Promise<unknown>((resolve, reject) => {
-      const { url, headers, credentials } = client.prepare(
-        path,
-        options,
-        method
-      )
+      const { url, headers, credentials } = client.prepare(path, options)
       const xhr = createXhr?.() ?? new XMLHttpRequest()
       xhr.open(method, url)
       xhr.withCredentials = credentials === "include"

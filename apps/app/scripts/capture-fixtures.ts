@@ -16,18 +16,16 @@ if (!api || !email || !password) {
   )
   process.exit(1)
 }
-const ORIGIN = "https://app.letshyre.ai"
-
 const login = await fetch(new URL("/user/v1/login_cookie/", api), {
   method: "POST",
-  headers: { "Content-Type": "application/json", Origin: ORIGIN },
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ email, password }),
 })
-const cookie = login.headers
-  .getSetCookie()
-  .map((line) => line.split(";")[0])
-  .join("; ")
-if (!login.ok || !cookie) {
+const body = (await login.json().catch(() => null)) as {
+  data?: { access_token?: unknown }
+} | null
+const token = body?.data?.access_token
+if (!login.ok || typeof token !== "string") {
   console.error(`sign-in failed: ${String(login.status)}`)
   process.exit(1)
 }
@@ -47,7 +45,7 @@ function scrub(value: unknown, key = ""): unknown {
 
 for (const path of ENDPOINTS) {
   const response = await fetch(new URL(path, api), {
-    headers: { Cookie: cookie, Origin: ORIGIN, Accept: "application/json" },
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
   })
   if (!response.ok) {
     console.error(`${path}: ${response.status}`)

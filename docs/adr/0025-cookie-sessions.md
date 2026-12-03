@@ -1,35 +1,38 @@
-# 0025 · Sessions live in HttpOnly cookies
+# 0025 · Refresh token in an HttpOnly cookie, access token in memory
 
 Accepted 2026-12-03. Supersedes [0005](./0005-session-storage.md).
 
 ## Context
 
-Access and refresh tokens sat in `localStorage`, readable by any script on the origin. An in-memory
-access token wouldn't have fixed it: an injected script could call refresh and read the new token
-from the body. The backend now offers cookie versions of login, refresh and logout.
+Access and refresh tokens sat in `localStorage`, readable by any script on the origin. The backend
+now offers `login_cookie/`, `login_refresh_cookie/` and `logout_cookie/`: the refresh token travels
+in an HttpOnly cookie named `refresh_token`, and the access token comes back in the response body.
+API calls still authenticate with `Authorization: Bearer`; the API ignores cookies on them.
 
 ## Decision
 
-- The API keeps Simple JWT, but both tokens travel only in `Secure; HttpOnly; SameSite=Strict`
-  cookies on the API host. No token appears in a response body.
-- App and admin get separate cookies, chosen by the request's `Origin`, so both can be signed in
-  in one browser.
-- `@workspace/auth` sends `credentials: "include"` and `X-CSRFToken` on unsafe requests. The CSRF
-  token comes back in the login and refresh bodies.
+- The access token lives in a module variable in `@workspace/auth`, never in storage. Each tab
+  holds its own and loses it on reload.
+- Every client call sends `credentials: "include"` and `Authorization: Bearer <access>` when the tab
+  has a token.
+- A 401, including the first call after a reload or in a new tab, posts to
+  `login_refresh_cookie/` with `X-CSRFToken`, takes the new access token from the body and retries
+  once. A Web Lock makes tabs take turns, because the backend rotates the refresh cookie.
+- The CSRF token is read from a `csrftoken` cookie when the page can see one, otherwise from
+  `csrf_token` in the login or refresh body, kept in `localStorage` as `csrfToken`.
 - The user record, without tokens, stays in `localStorage` under `user`, so guards stay synchronous
-  and tabs still hear each other sign in and out. A tab reloads when another signs in as someone
-  else, because the cookie is shared.
-- A 401 renews through `login_refresh_cookie/` behind a Web Lock. A `refreshedAt` time in
-  `localStorage` lets a request sent before another tab's refresh just retry.
+  and tabs hear each other sign in and out. A tab reloads when another signs in as someone else,
+  because the refresh cookie is shared.
 - A session left with the old token keys is signed out once.
-- Local development proxies `/api` through the Vite dev server so the cookies land on `localhost`.
+- Local development proxies `/api` through the Vite dev server so the refresh cookie lands on
+  `localhost`.
 
 ## Consequences
 
-- A script injected into the page can still act as the user while the page is open, but can't take
-  a credential away with it.
-- The backend must answer credentialed CORS for the exact app and admin origins, check `Origin` and
-  the CSRF token, and return 401 (not 403) for a missing session.
+- An injected script can no longer take the refresh token. It can still read the access token from
+  memory or call refresh, so the access token must be short-lived (it is 5 hours today).
+- A reload costs one extra request: the first call gets a 401 and refreshes.
+- The backend must answer credentialed CORS for the exact app and admin origins, including
+  `Authorization` and `X-CSRFToken` in the allowed headers.
 - Everyone signed in before the switch signs in once more.
-- The details and open backend questions are in
-  [cookie-auth-plan.md](../security/cookie-auth-plan.md).
+- Open backend questions are in [cookie-auth-plan.md](../security/cookie-auth-plan.md).

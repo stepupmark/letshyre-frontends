@@ -2,10 +2,10 @@ import { HttpError, NetworkError } from "@workspace/api"
 
 import {
   clearSession,
+  getAccessToken,
   getCsrfToken,
-  lastRefreshAt,
-  markRefreshed,
   readSession,
+  saveAccessToken,
   saveCsrfToken,
 } from "./session.ts"
 
@@ -28,21 +28,29 @@ function withTabLock<T>(run: () => Promise<T>): Promise<T> {
 }
 
 /**
- * Concurrent 401s share one refresh call. Resolves false when the session is over; rejects,
- * keeping the session, when the network or server failed.
+ * Gets a new access token with the refresh cookie; concurrent 401s share one call.
+ * Resolves false when the session is over; rejects, keeping the session, when the network or
+ * server failed.
  */
 export function createRefresher({
   baseUrl,
   timeoutMs = 15_000,
   onExpired,
   fetch: fetchImpl = (...args) => globalThis.fetch(...args),
-}: RefresherOptions): (sentAt: number) => Promise<boolean> {
+}: RefresherOptions): (failedAccess?: string | null) => Promise<boolean> {
   const root = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`
   const endpoint = new URL("user/v1/login_refresh_cookie/", root)
   let inflight: Promise<boolean> | null = null
 
-  async function run(sentAt: number) {
-    if (lastRefreshAt() > sentAt) return true
+  const expire = () => {
+    clearSession()
+    onExpired?.()
+    return false
+  }
+
+  async function run(failedAccess: string | null) {
+    const current = getAccessToken()
+    if (current && current !== failedAccess) return true
     if (readSession().status !== "signed-in") return false
 
     const csrf = getCsrfToken()
@@ -59,27 +67,26 @@ export function createRefresher({
       })
     } catch (error) {
       // offline or timed out: the refresh cookie may still be good, so keep the session
-      throw new NetworkError("Session refresh failed", { cause: error })
+      throw new NetworkError("Token refresh failed", { cause: error })
     }
     if (isTransient(response.status)) throw new HttpError(response.status)
-    if (!response.ok) {
-      clearSession()
-      onExpired?.()
-      return false
-    }
+    if (!response.ok) return expire()
 
     const json = (await response.json().catch(() => null)) as Record<
       string,
       unknown
     > | null
     const data = (json?.data ?? json) as Record<string, unknown> | null
+    const access = data?.access_token ?? data?.access
+    if (typeof access !== "string" || !access) return expire()
+    saveAccessToken(access)
     saveCsrfToken(data?.csrf_token)
-    markRefreshed()
     return true
   }
 
-  return (sentAt) => {
-    inflight ??= withTabLock(() => run(sentAt)).finally(() => {
+  // a 401 can land after another request already refreshed, so compare with the token it sent
+  return (failedAccess = getAccessToken()) => {
+    inflight ??= withTabLock(() => run(failedAccess)).finally(() => {
       inflight = null
     })
     return inflight

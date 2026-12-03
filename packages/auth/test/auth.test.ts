@@ -43,6 +43,7 @@ afterAll(() => {
   server.close()
 })
 beforeEach(() => {
+  clearSession()
   localStorage.clear()
   sessionStorage.clear()
 })
@@ -56,22 +57,25 @@ const authed = (onSessionExpired = vi.fn()) =>
   createAuthedClient({ baseUrl: BASE, retries: 0, onSessionExpired })
 
 describe("session refresh", () => {
-  it("renews once for concurrent 401s, keeps the new CSRF token and retries", async () => {
+  it("gets an access token from the refresh cookie once for concurrent 401s and retries", async () => {
     signIn()
-    let renewed = false
+    const sent: (string | null)[] = []
     let refreshes = 0
     server.use(
-      http.get(url("jobs/"), () =>
-        renewed
+      http.get(url("jobs/"), ({ request }) => {
+        const auth = request.headers.get("authorization")
+        sent.push(auth)
+        return auth === "Bearer new"
           ? HttpResponse.json({ ok: true })
           : HttpResponse.json({}, { status: 401 })
-      ),
+      }),
       http.post(url("user/v1/login_refresh_cookie/"), async ({ request }) => {
         refreshes++
         expect(request.headers.get("x-csrftoken")).toBe("old-csrf")
         await delay(20)
-        renewed = true
-        return HttpResponse.json({ data: { csrf_token: "new-csrf" } })
+        return HttpResponse.json({
+          data: { access_token: "new", csrf_token: "new-csrf" },
+        })
       })
     )
     const client = authed()
@@ -79,28 +83,9 @@ describe("session refresh", () => {
     await Promise.all([client.get("/jobs/"), client.get("/jobs/")])
 
     expect(refreshes).toBe(1)
+    expect(sent).toEqual([null, null, "Bearer new", "Bearer new"])
     expect(localStorage.getItem("csrfToken")).toBe("new-csrf")
-  })
-
-  it("retries without renewing when another tab renewed after the request went out", async () => {
-    signIn()
-    let refreshes = 0
-    let calls = 0
-    server.use(
-      http.get(url("jobs/"), () => {
-        calls++
-        if (calls > 1) return HttpResponse.json({ ok: true })
-        localStorage.setItem("refreshedAt", String(Date.now() + 1))
-        return HttpResponse.json({}, { status: 401 })
-      }),
-      http.post(url("user/v1/login_refresh_cookie/"), () => {
-        refreshes++
-        return HttpResponse.json({})
-      })
-    )
-
-    await expect(authed().get("/jobs/")).resolves.toEqual({ ok: true })
-    expect(refreshes).toBe(0)
+    expect(JSON.stringify(localStorage)).not.toContain('"new"')
   })
 
   it("ends the session when renewing is refused, but keeps it when the server is down", async () => {
@@ -149,7 +134,7 @@ describe("session refresh", () => {
 describe("login and logout", () => {
   const credentials = { email: "a@b.in", password: "x" }
 
-  it("stores the user and CSRF token, never the token in the body", async () => {
+  it("keeps the access token in memory and sends it as a bearer token", async () => {
     server.use(
       http.post(url("user/v1/login_cookie/"), () =>
         HttpResponse.json({
@@ -161,12 +146,17 @@ describe("login and logout", () => {
             csrf_token: "csrf",
           },
         })
+      ),
+      http.get(url("jobs/"), ({ request }) =>
+        HttpResponse.json({ auth: request.headers.get("authorization") })
       )
     )
+    const client = authed()
 
-    await login(authed(), credentials)
+    await login(client, credentials)
 
     expect(readSession().status).toBe("signed-in")
+    expect(await client.get("/jobs/")).toEqual({ auth: "Bearer acc" })
     expect(localStorage.getItem("csrfToken")).toBe("csrf")
     expect(JSON.stringify(localStorage)).not.toContain("acc")
   })

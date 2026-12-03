@@ -11,7 +11,7 @@ export interface RequestOptions {
   query?: Query
   signal?: AbortSignal
   headers?: Record<string, string>
-  /** false where a 401 means wrong credentials, not an expired session, e.g. login. */
+  /** false for endpoints that must go out without a token, e.g. login. */
   auth?: boolean
 }
 
@@ -23,14 +23,14 @@ export interface HttpClientOptions {
   /** A GET gives up once its attempts and waits together pass this. */
   deadlineMs?: number
   retryDelayMs?: (attempt: number) => number
+  /** "include" sends the API's cookies; the refresh token lives in one. */
   credentials?: RequestCredentials
-  /** Sent as X-CSRFToken on unsafe requests. */
-  getCsrfToken?: () => string | null | undefined
+  getAuthHeader?: () => string | null | undefined
   /**
-   * Called on a 401 with the time the failed request was sent; resolve true once the session is
-   * renewed and the request is retried once.
+   * Called on a 401 with the Authorization header the failed request carried; resolve true once
+   * a new token is stored and the request is retried once.
    */
-  refreshAuth?: (sentAt: number) => Promise<boolean>
+  refreshAuth?: (sentAuth: string | null) => Promise<boolean>
   onUnauthorized?: (error: HttpError) => void
   fetch?: typeof fetch
 }
@@ -52,11 +52,10 @@ export interface HttpClient {
   ) => Promise<unknown>
   delete: (path: string, options?: RequestOptions) => Promise<unknown>
   getBlob: (path: string, options?: RequestOptions) => Promise<Blob>
-  /** Builds the full URL and CSRF header, for callers that can't use fetch (uploads with progress). */
+  /** Builds the full URL and auth header, for callers that can't use fetch (uploads with progress). */
   prepare: (
     path: string,
-    options?: RequestOptions,
-    method?: string
+    options?: RequestOptions
   ) => {
     url: URL
     headers: Record<string, string>
@@ -69,14 +68,6 @@ export interface HttpClient {
   ) => Promise<T>
 }
 
-const SAFE = new Set(["GET", "HEAD", "OPTIONS"])
-
-// a refresh also hands out a new CSRF token
-const needsRefresh = (error: unknown): error is HttpError =>
-  error instanceof HttpError &&
-  (error.status === 401 ||
-    (error.status === 403 && error.code === "csrf_failed"))
-
 // jittered so tabs that failed together don't all retry at once
 const backoff = (attempt: number) =>
   300 * 2 ** attempt * (0.5 + Math.random() / 2)
@@ -88,7 +79,7 @@ export function createHttpClient({
   deadlineMs = 20_000,
   retryDelayMs = backoff,
   credentials = "same-origin",
-  getCsrfToken,
+  getAuthHeader,
   refreshAuth,
   onUnauthorized,
   fetch: fetchImpl = (...args) => globalThis.fetch(...args),
@@ -103,13 +94,13 @@ export function createHttpClient({
     return target
   }
 
-  function prepare(path: string, options: RequestOptions = {}, method = "GET") {
+  function prepare(path: string, options: RequestOptions = {}) {
     const headers: Record<string, string> = {
       Accept: "application/json",
       ...options.headers,
     }
-    const csrf = SAFE.has(method) ? undefined : getCsrfToken?.()
-    if (csrf) headers["X-CSRFToken"] = csrf
+    const auth = options.auth === false ? undefined : getAuthHeader?.()
+    if (auth) headers.Authorization = auth
     return { url: url(path, options.query), headers, credentials }
   }
 
@@ -120,7 +111,7 @@ export function createHttpClient({
     options: RequestOptions,
     timeoutMs = defaultTimeout
   ) {
-    const { url: target, headers } = prepare(path, options, method)
+    const { url: target, headers } = prepare(path, options)
     // FormData sets its own multipart content type with the boundary
     const form = body instanceof FormData
     if (body !== undefined && !form)
@@ -163,17 +154,23 @@ export function createHttpClient({
     run: () => Promise<T>,
     options: RequestOptions = {}
   ): Promise<T> {
-    const sentAt = Date.now()
+    const sentAuth = options.auth === false ? null : (getAuthHeader?.() ?? null)
     try {
       return await run()
     } catch (error) {
-      if (!needsRefresh(error) || options.auth === false) throw error
+      // a 401 on a request sent without a token is a wrong password, not an expired session
+      if (
+        !(error instanceof HttpError) ||
+        error.status !== 401 ||
+        options.auth === false
+      )
+        throw error
       if (!refreshAuth) {
-        if (error.status === 401) onUnauthorized?.(error)
+        onUnauthorized?.(error)
         throw error
       }
       // false: no session to refresh, or refreshAuth has already ended it
-      if (!(await refreshAuth(sentAt))) throw error
+      if (!(await refreshAuth(sentAuth))) throw error
       try {
         return await run()
       } catch (retryError) {

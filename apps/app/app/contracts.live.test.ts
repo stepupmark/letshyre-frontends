@@ -13,33 +13,23 @@ const LOGINS: Record<Asker, [string | undefined, string | undefined]> = {
   candidate: [env.CONTRACT_CANDIDATE_EMAIL, env.CONTRACT_CANDIDATE_PASSWORD],
 }
 
-// the API only takes its session cookie from the app's origin
-const ORIGIN = "https://app.letshyre.ai"
-
 async function signIn(asker: Asker): Promise<HttpClient> {
   const [email, password] = LOGINS[asker]
   if (!API || !email || !password)
     throw new Error(`Set CONTRACT_API and the ${asker} email and password`)
-  const response = await fetch(new URL("user/v1/login_cookie/", API), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Origin: ORIGIN },
-    body: JSON.stringify({ email, password }),
-  })
-  payloadOf(await response.json())
-  const cookie = response.headers
-    .getSetCookie()
-    .map((line) => line.split(";")[0])
-    .join("; ")
-  if (!response.ok || !cookie)
-    throw new Error(`${asker} login failed with ${String(response.status)}`)
+  const guest = createHttpClient({ baseUrl: API })
+  const body = payloadOf(
+    await guest.post(
+      "user/v1/login_cookie/",
+      { email, password },
+      { auth: false }
+    )
+  ) as Record<string, unknown>
+  const token = body.access_token ?? body.access ?? body.token
+  if (typeof token !== "string") throw new Error(`${asker} login gave no token`)
   return createHttpClient({
     baseUrl: API,
-    fetch: (input, init) => {
-      const headers = new Headers(init?.headers)
-      headers.set("Cookie", cookie)
-      headers.set("Origin", ORIGIN)
-      return fetch(input, { ...init, headers })
-    },
+    getAuthHeader: () => `Bearer ${token}`,
   })
 }
 

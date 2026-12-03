@@ -29,7 +29,7 @@ export const CREDIT = {
 export const signedIn = (user: Record<string, unknown>) => ({
   success: true,
   message: "Login successful",
-  data: { ...user, csrf_token: "e2e-csrf" },
+  data: { ...user, access_token: "e2e-access", csrf_token: "e2e-csrf" },
 })
 
 // credentialed calls need the exact origin echoed back, not *
