@@ -4,9 +4,9 @@
     "label": "매칭으로 필터"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "40 미만"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "40% 미만"
   },
   "columns": {
     "candidate": "후보자",

@@ -4,9 +4,9 @@
     "label": "マッチ度で絞り込む"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "40未満"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "40%未満"
   },
   "columns": {
     "candidate": "候補者",

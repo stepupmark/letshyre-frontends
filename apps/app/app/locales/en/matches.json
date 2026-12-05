@@ -4,9 +4,9 @@
     "label": "Filter by match"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "Under 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "Under 40%"
   },
   "columns": {
     "candidate": "Candidate",

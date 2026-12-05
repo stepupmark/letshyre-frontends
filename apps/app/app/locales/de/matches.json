@@ -4,9 +4,9 @@
     "label": "Nach Treffer filtern"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "Unter 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "Unter 40%"
   },
   "columns": {
     "candidate": "Kandidat",

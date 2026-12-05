@@ -4,9 +4,9 @@
     "label": "التصفية حسب المطابقة"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "أقل من 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "أقل من 40%"
   },
   "columns": {
     "candidate": "المرشح",

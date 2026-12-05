@@ -4,9 +4,9 @@
     "label": "Фильтр по совпадению"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "Ниже 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "Ниже 40%"
   },
   "columns": {
     "candidate": "Кандидат",

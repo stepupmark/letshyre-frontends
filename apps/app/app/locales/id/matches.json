@@ -4,9 +4,9 @@
     "label": "Filter menurut kecocokan"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "Di bawah 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "Di bawah 40%"
   },
   "columns": {
     "candidate": "Kandidat",

@@ -4,9 +4,9 @@
     "label": "Filtrar por correspondência"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "Abaixo de 40"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "Abaixo de 40%"
   },
   "columns": {
     "candidate": "Candidato",

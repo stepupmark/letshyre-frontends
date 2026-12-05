@@ -4,9 +4,9 @@
     "label": "میچ کے لحاظ سے فلٹر"
   },
   "range": {
-    "strong": "70+",
-    "partial": "40–69",
-    "low": "40 سے کم"
+    "strong": "70%+",
+    "partial": "40%–69%",
+    "low": "40% سے کم"
   },
   "columns": {
     "candidate": "امیدوار",

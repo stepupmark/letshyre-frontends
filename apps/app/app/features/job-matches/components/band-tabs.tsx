@@ -24,23 +24,10 @@ export function BandTabs({
       <div className="-mx-4 no-scrollbar overflow-x-auto overflow-y-hidden px-4">
         <TabsList
           aria-label={t("bands.label")}
-          variant="line"
-          className="relative gap-0 border-b p-0 group-data-horizontal/tabs:h-10"
+          className="relative isolate gap-1 rounded-lg border bg-muted/60 p-1 group-data-horizontal/tabs:h-10"
         >
-          {BANDS.map((band) => (
-            <TabsTrigger
-              key={band}
-              value={band}
-              className="h-full flex-none gap-1.5 px-3 after:hidden data-active:text-foreground"
-            >
-              {band === "all" ? t("bands.all") : t(`range.${band}`)}
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {counts[band]}
-              </span>
-            </TabsTrigger>
-          ))}
           <BaseTabs.Indicator
-            className="absolute -bottom-px h-0.5 rounded-full bg-foreground transition-[translate,width] duration-300 ease-out motion-reduce:transition-none"
+            className="absolute inset-y-1 -z-10 rounded-md border bg-background transition-[translate,width] duration-200 ease-out motion-reduce:transition-none"
             style={{
               // Base UI measures the active tab from the physical left, in both directions
               left: 0,
@@ -48,6 +35,19 @@ export function BandTabs({
               width: "var(--active-tab-width)",
             }}
           />
+          {BANDS.map((band) => (
+            <TabsTrigger
+              key={band}
+              value={band}
+              data-empty={counts[band] === 0 || undefined}
+              className="group/band h-full flex-none gap-2 px-3 data-empty:text-muted-foreground/70 data-active:bg-transparent data-active:text-foreground"
+            >
+              {band === "all" ? t("bands.all") : t(`range.${band}`)}
+              <span className="min-w-5 rounded-full bg-background px-1.5 text-center text-xs text-muted-foreground tabular-nums group-data-active/band:bg-muted group-data-active/band:text-foreground">
+                {counts[band]}
+              </span>
+            </TabsTrigger>
+          ))}
         </TabsList>
       </div>
     </Tabs>
