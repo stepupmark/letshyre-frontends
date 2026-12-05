@@ -9,7 +9,7 @@ import {
 import { Kbd, KbdGroup } from "@workspace/ui/components/kbd"
 import { CircleHelp, PanelLeft, Search, type LucideIcon } from "lucide-react"
 
-import { modKey } from "../lib/keys"
+import { modKey, shiftKey } from "../lib/keys"
 
 export function ShortcutsDialog({
   open,
@@ -22,7 +22,7 @@ export function ShortcutsDialog({
   const rows: { keys: string[]; label: string; icon: LucideIcon }[] = [
     { keys: [modKey, "K"], label: t("shortcuts.search"), icon: Search },
     { keys: [modKey, "B"], label: t("shortcuts.sidebar"), icon: PanelLeft },
-    { keys: ["?"], label: t("shortcuts.help"), icon: CircleHelp },
+    { keys: [shiftKey, "?"], label: t("shortcuts.help"), icon: CircleHelp },
   ]
 
   return (
