@@ -1,6 +1,10 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { useState } from "react"
 
 import { FileImage } from "@/components/file-image"
+import { formatBytes } from "@/lib/file-rules"
+
+import { PHOTO } from "../../schemas/onboarding-form.schema"
 
 export function Preview({ file }: { file: File }) {
   const { t } = useTranslation("candidateOnboarding")
@@ -58,11 +62,83 @@ export function Viewfinder() {
   )
 }
 
-/** Before any photo: a portrait outline with a camera badge. */
-export function EmptyPhoto({ children }: { children: string }) {
+/** Before any photo, the whole frame opens the upload picker or takes a dropped file. */
+export function PhotoDrop({
+  inputId,
+  onFile,
+  onHover,
+}: {
+  inputId: string
+  onFile: (file: File) => void
+  onHover: () => void
+}) {
+  const { t } = useTranslation(["candidateOnboarding", "common"])
+  const locale = useLocale()
+  const [dragging, setDragging] = useState(false)
+
+  // lint allows no drag handlers on a label in JSX, so they go on the element
+  const zone = (label: HTMLLabelElement | null) => {
+    if (!label) return
+    const over = (event: DragEvent) => {
+      event.preventDefault()
+      setDragging(true)
+    }
+    const leave = (event: DragEvent) => {
+      if (!label.contains(event.relatedTarget as Node | null))
+        setDragging(false)
+    }
+    const drop = (event: DragEvent) => {
+      event.preventDefault()
+      setDragging(false)
+      const file = event.dataTransfer?.files[0]
+      if (file) onFile(file)
+    }
+    label.addEventListener("dragover", over)
+    label.addEventListener("dragleave", leave)
+    label.addEventListener("drop", drop)
+    return () => {
+      label.removeEventListener("dragover", over)
+      label.removeEventListener("dragleave", leave)
+      label.removeEventListener("drop", drop)
+    }
+  }
+
   return (
-    <div className="flex size-full flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-muted-foreground/20 bg-[radial-gradient(circle_at_50%_40%,var(--brand-muted),transparent_70%)] p-6 text-center text-sm text-muted-foreground">
-      <svg viewBox="0 0 96 96" aria-hidden="true" className="size-24">
+    <label
+      ref={zone}
+      htmlFor={inputId}
+      data-dragging={dragging || undefined}
+      onPointerEnter={onHover}
+      className="group/photo flex size-full cursor-pointer rounded-3xl border-2 border-dashed border-muted-foreground/25 bg-[radial-gradient(circle_at_50%_40%,var(--brand-muted),transparent_70%)] transition-colors hover:border-brand/60 hover:bg-brand-muted/40 data-dragging:border-brand data-dragging:bg-brand-muted/60 motion-reduce:transition-none"
+    >
+      <EmptyPhoto
+        title={t("photo.empty")}
+        action={t("photo.pick")}
+        hint={t("common:upload.hint", {
+          types: PHOTO.accept.join(", ").toUpperCase().replaceAll(".", ""),
+          size: formatBytes(PHOTO.maxBytes, locale),
+        })}
+      />
+    </label>
+  )
+}
+
+function EmptyPhoto({
+  title,
+  action,
+  hint,
+}: {
+  title: string
+  action: string
+  hint: string
+}) {
+  return (
+    <div className="flex size-full flex-col items-center justify-center gap-4 p-6 text-center text-sm">
+      <svg
+        viewBox="0 0 96 96"
+        aria-hidden="true"
+        className="size-24 transition-transform duration-200 group-hover/photo:scale-105 motion-reduce:transition-none"
+      >
         <circle
           cx={48}
           cy={48}
@@ -85,21 +161,18 @@ export function EmptyPhoto({ children }: { children: string }) {
             strokeWidth={3}
           />
           <path
-            d="M4.5 7.5 h3 l1.5 -2 h2 l1.5 2 h3 v8 h-11 z"
-            className="stroke-on-media fill-none"
-            strokeWidth={1.5}
-            strokeLinejoin="round"
-          />
-          <circle
-            cx={10}
-            cy={11.5}
-            r={2.2}
-            className="stroke-on-media fill-none"
-            strokeWidth={1.5}
+            d="M10 5 V15 M5 10 H15"
+            className="stroke-on-media"
+            strokeWidth={2}
+            strokeLinecap="round"
           />
         </g>
       </svg>
-      <p className="max-w-52 text-pretty">{children}</p>
+      <span className="flex max-w-56 flex-col gap-1">
+        <span className="font-medium text-foreground">{title}</span>
+        <span className="text-pretty text-brand-text">{action}</span>
+        <span className="text-xs text-muted-foreground">{hint}</span>
+      </span>
     </div>
   )
 }

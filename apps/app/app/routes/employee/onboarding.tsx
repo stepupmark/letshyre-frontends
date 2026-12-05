@@ -54,9 +54,6 @@ export default function CandidateOnboardingPage() {
         >
           {t("title")}
         </h1>
-        <p className="text-base text-pretty text-muted-foreground">
-          {t("lead")}
-        </p>
         <div>
           <GuideLink chapter="prepare" />
         </div>

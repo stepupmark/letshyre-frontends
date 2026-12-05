@@ -1,7 +1,6 @@
 {
   "eyebrow": "Candidate profile",
   "title": "Set up your profile",
-  "lead": "About 8 minutes.",
   "steps": {
     "you": "About you",
     "photo": "Your photo",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "A clear, recent photo of your face. Employers see it next to your scorecard.",
     "empty": "No photo yet",
+    "pick": "Choose a photo or drop it here",
     "viewfinder": "Camera preview",
     "useCamera": "Use camera",
     "take": "Take photo",
@@ -36,12 +36,13 @@
     "adjustTitle": "Adjust your photo",
     "cancel": "Cancel",
     "upload": "Upload a photo",
+    "change": "Change photo",
     "previewAlt": "Your profile photo",
     "deniedTitle": "Camera access is blocked",
     "deniedBody": "Allow the camera for this site in your browser's address bar, then try again. Or upload a photo instead.",
     "missingTitle": "We couldn't find a camera",
     "missingBody": "Upload a photo instead. A well-lit picture of your face works best.",
-    "tooLarge": "The photo is over 10 MB. Choose a smaller one.",
+    "tooLarge": "The photo is over 5 MB. Choose a smaller one.",
     "wrongType": "Use a JPG, PNG or WebP photo."
   },
   "work": {

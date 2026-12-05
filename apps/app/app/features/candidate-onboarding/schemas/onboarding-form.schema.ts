@@ -69,7 +69,7 @@ export const PROOF_TYPES = ["Relieving Letter", "Offer Letter"] as const
 
 export const PHOTO: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
-  maxBytes: 10 * 1024 * 1024,
+  maxBytes: 5 * 1024 * 1024,
 }
 export const DOCUMENT: FileRules = {
   accept: [".pdf", ".doc", ".docx"],

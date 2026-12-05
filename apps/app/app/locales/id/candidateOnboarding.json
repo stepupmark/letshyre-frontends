@@ -1,7 +1,6 @@
 {
   "eyebrow": "Profil kandidat",
   "title": "Siapkan profil Anda",
-  "lead": "Sekitar 8 menit.",
   "steps": {
     "you": "Tentang Anda",
     "photo": "Foto Anda",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "Foto wajah yang jelas dan terbaru. Pemberi kerja melihatnya di samping kartu skor Anda.",
     "empty": "Belum ada foto",
+    "pick": "Pilih foto atau letakkan di sini",
     "viewfinder": "Pratinjau kamera",
     "useCamera": "Gunakan kamera",
     "take": "Ambil foto",
@@ -36,12 +36,13 @@
     "adjustTitle": "Sesuaikan foto Anda",
     "cancel": "Batal",
     "upload": "Unggah foto",
+    "change": "Ganti foto",
     "previewAlt": "Foto profil Anda",
     "deniedTitle": "Akses kamera diblokir",
     "deniedBody": "Izinkan kamera untuk situs ini di bilah alamat browser, lalu coba lagi. Atau unggah foto saja.",
     "missingTitle": "Kami tidak menemukan kamera",
     "missingBody": "Unggah foto saja. Foto wajah dengan pencahayaan yang baik paling bagus.",
-    "tooLarge": "Foto lebih dari 10 MB. Pilih yang lebih kecil.",
+    "tooLarge": "Foto lebih dari 5 MB. Pilih yang lebih kecil.",
     "wrongType": "Gunakan foto JPG, PNG, atau WebP."
   },
   "work": {

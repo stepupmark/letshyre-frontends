@@ -1,7 +1,6 @@
 {
   "eyebrow": "Profilo candidato",
   "title": "Configura il tuo profilo",
-  "lead": "Circa 8 minuti.",
   "steps": {
     "you": "Su di te",
     "photo": "La tua foto",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "Una foto chiara e recente del tuo viso. I datori di lavoro la vedono accanto alla tua scheda.",
     "empty": "Ancora nessuna foto",
+    "pick": "Scegli una foto o trascinala qui",
     "viewfinder": "Anteprima della fotocamera",
     "useCamera": "Usa la fotocamera",
     "take": "Scatta la foto",
@@ -36,12 +36,13 @@
     "adjustTitle": "Regola la tua foto",
     "cancel": "Annulla",
     "upload": "Carica una foto",
+    "change": "Cambia foto",
     "previewAlt": "La tua foto profilo",
     "deniedTitle": "L'accesso alla fotocamera è bloccato",
     "deniedBody": "Consenti la fotocamera per questo sito dalla barra degli indirizzi del browser, poi riprova. Oppure carica una foto.",
     "missingTitle": "Non abbiamo trovato una fotocamera",
     "missingBody": "Carica invece una foto. Un'immagine ben illuminata del tuo viso funziona meglio.",
-    "tooLarge": "La foto supera i 10 MB. Scegline una più piccola.",
+    "tooLarge": "La foto supera i 5 MB. Scegline una più piccola.",
     "wrongType": "Usa una foto JPG, PNG o WebP."
   },
   "work": {

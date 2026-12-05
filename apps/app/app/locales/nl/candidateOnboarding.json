@@ -1,7 +1,6 @@
 {
   "eyebrow": "Kandidaatprofiel",
   "title": "Stel uw profiel in",
-  "lead": "Ongeveer 8 minuten.",
   "steps": {
     "you": "Over u",
     "photo": "Uw foto",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "Een duidelijke, recente foto van uw gezicht. Werkgevers zien hem naast uw scorekaart.",
     "empty": "Nog geen foto",
+    "pick": "Kies een foto of sleep hem hierheen",
     "viewfinder": "Camerabeeld",
     "useCamera": "Camera gebruiken",
     "take": "Foto maken",
@@ -36,12 +36,13 @@
     "adjustTitle": "Pas uw foto aan",
     "cancel": "Annuleren",
     "upload": "Foto uploaden",
+    "change": "Foto wijzigen",
     "previewAlt": "Uw profielfoto",
     "deniedTitle": "Cameratoegang is geblokkeerd",
     "deniedBody": "Sta de camera voor deze site toe in de adresbalk van uw browser en probeer het opnieuw. Of upload een foto.",
     "missingTitle": "We konden geen camera vinden",
     "missingBody": "Upload in plaats daarvan een foto. Een goed belichte foto van uw gezicht werkt het best.",
-    "tooLarge": "De foto is groter dan 10 MB. Kies een kleinere.",
+    "tooLarge": "De foto is groter dan 5 MB. Kies een kleinere.",
     "wrongType": "Gebruik een JPG-, PNG- of WebP-foto."
   },
   "work": {

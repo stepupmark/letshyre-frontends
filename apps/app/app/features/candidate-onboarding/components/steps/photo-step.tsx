@@ -20,7 +20,7 @@ import {
 import { checkFile } from "@/lib/file-rules"
 
 import { PHOTO } from "../../schemas/onboarding-form.schema"
-import { EmptyPhoto, Preview, Viewfinder } from "./photo-parts"
+import { PhotoDrop, Preview, Viewfinder } from "./photo-parts"
 
 // captured photos are square, which is how every avatar shows them
 const SIZE = 720
@@ -132,6 +132,19 @@ export function PhotoStep({
     setEditing(null)
   }
 
+  const pick = (file: File) => {
+    const bad = checkFile(file, PHOTO)
+    if (bad) {
+      setProblem(
+        bad.kind === "tooLarge" ? t("photo.tooLarge") : t("photo.wrongType")
+      )
+      return
+    }
+    setProblem(null)
+    setOriginal(file)
+    adjust(file)
+  }
+
   const live = camera === "live" || camera === "starting"
   const shownError = live ? undefined : (problem ?? error)
 
@@ -177,7 +190,11 @@ export function PhotoStep({
             </button>
           </>
         ) : (
-          <EmptyPhoto>{t("photo.empty")}</EmptyPhoto>
+          <PhotoDrop
+            inputId={inputId}
+            onFile={pick}
+            onHover={() => void loadCrop()}
+          />
         )}
       </div>
 
@@ -233,7 +250,7 @@ export function PhotoStep({
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border bg-background px-2.5 text-sm font-medium hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             >
               <ImageUp className="size-4" aria-hidden="true" />
-              {t("photo.upload")}
+              {photo ? t("photo.change") : t("photo.upload")}
               <input
                 id={inputId}
                 ref={inputRef}
@@ -246,19 +263,7 @@ export function PhotoStep({
                 onChange={(event) => {
                   const file = event.target.files?.[0]
                   event.target.value = ""
-                  if (!file) return
-                  const bad = checkFile(file, PHOTO)
-                  if (bad) {
-                    setProblem(
-                      bad.kind === "tooLarge"
-                        ? t("photo.tooLarge")
-                        : t("photo.wrongType")
-                    )
-                    return
-                  }
-                  setProblem(null)
-                  setOriginal(file)
-                  adjust(file)
+                  if (file) pick(file)
                 }}
               />
             </label>

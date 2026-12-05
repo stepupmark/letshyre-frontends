@@ -1,7 +1,6 @@
 {
   "eyebrow": "Profil candidat",
   "title": "Configurer votre profil",
-  "lead": "Environ 8 minutes.",
   "steps": {
     "you": "À propos de vous",
     "photo": "Votre photo",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "Une photo nette et récente de votre visage. Les employeurs la voient à côté de votre grille.",
     "empty": "Pas encore de photo",
+    "pick": "Choisissez une photo ou déposez-la ici",
     "viewfinder": "Aperçu de la caméra",
     "useCamera": "Utiliser la caméra",
     "take": "Prendre la photo",
@@ -36,12 +36,13 @@
     "adjustTitle": "Ajustez votre photo",
     "cancel": "Annuler",
     "upload": "Importer une photo",
+    "change": "Changer de photo",
     "previewAlt": "Votre photo de profil",
     "deniedTitle": "L'accès à la caméra est bloqué",
     "deniedBody": "Autorisez la caméra pour ce site dans la barre d'adresse de votre navigateur, puis réessayez. Ou importez une photo à la place.",
     "missingTitle": "Nous n'avons pas trouvé de caméra",
     "missingBody": "Importez plutôt une photo. Une image bien éclairée de votre visage fonctionne le mieux.",
-    "tooLarge": "La photo dépasse 10 Mo. Choisissez-en une plus petite.",
+    "tooLarge": "La photo dépasse 5 Mo. Choisissez-en une plus petite.",
     "wrongType": "Utilisez une photo JPG, PNG ou WebP."
   },
   "work": {

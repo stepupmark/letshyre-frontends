@@ -1,7 +1,6 @@
 {
   "eyebrow": "Bewerberprofil",
   "title": "Profil einrichten",
-  "lead": "Etwa 8 Minuten.",
   "steps": {
     "you": "Über Sie",
     "photo": "Ihr Foto",
@@ -28,6 +27,7 @@
   "photo": {
     "lead": "Ein klares, aktuelles Foto Ihres Gesichts. Arbeitgeber sehen es neben Ihrer Scorecard.",
     "empty": "Noch kein Foto",
+    "pick": "Foto auswählen oder hierher ziehen",
     "viewfinder": "Kameravorschau",
     "useCamera": "Kamera verwenden",
     "take": "Foto aufnehmen",
@@ -36,12 +36,13 @@
     "adjustTitle": "Foto anpassen",
     "cancel": "Abbrechen",
     "upload": "Foto hochladen",
+    "change": "Foto ändern",
     "previewAlt": "Ihr Profilfoto",
     "deniedTitle": "Der Kamerazugriff ist blockiert",
     "deniedBody": "Erlauben Sie die Kamera für diese Website in der Adressleiste Ihres Browsers und versuchen Sie es erneut. Oder laden Sie stattdessen ein Foto hoch.",
     "missingTitle": "Wir konnten keine Kamera finden",
     "missingBody": "Laden Sie stattdessen ein Foto hoch. Ein gut ausgeleuchtetes Bild Ihres Gesichts eignet sich am besten.",
-    "tooLarge": "Das Foto ist größer als 10 MB. Wählen Sie ein kleineres.",
+    "tooLarge": "Das Foto ist größer als 5 MB. Wählen Sie ein kleineres.",
     "wrongType": "Verwenden Sie ein JPG-, PNG- oder WebP-Foto."
   },
   "work": {
