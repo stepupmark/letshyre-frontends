@@ -6,7 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select"
-import { BriefcaseBusiness } from "lucide-react"
+import { BriefcaseBusiness, MapPin } from "lucide-react"
 import { useId } from "react"
 
 import type { JobChoice } from "../lib/job-choice"
@@ -44,12 +44,17 @@ export function JobPicker({
         </SelectTrigger>
         <SelectContent>
           {choices.map((choice) => (
-            <SelectItem key={choice.value} value={choice.value}>
-              <span className="flex min-w-0 flex-col">
-                <span className="truncate">{choice.label}</span>
+            <SelectItem
+              key={choice.value}
+              value={choice.value}
+              className="py-2.5"
+            >
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="truncate font-medium">{choice.label}</span>
                 {choice.place && (
-                  <span className="truncate text-xs text-muted-foreground">
-                    {choice.place}
+                  <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+                    <MapPin aria-hidden="true" className="size-3 shrink-0" />
+                    <span className="truncate">{choice.place}</span>
                   </span>
                 )}
               </span>

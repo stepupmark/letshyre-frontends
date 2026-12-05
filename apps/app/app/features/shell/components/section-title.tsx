@@ -6,7 +6,6 @@ import { AppLink } from "@/components/app-link"
 
 import { findNav, type Area, type Crumb } from "../lib/nav"
 
-/** Phones get the section name; deeper pages link back to it. */
 export function SectionTitle({ area }: { area: Area }) {
   const { t } = useTranslation("shell")
   const { pathname } = useLocation()
@@ -18,15 +17,8 @@ export function SectionTitle({ area }: { area: Area }) {
   const found = findNav(area, key)
   const label = t(`nav.${key}`)
 
-  if (!found || found.item.to === pathname)
-    return (
-      <p
-        key={key}
-        className="min-w-0 animate-in truncate text-sm font-medium duration-200 fade-in motion-reduce:animate-none md:hidden"
-      >
-        {label}
-      </p>
-    )
+  // a section's own page already shows its name as the heading
+  if (!found || found.item.to === pathname) return null
 
   return (
     <AppLink
