@@ -166,23 +166,24 @@
     "photo": "Foto toegevoegd"
   },
   "done": {
-    "title": "Alles klaar",
-    "lead": "Je profiel is opgeslagen. Onze AI zoekt al naar banen die bij je passen.",
-    "matches": "Bekijk je matches",
+    "title": "Je profiel is klaar!",
+    "lead": "Rond je AI-interview af om op {{app}} te kunnen solliciteren.",
+    "interview": "AI-interview starten",
     "profile": "Bekijk je profiel",
+    "desktop": "Vereist de desktop-app van {{app}}",
     "nextHeading": "Wat er nu gebeurt",
     "timeline": {
       "saved": {
-        "title": "Profiel opgeslagen",
-        "body": "Werkgevers vinden je zodra onze AI je aan een baan koppelt."
-      },
-      "matching": {
-        "title": "Koppelen aan banen",
-        "body": "We koppelen je aan vacatures zodra ze verschijnen, meestal binnen een dag."
+        "title": "Profiel aangemaakt",
+        "body": "Je profiel is opgeslagen."
       },
       "interview": {
-        "title": "AI-interview",
-        "body": "Doe een kort interview voor {{role}} zodat werkgevers je scorekaart zien."
+        "title": "Rond je AI-interview af",
+        "body": "Doe een kort AI-interview voor {{role}} en krijg je scorekaart."
+      },
+      "apply": {
+        "title": "Solliciteer op vacatures",
+        "body": "Na je interview kun je vacatures bekijken en solliciteren op de vacatures die bij je passen."
       }
     }
   }

@@ -168,23 +168,24 @@
     "photo": "Photo ajoutée"
   },
   "done": {
-    "title": "Tout est prêt",
-    "lead": "Votre profil est enregistré. Notre IA cherche déjà des offres qui vous correspondent.",
-    "matches": "Voir vos offres",
+    "title": "Votre profil est prêt !",
+    "lead": "Passez votre entretien IA pour pouvoir postuler aux offres sur {{app}}.",
+    "interview": "Commencer l'entretien IA",
     "profile": "Voir votre profil",
+    "desktop": "Nécessite l'application de bureau {{app}}",
     "nextHeading": "La suite",
     "timeline": {
       "saved": {
-        "title": "Profil enregistré",
-        "body": "Les recruteurs vous trouvent quand notre IA vous associe à une offre."
-      },
-      "matching": {
-        "title": "Recherche d'offres",
-        "body": "Nous vous associons aux postes dès leur publication, en général sous un jour."
+        "title": "Profil créé",
+        "body": "Votre profil est enregistré."
       },
       "interview": {
-        "title": "Entretien IA",
-        "body": "Passez un court entretien pour {{role}} afin que les recruteurs voient votre évaluation."
+        "title": "Passez votre entretien IA",
+        "body": "Passez un court entretien IA pour {{role}} afin d'obtenir votre fiche d'évaluation."
+      },
+      "apply": {
+        "title": "Postulez aux offres",
+        "body": "Une fois l'entretien terminé, vous pourrez parcourir les offres et postuler à celles qui vous correspondent."
       }
     }
   }

@@ -164,23 +164,24 @@
     "photo": "Foto ditambahkan"
   },
   "done": {
-    "title": "Semua siap",
-    "lead": "Profil Anda tersimpan. AI kami sudah mencari pekerjaan yang cocok untuk Anda.",
-    "matches": "Lihat pekerjaan yang cocok",
+    "title": "Profil Anda sudah siap!",
+    "lead": "Selesaikan wawancara AI Anda untuk membuka lamaran kerja di {{app}}.",
+    "interview": "Mulai wawancara AI",
     "profile": "Lihat profil Anda",
+    "desktop": "Memerlukan aplikasi desktop {{app}}",
     "nextHeading": "Apa selanjutnya",
     "timeline": {
       "saved": {
-        "title": "Profil tersimpan",
-        "body": "Perusahaan menemukan Anda saat AI kami mencocokkan Anda dengan pekerjaan."
-      },
-      "matching": {
-        "title": "Mencocokkan dengan pekerjaan",
-        "body": "Kami mencocokkan Anda dengan lowongan begitu diunggah, biasanya dalam sehari."
+        "title": "Profil dibuat",
+        "body": "Profil Anda sudah tersimpan."
       },
       "interview": {
-        "title": "Wawancara AI",
-        "body": "Ikuti wawancara singkat untuk {{role}} agar perusahaan melihat kartu skor Anda."
+        "title": "Selesaikan wawancara AI Anda",
+        "body": "Ikuti wawancara AI singkat untuk {{role}} agar mendapat kartu skor Anda."
+      },
+      "apply": {
+        "title": "Lamar pekerjaan",
+        "body": "Setelah wawancara selesai, Anda bisa menjelajahi lowongan dan melamar yang cocok."
       }
     }
   }

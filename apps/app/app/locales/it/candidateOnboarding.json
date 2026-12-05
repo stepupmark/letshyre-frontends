@@ -168,23 +168,24 @@
     "photo": "Foto aggiunta"
   },
   "done": {
-    "title": "Tutto pronto",
-    "lead": "Il tuo profilo è salvato. La nostra IA sta già cercando lavori adatti a te.",
-    "matches": "Vedi le offerte adatte",
+    "title": "Il tuo profilo è pronto!",
+    "lead": "Completa il colloquio con l'IA per candidarti alle offerte su {{app}}.",
+    "interview": "Inizia il colloquio con l'IA",
     "profile": "Vedi il tuo profilo",
+    "desktop": "Richiede l'app desktop di {{app}}",
     "nextHeading": "Cosa succede ora",
     "timeline": {
       "saved": {
-        "title": "Profilo salvato",
-        "body": "Le aziende ti trovano quando la nostra IA ti abbina a un lavoro."
-      },
-      "matching": {
-        "title": "Abbinamento alle offerte",
-        "body": "Ti abbiniamo alle posizioni appena pubblicate, di solito entro un giorno."
+        "title": "Profilo creato",
+        "body": "Il tuo profilo è salvato."
       },
       "interview": {
-        "title": "Colloquio con IA",
-        "body": "Fai un breve colloquio per {{role}} così le aziende vedono la tua valutazione."
+        "title": "Completa il colloquio con l'IA",
+        "body": "Fai un breve colloquio con l'IA per {{role}} e ottieni la tua scheda di valutazione."
+      },
+      "apply": {
+        "title": "Candidati alle offerte",
+        "body": "Finito il colloquio, potrai esplorare le offerte e candidarti a quelle adatte a te."
       }
     }
   }

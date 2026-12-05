@@ -166,23 +166,24 @@
     "photo": "Photo added"
   },
   "done": {
-    "title": "You're all set",
-    "lead": "Your profile is saved. Our AI is already looking for jobs that fit you.",
-    "matches": "See your job matches",
+    "title": "Your profile is ready!",
+    "lead": "Complete your AI interview to unlock job applications on {{app}}.",
+    "interview": "Start AI interview",
     "profile": "View your profile",
+    "desktop": "Needs the {{app}} desktop app",
     "nextHeading": "What happens next",
     "timeline": {
       "saved": {
-        "title": "Profile saved",
-        "body": "Employers find you when our AI matches you to a job."
-      },
-      "matching": {
-        "title": "Matching you to jobs",
-        "body": "We match you to open roles as they're posted, usually within a day."
+        "title": "Profile created",
+        "body": "Your profile is saved."
       },
       "interview": {
-        "title": "AI interview",
-        "body": "Take a short interview for {{role}} so employers see your scorecard."
+        "title": "Complete your AI interview",
+        "body": "Take a short AI interview for {{role}} to get your scorecard."
+      },
+      "apply": {
+        "title": "Apply for jobs",
+        "body": "Once your interview is done, you can explore jobs and apply to the ones that fit."
       }
     }
   }

@@ -168,23 +168,24 @@
     "photo": "Foto adicionada"
   },
   "done": {
-    "title": "Tudo pronto",
-    "lead": "Seu perfil foi salvo. Nossa IA já está procurando vagas para você.",
-    "matches": "Ver vagas compatíveis",
+    "title": "Seu perfil está pronto!",
+    "lead": "Conclua sua entrevista com IA para liberar candidaturas a vagas no {{app}}.",
+    "interview": "Iniciar entrevista com IA",
     "profile": "Ver seu perfil",
+    "desktop": "Requer o app para desktop do {{app}}",
     "nextHeading": "O que acontece agora",
     "timeline": {
       "saved": {
-        "title": "Perfil salvo",
-        "body": "As empresas encontram você quando nossa IA o associa a uma vaga."
-      },
-      "matching": {
-        "title": "Buscando vagas",
-        "body": "Associamos você às vagas assim que são publicadas, geralmente em um dia."
+        "title": "Perfil criado",
+        "body": "Seu perfil está salvo."
       },
       "interview": {
-        "title": "Entrevista com IA",
-        "body": "Faça uma entrevista curta para {{role}} para que as empresas vejam sua avaliação."
+        "title": "Conclua sua entrevista com IA",
+        "body": "Faça uma entrevista curta com IA para {{role}} e receba sua avaliação."
+      },
+      "apply": {
+        "title": "Candidate-se a vagas",
+        "body": "Depois da entrevista, você pode explorar vagas e se candidatar às que combinam com você."
       }
     }
   }

@@ -166,23 +166,24 @@
     "photo": "Foto hinzugefügt"
   },
   "done": {
-    "title": "Alles erledigt",
-    "lead": "Dein Profil ist gespeichert. Unsere KI sucht bereits nach passenden Jobs.",
-    "matches": "Passende Jobs ansehen",
+    "title": "Ihr Profil ist fertig!",
+    "lead": "Schließen Sie Ihr KI-Interview ab, um sich auf {{app}} auf Stellen bewerben zu können.",
+    "interview": "KI-Interview starten",
     "profile": "Profil ansehen",
+    "desktop": "Benötigt die {{app}}-Desktop-App",
     "nextHeading": "Wie es weitergeht",
     "timeline": {
       "saved": {
-        "title": "Profil gespeichert",
-        "body": "Arbeitgeber finden dich, sobald unsere KI dich einem Job zuordnet."
-      },
-      "matching": {
-        "title": "Abgleich mit Jobs",
-        "body": "Wir gleichen dich mit neuen Stellen ab, sobald sie erscheinen, meist innerhalb eines Tages."
+        "title": "Profil erstellt",
+        "body": "Ihr Profil ist gespeichert."
       },
       "interview": {
-        "title": "KI-Interview",
-        "body": "Mach ein kurzes Interview für {{role}}, damit Arbeitgeber deine Bewertung sehen."
+        "title": "KI-Interview abschließen",
+        "body": "Führen Sie ein kurzes KI-Interview für {{role}}, um Ihre Bewertung zu erhalten."
+      },
+      "apply": {
+        "title": "Auf Stellen bewerben",
+        "body": "Nach dem Interview können Sie Stellen ansehen und sich auf passende bewerben."
       }
     }
   }

@@ -234,8 +234,11 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(page.getByText("Frontend Developer, 2 skills")).toBeVisible()
   await page.getByRole("button", { name: "Finish" }).click()
   await expect(
-    page.getByRole("heading", { name: "You're all set" })
+    page.getByRole("heading", { name: "Your profile is ready!" })
   ).toBeVisible()
+  await expect(
+    page.getByRole("link", { name: "Start AI interview" })
+  ).toHaveAttribute("href", "/employee/interview-guide")
 
   const field = (name: string) =>
     new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`).exec(sent)?.[1]
