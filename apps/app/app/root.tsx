@@ -1,6 +1,6 @@
 import schibstedLatin from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url"
 import { QueryClientProvider } from "@tanstack/react-query"
-import { LogoMark } from "@workspace/blocks/logo"
+import { Logo } from "@workspace/blocks/logo"
 import { useRouteFocus } from "@workspace/blocks/route-focus"
 import { ThemeProvider } from "@workspace/blocks/theme-provider"
 import { dirFor } from "@workspace/i18n"
@@ -121,7 +121,7 @@ export function HydrateFallback() {
       <meta property="og:type" content="website" />
       <meta property="og:image" content={shareImage} />
       <meta name="twitter:card" content="summary_large_image" />
-      <LogoMark label="" className="size-10" />
+      <Logo label="" className="h-8" />
     </div>
   )
 }
