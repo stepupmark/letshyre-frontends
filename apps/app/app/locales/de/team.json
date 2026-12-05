@@ -33,7 +33,7 @@
   },
   "errors": {
     "name": "Geben Sie den vollständigen Namen ein (2 bis 100 Zeichen).",
-    "email": "Geben Sie eine E-Mail wie name@firma.de ein.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "password": "Verwenden Sie 8 bis 50 Zeichen."
   },
   "toast": {

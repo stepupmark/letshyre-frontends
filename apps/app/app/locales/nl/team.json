@@ -33,7 +33,7 @@
   },
   "errors": {
     "name": "Vul de volledige naam in (2 tot 100 tekens).",
-    "email": "Vul een e-mailadres in zoals naam@bedrijf.nl.",
+    "email": "Vul een geldig e-mailadres in.",
     "password": "Gebruik 8 tot 50 tekens."
   },
   "toast": {

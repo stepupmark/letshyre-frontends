@@ -33,7 +33,7 @@
   },
   "errors": {
     "name": "Digite o nome completo (2 a 100 caracteres).",
-    "email": "Digite um e-mail como nome@empresa.com.",
+    "email": "Digite um e-mail válido.",
     "password": "Use de 8 a 50 caracteres."
   },
   "toast": {

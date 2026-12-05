@@ -33,7 +33,7 @@
   },
   "errors": {
     "name": "Masukkan nama lengkap (2 sampai 100 karakter).",
-    "email": "Masukkan email seperti nama@perusahaan.com.",
+    "email": "Masukkan email yang valid.",
     "password": "Gunakan 8 sampai 50 karakter."
   },
   "toast": {

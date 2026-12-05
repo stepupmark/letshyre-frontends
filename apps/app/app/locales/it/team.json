@@ -33,7 +33,7 @@
   },
   "errors": {
     "name": "Inserisci nome e cognome (da 2 a 100 caratteri).",
-    "email": "Inserisci un'email come nome@azienda.com.",
+    "email": "Inserisci un indirizzo email valido.",
     "password": "Usa da 8 a 50 caratteri."
   },
   "toast": {
