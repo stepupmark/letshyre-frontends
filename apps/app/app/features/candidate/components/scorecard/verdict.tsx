@@ -55,9 +55,9 @@ export function Verdict({
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="flex items-center gap-4">
-            <Avatar className="size-14 sm:size-16">
+            <Avatar className="size-20 sm:size-24">
               {photo && <AvatarImage src={photo} alt="" />}
-              <AvatarFallback className="bg-brand-muted text-lg font-semibold text-brand-text">
+              <AvatarFallback className="bg-brand-muted text-2xl font-semibold text-brand-text">
                 {name.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
