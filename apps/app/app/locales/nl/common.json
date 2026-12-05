@@ -82,11 +82,6 @@
     "copy": "Kopiëren",
     "copied": "Gekopieerd"
   },
-  "band": {
-    "strong": "Sterke match",
-    "partial": "Gedeeltelijke match",
-    "low": "Zwakke match"
-  },
   "detail": {
     "previous": "Vorige",
     "next": "Volgende",

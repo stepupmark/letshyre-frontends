@@ -80,11 +80,6 @@
     "copy": "コピー",
     "copied": "コピーしました"
   },
-  "band": {
-    "strong": "高いマッチ",
-    "partial": "部分的なマッチ",
-    "low": "低いマッチ"
-  },
   "detail": {
     "previous": "前へ",
     "next": "次へ",

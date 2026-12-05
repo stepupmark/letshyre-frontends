@@ -82,11 +82,6 @@
     "copy": "Copy",
     "copied": "Copied"
   },
-  "band": {
-    "strong": "Strong match",
-    "partial": "Partial match",
-    "low": "Low match"
-  },
   "detail": {
     "previous": "Previous",
     "next": "Next",

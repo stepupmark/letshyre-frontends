@@ -11,7 +11,6 @@ import * as m from "motion/react-m"
 import type { ReactNode } from "react"
 
 import { duration, ease } from "@/lib/motion"
-import { bandOf } from "@/lib/score-band"
 
 import { takeaways } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
@@ -71,11 +70,8 @@ export function Takeaways({
       icon: <Crosshair className="text-brand-text" />,
       label: t("takeaways.match"),
       body: (
-        <span className="flex items-baseline gap-2">
-          <span className="text-xl font-semibold text-brand-text tabular-nums">
-            {match}
-          </span>
-          {!own && t(`common:band.${bandOf(match)}`)}
+        <span className="text-xl font-semibold text-brand-text tabular-nums">
+          {match}
         </span>
       ),
       action: report.ai_match && (

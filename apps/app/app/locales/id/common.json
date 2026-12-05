@@ -80,11 +80,6 @@
     "copy": "Salin",
     "copied": "Disalin"
   },
-  "band": {
-    "strong": "Kecocokan tinggi",
-    "partial": "Kecocokan sebagian",
-    "low": "Kecocokan rendah"
-  },
   "detail": {
     "previous": "Sebelumnya",
     "next": "Berikutnya",

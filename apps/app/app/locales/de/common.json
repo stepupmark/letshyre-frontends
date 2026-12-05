@@ -82,11 +82,6 @@
     "copy": "Kopieren",
     "copied": "Kopiert"
   },
-  "band": {
-    "strong": "Starker Match",
-    "partial": "Teilweiser Match",
-    "low": "Schwacher Match"
-  },
   "detail": {
     "previous": "Zurück",
     "next": "Weiter",

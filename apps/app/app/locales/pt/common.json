@@ -84,11 +84,6 @@
     "copy": "Copiar",
     "copied": "Copiado"
   },
-  "band": {
-    "strong": "Correspondência forte",
-    "partial": "Correspondência parcial",
-    "low": "Correspondência fraca"
-  },
   "detail": {
     "previous": "Anterior",
     "next": "Próximo",

@@ -84,11 +84,6 @@
     "copy": "Copiar",
     "copied": "Copiado"
   },
-  "band": {
-    "strong": "Coincidencia alta",
-    "partial": "Coincidencia parcial",
-    "low": "Coincidencia baja"
-  },
   "detail": {
     "previous": "Anterior",
     "next": "Siguiente",

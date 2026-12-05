@@ -3,7 +3,6 @@ import { MessageSquareQuote } from "lucide-react"
 import * as m from "motion/react-m"
 
 import { Meter } from "@/components/meter"
-import { ScoreBand } from "@/components/score-band"
 import { duration, ease } from "@/lib/motion"
 
 import { scoredSections } from "../../lib/scorecard"
@@ -20,15 +19,12 @@ const METRICS = [
 
 type Match = NonNullable<Scorecard["ai_match"]>
 
-export function JobFit({ match, own }: { match: Match; own: boolean }) {
+export function JobFit({ match }: { match: Match }) {
   const { t } = useTranslation("scorecard")
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
       <div className="flex flex-col gap-4">
-        {match.ai_matching_score !== null && !own && (
-          <ScoreBand score={match.ai_matching_score} />
-        )}
         <ul className="flex flex-col gap-3">
           <Meter
             label={t("match.overall")}
