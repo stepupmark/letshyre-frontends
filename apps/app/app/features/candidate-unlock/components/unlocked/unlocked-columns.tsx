@@ -46,20 +46,6 @@ export function useUnlockedColumns(share?: (row: Unlocked) => ReactNode) {
         cell: ({ row }) => <Pay row={row.original} />,
       },
       {
-        id: "notice",
-        header: t("list.columns.notice"),
-        cell: ({ row }) => {
-          const days = row.original.candidate_notice_period
-          return days == null ? (
-            <Blank />
-          ) : (
-            <span className="tabular-nums">
-              {t("list.days", { count: days })}
-            </span>
-          )
-        },
-      },
-      {
         id: "interview",
         header: t("list.columns.interviewScore"),
         cell: ({ row }) => <Band row={row.original} />,
