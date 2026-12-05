@@ -13,7 +13,7 @@ import { flushSync } from "react-dom"
 import { QuestionText } from "@/components/question-text"
 import { StatusBadge } from "@/components/status-badge"
 
-import { isWrong, MCQ, RICH, typeOf } from "../../lib/scorecard"
+import { isWrong, MCQ, RICH, typeOf, upperType } from "../../lib/scorecard"
 import type { Question } from "../../schemas/scorecard.schema"
 import { Answer } from "./answer"
 import { Chapter } from "./chapter"
@@ -30,7 +30,7 @@ export function Answers({
   onFilter: (onlyWrong: boolean) => void
 }) {
   const { t } = useTranslation("scorecard")
-  const locale = useLocale()
+  const number = new Intl.NumberFormat(useLocale())
   const wrongCount = questions.filter(isWrong).length
   const shown = questions
     .map((q, i) => ({ q, i }))
@@ -117,12 +117,20 @@ export function Answers({
             >
               {chip.label}
               <span className="text-xs tabular-nums opacity-80">
-                {new Intl.NumberFormat(locale).format(chip.count)}
+                {number.format(chip.count)}
               </span>
             </button>
           ))}
         </div>
       )}
+      <p role="status" className="sr-only">
+        {onlyWrong
+          ? t("answers.filter.status", {
+              shown: number.format(shown.length),
+              total: number.format(questions.length),
+            })
+          : ""}
+      </p>
       {questions.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("answers.none")}</p>
       ) : (
@@ -137,7 +145,7 @@ export function Answers({
         >
           {shown.map(({ q, i }) => {
             const type = typeOf(q)
-            const upper = (q.type ?? "").toUpperCase()
+            const upper = upperType(q)
             const label = t(
               type ? `answers.types.${type}` : "answers.types.other"
             )
@@ -149,13 +157,13 @@ export function Answers({
                       aria-hidden
                       className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-brand-muted text-xs font-semibold text-brand-text tabular-nums"
                     >
-                      {new Intl.NumberFormat(locale).format(i + 1)}
+                      {number.format(i + 1)}
                     </span>
                     <span className="flex min-w-0 flex-col gap-1">
                       <span className="text-xs font-normal text-muted-foreground">
                         <span className="sr-only">
                           {t("answers.number", {
-                            number: new Intl.NumberFormat(locale).format(i + 1),
+                            number: number.format(i + 1),
                           })}{" "}
                           ·{" "}
                         </span>
@@ -186,16 +194,16 @@ export function Answers({
                     <QuestionText markdown={q.question_text} />
                   )}
                   <div className="flex flex-col gap-2">
-                    <h4 className="text-xs font-medium text-muted-foreground">
+                    <h3 className="text-xs font-medium text-muted-foreground">
                       {t("answers.answer")}
-                    </h4>
+                    </h3>
                     <Answer q={q} own={own} />
                   </div>
                   {q.feedback && (
                     <div className="flex flex-col gap-1.5 rounded-lg bg-muted/60 p-3">
-                      <h4 className="text-xs font-medium text-brand-text">
+                      <h3 className="text-xs font-medium text-brand-text">
                         {t("answers.assessment")}
-                      </h4>
+                      </h3>
                       <p className="max-w-prose text-pretty">{q.feedback}</p>
                     </div>
                   )}

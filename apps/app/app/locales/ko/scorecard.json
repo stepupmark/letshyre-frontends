@@ -130,7 +130,8 @@
     "filter": {
       "label": "답변 필터",
       "all": "전체",
-      "wrong": "오답"
+      "wrong": "오답",
+      "status": "답변 {{total}}개 중 {{shown}}개 표시 중"
     }
   },
   "toc": {

@@ -133,7 +133,8 @@
     "filter": {
       "label": "Antworten filtern",
       "all": "Alle",
-      "wrong": "Falsch"
+      "wrong": "Falsch",
+      "status": "{{shown}} von {{total}} Antworten werden angezeigt"
     }
   },
   "toc": {

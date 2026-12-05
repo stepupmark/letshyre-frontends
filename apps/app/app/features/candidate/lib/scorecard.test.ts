@@ -1,19 +1,28 @@
 import { describe, expect, it } from "vitest"
 
 import type { Question, Scorecard } from "../schemas/scorecard.schema"
-import { answered, takeaways } from "./scorecard"
+import { answered, chaptersOf, takeaways } from "./scorecard"
 
 const q = (fields: Partial<Question>) => fields as Question
 
 describe("answered", () => {
-  it("stops at the first unanswered question so an early exit isn't scored as zeros", () => {
+  it("drops the unanswered tail so an early exit isn't scored as zeros", () => {
     const questions = [
       q({ type: "MCQ", answer_provided: "A" }),
       q({ type: "AUDIO", is_dummy_audio: false }),
       q({ type: "TYPING", answer_provided: "" }),
-      q({ type: "MCQ", answer_provided: "B" }),
+      q({ type: "AUDIO", is_dummy_audio: true }),
     ]
     expect(answered(questions)).toHaveLength(2)
+  })
+
+  it("keeps a question skipped midway and everything after it", () => {
+    const questions = [
+      q({ type: "MCQ", answer_provided: "A" }),
+      q({ type: "TYPING", answer_provided: "" }),
+      q({ type: "MCQ", answer_provided: "B" }),
+    ]
+    expect(answered(questions)).toHaveLength(3)
   })
 
   it("treats placeholder audio as unanswered", () => {
@@ -35,5 +44,34 @@ describe("takeaways", () => {
       gap: null,
       match: 0,
     })
+  })
+})
+
+describe("chaptersOf", () => {
+  const report = {
+    ai_match: { ai_matching_score: 70 },
+    category_scores: {
+      section_summary: { mcq: { count: 2 } },
+      recommendations: ["Ask about testing"],
+    },
+  } as unknown as Scorecard
+
+  it("shows an employer every chapter the report has data for", () => {
+    expect(chaptersOf(report, { own: false, video: true })).toEqual([
+      "match",
+      "communication",
+      "types",
+      "insights",
+      "recording",
+      "profile",
+    ])
+  })
+
+  it("keeps recommendations, the recording and the profile from the candidate", () => {
+    expect(chaptersOf(report, { own: true, video: false })).toEqual([
+      "match",
+      "communication",
+      "types",
+    ])
   })
 })

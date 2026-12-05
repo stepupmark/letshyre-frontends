@@ -1,6 +1,8 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { ArrowRight } from "lucide-react"
 
+import { env } from "@/lib/env"
+
 import { Handover } from "./art/handover"
 
 export function SharedByFooter({ company }: { company?: string | null }) {
@@ -17,9 +19,8 @@ export function SharedByFooter({ company }: { company?: string | null }) {
           {t("footer.body")}
         </p>
       </div>
-      {/* the marketing site, so a full page load */}
       <a
-        href="/"
+        href={env.VITE_SITE_URL}
         className="group/link inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-md text-sm font-medium text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:self-center"
       >
         {t("footer.about", { app: t("common:appName") })}

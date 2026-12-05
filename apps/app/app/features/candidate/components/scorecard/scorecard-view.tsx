@@ -5,13 +5,12 @@ import { useState, type ReactNode } from "react"
 import { useActiveChapter } from "../../hooks/use-active-chapter"
 import {
   answered,
-  hasInsights,
+  chaptersOf,
   isWrong,
-  scoredSections,
+  type ChapterId,
   type Viewer,
 } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
-import type { ChapterId } from "../art/chapter-glyphs"
 import { Recording } from "../recording"
 import { Answers } from "./answers"
 import { Chapter } from "./chapter"
@@ -26,19 +25,21 @@ export function ScorecardView({
   viewer = "employer",
   actions,
   footer,
+  onRefresh,
 }: {
   report: Scorecard
   viewer?: Viewer
   actions?: ReactNode
   footer?: ReactNode
+  onRefresh?: () => void
 }) {
   const own = viewer === "candidate"
   const { t } = useTranslation("scorecard")
   const questions = answered(report.category_scores?.question_breakdown ?? [])
   // the candidate's own copy has never shown the recording
   const video = own ? null : safeUrl(report.interview_video)
-  const match = report.ai_match
   const [onlyWrong, setOnlyWrong] = useState(false)
+  const chapters = chaptersOf(report, { own, video: video !== null })
 
   const probe = () => {
     setOnlyWrong(true)
@@ -49,50 +50,36 @@ export function ScorecardView({
     document.getElementById("answers-title")?.focus({ preventScroll: true })
   }
 
-  const chapters: { id: ChapterId; title: string; body: ReactNode }[] = []
-  if (match)
-    chapters.push({
-      id: "match",
-      title: report.matched_job_title
-        ? t("match.headingFor", { job: report.matched_job_title })
-        : t("match.heading"),
-      body: <JobFit match={match} />,
-    })
-  chapters.push({
-    id: "communication",
-    title: t("metrics.heading"),
-    body: <Communication report={report} />,
-  })
-  if (scoredSections(report).length > 0)
-    chapters.push({
-      id: "types",
-      title: t("types.heading"),
-      body: <QuestionTypes report={report} />,
-    })
-  if (hasInsights(report, own))
-    chapters.push({
-      id: "insights",
-      title: t("insights.heading"),
-      body: <Insights report={report} own={own} />,
-    })
-  if (video)
-    chapters.push({
-      id: "recording",
-      title: t("recording.heading"),
-      body: <Recording src={video} />,
-    })
-  if (!own)
-    chapters.push({
-      id: "profile",
-      title: t("profile.heading"),
-      body: <Profile report={report} />,
-    })
+  const titleOf = (id: ChapterId) =>
+    id === "match" && report.matched_job_title
+      ? t("match.headingFor", { job: report.matched_job_title })
+      : t(`${id === "communication" ? "metrics" : id}.heading`)
+
+  const bodyOf = (id: ChapterId): ReactNode => {
+    switch (id) {
+      case "match":
+        return report.ai_match && <JobFit match={report.ai_match} />
+      case "communication":
+        return <Communication report={report} />
+      case "types":
+        return <QuestionTypes report={report} />
+      case "insights":
+        return <Insights report={report} own={own} />
+      case "recording":
+        return video && <Recording src={video} onRefresh={onRefresh} />
+      case "profile":
+        return <Profile report={report} />
+      case "answers":
+        return null
+    }
+  }
 
   const rail = [
     { id: "summary", label: t("toc.summary") },
-    ...chapters.map((chapter) => ({
-      id: chapter.id,
-      label: chapter.id === "match" ? t("match.heading") : chapter.title,
+    ...chapters.map((id) => ({
+      id,
+      // the rail is narrow, so the match chapter drops the job title there
+      label: id === "match" ? t("match.heading") : titleOf(id),
     })),
     { id: "answers", label: t("answers.heading") },
   ]
@@ -114,14 +101,14 @@ export function ScorecardView({
           <ChapterPills items={rail} active={active} />
         </div>
 
-        {chapters.map((chapter) => (
+        {chapters.map((id) => (
           <Chapter
-            key={chapter.id}
-            id={chapter.id}
-            title={chapter.title}
-            hint={t(`chapters.${chapter.id}`)}
+            key={id}
+            id={id}
+            title={titleOf(id)}
+            hint={t(`chapters.${id}`)}
           >
-            {chapter.body}
+            {bodyOf(id)}
           </Chapter>
         ))}
 

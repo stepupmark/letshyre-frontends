@@ -28,16 +28,19 @@ export function JobFit({ match }: { match: Match }) {
         <ul className="flex flex-col gap-3">
           <Meter
             label={t("match.overall")}
-            value={match.ai_matching_score ?? 0}
+            value={match.ai_matching_score}
+            missing={t("summary.notScored")}
           />
           <Meter
             label={t("match.role")}
-            value={match.role_match_score ?? 0}
+            value={match.role_match_score}
+            missing={t("summary.notScored")}
             index={1}
           />
           <Meter
             label={t("match.skills")}
-            value={match.skills_match_score ?? 0}
+            value={match.skills_match_score}
+            missing={t("summary.notScored")}
             index={2}
           />
         </ul>
@@ -62,7 +65,8 @@ export function Communication({ report }: { report: Scorecard }) {
         <Meter
           key={key}
           label={t(`metrics.${key}`)}
-          value={metrics?.[field] ?? 0}
+          value={metrics?.[field] ?? null}
+          missing={t("summary.notScored")}
           index={i}
         />
       ))}
@@ -78,20 +82,28 @@ export function QuestionTypes({ report }: { report: Scorecard }) {
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
       {scoredSections(report).map((key, i) => {
         const section = summary?.[key]
-        const score = Math.min(100, Math.max(0, section?.section_score ?? 0))
+        const raw = section?.section_score ?? null
+        const score = raw === null ? null : Math.min(100, Math.max(0, raw))
         return (
-          <li
-            key={key}
-            className="flex flex-col gap-3 rounded-xl border p-4 transition-[translate,border-color] hover:-translate-y-0.5 hover:border-brand/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
+          <li key={key} className="flex flex-col gap-3 rounded-xl border p-4">
             <span className="text-xs font-medium text-muted-foreground">
               {t(`types.${key}`)}
             </span>
             <span className="text-2xl font-semibold tracking-tight text-brand-text tabular-nums">
-              {score}
+              {score ?? (
+                <>
+                  <span aria-hidden="true" className="text-muted-foreground">
+                    —
+                  </span>
+                  <span className="sr-only">{t("summary.notScored")}</span>
+                </>
+              )}
             </span>
             <span className="h-1 overflow-hidden rounded-full bg-muted print:border">
-              <span className="block h-full" style={{ width: `${score}%` }}>
+              <span
+                className="block h-full"
+                style={{ width: `${score ?? 0}%` }}
+              >
                 <m.span
                   className="block h-full origin-left rounded-full bg-brand rtl:origin-right print:transform-none!"
                   initial={{ scaleX: 0 }}

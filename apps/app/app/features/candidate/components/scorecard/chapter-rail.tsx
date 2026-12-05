@@ -1,6 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
 import * as m from "motion/react-m"
+import { useEffect, useRef } from "react"
 
 import { spring } from "@/lib/motion"
 
@@ -68,9 +69,26 @@ export function ChapterPills({
   active: string
 }) {
   const { t } = useTranslation("scorecard")
+  const nav = useRef<HTMLElement>(null)
+
+  // keep the current pill on screen as the reader scrolls the page
+  useEffect(() => {
+    const strip = nav.current
+    const pill = strip?.querySelector("[aria-current=location]")
+    if (!strip || !pill) return
+    const outer = strip.getBoundingClientRect()
+    const inner = pill.getBoundingClientRect()
+    if (inner.left >= outer.left && inner.right <= outer.right) return
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    strip.scrollBy({
+      left: inner.left - outer.left - (outer.width - inner.width) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    })
+  }, [active])
 
   return (
     <nav
+      ref={nav}
       aria-label={t("toc.label")}
       className="no-scrollbar overflow-x-auto mask-r-from-85% xl:hidden rtl:mask-r-from-100% rtl:mask-l-from-85% print:hidden"
     >

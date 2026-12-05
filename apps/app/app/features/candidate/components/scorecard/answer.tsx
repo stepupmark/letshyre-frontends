@@ -3,12 +3,12 @@ import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Check, X } from "lucide-react"
 
-import { MCQ } from "../../lib/scorecard"
+import { MCQ, upperType } from "../../lib/scorecard"
 import type { Question } from "../../schemas/scorecard.schema"
 
 export function Answer({ q, own }: { q: Question; own: boolean }) {
   const { t } = useTranslation("scorecard")
-  const type = (q.type ?? "").toUpperCase()
+  const type = upperType(q)
 
   if (MCQ.has(type)) {
     return (
@@ -20,12 +20,12 @@ export function Answer({ q, own }: { q: Question; own: boolean }) {
             <li
               key={i}
               className={cn(
-                "flex items-center justify-between gap-3 rounded-lg border px-3 py-2",
+                "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border px-3 py-2",
                 correct && "border-success/40 bg-success-muted",
                 chosen && !correct && "border-danger/40 bg-danger-muted"
               )}
             >
-              <span className="flex items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+              <span className="flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
                 {correct ? (
                   <Check className="text-success" />
                 ) : chosen ? (
@@ -33,7 +33,7 @@ export function Answer({ q, own }: { q: Question; own: boolean }) {
                 ) : null}
                 {option}
               </span>
-              <span className="shrink-0 text-xs text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {[
                   chosen && (own ? t("answers.yours") : t("answers.chosen")),
                   correct && t("answers.correctAnswer"),
@@ -50,7 +50,13 @@ export function Answer({ q, own }: { q: Question; own: boolean }) {
 
   if (type === "CODING") {
     return q.answer_provided ? (
-      <pre className="overflow-x-auto rounded-lg bg-muted px-4 py-3 font-mono text-[0.8125rem]">
+      <pre
+        // a scrolling block needs focus to scroll by keyboard
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        aria-label={t("answers.answer")}
+        className="overflow-x-auto rounded-lg bg-muted px-4 py-3 font-mono text-[0.8125rem] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
         <code>{q.answer_provided}</code>
       </pre>
     ) : (

@@ -136,7 +136,8 @@
     "filter": {
       "label": "Filtrer les réponses",
       "all": "Toutes",
-      "wrong": "Incorrectes"
+      "wrong": "Incorrectes",
+      "status": "{{shown}} réponses affichées sur {{total}}"
     }
   },
   "toc": {

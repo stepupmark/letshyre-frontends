@@ -133,7 +133,8 @@
     "filter": {
       "label": "Filter answers",
       "all": "All",
-      "wrong": "Incorrect"
+      "wrong": "Incorrect",
+      "status": "Showing {{shown}} of {{total}} answers"
     }
   },
   "toc": {

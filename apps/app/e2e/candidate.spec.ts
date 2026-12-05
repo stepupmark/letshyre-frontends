@@ -74,6 +74,42 @@ test("an employer reads an unlocked candidate and shares their scorecard", async
   })
 })
 
+test("an employer's scorecard marks missing scores and narrows to incorrect answers", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  const body = fixture("user.v1.employer_unlock_candidate.31.scorecard.json")
+  const report = body.data as {
+    category_scores: { comm_metrics: Record<string, number | null> }
+  }
+  report.category_scores.comm_metrics.clarity = null
+  await api({
+    "GET /user/v1/employer_unlock_candidate/31/scorecard/": async (route) => {
+      await reply(route, body)
+    },
+  })
+  await signInAs("employer")
+  await page.goto("/employer/candidates/31/scorecard")
+
+  const communication = page.locator("#communication")
+  await expect(
+    communication.getByRole("listitem").filter({ hasText: "Clarity" })
+  ).toContainText("Not scored")
+  await expect(
+    communication.getByRole("listitem").filter({ hasText: "Relevance" })
+  ).toContainText("77")
+
+  await page.getByRole("button", { name: /^Incorrect/ }).click()
+  await expect(page.locator("#answers").getByRole("status")).toHaveText(
+    "Showing 1 of 4 answers"
+  )
+  await expect(page.locator("#answers [data-slot=accordion-item]")).toHaveCount(
+    1
+  )
+  await axe(page)
+})
+
 test("an employer compares three unlocked candidates and drops one", async ({
   page,
   api,

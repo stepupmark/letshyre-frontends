@@ -16,14 +16,20 @@ const storeOf = (src: string) => {
   return accountStore(`recording:${path}`)
 }
 
-/** The interview recording, picking up where the viewer left off. */
-export function Recording({ src }: { src: string }) {
+export function Recording({
+  src,
+  onRefresh,
+}: {
+  src: string
+  // signed links time out, so a retry asks for a new one when it can
+  onRefresh?: () => void
+}) {
   const { t } = useTranslation("scorecard")
   const saved = useRef(0)
-  const [failed, setFailed] = useState(false)
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const position = storeOf(src)
 
-  if (failed)
+  if (failedSrc === src)
     return (
       <div className="flex flex-col items-start gap-3 rounded-lg border p-4 text-sm">
         <p className="text-muted-foreground">{t("recording.failed")}</p>
@@ -31,7 +37,8 @@ export function Recording({ src }: { src: string }) {
           variant="outline"
           size="sm"
           onClick={() => {
-            setFailed(false)
+            setFailedSrc(null)
+            onRefresh?.()
           }}
         >
           <RotateCw />
@@ -66,7 +73,7 @@ export function Recording({ src }: { src: string }) {
         position.remove()
       }}
       onError={() => {
-        setFailed(true)
+        setFailedSrc(src)
       }}
     >
       {t("recording.unsupported")}

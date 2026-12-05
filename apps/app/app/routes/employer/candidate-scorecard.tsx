@@ -50,6 +50,7 @@ export default function CandidateScorecardPage({
         {(data) => (
           <ScorecardView
             report={data}
+            onRefresh={() => void scorecard.refetch()}
             actions={
               <>
                 <AppLink

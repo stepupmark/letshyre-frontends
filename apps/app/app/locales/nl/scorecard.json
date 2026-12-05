@@ -133,7 +133,8 @@
     "filter": {
       "label": "Antwoorden filteren",
       "all": "Alle",
-      "wrong": "Fout"
+      "wrong": "Fout",
+      "status": "{{shown}} van {{total}} antwoorden zichtbaar"
     }
   },
   "toc": {

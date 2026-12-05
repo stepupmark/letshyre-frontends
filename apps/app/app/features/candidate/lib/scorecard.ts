@@ -24,6 +24,8 @@ export const SECTIONS = [
 
 export type QuestionType = (typeof TYPES)[number]
 
+export const upperType = (q: Question) => (q.type ?? "").toUpperCase()
+
 export const typeOf = (q: Question): QuestionType | null => {
   const type = (q.type ?? "").toLowerCase()
   return (TYPES as readonly string[]).includes(type)
@@ -33,20 +35,20 @@ export const typeOf = (q: Question): QuestionType | null => {
 
 // only multiple choice is marked right or wrong
 export const isWrong = (q: Question) =>
-  MCQ.has((q.type ?? "").toUpperCase()) && q.is_correct !== true
+  MCQ.has(upperType(q)) && q.is_correct !== true
 
 export const hasItems = <T>(list: T[] | null | undefined): list is T[] =>
   Array.isArray(list) && list.length > 0
 
-// an interview that ended early shouldn't read as a row of zero scores
+const unanswered = (q: Question) =>
+  upperType(q) === "AUDIO"
+    ? q.is_dummy_audio === true
+    : q.answer_provided === ""
+
+// an interview that ended early shouldn't read as a row of zero scores, but a
+// question skipped midway still counts
 export function answered(questions: Question[]) {
-  const kept: Question[] = []
-  for (const q of questions) {
-    const type = (q.type ?? "").toUpperCase()
-    if (type === "AUDIO" ? q.is_dummy_audio : q.answer_provided === "") break
-    kept.push(q)
-  }
-  return kept
+  return questions.slice(0, questions.findLastIndex((q) => !unanswered(q)) + 1)
 }
 
 export const scoredSections = (report: Scorecard) =>
@@ -61,6 +63,30 @@ export const hasInsights = (report: Scorecard, own: boolean) => {
     hasItems(scores?.areas_for_improvement) ||
     (!own && hasItems(scores?.recommendations))
   )
+}
+
+export type ChapterId =
+  | "match"
+  | "communication"
+  | "types"
+  | "insights"
+  | "recording"
+  | "profile"
+  | "answers"
+
+/** The chapters between the summary and the answers, in reading order. */
+export function chaptersOf(
+  report: Scorecard,
+  { own, video }: { own: boolean; video: boolean }
+) {
+  const chapters: ChapterId[] = []
+  if (report.ai_match) chapters.push("match")
+  chapters.push("communication")
+  if (scoredSections(report).length > 0) chapters.push("types")
+  if (hasInsights(report, own)) chapters.push("insights")
+  if (video) chapters.push("recording")
+  if (!own) chapters.push("profile")
+  return chapters
 }
 
 export interface Takeaways {

@@ -3,7 +3,8 @@ import type { ReactNode } from "react"
 
 import { duration, ease } from "@/lib/motion"
 
-import { ChapterGlyph, type ChapterId } from "../art/chapter-glyphs"
+import type { ChapterId } from "../../lib/scorecard"
+import { ChapterGlyph } from "../art/chapter-glyphs"
 
 export function Chapter({
   id,

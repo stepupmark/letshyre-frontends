@@ -1,13 +1,6 @@
 import type { ReactNode } from "react"
 
-export type ChapterId =
-  | "match"
-  | "communication"
-  | "types"
-  | "insights"
-  | "recording"
-  | "profile"
-  | "answers"
+import type { ChapterId } from "../../lib/scorecard"
 
 const WAVE = [6, 11, 16, 9, 13, 7, 4]
 

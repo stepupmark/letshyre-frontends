@@ -130,7 +130,8 @@
     "filter": {
       "label": "Filter jawaban",
       "all": "Semua",
-      "wrong": "Salah"
+      "wrong": "Salah",
+      "status": "Menampilkan {{shown}} dari {{total}} jawaban"
     }
   },
   "toc": {

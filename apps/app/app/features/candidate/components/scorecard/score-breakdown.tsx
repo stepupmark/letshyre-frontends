@@ -59,7 +59,8 @@ export function ScoreBreakdown({
                     <ul>
                       <Meter
                         label={t(`types.${key}`)}
-                        value={summary?.[key]?.section_score ?? 0}
+                        value={summary?.[key]?.section_score ?? null}
+                        missing={t("summary.notScored")}
                         index={i}
                       />
                     </ul>

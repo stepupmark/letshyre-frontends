@@ -130,7 +130,8 @@
     "filter": {
       "label": "回答を絞り込む",
       "all": "すべて",
-      "wrong": "不正解"
+      "wrong": "不正解",
+      "status": "{{total}}件中{{shown}}件の回答を表示中"
     }
   },
   "toc": {
