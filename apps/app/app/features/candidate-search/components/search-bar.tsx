@@ -70,7 +70,7 @@ export function SearchBar({
           enterKeyHint="search"
           maxLength={80}
           placeholder={t("searchPlaceholder")}
-          className="text-base md:text-sm"
+          className="text-base md:text-sm [&::-webkit-search-cancel-button]:appearance-none"
           value={text}
           onChange={(event) => {
             setText(event.target.value)
