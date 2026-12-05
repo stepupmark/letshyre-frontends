@@ -1,7 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { useQueryClient } from "@tanstack/react-query"
-import { LockOpen, Plus } from "lucide-react"
+import { Plus } from "lucide-react"
 import { href, useSearchParams } from "react-router"
 
 import { AppLink } from "@/components/app-link"
@@ -53,19 +53,7 @@ export default function CandidatePoolPage() {
   return (
     <div className="flex flex-col gap-6">
       <title>{`${t("pool.title")} · ${t("common:appName")}`}</title>
-      <PageHeader
-        title={t("pool.title")}
-        description={t("pool.lead")}
-        actions={
-          <AppLink
-            to={href("/employer/candidates/unlocked")}
-            className={buttonLink({ variant: "outline" })}
-          >
-            <LockOpen />
-            {t("list.title")}
-          </AppLink>
-        }
-      />
+      <PageHeader title={t("pool.title")} description={t("pool.lead")} />
 
       {job.jobs.isError ? (
         <LoadError

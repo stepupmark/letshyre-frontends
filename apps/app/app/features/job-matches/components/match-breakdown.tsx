@@ -1,4 +1,4 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
 import * as m from "motion/react-m"
 
@@ -15,6 +15,9 @@ export function MatchBreakdown({
   className?: string
 }) {
   const { t } = useTranslation("matches")
+  const locale = useLocale()
+  const percent = (value: number) =>
+    new Intl.NumberFormat(locale, { style: "percent" }).format(value / 100)
   const ai = match.ai_match
   const parts = [
     { key: "role", label: t("scores.role"), value: ai?.role_match_score },
@@ -31,7 +34,7 @@ export function MatchBreakdown({
       <p className="flex shrink-0 flex-col-reverse">
         <span className="text-xs text-muted-foreground">{t("scores.ai")}</span>
         <span className="text-2xl font-semibold tracking-tight text-brand-text tabular-nums">
-          {matchScore(match)}
+          {percent(matchScore(match))}
         </span>
       </p>
       <dl className="flex min-w-36 flex-1 flex-col gap-1.5 text-xs">
@@ -40,6 +43,7 @@ export function MatchBreakdown({
             key={part.key}
             label={part.label}
             value={part.value}
+            format={percent}
             delay={i * 0.06}
           />
         ))}
@@ -51,10 +55,12 @@ export function MatchBreakdown({
 function Part({
   label,
   value,
+  format,
   delay,
 }: {
   label: string
   value: number | null | undefined
+  format: (value: number) => string
   delay: number
 }) {
   const known = value != null
@@ -75,8 +81,8 @@ function Part({
           />
         </span>
       </span>
-      <dd className="w-6 shrink-0 text-end font-medium tabular-nums">
-        {known ? n : "—"}
+      <dd className="w-10 shrink-0 text-end font-medium tabular-nums">
+        {known ? format(n) : "—"}
       </dd>
     </div>
   )
