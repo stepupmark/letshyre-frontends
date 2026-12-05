@@ -96,7 +96,7 @@
     "roleLead": "Suggested from your resume. Your AI interview is for this role.",
     "bestMatch": "Best match",
     "noRoles": "We couldn't suggest a role from your resume. Tell us which one you want.",
-    "otherRole": "Something else",
+    "otherRole": "Custom role",
     "customRole": "Role",
     "customRolePlaceholder": "For example, Data Analyst",
     "reason": "Why this role?",

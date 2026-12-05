@@ -96,7 +96,7 @@
     "roleLead": "이력서를 바탕으로 제안했어요. AI 인터뷰는 이 직무로 진행돼요.",
     "bestMatch": "가장 잘 맞음",
     "noRoles": "이력서로 직무를 제안하지 못했어요. 원하는 직무를 알려 주세요.",
-    "otherRole": "기타",
+    "otherRole": "직접 입력한 직무",
     "customRole": "직무",
     "customRolePlaceholder": "예: 데이터 분석가",
     "reason": "이 직무를 고른 이유는?",

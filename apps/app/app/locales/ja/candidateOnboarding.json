@@ -96,7 +96,7 @@
     "roleLead": "履歴書から提案しています。AI 面接はこの職種で行います。",
     "bestMatch": "最適",
     "noRoles": "履歴書から職種を提案できませんでした。希望の職種を教えてください。",
-    "otherRole": "その他",
+    "otherRole": "カスタムの職種",
     "customRole": "職種",
     "customRolePlaceholder": "例：データアナリスト",
     "reason": "この職種を選んだ理由は？",

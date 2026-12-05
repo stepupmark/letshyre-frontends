@@ -96,7 +96,7 @@
     "roleLead": "Suggerito dal tuo curriculum. Il colloquio con IA è per questo ruolo.",
     "bestMatch": "Più adatto",
     "noRoles": "Non siamo riusciti a suggerire un ruolo dal tuo curriculum. Dicci quale vuoi.",
-    "otherRole": "Altro",
+    "otherRole": "Ruolo personalizzato",
     "customRole": "Ruolo",
     "customRolePlaceholder": "Per esempio, Data Analyst",
     "reason": "Perché questo ruolo?",

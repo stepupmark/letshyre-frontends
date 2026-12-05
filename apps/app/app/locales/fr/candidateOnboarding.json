@@ -96,7 +96,7 @@
     "roleLead": "Suggéré d'après votre CV. Votre entretien IA porte sur ce poste.",
     "bestMatch": "Meilleure correspondance",
     "noRoles": "Nous n'avons pas pu suggérer de poste d'après votre CV. Dites-nous lequel vous voulez.",
-    "otherRole": "Autre chose",
+    "otherRole": "Poste personnalisé",
     "customRole": "Poste",
     "customRolePlaceholder": "Par exemple, analyste de données",
     "reason": "Pourquoi ce poste ?",

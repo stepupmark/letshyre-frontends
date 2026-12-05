@@ -96,7 +96,7 @@
     "roleLead": "Vorgeschlagen anhand Ihres Lebenslaufs. Ihr KI-Interview ist für diese Rolle.",
     "bestMatch": "Beste Übereinstimmung",
     "noRoles": "Wir konnten aus Ihrem Lebenslauf keine Rolle vorschlagen. Sagen Sie uns, welche Sie möchten.",
-    "otherRole": "Etwas anderes",
+    "otherRole": "Eigene Rolle",
     "customRole": "Rolle",
     "customRolePlaceholder": "Zum Beispiel Datenanalyst",
     "reason": "Warum diese Rolle?",
