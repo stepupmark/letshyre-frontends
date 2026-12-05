@@ -89,11 +89,6 @@
     "partial": "Correspondência parcial",
     "low": "Correspondência fraca"
   },
-  "interviewBand": {
-    "strong": "Entrevista forte",
-    "partial": "Entrevista mista",
-    "low": "Entrevista fraca"
-  },
   "detail": {
     "previous": "Anterior",
     "next": "Próximo",

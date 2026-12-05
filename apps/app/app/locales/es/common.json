@@ -89,11 +89,6 @@
     "partial": "Coincidencia parcial",
     "low": "Coincidencia baja"
   },
-  "interviewBand": {
-    "strong": "Entrevista sólida",
-    "partial": "Entrevista irregular",
-    "low": "Entrevista floja"
-  },
   "detail": {
     "previous": "Anterior",
     "next": "Siguiente",

@@ -87,11 +87,6 @@
     "partial": "Teilweiser Match",
     "low": "Schwacher Match"
   },
-  "interviewBand": {
-    "strong": "Starkes Interview",
-    "partial": "Gemischtes Interview",
-    "low": "Schwaches Interview"
-  },
   "detail": {
     "previous": "Zurück",
     "next": "Weiter",

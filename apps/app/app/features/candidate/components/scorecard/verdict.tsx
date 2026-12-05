@@ -6,12 +6,10 @@ import {
   AvatarImage,
 } from "@workspace/ui/components/avatar"
 import { Badge } from "@workspace/ui/components/badge"
-import * as m from "motion/react-m"
 import type { ReactNode } from "react"
 
 import { AnimatedNumber } from "@/components/animated-number"
 import { StatusBadge } from "@/components/status-badge"
-import { duration, ease } from "@/lib/motion"
 import { bandOf, type Band } from "@/lib/score-band"
 
 import { placeOf } from "../../lib/profile-format"
@@ -100,12 +98,7 @@ export function Verdict({
             label={
               score === null
                 ? t("summary.notScored")
-                : own
-                  ? t("ring.score", { score })
-                  : t("ring.label", {
-                      score,
-                      band: t(`common:interviewBand.${bandOf(score)}`),
-                    })
+                : t("ring.score", { score })
             }
           >
             {score === null ? (
@@ -126,18 +119,7 @@ export function Verdict({
           <div className="flex min-w-0 flex-col items-start gap-1.5">
             {score === null ? (
               <StatusBadge tone="neutral">{t("summary.notScored")}</StatusBadge>
-            ) : own ? null : (
-              <m.span
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: duration.base, ease, delay: 0.44 }}
-                className="print:transform-none! print:opacity-100!"
-              >
-                <StatusBadge tone={TONE[bandOf(score)]}>
-                  {t(`common:interviewBand.${bandOf(score)}`)}
-                </StatusBadge>
-              </m.span>
-            )}
+            ) : null}
             <p className="text-xs text-pretty text-muted-foreground">
               {t("summary.basedOn", { count: answeredCount })}
             </p>

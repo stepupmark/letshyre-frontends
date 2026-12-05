@@ -30,7 +30,6 @@ test("a shared scorecard opens without a session and a refresh doesn't spend ano
     page.getByRole("heading", { level: 1, name: "Asha Rao" })
   ).toBeVisible()
   await expect(page.getByText("Shared privately by Acme Labs")).toBeVisible()
-  await expect(page.getByText("Strong interview")).toBeVisible()
   // the unanswered trailing question is left out
   await expect(page.getByText("Based on 4 answered questions")).toBeVisible()
   await expect(page.locator('a[href^="javascript:"]')).toHaveCount(0)

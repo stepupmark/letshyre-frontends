@@ -89,11 +89,6 @@
     "partial": "Correspondance partielle",
     "low": "Faible correspondance"
   },
-  "interviewBand": {
-    "strong": "Entretien solide",
-    "partial": "Entretien mitigé",
-    "low": "Entretien faible"
-  },
   "detail": {
     "previous": "Précédent",
     "next": "Suivant",

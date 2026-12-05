@@ -24,7 +24,6 @@
     "howScoredYours": "The AI interviewer scores each answer against the role, then checks it for clarity, relevance and depth. Employers who unlock your profile see the same scores, so the areas to improve are a good place to start."
   },
   "ring": {
-    "label": "Overall score {{score}} out of 100, {{band}}",
     "score": "Overall score {{score}} out of 100"
   },
   "takeaways": {

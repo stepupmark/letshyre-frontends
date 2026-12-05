@@ -85,11 +85,6 @@
     "partial": "부분 매칭",
     "low": "낮은 매칭"
   },
-  "interviewBand": {
-    "strong": "우수한 인터뷰",
-    "partial": "고르지 않은 인터뷰",
-    "low": "부족한 인터뷰"
-  },
   "detail": {
     "previous": "이전",
     "next": "다음",

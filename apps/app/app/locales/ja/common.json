@@ -85,11 +85,6 @@
     "partial": "部分的なマッチ",
     "low": "低いマッチ"
   },
-  "interviewBand": {
-    "strong": "良好な面接",
-    "partial": "ばらつきのある面接",
-    "low": "課題の多い面接"
-  },
   "detail": {
     "previous": "前へ",
     "next": "次へ",

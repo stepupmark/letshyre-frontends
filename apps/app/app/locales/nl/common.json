@@ -87,11 +87,6 @@
     "partial": "Gedeeltelijke match",
     "low": "Zwakke match"
   },
-  "interviewBand": {
-    "strong": "Sterk interview",
-    "partial": "Wisselend interview",
-    "low": "Zwak interview"
-  },
   "detail": {
     "previous": "Vorige",
     "next": "Volgende",

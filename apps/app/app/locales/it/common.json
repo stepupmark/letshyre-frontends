@@ -89,11 +89,6 @@
     "partial": "Corrispondenza parziale",
     "low": "Corrispondenza debole"
   },
-  "interviewBand": {
-    "strong": "Colloquio solido",
-    "partial": "Colloquio altalenante",
-    "low": "Colloquio debole"
-  },
   "detail": {
     "previous": "Precedente",
     "next": "Successivo",
