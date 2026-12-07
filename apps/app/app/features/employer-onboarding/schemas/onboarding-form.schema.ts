@@ -14,7 +14,7 @@ import { checkFile } from "@/lib/file-rules"
 
 const MAX = 5 * 1024 * 1024
 
-export const DESCRIPTION = { min: 500, max: 1000 }
+export const DESCRIPTION = { min: 150, max: 500 }
 
 export const LOGO_RULES: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
