@@ -81,9 +81,19 @@
   },
   "recording": {
     "heading": "録画",
+    "back": "{{seconds}}秒戻る",
+    "forward": "{{seconds}}秒進む",
     "unsupported": "このブラウザではこの録画を再生できません。",
     "failed": "録画を読み込めませんでした。リンクの有効期限が切れた可能性があります。",
-    "retry": "再試行"
+    "retry": "再試行",
+    "length": "長さ {{time}}",
+    "speed": "速度",
+    "speedValue": "{{speed}}×",
+    "pictureInPicture": "ピクチャー・イン・ピクチャー",
+    "loading": "録画を読み込んでいます…",
+    "shortcuts": "キーボード: ← と → で{{seconds}}秒移動、K で再生・一時停止、< と > で速度を変更。",
+    "expired": "この録画のリンクは有効期限が切れています。",
+    "otherBrowser": "別のブラウザで開いてみてください。"
   },
   "profile": {
     "heading": "プロフィール",

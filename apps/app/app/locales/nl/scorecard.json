@@ -84,9 +84,19 @@
   },
   "recording": {
     "heading": "Opname",
+    "back": "{{seconds}} seconden terug",
+    "forward": "{{seconds}} seconden vooruit",
     "unsupported": "Uw browser kan deze opname niet afspelen.",
     "failed": "De opname is niet geladen. De link is misschien verlopen.",
-    "retry": "Opnieuw proberen"
+    "retry": "Opnieuw proberen",
+    "length": "Lengte {{time}}",
+    "speed": "Snelheid",
+    "speedValue": "{{speed}}×",
+    "pictureInPicture": "Beeld-in-beeld",
+    "loading": "Opname laden…",
+    "shortcuts": "Toetsenbord: ← en → springen {{seconds}} seconden, K speelt af of pauzeert, < en > veranderen de snelheid.",
+    "expired": "De link naar deze opname is verlopen.",
+    "otherBrowser": "Probeer hem in een andere browser te openen."
   },
   "profile": {
     "heading": "Profiel",

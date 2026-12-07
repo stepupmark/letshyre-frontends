@@ -23,10 +23,42 @@ export const USERS = {
   candidate: { role: "Candidate", email: "candidate@test.in" },
 } as const
 
+// fixtures name the production API; a build pointed elsewhere only lets media load from its own
 export const fixture = (file: string) =>
   JSON.parse(
-    readFileSync(new URL(`api/${file}`, import.meta.url), "utf8")
+    readFileSync(new URL(`api/${file}`, import.meta.url), "utf8").replaceAll(
+      "https://api.letshyre.ai",
+      API
+    )
   ) as Record<string, unknown>
+
+const RECORDING = readFileSync(new URL("media/recording.webm", import.meta.url))
+
+/** Answers the way S3 does: a part of the file when the browser asks for one. */
+export async function serveRecording(route: Route) {
+  const size = RECORDING.length
+  const [, from = "", to = ""] =
+    /bytes=(d*)-(d*)/.exec(
+      (await route.request().headerValue("range")) ?? ""
+    ) ?? []
+  if (!from && !to)
+    return route.fulfill({
+      body: RECORDING,
+      contentType: "video/webm",
+      headers: { "accept-ranges": "bytes" },
+    })
+  const start = Number(from || 0)
+  const end = Math.min(to ? Number(to) : size - 1, size - 1)
+  return route.fulfill({
+    status: 206,
+    body: RECORDING.subarray(start, end + 1),
+    contentType: "video/webm",
+    headers: {
+      "accept-ranges": "bytes",
+      "content-range": `bytes ${start}-${end}/${size}`,
+    },
+  })
+}
 
 /** GET answers from e2e/api, keyed "GET /path/". Tests override per endpoint. */
 const DEFAULTS: Handlers = {
@@ -40,6 +72,7 @@ const DEFAULTS: Handlers = {
   ),
   // the API reads a candidate's own profile with a POST
   "POST /user/v1/candidate_profile/": fixture("user.v1.candidate_profile.json"),
+  "GET /recordings/31.mp4": serveRecording,
 }
 
 type Handler = ((route: Route) => Promise<void>) | Record<string, unknown>

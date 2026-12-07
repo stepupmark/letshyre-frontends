@@ -81,9 +81,19 @@
   },
   "recording": {
     "heading": "녹화",
+    "back": "{{seconds}}초 뒤로",
+    "forward": "{{seconds}}초 앞으로",
     "unsupported": "이 브라우저에서는 녹화를 재생할 수 없어요.",
     "failed": "녹화를 불러오지 못했어요. 링크가 만료되었을 수 있어요.",
-    "retry": "다시 시도"
+    "retry": "다시 시도",
+    "length": "길이 {{time}}",
+    "speed": "속도",
+    "speedValue": "{{speed}}×",
+    "pictureInPicture": "PIP 모드",
+    "loading": "녹화를 불러오는 중…",
+    "shortcuts": "키보드: ←와 →로 {{seconds}}초 이동, K로 재생 또는 일시정지, <와 >로 속도 변경.",
+    "expired": "이 녹화 링크가 만료되었습니다.",
+    "otherBrowser": "다른 브라우저에서 열어 보세요."
   },
   "profile": {
     "heading": "프로필",

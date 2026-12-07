@@ -87,9 +87,19 @@
   },
   "recording": {
     "heading": "Gravação",
+    "back": "Voltar {{seconds}} segundos",
+    "forward": "Avançar {{seconds}} segundos",
     "unsupported": "Seu navegador não consegue reproduzir esta gravação.",
     "failed": "A gravação não carregou. O link pode ter expirado.",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "length": "Duração {{time}}",
+    "speed": "Velocidade",
+    "speedValue": "{{speed}}×",
+    "pictureInPicture": "Picture-in-picture",
+    "loading": "Carregando a gravação…",
+    "shortcuts": "Teclado: ← e → pulam {{seconds}} segundos, K reproduz ou pausa, < e > mudam a velocidade.",
+    "expired": "O link desta gravação expirou.",
+    "otherBrowser": "Tente abrir em outro navegador."
   },
   "profile": {
     "heading": "Perfil",

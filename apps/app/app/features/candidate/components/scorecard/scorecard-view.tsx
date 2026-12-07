@@ -11,7 +11,8 @@ import {
   type Viewer,
 } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
-import { Recording } from "../recording"
+import { Recording } from "../recording/recording"
+import { RecordingLength } from "../recording/recording-length"
 import { Answers } from "./answers"
 import { Chapter } from "./chapter"
 import { ChapterPills, ChapterRail } from "./chapter-rail"
@@ -39,6 +40,7 @@ export function ScorecardView({
   // the candidate's own copy has never shown the recording
   const video = own ? null : safeUrl(report.interview_video)
   const [onlyWrong, setOnlyWrong] = useState(false)
+  const [length, setLength] = useState<number | null>(null)
   const chapters = chaptersOf(report, { own, video: video !== null })
 
   const probe = () => {
@@ -66,7 +68,15 @@ export function ScorecardView({
       case "insights":
         return <Insights report={report} own={own} />
       case "recording":
-        return video && <Recording src={video} onRefresh={onRefresh} />
+        return (
+          video && (
+            <Recording
+              src={video}
+              onRefresh={onRefresh}
+              onDuration={setLength}
+            />
+          )
+        )
       case "profile":
         return <Profile report={report} />
       case "answers":
@@ -107,6 +117,11 @@ export function ScorecardView({
             id={id}
             title={titleOf(id)}
             hint={t(`chapters.${id}`)}
+            action={
+              id === "recording" && length !== null ? (
+                <RecordingLength seconds={length} />
+              ) : undefined
+            }
           >
             {bodyOf(id)}
           </Chapter>
