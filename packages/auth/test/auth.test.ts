@@ -87,6 +87,23 @@ describe("session refresh", () => {
     expect(JSON.stringify(localStorage)).not.toContain('"new"')
   })
 
+  it("ends the session when a request is still refused after a good refresh", async () => {
+    signIn()
+    server.use(
+      http.get(url("jobs/"), () => HttpResponse.json({}, { status: 401 })),
+      http.post(url("user/v1/login_refresh_cookie/"), () =>
+        HttpResponse.json({ data: { access_token: "new" } })
+      )
+    )
+    const onSessionExpired = vi.fn()
+
+    await expect(authed(onSessionExpired).get("/jobs/")).rejects.toBeInstanceOf(
+      HttpError
+    )
+    expect(onSessionExpired).toHaveBeenCalledOnce()
+    expect(readSession().status).toBe("guest")
+  })
+
   it("ends the session when renewing is refused, but keeps it when the server is down", async () => {
     signIn()
     let status = 503
@@ -193,6 +210,25 @@ describe("login and logout", () => {
       stop()
     }
   )
+
+  it("refuses a sign-in without an access token and closes the server session", async () => {
+    const closed = vi.fn()
+    server.use(
+      http.post(url("user/v1/login_cookie/"), () =>
+        HttpResponse.json({ data: { id: "1", role: "Candidate" } })
+      ),
+      http.post(url("user/v1/logout_cookie/"), () => {
+        closed()
+        return new HttpResponse(null, { status: 204 })
+      })
+    )
+
+    await expect(login(authed(), credentials)).rejects.toThrow(
+      "Login returned no access token"
+    )
+    expect(closed).toHaveBeenCalledOnce()
+    expect(readSession().status).toBe("guest")
+  })
 
   it("doesn't end the session when a sign-in is refused", async () => {
     signIn()
