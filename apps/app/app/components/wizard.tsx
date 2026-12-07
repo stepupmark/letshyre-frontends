@@ -2,6 +2,7 @@ import { dirFor } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
+import { useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useSearchParams } from "react-router"
 
@@ -49,6 +50,9 @@ export function Wizard<Id extends string>({
   const [params, setParams] = useSearchParams()
   const [direction, setDirection] = useState<1 | -1>(1)
   const [busy, setBusy] = useState(false)
+  const [rejected, setRejected] = useState(0)
+  const reduceMotion = useReducedMotion()
+  const body = useRef<HTMLDivElement>(null)
   const moved = useRef(false)
   const focused = useRef<string | null>(null)
 
@@ -82,6 +86,21 @@ export function Wizard<Id extends string>({
     )
   }, [redirected, stepId, setParams])
 
+  // runs after the step has rendered the errors its validate just set
+  useEffect(() => {
+    if (!rejected) return
+    const root = body.current
+    const field = root?.querySelector<HTMLElement>('[aria-invalid="true"]')
+    const target =
+      field ??
+      root?.querySelector<HTMLElement>('[role="alert"], [data-invalid="true"]')
+    field?.focus({ preventScroll: true })
+    target?.scrollIntoView({
+      block: "center",
+      behavior: reduceMotion ? "auto" : "smooth",
+    })
+  }, [rejected, reduceMotion])
+
   if (!step) return null
 
   const goTo = (next: number) => {
@@ -89,6 +108,7 @@ export function Wizard<Id extends string>({
     if (!target) return
     moved.current = true
     setDirection(next > index ? 1 : -1)
+    window.scrollTo({ top: 0 })
     setParams(
       (prev) => {
         const search = new URLSearchParams(prev)
@@ -103,7 +123,10 @@ export function Wizard<Id extends string>({
   const onContinue = async () => {
     setBusy(true)
     try {
-      if (step.validate && !(await step.validate())) return
+      if (step.validate && !(await step.validate())) {
+        setRejected((count) => count + 1)
+        return
+      }
       if (last) await onFinish()
       else goTo(index + 1)
     } catch {
@@ -134,7 +157,7 @@ export function Wizard<Id extends string>({
             "grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start"
         )}
       >
-        <div className="min-w-0">
+        <div ref={body} className="min-w-0">
           <StepTransition step={step.id} direction={direction} dir={dir}>
             <div className="flex flex-col gap-6">
               <h2

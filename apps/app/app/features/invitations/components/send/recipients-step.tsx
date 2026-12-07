@@ -156,6 +156,7 @@ export function RecipientsStep({
               dir="ltr"
               placeholder={t("send.pastePlaceholder")}
               aria-describedby={`${id}-hint`}
+              aria-invalid={Boolean(problem)}
               aria-keyshortcuts={ENTER}
               className="resize-none rounded-none border-0 font-mono text-sm shadow-none focus-visible:ring-0"
               onChange={(event) => {
