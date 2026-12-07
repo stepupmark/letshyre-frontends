@@ -27,7 +27,8 @@
     "sendOne": "Send",
     "emptyAction": "Browse LetsHyre templates",
     "emptyHint": "Copy a starter to make your own.",
-    "errorRetry": "Check your connection and try again."
+    "errorRetry": "Check your connection and try again.",
+    "log": "Delivery logs"
   },
   "copy": {
     "title": "Make a copy",
@@ -243,7 +244,8 @@
     "again": "Send another batch",
     "done": "Back to invitations",
     "missedNote": "Already invited or can't receive email.",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "log": "View delivery logs"
   },
   "failed": {
     "copy": "The copy wasn't made",
@@ -256,5 +258,31 @@
     "busy": "Too many requests. Wait a minute and try again.",
     "server": "Something went wrong on our side. Try again in a moment.",
     "refused": "Check the details and try again."
+  },
+  "log": {
+    "title": "Delivery logs",
+    "lead": "Every invitation email you've sent, newest first.",
+    "back": "Templates",
+    "columns": {
+      "recipient": "Recipient",
+      "subject": "Subject",
+      "template": "Template",
+      "status": "Status",
+      "sent": "Sent"
+    },
+    "status": {
+      "sent": "Sent",
+      "failed": "Failed"
+    },
+    "deletedTemplate": "Deleted template",
+    "emptyTitle": "No invitations sent yet",
+    "emptyBody": "Emails you send to candidates show up here with their delivery status.",
+    "errorTitle": "Your delivery logs didn't load.",
+    "errorBody": "Check your connection and try again.",
+    "detail": {
+      "description": "Invitation email",
+      "failedTitle": "This email wasn't delivered",
+      "noReason": "The email service didn't give a reason."
+    }
   }
 }

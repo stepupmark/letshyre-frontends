@@ -27,7 +27,8 @@
     "sendOne": "Versturen",
     "emptyAction": "LetsHyre-sjablonen bekijken",
     "emptyHint": "Kopieer een sjabloon om je eigen te maken.",
-    "errorRetry": "Controleer je verbinding en probeer het opnieuw."
+    "errorRetry": "Controleer je verbinding en probeer het opnieuw.",
+    "log": "Bezorglogboeken"
   },
   "copy": {
     "title": "Kopie maken",
@@ -243,7 +244,8 @@
     "again": "Nog een groep versturen",
     "done": "Terug naar uitnodigingen",
     "missedNote": "Al uitgenodigd of kan geen e-mail ontvangen.",
-    "tryAgain": "Opnieuw proberen"
+    "tryAgain": "Opnieuw proberen",
+    "log": "Bezorglogboeken bekijken"
   },
   "failed": {
     "copy": "De kopie is niet gemaakt",
@@ -256,5 +258,31 @@
     "busy": "Te veel verzoeken. Wacht een minuut en probeer het opnieuw.",
     "server": "Er ging bij ons iets mis. Probeer het zo opnieuw.",
     "refused": "Controleer de gegevens en probeer het opnieuw."
+  },
+  "log": {
+    "title": "Bezorglogboeken",
+    "lead": "Alle uitnodigingsmails die je hebt verstuurd, nieuwste eerst.",
+    "back": "Sjablonen",
+    "columns": {
+      "recipient": "Ontvanger",
+      "subject": "Onderwerp",
+      "template": "Sjabloon",
+      "status": "Status",
+      "sent": "Verzonden"
+    },
+    "status": {
+      "sent": "Verzonden",
+      "failed": "Mislukt"
+    },
+    "deletedTemplate": "Verwijderd sjabloon",
+    "emptyTitle": "Nog geen uitnodigingen verstuurd",
+    "emptyBody": "E-mails die je naar kandidaten stuurt, verschijnen hier met hun bezorgstatus.",
+    "errorTitle": "Je bezorglogboeken zijn niet geladen.",
+    "errorBody": "Controleer je verbinding en probeer het opnieuw.",
+    "detail": {
+      "description": "Uitnodigingsmail",
+      "failedTitle": "Deze e-mail is niet bezorgd",
+      "noReason": "De e-maildienst gaf geen reden op."
+    }
   }
 }

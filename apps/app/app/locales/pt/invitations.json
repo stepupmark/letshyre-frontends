@@ -27,7 +27,8 @@
     "sendOne": "Enviar",
     "emptyAction": "Ver modelos da LetsHyre",
     "emptyHint": "Copie um modelo para criar o seu.",
-    "errorRetry": "Verifique sua conexão e tente de novo."
+    "errorRetry": "Verifique sua conexão e tente de novo.",
+    "log": "Registros de entrega"
   },
   "copy": {
     "title": "Fazer uma cópia",
@@ -253,7 +254,8 @@
     "again": "Enviar outro grupo",
     "done": "Voltar aos convites",
     "missedNote": "Já convidado ou não pode receber e-mails.",
-    "tryAgain": "Tentar de novo"
+    "tryAgain": "Tentar de novo",
+    "log": "Ver registros de entrega"
   },
   "failed": {
     "copy": "A cópia não foi criada",
@@ -266,5 +268,31 @@
     "busy": "Muitas solicitações. Aguarde um minuto e tente de novo.",
     "server": "Algo deu errado do nosso lado. Tente de novo em instantes.",
     "refused": "Confira os dados e tente de novo."
+  },
+  "log": {
+    "title": "Registros de entrega",
+    "lead": "Todos os e-mails de convite que você enviou, os mais recentes primeiro.",
+    "back": "Modelos",
+    "columns": {
+      "recipient": "Destinatário",
+      "subject": "Assunto",
+      "template": "Modelo",
+      "status": "Status",
+      "sent": "Enviado"
+    },
+    "status": {
+      "sent": "Enviado",
+      "failed": "Falhou"
+    },
+    "deletedTemplate": "Modelo excluído",
+    "emptyTitle": "Nenhum convite enviado ainda",
+    "emptyBody": "Os e-mails que você envia aos candidatos aparecem aqui com o status de entrega.",
+    "errorTitle": "Seus registros de entrega não carregaram.",
+    "errorBody": "Verifique sua conexão e tente de novo.",
+    "detail": {
+      "description": "E-mail de convite",
+      "failedTitle": "Este e-mail não foi entregue",
+      "noReason": "O serviço de e-mail não informou o motivo."
+    }
   }
 }

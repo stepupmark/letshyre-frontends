@@ -27,7 +27,8 @@
     "sendOne": "Envoyer",
     "emptyAction": "Parcourir les modèles LetsHyre",
     "emptyHint": "Copiez un modèle pour créer le vôtre.",
-    "errorRetry": "Vérifiez votre connexion et réessayez."
+    "errorRetry": "Vérifiez votre connexion et réessayez.",
+    "log": "Journaux de remise"
   },
   "copy": {
     "title": "Faire une copie",
@@ -253,7 +254,8 @@
     "again": "Envoyer un autre lot",
     "done": "Retour aux invitations",
     "missedNote": "Déjà invité ou ne peut pas recevoir d'e-mails.",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "log": "Voir les journaux de remise"
   },
   "failed": {
     "copy": "La copie n’a pas été créée",
@@ -266,5 +268,31 @@
     "busy": "Trop de requêtes. Patientez une minute et réessayez.",
     "server": "Un problème est survenu de notre côté. Réessayez dans un instant.",
     "refused": "Vérifiez les informations et réessayez."
+  },
+  "log": {
+    "title": "Journaux de remise",
+    "lead": "Tous les e-mails d'invitation que vous avez envoyés, les plus récents en premier.",
+    "back": "Modèles",
+    "columns": {
+      "recipient": "Destinataire",
+      "subject": "Objet",
+      "template": "Modèle",
+      "status": "Statut",
+      "sent": "Envoyé"
+    },
+    "status": {
+      "sent": "Envoyé",
+      "failed": "Échec"
+    },
+    "deletedTemplate": "Modèle supprimé",
+    "emptyTitle": "Aucune invitation envoyée pour l'instant",
+    "emptyBody": "Les e-mails que vous envoyez aux candidats apparaissent ici avec leur statut de remise.",
+    "errorTitle": "Vos journaux de remise n'ont pas pu être chargés.",
+    "errorBody": "Vérifiez votre connexion et réessayez.",
+    "detail": {
+      "description": "E-mail d'invitation",
+      "failedTitle": "Cet e-mail n'a pas été remis",
+      "noReason": "Le service d'e-mail n'a donné aucune raison."
+    }
   }
 }

@@ -27,7 +27,8 @@
     "sendOne": "Senden",
     "emptyAction": "LetsHyre-Vorlagen ansehen",
     "emptyHint": "Kopieren Sie eine Vorlage, um Ihre eigene zu erstellen.",
-    "errorRetry": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "errorRetry": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "log": "Zustellprotokolle"
   },
   "copy": {
     "title": "Kopie erstellen",
@@ -243,7 +244,8 @@
     "again": "Weitere senden",
     "done": "Zurück zu den Einladungen",
     "missedNote": "Bereits eingeladen oder kein E-Mail-Empfang möglich.",
-    "tryAgain": "Erneut versuchen"
+    "tryAgain": "Erneut versuchen",
+    "log": "Zustellprotokolle ansehen"
   },
   "failed": {
     "copy": "Die Kopie wurde nicht erstellt",
@@ -256,5 +258,31 @@
     "busy": "Zu viele Anfragen. Warten Sie eine Minute und versuchen Sie es erneut.",
     "server": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
     "refused": "Prüfen Sie die Angaben und versuchen Sie es erneut."
+  },
+  "log": {
+    "title": "Zustellprotokolle",
+    "lead": "Alle von Ihnen gesendeten Einladungs-E-Mails, die neuesten zuerst.",
+    "back": "Vorlagen",
+    "columns": {
+      "recipient": "Empfänger",
+      "subject": "Betreff",
+      "template": "Vorlage",
+      "status": "Status",
+      "sent": "Gesendet"
+    },
+    "status": {
+      "sent": "Gesendet",
+      "failed": "Fehlgeschlagen"
+    },
+    "deletedTemplate": "Gelöschte Vorlage",
+    "emptyTitle": "Noch keine Einladungen gesendet",
+    "emptyBody": "E-Mails, die Sie an Kandidaten senden, erscheinen hier mit ihrem Zustellstatus.",
+    "errorTitle": "Ihre Zustellprotokolle wurden nicht geladen.",
+    "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "detail": {
+      "description": "Einladungs-E-Mail",
+      "failedTitle": "Diese E-Mail wurde nicht zugestellt",
+      "noReason": "Der E-Mail-Dienst hat keinen Grund angegeben."
+    }
   }
 }

@@ -27,7 +27,8 @@
     "sendOne": "Invia",
     "emptyAction": "Sfoglia i modelli LetsHyre",
     "emptyHint": "Copia un modello per crearne uno tuo.",
-    "errorRetry": "Controlla la connessione e riprova."
+    "errorRetry": "Controlla la connessione e riprova.",
+    "log": "Registri di consegna"
   },
   "copy": {
     "title": "Crea una copia",
@@ -253,7 +254,8 @@
     "again": "Invia un altro gruppo",
     "done": "Torna agli inviti",
     "missedNote": "Già invitato o non può ricevere email.",
-    "tryAgain": "Riprova"
+    "tryAgain": "Riprova",
+    "log": "Vedi registri di consegna"
   },
   "failed": {
     "copy": "La copia non è stata creata",
@@ -266,5 +268,31 @@
     "busy": "Troppe richieste. Attendi un minuto e riprova.",
     "server": "Si è verificato un problema da parte nostra. Riprova tra poco.",
     "refused": "Controlla i dati e riprova."
+  },
+  "log": {
+    "title": "Registri di consegna",
+    "lead": "Tutte le email di invito che hai inviato, dalla più recente.",
+    "back": "Modelli",
+    "columns": {
+      "recipient": "Destinatario",
+      "subject": "Oggetto",
+      "template": "Modello",
+      "status": "Stato",
+      "sent": "Inviata"
+    },
+    "status": {
+      "sent": "Inviata",
+      "failed": "Non riuscita"
+    },
+    "deletedTemplate": "Modello eliminato",
+    "emptyTitle": "Nessun invito inviato finora",
+    "emptyBody": "Le email che invii ai candidati compaiono qui con il loro stato di consegna.",
+    "errorTitle": "I registri di consegna non sono stati caricati.",
+    "errorBody": "Controlla la connessione e riprova.",
+    "detail": {
+      "description": "Email di invito",
+      "failedTitle": "Questa email non è stata consegnata",
+      "noReason": "Il servizio email non ha indicato un motivo."
+    }
   }
 }

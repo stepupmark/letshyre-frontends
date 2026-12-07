@@ -27,7 +27,8 @@
     "sendOne": "Kirim",
     "emptyAction": "Lihat template LetsHyre",
     "emptyHint": "Salin template awal untuk membuat milik Anda.",
-    "errorRetry": "Periksa koneksi Anda lalu coba lagi."
+    "errorRetry": "Periksa koneksi Anda lalu coba lagi.",
+    "log": "Log pengiriman email"
   },
   "copy": {
     "title": "Buat salinan",
@@ -233,7 +234,8 @@
     "again": "Kirim kelompok lain",
     "done": "Kembali ke undangan",
     "missedNote": "Sudah diundang atau tidak bisa menerima email.",
-    "tryAgain": "Coba lagi"
+    "tryAgain": "Coba lagi",
+    "log": "Lihat log pengiriman email"
   },
   "failed": {
     "copy": "Salinan tidak dibuat",
@@ -246,5 +248,31 @@
     "busy": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
     "server": "Terjadi masalah di sisi kami. Coba lagi sebentar lagi.",
     "refused": "Periksa detailnya dan coba lagi."
+  },
+  "log": {
+    "title": "Log pengiriman email",
+    "lead": "Semua email undangan yang Anda kirim, terbaru lebih dulu.",
+    "back": "Template",
+    "columns": {
+      "recipient": "Penerima",
+      "subject": "Subjek",
+      "template": "Template",
+      "status": "Status",
+      "sent": "Terkirim"
+    },
+    "status": {
+      "sent": "Terkirim",
+      "failed": "Gagal"
+    },
+    "deletedTemplate": "Template dihapus",
+    "emptyTitle": "Belum ada undangan yang dikirim",
+    "emptyBody": "Email yang Anda kirim ke kandidat akan muncul di sini beserta status pengirimannya.",
+    "errorTitle": "Log pengiriman email Anda gagal dimuat.",
+    "errorBody": "Periksa koneksi Anda lalu coba lagi.",
+    "detail": {
+      "description": "Email undangan",
+      "failedTitle": "Email ini tidak terkirim",
+      "noReason": "Layanan email tidak memberikan alasan."
+    }
   }
 }

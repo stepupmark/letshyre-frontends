@@ -1,0 +1,240 @@
+{
+  "success": true,
+  "status": 200,
+  "message": "Email send logs fetched successfully.",
+  "data": {
+    "count": 25,
+    "total_pages": 2,
+    "current_page": 1,
+    "page_size": 20,
+    "next": "http://127.0.0.1:8000/commonapp/v1/employer/email_templates/send_logs/?page=2&limit=20",
+    "previous": null,
+    "results": [
+      {
+        "id": "386ffd2e-7d66-5ae9-9a41-851503762407",
+        "email": "tanmay.bhat100@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:59:32.665132+05:30"
+      },
+      {
+        "id": "b505ea96-bfbc-59b0-bd87-52678c64318b",
+        "email": "shruti.bhat99@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:58:32.665132+05:30"
+      },
+      {
+        "id": "3dfbe40d-ced7-5c6c-9a4e-1aa14590172d",
+        "email": "shivam.bhat98@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:57:32.665132+05:30"
+      },
+      {
+        "id": "4a7d06f3-2026-5028-9004-78095d40d22f",
+        "email": "shalini.bhat97@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:56:32.665132+05:30"
+      },
+      {
+        "id": "6b4291b8-8830-58a2-9935-e3435d0d635c",
+        "email": "sarvesh.bhat96@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:55:32.665132+05:30"
+      },
+      {
+        "id": "4ceec771-f6f8-5ddc-92d4-f482d7ed0ab6",
+        "email": "sanjana.bhat95@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Failed",
+        "error_detail": "Mailbox unavailable: the recipient address was rejected.",
+        "created_at": "2026-12-03T12:54:32.665132+05:30"
+      },
+      {
+        "id": "530fbc25-e096-5d99-a35a-8ec506122a26",
+        "email": "samarth.bhat94@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:53:32.665132+05:30"
+      },
+      {
+        "id": "a2879c8d-d241-5f70-a1f8-f798cc2a8e77",
+        "email": "sakshi.bhat93@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:52:32.665132+05:30"
+      },
+      {
+        "id": "e086b13b-d0e6-50cb-a0b1-3a6cf1edd924",
+        "email": "rohit.bhat92@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:51:32.665132+05:30"
+      },
+      {
+        "id": "05d38e73-d390-5974-8661-70002f1ba108",
+        "email": "reena.bhat91@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:50:32.665132+05:30"
+      },
+      {
+        "id": "6a2e1e79-a9f8-581d-818f-bdc7ae210fa9",
+        "email": "rahul.bhat90@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:49:32.665132+05:30"
+      },
+      {
+        "id": "d60d9bf2-07dd-5574-8f49-6baca8acc629",
+        "email": "priya.bhat89@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:48:32.665132+05:30"
+      },
+      {
+        "id": "08f6619e-45fb-5eca-941d-ff6d164f7cc9",
+        "email": "pooja.bhat88@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:47:32.665132+05:30"
+      },
+      {
+        "id": "34d22e71-476a-5f27-bf84-21cf9c4234c7",
+        "email": "nikhil.bhat87@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:46:32.665132+05:30"
+      },
+      {
+        "id": "bad489bf-24c6-5eba-8973-23d1573283cc",
+        "email": "neha.bhat86@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:45:32.665132+05:30"
+      },
+      {
+        "id": "a964706e-c50a-5a3c-b6cd-a77bdc6a0618",
+        "email": "meera.bhat85@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:44:32.665132+05:30"
+      },
+      {
+        "id": "6cc91310-f67f-5444-9302-22389a6ff29e",
+        "email": "karan.bhat84@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:43:32.665132+05:30"
+      },
+      {
+        "id": "3afb771c-cdf6-5447-9c0e-1048e1875caf",
+        "email": "kavya.bhat83@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:42:32.665132+05:30"
+      },
+      {
+        "id": "e8f658de-21f6-5bd0-83bf-5d18e982904e",
+        "email": "isha.bhat82@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:41:32.665132+05:30"
+      },
+      {
+        "id": "77f7bb09-d878-57d3-968b-3045e9610d5b",
+        "email": "arjun.bhat81@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:40:32.665132+05:30"
+      },
+      {
+        "id": "2caf400f-a36b-5a80-8057-8b1b21651395",
+        "email": "ananya.bhat80@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:39:32.665132+05:30"
+      },
+      {
+        "id": "cd8b5708-73c3-5803-abad-bd6d59f5ad19",
+        "email": "aditya.bhat79@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:38:32.665132+05:30"
+      },
+      {
+        "id": "db859128-d131-5e14-bd1c-0d950de89323",
+        "email": "aarav.bhat78@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": null,
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:37:32.665132+05:30"
+      },
+      {
+        "id": "411c7370-e4ac-5fac-9c19-db6623b6bbbd",
+        "email": "divya.bhat77@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:36:32.665132+05:30"
+      },
+      {
+        "id": "96da35f9-ae80-5208-9c06-faed1b91fbec",
+        "email": "farhan.bhat76@example.com",
+        "subject": "Interview invitation: Frontend Engineer at Acme Technologies Pvt Ltd",
+        "template_name": "My copy of Interview Invitation - Concise",
+        "otp_status": "Sent",
+        "error_detail": null,
+        "created_at": "2026-12-03T12:35:32.665132+05:30"
+      }
+    ]
+  }
+}

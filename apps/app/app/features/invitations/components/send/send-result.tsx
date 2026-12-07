@@ -113,6 +113,15 @@ export function SendResult({
 
       <footer className="flex flex-col-reverse gap-2 border-t bg-muted/30 px-5 py-3 sm:flex-row sm:justify-end sm:px-6">
         <AppLink
+          to={href("/employer/invitations/log")}
+          className={buttonLink({
+            variant: "ghost",
+            className: "max-md:h-11 sm:me-auto",
+          })}
+        >
+          {t("result.log")}
+        </AppLink>
+        <AppLink
           to={href("/employer/invitations")}
           className={buttonLink({
             variant: "outline",

@@ -11,7 +11,7 @@ import {
   TabsTrigger,
 } from "@workspace/ui/components/tabs"
 import { useQuery } from "@tanstack/react-query"
-import { Copy, Send, Trash2 } from "lucide-react"
+import { Copy, History, Send, Trash2 } from "lucide-react"
 import * as m from "motion/react-m"
 import { useId, useState } from "react"
 import { href, useSearchParams } from "react-router"
@@ -57,13 +57,22 @@ export function TemplateLibrary() {
       <PageHeader
         title={t("title")}
         actions={
-          <AppLink
-            to={href("/employer/invitations/send")}
-            className={buttonLink()}
-          >
-            <Send className="rtl:-scale-x-100" />
-            {t("library.send")}
-          </AppLink>
+          <>
+            <AppLink
+              to={href("/employer/invitations/log")}
+              className={buttonLink({ variant: "outline" })}
+            >
+              <History />
+              {t("library.log")}
+            </AppLink>
+            <AppLink
+              to={href("/employer/invitations/send")}
+              className={buttonLink()}
+            >
+              <Send className="rtl:-scale-x-100" />
+              {t("library.send")}
+            </AppLink>
+          </>
         }
       />
 

@@ -27,7 +27,8 @@
     "sendOne": "Enviar",
     "emptyAction": "Ver plantillas de LetsHyre",
     "emptyHint": "Copia una plantilla para crear la tuya.",
-    "errorRetry": "Revisa tu conexión e inténtalo de nuevo."
+    "errorRetry": "Revisa tu conexión e inténtalo de nuevo.",
+    "log": "Registros de entrega"
   },
   "copy": {
     "title": "Hacer una copia",
@@ -253,7 +254,8 @@
     "again": "Enviar otro grupo",
     "done": "Volver a invitaciones",
     "missedNote": "Ya invitado o no puede recibir correos.",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "log": "Ver registros de entrega"
   },
   "failed": {
     "copy": "No se hizo la copia",
@@ -266,5 +268,31 @@
     "busy": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
     "server": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
     "refused": "Revisa los datos e inténtalo de nuevo."
+  },
+  "log": {
+    "title": "Registros de entrega",
+    "lead": "Todos los correos de invitación que has enviado, los más recientes primero.",
+    "back": "Plantillas",
+    "columns": {
+      "recipient": "Destinatario",
+      "subject": "Asunto",
+      "template": "Plantilla",
+      "status": "Estado",
+      "sent": "Enviado"
+    },
+    "status": {
+      "sent": "Enviado",
+      "failed": "Fallido"
+    },
+    "deletedTemplate": "Plantilla eliminada",
+    "emptyTitle": "Aún no has enviado invitaciones",
+    "emptyBody": "Los correos que envíes a candidatos aparecerán aquí con su estado de entrega.",
+    "errorTitle": "Tus registros de entrega no se cargaron.",
+    "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
+    "detail": {
+      "description": "Correo de invitación",
+      "failedTitle": "Este correo no se entregó",
+      "noReason": "El servicio de correo no indicó el motivo."
+    }
   }
 }

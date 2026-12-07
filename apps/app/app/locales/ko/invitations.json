@@ -27,7 +27,8 @@
     "sendOne": "보내기",
     "emptyAction": "LetsHyre 템플릿 둘러보기",
     "emptyHint": "스타터를 복사해 나만의 템플릿을 만드세요.",
-    "errorRetry": "연결을 확인하고 다시 시도하세요."
+    "errorRetry": "연결을 확인하고 다시 시도하세요.",
+    "log": "전송 기록"
   },
   "copy": {
     "title": "사본 만들기",
@@ -233,7 +234,8 @@
     "again": "다른 그룹에 보내기",
     "done": "초대로 돌아가기",
     "missedNote": "이미 초대했거나 이메일을 받을 수 없습니다.",
-    "tryAgain": "다시 시도"
+    "tryAgain": "다시 시도",
+    "log": "전송 기록 보기"
   },
   "failed": {
     "copy": "사본을 만들지 못했습니다",
@@ -246,5 +248,31 @@
     "busy": "요청이 너무 많습니다. 1분 후 다시 시도하세요.",
     "server": "저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도하세요.",
     "refused": "내용을 확인하고 다시 시도하세요."
+  },
+  "log": {
+    "title": "전송 기록",
+    "lead": "보낸 모든 초대 이메일을 최신순으로 보여 줍니다.",
+    "back": "템플릿",
+    "columns": {
+      "recipient": "받는 사람",
+      "subject": "제목",
+      "template": "템플릿",
+      "status": "상태",
+      "sent": "보낸 시간"
+    },
+    "status": {
+      "sent": "발송됨",
+      "failed": "실패"
+    },
+    "deletedTemplate": "삭제된 템플릿",
+    "emptyTitle": "아직 보낸 초대가 없습니다",
+    "emptyBody": "후보자에게 보낸 이메일이 전송 상태와 함께 여기에 표시됩니다.",
+    "errorTitle": "전송 기록을 불러오지 못했습니다.",
+    "errorBody": "연결을 확인하고 다시 시도하세요.",
+    "detail": {
+      "description": "초대 이메일",
+      "failedTitle": "이 이메일은 전달되지 않았습니다",
+      "noReason": "이메일 서비스가 이유를 알려 주지 않았습니다."
+    }
   }
 }

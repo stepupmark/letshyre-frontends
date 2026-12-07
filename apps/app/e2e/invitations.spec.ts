@@ -176,3 +176,55 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
   await expect(tab.getByText("john.smith@acme.test")).toBeVisible()
   expect(problems.filter((p) => !p.includes("status of 503"))).toEqual([])
 })
+
+test("an employer pages through the delivery logs and reads why an email failed", async ({
+  page: tab,
+  api,
+  signInAs,
+}) => {
+  const problems = watch(tab)
+  const log = fixture(
+    "commonapp.v1.employer.email_templates.send_logs.json"
+  ) as {
+    data: { results: Record<string, unknown>[] }
+  }
+  const asked: string[] = []
+  await api({
+    [`GET ${BASE}/send_logs/`]: async (route) => {
+      const url = new URL(route.request().url())
+      asked.push(url.search)
+      const page = Number(url.searchParams.get("page") ?? "1")
+      await reply(route, {
+        ...log,
+        data: {
+          ...log.data,
+          current_page: page,
+          results: log.data.results.slice((page - 1) * 20, page * 20),
+        },
+      })
+    },
+  })
+  await signInAs("employer")
+  await tab.goto("/employer/invitations")
+  await tab.getByRole("link", { name: "Delivery logs" }).click()
+
+  await expect(
+    tab.getByRole("heading", { name: "Delivery logs" })
+  ).toBeVisible()
+  await expect(tab.getByText("25 results")).toBeVisible()
+  expect(asked[0]).toContain("limit=20")
+
+  await tab.getByRole("button", { name: "sanjana.bhat95@example.com" }).click()
+  const sheet = tab.getByRole("dialog")
+  await expect(sheet.getByText("This email wasn't delivered")).toBeVisible()
+  await expect(sheet.getByText(/recipient address was rejected/)).toBeVisible()
+  await tab.keyboard.press("Escape")
+
+  await tab.getByRole("button", { name: /next page/i }).click()
+  await expect(tab).toHaveURL(/page=2/)
+  await expect(
+    tab.getByRole("button", { name: "farhan.bhat76@example.com" })
+  ).toBeVisible()
+  await expect(tab.getByText("Deleted template")).toBeVisible()
+  expect(problems).toEqual([])
+})

@@ -3,6 +3,7 @@ import { acknowledge, apiPath } from "@workspace/api"
 import { api } from "@/lib/api"
 
 import type { Recipient } from "../lib/recipients"
+import { parseSendLogPage } from "../schemas/send-log.schema"
 import {
   parsePreview,
   parseSent,
@@ -61,4 +62,9 @@ export const sendInvitations = async (
       apiPath`commonapp/v1/employer/email_templates/${id}/send/`,
       body
     )
+  )
+
+export const listSendLogs = async (page: number, limit: number) =>
+  parseSendLogPage(
+    await api.get(`${BASE}send_logs/`, { query: { page, limit } })
   )
