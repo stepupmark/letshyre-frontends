@@ -56,7 +56,7 @@ export const scoredSections = (report: Scorecard) =>
     (key) => (report.category_scores?.section_summary?.[key]?.count ?? 0) > 0
   )
 
-export const hasInsights = (report: Scorecard, own: boolean) => {
+const hasInsights = (report: Scorecard, own: boolean) => {
   const scores = report.category_scores
   return (
     hasItems(scores?.strengths) ||
