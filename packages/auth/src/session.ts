@@ -183,6 +183,7 @@ const idOf = (raw: string | null): unknown => {
 
 /** Calls back when another tab signs in as someone else; the refresh cookie is shared, so this tab would act as them. */
 export function onAccountSwitch(callback: () => void) {
+  if (typeof window === "undefined") return () => undefined
   let known = idOf(read(KEYS.user))
   const onStorage = (event: StorageEvent) => {
     if (event.key !== KEYS.user && event.key !== null) return
