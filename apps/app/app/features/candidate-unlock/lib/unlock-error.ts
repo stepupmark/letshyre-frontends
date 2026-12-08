@@ -12,14 +12,15 @@ const KEYS: Record<string, UnlockProblem> = {
 /** Why an unlock was refused, read from the backend's wording. */
 export function unlockProblem(error: unknown): UnlockProblem {
   const key = errorKey(error, {
+    // "already" first: an already-unlocked reply can say no credits were spent
     heuristics: [
-      {
-        test: (message) => /\b(credit|credits|balance)\b/.test(message),
-        key: "noCredits",
-      },
       {
         test: (message) => message.includes("already"),
         key: "alreadyUnlocked",
+      },
+      {
+        test: (message) => /\b(credit|credits|balance)\b/.test(message),
+        key: "noCredits",
       },
     ],
     fallback: "other",

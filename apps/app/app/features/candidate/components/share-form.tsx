@@ -18,8 +18,8 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 import { CalendarClock, Share2 } from "lucide-react"
-import { useId, useMemo } from "react"
-import { Controller, useForm, type FieldPath } from "react-hook-form"
+import { useId, useMemo, useState } from "react"
+import { Controller, useForm, useWatch, type FieldPath } from "react-hook-form"
 import { toast } from "sonner"
 
 import { TextField } from "@/components/text-field"
@@ -77,8 +77,13 @@ export function ShareForm({
   useLiveErrors(form)
   const errors = form.formState.errors
   const locale = useLocale()
-  const days = Number(form.watch("expires_in_days"))
-  const views = Number(form.watch("max_views"))
+  const [openedAt] = useState(Date.now)
+  const [rawDays, rawViews] = useWatch({
+    control: form.control,
+    name: ["expires_in_days", "max_views"],
+  })
+  const days = Number(rawDays)
+  const views = Number(rawViews)
   const valid =
     Number.isInteger(days) &&
     days >= 1 &&
@@ -87,7 +92,7 @@ export function ShareForm({
     views >= 1
   const until = valid
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-        Date.now() + days * 86_400_000
+        openedAt + days * 86_400_000
       )
     : null
 
