@@ -139,18 +139,18 @@ export const NAV = {
     {
       key: "you",
       items: [
-        { key: "findJobs", to: href("/employee/jobs"), icon: Search },
+        { key: "findJobs", to: href("/candidate/jobs"), icon: Search },
         {
           key: "applications",
-          to: href("/employee/applications"),
+          to: href("/candidate/applications"),
           icon: ClipboardList,
         },
         {
           key: "scorecards",
-          to: href("/employee/scorecards"),
+          to: href("/candidate/scorecards"),
           icon: Trophy,
         },
-        { key: "profile", to: href("/employee/profile"), icon: SquareUser },
+        { key: "profile", to: href("/candidate/profile"), icon: SquareUser },
       ],
     },
     {
@@ -158,12 +158,12 @@ export const NAV = {
       items: [
         {
           key: "interviewGuide",
-          to: href("/employee/interview-guide"),
+          to: href("/candidate/interview-guide"),
           icon: BookOpen,
         },
         {
           key: "assistant",
-          to: href("/employee/assistant"),
+          to: href("/candidate/assistant"),
           icon: MessageCircleQuestion,
         },
       ],

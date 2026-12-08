@@ -6,7 +6,7 @@ export function clientLoader({ request }: Route.ClientLoaderArgs) {
   return redirect(
     new URL(request.url).pathname.startsWith("/employer")
       ? href("/employer/dashboard")
-      : href("/employee/jobs")
+      : href("/candidate/jobs")
   )
 }
 

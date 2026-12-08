@@ -1,6 +1,6 @@
 # 0014 · The app keeps its explicit route config
 
-Accepted 2026-10-06.
+Accepted 2026-10-06. Candidate prefix superseded by [0026](./0026-candidate-url-prefix.md).
 
 ## Context
 
@@ -24,8 +24,8 @@ Instead the URLs were cleaned up: nouns, ids as path params (`/employer/jobs/:jo
 map in `lib/moved.ts`, query string kept. Links use `href()` from `react-router`, so a wrong path or
 a missing param is a type error. Unknown `/employer/*` and `/employee/*` paths render a 404 inside
 the dashboard shell. The `/employer` and `/employee` prefixes stay, so `lib/app-paths.ts` and host
-routing are unchanged; `/employee` is not renamed to `/candidate` because backend emails and host
-config use it.
+routing are unchanged. ([0026](./0026-candidate-url-prefix.md) later renamed `/employee` to
+`/candidate`.)
 
 ## Consequences
 

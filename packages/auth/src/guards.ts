@@ -2,7 +2,7 @@ import { readSession, ROLES, type Role, type Session } from "./session.ts"
 
 export const ROLE_HOME: Record<Role, string> = {
   [ROLES.employer]: "/employer/dashboard",
-  [ROLES.candidate]: "/employee/jobs",
+  [ROLES.candidate]: "/candidate/jobs",
   [ROLES.admin]: "/dashboard",
 }
 
@@ -13,7 +13,7 @@ export const SIGN_IN = "/sign-in"
 
 export const ROLE_SIGN_IN: Record<Role, string> = {
   [ROLES.employer]: "/employer/sign-in",
-  [ROLES.candidate]: "/employee/sign-in",
+  [ROLES.candidate]: "/candidate/sign-in",
   [ROLES.admin]: SIGN_IN,
 }
 

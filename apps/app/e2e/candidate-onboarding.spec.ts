@@ -83,8 +83,8 @@ test("a new candidate sets up their profile from photo to resume review", async 
       }),
   })
   await signInAs("candidate")
-  await page.goto("/employee/jobs")
-  await expect(page).toHaveURL("/employee/onboarding")
+  await page.goto("/candidate/jobs")
+  await expect(page).toHaveURL("/candidate/onboarding")
 
   // leaving a field empty flags that field only
   await page.getByLabel("Aadhaar number").click()
@@ -238,7 +238,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   ).toBeVisible()
   await expect(
     page.getByRole("link", { name: "Start AI interview" })
-  ).toHaveAttribute("href", "/employee/interview-guide")
+  ).toHaveAttribute("href", "/candidate/interview-guide")
 
   const field = (name: string) =>
     new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`).exec(sent)?.[1]
@@ -276,7 +276,7 @@ test("signing out of onboarding leaves no draft on the device", async ({
     "POST /user/v1/logout_cookie/": () => new Promise(() => undefined),
   })
   await signInAs("candidate")
-  await page.goto("/employee/onboarding")
+  await page.goto("/candidate/onboarding")
   await page.getByLabel("City", { exact: true }).fill("Kochi")
   await expect(page.getByRole("status")).toHaveText(
     "Draft saved on this device"

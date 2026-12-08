@@ -35,7 +35,7 @@ export default function OwnScorecardPage({ params }: Route.ComponentProps) {
           title: t("missing.scorecardTitle"),
           body: t("missing.scorecardBody"),
           back: t("missing.backOwn"),
-          to: href("/employee/scorecards"),
+          to: href("/candidate/scorecards"),
         }}
       >
         {(data) => <ScorecardView report={data} viewer="candidate" />}

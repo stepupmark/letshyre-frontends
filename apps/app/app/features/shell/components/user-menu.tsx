@@ -59,7 +59,7 @@ export function UserMenu({
   const employer = area === "employer"
   const profile = employer
     ? href("/employer/company")
-    : href("/employee/profile")
+    : href("/candidate/profile")
 
   return (
     <SidebarMenu>

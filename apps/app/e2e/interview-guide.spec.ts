@@ -6,7 +6,7 @@ test("a candidate walks through the interview guide step by step", async ({
 }) => {
   await signInAs("candidate")
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto("/employee/interview-guide")
+  await page.goto("/candidate/interview-guide")
 
   const current = page.locator('li[aria-current="step"]')
   await expect(current).toContainText("Install the desktop app")

@@ -236,7 +236,7 @@ test("a forgotten password is reset with an email code", async ({
     },
   })
 
-  await page.goto("/employee/sign-in")
+  await page.goto("/candidate/sign-in")
   await page.getByRole("link", { name: "Forgot password?" }).click()
   await expect(
     page.getByRole("heading", { name: "Reset your password" })
@@ -248,7 +248,7 @@ test("a forgotten password is reset with an email code", async ({
   await page.getByLabel("Confirm password").fill("New-Passw0rd-1")
   await page.getByRole("button", { name: "Save password" }).click()
 
-  await expect(page).toHaveURL("/employee/sign-in")
+  await expect(page).toHaveURL("/candidate/sign-in")
   await expect(page.getByText("Your password is changed.")).toBeVisible()
   await expect(page.getByLabel("Email")).toHaveValue("asha@test.in")
   expect(reset).toMatchObject({

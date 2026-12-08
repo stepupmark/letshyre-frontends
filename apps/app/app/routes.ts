@@ -26,7 +26,7 @@ export default [
     route("employer/sign-in", "routes/auth/role-sign-in.tsx", {
       id: "sign-in-employer",
     }),
-    route("employee/sign-in", "routes/auth/role-sign-in.tsx", {
+    route("candidate/sign-in", "routes/auth/role-sign-in.tsx", {
       id: "sign-in-candidate",
     }),
     route("sign-in", "routes/auth/sign-in.tsx", { id: "sign-in-alias" }),
@@ -34,7 +34,7 @@ export default [
     route("employer/register", "routes/auth/register.tsx", {
       id: "register-employer",
     }),
-    route("employee/register", "routes/auth/register.tsx", {
+    route("candidate/register", "routes/auth/register.tsx", {
       id: "register-candidate",
     }),
     route("forgot-password", "routes/auth/forgot-password.tsx"),
@@ -49,7 +49,7 @@ export default [
     route("employer/onboarding", "routes/employer/onboarding.tsx"),
   ]),
   layout("layouts/candidate-onboarding-layout.tsx", [
-    route("employee/onboarding", "routes/employee/onboarding.tsx"),
+    route("candidate/onboarding", "routes/candidate/onboarding.tsx"),
   ]),
   layout("layouts/employer-layout.tsx", [
     ...prefix("employer", [
@@ -88,18 +88,18 @@ export default [
       route("*", "routes/not-found.tsx", { id: "employer-not-found" }),
     ]),
   ]),
-  layout("layouts/employee-layout.tsx", [
-    ...prefix("employee", [
-      index("routes/role-home.tsx", { id: "employee-home" }),
-      route("jobs", "routes/employee/find-jobs.tsx"),
-      route("jobs/:jobId", "routes/employee/job.tsx"),
-      route("applications", "routes/employee/applications.tsx"),
-      route("scorecards", "routes/employee/scorecards.tsx"),
-      route("scorecards/:scorecardId", "routes/employee/scorecard.tsx"),
-      route("profile", "routes/employee/profile.tsx"),
-      route("interview-guide", "routes/employee/interview-guide.tsx"),
-      route("assistant", "routes/employee/assistant.tsx"),
-      route("*", "routes/not-found.tsx", { id: "employee-not-found" }),
+  layout("layouts/candidate-layout.tsx", [
+    ...prefix("candidate", [
+      index("routes/role-home.tsx", { id: "candidate-home" }),
+      route("jobs", "routes/candidate/find-jobs.tsx"),
+      route("jobs/:jobId", "routes/candidate/job.tsx"),
+      route("applications", "routes/candidate/applications.tsx"),
+      route("scorecards", "routes/candidate/scorecards.tsx"),
+      route("scorecards/:scorecardId", "routes/candidate/scorecard.tsx"),
+      route("profile", "routes/candidate/profile.tsx"),
+      route("interview-guide", "routes/candidate/interview-guide.tsx"),
+      route("assistant", "routes/candidate/assistant.tsx"),
+      route("*", "routes/not-found.tsx", { id: "candidate-not-found" }),
     ]),
   ]),
   ...lab,

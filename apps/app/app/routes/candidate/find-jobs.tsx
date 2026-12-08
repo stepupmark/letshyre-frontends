@@ -17,7 +17,10 @@ export default function FindJobsPage() {
   const legacy = params.get("job")
   if (isRecordId(legacy))
     return (
-      <Navigate replace to={href("/employee/jobs/:jobId", { jobId: legacy })} />
+      <Navigate
+        replace
+        to={href("/candidate/jobs/:jobId", { jobId: legacy })}
+      />
     )
   return (
     <div className="flex flex-col gap-6">

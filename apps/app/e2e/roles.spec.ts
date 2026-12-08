@@ -3,7 +3,7 @@ import { expect, test, type USERS } from "./fixtures"
 const HOME: Record<keyof typeof USERS, { visit: string; lands: string }> = {
   employer: { visit: "/employer/dashboard", lands: "/employer/dashboard" },
   employerNew: { visit: "/employer/dashboard", lands: "/employer/onboarding" },
-  candidate: { visit: "/employee/jobs", lands: "/employee/jobs" },
+  candidate: { visit: "/candidate/jobs", lands: "/candidate/jobs" },
 }
 
 for (const [who, { visit, lands }] of Object.entries(HOME)) {

@@ -38,7 +38,7 @@ export function useApply({
       toast.success(t("apply.done"), {
         action: {
           label: t("apply.track"),
-          onClick: () => void navigate(href("/employee/applications")),
+          onClick: () => void navigate(href("/candidate/applications")),
         },
       })
       await queryClient.invalidateQueries({

@@ -67,7 +67,7 @@ function ScorecardsEmpty() {
             {t("list.download")}
           </a>
           <AppLink
-            to={href("/employee/interview-guide")}
+            to={href("/candidate/interview-guide")}
             className={buttonLink({ variant: "outline" })}
           >
             {t("list.guide")}

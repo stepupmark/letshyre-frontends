@@ -280,7 +280,7 @@ describe("guards", () => {
     signIn({ role: "Candidate" })
     expect(
       authRedirect(at("/employer/dashboard"), { roles: ["Employer"] })
-    ).toBe("/employee/jobs")
+    ).toBe("/candidate/jobs")
   })
 
   it("holds employers on onboarding until their profile is complete", () => {

@@ -25,14 +25,14 @@ export function Submitted({ role }: { role: string }) {
       actions={
         <>
           <AppLink
-            to={href("/employee/interview-guide")}
+            to={href("/candidate/interview-guide")}
             className={buttonLink({ size: "lg" })}
           >
             <Play />
             {t("done.interview")}
           </AppLink>
           <AppLink
-            to={href("/employee/profile")}
+            to={href("/candidate/profile")}
             className={buttonLink({ variant: "outline", size: "lg" })}
           >
             {t("done.profile")}

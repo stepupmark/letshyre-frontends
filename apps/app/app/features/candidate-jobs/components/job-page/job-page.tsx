@@ -45,7 +45,7 @@ export function JobPage({
           description={t("job.notFoundBody")}
           action={
             <AppLink
-              to={href("/employee/jobs")}
+              to={href("/candidate/jobs")}
               className={buttonLink({ variant: "outline" })}
             >
               {t("next.findJobs")}

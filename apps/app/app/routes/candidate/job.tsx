@@ -10,7 +10,7 @@ export const handle = { crumb: "findJobs" } as const
 
 export const clientMiddleware = [namespaces(["candidateJobs"])]
 
-export default function EmployeeJobPage({ params }: Route.ComponentProps) {
+export default function CandidateJobPage({ params }: Route.ComponentProps) {
   // stale at once, so coming back from the desktop app re-checks for a new interview
   const scorecards = useQuery({ ...ownScorecardsQuery(), staleTime: 0 })
   return (

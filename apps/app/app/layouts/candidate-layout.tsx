@@ -14,7 +14,7 @@ export const clientMiddleware = [
   namespaces(["shell", "auth"]),
 ]
 
-export default function EmployeeLayout() {
+export default function CandidateLayout() {
   const me = useQuery(myProfileQuery())
   // wait for the profile so a candidate without one never sees the dashboard
   if (me.isPending) return <div aria-busy="true" className="min-h-svh" />
@@ -28,7 +28,7 @@ export default function EmployeeLayout() {
       </main>
     )
   if (me.data.is_profile_complete === false)
-    return <Navigate to={href("/employee/onboarding")} replace />
+    return <Navigate to={href("/candidate/onboarding")} replace />
 
   return (
     <SessionGate>

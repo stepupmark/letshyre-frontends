@@ -172,7 +172,7 @@ export function JobLink({ id, children }: { id: string; children: ReactNode }) {
   }
   return (
     <AppLink
-      to={href("/employee/jobs/:jobId", { jobId: id })}
+      to={href("/candidate/jobs/:jobId", { jobId: id })}
       state={{ from: pathname + search }}
       onPointerEnter={prefetch}
       onFocus={prefetch}

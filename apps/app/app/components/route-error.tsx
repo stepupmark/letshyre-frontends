@@ -10,8 +10,8 @@ import { href, isRouteErrorResponse, Link, useLocation } from "react-router"
 import { buttonLink } from "@/lib/button-link"
 
 const homeFor = (pathname: string) =>
-  pathname.startsWith("/employee")
-    ? href("/employee/jobs")
+  pathname.startsWith("/candidate")
+    ? href("/candidate/jobs")
     : href("/employer/dashboard")
 
 /** Body of every ErrorBoundary. Needs an I18nProvider with `common` loaded. */

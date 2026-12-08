@@ -139,7 +139,7 @@ function Closed() {
         </div>
       </div>
       <AppLink
-        to={href("/employee/jobs")}
+        to={href("/candidate/jobs")}
         className={buttonLink({ variant: "outline", className: "w-full" })}
       >
         {t("next.findJobs")}

@@ -40,7 +40,7 @@ export default function CandidateOnboardingPage() {
   // a finished profile goes straight on, without the form flashing first
   if (me.isPending) return <div aria-busy="true" className="min-h-96" />
   if (me.data?.is_profile_complete)
-    return <Navigate to={href("/employee/jobs")} replace />
+    return <Navigate to={href("/candidate/jobs")} replace />
 
   return (
     <div className="flex flex-col gap-10">

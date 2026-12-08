@@ -26,7 +26,7 @@ test("a collapsed sidebar stays collapsed after a reload", async ({
     "phones open the sidebar as a sheet"
   )
   await signInAs("candidate")
-  await page.goto("/employee/jobs")
+  await page.goto("/candidate/jobs")
   const nav = page.getByRole("navigation", { name: "Main navigation" })
   await expect(nav.getByText("Find jobs")).toBeVisible()
 

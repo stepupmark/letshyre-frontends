@@ -27,8 +27,8 @@ export const backOf = (
       : null
   if (typeof from === "string" && from.startsWith("/")) {
     const path = from.split(/[?#]/)[0]
-    if (path === "/employee/jobs") return { to: from, label: "results" }
-    if (path === "/employee/applications")
+    if (path === "/candidate/jobs") return { to: from, label: "results" }
+    if (path === "/candidate/applications")
       return { to: from, label: "applications" }
   }
   return null

@@ -3,7 +3,7 @@ import { href } from "react-router"
 
 import { deviceStore } from "@/lib/storage"
 
-/** Who an auth page is for. The URL says "employee"; the copy says job seeker. */
+/** Who an auth page is for. The copy calls candidates job seekers. */
 export type Audience = "employer" | "candidate"
 
 export const ROLE_OF = {
@@ -14,7 +14,7 @@ export const ROLE_OF = {
 export const audienceFromPath = (pathname: string): Audience | null =>
   pathname.startsWith("/employer/")
     ? "employer"
-    : pathname.startsWith("/employee/")
+    : pathname.startsWith("/candidate/")
       ? "candidate"
       : null
 
@@ -23,7 +23,7 @@ export const signInPath = (audience: Audience | null) =>
 
 export const REGISTER_PATH = {
   employer: href("/employer/register"),
-  candidate: href("/employee/register"),
+  candidate: href("/candidate/register"),
 } as const satisfies Record<Audience, string>
 
 const last = deviceStore("lastSignIn")

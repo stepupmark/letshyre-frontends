@@ -73,9 +73,9 @@ The app has its own origin ([ADR 0022](../adr/0022-hosting-s3-cloudfront.md)). T
 | `/` (app root), `/sign-in`                 | sign-in role choice; sign-out lands on `/`                      |
 | `/get-started`                             | create-account role choice                                      |
 | `/forgot-password`                         |                                                                 |
-| `/employer/sign-in`, `/employee/sign-in`   | each role's sign-in page ([ADR 0017](../adr/0017-auth-screens.md)) |
-| `/employer/register`, `/employee/register` |                                                                 |
-| `/employer/**`, `/employee/**`             | dashboard pages ([§6](#6-app-urls-appsapp))                      |
+| `/employer/sign-in`, `/candidate/sign-in`   | each role's sign-in page ([ADR 0017](../adr/0017-auth-screens.md)) |
+| `/employer/register`, `/candidate/register` |                                                                 |
+| `/employer/**`, `/candidate/**`             | dashboard pages ([§6](#6-app-urls-appsapp))                      |
 | `/shared-scorecard/:shareId`               | public scorecard                                                |
 
 Every app response carries `X-Robots-Tag: noindex, nofollow`.
@@ -89,11 +89,11 @@ All come from one module (`apps/marketing/app/lib/app-links.ts`) built from `VIT
 | ------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Log in (header)                                  | `/`                                    | Sign-in role choice                                                                             |
 | Get started (header), "I'm hiring", Start hiring | `/employer/register`                   |                                                                                                 |
-| "I'm looking for a job", Apply                   | `/employee/register`                   |                                                                                                 |
+| "I'm looking for a job", Apply                   | `/candidate/register`                   |                                                                                                 |
 | Pricing: Free plan "Start free"                  | `/employer/register`                   |                                                                                                 |
 | Pricing: buy plan / top-up                       | `/employer/billing?checkout=<key>`     | `<key>` = plan id or `<n>-credits`. Signed-out users sign in and return here.                   |
 | Pricing: Custom "Talk to sales"                  | marketing `/:lang/contact?topic=sales` | Stays on marketing                                                                              |
-| Download page: "Sign in" mention                 | `/employee/sign-in`                    | The candidate sign-in page                                                                      |
+| Download page: "Sign in" mention                 | `/candidate/sign-in`                    | The candidate sign-in page                                                                      |
 
 The language is carried across via the `lh_locale` cookie (`Domain=.letshyre.ai`), not the URL.
 
@@ -131,18 +131,19 @@ links are typed with `href()`.
 
 | Area       | Paths                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auth       | `/sign-in`, `/get-started`, `/forgot-password`, `/employer/register`, `/employee/register`                                                                                                                                                                                                                                                                                                                                               |
+| Auth       | `/sign-in`, `/get-started`, `/forgot-password`, `/employer/register`, `/candidate/register`                                                                                                                                                                                                                                                                                                                                               |
 | Public     | `/shared-scorecard/:shareId`                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Onboarding | `/employer/onboarding`, `/employee/onboarding`                                                                                                                                                                                                                                                                                                                                                                                           |
+| Onboarding | `/employer/onboarding`, `/candidate/onboarding`                                                                                                                                                                                                                                                                                                                                                                                           |
 | Employer   | `/employer/dashboard`, `/employer/jobs`, `/employer/jobs/new`, `/employer/jobs/:jobId`, `/employer/jobs/:jobId/edit`, `/employer/jobs/:jobId/applicants`, `/employer/candidates`, `/employer/candidates/unlocked`, `/employer/candidates/:candidateId`, `/employer/candidates/:candidateId/scorecard`, `/employer/billing`, `/employer/invoices`, `/employer/team`, `/employer/shared-links`, `/employer/company`, `/employer/assistant` |
-| Employee   | `/employee/jobs`, `/employee/applications`, `/employee/scorecards`, `/employee/scorecards/:scorecardId`, `/employee/profile`, `/employee/interview-guide`, `/employee/assistant`                                                                                                                                                                                                                                                         |
+| Candidate  | `/candidate/jobs`, `/candidate/applications`, `/candidate/scorecards`, `/candidate/scorecards/:scorecardId`, `/candidate/profile`, `/candidate/interview-guide`, `/candidate/assistant`                                                                                                                                                                                                                                                         |
 
-Sign-in sends employers to `/employer/dashboard` and candidates to `/employee/jobs`. The bare
-`/employer` and `/employee` open those same pages. Any other `/employer/*` or `/employee/*` path is a
+Sign-in sends employers to `/employer/dashboard` and candidates to `/candidate/jobs`. The bare
+`/employer` and `/candidate` open those same pages. Any other `/employer/*` or `/candidate/*` path is a
 404 inside the dashboard shell, including the URLs from before the 2026-10 cleanup
 (`/employer/view-jobs`, `/employee/find-jobs` and the rest); they aren't redirected.
 
-The `/employee` prefix is not renamed to `/candidate` because backend emails use it.
+Candidate pages moved from `/employee` to `/candidate` on 2026-12-08
+([ADR 0026](../adr/0026-candidate-url-prefix.md)). Old `/employee/*` URLs are 404s.
 
 ## Approved (Gate 1, 2026-10-03; redirects removed 2026-11-18)
 

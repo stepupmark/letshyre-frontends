@@ -26,7 +26,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
     },
   })
   await signInAs("candidate")
-  await page.goto("/employee/jobs")
+  await page.goto("/candidate/jobs")
 
   await expect(page.getByRole("heading", { name: "2 jobs" })).toBeVisible()
   await page
@@ -34,7 +34,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
     .fill("react")
   await page.getByRole("textbox", { name: "City" }).fill("Pune")
   await page.getByRole("button", { name: "Search", exact: true }).click()
-  await expect(page).toHaveURL("/employee/jobs?q=react&location=Pune")
+  await expect(page).toHaveURL("/candidate/jobs?q=react&location=Pune")
 
   const filters = page.getByRole("complementary", { name: /Filters/ })
   await filters.getByRole("button", { name: "Job type" }).click()
@@ -43,7 +43,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   await filters.getByRole("checkbox", { name: "Remote" }).click()
   await filters.getByRole("button", { name: "6+", exact: true }).click()
   await expect(page).toHaveURL(
-    "/employee/jobs?q=react&location=Pune&type=full_time&type=remote&pay=6"
+    "/candidate/jobs?q=react&location=Pune&type=full_time&type=remote&pay=6"
   )
   await expect.poll(() => searches.at(-1)?.get("salary_min")).toBe("6")
   expect(searches.at(-1)?.get("employment_type")).toBe("full_time,remote")
@@ -51,7 +51,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
 
   await page.getByRole("button", { name: "Remove Remote" }).click()
   await expect(page).toHaveURL(
-    "/employee/jobs?q=react&location=Pune&type=full_time&pay=6"
+    "/candidate/jobs?q=react&location=Pune&type=full_time&pay=6"
   )
   await page.getByRole("combobox", { name: "Sort by" }).click()
   await page.getByRole("option", { name: "Highest salary" }).click()
@@ -59,7 +59,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
 
   await page.getByRole("button", { name: "Save search" }).click()
   await page.getByRole("button", { name: "Clear all" }).click()
-  await expect(page).toHaveURL("/employee/jobs?sort=salary")
+  await expect(page).toHaveURL("/candidate/jobs?sort=salary")
   await filters
     .getByRole("button", {
       name: "react · Pune · Full time · 6+ LPA",
@@ -67,12 +67,12 @@ test("a candidate searches, saves the search, applies and follows the applicatio
     })
     .click()
   await expect(page).toHaveURL(
-    "/employee/jobs?q=react&location=Pune&type=full_time&pay=6"
+    "/candidate/jobs?q=react&location=Pune&type=full_time&pay=6"
   )
   await axe(page)
 
   await page.getByRole("link", { name: "Frontend Developer" }).click()
-  await expect(page).toHaveURL(`/employee/jobs/${JOB_ID}`)
+  await expect(page).toHaveURL(`/candidate/jobs/${JOB_ID}`)
   await expect(
     page.getByRole("heading", { level: 1, name: "Frontend Developer" })
   ).toBeVisible()
@@ -96,9 +96,9 @@ test("a candidate searches, saves the search, applies and follows the applicatio
 
   await page.getByRole("link", { name: "Back to results" }).click()
   await expect(page).toHaveURL(
-    "/employee/jobs?q=react&location=Pune&type=full_time&pay=6"
+    "/candidate/jobs?q=react&location=Pune&type=full_time&pay=6"
   )
-  await page.goto("/employee/applications")
+  await page.goto("/candidate/applications")
   const card = page.getByRole("article").filter({ hasText: "UI Engineer" })
   await expect(card.getByText("Kestrel Pay", { exact: true })).toBeVisible()
   await expect(card.getByText("Applied Oct 12, 2026")).toBeVisible()
@@ -140,7 +140,7 @@ test("without a finished interview, Apply turns into the way to take one", async
     },
   })
   await signInAs("candidate")
-  await page.goto("/employee/jobs")
+  await page.goto("/candidate/jobs")
 
   await page.getByRole("link", { name: "Frontend Developer" }).click()
   await page.getByRole("button", { name: "Apply" }).click()
@@ -172,19 +172,19 @@ test("a link from before jobs had a page opens the job, and a removed job says s
     },
   })
   await signInAs("candidate")
-  await page.goto(`/employee/jobs?job=${JOB_ID}`)
-  await expect(page).toHaveURL(`/employee/jobs/${JOB_ID}`)
+  await page.goto(`/candidate/jobs?job=${JOB_ID}`)
+  await expect(page).toHaveURL(`/candidate/jobs/${JOB_ID}`)
   await expect(
     page.getByRole("heading", { level: 1, name: "Frontend Developer" })
   ).toBeVisible()
 
-  await page.goto("/employee/jobs/gone")
+  await page.goto("/candidate/jobs/gone")
   await expect(page.getByText("This job isn't available")).toBeVisible()
   await page
     .getByRole("main")
     .getByRole("link", { name: "Find jobs", exact: true })
     .click()
-  await expect(page).toHaveURL("/employee/jobs")
+  await expect(page).toHaveURL("/candidate/jobs")
 })
 
 test("on a phone, filters open in a sheet and apply as they change", async ({
@@ -201,7 +201,7 @@ test("on a phone, filters open in a sheet and apply as they change", async ({
     },
   })
   await signInAs("candidate")
-  await page.goto("/employee/jobs")
+  await page.goto("/candidate/jobs")
 
   await page.getByRole("button", { name: "Filters", exact: true }).click()
   const sheet = page.getByRole("dialog", { name: "Filters" })
@@ -223,7 +223,7 @@ test("a candidate reads their profile as employers see it, without editing", asy
   signInAs,
 }) => {
   await signInAs("candidate")
-  await page.goto("/employee/profile")
+  await page.goto("/candidate/profile")
 
   await expect(
     page.getByRole("heading", { level: 1, name: /Meera Iyer/ })

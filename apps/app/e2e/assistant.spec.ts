@@ -14,13 +14,13 @@ test("a candidate asks the assistant and follows its link into the app", async (
         data: {
           session_id: "chat-1",
           response:
-            "Applications move through **Applied**, then Shortlisted. See [your applications](/employee/applications).",
+            "Applications move through **Applied**, then Shortlisted. See [your applications](/candidate/applications).",
         },
       })
     },
   })
   await signInAs("candidate")
-  await page.goto("/employee/assistant")
+  await page.goto("/candidate/assistant")
 
   const log = page.getByRole("log", { name: "Conversation" })
   await page
@@ -47,5 +47,5 @@ test("a candidate asks the assistant and follows its link into the app", async (
   await expect.poll(() => sent.length).toBe(3)
 
   await log.getByRole("link", { name: "your applications" }).first().click()
-  await expect(page).toHaveURL("/employee/applications")
+  await expect(page).toHaveURL("/candidate/applications")
 })

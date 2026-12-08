@@ -173,7 +173,7 @@ test("a candidate reads their own scorecard in their own words", async ({
   signInAs,
 }) => {
   await signInAs("candidate")
-  await page.goto("/employee/scorecards/9")
+  await page.goto("/candidate/scorecards/9")
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Your interview scorecard" })
@@ -195,7 +195,7 @@ test("a candidate sees their latest scorecard and opens an earlier one", async (
     ),
   })
   await signInAs("candidate")
-  await page.goto("/employee/scorecards")
+  await page.goto("/candidate/scorecards")
 
   const latest = page.getByRole("region", { name: "frontend developer" })
   await expect(
@@ -208,5 +208,5 @@ test("a candidate sees their latest scorecard and opens an earlier one", async (
   await axe(page)
 
   await earlier.getByRole("link", { name: /UI engineer/ }).click()
-  await expect(page).toHaveURL("/employee/scorecards/4")
+  await expect(page).toHaveURL("/candidate/scorecards/4")
 })

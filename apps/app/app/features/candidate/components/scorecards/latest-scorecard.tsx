@@ -82,7 +82,7 @@ export function LatestScorecard({
 
       <div className="border-t pt-4">
         <AppLink
-          to={href("/employee/scorecards/:scorecardId", {
+          to={href("/candidate/scorecards/:scorecardId", {
             scorecardId: item.id,
           })}
           onPointerEnter={prefetch}

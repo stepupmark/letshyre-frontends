@@ -173,8 +173,8 @@ function StageEmpty({ stage }: { stage: Stage }) {
   const { t } = useTranslation("candidateJobs")
   const action =
     stage === "Shortlisted" || stage === "Selected"
-      ? { to: href("/employee/interview-guide"), label: t("next.guide") }
-      : { to: href("/employee/jobs"), label: t("next.findJobs") }
+      ? { to: href("/candidate/interview-guide"), label: t("next.guide") }
+      : { to: href("/candidate/jobs"), label: t("next.findJobs") }
   return (
     <EmptyState
       title={t(`empty.${stage}.title`)}

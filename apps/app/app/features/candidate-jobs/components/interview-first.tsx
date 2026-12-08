@@ -49,7 +49,7 @@ export function InterviewFirst({
       </div>
       <AppLink
         ref={link}
-        to={href("/employee/interview-guide")}
+        to={href("/candidate/interview-guide")}
         className={buttonLink({ className: "h-10 w-full" })}
       >
         {t("apply.takeInterview")}

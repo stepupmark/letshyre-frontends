@@ -39,7 +39,7 @@ test("protected pages send visitors where they belong", async ({
 
   await signInAs("candidate")
   await page.goto("/employer/dashboard")
-  await expect(page).toHaveURL("/employee/jobs")
+  await expect(page).toHaveURL("/candidate/jobs")
 })
 
 test("sign out ends the session on the server and here", async ({

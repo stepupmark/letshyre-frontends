@@ -60,7 +60,7 @@ function Row({ item }: { item: ScorecardItem }) {
 
   return (
     <AppLink
-      to={href("/employee/scorecards/:scorecardId", { scorecardId: item.id })}
+      to={href("/candidate/scorecards/:scorecardId", { scorecardId: item.id })}
       onPointerEnter={prefetch}
       onFocus={prefetch}
       className="group flex min-h-14 items-center gap-3 px-4 py-3 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:gap-4"
