@@ -21,7 +21,7 @@ little. DNS is at GoDaddy; nobody on the team runs infrastructure-as-code.
 - **No redirects beyond URL normalisation**: HTTP → HTTPS, any other host → the canonical one,
   `/` → `/en`, a trailing slash, and `…/index.html`. Pre-launch marketing paths, the blog's topic
   redirects, the fallback from a missing locale to English and the app's pre-2026-10 dashboard
-  URLs all became 404s. Only the bare `/employer` and `/employee` still open their home page.
+  URLs all became 404s. Only the bare `/employer` and `/candidate` still open their home page.
 - **Edge logic is CloudFront Functions** in `infra/cloudfront/`, tested with `pnpm test:edge`;
   `apps/marketing/e2e/serve.ts` follows the same rules so e2e tests them against the build.
 - **CSP travels as S3 object metadata.** The deploy writes each HTML file's policy from `csp.map`

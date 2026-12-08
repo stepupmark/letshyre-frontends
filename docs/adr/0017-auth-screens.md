@@ -5,7 +5,7 @@ Accepted 2026-10-12. Supersedes [0009](./0009-one-sign-in.md).
 ## Context
 
 0009 merged sign-in into one page. The redesign brought back `/employer/sign-in` and
-`/employee/sign-in` so each side gets its own copy and art, with `/sign-in` kept as a role chooser.
+`/candidate/sign-in` so each side gets its own copy and art, with `/sign-in` kept as a role chooser.
 The auth screens also loaded two extra fonts (Instrument Serif and the Ms Madi script) that only
 covered Latin, and leaned on tilted cards and handwritten notes.
 

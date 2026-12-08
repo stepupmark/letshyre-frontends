@@ -20,9 +20,9 @@ page and no not-found route inside the dashboards.
 - `routes.ts` is the URL contract on one screen, and shows each role layout as an auth boundary.
 
 Instead the URLs were cleaned up: nouns, ids as path params (`/employer/jobs/:jobId/applicants`,
-`/employee/scorecards/:scorecardId`), one URL per page. Old URLs redirect in the browser from the
+`/candidate/scorecards/:scorecardId`), one URL per page. Old URLs redirect in the browser from the
 map in `lib/moved.ts`, query string kept. Links use `href()` from `react-router`, so a wrong path or
-a missing param is a type error. Unknown `/employer/*` and `/employee/*` paths render a 404 inside
+a missing param is a type error. Unknown `/employer/*` and `/candidate/*` paths render a 404 inside
 the dashboard shell. The `/employer` and `/employee` prefixes stay, so `lib/app-paths.ts` and host
 routing are unchanged. ([0026](./0026-candidate-url-prefix.md) later renamed `/employee` to
 `/candidate`.)
