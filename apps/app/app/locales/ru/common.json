@@ -40,7 +40,8 @@
     "openHint": "— открыть",
     "enterKey": "Enter",
     "pages": "Страницы",
-    "page": "Страница {{page}}"
+    "page": "Страница {{page}}",
+    "firstPage": "Перейти на страницу 1"
   },
   "state": {
     "error": "Не загрузилось.",

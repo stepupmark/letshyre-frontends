@@ -11,7 +11,11 @@ import { useEffect, useRef, useState } from "react"
 import { creditsQuery } from "@/lib/credits"
 
 import { createOrder, verifyPayment } from "../services/billing.service"
-import { INVOICES_KEY, quoteQuery } from "../queries/billing.queries"
+import {
+  INVOICES_KEY,
+  invoicesQuery,
+  quoteQuery,
+} from "../queries/billing.queries"
 import { type Order } from "../schemas/billing.schema"
 import { type OrderRequest } from "../types"
 import { toPaise, type CheckoutItem } from "../lib/checkout"
@@ -106,21 +110,41 @@ export function useCheckout(item: CheckoutItem) {
     }
   }, [stage.name])
 
+  // a refused verify may still have credited the payment, e.g. one verified before a reload
+  const credited = async ({ order, proof }: Payment) => {
+    try {
+      const { results } = await queryClient.query({
+        ...invoicesQuery(1),
+        staleTime: 0,
+      })
+      return results.some(
+        (invoice) =>
+          invoice.id === order.purchase_id ||
+          invoice.reference === proof.razorpay_payment_id
+      )
+    } catch {
+      return false
+    }
+  }
+
   const confirm = async (payment: Payment) => {
     setStage({ name: "verifying", payment })
     // charged but not yet credited: a reload must still be able to retry
     savePendingPayment({ checkout: item.key, ...payment })
     try {
       await verifyPayment(payment.proof, payment.order)
-      clearPendingPayment()
-      setStage({ name: "paid", payment })
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: creditsQuery().queryKey }),
-        queryClient.invalidateQueries({ queryKey: INVOICES_KEY }),
-      ])
     } catch {
-      setStage({ name: "unconfirmed", payment })
+      if (!(await credited(payment))) {
+        setStage({ name: "unconfirmed", payment })
+        return
+      }
     }
+    clearPendingPayment()
+    setStage({ name: "paid", payment })
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: creditsQuery().queryKey }),
+      queryClient.invalidateQueries({ queryKey: INVOICES_KEY }),
+    ])
   }
 
   const retried = useRef(false)

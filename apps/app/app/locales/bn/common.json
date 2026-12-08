@@ -36,7 +36,8 @@
     "openHint": "দিয়ে খুলুন",
     "enterKey": "Enter",
     "pages": "পেজ",
-    "page": "পৃষ্ঠা {{page}}"
+    "page": "পৃষ্ঠা {{page}}",
+    "firstPage": "পৃষ্ঠা 1-এ যান"
   },
   "state": {
     "error": "এটা লোড হয়নি।",

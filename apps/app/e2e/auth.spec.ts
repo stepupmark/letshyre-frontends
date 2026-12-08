@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { axe, expect, reply, test, USERS } from "./fixtures"
+import { axe, expect, fixture, reply, test, USERS } from "./fixtures"
 
 const signedIn = (user: Record<string, unknown>) => ({
   success: true,
@@ -325,4 +325,38 @@ test("when the session ends, signing in again keeps the open page", async ({
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL("/employer/dashboard")
   await expect(page.getByRole("link", { name: "12 credits" })).toBeVisible()
+})
+
+test("a candidate whose session ended on load is asked to sign in", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  test.skip(
+    test.info().project.name !== "chromium",
+    "session handling is browser-independent"
+  )
+  let expired = true
+  await api({
+    "POST /user/v1/candidate_profile/": (route) =>
+      expired
+        ? reply(route, { detail: "token expired" }, 401)
+        : reply(route, fixture("user.v1.candidate_profile.json")),
+    "POST /user/v1/login_refresh_cookie/": (route) =>
+      reply(route, { detail: "refresh expired" }, 401),
+    "POST /user/v1/login_cookie/": async (route) => {
+      expired = false
+      await reply(route, signedIn(USERS.candidate))
+    },
+  })
+  await signInAs("candidate")
+  await page.goto("/candidate/applications")
+
+  const dialog = page.getByRole("dialog", { name: "Sign in to continue" })
+  await expect(dialog).toBeVisible()
+  await dialog.getByLabel("Password", { exact: true }).fill("password")
+  await dialog.getByRole("button", { name: "Sign in" }).click()
+
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL("/candidate/applications")
 })

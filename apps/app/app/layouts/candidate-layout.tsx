@@ -15,6 +15,15 @@ export const clientMiddleware = [
 ]
 
 export default function CandidateLayout() {
+  // the gate wraps the profile check too, so an expired session asks to sign in instead of failing
+  return (
+    <SessionGate>
+      <CandidateArea />
+    </SessionGate>
+  )
+}
+
+function CandidateArea() {
   const me = useQuery(myProfileQuery())
   // wait for the profile so a candidate without one never sees the dashboard
   if (me.isPending) return <div aria-busy="true" className="min-h-svh" />
@@ -30,9 +39,5 @@ export default function CandidateLayout() {
   if (me.data.is_profile_complete === false)
     return <Navigate to={href("/candidate/onboarding")} replace />
 
-  return (
-    <SessionGate>
-      <DashboardShell area="candidate" />
-    </SessionGate>
-  )
+  return <DashboardShell area="candidate" />
 }

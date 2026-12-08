@@ -36,7 +36,8 @@
     "openHint": "om te openen",
     "enterKey": "Enter",
     "pages": "Pagina's",
-    "page": "Pagina {{page}}"
+    "page": "Pagina {{page}}",
+    "firstPage": "Naar pagina 1"
   },
   "state": {
     "error": "Dit is niet geladen.",

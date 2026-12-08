@@ -18,6 +18,7 @@ import { useMemo, useRef, useState, type ReactNode } from "react"
 import { PAGE_SIZE, type TableParams } from "@workspace/api/table-params"
 
 import { useDelayed } from "@/hooks/use-delayed"
+import { usePageInRange } from "@/hooks/use-page-in-range"
 import { useScopedSelection } from "@/hooks/use-scoped-selection"
 import { useRowKeys } from "@/hooks/use-row-keys"
 import {
@@ -146,7 +147,8 @@ export function DataTable<T extends RowData>({
   })
 
   useRowKeys(keyboard, body)
-
+  const pages = pageCount ?? Math.max(1, Math.ceil(total / PAGE_SIZE))
+  const range = usePageInRange(params.page, pages, data?.length === 0, onParams)
   if (error && !data)
     return (
       <LoadError
@@ -154,9 +156,10 @@ export function DataTable<T extends RowData>({
         retrying={pending}
         title={loadError?.title}
         body={loadError?.body}
+        onFirstPage={range.toFirst}
       />
     )
-  if (!data)
+  if (!data || range.pastEnd)
     return showSkeleton ? (
       <TableSkeleton columns={table.getVisibleLeafColumns().length} />
     ) : null
@@ -167,7 +170,6 @@ export function DataTable<T extends RowData>({
       empty
     )
 
-  const pages = pageCount ?? Math.max(1, Math.ceil(total / PAGE_SIZE))
   const selected = Object.keys(rowSelection).filter((id) => rowSelection[id])
   const clear = () => {
     setRowSelection({})

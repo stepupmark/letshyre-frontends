@@ -36,7 +36,8 @@
     "openHint": "سے کھولیں",
     "enterKey": "Enter",
     "pages": "صفحات",
-    "page": "صفحہ {{page}}"
+    "page": "صفحہ {{page}}",
+    "firstPage": "صفحہ 1 پر جائیں"
   },
   "state": {
     "error": "یہ لوڈ نہیں ہوا۔",

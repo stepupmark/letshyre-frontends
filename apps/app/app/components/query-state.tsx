@@ -53,11 +53,13 @@ export function LoadError({
   retrying = false,
   title,
   body,
+  onFirstPage,
 }: {
   onRetry: () => void
   retrying?: boolean
   title?: string
   body?: string
+  onFirstPage?: () => void
 }) {
   const { t } = useTranslation("common")
   return (
@@ -71,14 +73,26 @@ export function LoadError({
           {body ?? t("state.errorBody")}
         </p>
       </div>
-      <Button variant="outline" size="sm" onClick={onRetry} disabled={retrying}>
-        <RotateCw
-          className={
-            retrying ? "animate-spin motion-reduce:animate-none" : undefined
-          }
-        />
-        {t("state.retry")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onRetry}
+          disabled={retrying}
+        >
+          <RotateCw
+            className={
+              retrying ? "animate-spin motion-reduce:animate-none" : undefined
+            }
+          />
+          {t("state.retry")}
+        </Button>
+        {onFirstPage && (
+          <Button variant="ghost" size="sm" onClick={onFirstPage}>
+            {t("table.firstPage")}
+          </Button>
+        )}
+      </div>
     </div>
   )
 }

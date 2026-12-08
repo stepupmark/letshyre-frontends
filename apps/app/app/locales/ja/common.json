@@ -34,7 +34,8 @@
     "openHint": "で開く",
     "enterKey": "Enter",
     "pages": "ページ",
-    "page": "{{page}}ページ"
+    "page": "{{page}}ページ",
+    "firstPage": "1ページへ移動"
   },
   "state": {
     "error": "読み込めませんでした。",

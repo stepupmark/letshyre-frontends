@@ -18,36 +18,43 @@ export function useApply({
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
+  const markApplied = async (jobId: string) => {
+    queryClient.setQueriesData<JobsPage>(
+      { queryKey: candidateJobsKeys.find },
+      (page) =>
+        page && {
+          ...page,
+          jobs: page.jobs.map((job) =>
+            job.id === jobId ? { ...job, status: "Applied" } : job
+          ),
+        }
+    )
+    queryClient.setQueryData<JobDetail>(
+      candidateJobsKeys.job(jobId),
+      (job) => job && { ...job, status: "Applied" }
+    )
+    await queryClient.invalidateQueries({
+      queryKey: candidateJobsKeys.applications,
+    })
+  }
+
   return useMutation({
     mutationFn: applyForJob,
     onSuccess: async (_, jobId) => {
-      queryClient.setQueriesData<JobsPage>(
-        { queryKey: candidateJobsKeys.find },
-        (page) =>
-          page && {
-            ...page,
-            jobs: page.jobs.map((job) =>
-              job.id === jobId ? { ...job, status: "Applied" } : job
-            ),
-          }
-      )
-      queryClient.setQueryData<JobDetail>(
-        candidateJobsKeys.job(jobId),
-        (job) => job && { ...job, status: "Applied" }
-      )
       toast.success(t("apply.done"), {
         action: {
           label: t("apply.track"),
           onClick: () => void navigate(href("/candidate/applications")),
         },
       })
-      await queryClient.invalidateQueries({
-        queryKey: candidateJobsKeys.applications,
-      })
+      await markApplied(jobId)
     },
-    onError: (error) => {
+    onError: async (error, jobId) => {
+      const problem = applyProblem(error)
       // retrying can't help; the apply panel explains what to do instead
-      if (applyProblem(error) === "needsInterview") onNeedsInterview()
+      if (problem === "needsInterview") onNeedsInterview()
+      // applied in another tab, or the list was stale
+      else if (problem === "alreadyApplied") await markApplied(jobId)
       else toast.error(t("apply.failed"))
     },
   })

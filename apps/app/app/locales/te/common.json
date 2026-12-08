@@ -36,7 +36,8 @@
     "openHint": "తో తెరవండి",
     "enterKey": "Enter",
     "pages": "పేజీలు",
-    "page": "పేజీ {{page}}"
+    "page": "పేజీ {{page}}",
+    "firstPage": "పేజీ 1కి వెళ్లండి"
   },
   "state": {
     "error": "ఇది లోడ్ కాలేదు.",

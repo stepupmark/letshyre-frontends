@@ -38,7 +38,8 @@
     "openHint": "per aprire",
     "enterKey": "Invio",
     "pages": "Pagine",
-    "page": "Pagina {{page}}"
+    "page": "Pagina {{page}}",
+    "firstPage": "Vai alla pagina 1"
   },
   "state": {
     "error": "Il caricamento non è riuscito.",

@@ -80,3 +80,30 @@ test("an employer filters unlocked candidates by skill and experience and pages 
   await expect(page.getByText("21 unlocked candidates")).toBeVisible()
   await expect(page).toHaveURL(/\/employer\/candidates\/unlocked$/)
 })
+
+test("a page past the end moves back to the last page", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    "GET /user/v1/employer_unlock_candidate/": async (route) => {
+      const asked = Number(
+        new URL(route.request().url()).searchParams.get("page")
+      )
+      await reply(route, {
+        success: true,
+        data: {
+          count: 21,
+          total_pages: 2,
+          results: asked > 2 ? [] : [{ ...row, id: asked }],
+        },
+      })
+    },
+  })
+
+  await signInAs("employer")
+  await page.goto("/employer/candidates/unlocked?page=7")
+  await expect(page).toHaveURL(/page=2/)
+  await expect(page.getByText("21 unlocked candidates")).toBeVisible()
+})

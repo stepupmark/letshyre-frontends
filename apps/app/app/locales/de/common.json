@@ -36,7 +36,8 @@
     "openHint": "zum Öffnen",
     "enterKey": "Enter",
     "pages": "Seiten",
-    "page": "Seite {{page}}"
+    "page": "Seite {{page}}",
+    "firstPage": "Zu Seite 1"
   },
   "state": {
     "error": "Das wurde nicht geladen.",

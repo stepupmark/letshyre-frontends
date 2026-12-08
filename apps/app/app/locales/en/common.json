@@ -36,7 +36,8 @@
     "openHint": "to open",
     "enterKey": "Enter",
     "pages": "Pages",
-    "page": "Page {{page}}"
+    "page": "Page {{page}}",
+    "firstPage": "Go to page 1"
   },
   "state": {
     "error": "This didn't load.",

@@ -36,7 +36,8 @@
     "openHint": "திறக்க",
     "enterKey": "Enter",
     "pages": "பக்கங்கள்",
-    "page": "பக்கம் {{page}}"
+    "page": "பக்கம் {{page}}",
+    "firstPage": "பக்கம் 1-க்குச் செல்லவும்"
   },
   "state": {
     "error": "இது ஏறவில்லை.",

@@ -44,7 +44,8 @@
     "openHint": "للفتح",
     "enterKey": "Enter",
     "pages": "الصفحات",
-    "page": "الصفحة {{page}}"
+    "page": "الصفحة {{page}}",
+    "firstPage": "الانتقال إلى الصفحة 1"
   },
   "state": {
     "error": "لم يُحمَّل هذا.",

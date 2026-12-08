@@ -34,7 +34,8 @@
     "openHint": "untuk membuka",
     "enterKey": "Enter",
     "pages": "Halaman",
-    "page": "Halaman {{page}}"
+    "page": "Halaman {{page}}",
+    "firstPage": "Ke halaman 1"
   },
   "state": {
     "error": "Tidak berhasil dimuat.",

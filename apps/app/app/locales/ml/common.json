@@ -36,7 +36,8 @@
     "openHint": "തുറക്കാൻ",
     "enterKey": "Enter",
     "pages": "പേജുകൾ",
-    "page": "പേജ് {{page}}"
+    "page": "പേജ് {{page}}",
+    "firstPage": "പേജ് 1-ലേക്ക് പോകുക"
   },
   "state": {
     "error": "ഇത് ലോഡ് ആയില്ല.",

@@ -36,7 +36,8 @@
     "openHint": "ತೆರೆಯಲು",
     "enterKey": "Enter",
     "pages": "ಪುಟಗಳು",
-    "page": "ಪುಟ {{page}}"
+    "page": "ಪುಟ {{page}}",
+    "firstPage": "ಪುಟ 1 ಕ್ಕೆ ಹೋಗಿ"
   },
   "state": {
     "error": "ಇದು ಲೋಡ್ ಆಗಲಿಲ್ಲ.",

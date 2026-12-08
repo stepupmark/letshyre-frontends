@@ -22,9 +22,13 @@ test("an application refused for a missing interview is told apart", () => {
   ).toBe("needsInterview")
 })
 
-test("other refusals and outages stay generic", () => {
+test("applying twice is told apart from a failure", () => {
   expect(applyProblem(rejected("You have already applied for this job."))).toBe(
-    "other"
+    "alreadyApplied"
   )
+})
+
+test("other refusals and outages stay generic", () => {
+  expect(applyProblem(rejected("This job is closed."))).toBe("other")
   expect(applyProblem(new HttpError(500, {}))).toBe("other")
 })

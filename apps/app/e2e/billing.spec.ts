@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { axe, expect, reply, test } from "./fixtures"
+import { axe, expect, fixture, reply, test } from "./fixtures"
 
 const ORDER = {
   razorpay_key: "rzp_test_key",
@@ -179,6 +179,46 @@ test("an unconfirmed payment survives a reload and a reply without success", asy
   await page.reload()
   await expect(page.getByRole("heading", { name: "Business" })).toBeVisible()
   await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("a payment the backend already credited counts as paid when verify refuses it", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  const history = fixture("payment.v1.credit_purchase_history.json") as {
+    data: { results: Record<string, unknown>[] }
+  }
+  await api({
+    "POST /payment/v1/create_razorpay_order/": (route) =>
+      reply(route, { success: true, data: ORDER }),
+    "POST /payment/v1/verify_razorpay_order/": (route) =>
+      reply(
+        route,
+        { success: false, message: "Payment already verified." },
+        400
+      ),
+    "GET /payment/v1/credit_purchase_history/": (route) =>
+      reply(route, {
+        ...history,
+        data: {
+          ...history.data,
+          results: [
+            { ...history.data.results[0], id: ORDER.purchase_id },
+            ...history.data.results.slice(1),
+          ],
+        },
+      }),
+  })
+  await fakeRazorpay(page, ["pay"])
+  await signInAs("employer")
+  await page.goto("/employer/billing?checkout=25-credits")
+
+  await page
+    .getByRole("dialog", { name: "25 credits" })
+    .getByRole("button", { name: "Pay ₹1,445.50" })
+    .click()
+  await expect(page.getByText("25 credits added")).toBeVisible()
 })
 
 test("a changed price stops the payment before Razorpay opens", async ({

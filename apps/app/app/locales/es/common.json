@@ -38,7 +38,8 @@
     "openHint": "para abrir",
     "enterKey": "Intro",
     "pages": "Páginas",
-    "page": "Página {{page}}"
+    "page": "Página {{page}}",
+    "firstPage": "Ir a la página 1"
   },
   "state": {
     "error": "No se ha cargado.",
