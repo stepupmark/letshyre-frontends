@@ -24,7 +24,7 @@ const PROBES: Probe[] = [
   { path: "/xx/nonsense", expect: "unknown locale" },
   { path: "/en/does-not-exist", expect: "unknown page" },
   { path: "/employer", expect: "client route (employer)" },
-  { path: "/candidate", expect: "client route (candidate)" },
+  { path: "/employee", expect: "client route (employee)" },
   { path: "/get-started", expect: "client route (get-started)" },
   { path: "/shared-scorecard/abc", expect: "client route (shared scorecard)" },
   { path: "/robots.txt", expect: "robots" },
