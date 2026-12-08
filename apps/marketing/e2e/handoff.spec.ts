@@ -10,8 +10,8 @@ const CONTRACT = [
   /^\/$/,
   /^\/get-started$/,
   /^\/employer\/register$/,
-  /^\/employee\/register$/,
-  /^\/employee\/sign-in$/,
+  /^\/candidate\/register$/,
+  /^\/candidate\/sign-in$/,
   /^\/employer\/billing\?checkout=[\w-]+$/,
 ]
 
@@ -23,7 +23,7 @@ const { VITE_APP_URL = "" } = loadEnv(
 const APP_ORIGIN = new URL(VITE_APP_URL).origin
 
 const APP_PATHS =
-  /^\/(employer|employee|get-started|forgot-password|shared-scorecard)(\/|$)/
+  /^\/(employer|candidate|get-started|forgot-password|shared-scorecard)(\/|$)/
 
 test.skip(({ browserName }) => browserName !== "chromium", "link audit")
 

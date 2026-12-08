@@ -11,5 +11,5 @@ test("closing call to action hands employers and candidates to sign-up", async (
   )
   await expect(
     cta.getByRole("link", { name: "Create your profile" })
-  ).toHaveAttribute("href", /\/employee\/register$/)
+  ).toHaveAttribute("href", /\/candidate\/register$/)
 })

@@ -75,7 +75,7 @@ test("links sign in to the candidate app", async ({ page }) => {
   await page.goto("/en/download")
   await expect(page.getByRole("link", { name: "sign in" })).toHaveAttribute(
     "href",
-    /\/employee\/sign-in$/
+    /\/candidate\/sign-in$/
   )
 })
 

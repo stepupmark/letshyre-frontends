@@ -7,8 +7,8 @@ export const APP_LINKS = {
   logIn: app("/"),
   getStarted: app("/"),
   employerRegister: app("/employer/register"),
-  candidateRegister: app("/employee/register"),
-  candidateSignIn: app("/employee/sign-in"),
+  candidateRegister: app("/candidate/register"),
+  candidateSignIn: app("/candidate/sign-in"),
   checkout: (key: string) =>
     app(`/employer/billing?checkout=${encodeURIComponent(key)}`),
 } as const
