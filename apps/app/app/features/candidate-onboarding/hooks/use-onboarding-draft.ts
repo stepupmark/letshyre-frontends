@@ -1,8 +1,7 @@
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { clearDraft, LEGACY_DRAFTS, loadDraft, saveDraft } from "@/lib/draft"
+import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
-import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
 
 import { EMPTY_RESUME, type ResumeState } from "../lib/resume-state"
@@ -13,8 +12,6 @@ import {
 } from "../schemas/onboarding-form.schema"
 
 const DRAFT = "candidate-onboarding"
-// the legacy wizard's zustand draft
-const LEGACY_DRAFT = LEGACY_DRAFTS.candidateOnboarding
 
 export const draftFiles = fileStore("candidate-onboarding-files")
 
@@ -48,16 +45,9 @@ interface Draft {
   resume: Partial<ResumeState>
 }
 
-function legacyDraft(): Saved {
-  const raw = deviceStore(LEGACY_DRAFT).readJson() as {
-    state?: { formData?: Saved }
-  } | null
-  return raw?.state?.formData ?? {}
-}
-
 export function startingDraft() {
   const draft = loadDraft<Draft>(DRAFT)
-  const { location, address, ...saved } = draft?.values ?? legacyDraft()
+  const { location, address, ...saved } = draft?.values ?? {}
   const values = {
     ...EMPTY,
     address_line: address ?? "",
@@ -75,7 +65,6 @@ export function startingDraft() {
 export function discardDraft() {
   clearDraft(DRAFT)
   void draftFiles.clear()
-  deviceStore(LEGACY_DRAFT).remove()
 }
 
 export function useDraftAutosave(

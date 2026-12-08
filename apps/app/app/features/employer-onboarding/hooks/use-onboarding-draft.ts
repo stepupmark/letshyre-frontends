@@ -1,8 +1,7 @@
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { clearDraft, LEGACY_DRAFTS, loadDraft, saveDraft } from "@/lib/draft"
+import { clearDraft, loadDraft, saveDraft } from "@/lib/draft"
 import { fileStore } from "@/lib/file-store"
-import { deviceStore } from "@/lib/storage"
 import { useAutosave, useRestoredFiles } from "@/hooks/use-draft"
 import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 
@@ -14,7 +13,6 @@ import {
 } from "../schemas/onboarding-form.schema"
 
 const DRAFT = "employer-onboarding"
-const LEGACY_DRAFT = LEGACY_DRAFTS.employerOnboarding
 
 export const draftFiles = fileStore("employer-onboarding-files")
 
@@ -37,9 +35,7 @@ const EMPTY: Draft = {
 type Saved = Partial<Draft> & { company_address?: string }
 
 export function startingDraft(email: string): Draft {
-  const legacy = deviceStore(LEGACY_DRAFT).readJson() as Saved | null
-  const { company_address, ...saved }: Saved =
-    loadDraft<Saved>(DRAFT) ?? legacy ?? {}
+  const { company_address, ...saved }: Saved = loadDraft<Saved>(DRAFT) ?? {}
   const draft = {
     ...EMPTY,
     official_email: email,
@@ -61,7 +57,6 @@ const pickText = (values: Partial<Record<string, unknown>>) =>
 export function discardDraft() {
   clearDraft(DRAFT)
   void draftFiles.clear()
-  deviceStore(LEGACY_DRAFT).remove()
 }
 
 /** Saves the text fields a moment after typing stops. Returns a save count. */

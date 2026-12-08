@@ -1,4 +1,4 @@
-import { homeFor, readSession } from "@workspace/auth"
+import { homeFor, login, readSession } from "@workspace/auth"
 import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { CircleAlert } from "lucide-react"
@@ -6,7 +6,6 @@ import { useReducedMotion } from "motion/react"
 import { useEffect, useEffectEvent, useState } from "react"
 import { Link } from "react-router"
 
-import { startSession } from "@/lib/account-data"
 import { api } from "@/lib/api"
 
 import {
@@ -230,7 +229,7 @@ export function RegisterFlow({
               })
               // straight in; if that fails the account still exists, so sign-in will do
               try {
-                await startSession(api, { email, password })
+                await login(api, { email, password })
                 const session = readSession()
                 return session.status === "signed-in" ? homeFor(session) : null
               } catch {

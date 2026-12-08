@@ -19,4 +19,3 @@ Old `/employee/*` URLs are not redirected.
 - Backend emails and assistant answers must link to `/candidate/...` before launch; an `/employee`
   link is now a 404.
 - Marketing and the app ship together, since marketing's candidate CTAs point at the new paths.
-- The `employee-profile-draft` storage key keeps its name so saved drafts survive.

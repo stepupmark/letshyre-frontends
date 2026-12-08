@@ -1,7 +1,6 @@
-import { login } from "@workspace/auth"
 import { clearAll as clearAssistantChats } from "@workspace/blocks/assistant-store"
 
-import { clearAllDrafts, clearLegacyDrafts } from "./draft"
+import { clearAllDrafts } from "./draft"
 import { clearStoredFiles } from "./file-store"
 import { clearAccountStorage, currentOwner } from "./storage"
 
@@ -13,7 +12,6 @@ const OWNER = "drafts:owner"
 export function clearAccountData() {
   clearAssistantChats()
   clearAllDrafts()
-  clearLegacyDrafts()
   clearStoredFiles()
   clearAccountStorage()
   try {
@@ -34,14 +32,4 @@ export function claimAccountData() {
   } catch {
     /* without storage there are no drafts to protect */
   }
-}
-
-/**
- * Signs in through the API. A session started here never continues one from the old app, so any
- * draft that app left belongs to someone else.
- */
-export async function startSession(...args: Parameters<typeof login>) {
-  const user = await login(...args)
-  clearLegacyDrafts()
-  return user
 }
