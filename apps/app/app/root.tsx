@@ -129,6 +129,9 @@ export function HydrateFallback() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <I18nProvider lang="en" messages={messages}>
+      <header className="mx-auto flex h-14 w-full max-w-5xl items-center px-4 sm:px-6">
+        <Logo label={common.appName} />
+      </header>
       <main id="main">
         <RouteError error={error} />
       </main>

@@ -6,7 +6,9 @@
   "notFound": {
     "title": "Wir konnten diese Seite nicht finden",
     "body": "Der Link ist vielleicht veraltet, oder die Seite wurde verschoben.",
-    "goHome": "Zu Ihrem Dashboard"
+    "goHome": "Zu Ihrem Dashboard",
+    "back": "Zurück",
+    "address": "Aufgerufene Adresse"
   },
   "error": {
     "title": "Diese Seite wurde nicht geladen",

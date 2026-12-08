@@ -1,13 +1,11 @@
-import {
-  ErrorScreen,
-  errorDetails,
-  NotFoundScreen,
-} from "@workspace/blocks/error-screen"
+import { ErrorScreen, errorDetails } from "@workspace/blocks/error-screen"
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { href, isRouteErrorResponse, Link, useLocation } from "react-router"
 
 import { buttonLink } from "@/lib/button-link"
+
+import { NotFoundScreen } from "./not-found-screen"
 
 const homeFor = (pathname: string) =>
   pathname.startsWith("/candidate")
@@ -23,14 +21,7 @@ export function RouteError({ error }: { error: unknown }) {
     return (
       <>
         <title>{`${t("notFound.title")} · ${t("appName")}`}</title>
-        <NotFoundScreen
-          title={t("notFound.title")}
-          description={t("notFound.body")}
-        >
-          <Link to={home} className={buttonLink({ size: "lg" })}>
-            {t("notFound.goHome")}
-          </Link>
-        </NotFoundScreen>
+        <NotFoundScreen home={home} />
       </>
     )
   }

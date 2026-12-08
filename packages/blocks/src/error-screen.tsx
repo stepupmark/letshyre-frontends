@@ -45,12 +45,6 @@ export function ErrorScreen({
   )
 }
 
-export function NotFoundScreen(
-  props: Omit<ErrorScreenProps, "code" | "details">
-) {
-  return <ErrorScreen code={404} {...props} />
-}
-
 // short stable id so a dev can match the screen to the console
 export function errorId(error: unknown) {
   const text =

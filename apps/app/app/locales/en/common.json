@@ -6,7 +6,9 @@
   "notFound": {
     "title": "We couldn't find this page",
     "body": "The link may be old, or the page has moved.",
-    "goHome": "Go to your dashboard"
+    "goHome": "Go to your dashboard",
+    "back": "Go back",
+    "address": "Address you opened"
   },
   "error": {
     "title": "This page didn't load",

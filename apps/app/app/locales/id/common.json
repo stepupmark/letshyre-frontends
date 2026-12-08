@@ -6,7 +6,9 @@
   "notFound": {
     "title": "Kami tidak dapat menemukan halaman ini",
     "body": "Tautannya mungkin sudah lama, atau halamannya sudah dipindahkan.",
-    "goHome": "Ke dasbor Anda"
+    "goHome": "Ke dasbor Anda",
+    "back": "Kembali",
+    "address": "Alamat yang Anda buka"
   },
   "error": {
     "title": "Halaman ini tidak termuat",

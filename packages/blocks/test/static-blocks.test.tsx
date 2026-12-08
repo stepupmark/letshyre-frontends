@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
 import { ConsentBanner } from "../src/consent-banner.tsx"
-import { ErrorScreen, NotFoundScreen } from "../src/error-screen.tsx"
+import { ErrorScreen } from "../src/error-screen.tsx"
 import { SkipLink } from "../src/skip-link.tsx"
 import { expectAccessible } from "./axe.ts"
 
@@ -41,19 +41,6 @@ describe("ErrorScreen", () => {
     expect(screen.getByText("500")).toBeInTheDocument()
     expect(screen.getByText("Error: boom")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Go home" })).toBeInTheDocument()
-    await expectAccessible()
-  })
-
-  it("defaults the not-found code to 404 and works in rtl", async () => {
-    render(
-      <div dir="rtl" lang="ar">
-        <NotFoundScreen title="الصفحة غير موجودة" />
-      </div>
-    )
-    expect(screen.getByText("404")).toBeInTheDocument()
-    expect(
-      screen.getByRole("heading", { name: "الصفحة غير موجودة" })
-    ).toBeInTheDocument()
     await expectAccessible()
   })
 })

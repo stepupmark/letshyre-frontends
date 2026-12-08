@@ -6,7 +6,9 @@
   "notFound": {
     "title": "No encontramos esta página",
     "body": "Puede que el enlace sea antiguo o que la página se haya movido.",
-    "goHome": "Ir a su panel"
+    "goHome": "Ir a su panel",
+    "back": "Volver",
+    "address": "Dirección que abriste"
   },
   "error": {
     "title": "Esta página no se ha cargado",
