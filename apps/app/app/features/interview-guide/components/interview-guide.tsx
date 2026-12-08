@@ -1,7 +1,3 @@
-import { useEffect } from "react"
-
-import { deviceStore } from "@/lib/storage"
-
 import { useActiveStep } from "../hooks/use-active-step"
 import { STEPS } from "../lib/guide-steps"
 import { NeedCard } from "./need-card"
@@ -11,10 +7,6 @@ import { StepTimeline } from "./step-timeline"
 export function InterviewGuide() {
   const { active, pick, register } = useActiveStep()
   const step = STEPS[active] ?? "download"
-
-  useEffect(() => {
-    deviceStore("guide:v1").remove()
-  }, [])
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:gap-12">

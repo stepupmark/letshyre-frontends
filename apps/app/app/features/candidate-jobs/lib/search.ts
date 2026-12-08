@@ -116,7 +116,7 @@ export const toApiQuery = (search: JobSearch) => ({
   limit: PAGE_SIZE,
 })
 
-const saved = accountStore("saved-searches", { legacyKey: "saved-searches:v1" })
+const saved = accountStore("saved-searches")
 const MAX_SAVED = 6
 
 export function loadSaved(): string[] {
@@ -134,9 +134,7 @@ export interface RecentSearch {
   location: string
 }
 
-const recent = accountStore("recent-searches", {
-  legacyKey: "recent-searches:v1",
-})
+const recent = accountStore("recent-searches")
 const MAX_RECENT = 5
 
 const sameSearch = (a: RecentSearch, b: RecentSearch) =>

@@ -6,7 +6,7 @@ export const ROLE_HOME: Record<Role, string> = {
   [ROLES.admin]: "/dashboard",
 }
 
-/** The marketing site. */
+/** Where sign-out lands; on the app's origin that is the role chooser. */
 export const PUBLIC_HOME = "/"
 
 export const SIGN_IN = "/sign-in"

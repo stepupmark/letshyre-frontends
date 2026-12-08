@@ -37,18 +37,6 @@ test("another account never sees what the last one kept, and sign-out drops it",
   expect(hint.read()).toBe("candidate")
 })
 
-test("a value saved under the old shared key moves to the account once", () => {
-  localStorage.setItem("saved-searches:v1", '["q=react"]')
-  signInAs(1)
-  const saved = accountStore("saved-searches", {
-    legacyKey: "saved-searches:v1",
-  })
-
-  expect(saved.readJson()).toEqual(["q=react"])
-  expect(localStorage.getItem("saved-searches:v1")).toBeNull()
-  expect(saved.readJson()).toEqual(["q=react"])
-})
-
 test("unreadable JSON reads as nothing instead of throwing", () => {
   const store = deviceStore("broken")
   store.write("{not json")

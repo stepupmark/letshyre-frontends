@@ -72,42 +72,12 @@ function storeAt(key: () => string, where: Area): Store {
 export const deviceStore = (key: string, where: Area = "local") =>
   storeAt(() => key, where)
 
-/**
- * Kept for the signed-in account (guests share one slot) and dropped with its drafts on sign-out
- * or when another account signs in. `legacyKey` moves a value saved before this helper existed.
- */
-export function accountStore(
+/** Kept for the signed-in account (guests share one slot); dropped on sign-out or an account switch. */
+export const accountStore = (
   key: string,
-  { where = "local", legacyKey }: { where?: Area; legacyKey?: string } = {}
-): Store {
-  const store = storeAt(
-    () => `${ACCOUNT_PREFIX}${currentOwner() ?? "guest"}:${key}`,
-    where
-  )
-  if (!legacyKey) return store
-
-  const read = () => {
-    const value = store.read()
-    if (value !== null) return value
-    const legacy = deviceStore(legacyKey, where)
-    const old = legacy.read()
-    if (old !== null && store.write(old)) legacy.remove()
-    return old
-  }
-  return {
-    ...store,
-    read,
-    readJson: () => {
-      const raw = read()
-      if (raw === null) return null
-      try {
-        return JSON.parse(raw) as unknown
-      } catch {
-        return null
-      }
-    },
-  }
-}
+  { where = "local" }: { where?: Area } = {}
+): Store =>
+  storeAt(() => `${ACCOUNT_PREFIX}${currentOwner() ?? "guest"}:${key}`, where)
 
 /** Removes every account's keys from both storages. */
 export function clearAccountStorage() {
