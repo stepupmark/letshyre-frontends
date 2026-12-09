@@ -29,9 +29,8 @@ export function Pdf({ invoice }: { invoice: Invoice }) {
   const { t } = useTranslation("billing")
   if (!invoice.pdf)
     return (
-      <span className="text-muted-foreground">
-        <span aria-hidden="true">—</span>
-        <span className="sr-only">{t("invoiceList.preparing")}</span>
+      <span className="text-xs whitespace-nowrap text-muted-foreground">
+        {t("invoiceList.preparing")}
       </span>
     )
   return (
