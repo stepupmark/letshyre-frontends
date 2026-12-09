@@ -25,6 +25,11 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 - `/llms.txt` is generated from the page registry and English meta, like the sitemap. Google
   doesn't use it; it costs nothing to keep and can't go stale.
 - `robots.txt` lets every crawler in, AI ones included. The site's job is to be found and cited.
+  AI crawlers are named in two groups, answers (OAI-SearchBot, PerplexityBot, Claude-SearchBot…)
+  and training (GPTBot, ClaudeBot, Google-Extended, CCBot…), both allowed, in `AI_CRAWLERS` in
+  `scripts/sitemap.ts`, so either can be closed on its own. Decided 2026-12-09.
+- Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
+  `noindex` and stay out of the sitemap, hreflang and `llms.txt` (ADR 0007).
 - The app's shell carries a title and a link preview with no personal data. App pages stay
   `noindex` and crawlable, since crawlers must fetch a page to see its `noindex`; they have no
   descriptions because search never shows them.
@@ -44,8 +49,6 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
   the browser, so the prerendered pricing page says "Loading current prices". A build-time snapshot
   would answer "how much does LetsHyre cost" for AI crawlers. The cost is a build that depends on
   the API, and a redeploy whenever prices change.
-- **AI training crawlers.** Blocking training bots such as GPTBot, Google-Extended and CCBot while
-  allowing search bots is a business and legal call, not a technical one.
 - **IndexNow**, which pings Bing (and the AI search built on it) when pages change, once there is a
   host and a deploy step to run it from.
 

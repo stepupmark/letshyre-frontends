@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
-import { otherEngine, RTL, SITEMAP } from "./sitemap.ts"
+import { otherEngine, RTL, PAGES } from "./pages.ts"
 
-for (const { path, lang } of SITEMAP) {
+for (const { path, lang } of PAGES) {
   test(`${path}: renders cleanly`, async ({ page, request }, info) => {
     test.skip(otherEngine(lang, info.project.name), "chromium only")
     const raw = await request.get(path)

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs"
 
 import { expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
-import { otherEngine, SITEMAP } from "./sitemap.ts"
+import { otherEngine, PAGES } from "./pages.ts"
 
 const LOCALES =
   "en hi fr ja ar te ta es nl ru kn ml ur bn de pt it ko id".split(" ")
@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
   await mockApi(page)
 })
 
-for (const { path, lang, alternates } of SITEMAP) {
+for (const { path, lang, alternates } of PAGES) {
   test(`${path}: offers its ready locales and shows no raw keys`, async ({
     page,
   }, info) => {
@@ -58,7 +58,7 @@ test.describe("untranslated pages", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "server behaviour")
 
   test("are 404s, with no redirect to English", async ({ request }) => {
-    const missing = SITEMAP.filter((p) => p.lang === "en").flatMap(
+    const missing = PAGES.filter((p) => p.lang === "en").flatMap(
       ({ path, alternates }) =>
         LOCALES.filter((l) => !alternates.has(l)).map((l) =>
           path.replace(/^\/en/, `/${l}`)

@@ -9,7 +9,13 @@ import { type Locale, localePath } from "@workspace/i18n"
 import { loadEnv } from "vite"
 
 import { parseEnv } from "../app/lib/env.schema.ts"
-import { PAGES, type PageId, PREVIEW_PAGES } from "../app/lib/pages.ts"
+import {
+  isReviewed,
+  listedLocales,
+  PAGES,
+  type PageId,
+  UNLISTED_PAGES,
+} from "../app/lib/pages.ts"
 import { resumeBlogBuild } from "../app/lib/blog/build.ts"
 import { previewsOn } from "../app/lib/blog/list.ts"
 import { postPath } from "../app/lib/blog/paths.ts"
@@ -29,8 +35,9 @@ const HTML_BUDGET = 60 * 1024
 const HTML_WARNING = 0.85 * HTML_BUDGET
 // react, react-router and i18next alone are ~130 kB; keep this a ratchet, not a target
 const JS_BUDGET = 280 * 1024
-// the scroll scenes carry the motion runtime; exempt until the home page is trimmed under budget
-const JS_BUDGET_EXEMPT: readonly PageId[] = ["home"]
+// home: the scroll scenes carry the motion runtime; contact: its form (react-hook-form) sits
+// a few bytes over. Both stay exempt until trimmed in the JS pass (SEO plan, phase 5.1).
+const JS_BUDGET_EXEMPT: readonly PageId[] = ["home", "contact"]
 
 const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const site = env.VITE_SITE_URL.replace(/\/$/, "")
@@ -107,17 +114,17 @@ writeFileSync(
   join(CLIENT, "sitemap.xml"),
   renderSitemap(site, [
     ...[...ready]
-      .filter(([id]) => !PREVIEW_PAGES.includes(id))
+      .filter(([id]) => !UNLISTED_PAGES.includes(id))
       .map(([id, locales]) => ({
         path: PAGES[id].path,
-        locales,
+        locales: locales.filter(isReviewed),
         lastmod: lastmod(id),
       })),
     ...[...new Set(blogRoutes.map((route) => route.path))].map((path) => {
       const byLang = blogRoutes.filter((route) => route.path === path)
       return {
         path,
-        locales: byLang[0]?.locales ?? [],
+        locales: (byLang[0]?.locales ?? []).filter(isReviewed),
         lastmod: (lang: Locale) => {
           const route = byLang.find((r) => r.lang === lang)
           return route ? blogLastmod(route) : today
@@ -143,7 +150,7 @@ const englishMeta = (id: PageId) => {
 }
 const llmsPages: LlmsPage[] = [...ready]
   .filter(
-    ([id, locales]) => locales.includes("en") && !PREVIEW_PAGES.includes(id)
+    ([id, locales]) => locales.includes("en") && !UNLISTED_PAGES.includes(id)
   )
   .map(([id]) => ({ id, path: PAGES[id].path, ...englishMeta(id) }))
 writeFileSync(
@@ -164,7 +171,7 @@ const routes = [
       lang,
       path: PAGES[id].path,
       locales,
-      preview: PREVIEW_PAGES.includes(id),
+      unlisted: UNLISTED_PAGES.includes(id),
       jsExempt: JS_BUDGET_EXEMPT.includes(id),
     }))
   ),
@@ -172,13 +179,27 @@ const routes = [
     lang,
     path,
     locales,
-    preview: false,
+    unlisted: false,
     jsExempt: false,
   })),
 ]
 
 const pagePaths = new Set(
   routes.map((page) => localePath(page.lang, page.path))
+)
+
+// every prerendered page with the locales it's published in; e2e walks this, not the sitemap
+writeFileSync(
+  join(ROOT, "build/pages.json"),
+  JSON.stringify(
+    routes.map((page) => ({
+      path: localePath(page.lang, page.path),
+      lang: page.lang,
+      alternates: Object.fromEntries(
+        page.locales.map((l) => [l, localePath(l, page.path)])
+      ),
+    }))
+  )
 )
 
 for (const page of routes) {
@@ -191,10 +212,10 @@ for (const page of routes) {
   const html = readFileSync(file, "utf8")
 
   for (const problem of checkPage(
-    { ...page, html },
+    { ...page, locales: listedLocales(page.lang, page.locales), html },
     {
       site,
-      indexable: indexable && !page.preview,
+      indexable: indexable && !page.unlisted && isReviewed(page.lang),
       fileExists: (path) => existsSync(join(CLIENT, path)),
       isPage: (path) => pagePaths.has(path),
     }

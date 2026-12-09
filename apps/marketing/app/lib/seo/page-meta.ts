@@ -7,13 +7,14 @@ import {
 } from "@workspace/i18n"
 import type { MetaArgs, MetaDescriptor } from "react-router"
 
-import { PAGES, type PageId, PREVIEW_PAGES } from "../pages"
+import { PAGES, type PageId } from "../pages"
 import { buildMeta } from "./meta"
 import { breadcrumbSchema, type JsonLd } from "./schema"
 
 interface PageData {
   messages?: Messages
   locales?: Locale[]
+  unlisted?: boolean
 }
 
 /** Untyped lookup into the page namespace, for keys every page shares. */
@@ -64,8 +65,8 @@ export function pageMeta(
     const page = PAGES[id]
     const ns = page.namespaces[0]
     const t: Translate = (key, options) => tr(`${ns}:${key}`, options)
-    const locales = (matches.at(-1)?.loaderData as PageData | undefined)
-      ?.locales ?? [lang]
+    const data = matches.at(-1)?.loaderData as PageData | undefined
+    const locales = data?.locales ?? [lang]
 
     const crumbs = i18n.exists(`${ns}:meta.crumb`)
       ? [
@@ -82,7 +83,7 @@ export function pageMeta(
       description: t("meta.description"),
       locales,
       og: page.og,
-      robots: PREVIEW_PAGES.includes(id) ? "noindex, nofollow" : undefined,
+      robots: data?.unlisted ? "noindex, nofollow" : undefined,
       jsonLd: [...crumbs, ...(jsonLd?.({ lang, t, path: page.path }) ?? [])],
     })
   }
