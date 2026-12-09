@@ -67,7 +67,7 @@ export function CandidateDialog({
       <DialogContent
         finalFocus={false}
         onKeyDown={onKeyDown}
-        className="flex max-h-[90svh] flex-col gap-0 overflow-hidden p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl 2xl:max-w-5xl"
+        className="flex max-h-[90svh] flex-col gap-0 overflow-hidden p-0 max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none sm:max-w-2xl lg:max-w-3xl 2xl:max-w-4xl"
       >
         {position && (
           <div className="flex items-center gap-1 border-b py-2 ps-4 pe-12 text-xs text-muted-foreground">
