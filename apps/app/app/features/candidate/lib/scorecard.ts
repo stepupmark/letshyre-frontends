@@ -33,9 +33,13 @@ export const typeOf = (q: Question): QuestionType | null => {
     : null
 }
 
-// only multiple choice is marked right or wrong
+export const isMarked = (q: Question) =>
+  typeof q.is_correct === "boolean" || MCQ.has(upperType(q))
+
+// older reports leave spoken, typed and coding answers unmarked; an unmarked
+// multiple choice answer was never picked
 export const isWrong = (q: Question) =>
-  MCQ.has(upperType(q)) && q.is_correct !== true
+  q.is_correct === false || (MCQ.has(upperType(q)) && q.is_correct == null)
 
 export const hasItems = <T>(list: T[] | null | undefined): list is T[] =>
   Array.isArray(list) && list.length > 0

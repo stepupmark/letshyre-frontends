@@ -117,12 +117,11 @@ export function QuestionTypes({ report }: { report: Scorecard }) {
                 />
               </span>
             </span>
-            {/* spoken and written answers are scored, not marked right or wrong */}
-            {key !== "audio" && key !== "typing" && (
+            {typeof section?.correct === "number" && (
               <span className="text-xs text-muted-foreground tabular-nums">
                 {t("types.correct", {
-                  correct: section?.correct ?? 0,
-                  count: section?.count ?? 0,
+                  correct: section.correct,
+                  count: section.count ?? 0,
                 })}
               </span>
             )}

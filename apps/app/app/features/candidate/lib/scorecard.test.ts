@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { Question, Scorecard } from "../schemas/scorecard.schema"
-import { answered, chaptersOf, takeaways } from "./scorecard"
+import { answered, chaptersOf, isMarked, isWrong, takeaways } from "./scorecard"
 
 const q = (fields: Partial<Question>) => fields as Question
 
@@ -27,6 +27,37 @@ describe("answered", () => {
 
   it("treats placeholder audio as unanswered", () => {
     expect(answered([q({ type: "AUDIO", is_dummy_audio: true })])).toEqual([])
+  })
+})
+
+describe("isWrong", () => {
+  it("counts every answer the report marks incorrect, whatever its type", () => {
+    const questions = [
+      "MCQ",
+      "PSEUDOCODE_MCQ",
+      "CODING",
+      "TYPING",
+      "AUDIO",
+    ].map((type) => q({ type, is_correct: false }))
+    expect(questions.filter(isWrong)).toHaveLength(5)
+    expect(questions.every(isMarked)).toBe(true)
+  })
+
+  it("leaves unmarked spoken, typed and coding answers out", () => {
+    for (const type of ["CODING", "TYPING", "AUDIO"]) {
+      expect(isWrong(q({ type }))).toBe(false)
+      expect(isMarked(q({ type, is_correct: null }))).toBe(false)
+    }
+  })
+
+  it("counts an unmarked multiple choice answer as incorrect", () => {
+    expect(isWrong(q({ type: "MCQ", is_correct: null }))).toBe(true)
+    expect(isMarked(q({ type: "MCQ" }))).toBe(true)
+  })
+
+  it("never counts a correct answer", () => {
+    expect(isWrong(q({ type: "AUDIO", is_correct: true }))).toBe(false)
+    expect(isWrong(q({ type: "MCQ", is_correct: true }))).toBe(false)
   })
 })
 

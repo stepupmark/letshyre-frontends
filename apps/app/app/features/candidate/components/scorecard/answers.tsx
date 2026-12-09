@@ -13,7 +13,7 @@ import { flushSync } from "react-dom"
 import { QuestionText } from "@/components/question-text"
 import { StatusBadge } from "@/components/status-badge"
 
-import { isWrong, MCQ, RICH, typeOf, upperType } from "../../lib/scorecard"
+import { isMarked, isWrong, RICH, typeOf, upperType } from "../../lib/scorecard"
 import type { Question } from "../../schemas/scorecard.schema"
 import { Answer } from "./answer"
 import { Chapter } from "./chapter"
@@ -178,7 +178,7 @@ export function Answers({
                       </span>
                     </span>
                   </span>
-                  {MCQ.has(upper) && (
+                  {isMarked(q) && (
                     <StatusBadge tone={q.is_correct ? "success" : "danger"}>
                       {q.is_correct ? (
                         <Check aria-hidden="true" />

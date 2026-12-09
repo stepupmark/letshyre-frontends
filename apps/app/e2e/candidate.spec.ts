@@ -81,9 +81,16 @@ test("an employer's scorecard marks missing scores and narrows to incorrect answ
 }) => {
   const body = fixture("user.v1.employer_unlock_candidate.31.scorecard.json")
   const report = body.data as {
-    category_scores: { comm_metrics: Record<string, number | null> }
+    category_scores: {
+      comm_metrics: Record<string, number | null>
+      question_breakdown: { type: string; is_correct?: boolean }[]
+    }
   }
   report.category_scores.comm_metrics.clarity = null
+  const spoken = report.category_scores.question_breakdown.find(
+    (q) => q.type === "AUDIO"
+  )
+  if (spoken) spoken.is_correct = false
   await api({
     "GET /user/v1/employer_unlock_candidate/31/scorecard/": async (route) => {
       await reply(route, body)
@@ -102,11 +109,14 @@ test("an employer's scorecard marks missing scores and narrows to incorrect answ
 
   await page.getByRole("button", { name: /^Incorrect/ }).click()
   await expect(page.locator("#answers").getByRole("status")).toHaveText(
-    "Showing 1 of 4 answers"
+    "Showing 2 of 4 answers"
   )
-  await expect(page.locator("#answers [data-slot=accordion-item]")).toHaveCount(
-    1
+  const shown = page.locator("#answers [data-slot=accordion-item]")
+  await expect(shown).toHaveCount(2)
+  await expect(shown.nth(1)).toContainText(
+    "Tell us about a performance problem"
   )
+  await expect(shown.nth(1)).toContainText("Incorrect")
   await axe(page)
 })
 
