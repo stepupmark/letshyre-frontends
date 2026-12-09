@@ -184,7 +184,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("button", { name: "Continue" }).click()
 
   const documents = page.getByRole("region", { name: "Documents" })
-  const offerLetter = documents.getByText(
+  const offerLetter = page.getByText(
     "Relieving letter or offer letter (optional)"
   )
   const proofType = page.getByRole("combobox", {
@@ -200,18 +200,22 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await proofType.click()
   await page.getByRole("option", { name: "Offer letter" }).click()
   await expect(offerLetter).toBeVisible()
+  // it sits under the proof type, not in the documents list
+  await expect(
+    documents.getByText("Relieving letter or offer letter (optional)")
+  ).toHaveCount(0)
   await files.nth(0).setInputFiles(pdf("offer.pdf"))
-  await expect(documents.getByText("4 of 4 added")).toBeVisible()
+  await expect(page.getByText("offer.pdf")).toBeVisible()
   // taking the choice back drops that letter too
   await proofType.click()
   await page.getByRole("option", { name: "None" }).click()
   await expect(proofType).toContainText("None")
   await expect(offerLetter).toBeHidden()
-  await expect(documents.getByText("3 of 3 added")).toBeVisible()
   await proofType.click()
   await page.getByRole("option", { name: "Relieving letter" }).click()
-  await expect(documents.getByText("3 of 4 added")).toBeVisible()
-  await expect(documents.getByText("offer.pdf")).toBeHidden()
+  await expect(offerLetter).toBeVisible()
+  await expect(page.getByText("offer.pdf")).toBeHidden()
+  await expect(documents.getByText("3 of 3 added")).toBeVisible()
 
   // the photo and letters survive a refresh, once they're in IndexedDB
   await expect
