@@ -2,7 +2,7 @@ import { dirFor } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Dialog, DialogContent } from "@workspace/ui/components/dialog"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useState, type KeyboardEvent, type ReactNode } from "react"
@@ -83,7 +83,7 @@ export function CandidateDialog({
                 go(-1)
               }}
             >
-              <ChevronUp />
+              <ChevronLeft className="rtl:-scale-x-100" />
             </Button>
             <Button
               variant="ghost"
@@ -94,7 +94,7 @@ export function CandidateDialog({
                 go(1)
               }}
             >
-              <ChevronDown />
+              <ChevronRight className="rtl:-scale-x-100" />
             </Button>
           </div>
         )}
