@@ -85,7 +85,6 @@
     },
     "wait": "Costuma levar menos de um minuto. Você pode ficar nesta página.",
     "failedTitle": "Não conseguimos ler este currículo",
-    "failedBody": "Imagens digitalizadas e arquivos protegidos por senha costumam falhar. Tente um PDF exportado do Word ou do Google Docs.",
     "slowTitle": "Está demorando mais que o normal",
     "slowBody": "Tente enviar de novo, ou volte em alguns minutos; suas outras respostas estão salvas.",
     "tryAnother": "Enviar de novo",

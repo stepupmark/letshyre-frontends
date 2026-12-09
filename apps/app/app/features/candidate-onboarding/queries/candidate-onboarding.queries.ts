@@ -3,6 +3,7 @@ import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
 
+import { toResumeStatus } from "../lib/resume-status"
 import {
   meSchema,
   reviewSchema,
@@ -13,30 +14,17 @@ import {
 export const resumeStatusQuery = (jobId: string) =>
   queryOptions({
     queryKey: ["candidate", "resume-ai", jobId],
-    queryFn: async () => {
-      const status = parseWith(
-        statusSchema,
-        payloadOf(
-          await api.get(apiPath`user/v1/candidate_resume_ai/status/${jobId}/`)
+    queryFn: async () =>
+      toResumeStatus(
+        parseWith(
+          statusSchema,
+          payloadOf(
+            await api.get(apiPath`user/v1/candidate_resume_ai/status/${jobId}/`)
+          )
         )
-      )
-      const roles =
-        status.suggested_roles?.suggested_roles ??
-        status.suggested_roles?.roles ??
-        []
-      return {
-        state: status.status.toLowerCase(),
-        resumeId:
-          status.ai_resume_id == null ? "" : String(status.ai_resume_id),
-        error: status.error_message ?? null,
-        roles: [...new Set(roles.map((r) => r.trim()).filter(Boolean))],
-      }
-    },
-    // polled until done or failed; stops on unmount with the query
+      ),
     refetchInterval: (query) =>
-      ["completed", "failed"].includes(query.state.data?.state ?? "")
-        ? false
-        : 2000,
+      (query.state.data?.kind ?? "pending") === "pending" ? 2000 : false,
     retry: 2,
   })
 

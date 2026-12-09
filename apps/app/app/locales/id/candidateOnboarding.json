@@ -85,7 +85,6 @@
     },
     "wait": "Biasanya kurang dari satu menit. Anda bisa tetap di halaman ini.",
     "failedTitle": "Kami tidak bisa membaca CV ini",
-    "failedBody": "Gambar hasil pindai dan file yang dilindungi kata sandi sering gagal. Coba PDF yang diekspor dari Word atau Google Docs.",
     "slowTitle": "Ini lebih lama dari biasanya",
     "slowBody": "Coba unggah lagi, atau kembali beberapa menit lagi; jawaban lain Anda sudah tersimpan.",
     "tryAnother": "Unggah lagi",

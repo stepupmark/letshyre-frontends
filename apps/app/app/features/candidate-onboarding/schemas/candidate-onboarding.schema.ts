@@ -32,6 +32,7 @@ export const statusSchema = z.looseObject({
   status: z.string(),
   ai_resume_id: z.union([z.string(), z.number()]).nullish(),
   error_message: z.string().nullish(),
+  missing_fields: z.array(z.string()).catch([]),
   suggested_roles: z
     .looseObject({
       suggested_roles: z.array(z.string()).nullish(),

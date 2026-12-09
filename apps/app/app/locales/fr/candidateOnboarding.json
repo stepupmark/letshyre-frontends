@@ -85,7 +85,6 @@
     },
     "wait": "Cela prend généralement moins d'une minute. Vous pouvez rester sur cette page.",
     "failedTitle": "Nous n'avons pas pu lire ce CV",
-    "failedBody": "Les images scannées et les fichiers protégés par mot de passe échouent souvent. Essayez un PDF exporté depuis Word ou Google Docs.",
     "slowTitle": "C'est plus long que d'habitude",
     "slowBody": "Réessayez l'import, ou revenez dans quelques minutes ; vos autres réponses sont enregistrées.",
     "tryAnother": "Importer à nouveau",

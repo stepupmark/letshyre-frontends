@@ -28,6 +28,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   let sent = ""
   let sentBytes: Buffer = Buffer.alloc(0)
   let polls = 0
+  let uploads = 0
   await api({
     "POST /user/v1/candidate_profile/": async (route) => {
       const body = route.request().postData()
@@ -42,7 +43,18 @@ test("a new candidate sets up their profile from photo to resume review", async 
       })
     },
     "POST /user/v1/candidate_resume_ai/upload/": (route) =>
-      reply(route, { success: true, data: { job_id: "job-1" } }),
+      reply(route, { success: true, data: { job_id: `job-${uploads++}` } }),
+    "GET /user/v1/candidate_resume_ai/status/job-0/": (route) =>
+      reply(route, {
+        success: true,
+        data: {
+          status: "failed",
+          ai_resume_id: null,
+          error_message: "Invalid resume",
+          missing_fields: ["phone number", "email"],
+          suggested_roles: {},
+        },
+      }),
     "GET /user/v1/candidate_resume_ai/status/job-1/": (route) =>
       reply(route, {
         success: true,
@@ -219,6 +231,15 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "Your resume" })).toBeVisible()
+  // the server's reason and missing fields are shown as sent
+  await files.nth(0).setInputFiles(pdf("no-contact.pdf"))
+  await expect(page.getByText("Invalid resume")).toBeVisible()
+  await expect(
+    page.getByText(
+      "Your resume is missing your phone number and email. Add them and upload the file again."
+    )
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Upload again" }).click()
   await files.nth(0).setInputFiles(pdf("resume.pdf"))
   await expect(
     page.getByRole("listitem").filter({ hasText: "Reading your resume" })

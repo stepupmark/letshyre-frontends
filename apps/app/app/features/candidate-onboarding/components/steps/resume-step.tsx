@@ -21,6 +21,7 @@ import { useUploadResume } from "../../mutations/use-onboarding-submit"
 import { type Review } from "../../schemas/candidate-onboarding.schema"
 import { EMPTY_RESUME, type ResumeState } from "../../lib/resume-state"
 import { Found } from "./resume-found"
+import { ResumeProblem } from "./resume-problem"
 
 const RESUME: FileRules = {
   accept: [".pdf", ".doc", ".docx"],
@@ -138,33 +139,49 @@ function Reading({
   const [tooLong, setTooLong] = useState(false)
   // polling stops once the note says it's slow; Upload again starts over
   const status = useQuery({ ...resumeStatusQuery(jobId), enabled: !tooLong })
-  const state = status.data?.state
-  const done = state === "completed"
-  const review = useQuery({ ...reviewQuery(jobId), enabled: done })
-  if (!tooLong && !done && status.dataUpdatedAt - startedAt > MAX_WAIT)
+  const ready = status.data?.kind === "ready" ? status.data : null
+  const review = useQuery({ ...reviewQuery(jobId), enabled: Boolean(ready) })
+  const pending = (status.data?.kind ?? "pending") === "pending"
+  if (!tooLong && pending && status.dataUpdatedAt - startedAt > MAX_WAIT)
     setTooLong(true)
 
   const finish = useEffectEvent(onDone)
   useEffect(() => {
-    if (done && review.data && status.data)
+    if (ready && review.data)
       finish({
-        resumeId: status.data.resumeId,
-        roles: status.data.roles,
+        resumeId: ready.resumeId,
+        roles: ready.roles,
         review: review.data,
       })
-  }, [done, review.data, status.data])
+  }, [ready, review.data])
 
-  const failed =
-    state === "failed" || status.isError || review.isError || tooLong
-  if (failed)
+  if (status.data?.kind === "failed")
+    return (
+      <ResumeProblem
+        reason={status.data.reason}
+        message={status.data.message}
+        missing={status.data.missing}
+        onRetry={onRetry}
+      />
+    )
+
+  if (status.isError || review.isError)
+    return (
+      <ResumeProblem
+        reason="error"
+        message={null}
+        missing={[]}
+        onRetry={onRetry}
+      />
+    )
+
+  if (tooLong)
     return (
       <Alert variant="destructive">
         <CircleAlert />
-        <AlertTitle>
-          {tooLong ? t("resume.slowTitle") : t("resume.failedTitle")}
-        </AlertTitle>
+        <AlertTitle>{t("resume.slowTitle")}</AlertTitle>
         <AlertDescription className="flex flex-col items-start gap-3">
-          {tooLong ? t("resume.slowBody") : t("resume.failedBody")}
+          {t("resume.slowBody")}
           <Button variant="outline" size="sm" onClick={onRetry}>
             {t("resume.tryAnother")}
           </Button>
@@ -175,7 +192,7 @@ function Reading({
   return (
     <Stages
       fileName={fileName}
-      current={done ? 2 : 1}
+      current={ready ? 2 : 1}
       progress={1}
       onCancel={onRetry}
     />

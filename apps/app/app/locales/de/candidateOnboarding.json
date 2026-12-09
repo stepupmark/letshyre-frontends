@@ -85,7 +85,6 @@
     },
     "wait": "Das dauert meist weniger als eine Minute. Sie können auf dieser Seite bleiben.",
     "failedTitle": "Wir konnten diesen Lebenslauf nicht lesen",
-    "failedBody": "Gescannte Bilder und passwortgeschützte Dateien scheitern oft. Versuchen Sie ein PDF, das aus Word oder Google Docs exportiert wurde.",
     "slowTitle": "Das dauert länger als üblich",
     "slowBody": "Laden Sie erneut hoch oder kommen Sie in ein paar Minuten wieder; Ihre übrigen Antworten sind gespeichert.",
     "tryAnother": "Erneut hochladen",

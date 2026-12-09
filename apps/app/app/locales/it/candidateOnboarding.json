@@ -85,7 +85,6 @@
     },
     "wait": "Di solito ci vuole meno di un minuto. Puoi restare su questa pagina.",
     "failedTitle": "Non siamo riusciti a leggere questo curriculum",
-    "failedBody": "Immagini scansionate e file protetti da password spesso non funzionano. Prova un PDF esportato da Word o Google Docs.",
     "slowTitle": "Ci sta mettendo più del solito",
     "slowBody": "Riprova il caricamento o torna tra qualche minuto; le altre risposte sono salvate.",
     "tryAnother": "Carica di nuovo",
