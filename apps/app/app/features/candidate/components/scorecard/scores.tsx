@@ -1,8 +1,9 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { MessageSquareQuote } from "lucide-react"
 import * as m from "motion/react-m"
 
 import { Meter } from "@/components/meter"
+import { formatScore } from "@/lib/format"
 import { duration, ease } from "@/lib/motion"
 
 import { scoredSections } from "../../lib/scorecard"
@@ -76,6 +77,7 @@ export function Communication({ report }: { report: Scorecard }) {
 
 export function QuestionTypes({ report }: { report: Scorecard }) {
   const { t } = useTranslation("scorecard")
+  const locale = useLocale()
   const summary = report.category_scores?.section_summary
 
   return (
@@ -90,13 +92,15 @@ export function QuestionTypes({ report }: { report: Scorecard }) {
               {t(`types.${key}`)}
             </span>
             <span className="text-2xl font-semibold tracking-tight text-brand-text tabular-nums">
-              {score ?? (
+              {score === null ? (
                 <>
                   <span aria-hidden="true" className="text-muted-foreground">
                     —
                   </span>
                   <span className="sr-only">{t("summary.notScored")}</span>
                 </>
+              ) : (
+                formatScore(score, locale)
               )}
             </span>
             <span className="h-1 overflow-hidden rounded-full bg-muted print:border">

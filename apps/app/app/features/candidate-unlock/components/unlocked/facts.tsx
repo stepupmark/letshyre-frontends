@@ -1,6 +1,7 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 
 import { StatusBadge } from "@/components/status-badge"
+import { formatScorePercent } from "@/lib/format"
 import { bandOf, toneOf } from "@/lib/score-band"
 
 import { experienceOf, payOf } from "../../lib/unlocked"
@@ -45,11 +46,12 @@ export function Pay({ row }: { row: Unlocked }) {
 }
 
 export function Band({ row }: { row: Unlocked }) {
+  const locale = useLocale()
   const score = row.ai_overall_score
   if (score == null) return <Blank />
   return (
     <StatusBadge tone={toneOf[bandOf(score)]}>
-      <span className="tabular-nums">{`${Math.round(score)}%`}</span>
+      <span className="tabular-nums">{formatScorePercent(score, locale)}</span>
     </StatusBadge>
   )
 }

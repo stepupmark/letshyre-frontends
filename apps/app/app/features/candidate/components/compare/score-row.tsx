@@ -1,7 +1,8 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Trophy } from "lucide-react"
 import * as m from "motion/react-m"
 
+import { formatScore } from "@/lib/format"
 import { duration, ease } from "@/lib/motion"
 
 import { leaders } from "../../lib/compare"
@@ -92,14 +93,15 @@ function Bar({
   index: number
 }) {
   const { t } = useTranslation("scorecard")
-  const clamped = Math.round(Math.min(100, Math.max(0, value)))
+  const locale = useLocale()
+  const clamped = Math.min(100, Math.max(0, value))
   return (
     <div className="flex items-center gap-3">
       <span
         data-lead={lead}
-        className="w-7 text-end tabular-nums data-[lead=true]:font-semibold data-[lead=true]:text-brand-text"
+        className="w-10 shrink-0 text-end tabular-nums data-[lead=true]:font-semibold data-[lead=true]:text-brand-text"
       >
-        {clamped}
+        {formatScore(clamped, locale)}
       </span>
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted print:border">
         <span className="block h-full" style={{ width: `${clamped}%` }}>

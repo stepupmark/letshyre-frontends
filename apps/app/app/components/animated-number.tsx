@@ -15,6 +15,8 @@ export function AnimatedNumber({
   from?: number
 }) {
   const reduce = useReducedMotion()
+  // count in the target's own steps, so 24.5 rolls up in tenths
+  const step = 10 ** Math.min(2, String(value).split(".")[1]?.length ?? 0)
   const current = useMotionValue(from ?? value)
   const [shown, setShown] = useState(from ?? value)
 
@@ -23,7 +25,7 @@ export function AnimatedNumber({
       duration: reduce ? 0 : duration.slow,
       ease,
       onUpdate: (v) => {
-        setShown(Math.round(v))
+        setShown(Math.round(v * step) / step)
       },
       onComplete: () => {
         setShown(value)
@@ -32,11 +34,13 @@ export function AnimatedNumber({
     return () => {
       controls.stop()
     }
-  }, [current, value, reduce])
+  }, [current, value, reduce, step])
 
   return (
     <span className="tabular-nums">
-      {new Intl.NumberFormat(locale).format(shown)}
+      {new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(
+        shown
+      )}
     </span>
   )
 }

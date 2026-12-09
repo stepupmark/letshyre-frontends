@@ -167,7 +167,7 @@ test("an employer compares three unlocked candidates and drops one", async ({
     table.getByRole("link", { name: "Rahul Verma", exact: true })
   ).toBeVisible()
   const overall = table.getByRole("row", { name: /^Overall score/ })
-  await expect(overall.getByRole("cell").first()).toContainText("78Highest")
+  await expect(overall.getByRole("cell").first()).toContainText("78.4Highest")
   await axe(page)
 
   await table
