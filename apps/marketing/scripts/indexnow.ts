@@ -32,6 +32,32 @@ if (!urls.length) {
 }
 
 const host = new URL(urls[0] ?? "").host
+
+// until DNS and the edge functions point at this build, engines would crawl another site
+async function servesThisBuild(): Promise<boolean> {
+  try {
+    const keyFile = await fetch(`https://${host}/${key}.txt`)
+    const home = await fetch(`https://${host}/en`, {
+      method: "HEAD",
+      redirect: "manual",
+    })
+    return (
+      (await keyFile.text()).trim() === key &&
+      home.status === 200 &&
+      !(home.headers.get("x-robots-tag") ?? "").includes("noindex")
+    )
+  } catch {
+    return false
+  }
+}
+const live = await servesThisBuild()
+if (!live) {
+  console.log(
+    `::warning::indexnow: https://${host} isn't serving this build as indexable yet; nothing sent. Re-run the deploy once it is.`
+  )
+  process.exit(0)
+}
+
 const response = await fetch("https://api.indexnow.org/indexnow", {
   method: "POST",
   headers: { "content-type": "application/json; charset=utf-8" },

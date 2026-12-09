@@ -14,7 +14,7 @@ little. DNS is at GoDaddy; nobody on the team runs infrastructure-as-code.
 ## Decision
 
 - **One CloudFront distribution and one private S3 bucket per app**: marketing on
-  `beta.letshyre.ai` (later `letshyre.ai`), the app on `app.letshyre.ai`, admin on
+  `beta.letshyre.ai` (later `www.letshyre.ai`, [0027](./0027-www-canonical-host.md)), the app on `app.letshyre.ai`, admin on
   `adm.letshyre.ai`. Buckets are reached only through Origin Access Control.
 - **The app moves to its own origin now.** Existing users sign in again once. Session tokens no
   longer share an origin with marketing's third-party scripts.

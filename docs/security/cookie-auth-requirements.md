@@ -13,7 +13,7 @@ if skipped.
   `user/v1/login_refresh/` rotates them, `user/v1/logout/` takes the refresh token.
 - The web apps send `Authorization: Bearer <access>`.
 - `https://app.letshyre.ai` (employers, candidates) and `https://adm.letshyre.ai` (admin) call
-  `https://api.letshyre.ai`. The public site (`beta.letshyre.ai`, later `letshyre.ai`) calls public
+  `https://api.letshyre.ai`. The public site (`beta.letshyre.ai`, later `www.letshyre.ai`) calls public
   endpoints only.
 
 ## Questions to answer first

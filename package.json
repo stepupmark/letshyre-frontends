@@ -19,6 +19,7 @@
     "format:check": "prettier --check .",
     "ui:drift": "node tooling/ui-drift.ts",
     "test:edge": "node --test \"infra/cloudfront/*.test.ts\"",
+    "cloudfront:hosts": "node infra/cloudfront/hosts.ts",
     "test:deploy": "node --test \"tooling/deploy/*.test.ts\"",
     "i18n:apply": "node tooling/i18n/apply.ts",
     "i18n:apply:app": "node tooling/i18n/apply.ts --app",

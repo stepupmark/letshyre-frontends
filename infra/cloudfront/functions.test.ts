@@ -5,6 +5,14 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { describe, it } from "node:test"
 
+import {
+  checkHosts,
+  headersWith,
+  type MarketingHosts,
+  readHosts,
+  routerWith,
+} from "./hosts.ts"
+
 interface Header {
   value: string
 }
@@ -22,13 +30,34 @@ type Handler = (event: {
   response?: Response
 }) => Request | Response
 
-const load = (file: string, host?: string): Handler => {
-  let source = readFileSync(new URL(file, import.meta.url), "utf8")
-  if (host)
-    source = source.replace(/^var HOST = ".*"$/m, `var HOST = "${host}"`)
+const sourceOf = (file: string) =>
+  readFileSync(new URL(file, import.meta.url), "utf8")
+
+const load = (
+  file: string,
+  edit: (source: string) => string = (source) => source
+): Handler => {
+  const source = edit(sourceOf(file))
   // eslint-disable-next-line @typescript-eslint/no-implied-eval -- runs the file the way CloudFront does
   const run = new Function(`${source}\nreturn handler`) as () => Handler
   return run()
+}
+
+const BETA: MarketingHosts = {
+  canonical: "beta.letshyre.ai",
+  alsoServe: [],
+  indexed: null,
+}
+// www is live on the distribution, beta still answers while links move over
+const MOVING: MarketingHosts = {
+  canonical: "www.letshyre.ai",
+  alsoServe: ["beta.letshyre.ai"],
+  indexed: null,
+}
+const LIVE: MarketingHosts = {
+  canonical: "www.letshyre.ai",
+  alsoServe: [],
+  indexed: "www.letshyre.ai",
 }
 
 const request = (
@@ -42,8 +71,37 @@ const location = (result: Request | Response) =>
     ? `${result.statusCode} ${result.headers.location?.value}`
     : `rewrite ${result.uri}`
 
+describe("marketing hosts", () => {
+  it("are written into the committed functions", () => {
+    const hosts = readHosts()
+    assert.deepEqual(checkHosts(hosts), [])
+    const router = sourceOf("./marketing-router.js")
+    const headers = sourceOf("./headers.js")
+    assert.equal(router, routerWith(router, hosts), "run pnpm cloudfront:hosts")
+    assert.equal(
+      headers,
+      headersWith(headers, hosts),
+      "run pnpm cloudfront:hosts"
+    )
+  })
+
+  it("refuse an indexed host that isn't the canonical one", () => {
+    assert.deepEqual(checkHosts(LIVE), [])
+    assert.deepEqual(checkHosts(MOVING), [])
+    assert.equal(checkHosts({ ...LIVE, indexed: "beta.letshyre.ai" }).length, 1)
+    assert.equal(
+      checkHosts({ ...MOVING, alsoServe: ["www.letshyre.ai"] }).length,
+      1
+    )
+    assert.equal(
+      checkHosts({ ...BETA, canonical: "https://beta.letshyre.ai/" }).length,
+      1
+    )
+  })
+})
+
 describe("marketing-router", () => {
-  const route = load("./marketing-router.js")
+  const route = load("./marketing-router.js", (s) => routerWith(s, BETA))
   const answer = (uri: string, host?: string) =>
     location(route({ request: request(uri, host) }))
 
@@ -60,6 +118,28 @@ describe("marketing-router", () => {
     assert.equal(
       answer("/en", "www.letshyre.ai"),
       "301 https://beta.letshyre.ai/en"
+    )
+  })
+
+  it("serves beta and www side by side while moving, and sends the rest to www", () => {
+    const moving = load("./marketing-router.js", (s) => routerWith(s, MOVING))
+    const at = (uri: string, host: string) =>
+      location(moving({ request: request(uri, host) }))
+    assert.equal(at("/en", "beta.letshyre.ai"), "rewrite /en/index.html")
+    assert.equal(at("/en", "www.letshyre.ai"), "rewrite /en/index.html")
+    assert.equal(at("/en", "letshyre.ai"), "301 https://www.letshyre.ai/en")
+  })
+
+  it("sends beta to www once www is live", () => {
+    const live = load("./marketing-router.js", (s) => routerWith(s, LIVE))
+    const result = live({
+      request: request("/en/pricing", "beta.letshyre.ai", {
+        utm_source: { value: "x" },
+      }),
+    })
+    assert.equal(
+      location(result),
+      "301 https://www.letshyre.ai/en/pricing?utm_source=x"
     )
   })
 
@@ -137,7 +217,9 @@ describe("marketing-router", () => {
 })
 
 describe("spa-router", () => {
-  const route = load("./spa-router.js", "adm.letshyre.ai")
+  const route = load("./spa-router.js", (s) =>
+    s.replace(/^var HOST = ".*"$/m, 'var HOST = "adm.letshyre.ai"')
+  )
   const answer = (uri: string, host = "adm.letshyre.ai") =>
     location(route({ request: request(uri, host) }))
 
@@ -165,11 +247,18 @@ describe("spa-router", () => {
 })
 
 describe("headers", () => {
-  const respond = load("./headers.js")
-  const run = (host: string, headers: Record<string, Header> = {}) =>
+  const respondWith = (hosts: MarketingHosts) =>
+    load("./headers.js", (s) => headersWith(s, hosts))
+  const respond = respondWith(LIVE)
+  const run = (
+    host: string,
+    headers: Record<string, Header> = {},
+    uri = "/en",
+    handler = respond
+  ) =>
     (
-      respond({
-        request: request("/en", host),
+      handler({
+        request: request(uri, host),
         response: { statusCode: 200, headers },
       }) as Response
     ).headers
@@ -200,20 +289,41 @@ describe("headers", () => {
     assert.equal(headers["content-security-policy-report-only"], undefined)
   })
 
-  it("keeps beta, the app and admin out of search, and the apex in", () => {
+  it("keeps every marketing host but the indexed one out of search", () => {
+    const noindex = (host: string, handler = respond) =>
+      run(host, {}, "/en", handler)["x-robots-tag"]?.value
+    assert.equal(noindex("www.letshyre.ai"), undefined)
+    assert.equal(noindex("beta.letshyre.ai"), "noindex, nofollow")
+    assert.equal(noindex("d123.cloudfront.net"), "noindex, nofollow")
+    assert.equal(noindex("app.letshyre.ai"), "noindex, nofollow")
+    assert.equal(noindex("adm.letshyre.ai"), "noindex, nofollow")
+    // on beta nothing is indexed, and while moving www isn't yet
     assert.equal(
-      run("beta.letshyre.ai")["x-robots-tag"]?.value,
+      noindex("beta.letshyre.ai", respondWith(BETA)),
       "noindex, nofollow"
     )
     assert.equal(
-      run("app.letshyre.ai")["x-robots-tag"]?.value,
+      noindex("www.letshyre.ai", respondWith(MOVING)),
       "noindex, nofollow"
     )
+  })
+
+  it("keeps data files, the search index and the feed out of search", () => {
+    for (const uri of [
+      "/en.data",
+      "/en/pricing.data",
+      "/en/blogs/search.json",
+      "/en/blogs/feed.xml",
+    ])
+      assert.equal(
+        run("www.letshyre.ai", {}, uri)["x-robots-tag"]?.value,
+        "noindex, nofollow",
+        uri
+      )
     assert.equal(
-      run("adm.letshyre.ai")["x-robots-tag"]?.value,
-      "noindex, nofollow"
+      run("www.letshyre.ai", {}, "/sitemap.xml")["x-robots-tag"],
+      undefined
     )
-    assert.equal(run("letshyre.ai")["x-robots-tag"], undefined)
   })
 
   it("lets only the app use the camera and microphone", () => {
@@ -222,7 +332,7 @@ describe("headers", () => {
       /camera=\(self\)/
     )
     assert.match(
-      run("letshyre.ai")["permissions-policy"]?.value ?? "",
+      run("www.letshyre.ai")["permissions-policy"]?.value ?? "",
       /camera=\(\)/
     )
   })

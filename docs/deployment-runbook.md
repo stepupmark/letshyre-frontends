@@ -36,7 +36,7 @@ records the decision.
 11. [Troubleshooting](#11-troubleshooting)
 12. [Monitoring](#12-monitoring)
 13. [Outside AWS and GitHub](#13-outside-aws-and-github)
-14. [Moving marketing to `letshyre.ai`](#14-moving-marketing-to-letshyreai)
+14. [Moving marketing to `www.letshyre.ai`](#14-moving-marketing-to-wwwletshyreai)
 15. [Reference](#15-reference)
 
 ---
@@ -114,7 +114,10 @@ The `deploy` job's steps:
    dependencies (`--filter letshyre`: just the AWS SDK).
 2. **Check the settings** (`preflight.ts`): `AWS_REGION`, `BUCKET`, `DISTRIBUTION_ID`, `SITE_HOST`
    must be set and look right; `CLOUDFRONT_DOMAIN` and `CSP_MODE` must look right when set. Fails
-   in seconds on a typo. Warns, without failing, if `SITE_HOST` doesn't resolve in DNS yet.
+   in seconds on a typo. For marketing it also checks that `VITE_SITE_URL` is on `SITE_HOST`, that
+   `infra/cloudfront/marketing-hosts.json` serves that host rather than redirecting it, and that the
+   file and `VITE_INDEXABLE` agree on whether it's indexed. Warns, without failing, if `SITE_HOST`
+   doesn't resolve in DNS yet.
 3. **Download** the `build-<app>` artifact into `apps/<app>/build`.
 4. **Sign in to AWS** with the repository secrets `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
 5. **Plan the deploy** (`deploy.ts --dry-run`): reads the bucket and its manifest, prints what
@@ -129,7 +132,8 @@ The `deploy` job's steps:
    `failure`.
 10. **Smoke test** (`smoke.ts`), described in 2.4.
 11. **Tell IndexNow**: marketing only, and only when `VITE_INDEXABLE` is `true` and `INDEXNOW_KEY` is
-    set (after the move to the apex).
+    set (after the move to `www.`). It sends nothing, with a warning, until the live host serves
+    this build's key file and an `/en` without `noindex`.
 
 Rules the workflow keeps:
 
@@ -297,7 +301,8 @@ shared between distributions, so each app has its own pair.
    ```
 
    App uses the same file with `"app.letshyre.ai"`. Marketing uses
-   `infra/cloudfront/marketing-router.js` instead, unchanged while it's on `beta.letshyre.ai`.
+   `infra/cloudfront/marketing-router.js` as committed: its hosts come from
+   `marketing-hosts.json` through `pnpm cloudfront:hosts` (deployment.md §10).
 
 3. **Save changes**, then on the **Test** tab try (event type Viewer request, stage Development):
 
@@ -313,8 +318,9 @@ shared between distributions, so each app has its own pair.
 **`admin-headers`** (viewer response)
 
 1. Name `admin-headers`, runtime **cloudfront-js-2.0**.
-2. Paste `infra/cloudfront/headers.js` **unchanged**. It picks the headers by host, and already
-   has entries for `app.letshyre.ai`, `adm.letshyre.ai`, `beta.letshyre.ai` and `letshyre.ai`.
+2. Paste `infra/cloudfront/headers.js` **unchanged**. It picks the headers by host: entries for
+   `app.letshyre.ai` and `adm.letshyre.ai`, and every other host is marketing, sent `noindex`
+   unless it's the `INDEXED` host from `marketing-hosts.json`.
 3. Save, then **Publish**.
 
 Before pasting, `pnpm test:edge` runs the repo's tests for these functions.
@@ -425,7 +431,7 @@ Distribution → **Behaviors → Create behavior**:
 1. Delete any existing record named `adm` (A, AAAA or CNAME).
 2. Add a **CNAME**: name `adm`, value the distribution's `dXXXX.cloudfront.net`, TTL 1 hour.
 
-App's record is `app`, marketing's is `beta`. The apex is a separate decision (section 14).
+App's record is `app`, marketing's is `beta`. `www` and the apex come with the move (section 14).
 
 ### 4.8 Check the distribution
 
@@ -541,11 +547,11 @@ own optional `CONTRACT_*` secrets; it isn't part of deploying.)
 JavaScript at build time, so they're public, not secret. Every app's build gets the same set and
 reads what it needs.
 
-| Variable                 | Value now (beta)           | After the move to the apex | Read by                                    |
+| Variable                 | Value now (beta)           | After the move to `www.`   | Read by                                    |
 | ------------------------ | -------------------------- | -------------------------- | ------------------------------------------ |
 | `VITE_ENV`               | `production`               | same                       | marketing, app                             |
 | `VITE_INDEXABLE`         | `false`                    | `true`                     | marketing                                  |
-| `VITE_SITE_URL`          | `https://beta.letshyre.ai` | `https://letshyre.ai`      | marketing, app                             |
+| `VITE_SITE_URL`          | `https://beta.letshyre.ai` | `https://www.letshyre.ai`  | marketing, app                             |
 | `VITE_APP_URL`           | `https://app.letshyre.ai`  | same                       | marketing, app                             |
 | `VITE_API_BASE_URL`      | the API's `https://` URL   | same                       | marketing, app, admin (must be `https://`) |
 | `VITE_COOKIE_DOMAIN`     | `.letshyre.ai`             | same                       | marketing, app                             |
@@ -747,7 +753,8 @@ Do it one app at a time. To undo, set it back to `report-only` and run again.
 1. Change the file in `infra/cloudfront/` and its test cases in `functions.test.ts`; run
    `pnpm test:edge`; merge it. (Changes there don't trigger a deploy.)
 2. In the console, paste the new code into **each** distribution's copy of that function (remember
-   the `HOST` line for the routers), test, **Publish**.
+   the `HOST` line for the app and admin routers; marketing's hosts are already written in by
+   `pnpm cloudfront:hosts`), test, **Publish**.
 3. Function changes reach the edge in a few minutes; no invalidation is needed for the code, but
    responses already cached keep their old headers until the next invalidation. Run a manual
    deploy, or create an invalidation for `/*` in the console, to flush them.
@@ -784,33 +791,33 @@ The deploy refuses any extension it has no content type for. Add the extension t
 
 ## 11. Troubleshooting
 
-| Where / message                                                                              | Cause                                                                                                         | Fix                                                                                                                                                                                                                                                                        |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deploy: `the bucket has N files but no _deploy/manifest.json: check BUCKET, or pass --adopt` | Files were uploaded by hand, or by an old pipeline. The deploy won't overwrite a bucket it doesn't recognise. | If `BUCKET` is right: empty the bucket (S3 → bucket → **Empty**) and re-run the deploy job. Once a deploy has written the manifest, every later deploy proceeds. (Or run `deploy.ts --app <app> --adopt` locally with admin AWS credentials and the production variables.) |
-| Deploy: `this bucket holds the X site, not Y: check BUCKET`                                  | That environment's `BUCKET` points at another app's bucket.                                                   | Fix `BUCKET` in `<app>-production`.                                                                                                                                                                                                                                        |
-| Check the settings: `✖ BUCKET is not set` (or another name)                                  | The variable is missing from `<app>-production`, or spelled differently.                                      | Add it to the environment (6.3).                                                                                                                                                                                                                                           |
-| Check the settings: `… doesn't look like …`                                                  | A typo: `https://` in `CLOUDFRONT_DOMAIN`, a distribution ARN instead of the ID, etc.                         | Use the formats in 6.3.                                                                                                                                                                                                                                                    |
-| Warning: `<host> doesn't resolve yet`, then smoke: `doesn't resolve: add its DNS record`     | No CNAME at GoDaddy yet, or it hasn't propagated.                                                             | Add the record (4.7), wait, re-run the deploy job. The files are already uploaded.                                                                                                                                                                                         |
-| Build: `ZodError … VITE_META_PIXEL_ID is required in production` (or another `VITE_*`)       | A repository variable is missing. Environment variables aren't visible to the build job.                      | Add it under **Repository variables** (6.2), re-run.                                                                                                                                                                                                                       |
-| Build: `VITE_API_BASE_URL must use https in production builds`                               | The variable is `http://`.                                                                                    | Use the `https://` URL.                                                                                                                                                                                                                                                    |
-| Deploy: `AccessDenied` from S3 or CloudFront                                                 | `gha-deploy`'s policy doesn't list this bucket or distribution, or the IDs are wrong.                         | Update the policy (5.2).                                                                                                                                                                                                                                                   |
-| Deploy: `InvalidClientTokenId` / `SignatureDoesNotMatch`                                     | Wrong or deleted access key in the secrets.                                                                   | Re-enter the secrets, or rotate (10.5).                                                                                                                                                                                                                                    |
-| Deploy job: `Branch "x" is not allowed to deploy to <app>-production`                        | A manual run from a branch other than `main`.                                                                 | Run it on `main`.                                                                                                                                                                                                                                                          |
-| Deploy: `<file>: no content type for this extension`                                         | The build has a file type the table doesn't know.                                                             | 10.6.                                                                                                                                                                                                                                                                      |
-| Deploy: `<file>: no policy for … in csp.map`                                                 | The build's `csp.map` is missing a page's policy.                                                             | A build bug: rebuild locally and check the app's postbuild output.                                                                                                                                                                                                         |
-| Deploy: artifact `build-<app>` not found                                                     | That app's build failed in this run.                                                                          | Fix the build failure above it in the same run.                                                                                                                                                                                                                            |
-| `plan` prints `nothing to deploy`                                                            | No app changed since its last successful deploy (or the nightly found no live marketing).                     | Expected. Use **Run workflow** to force one.                                                                                                                                                                                                                               |
-| An app changed but wasn't built                                                              | It isn't in `ENABLED` (6.5).                                                                                  | Add it.                                                                                                                                                                                                                                                                    |
-| Smoke: wrong `location` on the host redirect, or everything 301s in a loop                   | The router's `HOST` doesn't match `SITE_HOST`, or the alternate domain is missing.                            | Fix `HOST` in that distribution's router and republish; check the alternate domain (4.3).                                                                                                                                                                                  |
-| Smoke: missing `content-security-policy…`, `x-robots-tag`, HSTS; or `x-amz-meta-csp leaked`  | The headers function isn't attached as **viewer response** on that behavior, or isn't published.              | Attach `<app>-headers` to **both** behaviors (4.3, 4.5) and publish it.                                                                                                                                                                                                    |
-| Smoke: missing asset returns HTML / 200                                                      | SPA error pages were added on app or admin, or the router lacks the `/assets/` rule.                          | Remove custom error responses on app/admin (4.6).                                                                                                                                                                                                                          |
-| Missing files answer **403** instead of 404                                                  | The bucket policy lacks `s3:ListBucket`.                                                                      | 4.4.                                                                                                                                                                                                                                                                       |
-| Every URL answers **403 AccessDenied** XML                                                   | No OAC on the origin, or the bucket policy names the wrong distribution.                                      | Check the origin's OAC and the policy's `AWS:SourceArn`.                                                                                                                                                                                                                   |
-| Browser certificate error on the domain                                                      | The alternate domain isn't on the distribution, or the wrong certificate is chosen.                           | 4.3.                                                                                                                                                                                                                                                                       |
-| Old content still shows after a deploy                                                       | The deploy saw nothing changed (no invalidation), or the browser cached it.                                   | Check the deploy summary; hard-refresh. HTML is `max-age=0`, so a normal reload revalidates.                                                                                                                                                                               |
-| Deploy times out waiting for the invalidation                                                | CloudFront took longer than 15 minutes.                                                                       | Re-run the deploy job; nothing new uploads, and it finishes.                                                                                                                                                                                                               |
-| `build` and `deploy` show as skipped on a push                                               | `verify` (CI) failed, or `plan` found nothing.                                                                | Read the `verify` jobs; fix and push.                                                                                                                                                                                                                                      |
-| Sign-in fails with a CORS error in the console                                               | The API doesn't allow the new origin.                                                                         | Section 13.                                                                                                                                                                                                                                                                |
+| Where / message                                                                              | Cause                                                                                                                                      | Fix                                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deploy: `the bucket has N files but no _deploy/manifest.json: check BUCKET, or pass --adopt` | Files were uploaded by hand, or by an old pipeline. The deploy won't overwrite a bucket it doesn't recognise.                              | If `BUCKET` is right: empty the bucket (S3 → bucket → **Empty**) and re-run the deploy job. Once a deploy has written the manifest, every later deploy proceeds. (Or run `deploy.ts --app <app> --adopt` locally with admin AWS credentials and the production variables.) |
+| Deploy: `this bucket holds the X site, not Y: check BUCKET`                                  | That environment's `BUCKET` points at another app's bucket.                                                                                | Fix `BUCKET` in `<app>-production`.                                                                                                                                                                                                                                        |
+| Check the settings: `✖ BUCKET is not set` (or another name)                                  | The variable is missing from `<app>-production`, or spelled differently.                                                                   | Add it to the environment (6.3).                                                                                                                                                                                                                                           |
+| Check the settings: `… doesn't look like …`                                                  | A typo: `https://` in `CLOUDFRONT_DOMAIN`, a distribution ARN instead of the ID, etc.                                                      | Use the formats in 6.3.                                                                                                                                                                                                                                                    |
+| Warning: `<host> doesn't resolve yet`, then smoke: `doesn't resolve: add its DNS record`     | No CNAME at GoDaddy yet, or it hasn't propagated.                                                                                          | Add the record (4.7), wait, re-run the deploy job. The files are already uploaded.                                                                                                                                                                                         |
+| Build: `ZodError … VITE_META_PIXEL_ID is required in production` (or another `VITE_*`)       | A repository variable is missing. Environment variables aren't visible to the build job.                                                   | Add it under **Repository variables** (6.2), re-run.                                                                                                                                                                                                                       |
+| Build: `VITE_API_BASE_URL must use https in production builds`                               | The variable is `http://`.                                                                                                                 | Use the `https://` URL.                                                                                                                                                                                                                                                    |
+| Deploy: `AccessDenied` from S3 or CloudFront                                                 | `gha-deploy`'s policy doesn't list this bucket or distribution, or the IDs are wrong.                                                      | Update the policy (5.2).                                                                                                                                                                                                                                                   |
+| Deploy: `InvalidClientTokenId` / `SignatureDoesNotMatch`                                     | Wrong or deleted access key in the secrets.                                                                                                | Re-enter the secrets, or rotate (10.5).                                                                                                                                                                                                                                    |
+| Deploy job: `Branch "x" is not allowed to deploy to <app>-production`                        | A manual run from a branch other than `main`.                                                                                              | Run it on `main`.                                                                                                                                                                                                                                                          |
+| Deploy: `<file>: no content type for this extension`                                         | The build has a file type the table doesn't know.                                                                                          | 10.6.                                                                                                                                                                                                                                                                      |
+| Deploy: `<file>: no policy for … in csp.map`                                                 | The build's `csp.map` is missing a page's policy.                                                                                          | A build bug: rebuild locally and check the app's postbuild output.                                                                                                                                                                                                         |
+| Deploy: artifact `build-<app>` not found                                                     | That app's build failed in this run.                                                                                                       | Fix the build failure above it in the same run.                                                                                                                                                                                                                            |
+| `plan` prints `nothing to deploy`                                                            | No app changed since its last successful deploy (or the nightly found no live marketing).                                                  | Expected. Use **Run workflow** to force one.                                                                                                                                                                                                                               |
+| An app changed but wasn't built                                                              | It isn't in `ENABLED` (6.5).                                                                                                               | Add it.                                                                                                                                                                                                                                                                    |
+| Smoke: wrong `location` on the host redirect, or everything 301s in a loop                   | The router's `HOST` (marketing: the published `marketing-hosts.json` stage) doesn't match `SITE_HOST`, or the alternate domain is missing. | Fix `HOST` in that distribution's router and republish; check the alternate domain (4.3).                                                                                                                                                                                  |
+| Smoke: missing `content-security-policy…`, `x-robots-tag`, HSTS; or `x-amz-meta-csp leaked`  | The headers function isn't attached as **viewer response** on that behavior, or isn't published.                                           | Attach `<app>-headers` to **both** behaviors (4.3, 4.5) and publish it.                                                                                                                                                                                                    |
+| Smoke: missing asset returns HTML / 200                                                      | SPA error pages were added on app or admin, or the router lacks the `/assets/` rule.                                                       | Remove custom error responses on app/admin (4.6).                                                                                                                                                                                                                          |
+| Missing files answer **403** instead of 404                                                  | The bucket policy lacks `s3:ListBucket`.                                                                                                   | 4.4.                                                                                                                                                                                                                                                                       |
+| Every URL answers **403 AccessDenied** XML                                                   | No OAC on the origin, or the bucket policy names the wrong distribution.                                                                   | Check the origin's OAC and the policy's `AWS:SourceArn`.                                                                                                                                                                                                                   |
+| Browser certificate error on the domain                                                      | The alternate domain isn't on the distribution, or the wrong certificate is chosen.                                                        | 4.3.                                                                                                                                                                                                                                                                       |
+| Old content still shows after a deploy                                                       | The deploy saw nothing changed (no invalidation), or the browser cached it.                                                                | Check the deploy summary; hard-refresh. HTML is `max-age=0`, so a normal reload revalidates.                                                                                                                                                                               |
+| Deploy times out waiting for the invalidation                                                | CloudFront took longer than 15 minutes.                                                                                                    | Re-run the deploy job; nothing new uploads, and it finishes.                                                                                                                                                                                                               |
+| `build` and `deploy` show as skipped on a push                                               | `verify` (CI) failed, or `plan` found nothing.                                                                                             | Read the `verify` jobs; fix and push.                                                                                                                                                                                                                                      |
+| Sign-in fails with a CORS error in the console                                               | The API doesn't allow the new origin.                                                                                                      | Section 13.                                                                                                                                                                                                                                                                |
 
 ---
 
@@ -834,12 +841,12 @@ The deploy refuses any extension it has no content type for. Add the extension t
 Before real users sign in on the new hosts:
 
 - **API CORS** allows exactly `https://app.letshyre.ai`, `https://adm.letshyre.ai` and
-  `https://beta.letshyre.ai` (contact form, newsletter); later `https://letshyre.ai`. No wildcard.
+  `https://beta.letshyre.ai` (contact form, newsletter); later `https://www.letshyre.ai`. No wildcard.
 - **API email templates** (password reset, invitations, shared scorecards) link to
   `https://app.letshyre.ai`.
 - **Razorpay** dashboard: add `app.letshyre.ai` to the allowed website domains. Live mode refuses
   checkout on unlisted domains.
-- **Meta Pixel**: allow `beta.letshyre.ai` and `letshyre.ai` in the pixel's traffic permissions.
+- **Meta Pixel**: allow `beta.letshyre.ai` and `www.letshyre.ai` in the pixel's traffic permissions.
 - **OAuth / social sign-in** redirect URIs move to `app.letshyre.ai`.
 - **Existing users** (fewer than 10): tell them the new address and that they'll sign in once more.
   Old bookmarks, reset emails and scorecard links stop working.
@@ -850,23 +857,23 @@ Before real users sign in on the new hosts:
 
 ---
 
-## 14. Moving marketing to `letshyre.ai`
+## 14. Moving marketing to `www.letshyre.ai`
 
-Full runbook: [deployment.md §10](deployment.md#10-runbook-betaletshyreai--letshyreai). In short:
+Full runbook: [deployment.md §10](deployment.md#10-runbook-betaletshyreai--wwwletshyreai). DNS stays
+at GoDaddy, so `www.letshyre.ai` is canonical and GoDaddy forwards the bare domain to it. In short:
 
-1. **Decide the apex DNS first.** GoDaddy can't put a CNAME or ALIAS on the bare `letshyre.ai`.
-   Either move the zone to a provider that can (Route 53, Cloudflare, Hostinger), or point `www`
-   at CloudFront and have GoDaddy forward the apex to `www`. Section 10 of deployment.md was
-   written for an ALIAS.
-2. List every record in the zone and confirm each `*.letshyre.ai` host serves HTTPS, because HSTS
-   `includeSubDomains` on the apex covers all of them.
-3. Change the repository variables: `VITE_SITE_URL=https://letshyre.ai`, `VITE_INDEXABLE=true`,
-   `INDEXNOW_KEY`; and `SITE_HOST=letshyre.ai` in `marketing-production`. Deploy marketing and app.
-4. Add `letshyre.ai` and `www.letshyre.ai` as alternate domains on the marketing distribution.
-5. Publish a transition router that serves both hosts, switch DNS, wait a day, then publish the
-   final `marketing-router` with `HOST = "letshyre.ai"` so `beta.` and `www.` 301 to the apex.
-6. Verify: smoke test, Search Console and Bing, submit the sitemap, IndexNow (the deploy does it
-   from now on). Keep `beta.` redirecting for at least a year. Consider HSTS `preload` a month later.
+1. List every record in the zone and confirm each `*.letshyre.ai` host serves HTTPS (HSTS
+   `includeSubDomains`). Lower the `www` TTL two days ahead.
+2. Add `www.letshyre.ai` as an alternate domain on the marketing distribution.
+3. Set `infra/cloudfront/marketing-hosts.json` to the "moving" stage, `pnpm cloudfront:hosts`,
+   merge, publish `marketing-router` and the three headers functions.
+4. GoDaddy: `www` CNAME to the distribution; forward `letshyre.ai` to `https://www.letshyre.ai`,
+   permanent (301), no masking.
+5. Variables: `VITE_SITE_URL=https://www.letshyre.ai`, `VITE_INDEXABLE=true`, `INDEXNOW_KEY`, and
+   `SITE_HOST=www.letshyre.ai` in `marketing-production`. Set the file to "live", merge, publish the
+   functions, **then** deploy marketing and app.
+6. Verify: smoke test, `beta.` 301s to `www.`, Search Console and Bing, submit the sitemap, Rich
+   Results Test. IndexNow runs from the deploy. Keep `beta.` redirecting for at least a year.
 
 ---
 
@@ -899,16 +906,16 @@ Full runbook: [deployment.md §10](deployment.md#10-runbook-betaletshyreai--lets
 
 ### 15.2 Headers each site sends
 
-| Header                       | marketing (beta)                           | app                                                | admin               |
-| ---------------------------- | ------------------------------------------ | -------------------------------------------------- | ------------------- |
-| CSP (per page, from S3)      | `…-Report-Only` until enforced             | same                                               | same                |
-| `Strict-Transport-Security`  | `max-age=63072000; includeSubDomains`      | same                                               | same                |
-| `X-Content-Type-Options`     | `nosniff`                                  | `nosniff`                                          | `nosniff`           |
-| `X-Frame-Options`            | `DENY`                                     | `DENY`                                             | `DENY`              |
-| `Referrer-Policy`            | `strict-origin-when-cross-origin`          | `strict-origin-when-cross-origin`                  | `no-referrer`       |
-| `Cross-Origin-Opener-Policy` | `same-origin`                              | `same-origin-allow-popups` (Razorpay popups)       | `same-origin`       |
-| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=()` | `camera=(self), microphone=(self), geolocation=()` | all `()`            |
-| `X-Robots-Tag`               | `noindex, nofollow` (until the apex)       | `noindex, nofollow`                                | `noindex, nofollow` |
+| Header                       | marketing (beta)                                                                                  | app                                                | admin               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------- |
+| CSP (per page, from S3)      | `…-Report-Only` until enforced                                                                    | same                                               | same                |
+| `Strict-Transport-Security`  | `max-age=63072000; includeSubDomains`                                                             | same                                               | same                |
+| `X-Content-Type-Options`     | `nosniff`                                                                                         | `nosniff`                                          | `nosniff`           |
+| `X-Frame-Options`            | `DENY`                                                                                            | `DENY`                                             | `DENY`              |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                                                 | `strict-origin-when-cross-origin`                  | `no-referrer`       |
+| `Cross-Origin-Opener-Policy` | `same-origin`                                                                                     | `same-origin-allow-popups` (Razorpay popups)       | `same-origin`       |
+| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=()`                                                        | `camera=(self), microphone=(self), geolocation=()` | all `()`            |
+| `X-Robots-Tag`               | `noindex, nofollow` on every host but `www.` once live, and on `.data`, `search.json`, `feed.xml` | `noindex, nofollow`                                | `noindex, nofollow` |
 
 Marketing's 404 page is the exception: CloudFront runs no viewer-response function on errors, so it
 gets the managed SecurityHeadersPolicy's headers (`SAMEORIGIN`, one-year HSTS) and no CSP.

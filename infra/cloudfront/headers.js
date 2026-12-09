@@ -10,7 +10,15 @@ var COMMON = {
   "x-frame-options": "DENY",
 }
 
-// by Host; anything else is the marketing site
+// the one marketing host search engines may index; empty while marketing is on beta.
+// Set from marketing-hosts.json by `pnpm cloudfront:hosts`; edit that file, not this line.
+var INDEXED = ""
+
+var NOINDEX = { "x-robots-tag": "noindex, nofollow" }
+
+// React Router's .data files, the blog search index and the feed aren't pages to list
+var NOT_A_PAGE = /(\.data|\/search\.json|\/feed\.xml)$/
+
 var BY_HOST = {
   "app.letshyre.ai": {
     "referrer-policy": "strict-origin-when-cross-origin",
@@ -26,17 +34,13 @@ var BY_HOST = {
     "permissions-policy": "camera=(), microphone=(), geolocation=()",
     "x-robots-tag": "noindex, nofollow",
   },
-  "beta.letshyre.ai": {
-    "referrer-policy": "strict-origin-when-cross-origin",
-    "cross-origin-opener-policy": "same-origin",
-    "permissions-policy": "camera=(), microphone=(), geolocation=()",
-    "x-robots-tag": "noindex, nofollow",
-  },
-  "letshyre.ai": {
-    "referrer-policy": "strict-origin-when-cross-origin",
-    "cross-origin-opener-policy": "same-origin",
-    "permissions-policy": "camera=(), microphone=(), geolocation=()",
-  },
+}
+
+// any other host is a marketing host
+var MARKETING = {
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "cross-origin-opener-policy": "same-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
 }
 
 function set(headers, values) {
@@ -63,6 +67,11 @@ function handler(event) {
   }
 
   set(headers, COMMON)
-  set(headers, BY_HOST[host] || BY_HOST["letshyre.ai"])
+  set(headers, BY_HOST[host] || MARKETING)
+  if (
+    (!BY_HOST[host] && host !== INDEXED) ||
+    NOT_A_PAGE.test(event.request.uri)
+  )
+    set(headers, NOINDEX)
   return response
 }

@@ -5,11 +5,11 @@ deploy this way; [deployment-runbook.md](deployment-runbook.md) is the step-by-s
 setting up, running and fixing deploys. The four open decisions were settled on 2026-11-18
 (section 11).
 
-| App       | Domain now         | Domain later  | Build                                  | Bucket (proposed)             |
-| --------- | ------------------ | ------------- | -------------------------------------- | ----------------------------- |
-| marketing | `beta.letshyre.ai` | `letshyre.ai` | 250 prerendered HTML pages, 19 locales | `letshyre-prod-web-marketing` |
-| app       | `app.letshyre.ai`  | same          | SPA, one `index.html`                  | `letshyre-prod-web-app`       |
-| admin     | `adm.letshyre.ai`  | same          | SPA, one `index.html`                  | `letshyre-prod-web-admin`     |
+| App       | Domain now         | Domain later      | Build                                  | Bucket (proposed)             |
+| --------- | ------------------ | ----------------- | -------------------------------------- | ----------------------------- |
+| marketing | `beta.letshyre.ai` | `www.letshyre.ai` | 250 prerendered HTML pages, 19 locales | `letshyre-prod-web-marketing` |
+| app       | `app.letshyre.ai`  | same              | SPA, one `index.html`                  | `letshyre-prod-web-app`       |
+| admin     | `adm.letshyre.ai`  | same              | SPA, one `index.html`                  | `letshyre-prod-web-admin`     |
 
 `main` deploys production. Staging is out of scope for now, but every setting below is per GitHub
 environment, so adding staging later means adding environments, not changing the design.
@@ -61,11 +61,11 @@ a second pass over marketing, are in section 4.6; 17, 19 and 21 also block it.
 | 4   | **The host contract is written for nginx** (`csp.map`, `redirects.map`). CloudFront reads neither.                                                                                                                                                                                                                                                                                                  | Keep `csp.map`: the deploy script parses it with the existing `parseNginxMap` and writes each HTML file's policy into S3 object metadata (section 4.3). The redirect maps go away (problem 9).                                                                                                                                                                                           |
 | 5   | **The common SPA recipe is wrong for these apps.** Most guides map CloudFront 403/404 errors to `/index.html` with 200. A missing `/assets/chunk-abc.js` then returns HTML with 200: "Failed to fetch dynamically imported module", a MIME error, and the wrong answer cached at the edge.                                                                                                          | A viewer-request function rewrites only route paths to `/index.html`; files under `/assets/` pass through and 404 honestly. No custom error responses on app and admin.                                                                                                                                                                                                                  |
 | 6   | **No handling for stale chunks after a deploy.** Nothing listens for `vite:preloadError`. A tab opened before a deploy that lazy-loads a route after it gets a dead import.                                                                                                                                                                                                                         | Two parts: deploys never delete old `/assets/*` immediately (they're pruned after 30 days), and each app reloads once on `vite:preloadError` (guarded by a `sessionStorage` flag so it can't loop).                                                                                                                                                                                      |
-| 7   | **URLs are baked into builds.** `VITE_SITE_URL` sits in every canonical, hreflang, sitemap entry, OG tag and `llms.txt`; the app links to marketing through it too.                                                                                                                                                                                                                                 | The beta → `letshyre.ai` move is a **rebuild of marketing and app**, not a DNS change. Section 10 is the runbook.                                                                                                                                                                                                                                                                        |
+| 7   | **URLs are baked into builds.** `VITE_SITE_URL` sits in every canonical, hreflang, sitemap entry, OG tag and `llms.txt`; the app links to marketing through it too.                                                                                                                                                                                                                                 | The beta → `www.letshyre.ai` move is a **rebuild of marketing and app**, not a DNS change. Section 10 is the runbook.                                                                                                                                                                                                                                                                    |
 | 8   | **Buckets are named after domains** (`letshyre.ai`, `app.letshyre.ai`, `adm.letshyre.ai`). That's the old S3-website pattern. Behind CloudFront with OAC the name doesn't matter, dots break virtual-hosted HTTPS to S3, and the `letshyre.ai` bucket would first serve `beta.`.                                                                                                                    | They're empty, so replace them with the neutral names in the table above. Keep S3 website hosting off and Block Public Access on.                                                                                                                                                                                                                                                        |
 | 9   | **Redirects you don't want.** Marketing: `MOVED_PATHS` (`/policy`, `/how-it-works-interview`, `/home-v2`, `/home-v3`), `REPLACED_BY` (`/en/interview-guide` → `/en/candidate-guide`), `/:lang/blogs/topics` → `/:lang/blogs`, the 302s for empty blog topics, and the 302 from a page missing in a locale to `/en/...`. App: `routes/moved.tsx` with 20 legacy dashboard URLs.                      | Delete them all (decision A). Postbuild stops writing `redirects.map` and `redirects-temporary.map`; those URLs 404. Update `serve.ts`, url-contract §1 and §6, and the e2e specs that assert those redirects. Language links and hreflang only point at locales a page ships in, so a 404 there only meets hand-typed URLs. Removing these also means marketing needs no KeyValueStore. |
 | 10  | **The scheduled build calls `MARKETING_DEPLOY_HOOK`**, a Vercel/Netlify-style webhook that doesn't exist on AWS. Future-dated posts would never go live.                                                                                                                                                                                                                                            | The deploy workflow gets a `schedule` trigger that rebuilds and deploys marketing only. Delete `scheduled-build.yml`.                                                                                                                                                                                                                                                                    |
-| 11  | **The default `*.cloudfront.net` domain serves a full copy of each site**, which is duplicate content for marketing.                                                                                                                                                                                                                                                                                | Every viewer-request function 301s any host that isn't the canonical one. This also covers `www.` and, later, `beta.` → apex.                                                                                                                                                                                                                                                            |
+| 11  | **The default `*.cloudfront.net` domain serves a full copy of each site**, which is duplicate content for marketing.                                                                                                                                                                                                                                                                                | Every viewer-request function 301s any host that isn't the canonical one. This also covers, later, `beta.` → `www.`                                                                                                                                                                                                                                                                      |
 | 12  | **`index.html` duplicates**: `/en/pricing/index.html` and `/index.html` are reachable as their own URLs.                                                                                                                                                                                                                                                                                            | The marketing function 301s `…/index.html` to the bare path. The root `index.html` is excluded from the upload.                                                                                                                                                                                                                                                                          |
 | 13  | **`.data`, `.webmanifest` and `.avif` get the wrong `Content-Type`** from `aws s3 sync` (`binary/octet-stream`).                                                                                                                                                                                                                                                                                    | The deploy script sets `Content-Type` from an explicit table copied from `serve.ts` (`.data` → `text/x-script`, and so on).                                                                                                                                                                                                                                                              |
 | 14  | **HSTS `includeSubDomains` on `letshyre.ai` covers every subdomain**, including ones outside this repo: API, Hostinger webmail or email link-tracking hosts, the old site.                                                                                                                                                                                                                          | Before sending it from the apex, list every record in the Hostinger zone and confirm each `*.letshyre.ai` host serves HTTPS. Add `preload` only after a month without problems.                                                                                                                                                                                                          |
@@ -82,7 +82,7 @@ The only redirects left are URL normalisation: HTTP → HTTPS, wrong host → ca
 ```
                       GoDaddy DNS (letshyre.ai zone)
             beta.letshyre.ai      app.letshyre.ai      adm.letshyre.ai     CNAME → dXXXX.cloudfront.net
-                  │                     │                     │            (apex later: ALIAS)
+                  │                     │                     │            (www later; apex forwards)
                   ▼                     ▼                     ▼
           ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
           │ CloudFront   │      │ CloudFront   │      │ CloudFront   │  ACM cert (us-east-1):
@@ -108,8 +108,8 @@ Functions, which run at every edge location in under a millisecond, cost a fract
 need no `us-east-1` Lambda deploys.
 
 **Why no KeyValueStore**: once the redirects in problem 9 are gone, the edge needs no per-build
-data. The canonical host is a constant in the function code and changes once, at the move to the
-apex.
+data. The marketing hosts are constants in the function code, written from
+`infra/cloudfront/marketing-hosts.json` (section 10).
 
 **Pricing plan.** The design uses only managed cache policies plus functions, so it works on
 pay-as-you-go and on the flat-rate plans. Recommended:
@@ -185,15 +185,15 @@ The bucket policy grants the distribution `s3:GetObject` **and** `s3:ListBucket`
 
 Source: `infra/cloudfront/marketing-router.js`, runtime `cloudfront-js-2.0`. The rules in order:
 
-| Step | Request                                                                   | Answer                                                       |
-| ---- | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 1    | `Host` isn't `HOST` (a constant: `beta.letshyre.ai`, later `letshyre.ai`) | 301 `https://<HOST><path><query>`                            |
-| 2    | `/` or `/index.html`                                                      | 301 `/en`                                                    |
-| 3    | ends in `/index.html`                                                     | 301 to the path without it                                   |
-| 4    | ends in `/` (length > 1)                                                  | 301 to the path without it                                   |
-| 5    | last segment has a known file extension                                   | pass through (assets, `.data`, `feed.xml`, `sitemap.xml`, …) |
-| 6    | `/:lang` or `/:lang/rest` with `lang` one of the 19 locales               | rewrite the URI to `<path>/index.html` and fetch from S3     |
-| 7    | anything else                                                             | pass through; S3 404 → the prerendered 404 page              |
+| Step | Request                                                                         | Answer                                                       |
+| ---- | ------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 1    | `Host` is neither `CANONICAL` nor in `ALSO_SERVE` (from `marketing-hosts.json`) | 301 `https://<CANONICAL><path><query>`                       |
+| 2    | `/` or `/index.html`                                                            | 301 `/en`                                                    |
+| 3    | ends in `/index.html`                                                           | 301 to the path without it                                   |
+| 4    | ends in `/` (length > 1)                                                        | 301 to the path without it                                   |
+| 5    | last segment has a known file extension                                         | pass through (assets, `.data`, `feed.xml`, `sitemap.xml`, …) |
+| 6    | `/:lang` or `/:lang/rest` with `lang` one of the 19 locales                     | rewrite the URI to `<path>/index.html` and fetch from S3     |
+| 7    | anything else                                                                   | pass through; S3 404 → the prerendered 404 page              |
 
 A page that doesn't exist (including one not shipped in that locale) falls out of step 6 as an S3
 404 and gets the 404 page. Every redirect keeps the query string (`?topic=sales`, `?saved=1`, UTM
@@ -238,15 +238,15 @@ are missing files, which carry no metadata.
 Moving from report-only to enforced is a GitHub variable (`CSP_MODE=enforce`) and a redeploy. The
 meta-tag route ADR 0012 first described (`CSP_ENFORCE=true`) has been removed.
 
-| Header                       | marketing                                                          | app                                                                          | admin               |
-| ---------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------- |
-| `Strict-Transport-Security`  | `max-age=63072000; includeSubDomains` (after the problem 14 audit) | same                                                                         | same                |
-| `X-Content-Type-Options`     | `nosniff`                                                          | `nosniff`                                                                    | `nosniff`           |
-| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                  | same                                                                         | `no-referrer`       |
-| `X-Frame-Options`            | `DENY`                                                             | `DENY`                                                                       | `DENY`              |
-| `Cross-Origin-Opener-Policy` | `same-origin`                                                      | `same-origin-allow-popups` (Razorpay may open a popup for UPI or netbanking) | `same-origin`       |
-| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=()`                         | `camera=(self), microphone=(self), geolocation=()` (interviews need both)    | all `()`            |
-| `X-Robots-Tag`               | `noindex, nofollow` while `HOST` is `beta.`                        | `noindex, nofollow`                                                          | `noindex, nofollow` |
+| Header                       | marketing                                                                                     | app                                                                          | admin               |
+| ---------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------- |
+| `Strict-Transport-Security`  | `max-age=63072000; includeSubDomains` (after the problem 14 audit)                            | same                                                                         | same                |
+| `X-Content-Type-Options`     | `nosniff`                                                                                     | `nosniff`                                                                    | `nosniff`           |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`                                                             | same                                                                         | `no-referrer`       |
+| `X-Frame-Options`            | `DENY`                                                                                        | `DENY`                                                                       | `DENY`              |
+| `Cross-Origin-Opener-Policy` | `same-origin`                                                                                 | `same-origin-allow-popups` (Razorpay may open a popup for UPI or netbanking) | `same-origin`       |
+| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=()`                                                    | `camera=(self), microphone=(self), geolocation=()` (interviews need both)    | all `()`            |
+| `X-Robots-Tag`               | `noindex, nofollow` on every host but `INDEXED`, and on `.data`, `search.json` and `feed.xml` | `noindex, nofollow`                                                          | `noindex, nofollow` |
 
 Test the app's `Permissions-Policy` and `Cross-Origin-Opener-Policy` against a Razorpay test-mode
 payment and an interview recording before trusting them.
@@ -280,7 +280,8 @@ Checked against the current build (250 pages, 251 `.data` files, deepest page fo
 | ---------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------- |
 | `http://beta.letshyre.ai/en`                                           | 301 to `https://`                             | viewer protocol policy                                           |
 | `https://dXXXX.cloudfront.net/en/pricing?a=1`                          | 301 `https://beta.letshyre.ai/en/pricing?a=1` | router step 1                                                    |
-| `www.letshyre.ai/…`, `beta.letshyre.ai/…` after the move               | 301 to the same path on `letshyre.ai`         | router step 1                                                    |
+| `beta.letshyre.ai/…` after the move                                    | 301 to the same path on `www.letshyre.ai`     | router step 1                                                    |
+| `letshyre.ai/…` after the move                                         | 301 to `https://www.letshyre.ai/…`            | GoDaddy domain forwarding, not CloudFront                        |
 | `/`, `/?utm_source=x`, `/index.html`                                   | 301 `/en`, query kept                         | step 2                                                           |
 | `/en/pricing/index.html`, `/en/index.html`                             | 301 `/en/pricing`, `/en`                      | step 3                                                           |
 | `/en/`, `/en/pricing/`, `/en/pricing/?a=b`                             | 301 without the slash, query kept             | step 4                                                           |
@@ -317,7 +318,7 @@ handling.
 | 19  | **The nightly deploy skips CI.** If it built `main` HEAD, a commit that failed CI on push would still reach production at 00:30 UTC.                   | The nightly run rebuilds the SHA of the last successful `marketing-production` deployment, never HEAD. Only the build date changes, so only the future-dated posts are new.                                                                                                                                                                                                                                        |
 | 20  | A nightly deploy with nothing new would still re-upload every file and flush the edge cache every day.                                                 | The deploy keeps each file's fingerprint (bytes, type, cache header, CSP) in a manifest in the bucket, uploads only files whose fingerprint changed, and skips the invalidation when nothing changed.                                                                                                                                                                                                              |
 | 21  | `aws s3 sync` guesses content types and leaves out charsets; an unknown extension silently becomes `application/octet-stream`.                         | One table in the deploy script: `.html` `text/html; charset=utf-8`, `.data` `text/x-script`, `.txt` `text/plain; charset=utf-8`, `sitemap.xml` `application/xml; charset=utf-8`, `feed.xml` `application/rss+xml; charset=utf-8`, `.json`, `.webmanifest` `application/manifest+json`, `.avif`, `.webp`, `.jpg`, `.png`, `.svg`, `.ico`, `.woff2`, `.csv`, `.docx`, `.xlsx`. Any other extension fails the deploy. |
-| 22  | `pnpm --filter marketing indexnow` reads URLs from the sitemap. Run on beta, it would announce `beta.letshyre.ai` URLs to Bing.                        | The script exits unless `VITE_INDEXABLE=true`; the workflow only calls it after the move to the apex.                                                                                                                                                                                                                                                                                                              |
+| 22  | `pnpm --filter marketing indexnow` reads URLs from the sitemap. Run on beta, it would announce `beta.letshyre.ai` URLs to Bing.                        | The script exits unless the build is indexable, and sends nothing until the live host serves this build's key file and an indexable `/en`. The workflow only calls it when `VITE_INDEXABLE=true`.                                                                                                                                                                                                                  |
 | 23  | The 404 page is English for every locale: CloudFront allows one error page per status code.                                                            | Accepted. The page already links to the locales that are published. A localised 404 would need a prerendered `/:lang/404` and a smarter router; not worth it now.                                                                                                                                                                                                                                                  |
 | 24  | Beta's `robots.txt` said `Disallow: /`, which stopped crawlers from ever reading the `noindex`. If a beta link leaked, Google could list the bare URL. | Fixed 2026-12-09: a noindex build's `robots.txt` allows crawling and lists no sitemap, so every fetch sees the `noindex` meta and the `X-Robots-Tag`. IndexNow and the smoke test read noindex from `/en`'s HTML. Verify a Domain property for `letshyre.ai` in Search Console (it covers `beta.`) so the Removals tool is there if needed; don't submit beta's sitemap.                                           |
 | 25  | A WAF rate limit set too low blocks the smoke tests and Lighthouse runs from GitHub's shared runner IPs, and burst crawls from social-card bots.       | Start marketing at 2,000 requests per 5 minutes per IP, and watch the WAF's blocked-request metric for the first week.                                                                                                                                                                                                                                                                                             |
@@ -378,11 +379,11 @@ anyway. The only secrets are the deploy user's AWS access key pair (section 7.1)
 `env.schema.ts` reads what it needs. They aren't environment variables because a job that names an
 environment records a deployment there, and the build isn't one.
 
-| Variable             | Beta phase                 | After the move to the apex |
+| Variable             | Beta phase                 | After the move to `www.`   |
 | -------------------- | -------------------------- | -------------------------- |
 | `VITE_ENV`           | `production`               | same                       |
 | `VITE_INDEXABLE`     | `false` (problem 3)        | `true`                     |
-| `VITE_SITE_URL`      | `https://beta.letshyre.ai` | `https://letshyre.ai`      |
+| `VITE_SITE_URL`      | `https://beta.letshyre.ai` | `https://www.letshyre.ai`  |
 | `VITE_APP_URL`       | `https://app.letshyre.ai`  | same                       |
 | `VITE_API_BASE_URL`  | `https://api.letshyre.ai`  | same                       |
 | `VITE_COOKIE_DOMAIN` | `.letshyre.ai`             | same                       |
@@ -392,24 +393,24 @@ environment records a deployment there, and the build isn't one.
 **Environment variables**, on `marketing-production`, `app-production` and `admin-production`,
 each limited to the `main` branch. Only the deploy job uses them.
 
-| Variable            | marketing                               | app                     | admin                     |
-| ------------------- | --------------------------------------- | ----------------------- | ------------------------- |
-| `AWS_REGION`        | the buckets' region, e.g. `ap-south-1`  | same                    | same                      |
-| `BUCKET`            | `letshyre-prod-web-marketing`           | `letshyre-prod-web-app` | `letshyre-prod-web-admin` |
-| `DISTRIBUTION_ID`   | its distribution                        | its distribution        | its distribution          |
-| `CLOUDFRONT_DOMAIN` | its `dXXXX.cloudfront.net` (smoke test) | same                    | same                      |
-| `SITE_HOST`         | `beta.letshyre.ai`, later `letshyre.ai` | `app.letshyre.ai`       | `adm.letshyre.ai`         |
-| `CSP_MODE`          | `report-only`, later `enforce`          | same                    | same                      |
+| Variable            | marketing                                   | app                     | admin                     |
+| ------------------- | ------------------------------------------- | ----------------------- | ------------------------- |
+| `AWS_REGION`        | the buckets' region, e.g. `ap-south-1`      | same                    | same                      |
+| `BUCKET`            | `letshyre-prod-web-marketing`               | `letshyre-prod-web-app` | `letshyre-prod-web-admin` |
+| `DISTRIBUTION_ID`   | its distribution                            | its distribution        | its distribution          |
+| `CLOUDFRONT_DOMAIN` | its `dXXXX.cloudfront.net` (smoke test)     | same                    | same                      |
+| `SITE_HOST`         | `beta.letshyre.ai`, later `www.letshyre.ai` | `app.letshyre.ai`       | `adm.letshyre.ai`         |
+| `CSP_MODE`          | `report-only`, later `enforce`              | same                    | same                      |
 
 **Outside this repo**, before the first real sign-in:
 
 - API CORS allows `https://app.letshyre.ai`, `https://adm.letshyre.ai` and
-  `https://beta.letshyre.ai` (contact form, newsletter), later `https://letshyre.ai`. No wildcard.
+  `https://beta.letshyre.ai` (contact form, newsletter), later `https://www.letshyre.ai`. No wildcard.
 - The API's email templates (password reset, invitations, shared scorecards) use
   `https://app.letshyre.ai` as their link base.
 - Razorpay dashboard: add `app.letshyre.ai` to the allowed website domains. Live mode refuses
   checkout on unlisted domains.
-- Meta Pixel: allow `beta.letshyre.ai` and `letshyre.ai` in the pixel's traffic permissions.
+- Meta Pixel: allow `beta.letshyre.ai` and `www.letshyre.ai` in the pixel's traffic permissions.
 - Any OAuth or social sign-in redirect URIs move to `app.letshyre.ai`.
 - Tell the existing users (fewer than 10) the new address and that they'll sign in once more. Old
   dashboard bookmarks, password-reset emails and shared scorecard links stop working (decision A).
@@ -657,39 +658,73 @@ node tooling/deploy/deploy.ts --app marketing --dry-run --offline
 3. A week of report-only CSP with no violations in the console, then `CSP_MODE=enforce` app by
    app.
 
-### Phase 6: `letshyre.ai`
+### Phase 6: `www.letshyre.ai`
 
 Section 10.
 
 ---
 
-## 10. Runbook: `beta.letshyre.ai` → `letshyre.ai`
+## 10. Runbook: `beta.letshyre.ai` → `www.letshyre.ai`
 
-1. **Two days before**: in Hostinger, lower the TTL of the apex and `www` records to the minimum
-   (Hostinger says changes can take up to 24 hours otherwise). Turn off Hostinger's CDN for the
-   domain if it's on: it holds the apex ALIAS and blocks changing it. List every record in the zone
-   for the HSTS audit (problem 14). Email the existing users the date and the new app address.
-2. **Build**: marketing gets `VITE_SITE_URL=https://letshyre.ai`, `VITE_INDEXABLE=true` and
-   `INDEXNOW_KEY`; app gets `VITE_SITE_URL=https://letshyre.ai`; `SITE_HOST` becomes
-   `letshyre.ai`. Deploy both. Pages now carry apex canonicals but still serve on `beta.`.
-3. **Add aliases**: `letshyre.ai` and `www.letshyre.ai` on the marketing distribution (the
-   certificate already covers them).
-4. **Transition function**: publish a `marketing-router` that serves both `beta.letshyre.ai` and
-   `letshyre.ai` without redirecting between them, and 301s `www` to the apex.
-5. **Switch DNS in Hostinger**: delete the apex `A`/`AAAA` records that point at the old site; add
-   a CNAME with name `@` and target `dXXXX.cloudfront.net` (Hostinger saves it as an ALIAS, one
-   per zone); point `www` at the same target with a CNAME. Check with `dig letshyre.ai A` and
-   `dig letshyre.ai AAAA` from a couple of networks.
-6. **After propagation** (a day): publish the final `marketing-router` with `HOST = letshyre.ai`,
-   so `beta.` and `www.` 301 to the apex and the `noindex` header stops.
-7. **Verify**: smoke tests on the apex; Search Console and Bing verified by a DNS TXT record in
-   Hostinger; submit `https://letshyre.ai/sitemap.xml`; run IndexNow; Rich Results Test (launch
-   checklist, "Production"). Then cancel the old site's hosting.
-8. **A month later**: HSTS `preload` if the problem 14 audit holds. Keep `beta.` redirecting for at
-   least a year; links to it will be out there.
+`www.letshyre.ai` is the canonical host (decision D); the bare `letshyre.ai` stays at GoDaddy and
+forwards to it. Which hosts the edge serves, which it redirects and which one search engines may
+index all come from `infra/cloudfront/marketing-hosts.json`:
 
-Rollback for this runbook: restore the old apex records in Hostinger, re-publish the beta-only
-`marketing-router`, and re-run the previous marketing and app deploys.
+- `pnpm cloudfront:hosts` writes it into `marketing-router.js` and `headers.js`, which are then
+  pasted into CloudFront as they are. `pnpm test:edge` fails if the two are out of step.
+- The deploy's preflight refuses a marketing build whose `VITE_SITE_URL` isn't on `SITE_HOST`, whose
+  `SITE_HOST` the edge redirects away from, or whose indexing the edge disagrees with.
+
+Each stage below is one change to that file, committed, then **all three** headers functions and
+`marketing-router` republished (the headers code is the same everywhere).
+
+| Stage      | `canonical`        | `alsoServe`            | `indexed`           |
+| ---------- | ------------------ | ---------------------- | ------------------- |
+| beta (now) | `beta.letshyre.ai` | `[]`                   | `null`              |
+| moving     | `www.letshyre.ai`  | `["beta.letshyre.ai"]` | `null`              |
+| live       | `www.letshyre.ai`  | `[]`                   | `"www.letshyre.ai"` |
+
+1. **Two days before**: in GoDaddy, lower the `www` record's TTL to the minimum and write down the
+   current apex and `www` records (the rollback). List every record in the zone for the HSTS audit
+   (problem 14). Email the existing users the date and the new app address.
+2. **Alias**: add `www.letshyre.ai` as an alternate domain on the marketing distribution (the
+   certificate covers `*.letshyre.ai`).
+3. **Moving stage**: set the file to "moving", run `pnpm cloudfront:hosts` and `pnpm test:edge`,
+   merge, publish the functions. `beta.` and `www.` now both serve the beta build, both `noindex`;
+   nightly deploys still pass preflight because `beta.` is in `alsoServe`. Check `www` before DNS
+   with `curl -sI --resolve www.letshyre.ai:443:<an IP of dXXXX.cloudfront.net> https://www.letshyre.ai/en`:
+   200 with `x-robots-tag: noindex, nofollow`.
+4. **DNS in GoDaddy**: point `www` at `dXXXX.cloudfront.net` with a CNAME. Then Domain → Forwarding:
+   forward `letshyre.ai` to `https://www.letshyre.ai`, **Permanent (301)**, forward only (no
+   masking); GoDaddy sets the apex records to its forwarders itself. Check with
+   `dig www.letshyre.ai CNAME` and `curl -sI http://letshyre.ai/en/pricing` and
+   `https://letshyre.ai/en/pricing` from a couple of networks. If GoDaddy drops the path or can't
+   answer HTTPS on the apex, note it and carry on: every canonical, link and sitemap entry uses
+   `www`, so only hand-typed bare-domain URLs land on the home page.
+5. **Go live**, in this order, once `www` answers from CloudFront everywhere you check:
+   1. Variables: `VITE_SITE_URL=https://www.letshyre.ai`, `VITE_INDEXABLE=true` and
+      `INDEXNOW_KEY` (repository); `SITE_HOST=www.letshyre.ai` (`marketing-production`).
+   2. Set the file to "live", run `pnpm cloudfront:hosts` and `pnpm test:edge`, merge.
+   3. Publish the functions. `beta.` now 301s to `www.`, and `www.` stops sending `noindex`;
+      until the deploy finishes it still serves the beta build, whose pages are `noindex` in
+      their own HTML.
+   4. Deploy marketing **and** app (both bake in `VITE_SITE_URL`). The smoke test expects no
+      `X-Robots-Tag` on `www.`, so step 3 must come first; IndexNow waits for the key file and an
+      indexable `/en` on `www.`.
+6. **Verify**: smoke tests; `curl -sI https://beta.letshyre.ai/en/pricing` is a 301 to
+   `https://www.letshyre.ai/en/pricing`; `https://www.letshyre.ai/robots.txt` lists the sitemap.
+   In Search Console (Domain property, DNS TXT in GoDaddy) inspect `/en`, `/en/pricing` and one
+   post, and submit `https://www.letshyre.ai/sitemap.xml`; the same in Bing Webmaster Tools. Rich
+   Results Test (launch checklist, "Production"). If the deploy log says IndexNow found the site
+   not live yet, re-run the Deploy workflow for marketing the same day. Then cancel the old site's
+   hosting.
+7. **Afterwards**: keep `beta.`'s CNAME and its 301 for at least a year; links to it are out
+   there. HSTS `preload` needs the apex itself to send HSTS, which GoDaddy's forwarding doesn't,
+   so it stays off while the apex forwards.
+
+Rollback: before step 5, restore the old `www` and apex records and set the file back to "beta".
+After step 5, also set the variables back and re-run the previous marketing and app deploys;
+`www.` then redirects to `beta.` until its record is restored.
 
 ---
 
@@ -700,8 +735,7 @@ Rollback for this runbook: restore the old apex records in Hostinger, re-publish
 - **B. Admin access: API auth only.** No IP allowlist; a WAF rate-based rule only.
 - **C. Infrastructure: AWS console**, no IaC tool. Function code and distribution config
   snapshots are committed under `infra/cloudfront/`.
-- **D. DNS: stays put, Route 53 isn't used.** The zone turned out to be at GoDaddy, not
-  Hostinger. CNAMEs for `beta`, `app`, `adm` and `www` work there. **Open:** GoDaddy can't put a
-  CNAME or ALIAS on the apex, so the cutover runbook (section 10, written for Hostinger's ALIAS)
-  needs the zone moved to a provider that can, or the apex redirected to `www`. Decide before the
-  move to `letshyre.ai`.
+- **D. DNS: stays at GoDaddy, so `www.letshyre.ai` is canonical** (settled 2026-12-09). The zone
+  is at GoDaddy, which can't put a CNAME or ALIAS on the apex, and Route 53 isn't used. `www`,
+  `beta`, `app` and `adm` are CNAMEs to CloudFront; GoDaddy's domain forwarding sends the bare
+  `letshyre.ai` to `https://www.letshyre.ai` with a 301. Brand text stays "letshyre.ai".

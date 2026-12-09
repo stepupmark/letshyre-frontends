@@ -8,7 +8,7 @@ The URLs the sites answer, and every link between marketing and the dashboard ap
 The sites launch without redirects ([ADR 0022](../adr/0022-hosting-s3-cloudfront.md)): the old
 `letshyre.ai` had fewer than 10 users, so its old URLs are 404s rather than mapped to new ones.
 
-## 1. Marketing URLs (`beta.letshyre.ai`, later `letshyre.ai`)
+## 1. Marketing URLs (`beta.letshyre.ai`, later `www.letshyre.ai`)
 
 | Request                                     | Answer                         | Why                                                   |
 | ------------------------------------------- | ------------------------------ | ----------------------------------------------------- |

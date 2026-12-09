@@ -2,8 +2,9 @@
 // default behavior. Rules and their order: docs/deployment.md §4.2. apps/marketing/e2e/serve.ts
 // follows the same order, so the e2e suite tests these rules against the build.
 
-// beta.letshyre.ai until the move to the apex (docs/deployment.md §10)
-var HOST = "beta.letshyre.ai"
+// set from marketing-hosts.json by `pnpm cloudfront:hosts`; edit that file, not these lines
+var CANONICAL = "beta.letshyre.ai"
+var ALSO_SERVE = []
 
 var LOCALES = "en|hi|fr|ja|ar|te|ta|es|nl|ru|kn|ml|ur|bn|de|pt|it|ko|id"
 var LOCALE_PAGE = new RegExp("^/(" + LOCALES + ")(/[a-z0-9-]+){0,3}$")
@@ -43,7 +44,8 @@ function handler(event) {
   var host = request.headers.host ? request.headers.host.value : ""
   var query = queryOf(request.querystring)
 
-  if (host !== HOST) return redirect("https://" + HOST + uri + query)
+  if (host !== CANONICAL && ALSO_SERVE.indexOf(host) === -1)
+    return redirect("https://" + CANONICAL + uri + query)
   if (uri === "/" || uri === "/index.html") return redirect("/en" + query)
   if (uri.endsWith("/index.html")) {
     return redirect(uri.slice(0, -"/index.html".length) + query)

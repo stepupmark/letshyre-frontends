@@ -1,8 +1,14 @@
 // Checks a deploy job's settings before anything is uploaded, so a typo fails in seconds.
-// usage: node tooling/deploy/preflight.ts
-//   env: AWS_REGION, BUCKET, DISTRIBUTION_ID, CLOUDFRONT_DOMAIN (optional), SITE_HOST, CSP_MODE
+// usage: node tooling/deploy/preflight.ts --app marketing
+//   env: AWS_REGION, BUCKET, DISTRIBUTION_ID, CLOUDFRONT_DOMAIN (optional), SITE_HOST, CSP_MODE;
+//        for marketing also VITE_ENV, VITE_SITE_URL, VITE_INDEXABLE
 
 import { lookup } from "node:dns/promises"
+import { parseArgs } from "node:util"
+
+import { indexable } from "../../apps/marketing/app/lib/indexable.ts"
+import { type MarketingHosts, readHosts } from "../../infra/cloudfront/hosts.ts"
+import { type AppName, isAppName } from "./files.ts"
 
 type Settings = Readonly<Record<string, string | undefined>>
 
@@ -33,8 +39,47 @@ export function checkSettings(env: Settings): string[] {
   return problems
 }
 
+/**
+ * Marketing's build, its host and marketing-hosts.json must agree, or the site answers on a host
+ * that redirects away, or tells search engines one thing in its pages and another at the edge.
+ */
+export function checkMarketing(env: Settings, hosts: MarketingHosts): string[] {
+  const problems: string[] = []
+  const host = env.SITE_HOST ?? ""
+  const siteHost = URL.canParse(env.VITE_SITE_URL ?? "")
+    ? new URL(env.VITE_SITE_URL ?? "").host
+    : undefined
+  if (siteHost === undefined)
+    return [`VITE_SITE_URL "${env.VITE_SITE_URL ?? ""}" isn't a URL`]
+  if (siteHost !== host)
+    problems.push(
+      `VITE_SITE_URL is on ${siteHost}, but the site deploys to SITE_HOST ${host}`
+    )
+  if (host !== hosts.canonical && !hosts.alsoServe.includes(host))
+    problems.push(
+      `marketing-hosts.json redirects ${host} to ${hosts.canonical}; serve it there first`
+    )
+  const build = indexable(env.VITE_ENV ?? "", env.VITE_INDEXABLE)
+  const edge = hosts.indexed === host
+  if (build !== edge)
+    problems.push(
+      build
+        ? `the build is indexable, but marketing-hosts.json doesn't index ${host}`
+        : `marketing-hosts.json indexes ${host}, but the build is noindex (VITE_INDEXABLE)`
+    )
+  return problems
+}
+
 if (import.meta.main) {
-  const problems = checkSettings(process.env)
+  const { values } = parseArgs({ options: { app: { type: "string" } } })
+  const app: AppName | undefined = isAppName(values.app)
+    ? values.app
+    : undefined
+  if (!app) throw new Error("--app must be marketing, app or admin")
+  const problems = [
+    ...checkSettings(process.env),
+    ...(app === "marketing" ? checkMarketing(process.env, readHosts()) : []),
+  ]
   if (problems.length) {
     console.error(problems.map((p) => `✖ ${p}`).join("\n"))
     process.exit(1)

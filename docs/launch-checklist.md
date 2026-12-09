@@ -29,18 +29,21 @@ Android Chrome:
 
 ## Production
 
-- [ ] Move to `letshyre.ai` with the runbook in docs/deployment.md §10, in a low-traffic window:
-      `VITE_SITE_URL=https://letshyre.ai` and `VITE_INDEXABLE=true`, then DNS.
+- [ ] Move to `www.letshyre.ai` with the runbook in docs/deployment.md §10, in a low-traffic
+      window: the "moving" hosts stage, DNS and apex forwarding in GoDaddy, then
+      `VITE_SITE_URL=https://www.letshyre.ai`, `VITE_INDEXABLE=true` and the "live" stage.
+- [ ] `https://letshyre.ai/en/pricing` 301s to `https://www.letshyre.ai/en/pricing` (GoDaddy
+      forwarding), over HTTP and HTTPS.
 - [ ] The deploy workflow's nightly run (00:30 UTC) is on, so blog posts dated in the future go
       live on their day.
 - [ ] Set `INDEXNOW_KEY` for production builds and run `pnpm --filter marketing indexnow` after
       each deploy, so Bing and other IndexNow engines hear about new and updated posts
       (ADR 0021).
 - [ ] Spot-check the URL contract (`docs/baseline/url-contract.md`) on the live site.
-- [ ] Resubmit `https://letshyre.ai/sitemap.xml` in Search Console and Bing Webmaster Tools.
+- [ ] Submit `https://www.letshyre.ai/sitemap.xml` in Search Console and Bing Webmaster Tools.
       Verify both by DNS record, so no verification tag needs a CSP hash. Bing's index also feeds
       Copilot and other AI search, so it's worth the same care as Google.
-- [ ] `https://letshyre.ai/llms.txt` and `/robots.txt` answer 200 from the live host.
+- [ ] `https://www.letshyre.ai/llms.txt` and `/robots.txt` answer 200 from the live host.
 - [ ] Rich Results Test on `/en`, `/en/pricing` and `/en/download`: no errors.
 - [ ] Paste a `/employer/register` link into Slack or WhatsApp: the card shows LetsHyre and the
       default image.
@@ -49,7 +52,7 @@ Android Chrome:
 
 - 404 rates, Search Console coverage and hreflang errors, CWV field data, sign-up
   conversion.
-- Search Console's "Page with redirect" report should list only `http://`, `www.` and `beta.`
+- Search Console's "Page with redirect" report should list only `http://`, bare `letshyre.ai` and `beta.`
   URLs; postbuild fails on internal links to pages that weren't prerendered.
 - After a clean week of report-only CSP: set `CSP_MODE=enforce` for the app and redeploy
   (docs/deployment.md §4.3).
