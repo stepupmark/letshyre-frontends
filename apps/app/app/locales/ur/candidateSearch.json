@@ -61,15 +61,5 @@
     "doneCount_other": "{{count}} امیدوار دکھائیں",
     "applied_one": "{{count}} فلٹر لاگو ہے",
     "applied_other": "{{count}} فلٹر لاگو ہیں"
-  },
-  "dialog": {
-    "locked": {
-      "title": "اَن لاک کرنے پر نظر آئے گا",
-      "titleDone": "آپ کے لیے اَن لاک",
-      "contact": "رابطے کی تفصیل",
-      "scorecard": "مکمل اسکور کارڈ",
-      "recording": "انٹرویو کی ریکارڈنگ",
-      "resume": "ریزیومے"
-    }
   }
 }

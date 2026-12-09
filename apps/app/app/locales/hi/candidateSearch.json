@@ -61,15 +61,5 @@
     "doneCount_other": "{{count}} उम्मीदवार दिखाएँ",
     "applied_one": "{{count}} फ़िल्टर लगा है",
     "applied_other": "{{count}} फ़िल्टर लगे हैं"
-  },
-  "dialog": {
-    "locked": {
-      "title": "अनलॉक करने पर दिखेगा",
-      "titleDone": "आपके लिए अनलॉक",
-      "contact": "संपर्क जानकारी",
-      "scorecard": "पूरा स्कोरकार्ड",
-      "recording": "इंटरव्यू रिकॉर्डिंग",
-      "resume": "रिज़्यूमे"
-    }
   }
 }

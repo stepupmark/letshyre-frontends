@@ -14,7 +14,6 @@ import { duration, ease } from "@/lib/motion"
 import { nameOf } from "../../lib/result"
 import type { SearchResult } from "../../schemas/candidate-search.schema"
 import { Facts, PersonAvatar } from "../person"
-import { LockedFields } from "./locked-fields"
 
 const [HIDDEN, SHOWN] = ["hidden", "shown"] as const
 
@@ -130,16 +129,7 @@ export function CandidateProfile({
           </m.section>
         )}
 
-        <Section
-          title={
-            row.already_unlocked
-              ? t("dialog.locked.titleDone")
-              : t("dialog.locked.title")
-          }
-        >
-          <LockedFields unlocked={Boolean(row.already_unlocked)} />
-          {unlock}
-        </Section>
+        <m.div variants={SETTLE}>{unlock}</m.div>
       </div>
     </m.article>
   )

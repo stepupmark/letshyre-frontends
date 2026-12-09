@@ -81,15 +81,5 @@
     "applied_few": "{{count}} عوامل تصفية مطبّقة",
     "applied_many": "{{count}} عامل تصفية مطبّق",
     "applied_other": "{{count}} عامل تصفية مطبّق"
-  },
-  "dialog": {
-    "locked": {
-      "title": "افتح لترى",
-      "titleDone": "مفتوح لك",
-      "contact": "بيانات التواصل",
-      "scorecard": "بطاقة التقييم الكاملة",
-      "recording": "تسجيل المقابلة",
-      "resume": "السيرة الذاتية"
-    }
   }
 }

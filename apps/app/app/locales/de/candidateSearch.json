@@ -61,15 +61,5 @@
     "doneCount_other": "{{count}} Kandidaten anzeigen",
     "applied_one": "{{count}} Filter aktiv",
     "applied_other": "{{count}} Filter aktiv"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Nach dem Freischalten sichtbar",
-      "titleDone": "Für Sie freigeschaltet",
-      "contact": "Kontaktdaten",
-      "scorecard": "Vollständige Bewertung",
-      "recording": "Interviewaufzeichnung",
-      "resume": "Lebenslauf"
-    }
   }
 }
