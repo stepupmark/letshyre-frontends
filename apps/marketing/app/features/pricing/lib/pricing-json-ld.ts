@@ -11,7 +11,6 @@ import {
 } from "@/lib/seo/schema"
 import { absUrl, SITE } from "@/lib/seo/site"
 
-/** The breadcrumb comes from meta.crumb in pageMeta. */
 export function pricingJsonLd({
   lang,
   t,

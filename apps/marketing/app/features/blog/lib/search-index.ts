@@ -1,6 +1,6 @@
 import { type Locale, localePath } from "@workspace/i18n"
-import { z } from "zod"
 
+import { z } from "@/lib/zod"
 import { TAGS, TOPICS } from "@/lib/blog/list"
 import { searchIndexPath } from "@/lib/blog/paths"
 import type { PostSummary } from "@/lib/blog/post"

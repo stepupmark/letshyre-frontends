@@ -1,11 +1,7 @@
 import { LOCALES, type Locale, localePath } from "@workspace/i18n"
-import { z } from "zod"
 
 import type { Author } from "../blog/authors"
 import { absUrl, SITE } from "./site"
-
-// parsed in the browser on every page; skip zod's new Function() probe, which the CSP reports
-z.config({ jitless: true })
 
 export type JsonLd = Record<string, unknown>
 
@@ -157,17 +153,34 @@ export const breadcrumbSchema = (
 
 const stripTags = (text: string) => text.replace(/<[^>]+>/g, "")
 
-const faqItem = z.object({ q: z.string(), a: z.string() })
-const faqItems = z.union([
-  z.array(faqItem),
-  z.record(z.string(), faqItem).transform((items) => Object.values(items)),
-])
+interface FaqItem {
+  q: string
+  a: string
+}
+
+const isFaqItem = (item: unknown): item is FaqItem =>
+  typeof item === "object" &&
+  item !== null &&
+  typeof (item as FaqItem).q === "string" &&
+  typeof (item as FaqItem).a === "string"
+
+// checked by hand: zod here would load on every page
+function faqItems(items: unknown): FaqItem[] {
+  const list: unknown[] = Array.isArray(items)
+    ? items
+    : typeof items === "object" && items !== null
+      ? Object.values(items)
+      : []
+  if (!list.length || !list.every(isFaqItem))
+    throw new Error("faq.items: expected a list of { q, a }")
+  return list
+}
 
 /** Takes `faq.items` as i18next returns it, a list or a keyed object; fails the build if malformed. */
 export const faqSchema = (items: unknown): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqItems.parse(items).map((item) => ({
+  mainEntity: faqItems(items).map((item) => ({
     "@type": "Question",
     name: stripTags(item.q),
     acceptedAnswer: { "@type": "Answer", text: stripTags(item.a) },

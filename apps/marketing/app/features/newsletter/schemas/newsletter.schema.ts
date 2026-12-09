@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from "@/lib/zod"
 
 // messages are catalog keys, translated where they're shown
 export const newsletterSchema = z.object({

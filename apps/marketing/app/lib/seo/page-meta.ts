@@ -10,7 +10,7 @@ import type { MetaArgs, MetaDescriptor } from "react-router"
 import { PAGES, type PageId } from "../pages"
 import type { PriceSnapshot } from "../prices"
 import { buildMeta } from "./meta"
-import { breadcrumbSchema, type JsonLd } from "./schema"
+import type { JsonLd } from "./schema"
 
 interface PageData {
   messages?: Messages
@@ -68,20 +68,12 @@ export function pageMeta(
   }) => JsonLd[]
 ) {
   return ({ matches, params }: MetaArgs): MetaDescriptor[] => {
-    const { lang, i18n, t: tr } = metaContext({ matches, params })
+    const { lang, t: tr } = metaContext({ matches, params })
     const page = PAGES[id]
     const ns = page.namespaces[0]
     const t: Translate = (key, options) => tr(`${ns}:${key}`, options)
     const data = matches.at(-1)?.loaderData as PageData | undefined
     const locales = data?.locales ?? [lang]
-
-    const crumbs = i18n.exists(`${ns}:meta.crumb`)
-      ? [
-          breadcrumbSchema(lang, tr("seo:homeCrumb"), [
-            { name: t("meta.crumb"), path: page.path },
-          ]),
-        ]
-      : []
 
     return buildMeta({
       lang,
@@ -91,10 +83,8 @@ export function pageMeta(
       locales,
       og: page.og,
       robots: data?.unlisted ? "noindex, nofollow" : undefined,
-      jsonLd: [
-        ...crumbs,
-        ...(jsonLd?.({ lang, t, path: page.path, data }) ?? []),
-      ],
+      // no breadcrumb: these pages sit one level under home and show no trail
+      jsonLd: jsonLd?.({ lang, t, path: page.path, data }) ?? [],
     })
   }
 }

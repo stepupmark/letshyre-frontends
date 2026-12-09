@@ -4,19 +4,24 @@ const PORT = 4180
 const PAGES = [
   "",
   "/pricing",
-  "/interview-guide",
+  "/employer-guide",
+  "/candidate-guide",
+  "/download",
   "/contact",
   "/terms",
   "/blogs",
   "/blogs/why-we-built-letshyre",
+  "/blogs/glossary/applicant-tracking-system",
 ]
 
-// Arabic joins once it's translated, so RTL layout gets measured too
-const urls = ["en", "ar"].flatMap((lang) =>
-  PAGES.map((page) => `/${lang}${page}`)
-    .filter((path) => existsSync(`build/client${path}/index.html`))
-    .map((path) => `http://localhost:${PORT}${path}`)
-)
+// Arabic joins once it's translated, so RTL layout gets measured too; Hindi home stands in for
+// the other scripts the site ships
+const urls = [
+  ...["en", "ar"].flatMap((lang) => PAGES.map((page) => `/${lang}${page}`)),
+  "/hi",
+]
+  .filter((path) => existsSync(`build/client${path}/index.html`))
+  .map((path) => `http://localhost:${PORT}${path}`)
 
 const ASSERTIONS = {
   "categories:accessibility": ["error", { minScore: 0.95 }],
@@ -47,7 +52,7 @@ module.exports = {
       assertMatrix: [
         { matchingUrlPattern: "^(?!.*/pricing$)", assertions: ASSERTIONS },
         {
-          // the live API refuses localhost, so this measures the price error state
+          // the live API refuses localhost, so the refresh over the price snapshot logs an error
           matchingUrlPattern: "/pricing$",
           assertions: {
             ...ASSERTIONS,

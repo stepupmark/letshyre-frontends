@@ -30,7 +30,13 @@ import {
 } from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
 import { checkPage } from "./seo-checks.ts"
-import { renderRobots, renderSitemap } from "./sitemap.ts"
+import {
+  blogSitemapPages,
+  newestOf,
+  renderRobots,
+  renderSitemap,
+  renderSitemapIndex,
+} from "./sitemap.ts"
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const CLIENT = join(ROOT, "build/client")
@@ -39,9 +45,6 @@ const HTML_BUDGET = 60 * 1024
 const HTML_WARNING = 0.85 * HTML_BUDGET
 // react, react-router and i18next alone are ~130 kB; keep this a ratchet, not a target
 const JS_BUDGET = 280 * 1024
-// home: the scroll scenes carry the motion runtime; contact (its form) and blog posts sit a few
-// bytes over. All stay exempt until the JS pass trims them (SEO plan, phase 5.1).
-const JS_BUDGET_EXEMPT: readonly PageId[] = ["home", "contact", "blog"]
 
 const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const site = env.VITE_SITE_URL.replace(/\/$/, "")
@@ -115,28 +118,29 @@ function blogLastmod(route: BlogRoute) {
   return lastmod("blog")(route.lang)
 }
 
+const blogSitemap = (glossary: boolean) =>
+  blogSitemapPages(blogRoutes, glossary, (route) =>
+    route ? blogLastmod(route) : today
+  ).map((page) => ({ ...page, locales: page.locales.filter(isReviewed) }))
+const sitemaps = Object.entries({
+  "sitemap-pages.xml": [...ready]
+    .filter(([id]) => !UNLISTED_PAGES.includes(id))
+    .map(([id, locales]) => ({
+      path: PAGES[id].path,
+      locales: locales.filter(isReviewed),
+      lastmod: lastmod(id),
+    })),
+  "sitemap-blog.xml": blogSitemap(false),
+  "sitemap-glossary.xml": blogSitemap(true),
+}).filter(([, pages]) => pages.some((page) => page.locales.length))
+for (const [file, pages] of sitemaps)
+  writeFileSync(join(CLIENT, file), renderSitemap(site, pages))
 writeFileSync(
   join(CLIENT, "sitemap.xml"),
-  renderSitemap(site, [
-    ...[...ready]
-      .filter(([id]) => !UNLISTED_PAGES.includes(id))
-      .map(([id, locales]) => ({
-        path: PAGES[id].path,
-        locales: locales.filter(isReviewed),
-        lastmod: lastmod(id),
-      })),
-    ...[...new Set(blogRoutes.map((route) => route.path))].map((path) => {
-      const byLang = blogRoutes.filter((route) => route.path === path)
-      return {
-        path,
-        locales: (byLang[0]?.locales ?? []).filter(isReviewed),
-        lastmod: (lang: Locale) => {
-          const route = byLang.find((r) => r.lang === lang)
-          return route ? blogLastmod(route) : today
-        },
-      }
-    }),
-  ])
+  renderSitemapIndex(
+    site,
+    sitemaps.map(([file, pages]) => ({ file, lastmod: newestOf(pages) }))
+  )
 )
 writeFileSync(join(CLIENT, "robots.txt"), renderRobots(site, indexable))
 
@@ -181,7 +185,6 @@ const routes = [
       path: PAGES[id].path,
       locales,
       unlisted: UNLISTED_PAGES.includes(id),
-      jsExempt: JS_BUDGET_EXEMPT.includes(id),
     }))
   ),
   ...blogRoutes.map(({ lang, path, locales }) => ({
@@ -189,7 +192,6 @@ const routes = [
     path,
     locales,
     unlisted: false,
-    jsExempt: JS_BUDGET_EXEMPT.includes("blog"),
   })),
 ]
 
@@ -248,7 +250,7 @@ for (const page of routes) {
   const jsSize = initialScriptsOf(html)
     .map((src) => gzipSize(join(CLIENT, src)))
     .reduce((a, b) => a + b, 0)
-  if (jsSize > JS_BUDGET && !page.jsExempt) {
+  if (jsSize > JS_BUDGET) {
     problems.push(
       `${route}: initial JS is ${kb(jsSize)} gzip, budget ${kb(JS_BUDGET)}`
     )

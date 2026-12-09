@@ -37,6 +37,12 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 - `llms.txt` also lists the blog's topic hubs and the glossary with each term's short definition.
 - A post can name a `reviewedBy` from `app/lib/blog/authors.ts`. The post shows "Reviewed by" and
   its WebPage carries `reviewedBy`, which is where Google reads it.
+- `sitemap.xml` is an index of `sitemap-pages.xml`, `sitemap-blog.xml` and `sitemap-glossary.xml`,
+  so Search Console reports each kind of page on its own. IndexNow reads URLs through the index.
+- BreadcrumbList only where the page shows the trail: blog posts, topics, tags and glossary terms.
+  Top-level pages sit one step under home and show none. Decided 2026-12-09.
+- Share titles (`og:title`, `twitter:title`) drop the ` | letshyre.ai` suffix, which
+  `og:site_name` already says; the image alt names the logo and the headline the image shows.
 - Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
   `noindex` and stay out of the sitemap, hreflang and `llms.txt` (ADR 0007).
 - The app's shell carries a title and a link preview with no personal data. App pages stay

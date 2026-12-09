@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from "@/lib/zod"
 
 export const LIMITS = { name: 100, subject: 200, message: 1000 } as const
 

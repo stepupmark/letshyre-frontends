@@ -7,7 +7,13 @@ import { pagePolicy } from "./csp"
 import { renderFeed } from "../app/lib/blog/feed"
 import { renderLlms } from "./llms"
 import { checkPage, width } from "./seo-checks"
-import { renderRobots, renderSitemap } from "./sitemap"
+import {
+  blogSitemapPages,
+  newestOf,
+  renderRobots,
+  renderSitemap,
+  renderSitemapIndex,
+} from "./sitemap"
 
 const SITE = "https://letshyre.ai"
 
@@ -101,6 +107,34 @@ describe("sitemap and robots", () => {
     expect(xml.match(/<loc>/g)).toHaveLength(2)
     expect(xml).toContain(`<loc>${SITE}/ar/about</loc>`)
     expect(xml).toContain(`hreflang="x-default" href="${SITE}/en/about"`)
+  })
+
+  it("splits blog posts from glossary terms, each sitemap dated by its newest page", () => {
+    const route = (path: string, kind: string, lang: "en" | "ar") => ({
+      path,
+      kind,
+      lang,
+      locales: ["en", "ar"] as ("en" | "ar")[],
+    })
+    const routes = [
+      route("/blogs/a", "post", "en"),
+      route("/blogs/a", "post", "ar"),
+      route("/blogs/glossary/uan", "term", "en"),
+    ]
+    const dated = (r?: { lang: string }) =>
+      r?.lang === "ar" ? "2026-11-02" : "2026-11-01"
+    const posts = blogSitemapPages(routes, false, dated)
+    expect(posts.map((page) => page.path)).toEqual(["/blogs/a"])
+    expect(newestOf(posts)).toBe("2026-11-02")
+    expect(
+      blogSitemapPages(routes, true, dated).map((page) => page.path)
+    ).toEqual(["/blogs/glossary/uan"])
+
+    const index = renderSitemapIndex(SITE, [
+      { file: "sitemap-blog.xml", lastmod: "2026-11-02" },
+    ])
+    expect(index).toContain(`<loc>${SITE}/sitemap-blog.xml</loc>`)
+    expect(index).toContain("<lastmod>2026-11-02</lastmod>")
   })
 
   it("lets crawlers reach a noindex build, without a sitemap", () => {
