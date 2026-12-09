@@ -56,15 +56,5 @@
     "done": "Lihat kandidat",
     "doneCount_other": "Lihat {{count}} kandidat",
     "applied_other": "{{count}} filter diterapkan"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Terlihat setelah dibuka",
-      "titleDone": "Sudah dibuka untuk Anda",
-      "contact": "Detail kontak",
-      "scorecard": "Kartu nilai lengkap",
-      "recording": "Rekaman wawancara",
-      "resume": "Resume"
-    }
   }
 }

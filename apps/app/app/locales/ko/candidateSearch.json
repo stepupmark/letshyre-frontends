@@ -56,15 +56,5 @@
     "done": "후보자 보기",
     "doneCount_other": "후보자 {{count}}명 보기",
     "applied_other": "필터 {{count}}개 적용됨"
-  },
-  "dialog": {
-    "locked": {
-      "title": "잠금 해제하면 볼 수 있어요",
-      "titleDone": "잠금 해제됨",
-      "contact": "연락처",
-      "scorecard": "전체 평가표",
-      "recording": "면접 녹화",
-      "resume": "이력서"
-    }
   }
 }

@@ -61,15 +61,5 @@
     "doneCount_other": "Show {{count}} candidates",
     "applied_one": "{{count}} filter applied",
     "applied_other": "{{count}} filters applied"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Unlock to see",
-      "titleDone": "Unlocked for you",
-      "contact": "Contact details",
-      "scorecard": "Full scorecard",
-      "recording": "Interview recording",
-      "resume": "Resume"
-    }
   }
 }

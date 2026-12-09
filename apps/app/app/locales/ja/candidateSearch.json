@@ -56,15 +56,5 @@
     "done": "候補者を表示",
     "doneCount_other": "{{count}} 人の候補者を表示",
     "applied_other": "{{count}} 件の絞り込みを適用中"
-  },
-  "dialog": {
-    "locked": {
-      "title": "アンロックで見られる内容",
-      "titleDone": "アンロック済み",
-      "contact": "連絡先",
-      "scorecard": "評価シートの全文",
-      "recording": "面接の録画",
-      "resume": "履歴書"
-    }
   }
 }

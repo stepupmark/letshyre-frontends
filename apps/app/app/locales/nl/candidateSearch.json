@@ -61,15 +61,5 @@
     "doneCount_other": "{{count}} kandidaten tonen",
     "applied_one": "{{count}} filter actief",
     "applied_other": "{{count}} filters actief"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Zichtbaar na ontgrendelen",
-      "titleDone": "Voor u ontgrendeld",
-      "contact": "Contactgegevens",
-      "scorecard": "Volledige beoordeling",
-      "recording": "Opname van het interview",
-      "resume": "Cv"
-    }
   }
 }

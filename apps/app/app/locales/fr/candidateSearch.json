@@ -66,15 +66,5 @@
     "applied_one": "{{count}} filtre appliqué",
     "applied_many": "{{count}} filtres appliqués",
     "applied_other": "{{count}} filtres appliqués"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Visible après déblocage",
-      "titleDone": "Débloqué pour vous",
-      "contact": "Coordonnées",
-      "scorecard": "Évaluation complète",
-      "recording": "Enregistrement de l’entretien",
-      "resume": "CV"
-    }
   }
 }

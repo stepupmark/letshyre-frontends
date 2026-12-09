@@ -71,15 +71,5 @@
     "applied_few": "Применено {{count}} фильтра",
     "applied_many": "Применено {{count}} фильтров",
     "applied_other": "Применено {{count}} фильтра"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Откроется после разблокировки",
-      "titleDone": "Доступ открыт",
-      "contact": "Контакты",
-      "scorecard": "Полная оценка",
-      "recording": "Запись интервью",
-      "resume": "Резюме"
-    }
   }
 }

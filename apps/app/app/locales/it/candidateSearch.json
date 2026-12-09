@@ -66,15 +66,5 @@
     "applied_one": "{{count}} filtro applicato",
     "applied_many": "{{count}} filtri applicati",
     "applied_other": "{{count}} filtri applicati"
-  },
-  "dialog": {
-    "locked": {
-      "title": "Visibile dopo lo sblocco",
-      "titleDone": "Sbloccato per te",
-      "contact": "Contatti",
-      "scorecard": "Valutazione completa",
-      "recording": "Registrazione del colloquio",
-      "resume": "Curriculum"
-    }
   }
 }

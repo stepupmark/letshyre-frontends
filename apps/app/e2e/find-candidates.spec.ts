@@ -129,7 +129,6 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
   await expect(
     dialog.getByText("Everything for this candidate is unlocked.")
   ).toBeVisible()
-  await expect(dialog.getByText("Unlocked for you")).toBeVisible()
 
   await dialog.getByRole("button", { name: "Previous" }).click()
   await expect(
