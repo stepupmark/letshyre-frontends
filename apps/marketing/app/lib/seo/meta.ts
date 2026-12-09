@@ -45,7 +45,13 @@ export function buildMeta({
   const url = absUrl(localePath(lang, path))
   const locales = listedLocales(lang, published)
   const image = absUrl(imagePath)
-  const alt = `${SITE.name}: ${title}`
+  // the share card already names the site (og:site_name), so its title drops the domain suffix
+  const suffix = ` | ${SITE.domain}`
+  const shareTitle = title.endsWith(suffix)
+    ? title.slice(0, -suffix.length)
+    : title
+  // every share image is the logo over the page's headline
+  const alt = `${shareTitle} (${SITE.name})`
 
   return [
     { title },
@@ -80,7 +86,7 @@ export function buildMeta({
         ]
       : []),
     { property: "og:site_name", content: SITE.name },
-    { property: "og:title", content: title },
+    { property: "og:title", content: shareTitle },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
@@ -94,7 +100,7 @@ export function buildMeta({
 
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:site", content: SITE.twitter },
-    { name: "twitter:title", content: title },
+    { name: "twitter:title", content: shareTitle },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
     { name: "twitter:image:alt", content: alt },

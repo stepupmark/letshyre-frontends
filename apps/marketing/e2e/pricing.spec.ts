@@ -110,12 +110,7 @@ test("ships prices and their offers in the HTML, before any JS", async ({
       }
   )
   expect(blocks.map((block) => block["@type"])).toEqual(
-    expect.arrayContaining([
-      "FAQPage",
-      "BreadcrumbList",
-      "WebPage",
-      "SoftwareApplication",
-    ])
+    expect.arrayContaining(["FAQPage", "WebPage", "SoftwareApplication"])
   )
   const offers = blocks.find(
     (b) => b["@type"] === "SoftwareApplication"

@@ -1,12 +1,13 @@
-import { z } from "zod"
-
 import type { Post } from "@/lib/blog/post"
 
-import { localStore } from "./local-store"
+import { localStore, recordOf } from "./local-store"
 
 const MAX_SAVED = 200
 // trimmed on read as well, so a list saved over the cap loses its oldest, not everything
-const slugs = z.array(z.string()).transform((list) => list.slice(0, MAX_SAVED))
+const slugs = (value: unknown): string[] | undefined =>
+  Array.isArray(value) && value.every((slug) => typeof slug === "string")
+    ? value.slice(0, MAX_SAVED)
+    : undefined
 const savedStores = new Map<string, ReturnType<typeof makeSaved>>()
 const makeSaved = (lang: string) => localStore(`saved:${lang}`, slugs, [])
 
@@ -34,7 +35,7 @@ export function savedPosts(lang: string) {
 const KEEP = 50
 export const readingPositions = localStore(
   "positions",
-  z.record(z.string(), z.number().min(0).max(1)),
+  recordOf((at): at is number => typeof at === "number" && at >= 0 && at <= 1),
   {}
 )
 
@@ -50,7 +51,10 @@ export function rememberPosition(key: string, at: number) {
  */
 export const readerAudience = localStore(
   "audience",
-  z.enum(["employers", "candidates"]).nullable(),
+  (value): "employers" | "candidates" | null | undefined =>
+    value === "employers" || value === "candidates" || value === null
+      ? value
+      : undefined,
   null,
   "session"
 )

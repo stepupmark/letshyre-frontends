@@ -11,7 +11,6 @@ import {
   useRef,
 } from "react"
 import { useLocation } from "react-router"
-import { z } from "zod"
 
 import { localStore } from "../../lib/local-store"
 import { fileName } from "../../lib/file-name"
@@ -20,7 +19,15 @@ import { fileName } from "../../lib/file-name"
 const makeStore = (key: string) =>
   localStore(
     `checklist:${key}`,
-    z.array(z.union([z.string(), z.number().int().min(0)])).max(200),
+    (value) =>
+      Array.isArray(value) &&
+      value.length <= 200 &&
+      value.every(
+        (item) =>
+          typeof item === "string" || (Number.isInteger(item) && item >= 0)
+      )
+        ? (value as (string | number)[])
+        : undefined,
     []
   )
 const stores = new Map<string, ReturnType<typeof makeStore>>()

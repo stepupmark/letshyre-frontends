@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from "react"
-import type { z } from "zod"
 
 // what a reader keeps on this blog lives in their own browser only; nothing is sent anywhere
 const PREFIX = "lh-blog:"
@@ -27,13 +26,27 @@ function readRaw(area: Area, key: string): string | null {
   }
 }
 
+/** Returns the value if it has the right shape, else `undefined`. */
+export type Check<T> = (value: unknown) => T | undefined
+
+/** A record of `T` values, for maps kept in storage. */
+export const recordOf =
+  <T>(isValue: (value: unknown) => value is T): Check<Record<string, T>> =>
+  (value) =>
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.values(value).every(isValue)
+      ? (value as Record<string, T>)
+      : undefined
+
 /**
  * A JSON value in web storage, checked on read; private mode or a full disk just forgets it.
- * `session` keeps it for the tab only.
+ * `session` keeps it for the tab only. Checked by hand: zod here would load on every post.
  */
 export function localStore<T>(
   key: string,
-  schema: z.ZodType<T>,
+  check: Check<T>,
   fallback: T,
   area: Area = "local"
 ) {
@@ -44,8 +57,7 @@ export function localStore<T>(
     if (cache?.raw !== raw) {
       let value = fallback
       try {
-        const parsed = schema.safeParse(raw === null ? null : JSON.parse(raw))
-        if (parsed.success) value = parsed.data
+        value = check(raw === null ? null : JSON.parse(raw)) ?? fallback
       } catch {
         // not JSON, so keep the fallback
       }

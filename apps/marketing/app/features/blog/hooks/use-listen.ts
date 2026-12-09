@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { z } from "zod"
 
 import { listenBlocks, type ListenBlock, spoken } from "../lib/listen-text"
-import { localStore } from "../lib/local-store"
+import { localStore, recordOf } from "../lib/local-store"
 import { POST_BODY_ID } from "../lib/post-body"
 import { rankVoices } from "../lib/voices"
 
 const RATES = [1, 1.25, 1.5, 2, 0.75] as const
 type Rate = (typeof RATES)[number]
-const rateStore = localStore<Rate>("listen-rate", z.literal(RATES), 1)
+const rateStore = localStore<Rate>(
+  "listen-rate",
+  (value) => RATES.find((rate) => rate === value),
+  1
+)
 const voiceStore = localStore(
   "listen-voice",
-  z.record(z.string(), z.string()),
+  recordOf((voice): voice is string => typeof voice === "string"),
   {}
 )
 

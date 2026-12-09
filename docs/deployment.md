@@ -34,7 +34,7 @@ Read from the code, not assumed:
   - `csp.map`: 908 path → policy lines, 249 distinct policies, the longest ~900 bytes. The hashes
     change on every build, so the header is per page and per release.
   - Unknown URLs, and pages that don't ship in the requested locale, 404 with `/404/index.html`.
-  - Non-HTML files: `sitemap.xml`, `robots.txt`, `llms.txt`, `en/blogs/feed.xml`,
+  - Non-HTML files: `sitemap.xml` (an index of `sitemap-*.xml`), `robots.txt`, `llms.txt`, `en/blogs/feed.xml`,
     `en/blogs/search.json`, an IndexNow key file, `og/*`, favicons.
   - Postbuild uses `git log` for sitemap `lastmod`, so CI needs full history.
 - **App and admin**: one `index.html` with a single CSP in `csp.map`. Every route path gets the

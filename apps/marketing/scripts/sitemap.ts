@@ -43,6 +43,58 @@ ${entries.join("\n")}
 `
 }
 
+interface BlogRouteLike {
+  path: string
+  kind: string
+  lang: Locale
+  locales: Locale[]
+}
+
+/** Blog pages, one entry per path: the glossary and its terms, or everything else. */
+export function blogSitemapPages<R extends BlogRouteLike>(
+  routes: readonly R[],
+  glossary: boolean,
+  lastmod: (route: R | undefined) => string
+): SitemapPage[] {
+  return [...new Set(routes.map((route) => route.path))]
+    .map((path) => routes.filter((route) => route.path === path))
+    .filter(
+      ([first]) =>
+        (first?.kind === "glossary" || first?.kind === "term") === glossary
+    )
+    .map((byLang) => ({
+      path: byLang[0]?.path ?? "",
+      locales: byLang[0]?.locales ?? [],
+      lastmod: (lang: Locale) =>
+        lastmod(byLang.find((route) => route.lang === lang)),
+    }))
+}
+
+/** The newest lastmod across the pages, for their sitemap's entry in the index. */
+export const newestOf = (pages: readonly SitemapPage[]): string =>
+  pages
+    .flatMap(({ locales, lastmod }) => locales.map(lastmod))
+    .reduce((a, b) => (b > a ? b : a), "")
+
+/** sitemap.xml, pointing at one sitemap per kind of page so each can be watched on its own. */
+export function renderSitemapIndex(
+  site: string,
+  sitemaps: readonly { file: string; lastmod: string }[]
+): string {
+  const entries = sitemaps.map(
+    ({ file, lastmod }) =>
+      `  <sitemap>
+    <loc>${xml(`${site}/${file}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>`
+  )
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join("\n")}
+</sitemapindex>
+`
+}
+
 // Named so the policy is on record and each group can be changed on its own (ADR 0020).
 // A crawler that matches a named group ignores the `*` group.
 const AI_CRAWLERS: Record<

@@ -17,12 +17,20 @@ if (/<meta name="robots" content="[^"]*noindex/.test(home))
     "indexnow: this build is noindex (VITE_INDEXABLE=false), so its URLs must not be announced"
   )
 
-const sitemap = readFileSync(join(ROOT, "build/client/sitemap.xml"), "utf8")
-const urls = [
-  ...sitemap.matchAll(
-    /<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g
-  ),
-]
+// sitemap.xml is an index of one sitemap per kind of page
+const index = readFileSync(join(ROOT, "build/client/sitemap.xml"), "utf8")
+const urls = [...index.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)]
+  .map(([, loc = ""]) =>
+    readFileSync(
+      join(ROOT, "build/client", new URL(loc).pathname.slice(1)),
+      "utf8"
+    )
+  )
+  .flatMap((sitemap) => [
+    ...sitemap.matchAll(
+      /<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g
+    ),
+  ])
   .filter(([, , lastmod = ""]) => lastmod >= since)
   .map(([, loc = ""]) => loc)
 
