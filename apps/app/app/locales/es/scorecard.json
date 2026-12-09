@@ -87,17 +87,10 @@
   },
   "recording": {
     "heading": "Grabación",
-    "back": "Retroceder {{seconds}} segundos",
-    "forward": "Avanzar {{seconds}} segundos",
     "unsupported": "Su navegador no puede reproducir esta grabación.",
     "failed": "La grabación no se ha cargado. Puede que el enlace haya caducado.",
     "retry": "Reintentar",
     "length": "Duración {{time}}",
-    "speed": "Velocidad",
-    "speedValue": "{{speed}}×",
-    "pictureInPicture": "Imagen en imagen",
-    "loading": "Cargando la grabación…",
-    "shortcuts": "Teclado: ← y → saltan {{seconds}} segundos, K reproduce o pausa, < y > cambian la velocidad.",
     "expired": "El enlace a esta grabación ha caducado.",
     "otherBrowser": "Prueba a abrirla en otro navegador."
   },

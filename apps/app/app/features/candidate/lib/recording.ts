@@ -1,6 +1,5 @@
 import { accountStore, deviceStore } from "@/lib/storage"
 
-export const SKIP = 10
 export const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2] as const
 
 // signed URLs change on every load, the path doesn't
@@ -19,12 +18,6 @@ export const speedStore = deviceStore("recording:speed")
 export const parseSpeed = (raw: string | null) => {
   const speed = Number(raw)
   return SPEEDS.find((s) => s === speed) ?? 1
-}
-
-/** The next speed up or down the list, staying at either end. */
-export const stepSpeed = (speed: number, by: 1 | -1) => {
-  const i = SPEEDS.findIndex((s) => s === speed)
-  return SPEEDS[Math.min(Math.max(i + by, 0), SPEEDS.length - 1)] ?? 1
 }
 
 /** 75 → "1:15", 3725 → "1:02:05". */

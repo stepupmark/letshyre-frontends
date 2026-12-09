@@ -81,17 +81,10 @@
   },
   "recording": {
     "heading": "Rekaman",
-    "back": "Mundur {{seconds}} detik",
-    "forward": "Maju {{seconds}} detik",
     "unsupported": "Browser Anda tidak bisa memutar rekaman ini.",
     "failed": "Rekaman tidak termuat. Tautannya mungkin sudah kedaluwarsa.",
     "retry": "Coba lagi",
     "length": "Durasi {{time}}",
-    "speed": "Kecepatan",
-    "speedValue": "{{speed}}×",
-    "pictureInPicture": "Gambar dalam gambar",
-    "loading": "Memuat rekaman…",
-    "shortcuts": "Keyboard: ← dan → melompat {{seconds}} detik, K memutar atau menjeda, < dan > mengubah kecepatan.",
     "expired": "Tautan ke rekaman ini sudah kedaluwarsa.",
     "otherBrowser": "Coba buka di browser lain."
   },
