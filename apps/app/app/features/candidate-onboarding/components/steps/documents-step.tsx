@@ -14,7 +14,7 @@ import { FileDropzone } from "@/components/file-dropzone"
 
 import { draftFiles } from "../../hooks/use-onboarding-draft"
 import {
-  DOCUMENT,
+  DOCUMENT_RULES,
   DOCUMENTS,
   PROOF_TYPES,
   REQUIRED_DOCUMENTS,
@@ -125,7 +125,7 @@ function DocumentRow({
       render={({ field }) => (
         <FileDropzone
           label={label}
-          rules={DOCUMENT}
+          rules={DOCUMENT_RULES[name]}
           layout="row"
           icon={ICONS[name]}
           value={field.value ?? null}

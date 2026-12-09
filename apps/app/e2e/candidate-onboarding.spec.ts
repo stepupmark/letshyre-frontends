@@ -194,6 +194,17 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(relievingLetter).toBeHidden()
   await expect(documents.getByText("0 of 3 added")).toBeVisible()
   const files = page.locator('input[type="file"]')
+  // the notice period proof, third in the list, takes a PDF only
+  await expect(documents.getByText("PDF, up to 5 MB")).toHaveCount(1)
+  await files.nth(2).setInputFiles({
+    name: "notice.docx",
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    buffer: Buffer.from("PK test"),
+  })
+  await expect(
+    documents.getByText("That file type isn't accepted. Use PDF.")
+  ).toBeVisible()
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))
   await files.nth(0).setInputFiles(pdf("experience.pdf"))
   await files.nth(0).setInputFiles(pdf("relieving.pdf"))

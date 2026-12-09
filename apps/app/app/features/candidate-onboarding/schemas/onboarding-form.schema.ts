@@ -71,7 +71,7 @@ export const PHOTO: FileRules = {
   accept: [".jpg", ".jpeg", ".png", ".webp"],
   maxBytes: 5 * 1024 * 1024,
 }
-export const DOCUMENT: FileRules = {
+const DOCUMENT: FileRules = {
   accept: [".pdf", ".doc", ".docx"],
   maxBytes: 5 * 1024 * 1024,
 }
@@ -114,6 +114,12 @@ export const DOCUMENTS = [
   "present_offer",
 ] as const
 export type DocumentField = (typeof DOCUMENTS)[number]
+export const DOCUMENT_RULES: Record<DocumentField, FileRules> = {
+  resignation_letter: DOCUMENT,
+  experience_letter: DOCUMENT,
+  notice_period_proof: { ...DOCUMENT, accept: [".pdf"] },
+  present_offer: DOCUMENT,
+}
 // every letter is optional for now; list one here to require it again
 export const REQUIRED_DOCUMENTS: readonly DocumentField[] = []
 /** The relieving or offer letter is asked for only once a proof type is chosen. */
@@ -198,8 +204,8 @@ export const makeSchema = (m: Messages) => {
 
   const document = (name: DocumentField) =>
     REQUIRED_DOCUMENTS.includes(name)
-      ? file(DOCUMENT, m.file)
-      : file(DOCUMENT, m.file).nullish()
+      ? file(DOCUMENT_RULES[name], m.file)
+      : file(DOCUMENT_RULES[name], m.file).nullish()
 
   const base = z.object({
     gender: z.string().refine((v) => oneOf(GENDERS, v), m.gender),
