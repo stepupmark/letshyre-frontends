@@ -27,7 +27,6 @@
   },
   "preview": {
     "interviewedFor": "{{role}} の面接",
-    "interview": "面接",
     "education": "学歴",
     "skills": "スキル"
   },

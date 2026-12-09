@@ -1,4 +1,4 @@
-import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { useTranslation } from "@workspace/i18n/react"
 import {
   Collapsible,
   CollapsibleContent,
@@ -10,7 +10,6 @@ import * as m from "motion/react-m"
 import type { ReactNode } from "react"
 
 import { duration, ease } from "@/lib/motion"
-import { relativeTime } from "@/lib/relative-time"
 
 import { nameOf } from "../../lib/result"
 import type { SearchResult } from "../../schemas/candidate-search.schema"
@@ -32,11 +31,8 @@ export function CandidateProfile({
   unlock: ReactNode
 }) {
   const { t } = useTranslation("candidateSearch")
-  const locale = useLocale()
   const name = nameOf(row, t("card.unnamed"))
   const role = row.interviewed_role ?? row.current_role
-  const score = row.interview_score
-  const interviews = row.completed_interviews_count ?? 0
   const education = (row.candidate_education ?? []).filter(
     (entry) => entry.degree ?? entry.institution
   )
@@ -71,36 +67,6 @@ export function CandidateProfile({
       </m.header>
 
       <div className="flex flex-col gap-6 px-5 pt-2 pb-6 sm:px-6">
-        {(score != null || interviews > 0) && (
-          <Section title={t("preview.interview")}>
-            {score != null && (
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="h-2 flex-1 overflow-hidden rounded-full bg-muted"
-                >
-                  <m.span
-                    className="block h-full origin-left rounded-full bg-brand rtl:origin-right"
-                    style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: duration.slow, ease, delay: 0.08 }}
-                  />
-                </span>
-              </div>
-            )}
-            {interviews > 0 && (
-              <p className="text-sm text-muted-foreground tabular-nums">
-                {t("card.interviews", { count: interviews })}
-                {row.last_interview_date &&
-                  ` · ${t("card.lastInterview", {
-                    when: relativeTime(row.last_interview_date, locale),
-                  })}`}
-              </p>
-            )}
-          </Section>
-        )}
-
         {skills.length > 0 && (
           <Section title={t("preview.skills")}>
             <ul className="flex flex-wrap gap-1.5">

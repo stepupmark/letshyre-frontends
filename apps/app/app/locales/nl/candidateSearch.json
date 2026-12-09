@@ -30,7 +30,6 @@
   },
   "preview": {
     "interviewedFor": "Interview voor {{role}}",
-    "interview": "Interview",
     "education": "Opleiding",
     "skills": "Vaardigheden"
   },
