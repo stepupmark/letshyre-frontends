@@ -53,7 +53,7 @@ export function MatchDialog({
         if (!next) onClose()
       }}
     >
-      <DialogContent className="flex max-h-[min(85dvh,44rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
+      <DialogContent className="flex max-h-[min(85dvh,44rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl lg:max-w-2xl">
         <DialogHeader className="flex-row items-center gap-3 border-b bg-brand-muted/40 p-4 pe-12 text-start">
           {match && <MatchAvatar match={match} />}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
