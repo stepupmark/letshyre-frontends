@@ -49,6 +49,7 @@
     "sectionCopied": "このセクションへのリンクをコピーしました",
     "byTeam": "LetsHyreチーム",
     "by": "{{name}}（{{role}}）",
+    "reviewedBy": "確認：{{name}}（{{role}}）",
     "draft": "下書き",
     "scheduled": "公開予定",
     "share": "この記事を共有",

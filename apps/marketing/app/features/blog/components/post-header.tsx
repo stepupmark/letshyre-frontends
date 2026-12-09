@@ -22,6 +22,7 @@ const initials = (name: string) =>
 function Byline({ post }: { post: Post }) {
   const { t } = useTranslation("blog")
   const author = post.author ? AUTHORS[post.author] : undefined
+  const reviewer = post.reviewedBy ? AUTHORS[post.reviewedBy] : undefined
 
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -55,6 +56,14 @@ function Byline({ post }: { post: Post }) {
             t("post.byTeam")
           )}
         </p>
+        {reviewer && (
+          <p className="text-sm text-muted-foreground">
+            {t("post.reviewedBy", {
+              name: reviewer.name,
+              role: reviewer.jobTitle,
+            })}
+          </p>
+        )}
         <PostFacts post={post} />
       </div>
     </div>

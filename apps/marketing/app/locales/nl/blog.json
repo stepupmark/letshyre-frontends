@@ -49,6 +49,7 @@
     "sectionCopied": "Link naar deze sectie gekopieerd",
     "byTeam": "Door het LetsHyre-team",
     "by": "Door {{name}}, {{role}}",
+    "reviewedBy": "Gecontroleerd door {{name}}, {{role}}",
     "draft": "Concept",
     "scheduled": "Gepland",
     "share": "Deel dit artikel",

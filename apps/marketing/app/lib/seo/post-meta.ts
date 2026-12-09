@@ -40,6 +40,7 @@ export function postMeta({ matches, params }: MetaArgs): MetaDescriptor[] {
           name: post.title,
           description: post.description,
           dateModified: modified,
+          reviewedBy: post.reviewedBy ? AUTHORS[post.reviewedBy] : undefined,
         }),
         blogPostingSchema({
           lang,

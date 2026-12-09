@@ -20,6 +20,10 @@ export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 // the time is UTC and optional; it only orders posts published on the same day
 const PUBLISHED = /^\d{4}-\d{2}-\d{2}(?:T(?:[01]\d|2[0-3]):[0-5]\d)?$/
 
+const person = z
+  .string()
+  .refine((id) => id in AUTHORS, "isn't in app/lib/blog/authors.ts")
+
 const frontmatterSchema = z
   .strictObject({
     title: z.string().min(1),
@@ -39,10 +43,8 @@ const frontmatterSchema = z
     audience: z.enum(AUDIENCES),
     topic: z.enum(TOPICS),
     tags: z.array(z.enum(TAGS)).max(3).default([]),
-    author: z
-      .string()
-      .refine((id) => id in AUTHORS, "isn't in app/lib/blog/authors.ts")
-      .optional(),
+    author: person.optional(),
+    reviewedBy: person.optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
   })

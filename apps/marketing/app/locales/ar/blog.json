@@ -49,6 +49,7 @@
     "sectionCopied": "تم نسخ رابط هذا القسم",
     "byTeam": "بقلم فريق LetsHyre",
     "by": "بقلم {{name}}، {{role}}",
+    "reviewedBy": "راجعه {{name}}، {{role}}",
     "draft": "مسودة",
     "scheduled": "مجدول",
     "share": "شارك هذا المقال",

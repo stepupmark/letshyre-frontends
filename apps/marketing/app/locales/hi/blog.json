@@ -49,6 +49,7 @@
     "sectionCopied": "इस सेक्शन का लिंक कॉपी हो गया",
     "byTeam": "LetsHyre टीम की ओर से",
     "by": "{{name}}, {{role}} द्वारा",
+    "reviewedBy": "{{name}}, {{role}} द्वारा समीक्षित",
     "draft": "ड्राफ़्ट",
     "scheduled": "शेड्यूल्ड",
     "share": "यह पोस्ट शेयर करें",

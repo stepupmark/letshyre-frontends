@@ -49,6 +49,7 @@
     "sectionCopied": "Ссылка на этот раздел скопирована",
     "byTeam": "Команда LetsHyre",
     "by": "{{name}}, {{role}}",
+    "reviewedBy": "Проверено: {{name}}, {{role}}",
     "draft": "Черновик",
     "scheduled": "Запланировано",
     "share": "Поделиться статьёй",

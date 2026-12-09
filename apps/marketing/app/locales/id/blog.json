@@ -49,6 +49,7 @@
     "sectionCopied": "Tautan ke bagian ini disalin",
     "byTeam": "Oleh tim LetsHyre",
     "by": "Oleh {{name}}, {{role}}",
+    "reviewedBy": "Ditinjau oleh {{name}}, {{role}}",
     "draft": "Draf",
     "scheduled": "Terjadwal",
     "share": "Bagikan artikel ini",

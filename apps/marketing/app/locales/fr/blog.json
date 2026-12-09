@@ -49,6 +49,7 @@
     "sectionCopied": "Lien vers cette section copié",
     "byTeam": "Par l'équipe LetsHyre",
     "by": "Par {{name}}, {{role}}",
+    "reviewedBy": "Relu par {{name}}, {{role}}",
     "draft": "Brouillon",
     "scheduled": "Programmé",
     "share": "Partager cet article",
