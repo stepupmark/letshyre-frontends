@@ -3,7 +3,7 @@ import { bandOf } from "@/lib/score-band"
 import type { Match } from "../schemas/job-matches.schema"
 
 export const matchScore = (match: Match) =>
-  Math.round(match.ai_match?.ai_matching_score ?? match.score ?? 0)
+  match.ai_match?.ai_matching_score ?? match.score ?? 0
 
 export const bestInterview = (match: Match) => {
   const scores = (match.interview_attempts ?? [])

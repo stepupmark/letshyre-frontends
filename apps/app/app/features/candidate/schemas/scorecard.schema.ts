@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-// scores arrive as numbers or numeric strings
+// scores arrive as numbers or numeric strings, sometimes with decimals
 const score = z
   .union([z.number(), z.string()])
   .nullish()
@@ -11,7 +11,7 @@ const score = z
       value === "" ||
       !Number.isFinite(n)
       ? null
-      : Math.round(n)
+      : n
   })
 
 const text = z.string().nullish()

@@ -13,3 +13,14 @@ export const formatPercent = (value: number, locale: string, signed = false) =>
     style: "percent",
     signDisplay: signed ? "exceptZero" : "auto",
   }).format(value)
+
+/** 24.5 → "24.5" and 80 → "80": a score keeps the precision the API sends. */
+export const formatScore = (value: number, locale: string) =>
+  new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
+
+/** 24.5 → "24.5%". */
+export const formatScorePercent = (value: number, locale: string) =>
+  new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 2,
+  }).format(value / 100)

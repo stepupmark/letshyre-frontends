@@ -2,6 +2,7 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
 import * as m from "motion/react-m"
 
+import { formatScorePercent } from "@/lib/format"
 import { duration, ease } from "@/lib/motion"
 
 import { bestInterview, matchScore } from "../lib/job-matches"
@@ -16,8 +17,7 @@ export function MatchBreakdown({
 }) {
   const { t } = useTranslation("matches")
   const locale = useLocale()
-  const percent = (value: number) =>
-    new Intl.NumberFormat(locale, { style: "percent" }).format(value / 100)
+  const percent = (value: number) => formatScorePercent(value, locale)
   const ai = match.ai_match
   const parts = [
     { key: "role", label: t("scores.role"), value: ai?.role_match_score },
@@ -64,7 +64,7 @@ function Part({
   delay: number
 }) {
   const known = value != null
-  const n = known ? Math.min(100, Math.max(0, Math.round(value))) : 0
+  const n = known ? Math.min(100, Math.max(0, value)) : 0
   return (
     <div className="flex items-center gap-2">
       <dt className="w-16 shrink-0 truncate text-muted-foreground">{label}</dt>
@@ -81,7 +81,7 @@ function Part({
           />
         </span>
       </span>
-      <dd className="w-10 shrink-0 text-end font-medium tabular-nums">
+      <dd className="w-12 shrink-0 text-end font-medium tabular-nums">
         {known ? format(n) : "—"}
       </dd>
     </div>

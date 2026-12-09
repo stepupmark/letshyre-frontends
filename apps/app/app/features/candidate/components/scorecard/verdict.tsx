@@ -10,6 +10,7 @@ import type { ReactNode } from "react"
 
 import { AnimatedNumber } from "@/components/animated-number"
 import { StatusBadge } from "@/components/status-badge"
+import { formatScore } from "@/lib/format"
 import { bandOf, type Band } from "@/lib/score-band"
 
 import { placeOf } from "../../lib/profile-format"
@@ -98,7 +99,7 @@ export function Verdict({
             label={
               score === null
                 ? t("summary.notScored")
-                : t("ring.score", { score })
+                : t("ring.score", { score: formatScore(score, locale) })
             }
           >
             {score === null ? (

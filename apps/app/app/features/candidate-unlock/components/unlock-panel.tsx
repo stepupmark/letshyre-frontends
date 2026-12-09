@@ -15,6 +15,7 @@ import { AppLink } from "@/components/app-link"
 import { LoadError } from "@/components/query-state"
 import { StatusBadge } from "@/components/status-badge"
 import { creditsQuery } from "@/lib/credits"
+import { formatScore } from "@/lib/format"
 import { duration, ease } from "@/lib/motion"
 import { buttonLink } from "@/lib/button-link"
 
@@ -182,7 +183,7 @@ export function UnlockPanel({
                           choice.score != null && (
                             <span className="shrink-0 text-xs text-muted-foreground tabular-nums group-data-selected:text-brand-text">
                               {t("panel.score", {
-                                score: Math.round(choice.score),
+                                score: formatScore(choice.score, locale),
                               })}
                             </span>
                           )
