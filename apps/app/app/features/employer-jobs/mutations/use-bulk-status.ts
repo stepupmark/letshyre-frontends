@@ -29,18 +29,21 @@ export function useBulkStatus() {
             }),
             t("common:undo"),
             () => {
-              change.mutate(
-                done.map((id) => ({ id, status: before.get(id) ?? "open" })),
-                {
-                  onSuccess: (undone) => {
+              // the selection is cleared by now, so the toolbar that owns this
+              // hook is gone and mutate's own callbacks would never run
+              change
+                .mutateAsync(
+                  done.map((id) => ({ id, status: before.get(id) ?? "open" }))
+                )
+                .then(
+                  (undone) => {
                     if (undone.length === done.length) toast(t("list.undone"))
                     else toast.error(t("list.undoFailed"))
                   },
-                  onError: () => {
+                  () => {
                     toast.error(t("list.undoFailed"))
-                  },
-                }
-              )
+                  }
+                )
             }
           )
         },
