@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { expect, test } from "./fixtures.ts"
 import { jsonLdOf, metaOf, titleOf } from "../scripts/html.ts"
 import { SEO_ALLOWLIST } from "./seo-allowlist.ts"
-import { SITEMAP } from "./sitemap.ts"
+import { PAGES } from "./pages.ts"
 
 interface BaselinePage {
   url: string
@@ -37,7 +37,7 @@ const allowed = (path: string, field: string) =>
 test.describe("seo baseline", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "static HTML")
 
-  for (const { path: url } of SITEMAP) {
+  for (const { path: url } of PAGES) {
     const path = Object.entries(RENAMED).reduce(
       (p, [from, to]) => p.replace(new RegExp(`${to}$`), from),
       url

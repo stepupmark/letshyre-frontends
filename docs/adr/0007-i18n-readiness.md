@@ -10,8 +10,10 @@ broken, and machine translation without review risks wrong or rude copy in front
 ## Decision
 
 - English is the source. Catalogs live per app in `app/locales/<lng>/<ns>.json` with typed keys.
-- **Marketing:** a page is published in a locale (prerendered, in the sitemap and hreflang) only
-  when that page's namespaces are complete.
+- **Marketing:** a page is published in a locale (prerendered and in the language switcher) only
+  when that page's namespaces are complete. It is indexed (in the sitemap and hreflang, without
+  `noindex`) only once the locale is listed in `REVIEWED_LOCALES` in `app/lib/pages.ts` after
+  native review. Until then readers can use it but search engines are told to skip it.
 - **App:** a locale is offered only when every app namespace passes the blocking checks (missing
   keys, placeholders, plural forms) **and** it is listed in `apps/app/app/locales/reviewed.json`
   after native review. Otherwise the whole app falls back to English.

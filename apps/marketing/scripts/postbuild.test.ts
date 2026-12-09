@@ -107,6 +107,14 @@ describe("sitemap and robots", () => {
     expect(renderRobots(SITE, false)).toBe("User-agent: *\nAllow: /\n")
     expect(renderRobots(SITE, true)).toContain(`Sitemap: ${SITE}/sitemap.xml`)
   })
+
+  it("names each AI crawler group with its own rule on an indexable build", () => {
+    const robots = renderRobots(SITE, true)
+    expect(robots).toMatch(/User-agent: OAI-SearchBot\n[\s\S]*?\nAllow: \//)
+    expect(robots).toMatch(/User-agent: GPTBot\n[\s\S]*?\nAllow: \//)
+    expect(robots).not.toContain("Disallow")
+    expect(renderRobots(SITE, false)).not.toContain("GPTBot")
+  })
 })
 
 describe("llms.txt", () => {

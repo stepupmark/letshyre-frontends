@@ -1,6 +1,6 @@
 import { axe, expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
-import { otherEngine, SITEMAP } from "./sitemap.ts"
+import { otherEngine, PAGES } from "./pages.ts"
 
 // Open states are covered next to their feature: mobile menu and newsletter in
 // header.spec, form errors in contact.spec, chat in assistant.spec.
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await mockApi(page)
 })
 
-for (const { path, lang } of SITEMAP) {
+for (const { path, lang } of PAGES) {
   test(`${path}: no axe violations`, async ({ page }, info) => {
     test.skip(otherEngine(lang, info.project.name), "chromium only")
     await page.goto(path)

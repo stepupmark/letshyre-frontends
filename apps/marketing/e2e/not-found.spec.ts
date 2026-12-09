@@ -1,5 +1,5 @@
 import { axe, expect, test } from "./fixtures.ts"
-import { SITEMAP } from "./sitemap.ts"
+import { PAGES } from "./pages.ts"
 
 for (const url of ["/404", "/en/does-not-exist", "/xx/nonsense"]) {
   test(`${url}: English 404 inside the site, with a way home`, async ({
@@ -34,7 +34,7 @@ test("a 404 under a locale switches to that language", async ({ page }) => {
   // home links straight to English until the Hindi home page ships, never through a redirect
   await expect(page.getByRole("link", { name: "होम पर जाएं" })).toHaveAttribute(
     "href",
-    SITEMAP.some((entry) => entry.path === "/hi") ? "/hi" : "/en"
+    PAGES.some((entry) => entry.path === "/hi") ? "/hi" : "/en"
   )
 })
 

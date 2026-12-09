@@ -43,8 +43,50 @@ ${entries.join("\n")}
 `
 }
 
+// Named so the policy is on record and each group can be changed on its own (ADR 0020).
+// A crawler that matches a named group ignores the `*` group.
+const AI_CRAWLERS: Record<
+  "answers" | "training",
+  { allow: boolean; agents: readonly string[] }
+> = {
+  // fetch pages to answer or cite them in AI search and chat
+  answers: {
+    allow: true,
+    agents: [
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "DuckAssistBot",
+      "MistralAI-User",
+      "Amazonbot",
+    ],
+  },
+  // collect text to train models
+  training: {
+    allow: true,
+    agents: [
+      "GPTBot",
+      "ClaudeBot",
+      "Google-Extended",
+      "Applebot-Extended",
+      "CCBot",
+      "Meta-ExternalAgent",
+      "Bytespider",
+    ],
+  },
+}
+
 // a noindex build still lets crawlers in: a page they can't fetch can't tell them it's noindex
 export function renderRobots(site: string, indexable: boolean): string {
   if (!indexable) return "User-agent: *\nAllow: /\n"
-  return `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
+  const groups = Object.values(AI_CRAWLERS).map(({ allow, agents }) =>
+    [
+      ...agents.map((agent) => `User-agent: ${agent}`),
+      allow ? "Allow: /" : "Disallow: /",
+    ].join("\n")
+  )
+  return `${["User-agent: *\nAllow: /", ...groups].join("\n\n")}\n\nSitemap: ${site}/sitemap.xml\n`
 }

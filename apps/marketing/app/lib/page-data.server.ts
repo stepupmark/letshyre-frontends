@@ -34,7 +34,7 @@ import { renderFeed } from "./blog/feed"
 import { relatedPosts } from "./blog/related"
 import { summarize } from "./blog/search"
 import { catalogReadiness, loadMessages } from "./messages.server"
-import { LAYOUT_NAMESPACES, PAGES, type PageId } from "./pages"
+import { LAYOUT_NAMESPACES, PAGES, type PageId, UNLISTED_PAGES } from "./pages"
 import { SITE } from "./seo/site"
 
 const notFound = () => data(null, { status: 404 })
@@ -77,7 +77,12 @@ export function layoutData(lang: string | undefined) {
 export function pageData(lang: string | undefined, id: PageId) {
   const locales = readyLocales(id)
   if (!isLocale(lang) || !locales.includes(lang)) throw notFound()
-  return { messages: loadMessages(lang, PAGES[id].namespaces), locales }
+  return {
+    messages: loadMessages(lang, PAGES[id].namespaces),
+    locales,
+    // decided here so the list stays out of the client bundle
+    unlisted: UNLISTED_PAGES.includes(id),
+  }
 }
 
 export function blogData(lang: string | undefined, pageParam?: string) {

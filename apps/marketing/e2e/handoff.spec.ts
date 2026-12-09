@@ -3,7 +3,7 @@ import { loadEnv } from "vite"
 
 import { expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
-import { SITEMAP } from "./sitemap.ts"
+import { PAGES } from "./pages.ts"
 
 // docs/baseline/url-contract.md §3: the only dashboard paths marketing may link to
 const CONTRACT = [
@@ -27,7 +27,7 @@ const APP_PATHS =
 
 test.skip(({ browserName }) => browserName !== "chromium", "link audit")
 
-for (const { path } of SITEMAP.filter((p) => p.lang === "en")) {
+for (const { path } of PAGES.filter((p) => p.lang === "en")) {
   test(`${path}: app links follow the contract`, async ({ page }) => {
     await mockApi(page)
     await page.goto(path)

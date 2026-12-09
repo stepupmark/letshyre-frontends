@@ -53,13 +53,31 @@ export const PAGES = {
 
 export type PageId = keyof typeof PAGES
 
-/** Pages up for review: noindex and left out of the sitemap. */
-export const PREVIEW_PAGES: readonly PageId[] = []
-
 /** A retiring page and its successor. Each locale drops the old page once the successor ships there. */
 export const REPLACED_BY: Partial<Record<PageId, PageId>> = {
   interview: "candidateGuide",
 }
+
+/** Never indexed or in the sitemap: pages up for review, and retiring pages, which 404 once replaced. */
+export const UNLISTED_PAGES: readonly PageId[] = [
+  "employers",
+  "candidates",
+  "interview",
+]
+
+/**
+ * Locales whose translations a person has reviewed (ADR 0007). Others are published for readers
+ * but noindex, and left out of hreflang and the sitemap.
+ */
+const REVIEWED_LOCALES: readonly string[] = ["en"]
+
+export const isReviewed = (lang: string) => REVIEWED_LOCALES.includes(lang)
+
+/** The locales a page in `lang` names in hreflang: the reviewed ones, or none from an unreviewed page. */
+export const listedLocales = <L extends string>(
+  lang: L,
+  published: readonly L[]
+): L[] => (isReviewed(lang) ? published.filter(isReviewed) : [])
 
 /** Drops each retiring page from the locales its successor already ships in. */
 export function withoutReplaced<L>(ready: Map<PageId, L[]>): Map<PageId, L[]> {

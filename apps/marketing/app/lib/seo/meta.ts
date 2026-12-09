@@ -8,6 +8,7 @@ import type { MetaDescriptor } from "react-router"
 
 import { feedPath } from "../blog/paths"
 import { env } from "../env"
+import { isReviewed, listedLocales } from "../pages"
 import { type JsonLd, organizationSchema, websiteSchema } from "./schema"
 import { absUrl, SITE } from "./site"
 
@@ -17,7 +18,7 @@ interface MetaInput {
   path: string
   title: string
   description: string
-  /** Locales the page is published in. Drives hreflang. */
+  /** Locales the page is published in; hreflang names the reviewed ones. */
   locales: readonly Locale[]
   og?: string
   /** A share image by its built path, in place of `/og/<og>.jpg`; same 1024 × 535 size. */
@@ -32,14 +33,17 @@ export function buildMeta({
   path,
   title,
   description,
-  locales,
+  locales: published,
   og = "default",
   image: imagePath = `/og/${og}.jpg`,
   jsonLd = [],
-  robots = env.VITE_INDEXABLE ? "index, follow" : "noindex, nofollow",
+  robots = env.VITE_INDEXABLE && isReviewed(lang)
+    ? "index, follow"
+    : "noindex, nofollow",
   article,
 }: MetaInput): MetaDescriptor[] {
   const url = absUrl(localePath(lang, path))
+  const locales = listedLocales(lang, published)
   const image = absUrl(imagePath)
   const alt = `${SITE.name}: ${title}`
 

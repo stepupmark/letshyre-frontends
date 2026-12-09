@@ -40,7 +40,9 @@ The glossary is `/:lang/blogs/glossary`, one page per entry at `/:lang/blogs/glo
 locales with an entry. Saved posts are a view of the index, `/:lang/blogs?saved=1`, kept in the
 reader's browser.
 `/:lang/interview-guide` is dropped in each locale the candidate guide ships in; today that's `en`
-only (`REPLACED_BY` in `app/lib/pages.ts`), so `/en/interview-guide` is a 404.
+only (`REPLACED_BY` in `app/lib/pages.ts`), so `/en/interview-guide` is a 404. Where it is still
+served it is `noindex` and not in the sitemap (`UNLISTED_PAGES`), so no URL that will 404 later
+is ever indexed.
 
 The blog's URLs (`e2e/url-contract.spec.ts` checks each):
 
