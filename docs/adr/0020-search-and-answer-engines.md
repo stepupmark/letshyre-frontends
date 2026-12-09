@@ -28,6 +28,15 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
   AI crawlers are named in two groups, answers (OAI-SearchBot, PerplexityBot, Claude-SearchBot…)
   and training (GPTBot, ClaudeBot, Google-Extended, CCBot…), both allowed, in `AI_CRAWLERS` in
   `scripts/sitemap.ts`, so either can be closed on its own. Decided 2026-12-09.
+- Prices are in the prerendered HTML for crawlers that don't run JS. `app/lib/price-snapshot.json`
+  holds the API's last answer; the home and pricing loaders read it through the API package's own
+  parsers, so a snapshot the API couldn't have sent fails the build. The page renders it, then the
+  live API replaces it after hydration. Pricing carries an `Offer` per plan and a per-credit
+  `UnitPriceSpecification`, home an `AggregateOffer`, all without GST. When prices change, update
+  the snapshot in the same change as the API. Decided 2026-12-09.
+- `llms.txt` also lists the blog's topic hubs and the glossary with each term's short definition.
+- A post can name a `reviewedBy` from `app/lib/blog/authors.ts`. The post shows "Reviewed by" and
+  its WebPage carries `reviewedBy`, which is where Google reads it.
 - Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
   `noindex` and stay out of the sitemap, hreflang and `llms.txt` (ADR 0007).
 - The app's shell carries a title and a link preview with no personal data. App pages stay
@@ -45,10 +54,6 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 
 ## Open
 
-- **Prices for crawlers that don't run JS.** Pro, Business and top-up prices load from the API in
-  the browser, so the prerendered pricing page says "Loading current prices". A build-time snapshot
-  would answer "how much does LetsHyre cost" for AI crawlers. The cost is a build that depends on
-  the API, and a redeploy whenever prices change.
 - **IndexNow**, which pings Bing (and the AI search built on it) when pages change, once there is a
   host and a deploy step to run it from.
 

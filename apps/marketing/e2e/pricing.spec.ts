@@ -2,6 +2,18 @@ import type { Page } from "@playwright/test"
 
 import { axe, expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
+import snapshot from "../app/lib/price-snapshot.json" with { type: "json" }
+
+const planPrice = (slug: string) =>
+  Number(
+    snapshot.plans.data.results.find((plan) => plan.slug === slug)?.base_price
+  )
+const rupees = (amount: number) =>
+  new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount)
 
 const card = (page: Page, name: string) =>
   page.locator("[data-slot=card]", {
@@ -30,16 +42,16 @@ test("shows live prices and hands off to the right place", async ({ page }) => {
   await axe(page)
 })
 
-test("holds the layout with skeletons while prices load", async ({ page }) => {
+test("shows the build's prices until the live ones load", async ({ page }) => {
   await mockApi(page, { prices: "hang" })
   await page.goto("/en/pricing")
-  await expect(card(page, "Pro").getByTestId("price-skeleton")).toBeVisible()
+  await expect(card(page, "Pro")).toContainText(rupees(planPrice("pro")))
+  await expect(card(page, "Business")).toContainText(
+    rupees(planPrice("business"))
+  )
   await expect(
     page.getByRole("status").filter({ hasText: "Loading current prices" })
-  ).toHaveCount(1)
-  // every plan and top-up pack is already laid out
-  for (const name of ["Free", "Pro", "Business", "Custom"])
-    await expect(card(page, name)).toBeVisible()
+  ).toHaveCount(0)
   await expect(
     page
       .getByRole("region", { name: "Need more credits?" })
@@ -84,14 +96,34 @@ test("on small screens the picker swaps the compared plan", async ({
   ).toBeHidden()
 })
 
-test("ships FAQPage, BreadcrumbList and WebPage JSON-LD", async ({
+test("ships prices and their offers in the HTML, before any JS", async ({
   request,
 }) => {
   const html = await (await request.get("/en/pricing")).text()
-  const types = [
+  const blocks = [
     ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
-  ].map((m) => (JSON.parse(m[1] ?? "{}") as { "@type": string })["@type"])
-  expect(types).toEqual(
-    expect.arrayContaining(["FAQPage", "BreadcrumbList", "WebPage"])
+  ].map(
+    (m) =>
+      JSON.parse(m[1] ?? "{}") as {
+        "@type": string
+        offers?: { name: string; price: string }[]
+      }
   )
+  expect(blocks.map((block) => block["@type"])).toEqual(
+    expect.arrayContaining([
+      "FAQPage",
+      "BreadcrumbList",
+      "WebPage",
+      "SoftwareApplication",
+    ])
+  )
+  const offers = blocks.find(
+    (b) => b["@type"] === "SoftwareApplication"
+  )?.offers
+  for (const slug of ["pro", "business"]) {
+    expect(html).toContain(rupees(planPrice(slug)))
+    expect(offers?.map((offer) => offer.price)).toContain(
+      String(planPrice(slug))
+    )
+  }
 })

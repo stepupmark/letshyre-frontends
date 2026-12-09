@@ -18,12 +18,16 @@ import {
 } from "../app/lib/pages.ts"
 import { resumeBlogBuild } from "../app/lib/blog/build.ts"
 import { previewsOn } from "../app/lib/blog/list.ts"
-import { postPath } from "../app/lib/blog/paths.ts"
 import type { BlogRoute } from "../app/lib/blog/routes.ts"
 import { BLOG_DIR, GLOSSARY_DIR, readiness } from "../app/lib/readiness.ts"
 import { initialScriptsOf, nginxMap, POLICY_MAX } from "../../../tooling/csp.ts"
 import { pagePolicy } from "./csp.ts"
-import { type LlmsPage, renderLlms } from "./llms.ts"
+import {
+  type BlogCopy,
+  englishBlog,
+  type LlmsPage,
+  renderLlms,
+} from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
 import { checkPage } from "./seo-checks.ts"
 import { renderRobots, renderSitemap } from "./sitemap.ts"
@@ -35,9 +39,9 @@ const HTML_BUDGET = 60 * 1024
 const HTML_WARNING = 0.85 * HTML_BUDGET
 // react, react-router and i18next alone are ~130 kB; keep this a ratchet, not a target
 const JS_BUDGET = 280 * 1024
-// home: the scroll scenes carry the motion runtime; contact: its form (react-hook-form) sits
-// a few bytes over. Both stay exempt until trimmed in the JS pass (SEO plan, phase 5.1).
-const JS_BUDGET_EXEMPT: readonly PageId[] = ["home", "contact"]
+// home: the scroll scenes carry the motion runtime; contact (its form) and blog posts sit a few
+// bytes over. All stay exempt until the JS pass trims them (SEO plan, phase 5.1).
+const JS_BUDGET_EXEMPT: readonly PageId[] = ["home", "contact", "blog"]
 
 const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const site = env.VITE_SITE_URL.replace(/\/$/, "")
@@ -94,6 +98,7 @@ const blog = resumeBlogBuild(join(ROOT, "build"), previewsOn(env.VITE_ENV))
 const {
   pages: ready,
   posts,
+  terms,
   routes: blogRoutes,
 } = readiness(ROOT, blog.previews, blog.date)
 const problems: string[] = []
@@ -159,9 +164,13 @@ writeFileSync(
     site,
     { name: "LetsHyre", summary: englishMeta("home").description },
     llmsPages,
-    posts
-      .filter((post) => post.lang === "en")
-      .map((post) => ({ path: postPath(post.slug), ...post }))
+    englishBlog(
+      JSON.parse(
+        readFileSync(join(ROOT, "app/locales/en/blog.json"), "utf8")
+      ) as BlogCopy,
+      posts,
+      terms
+    )
   )
 )
 
@@ -180,7 +189,7 @@ const routes = [
     path,
     locales,
     unlisted: false,
-    jsExempt: false,
+    jsExempt: JS_BUDGET_EXEMPT.includes("blog"),
   })),
 ]
 

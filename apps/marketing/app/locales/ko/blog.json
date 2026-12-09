@@ -49,6 +49,7 @@
     "sectionCopied": "이 섹션 링크를 복사했습니다",
     "byTeam": "LetsHyre 팀",
     "by": "{{name}}, {{role}}",
+    "reviewedBy": "검토: {{name}}, {{role}}",
     "draft": "초안",
     "scheduled": "예약됨",
     "share": "이 글 공유",

@@ -7,5 +7,5 @@ export interface Author {
   photo?: string
 }
 
-/** People who sign posts, by the id a post's `author` uses. Unsigned posts are the team's. */
+/** People who sign or review posts, by the id a post's `author` or `reviewedBy` uses. Unsigned posts are the team's. */
 export const AUTHORS: Readonly<Record<string, Author>> = {}

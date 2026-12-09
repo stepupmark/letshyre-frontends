@@ -1,5 +1,6 @@
 import { type Locale, localePath } from "@workspace/i18n"
 
+import { aggregateOffer, type PriceSnapshot } from "@/lib/prices"
 import type { Translate } from "@/lib/seo/page-meta"
 import {
   faqSchema,
@@ -14,10 +15,12 @@ export function homeJsonLd({
   lang,
   t,
   path,
+  data,
 }: {
   lang: Locale
   t: Translate
   path: string
+  data: { prices?: PriceSnapshot } | undefined
 }): JsonLd[] {
   const faq = t("faq.items", { returnObjects: true }) as unknown
   return [
@@ -27,6 +30,7 @@ export function homeJsonLd({
       description: t("meta.schemaDescription"),
       os: "Web",
       url: absUrl(localePath(lang, path)),
+      ...(data?.prices && { offers: aggregateOffer(data.prices) }),
     }),
     ...(Array.isArray(faq) ? [faqSchema(faq)] : []),
     webPageSchema({

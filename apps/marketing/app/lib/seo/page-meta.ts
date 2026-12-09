@@ -8,6 +8,7 @@ import {
 import type { MetaArgs, MetaDescriptor } from "react-router"
 
 import { PAGES, type PageId } from "../pages"
+import type { PriceSnapshot } from "../prices"
 import { buildMeta } from "./meta"
 import { breadcrumbSchema, type JsonLd } from "./schema"
 
@@ -15,6 +16,7 @@ interface PageData {
   messages?: Messages
   locales?: Locale[]
   unlisted?: boolean
+  prices?: PriceSnapshot
 }
 
 /** Untyped lookup into the page namespace, for keys every page shares. */
@@ -58,7 +60,12 @@ export function metaContext({
  */
 export function pageMeta(
   id: PageId,
-  jsonLd?: (ctx: { lang: Locale; t: Translate; path: string }) => JsonLd[]
+  jsonLd?: (ctx: {
+    lang: Locale
+    t: Translate
+    path: string
+    data: PageData | undefined
+  }) => JsonLd[]
 ) {
   return ({ matches, params }: MetaArgs): MetaDescriptor[] => {
     const { lang, i18n, t: tr } = metaContext({ matches, params })
@@ -84,7 +91,10 @@ export function pageMeta(
       locales,
       og: page.og,
       robots: data?.unlisted ? "noindex, nofollow" : undefined,
-      jsonLd: [...crumbs, ...(jsonLd?.({ lang, t, path: page.path }) ?? [])],
+      jsonLd: [
+        ...crumbs,
+        ...(jsonLd?.({ lang, t, path: page.path, data }) ?? []),
+      ],
     })
   }
 }

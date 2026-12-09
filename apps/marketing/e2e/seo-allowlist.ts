@@ -39,6 +39,12 @@ export const SEO_ALLOWLIST: {
       "the Free plan gives 10 credits, not the 5 the old description said",
   },
   {
+    page: "/pricing",
+    field: "jsonLd",
+    reason:
+      "a SoftwareApplication with an Offer per plan, so prices are in the HTML (ADR 0020)",
+  },
+  {
     page: "",
     field: "title",
     reason: "home copy rewritten around hiring experienced professionals",

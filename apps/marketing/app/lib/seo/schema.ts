@@ -22,7 +22,6 @@ export const organizationSchema = (): JsonLd => ({
     contactType: "Customer Support",
     email: SITE.email,
     url: absUrl("/en/contact"),
-    availableLanguage: LOCALES,
   },
 })
 
@@ -37,6 +36,13 @@ export const websiteSchema = (): JsonLd => ({
   publisher: { "@id": `${SITE.url}/#organization` },
 })
 
+const person = (who: Author): JsonLd => ({
+  "@type": "Person",
+  name: who.name,
+  jobTitle: who.jobTitle,
+  ...(who.url ? { url: who.url, sameAs: [who.url] } : {}),
+})
+
 /** A node on another part of the graph, by `@id`. */
 export const ref = (fragment: string) => ({ "@id": `${SITE.url}/#${fragment}` })
 
@@ -49,6 +55,7 @@ export function webPageSchema({
   dateModified,
   about,
   mainEntity,
+  reviewedBy,
 }: {
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage"
   lang: Locale
@@ -59,6 +66,8 @@ export function webPageSchema({
   /** What the page is about, by `ref()`; it must be defined on the same page. */
   about?: JsonLd
   mainEntity?: JsonLd
+  /** Who checked the page's facts; Google reads it from the WebPage, not the article. */
+  reviewedBy?: Author
 }): JsonLd {
   const url = absUrl(localePath(lang, path))
   return {
@@ -74,6 +83,7 @@ export function webPageSchema({
     ...(dateModified ? { dateModified } : {}),
     ...(about ? { about } : {}),
     ...(mainEntity ? { mainEntity } : {}),
+    ...(reviewedBy ? { reviewedBy: person(reviewedBy) } : {}),
   }
 }
 
@@ -123,14 +133,7 @@ export function blogPostingSchema({
     inLanguage: lang,
     image: absUrl(image),
     // unsigned posts are the team's, so the organization is their author (ADR 0021)
-    author: author
-      ? {
-          "@type": "Person",
-          name: author.name,
-          jobTitle: author.jobTitle,
-          ...(author.url ? { url: author.url, sameAs: [author.url] } : {}),
-        }
-      : { "@id": `${SITE.url}/#organization` },
+    author: author ? person(author) : { "@id": `${SITE.url}/#organization` },
     publisher: { "@id": `${SITE.url}/#organization` },
     isPartOf: { "@id": `${SITE.url}/#website` },
   }
@@ -178,6 +181,7 @@ export const softwareApplicationSchema = ({
   os,
   url,
   downloadUrl,
+  offers = { "@type": "Offer", price: "0", priceCurrency: "INR" },
 }: {
   /** Fragment for its `@id`, so pages can point at it. */
   id: string
@@ -186,6 +190,8 @@ export const softwareApplicationSchema = ({
   os: string
   url: string
   downloadUrl?: string
+  /** Free unless given. */
+  offers?: JsonLd | JsonLd[]
 }): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -196,6 +202,6 @@ export const softwareApplicationSchema = ({
   applicationCategory: "BusinessApplication",
   url,
   ...(downloadUrl && { downloadUrl }),
-  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  offers,
   publisher: { "@id": `${SITE.url}/#organization` },
 })

@@ -136,13 +136,29 @@ describe("llms.txt", () => {
       },
       { id: "home", path: "", title: "Home", description: "Hire on evidence." },
     ],
-    [
-      {
-        path: "/blogs/structured-interviews",
-        title: "Structured interviews | letshyre.ai",
-        description: "How to run one.",
-      },
-    ]
+    {
+      topics: [
+        {
+          path: "/blogs/topics/hiring",
+          title: "Hiring",
+          description: "From brief to offer.",
+        },
+      ],
+      posts: [
+        {
+          path: "/blogs/structured-interviews",
+          title: "Structured interviews | letshyre.ai",
+          description: "How to run one.",
+        },
+      ],
+      glossary: [
+        {
+          path: "/blogs/glossary/ctc",
+          title: "CTC",
+          description: "Cost to company.",
+        },
+      ],
+    }
   )
 
   it("groups English pages in a fixed order and leaves home to the summary", () => {
@@ -155,13 +171,17 @@ describe("llms.txt", () => {
     expect(txt).not.toContain("## Company")
   })
 
-  it("lists posts under Blog, before the optional pages", () => {
+  it("lists topic hubs, then posts, under Blogs, and terms under Glossary", () => {
     expect(txt).toContain(
       `## Blogs
 
+- [Hiring](${SITE}/en/blogs/topics/hiring): From brief to offer.
 - [Structured interviews](${SITE}/en/blogs/structured-interviews): How to run one.`
     )
-    expect(txt.indexOf("## Blogs")).toBeLessThan(txt.indexOf("## Optional"))
+    expect(txt).toContain(
+      `## Glossary\n\n- [CTC](${SITE}/en/blogs/glossary/ctc): Cost to company.`
+    )
+    expect(txt.indexOf("## Glossary")).toBeLessThan(txt.indexOf("## Optional"))
   })
 })
 

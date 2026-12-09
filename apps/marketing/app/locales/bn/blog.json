@@ -49,6 +49,7 @@
     "sectionCopied": "এই অংশের লিংক কপি হয়েছে",
     "byTeam": "LetsHyre টিমের লেখা",
     "by": "{{name}}, {{role}}-এর লেখা",
+    "reviewedBy": "পর্যালোচনা করেছেন {{name}}, {{role}}",
     "draft": "খসড়া",
     "scheduled": "নির্ধারিত",
     "share": "এই পোস্ট শেয়ার করুন",

@@ -1,0 +1,56 @@
+{
+  "takenAt": "2026-12-09",
+  "plans": {
+    "success": true,
+    "data": {
+      "results": [
+        {
+          "id": "7528e611-7336-4e9e-a91a-d0a4f96579d8",
+          "name": "Free",
+          "slug": "free",
+          "credits_included": 0,
+          "base_price": "0.00",
+          "currency": "INR",
+          "per_credit_effective_rate": null,
+          "plan_type": "free",
+          "tagline": "Try LetsHyre with 10 welcome tokens",
+          "highlight": false,
+          "sort_order": 0
+        },
+        {
+          "id": "9743f016-27dd-4067-a0a2-37fcb6b34cf5",
+          "name": "Pro",
+          "slug": "pro",
+          "credits_included": 50,
+          "base_price": "12500.00",
+          "currency": "INR",
+          "per_credit_effective_rate": "250.00",
+          "plan_type": "paid_one_time",
+          "tagline": "Perfect for 2-3 active hires",
+          "highlight": false,
+          "sort_order": 10
+        },
+        {
+          "id": "91c7e186-ea5f-44b9-9513-5b9d3fe60239",
+          "name": "Business",
+          "slug": "business",
+          "credits_included": 100,
+          "base_price": "25000.00",
+          "currency": "INR",
+          "per_credit_effective_rate": "250.00",
+          "plan_type": "paid_one_time",
+          "tagline": "Most credits, best effective rate",
+          "highlight": true,
+          "sort_order": 20
+        }
+      ]
+    }
+  },
+  "creditPrice": {
+    "success": true,
+    "data": {
+      "cost_per_token": 250.0,
+      "gst_percent": "18"
+    }
+  }
+}

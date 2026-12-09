@@ -37,14 +37,9 @@ const readPrice = unwrap(
   z.object({ cost_per_token: z.coerce.number().positive() })
 )
 
-/** Sorted plans. A malformed plan is dropped and logged rather than rendered. */
-export async function getPublicPlans(
-  client: HttpClient,
-  { signal }: { signal?: AbortSignal } = {}
-): Promise<Plan[]> {
-  const { results } = readPlans(
-    await client.get("/finances/v1/credit_plans/public/", { signal })
-  )
+/** Sorted plans from the response. A malformed plan is dropped and logged rather than rendered. */
+export function parsePublicPlans(json: unknown): Plan[] {
+  const { results } = readPlans(json)
 
   const plans = results.flatMap((item) => {
     const plan = planSchema.safeParse(item)
@@ -58,15 +53,27 @@ export async function getPublicPlans(
   return plans.sort((a, b) => a.sortOrder - b.sortOrder)
 }
 
+export const parseCreditPrice = (json: unknown) => ({
+  costPerCredit: readPrice(json).cost_per_token,
+})
+
+export async function getPublicPlans(
+  client: HttpClient,
+  { signal }: { signal?: AbortSignal } = {}
+): Promise<Plan[]> {
+  return parsePublicPlans(
+    await client.get("/finances/v1/credit_plans/public/", { signal })
+  )
+}
+
 export async function getCreditPrice(
   client: HttpClient,
   { signal }: { signal?: AbortSignal } = {}
 ): Promise<{ costPerCredit: number }> {
-  const data = readPrice(
+  return parseCreditPrice(
     await client.get("/payment/v1/public/calculate-token-cost/", {
       query: { tokens: 1 },
       signal,
     })
   )
-  return { costPerCredit: data.cost_per_token }
 }

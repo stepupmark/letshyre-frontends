@@ -7,4 +7,10 @@ export {
   type DesktopRelease,
 } from "./desktop-app.ts"
 export { subscribe } from "./newsletter.ts"
-export { getCreditPrice, getPublicPlans, type Plan } from "./pricing.ts"
+export {
+  getCreditPrice,
+  getPublicPlans,
+  parseCreditPrice,
+  parsePublicPlans,
+  type Plan,
+} from "./pricing.ts"
