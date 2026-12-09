@@ -33,7 +33,11 @@ export function profileForm(values: Values, resume: Resume) {
   put("preferred_locations", JSON.stringify(values.preferred_locations))
   put("resignation_letter", values.resignation_letter ?? null)
   put("experience_letter", values.experience_letter ?? null)
-  put("present_offer", values.present_offer ?? null)
+  // a draft restored from before the letter was tied to a proof type can still hold one
+  put(
+    "present_offer",
+    values.notice_period_proof_type ? (values.present_offer ?? null) : null
+  )
   put("notice_period_prof_type", values.notice_period_proof_type || null)
   put("notice_period_prof", values.notice_period_proof ?? null)
   put("resume", resume.file)

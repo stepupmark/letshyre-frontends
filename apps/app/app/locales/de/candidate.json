@@ -161,7 +161,7 @@
       "experience_letter": "Arbeitszeugnis",
       "resignation_letter": "Kündigungsschreiben",
       "notice_period_prof": "Nachweis der Kündigungsfrist",
-      "present_offer": "Aktuelles Angebotsschreiben"
+      "present_offer": "Aufhebungsschreiben oder Angebotsschreiben"
     },
     "completionScore": "Profil zu {{score}} % vollständig",
     "emptyBackground": "Noch nichts aus Ihrem Lebenslauf."

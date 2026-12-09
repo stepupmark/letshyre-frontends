@@ -11,6 +11,7 @@ import {
   payRaise,
   DOCUMENTS,
   REQUIRED_DOCUMENTS,
+  shownDocuments,
   type StepId,
   type Values,
 } from "../../schemas/onboarding-form.schema"
@@ -29,23 +30,37 @@ export function ProfileCard({
   step: StepId
 }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
-  const [photo, aadhaar, city, state, now, next, industry, places, ...docs] =
-    useWatch({
-      control,
-      name: [
-        "profile_photo",
-        "aadhar_number",
-        "address_city",
-        "address_state",
-        "current_ctc",
-        "expected_ctc",
-        "preferred_industry",
-        "preferred_locations",
-        ...DOCUMENTS,
-      ],
-    })
+  const [
+    photo,
+    aadhaar,
+    city,
+    state,
+    now,
+    next,
+    industry,
+    places,
+    proofType,
+    ...docs
+  ] = useWatch({
+    control,
+    name: [
+      "profile_photo",
+      "aadhar_number",
+      "address_city",
+      "address_state",
+      "current_ctc",
+      "expected_ctc",
+      "preferred_industry",
+      "preferred_locations",
+      "notice_period_proof_type",
+      ...DOCUMENTS,
+    ],
+  })
   const skills = resume.review?.skills.slice(0, 6) ?? []
-  const docCount = docs.filter((file) => file instanceof File).length
+  const shown = shownDocuments(proofType)
+  const docCount = shown.filter(
+    (name) => docs[DOCUMENTS.indexOf(name)] instanceof File
+  ).length
   const place = [city, state].map((part) => part.trim()).filter(Boolean)
   const hasAadhaar = isAadhaar(aadhaar)
   const hasPhoto = photo instanceof File
@@ -187,7 +202,7 @@ export function ProfileCard({
               <Stamp icon={FileText} done={hasDocs}>
                 {t("work.count", {
                   added: docCount,
-                  total: DOCUMENTS.length,
+                  total: shown.length,
                 })}
               </Stamp>
             </ul>

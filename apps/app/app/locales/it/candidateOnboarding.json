@@ -60,7 +60,7 @@
       "resignation_letter": "Lettera di dimissioni",
       "experience_letter": "Lettera di esperienza",
       "notice_period_proof": "Prova del preavviso",
-      "present_offer": "Offerta attuale"
+      "present_offer": "Lettera di fine rapporto o lettera di offerta"
     },
     "optional": "{{label}} (facoltativo)",
     "proofType": "Tipo di prova del preavviso",

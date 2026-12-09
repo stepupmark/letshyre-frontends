@@ -22,6 +22,7 @@ export function ChoiceField({
   label,
   items,
   none,
+  onChange,
 }: {
   form: UseFormReturn<Values>
   name: ChoiceName
@@ -29,6 +30,7 @@ export function ChoiceField({
   items: { value: string; label: string }[]
   /** for an optional choice: a first option that clears it */
   none?: string
+  onChange?: (value: string) => void
 }) {
   const { t } = useTranslation("candidateOnboarding")
   const id = useId()
@@ -47,6 +49,7 @@ export function ChoiceField({
             value={field.value || null}
             onValueChange={(value) => {
               field.onChange(value ?? "")
+              onChange?.(value ?? "")
             }}
           >
             <SelectTrigger

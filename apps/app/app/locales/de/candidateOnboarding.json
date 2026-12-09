@@ -60,7 +60,7 @@
       "resignation_letter": "Kündigungsschreiben",
       "experience_letter": "Arbeitszeugnis",
       "notice_period_proof": "Nachweis der Kündigungsfrist",
-      "present_offer": "Aktuelles Angebotsschreiben"
+      "present_offer": "Aufhebungsschreiben oder Angebotsschreiben"
     },
     "optional": "{{label}} (optional)",
     "proofType": "Art des Nachweises der Kündigungsfrist",

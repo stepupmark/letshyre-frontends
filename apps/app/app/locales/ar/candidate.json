@@ -181,7 +181,7 @@
       "experience_letter": "شهادة الخبرة",
       "resignation_letter": "خطاب الاستقالة",
       "notice_period_prof": "إثبات فترة الإشعار",
-      "present_offer": "العرض الحالي"
+      "present_offer": "خطاب إخلاء طرف أو خطاب عرض"
     },
     "completionScore": "الملف مكتمل بنسبة {{score}}%",
     "emptyBackground": "لا شيء من سيرتك الذاتية بعد."

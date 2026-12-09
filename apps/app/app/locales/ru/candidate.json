@@ -171,7 +171,7 @@
       "experience_letter": "Письмо об опыте работы",
       "resignation_letter": "Заявление об уходе",
       "notice_period_prof": "Подтверждение срока уведомления",
-      "present_offer": "Текущее предложение"
+      "present_offer": "Письмо об увольнении или письмо-предложение"
     },
     "completionScore": "Профиль заполнен на {{score}}%",
     "emptyBackground": "Из резюме пока ничего нет."

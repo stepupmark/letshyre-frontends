@@ -60,7 +60,7 @@
       "resignation_letter": "Resignation letter",
       "experience_letter": "Experience letter",
       "notice_period_proof": "Notice period proof",
-      "present_offer": "Current offer letter"
+      "present_offer": "Relieving letter or offer letter"
     },
     "optional": "{{label}} (optional)",
     "proofType": "Type of notice period proof",

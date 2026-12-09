@@ -183,21 +183,35 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(desiredLow).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
+  const documents = page.getByRole("region", { name: "Documents" })
+  const offerLetter = documents.getByText(
+    "Relieving letter or offer letter (optional)"
+  )
   const proofType = page.getByRole("combobox", {
     name: "Type of notice period proof (optional)",
   })
-  // a choice made by mistake can be taken back
-  await proofType.click()
-  await page.getByRole("option", { name: "Offer letter" }).click()
-  await proofType.click()
-  await page.getByRole("option", { name: "None" }).click()
-  await expect(proofType).toContainText("None")
-  await proofType.click()
-  await page.getByRole("option", { name: "Relieving letter" }).click()
+  // the relieving or offer letter is asked for only once a proof type is chosen
+  await expect(offerLetter).toBeHidden()
+  await expect(documents.getByText("0 of 3 added")).toBeVisible()
   const files = page.locator('input[type="file"]')
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))
   await files.nth(0).setInputFiles(pdf("experience.pdf"))
   await files.nth(0).setInputFiles(pdf("relieving.pdf"))
+  await proofType.click()
+  await page.getByRole("option", { name: "Offer letter" }).click()
+  await expect(offerLetter).toBeVisible()
+  await files.nth(0).setInputFiles(pdf("offer.pdf"))
+  await expect(documents.getByText("4 of 4 added")).toBeVisible()
+  // taking the choice back drops that letter too
+  await proofType.click()
+  await page.getByRole("option", { name: "None" }).click()
+  await expect(proofType).toContainText("None")
+  await expect(offerLetter).toBeHidden()
+  await expect(documents.getByText("3 of 3 added")).toBeVisible()
+  await proofType.click()
+  await page.getByRole("option", { name: "Relieving letter" }).click()
+  await expect(documents.getByText("3 of 4 added")).toBeVisible()
+  await expect(documents.getByText("offer.pdf")).toBeHidden()
 
   // the photo and letters survive a refresh, once they're in IndexedDB
   await expect
@@ -283,6 +297,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
     720, 720,
   ])
   expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
+  expect(sent).not.toContain('name="present_offer"')
 })
 
 test("signing out of onboarding leaves no draft on the device", async ({

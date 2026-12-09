@@ -99,9 +99,9 @@ export const STEPS = {
   documents: [
     "resignation_letter",
     "experience_letter",
-    "notice_period_proof_type",
     "notice_period_proof",
     "present_offer",
+    "notice_period_proof_type",
   ],
 } as const
 
@@ -116,6 +116,9 @@ export const DOCUMENTS = [
 export type DocumentField = (typeof DOCUMENTS)[number]
 // every letter is optional for now; list one here to require it again
 export const REQUIRED_DOCUMENTS: readonly DocumentField[] = []
+/** The relieving or offer letter is asked for only once a proof type is chosen. */
+export const shownDocuments = (proofType: string): readonly DocumentField[] =>
+  proofType ? DOCUMENTS : DOCUMENTS.filter((name) => name !== "present_offer")
 export const FILE_FIELDS = ["profile_photo", ...DOCUMENTS] as const
 
 export const MESSAGES = [

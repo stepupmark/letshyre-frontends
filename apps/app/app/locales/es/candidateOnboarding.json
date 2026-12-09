@@ -60,7 +60,7 @@
       "resignation_letter": "Carta de renuncia",
       "experience_letter": "Carta de experiencia",
       "notice_period_proof": "Justificante de preaviso",
-      "present_offer": "Oferta actual"
+      "present_offer": "Carta de baja o carta de oferta"
     },
     "optional": "{{label}} (opcional)",
     "proofType": "Tipo de justificante de preaviso",

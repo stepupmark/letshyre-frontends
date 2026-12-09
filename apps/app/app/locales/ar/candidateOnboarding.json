@@ -60,7 +60,7 @@
       "resignation_letter": "خطاب الاستقالة",
       "experience_letter": "شهادة الخبرة",
       "notice_period_proof": "إثبات فترة الإشعار",
-      "present_offer": "العرض الحالي"
+      "present_offer": "خطاب إخلاء طرف أو خطاب عرض"
     },
     "optional": "{{label}} (اختياري)",
     "proofType": "نوع إثبات فترة الإشعار",

@@ -18,6 +18,7 @@ import {
   DOCUMENTS,
   PROOF_TYPES,
   REQUIRED_DOCUMENTS,
+  shownDocuments,
   type DocumentField,
   type Values,
 } from "../../schemas/onboarding-form.schema"
@@ -34,22 +35,25 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("candidateOnboarding")
   const headingId = useId()
   const { errors } = form.formState
+  const proofType = useWatch({
+    control: form.control,
+    name: "notice_period_proof_type",
+  })
   const files = useWatch({ control: form.control, name: DOCUMENTS })
-  const added = files.filter((file) => file instanceof File).length
+  const shown = shownDocuments(proofType)
+  const added = shown.filter(
+    (name) => files[DOCUMENTS.indexOf(name)] instanceof File
+  ).length
+
+  const dropOfferLetter = () => {
+    if (!form.getValues("present_offer")) return
+    form.setValue("present_offer", undefined)
+    form.clearErrors("present_offer")
+    void draftFiles.save("present_offer", null)
+  }
 
   return (
     <FieldGroup>
-      <ChoiceField
-        form={form}
-        name="notice_period_proof_type"
-        label={t("work.optional", { label: t("work.proofType") })}
-        none={t("work.noProofType")}
-        items={PROOF_TYPES.map((p) => ({
-          value: p,
-          label: t(`work.proofTypes.${p}`),
-        }))}
-      />
-
       <section
         aria-labelledby={headingId}
         className="overflow-hidden rounded-xl border"
@@ -59,11 +63,11 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
             {t("work.documents")}
           </h3>
           <p className="shrink-0 text-xs font-medium tabular-nums">
-            {t("work.count", { added, total: DOCUMENTS.length })}
+            {t("work.count", { added, total: shown.length })}
           </p>
         </div>
         <div className="divide-y">
-          {DOCUMENTS.map((name) => (
+          {shown.map((name) => (
             <Controller
               key={name}
               control={form.control}
@@ -91,6 +95,20 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
           ))}
         </div>
       </section>
+
+      <ChoiceField
+        form={form}
+        name="notice_period_proof_type"
+        label={t("work.optional", { label: t("work.proofType") })}
+        none={t("work.noProofType")}
+        items={PROOF_TYPES.map((p) => ({
+          value: p,
+          label: t(`work.proofTypes.${p}`),
+        }))}
+        onChange={(type) => {
+          if (!type) dropOfferLetter()
+        }}
+      />
     </FieldGroup>
   )
 }

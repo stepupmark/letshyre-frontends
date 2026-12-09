@@ -166,7 +166,7 @@
       "experience_letter": "Certificat de travail",
       "resignation_letter": "Lettre de démission",
       "notice_period_prof": "Justificatif de préavis",
-      "present_offer": "Offre d'emploi actuelle"
+      "present_offer": "Lettre de fin de contrat ou lettre d'offre"
     },
     "completionScore": "Profil complet à {{score}} %",
     "emptyBackground": "Rien de votre CV pour l'instant."

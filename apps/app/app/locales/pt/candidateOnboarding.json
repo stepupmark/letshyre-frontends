@@ -60,7 +60,7 @@
       "resignation_letter": "Carta de demissão",
       "experience_letter": "Carta de experiência",
       "notice_period_proof": "Comprovante de aviso prévio",
-      "present_offer": "Proposta atual"
+      "present_offer": "Carta de desligamento ou carta de proposta"
     },
     "optional": "{{label}} (opcional)",
     "proofType": "Tipo de comprovante de aviso prévio",

@@ -60,7 +60,7 @@
       "resignation_letter": "Ontslagbrief",
       "experience_letter": "Werkgeversverklaring",
       "notice_period_proof": "Bewijs van opzegtermijn",
-      "present_offer": "Huidig aanbod"
+      "present_offer": "Ontslagbevestiging of aanbiedingsbrief"
     },
     "optional": "{{label}} (optioneel)",
     "proofType": "Soort bewijs van opzegtermijn",

@@ -60,7 +60,7 @@
       "resignation_letter": "Surat pengunduran diri",
       "experience_letter": "Surat pengalaman kerja",
       "notice_period_proof": "Bukti masa pemberitahuan",
-      "present_offer": "Tawaran kerja saat ini"
+      "present_offer": "Surat pelepasan atau surat tawaran"
     },
     "optional": "{{label}} (opsional)",
     "proofType": "Jenis bukti masa pemberitahuan",

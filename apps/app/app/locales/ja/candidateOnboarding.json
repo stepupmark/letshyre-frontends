@@ -60,7 +60,7 @@
       "resignation_letter": "退職届",
       "experience_letter": "在職証明書",
       "notice_period_proof": "退職予告期間の証明",
-      "present_offer": "現在の内定通知"
+      "present_offer": "退職証明書または内定通知書"
     },
     "optional": "{{label}}（任意）",
     "proofType": "退職予告期間の証明の種類",
