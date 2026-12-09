@@ -87,17 +87,10 @@
   },
   "recording": {
     "heading": "Enregistrement",
-    "back": "Reculer de {{seconds}} secondes",
-    "forward": "Avancer de {{seconds}} secondes",
     "unsupported": "Votre navigateur ne peut pas lire cet enregistrement.",
     "failed": "L'enregistrement ne s'est pas chargé. Le lien a peut-être expiré.",
     "retry": "Réessayer",
     "length": "Durée {{time}}",
-    "speed": "Vitesse",
-    "speedValue": "{{speed}}×",
-    "pictureInPicture": "Image dans l'image",
-    "loading": "Chargement de l'enregistrement…",
-    "shortcuts": "Clavier : ← et → sautent de {{seconds}} secondes, K lance ou met en pause, < et > changent la vitesse.",
     "expired": "Le lien vers cet enregistrement a expiré.",
     "otherBrowser": "Essayez de l'ouvrir dans un autre navigateur."
   },

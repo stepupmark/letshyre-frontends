@@ -9,7 +9,7 @@ const timeOf = (video: Locator) =>
 const speedOf = (video: Locator) =>
   video.evaluate((el: HTMLVideoElement) => el.playbackRate)
 
-test("an employer moves around a browser-recorded interview", async ({
+test("a browser-recorded interview plays in the native player and keeps its speed", async ({
   page,
   signInAs,
 }) => {
@@ -23,26 +23,12 @@ test("an employer moves around a browser-recorded interview", async ({
   // the fixture is a MediaRecorder WebM, which reports no duration on its own
   await expect(section.getByText(/^Length 0:2\d$/)).toBeVisible()
   await expect.poll(() => timeOf(video)).toBe(0)
+  await expect(section.getByRole("button")).toHaveCount(0)
 
-  const forward = section.getByRole("button", { name: "Forward 10 seconds" })
-  await forward.click()
-  await forward.click()
-  await expect.poll(() => timeOf(video)).toBeCloseTo(20, 0)
-  await section.getByRole("button", { name: "Back 10 seconds" }).click()
-  await expect.poll(() => timeOf(video)).toBeCloseTo(10, 0)
-
-  await video.focus()
-  await page.keyboard.press("j")
-  await expect.poll(() => timeOf(video)).toBe(0)
-  await page.keyboard.press("l")
-  await expect.poll(() => timeOf(video)).toBeCloseTo(10, 0)
-
-  await section.getByRole("combobox", { name: "Speed" }).click()
-  await page.getByRole("option", { name: "1.5×" }).click()
-  await expect.poll(() => speedOf(video)).toBe(1.5)
-  await video.focus()
-  await page.keyboard.press("Shift+Comma")
-  await expect.poll(() => speedOf(video)).toBe(1.25)
+  // what the player's own speed menu does
+  await video.evaluate((el: HTMLVideoElement) => {
+    el.playbackRate = 1.25
+  })
 
   await page.reload()
   await section.scrollIntoViewIfNeeded()

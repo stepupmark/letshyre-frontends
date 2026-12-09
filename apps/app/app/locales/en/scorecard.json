@@ -84,17 +84,10 @@
   },
   "recording": {
     "heading": "Recording",
-    "back": "Back {{seconds}} seconds",
-    "forward": "Forward {{seconds}} seconds",
     "unsupported": "Your browser can't play this recording.",
     "failed": "The recording didn't load. The link may have timed out.",
     "retry": "Try again",
     "length": "Length {{time}}",
-    "speed": "Speed",
-    "speedValue": "{{speed}}×",
-    "pictureInPicture": "Picture in picture",
-    "loading": "Loading the recording…",
-    "shortcuts": "Keyboard: ← and → skip {{seconds}} seconds, K plays or pauses, < and > change the speed.",
     "expired": "The link to this recording has expired.",
     "otherBrowser": "Try opening it in another browser."
   },

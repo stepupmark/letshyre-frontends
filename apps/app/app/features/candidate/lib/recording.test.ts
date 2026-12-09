@@ -6,7 +6,6 @@ import {
   isoDuration,
   linkExpiry,
   parseSpeed,
-  stepSpeed,
   typeOfLink,
 } from "./recording"
 
@@ -24,12 +23,6 @@ describe("speed", () => {
     expect(parseSpeed("1.5")).toBe(1.5)
     expect(parseSpeed("3")).toBe(1)
     expect(parseSpeed(null)).toBe(1)
-  })
-
-  it("steps along the list and stops at either end", () => {
-    expect(stepSpeed(1, 1)).toBe(1.25)
-    expect(stepSpeed(2, 1)).toBe(2)
-    expect(stepSpeed(0.75, -1)).toBe(0.75)
   })
 })
 

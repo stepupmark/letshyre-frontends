@@ -87,17 +87,10 @@
   },
   "recording": {
     "heading": "Registrazione",
-    "back": "Indietro di {{seconds}} secondi",
-    "forward": "Avanti di {{seconds}} secondi",
     "unsupported": "Il tuo browser non può riprodurre questa registrazione.",
     "failed": "La registrazione non si è caricata. Il link potrebbe essere scaduto.",
     "retry": "Riprova",
     "length": "Durata {{time}}",
-    "speed": "Velocità",
-    "speedValue": "{{speed}}×",
-    "pictureInPicture": "Picture-in-picture",
-    "loading": "Caricamento della registrazione…",
-    "shortcuts": "Tastiera: ← e → saltano di {{seconds}} secondi, K avvia o mette in pausa, < e > cambiano la velocità.",
     "expired": "Il link a questa registrazione è scaduto.",
     "otherBrowser": "Prova ad aprirla in un altro browser."
   },
