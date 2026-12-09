@@ -85,7 +85,7 @@ export function CandidateProfile({
         {education.length > 0 && (
           <m.section variants={SETTLE}>
             <Collapsible className="flex flex-col gap-3">
-              <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 rounded-md text-start text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+              <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 rounded-md text-start text-sm font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 <span className="flex items-center gap-1.5">
                   {t("preview.education")}
                   <span className="rounded-full bg-muted px-1.5 text-xs tabular-nums">
@@ -148,7 +148,7 @@ export function CandidateProfile({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <m.section variants={SETTLE} className="flex flex-col gap-3">
-      <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </m.section>
   )
