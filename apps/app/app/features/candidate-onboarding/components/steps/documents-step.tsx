@@ -42,6 +42,11 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
   const files = useWatch({ control: form.control, name: LETTERS })
   const added = files.filter((file) => file instanceof File).length
 
+  const labelOf = (name: DocumentField, text: string) =>
+    REQUIRED_DOCUMENTS.includes(name)
+      ? text
+      : t("work.optional", { label: text })
+
   const dropOfferLetter = () => {
     if (!form.getValues("present_offer")) return
     form.setValue("present_offer", undefined)
@@ -65,7 +70,12 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
         </div>
         <div className="divide-y">
           {LETTERS.map((name) => (
-            <DocumentRow key={name} form={form} name={name} />
+            <DocumentRow
+              key={name}
+              form={form}
+              name={name}
+              label={labelOf(name, t(`work.docs.${name}`))}
+            />
           ))}
         </div>
       </section>
@@ -86,7 +96,11 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
 
       {proofType && (
         <div className="overflow-hidden rounded-xl border">
-          <DocumentRow form={form} name="present_offer" />
+          <DocumentRow
+            form={form}
+            name="present_offer"
+            label={labelOf("present_offer", t(`work.proofTypes.${proofType}`))}
+          />
         </div>
       )}
     </FieldGroup>
@@ -96,11 +110,12 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
 function DocumentRow({
   form,
   name,
+  label,
 }: {
   form: UseFormReturn<Values>
   name: DocumentField
+  label: string
 }) {
-  const { t } = useTranslation("candidateOnboarding")
   const error = form.formState.errors[name]?.message
 
   return (
@@ -109,11 +124,7 @@ function DocumentRow({
       name={name}
       render={({ field }) => (
         <FileDropzone
-          label={
-            REQUIRED_DOCUMENTS.includes(name)
-              ? t(`work.docs.${name}`)
-              : t("work.optional", { label: t(`work.docs.${name}`) })
-          }
+          label={label}
           rules={DOCUMENT}
           layout="row"
           icon={ICONS[name]}

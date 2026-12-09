@@ -184,14 +184,14 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("button", { name: "Continue" }).click()
 
   const documents = page.getByRole("region", { name: "Documents" })
-  const offerLetter = page.getByText(
-    "Relieving letter or offer letter (optional)"
-  )
+  const offerLetter = page.getByText("Offer letter (optional)")
+  const relievingLetter = page.getByText("Relieving letter (optional)")
   const proofType = page.getByRole("combobox", {
     name: "Type of notice period proof (optional)",
   })
-  // the relieving or offer letter is asked for only once a proof type is chosen
+  // the chosen proof type is asked for as a letter of its own
   await expect(offerLetter).toBeHidden()
+  await expect(relievingLetter).toBeHidden()
   await expect(documents.getByText("0 of 3 added")).toBeVisible()
   const files = page.locator('input[type="file"]')
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))
@@ -201,9 +201,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("option", { name: "Offer letter" }).click()
   await expect(offerLetter).toBeVisible()
   // it sits under the proof type, not in the documents list
-  await expect(
-    documents.getByText("Relieving letter or offer letter (optional)")
-  ).toHaveCount(0)
+  await expect(documents.getByText("Offer letter (optional)")).toHaveCount(0)
   await files.nth(0).setInputFiles(pdf("offer.pdf"))
   await expect(page.getByText("offer.pdf")).toBeVisible()
   // taking the choice back drops that letter too
@@ -213,7 +211,8 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(offerLetter).toBeHidden()
   await proofType.click()
   await page.getByRole("option", { name: "Relieving letter" }).click()
-  await expect(offerLetter).toBeVisible()
+  await expect(relievingLetter).toBeVisible()
+  await expect(offerLetter).toBeHidden()
   await expect(page.getByText("offer.pdf")).toBeHidden()
   await expect(documents.getByText("3 of 3 added")).toBeVisible()
 
