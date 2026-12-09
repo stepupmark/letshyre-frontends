@@ -36,7 +36,6 @@
   },
   "preview": {
     "interviewedFor": "Интервью на должность {{role}}",
-    "interview": "Интервью",
     "education": "Образование",
     "skills": "Навыки"
   },

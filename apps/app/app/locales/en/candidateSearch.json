@@ -30,7 +30,6 @@
   },
   "preview": {
     "interviewedFor": "Interviewed for {{role}}",
-    "interview": "Interview",
     "education": "Education",
     "skills": "Skills"
   },

@@ -33,7 +33,6 @@
   },
   "preview": {
     "interviewedFor": "Entrevista para {{role}}",
-    "interview": "Entrevista",
     "education": "Formación",
     "skills": "Habilidades"
   },
