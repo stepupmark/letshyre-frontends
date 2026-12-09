@@ -120,8 +120,8 @@ const missingAsset = {
 }
 
 if (app === "marketing") {
-  const noindex = /^Disallow: \/\s*$/m.test(
-    readFileSync(join(client, "robots.txt"), "utf8")
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(
+    readFileSync(join(client, "en/index.html"), "utf8")
   )
   // a page in English that a reviewed locale doesn't have yet: it must 404 there, not redirect
   const englishOnly = readdirSync(join(client, "en"), { withFileTypes: true })

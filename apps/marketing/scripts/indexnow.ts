@@ -11,8 +11,8 @@ const key = process.env.INDEXNOW_KEY
 const since = process.argv[2] ?? new Date().toISOString().slice(0, 10)
 if (!key) throw new Error("INDEXNOW_KEY is not set")
 
-const robots = readFileSync(join(ROOT, "build/client/robots.txt"), "utf8")
-if (/^Disallow: \/\s*$/m.test(robots))
+const home = readFileSync(join(ROOT, "build/client/en/index.html"), "utf8")
+if (/<meta name="robots" content="[^"]*noindex/.test(home))
   throw new Error(
     "indexnow: this build is noindex (VITE_INDEXABLE=false), so its URLs must not be announced"
   )

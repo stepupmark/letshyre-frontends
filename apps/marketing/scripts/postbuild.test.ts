@@ -103,8 +103,8 @@ describe("sitemap and robots", () => {
     expect(xml).toContain(`hreflang="x-default" href="${SITE}/en/about"`)
   })
 
-  it("only lets crawlers in on an indexable build", () => {
-    expect(renderRobots(SITE, false)).toBe("User-agent: *\nDisallow: /\n")
+  it("lets crawlers reach a noindex build, without a sitemap", () => {
+    expect(renderRobots(SITE, false)).toBe("User-agent: *\nAllow: /\n")
     expect(renderRobots(SITE, true)).toContain(`Sitemap: ${SITE}/sitemap.xml`)
   })
 })

@@ -20,7 +20,6 @@ import type { Route } from "./+types/root"
 import { RouteError } from "./layouts/route-error"
 import { NotFoundPage } from "./layouts/not-found-page"
 import { usePageViews } from "./hooks/use-page-views"
-import { env } from "./lib/env"
 import { createQueryClient } from "./lib/query-client"
 import common from "./locales/en/common.json"
 import "./styles/app.css"
@@ -47,9 +46,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {!env.VITE_INDEXABLE && (
-          <meta name="robots" content="noindex, nofollow" />
-        )}
         <Meta />
         <Links />
       </head>

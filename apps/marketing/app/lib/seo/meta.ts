@@ -7,6 +7,7 @@ import {
 import type { MetaDescriptor } from "react-router"
 
 import { feedPath } from "../blog/paths"
+import { env } from "../env"
 import { type JsonLd, organizationSchema, websiteSchema } from "./schema"
 import { absUrl, SITE } from "./site"
 
@@ -35,7 +36,7 @@ export function buildMeta({
   og = "default",
   image: imagePath = `/og/${og}.jpg`,
   jsonLd = [],
-  robots = "index, follow",
+  robots = env.VITE_INDEXABLE ? "index, follow" : "noindex, nofollow",
   article,
 }: MetaInput): MetaDescriptor[] {
   const url = absUrl(localePath(lang, path))

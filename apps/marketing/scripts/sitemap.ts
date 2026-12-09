@@ -43,7 +43,8 @@ ${entries.join("\n")}
 `
 }
 
+// a noindex build still lets crawlers in: a page they can't fetch can't tell them it's noindex
 export function renderRobots(site: string, indexable: boolean): string {
-  if (!indexable) return "User-agent: *\nDisallow: /\n"
+  if (!indexable) return "User-agent: *\nAllow: /\n"
   return `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
 }

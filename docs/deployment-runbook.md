@@ -208,7 +208,7 @@ any response is a failure.
 - `/` → 301 `/en`; `/?utm_source=smoke` → 301 `/en?utm_source=smoke`; `/en/` → 301 `/en`;
   `/en/pricing/index.html` → 301 `/en/pricing`; `/index.html` → 301 `/en`.
 - `/en` and `/en/pricing`: 200 HTML with the CSP header and the security headers. `/en` has
-  `X-Robots-Tag: noindex` exactly when the build's `robots.txt` says `Disallow: /`, and none
+  `X-Robots-Tag: noindex` exactly when the build's `/en` page is `noindex`, and none
   otherwise.
 - `/en.data`: 200 `text/x-script`. `/sitemap.xml`: 200 XML. `/robots.txt`: 200 `text/plain`.
 - `/en/does-not-exist`: 404 HTML with HSTS, `nosniff` and `X-Frame-Options` `DENY` or `SAMEORIGIN`.
