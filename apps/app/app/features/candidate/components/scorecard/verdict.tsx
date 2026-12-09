@@ -95,7 +95,7 @@ export function Verdict({
           <ScoreRing
             score={score ?? 0}
             tone={score === null || own ? "brand" : TONE[bandOf(score)]}
-            className="size-20 sm:size-28"
+            className="size-28 sm:size-32"
             label={
               score === null
                 ? t("summary.notScored")
