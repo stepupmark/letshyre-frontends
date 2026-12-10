@@ -45,6 +45,8 @@ test.describe("seo baseline", () => {
     const old = before.get(path)
     if (!old) continue
 
+    const topLevel = url.split("/").length <= 3
+
     test(`${url} keeps its search appearance`, async ({ request }) => {
       const html = await (await request.get(url)).text()
       const types = jsonLdOf(html)
@@ -61,7 +63,10 @@ test.describe("seo baseline", () => {
         title: old.title,
         description: old.description,
         ogImage: new URL(old.og["og:image"] ?? "").pathname,
-        jsonLd: [...old.jsonLd.types].sort(),
+        // top-level pages dropped the breadcrumb markup they never showed
+        jsonLd: old.jsonLd.types
+          .filter((type) => !(topLevel && type === "BreadcrumbList"))
+          .sort(),
         faqQuestions: old.jsonLd.faqQuestions,
       }
 

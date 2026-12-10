@@ -1,10 +1,30 @@
-import { expect, test } from "./fixtures.ts"
-import { mockApi } from "./mock-api.ts"
-import { otherEngine, RTL, PAGES } from "./pages.ts"
+import { readdirSync, readFileSync } from "node:fs"
 
-for (const { path, lang } of PAGES) {
-  test(`${path}: renders cleanly`, async ({ page, request }, info) => {
-    test.skip(otherEngine(lang, info.project.name), "chromium only")
+import { axe, expect, test } from "./fixtures.ts"
+import { mockApi } from "./mock-api.ts"
+import { RTL, PAGES } from "./pages.ts"
+
+const EN = new URL("../app/locales/en/", import.meta.url)
+const flatKeys = (node: unknown, prefix: string): string[] =>
+  node && typeof node === "object"
+    ? Object.entries(node).flatMap(([k, v]) => flatKeys(v, `${prefix}.${k}`))
+    : [prefix]
+
+// two segments or more, so single words like "title" don't count
+const KEYS = readdirSync(EN).flatMap((file) =>
+  Object.entries(JSON.parse(readFileSync(new URL(file, EN), "utf8")) as object)
+    .flatMap(([k, v]) => flatKeys(v, k))
+    .filter((key) => key.includes("."))
+)
+
+// axe runs before the language menu opens
+test.use({ axeAtEnd: false })
+
+for (const { path, lang, alternates } of PAGES) {
+  // other locales only add translated copy, so chromium covers them
+  const tags = lang === "en" ? {} : { tag: "@chromium-only" }
+
+  test(`${path}: renders cleanly`, tags, async ({ page, request }) => {
     const raw = await request.get(path)
     expect(raw.status()).toBe(200)
     expect(await raw.text()).toMatch(/<h1[\s>]/)
@@ -42,6 +62,26 @@ for (const { path, lang } of PAGES) {
     await expect(html).toHaveAttribute("lang", lang)
     await expect(html).toHaveAttribute("dir", RTL.has(lang) ? "rtl" : "ltr")
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    const text = await page.locator("body").innerText()
+    expect(KEYS.filter((key) => text.includes(key))).toEqual([])
+    await axe(page)
+
+    const trigger = page
+      .getByRole("contentinfo")
+      .locator("button:has(> span[lang])")
+    // a click before hydration does nothing, and long posts hydrate late on a busy machine
+    await expect(async () => {
+      if (!(await page.getByRole("dialog").isVisible())) await trigger.click()
+      await expect(page.getByRole("dialog")).toBeVisible({ timeout: 1000 })
+    }).toPass()
+    await expect(page.getByRole("dialog").getByRole("link")).toHaveCount(
+      alternates.size
+    )
+    for (const [locale, href] of alternates) {
+      await expect(
+        page.getByRole("dialog").locator(`a[hreflang="${locale}"]`)
+      ).toHaveAttribute("href", href)
+    }
     expect(errors).toEqual([])
   })
 }

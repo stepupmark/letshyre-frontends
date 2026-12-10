@@ -5,17 +5,27 @@ const PORT = Number(process.env.E2E_PORT ?? 4173)
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  workers: process.env.CI ? 4 : "50%",
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  reporter: process.env.CI ? [["html", { open: "never" }], ["list"]] : "list",
+  // nightly retries once, so a real failure costs two runs instead of three
+  retries: process.env.CI ? (process.env.NIGHTLY === "true" ? 1 : 2) : 0,
+  reporter: process.env.CI ? [["blob"], ["list"]] : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      grepInvert: /@chromium-only/,
+    },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 7"] },
+      grepInvert: /@chromium-only/,
+    },
   ],
   webServer: {
     command: `node e2e/serve.ts ${PORT}`,

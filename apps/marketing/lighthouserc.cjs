@@ -15,11 +15,13 @@ const PAGES = [
 ]
 
 // Arabic joins once it's translated, so RTL layout gets measured too; Hindi home stands in for
-// the other scripts the site ships
+// the other scripts the site ships. CI splits the run by LH_LOCALES.
+const only = process.env.LH_LOCALES?.split(",")
 const urls = [
   ...["en", "ar"].flatMap((lang) => PAGES.map((page) => `/${lang}${page}`)),
   "/hi",
 ]
+  .filter((path) => !only || only.includes(path.split("/")[1]))
   .filter((path) => existsSync(`build/client${path}/index.html`))
   .map((path) => `http://localhost:${PORT}${path}`)
 

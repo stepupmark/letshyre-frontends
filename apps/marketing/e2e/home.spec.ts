@@ -125,7 +125,7 @@ test("plays through every scene without errors", async ({ page }) => {
 })
 
 test.describe("without JavaScript on a phone", () => {
-  // axe needs scripts, and a11y.spec.ts already covers this page
+  // axe needs scripts, and smoke.spec.ts already covers this page
   test.use({
     javaScriptEnabled: false,
     viewport: { width: 375, height: 812 },
