@@ -190,6 +190,8 @@ export function watch(page: Page) {
 export const axe = async (page: Page) => {
   // a test can end while the page is still loading its data
   await page.waitForLoadState("networkidle")
+  // a control left under the cursor would be judged in its hover colour
+  await page.mouse.move(0, 0)
   // a step mid-fade reads as low contrast
   await page.waitForFunction(() =>
     document
