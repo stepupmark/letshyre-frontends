@@ -41,7 +41,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
       }
       await reply(route, {
         success: true,
-        data: { is_profile_complete: complete },
+        data: { is_profile: complete },
       })
     },
     "POST /user/v1/candidate_resume_ai/upload/": (route) =>
@@ -303,6 +303,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   expect(field("selected_role")).toBe("Frontend Developer")
   expect(field("resume_id")).toBe("88")
   expect(field("total_experience_years")).toBe("2.5")
+  expect(field("is_profile")).toBe("true")
   expect(JSON.parse(field("parsed_resume_data") ?? "{}")).toMatchObject({
     skills: ["React", "CSS"],
   })
@@ -325,7 +326,7 @@ test("signing out of onboarding leaves no draft on the device", async ({
 }) => {
   await api({
     "POST /user/v1/candidate_profile/": (route) =>
-      reply(route, { success: true, data: { is_profile_complete: false } }),
+      reply(route, { success: true, data: { is_profile: false } }),
     // held, so the page stays put to be checked
     "POST /user/v1/logout_cookie/": () => new Promise(() => undefined),
   })

@@ -36,7 +36,7 @@ export const useSubmitProfile = ({
     onSuccess: () => {
       queryClient.setQueryData(myProfileQuery().queryKey, (old) => ({
         ...old,
-        is_profile_complete: true,
+        is_profile: true,
       }))
       onSubmitted()
     },

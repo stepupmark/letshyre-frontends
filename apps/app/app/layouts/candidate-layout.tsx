@@ -36,7 +36,7 @@ function CandidateArea() {
         />
       </main>
     )
-  if (me.data.is_profile_complete === false)
+  if (me.data.is_profile === false)
     return <Navigate to={href("/candidate/onboarding")} replace />
 
   return <DashboardShell area="candidate" />

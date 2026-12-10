@@ -58,5 +58,6 @@ export function profileForm(values: Values, resume: Resume) {
   put("tech_experience", JSON.stringify(byRole))
   put("profile_completion_score", "100")
   put("is_profile_complete", "true")
+  put("is_profile", "true")
   return form
 }

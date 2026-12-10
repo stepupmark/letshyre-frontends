@@ -48,5 +48,5 @@ export const skillsSchema = z.looseObject({
 })
 
 export const meSchema = z.looseObject({
-  is_profile_complete: z.boolean().nullish(),
+  is_profile: z.boolean().nullish(),
 })

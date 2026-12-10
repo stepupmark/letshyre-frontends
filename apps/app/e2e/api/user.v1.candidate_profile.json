@@ -2,6 +2,7 @@
   "success": true,
   "data": {
     "is_profile_complete": true,
+    "is_profile": true,
     "name": "Meera Iyer",
     "email": "meera@example.com",
     "phone_number": "9876501234",
