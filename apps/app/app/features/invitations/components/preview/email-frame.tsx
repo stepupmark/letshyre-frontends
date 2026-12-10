@@ -18,7 +18,9 @@ export function EmailFrame({ html, title }: { html: string; title: string }) {
       const range = doc.createRange()
       range.selectNodeContents(doc.body)
       const padding = parseFloat(getComputedStyle(doc.body).paddingBottom) || 0
-      setHeight(Math.ceil(range.getBoundingClientRect().bottom + padding))
+      const bottom = range.getBoundingClientRect().bottom
+      // a frame not laid out yet reads 0, and WebKit never lays out a frame that short
+      if (bottom > 0) setHeight(Math.ceil(bottom + padding))
     }
     const observer = new ResizeObserver(measure)
     for (const child of doc.body.children) observer.observe(child)

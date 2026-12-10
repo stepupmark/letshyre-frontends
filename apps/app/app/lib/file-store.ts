@@ -8,11 +8,14 @@ const STORES = [
   "post-job-files",
 ]
 
+// bytes, not the Blob: Safari's private windows refuse to store a Blob here
 interface Stored {
   name: string
   type: string
   lastModified: number
-  blob: Blob
+  data?: ArrayBuffer
+  /** drafts saved before the switch to bytes */
+  blob?: Blob
 }
 
 function open() {
@@ -69,7 +72,7 @@ export function fileStore(name: (typeof STORES)[number]) {
           name: file.name,
           type: file.type,
           lastModified: file.lastModified,
-          blob: file,
+          data: await file.arrayBuffer(),
         }
         await run("readwrite", (store) => [store.put(value, key)])
       } catch {
@@ -85,8 +88,9 @@ export function fileStore(name: (typeof STORES)[number]) {
         )) as (Stored | undefined)[]
         values.forEach((value, i) => {
           const key = keys[i]
-          if (value && key)
-            files[key] = new File([value.blob], value.name, {
+          const content = value?.data ?? value?.blob
+          if (value && key && content)
+            files[key] = new File([content], value.name, {
               type: value.type,
               lastModified: value.lastModified,
             })
