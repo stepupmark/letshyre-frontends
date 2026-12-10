@@ -8,16 +8,6 @@ export interface PageDef {
 
 export const PAGES = {
   home: { path: "", namespaces: ["home"], og: "home" },
-  employers: {
-    path: "/employers",
-    namespaces: ["employers"],
-    og: "employer-guide",
-  },
-  candidates: {
-    path: "/candidates",
-    namespaces: ["candidates"],
-    og: "candidate-guide",
-  },
   pricing: { path: "/pricing", namespaces: ["pricing"], og: "pricing" },
   interview: {
     path: "/interview-guide",
@@ -58,12 +48,8 @@ export const REPLACED_BY: Partial<Record<PageId, PageId>> = {
   interview: "candidateGuide",
 }
 
-/** Never indexed or in the sitemap: pages up for review, and retiring pages, which 404 once replaced. */
-export const UNLISTED_PAGES: readonly PageId[] = [
-  "employers",
-  "candidates",
-  "interview",
-]
+/** Never indexed or in the sitemap: retiring pages, which 404 once replaced. */
+export const UNLISTED_PAGES: readonly PageId[] = ["interview"]
 
 /**
  * Locales whose translations a person has reviewed (ADR 0007). Others are published for readers

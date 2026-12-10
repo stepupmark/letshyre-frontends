@@ -1,7 +1,7 @@
 # Marketing pages that may be retired
 
-These pages were taken out of the site header on 2026-10-31. They are still built, prerendered and
-reachable by URL, and may be removed later.
+These pages were taken out of the site header on 2026-10-31 and removed on 2026-12-10. They were
+never indexed, so their URLs now 404 without a redirect; blog links point at the guides instead.
 
 | Page           | Path          | Route                               | Copy namespace |
 | -------------- | ------------- | ----------------------------------- | -------------- |

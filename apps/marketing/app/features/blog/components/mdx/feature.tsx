@@ -7,8 +7,8 @@ import type { FEATURE_AUDIENCES } from "@/lib/blog/remark-guard"
 import type { PageId } from "@/lib/pages"
 
 const PAGE = {
-  employers: "employers",
-  candidates: "candidates",
+  employers: "employerGuide",
+  candidates: "candidateGuide",
 } as const satisfies Record<(typeof FEATURE_AUDIENCES)[number], PageId>
 
 /** A short link, inside a post, to the part of LetsHyre the paragraph above is about. */

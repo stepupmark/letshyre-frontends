@@ -46,7 +46,7 @@ ${body}
 `
 
 const ctx: LintContext = {
-  paths: new Set(["/en/employers"]),
+  paths: new Set(["/en/pricing"]),
   image: () => ({ width: 720, height: 400, bytes: 1000 }),
   has: () => true,
 }
@@ -64,7 +64,7 @@ describe("lintPost", () => {
 
 ## Ask every candidate the same questions
 
-See [what we offer](/en/employers).
+See [what we offer](/en/pricing).
 
 <Figure src={chart} alt="Scores from four interviewers side by side" width={720} height={400} />`
     expect(await lint(post(body))).toEqual([])
@@ -83,7 +83,7 @@ A [broken link](/en/nowhere) about Letshyre.
 
 <Figure src={chart} alt="chart.svg" width={400} height={400} />
 
-Teams that [ask every candidate the same questions](/en/employers) in the same order and score each answer against the same short rubric before they talk to each other end up with notes they can actually compare when they sit down to decide who gets the offer.
+Teams that [ask every candidate the same questions](/en/pricing) in the same order and score each answer against the same short rubric before they talk to each other end up with notes they can actually compare when they sit down to decide who gets the offer.
 
 Speed isn't the goal. It's the waiting, and silence isn't neutral. It's a signal.`
     const issues = await lint(post(body, TEMPLATE_DESCRIPTION))

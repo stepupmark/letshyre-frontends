@@ -15,10 +15,8 @@ type Section =
 // typed over every page, so a new page has to be placed or left out on purpose
 const LLMS_SECTIONS: Record<PageId, Section | null> = {
   home: null,
-  employers: "Employers",
   pricing: "Employers",
   employerGuide: "Employers",
-  candidates: "Professionals",
   candidateGuide: "Professionals",
   interview: "Professionals",
   download: "Professionals",

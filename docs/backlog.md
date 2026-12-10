@@ -54,7 +54,7 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
 - **Check, change only if needed:** hydration waits on `requestAnimationFrame` in
   `entry.client.tsx` (look at INP and TBT on throttled mobile); the consent banner and assistant
   launcher sharing the bottom corner at 360px in `en` and `ar`.
-- **On hold until the pages are final:** translating the four audience namespaces (`candidates`,
-  `employers`, `candidateGuide`, `employerGuide`) and the RTL check that follows.
+- **On hold until the pages are final:** translating the two guide namespaces (`candidateGuide`,
+  `employerGuide`) and the RTL check that follows.
 - **Launch:** Search Console and Bing verified by DNS, then the sitemap resubmitted. The hosting
   steps are in [launch-checklist.md](launch-checklist.md) and [deployment.md](deployment.md).

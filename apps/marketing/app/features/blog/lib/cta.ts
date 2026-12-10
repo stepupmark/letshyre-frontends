@@ -5,8 +5,8 @@ import type { Post } from "@/lib/blog/post"
 
 export const CTA_TARGETS = {
   employers: { href: APP_LINKS.employerRegister, page: "pricing" },
-  candidates: { href: APP_LINKS.candidateRegister, page: "candidates" },
-  everyone: { href: APP_LINKS.employerRegister, page: "candidates" },
+  candidates: { href: APP_LINKS.candidateRegister, page: "candidateGuide" },
+  everyone: { href: APP_LINKS.employerRegister, page: "candidateGuide" },
 } as const
 
 /** The section heading a long post's mid-post call to action goes above, and who it's for. */
