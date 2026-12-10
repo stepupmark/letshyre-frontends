@@ -186,35 +186,27 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByRole("button", { name: "Continue" }).click()
 
   const documents = page.getByRole("region", { name: "Documents" })
-  const offerLetter = page.getByText("Offer letter (optional)")
-  const relievingLetter = page.getByText("Relieving letter (optional)")
+  const offerLetter = page.getByRole("button", { name: /^Offer letter PDF/ })
+  const relievingLetter = page.getByRole("button", {
+    name: /^Relieving letter PDF/,
+  })
   const proofType = page.getByRole("combobox", {
     name: "Type of notice period proof (optional)",
   })
   // the chosen proof type is asked for as a letter of its own
   await expect(offerLetter).toBeHidden()
   await expect(relievingLetter).toBeHidden()
-  await expect(documents.getByText("0 of 3 added")).toBeVisible()
+  await expect(documents.getByText("0 of 2 added")).toBeVisible()
   const files = page.locator('input[type="file"]')
-  // the notice period proof, third in the list, takes a PDF only
-  await expect(documents.getByText("PDF, up to 5 MB")).toHaveCount(1)
-  await files.nth(2).setInputFiles({
-    name: "notice.docx",
-    mimeType:
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    buffer: Buffer.from("PK test"),
-  })
-  await expect(
-    documents.getByText("That file type isn't accepted. Use PDF.")
-  ).toBeVisible()
   await files.nth(0).setInputFiles(pdf("resignation.pdf"))
   await files.nth(0).setInputFiles(pdf("experience.pdf"))
-  await files.nth(0).setInputFiles(pdf("relieving.pdf"))
   await proofType.click()
   await page.getByRole("option", { name: "Offer letter" }).click()
   await expect(offerLetter).toBeVisible()
   // it sits under the proof type, not in the documents list
-  await expect(documents.getByText("Offer letter (optional)")).toHaveCount(0)
+  await expect(
+    documents.getByRole("button", { name: /^Offer letter/ })
+  ).toHaveCount(0)
   await files.nth(0).setInputFiles(pdf("offer.pdf"))
   await expect(page.getByText("offer.pdf")).toBeVisible()
   // taking the choice back drops that letter too
@@ -227,7 +219,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(relievingLetter).toBeVisible()
   await expect(offerLetter).toBeHidden()
   await expect(page.getByText("offer.pdf")).toBeHidden()
-  await expect(documents.getByText("3 of 3 added")).toBeVisible()
+  await expect(documents.getByText("2 of 2 added")).toBeVisible()
 
   // the photo and letters survive a refresh, once they're in IndexedDB
   await expect
@@ -249,7 +241,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
           })
       )
     )
-    .toBe(4)
+    .toBe(3)
   await page.waitForTimeout(800)
   await page.reload()
   // Aadhaar isn't kept on the device, so the refresh asks for it again
@@ -257,7 +249,12 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await page.getByLabel("Aadhaar number").fill("234567890124")
   for (let step = 0; step < 3; step++)
     await page.getByRole("button", { name: "Continue" }).click()
-  await expect(page.getByText("relieving.pdf")).toBeVisible()
+  await expect(page.getByText("experience.pdf")).toBeVisible()
+  // a chosen proof type needs its letter before moving on
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByText("Upload this document")).toBeVisible()
+  await files.nth(0).setInputFiles(pdf("relieving.pdf"))
+  await expect(page.getByText("Upload this document")).toBeHidden()
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "Your resume" })).toBeVisible()
@@ -315,8 +312,8 @@ test("a new candidate sets up their profile from photo to resume review", async 
     expect(jpegSize(sentBytes, 'filename="profile_photo.jpg"')).toEqual([
       720, 720,
     ])
-  expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
-  expect(sent).not.toContain('name="present_offer"')
+  expect(sent).not.toContain('name="notice_period_prof"')
+  expect(sent).toContain('name="present_offer"; filename="relieving.pdf"')
 })
 
 test("signing out of onboarding leaves no draft on the device", async ({

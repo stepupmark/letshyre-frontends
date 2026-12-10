@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Lettera di dimissioni",
       "experience_letter": "Lettera di esperienza",
-      "notice_period_proof": "Prova del preavviso",
       "present_offer": "Lettera di fine rapporto o lettera di offerta"
     },
     "optional": "{{label}} (facoltativo)",
@@ -141,7 +140,6 @@
     "pin": "Inserisci un codice PIN valido",
     "photo": "Aggiungi la tua foto",
     "company": "Inserisci il nome dell'azienda",
-    "lastDay": "Inserisci il tuo ultimo giorno di lavoro",
     "lastDayRange": "Scegli un giorno negli ultimi 5 anni o nei prossimi 6 mesi",
     "ctcRequired": "Inserisci un importo",
     "ctc": "Inserisci un importo valido",

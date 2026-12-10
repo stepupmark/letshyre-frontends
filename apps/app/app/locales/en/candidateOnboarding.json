@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Resignation letter",
       "experience_letter": "Experience letter",
-      "notice_period_proof": "Notice period proof",
       "present_offer": "Relieving letter or offer letter"
     },
     "optional": "{{label}} (optional)",
@@ -143,7 +142,6 @@
     "pin": "Enter a valid PIN code",
     "photo": "Add your photo",
     "company": "Enter the company name",
-    "lastDay": "Enter your last working day",
     "lastDayRange": "Pick a day within the last 5 years or the next 6 months",
     "ctcRequired": "Enter an amount",
     "ctc": "Enter a valid amount",

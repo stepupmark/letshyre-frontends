@@ -66,6 +66,7 @@ export function ProfileCard({
   const hasPhoto = photo instanceof File
   const hasDocs =
     docCount > 0 &&
+    (!proofType || docs[DOCUMENTS.indexOf("present_offer")] instanceof File) &&
     REQUIRED_DOCUMENTS.every(
       (name) => docs[DOCUMENTS.indexOf(name)] instanceof File
     )

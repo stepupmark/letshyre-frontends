@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "退職届",
       "experience_letter": "在職証明書",
-      "notice_period_proof": "退職予告期間の証明",
       "present_offer": "退職証明書または内定通知書"
     },
     "optional": "{{label}}（任意）",
@@ -137,7 +136,6 @@
     "pin": "有効な PIN コードを入力してください",
     "photo": "写真を追加してください",
     "company": "会社名を入力してください",
-    "lastDay": "最終出勤日を入力してください",
     "lastDayRange": "過去 5 年から今後 6 か月までの日付を選んでください",
     "ctcRequired": "金額を入力してください",
     "ctc": "有効な金額を入力してください",

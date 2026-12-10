@@ -42,7 +42,6 @@ const ALIASES: Record<string, keyof Values> = {
   location: "address_city",
   address: "address_line",
   notice_period_prof_type: "notice_period_proof_type",
-  notice_period_prof: "notice_period_proof",
 }
 const RESUME_FIELDS = [
   "resume",

@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "사직서",
       "experience_letter": "경력 증명서",
-      "notice_period_proof": "퇴직 통보 증빙",
       "present_offer": "퇴직 확인서 또는 오퍼 레터"
     },
     "optional": "{{label}} (선택)",
@@ -137,7 +136,6 @@
     "pin": "올바른 PIN 코드를 입력하세요",
     "photo": "사진을 추가하세요",
     "company": "회사 이름을 입력하세요",
-    "lastDay": "마지막 근무일을 입력하세요",
     "lastDayRange": "지난 5년 또는 앞으로 6개월 안의 날짜를 고르세요",
     "ctcRequired": "금액을 입력하세요",
     "ctc": "올바른 금액을 입력하세요",

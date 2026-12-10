@@ -24,8 +24,11 @@ export function profileForm(values: Values, resume: Resume) {
   put("location", values.address_city)
   put("address", joinAddress(values))
   put("profile_photo", values.profile_photo)
-  put("present_or_last_working_company", values.present_or_last_working_company)
-  put("last_day_of_working", values.last_day_of_working)
+  put(
+    "present_or_last_working_company",
+    values.present_or_last_working_company || null
+  )
+  put("last_day_of_working", values.last_day_of_working || null)
   put("current_ctc", values.current_ctc)
   put("expected_ctc", values.expected_ctc)
   put("desired_ctc", values.desired_ctc)
@@ -39,7 +42,6 @@ export function profileForm(values: Values, resume: Resume) {
     values.notice_period_proof_type ? (values.present_offer ?? null) : null
   )
   put("notice_period_prof_type", values.notice_period_proof_type || null)
-  put("notice_period_prof", values.notice_period_proof ?? null)
   put("resume", resume.file)
   put("resume_id", resume.resumeId)
   put("role", resume.role)

@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Lettre de démission",
       "experience_letter": "Certificat de travail",
-      "notice_period_proof": "Justificatif de préavis",
       "present_offer": "Lettre de fin de contrat ou lettre d'offre"
     },
     "optional": "{{label}} (facultatif)",
@@ -141,7 +140,6 @@
     "pin": "Saisissez un code PIN valide",
     "photo": "Ajoutez votre photo",
     "company": "Saisissez le nom de l'entreprise",
-    "lastDay": "Saisissez votre dernier jour de travail",
     "lastDayRange": "Choisissez un jour dans les 5 dernières années ou les 6 prochains mois",
     "ctcRequired": "Saisissez un montant",
     "ctc": "Saisissez un montant valide",

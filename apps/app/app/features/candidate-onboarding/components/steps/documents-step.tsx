@@ -2,7 +2,6 @@ import { useTranslation } from "@workspace/i18n/react"
 import { FieldGroup } from "@workspace/ui/components/field"
 import {
   FileBadge,
-  FileCheck,
   FileSignature,
   FileText,
   type LucideIcon,
@@ -26,7 +25,6 @@ import { ChoiceField } from "./choice-field"
 const ICONS: Record<DocumentField, LucideIcon> = {
   resignation_letter: FileSignature,
   experience_letter: FileBadge,
-  notice_period_proof: FileCheck,
   present_offer: FileText,
 }
 
@@ -48,9 +46,9 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
       : t("work.optional", { label: text })
 
   const dropOfferLetter = () => {
+    form.clearErrors("present_offer")
     if (!form.getValues("present_offer")) return
     form.setValue("present_offer", undefined)
-    form.clearErrors("present_offer")
     void draftFiles.save("present_offer", null)
   }
 
@@ -99,7 +97,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
           <DocumentRow
             form={form}
             name="present_offer"
-            label={labelOf("present_offer", t(`work.proofTypes.${proofType}`))}
+            label={t(`work.proofTypes.${proofType}`)}
           />
         </div>
       )}
@@ -133,6 +131,7 @@ function DocumentRow({
           error={error}
           onSelect={(file) => {
             field.onChange(file ?? undefined)
+            if (file) form.clearErrors(name)
             void draftFiles.save(name, file)
           }}
         />

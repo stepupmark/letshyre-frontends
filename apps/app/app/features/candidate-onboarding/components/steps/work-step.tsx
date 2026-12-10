@@ -50,7 +50,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
     <FieldGroup>
       <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
         <TextField
-          label={t("work.company")}
+          label={t("work.optional", { label: t("work.company") })}
           autoComplete="organization"
           valid={isValid("present_or_last_working_company")}
           error={errors.present_or_last_working_company?.message}
@@ -63,7 +63,7 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
             const day = parseIsoDate(field.value)
             return (
               <DateField
-                label={t("work.lastDay")}
+                label={t("work.optional", { label: t("work.lastDay") })}
                 calendar={lastDayRange()}
                 note={day ? relativeDay(day, i18n.language) : undefined}
                 value={field.value}

@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Surat pengunduran diri",
       "experience_letter": "Surat pengalaman kerja",
-      "notice_period_proof": "Bukti masa pemberitahuan",
       "present_offer": "Surat pelepasan atau surat tawaran"
     },
     "optional": "{{label}} (opsional)",
@@ -137,7 +136,6 @@
     "pin": "Masukkan kode PIN yang valid",
     "photo": "Tambahkan foto Anda",
     "company": "Masukkan nama perusahaan",
-    "lastDay": "Masukkan hari kerja terakhir Anda",
     "lastDayRange": "Pilih hari dalam 5 tahun terakhir atau 6 bulan ke depan",
     "ctcRequired": "Masukkan jumlah",
     "ctc": "Masukkan jumlah yang valid",

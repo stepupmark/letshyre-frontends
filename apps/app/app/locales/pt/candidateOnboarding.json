@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Carta de demissão",
       "experience_letter": "Carta de experiência",
-      "notice_period_proof": "Comprovante de aviso prévio",
       "present_offer": "Carta de desligamento ou carta de proposta"
     },
     "optional": "{{label}} (opcional)",
@@ -141,7 +140,6 @@
     "pin": "Insira um código PIN válido",
     "photo": "Adicione sua foto",
     "company": "Digite o nome da empresa",
-    "lastDay": "Digite seu último dia de trabalho",
     "lastDayRange": "Escolha um dia dos últimos 5 anos ou dos próximos 6 meses",
     "ctcRequired": "Digite um valor",
     "ctc": "Digite um valor válido",

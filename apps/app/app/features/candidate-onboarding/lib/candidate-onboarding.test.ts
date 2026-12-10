@@ -39,7 +39,6 @@ it("sends the relieving or offer letter only with a proof type", () => {
     resignation_letter: null,
     experience_letter: null,
     notice_period_proof_type: "",
-    notice_period_proof: null,
     present_offer: offer,
   }
   const resume = {

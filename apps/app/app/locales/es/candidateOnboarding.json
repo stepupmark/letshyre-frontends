@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Carta de renuncia",
       "experience_letter": "Carta de experiencia",
-      "notice_period_proof": "Justificante de preaviso",
       "present_offer": "Carta de baja o carta de oferta"
     },
     "optional": "{{label}} (opcional)",
@@ -141,7 +140,6 @@
     "pin": "Introduzca un código PIN válido",
     "photo": "Añada su foto",
     "company": "Introduzca el nombre de la empresa",
-    "lastDay": "Introduzca su último día de trabajo",
     "lastDayRange": "Elige un día de los últimos 5 años o los próximos 6 meses",
     "ctcRequired": "Introduzca un importe",
     "ctc": "Introduzca un importe válido",

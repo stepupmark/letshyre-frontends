@@ -99,7 +99,6 @@ export const STEPS = {
   documents: [
     "resignation_letter",
     "experience_letter",
-    "notice_period_proof",
     "present_offer",
     "notice_period_proof_type",
   ],
@@ -110,14 +109,12 @@ export type StepId = keyof typeof STEPS | "resume" | "review"
 export const DOCUMENTS = [
   "resignation_letter",
   "experience_letter",
-  "notice_period_proof",
   "present_offer",
 ] as const
 export type DocumentField = (typeof DOCUMENTS)[number]
 export const DOCUMENT_RULES: Record<DocumentField, FileRules> = {
   resignation_letter: DOCUMENT,
   experience_letter: DOCUMENT,
-  notice_period_proof: { ...DOCUMENT, accept: [".pdf"] },
   present_offer: DOCUMENT,
 }
 // every letter is optional for now; list one here to require it again
@@ -146,7 +143,6 @@ export const MESSAGES = [
   "pin",
   "photo",
   "company",
-  "lastDay",
   "lastDayRange",
   "ctcRequired",
   "ctc",
@@ -186,6 +182,12 @@ export const PAY_CHECKS: Record<Pay, Pay[]> = {
 
 export const desiredOk = (v: { expected_ctc: string; desired_ctc: string }) =>
   Number(v.desired_ctc) > Number(v.expected_ctc)
+
+/** Once a proof type is chosen, that letter has to be uploaded. */
+export const letterOk = (v: {
+  notice_period_proof_type: string
+  present_offer?: File | null
+}) => !v.notice_period_proof_type || v.present_offer instanceof File
 
 const untouched =
   (fields: string[]) =>
@@ -232,17 +234,19 @@ export const makeSchema = (m: Messages) => {
       .refine(isAadhaar, m.aadhaar),
     ...addressShape(m),
     profile_photo: file(PHOTO, m.photo),
-    present_or_last_working_company: z.string().trim().min(2, m.company),
+    present_or_last_working_company: z
+      .string()
+      .trim()
+      .refine((v) => v === "" || v.length >= 2, m.company),
     last_day_of_working: z
       .string()
-      .min(1, { message: m.lastDay, abort: true })
-      .refine((v) => parseIsoDate(v) !== null, {
+      .refine((v) => v === "" || parseIsoDate(v) !== null, {
         message: m.dateInvalid,
         abort: true,
       })
       .refine((v) => {
         const { min, max } = lastDayRange()
-        return inRange(v, min, max)
+        return v === "" || inRange(v, min, max)
       }, m.lastDayRange),
     current_ctc: ctc(m.ctcRequired, m.ctc),
     expected_ctc: ctc(m.ctcRequired, m.ctc),
@@ -252,7 +256,6 @@ export const makeSchema = (m: Messages) => {
     resignation_letter: document("resignation_letter"),
     experience_letter: document("experience_letter"),
     notice_period_proof_type: z.enum(["", ...PROOF_TYPES]),
-    notice_period_proof: document("notice_period_proof"),
     present_offer: document("present_offer"),
   })
   return {
@@ -266,13 +269,19 @@ export const makeSchema = (m: Messages) => {
         path: ["desired_ctc"],
         message: m.desiredLow,
         when: untouched(["expected_ctc", "desired_ctc"]),
+      })
+      .refine(letterOk, {
+        path: ["present_offer"],
+        message: m.file,
+        when: untouched(["notice_period_proof_type", "present_offer"]),
       }),
     isDone: (id: keyof typeof STEPS, values: z.input<typeof base>) => {
       const mask: Partial<Record<keyof typeof base.shape, true>> = {}
       for (const key of STEPS[id]) mask[key] = true
       return (
         base.pick(mask).safeParse(values).success &&
-        (id !== "work" || (payOk(values) && desiredOk(values)))
+        (id !== "work" || (payOk(values) && desiredOk(values))) &&
+        (id !== "documents" || letterOk(values))
       )
     },
   }

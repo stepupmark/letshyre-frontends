@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Kündigungsschreiben",
       "experience_letter": "Arbeitszeugnis",
-      "notice_period_proof": "Nachweis der Kündigungsfrist",
       "present_offer": "Aufhebungsschreiben oder Angebotsschreiben"
     },
     "optional": "{{label}} (optional)",
@@ -139,7 +138,6 @@
     "pin": "Geben Sie eine gültige PIN-Postleitzahl ein",
     "photo": "Fügen Sie Ihr Foto hinzu",
     "company": "Geben Sie den Firmennamen ein",
-    "lastDay": "Geben Sie Ihren letzten Arbeitstag ein",
     "lastDayRange": "Wähle einen Tag in den letzten 5 Jahren oder den nächsten 6 Monaten",
     "ctcRequired": "Geben Sie einen Betrag ein",
     "ctc": "Geben Sie einen gültigen Betrag ein",

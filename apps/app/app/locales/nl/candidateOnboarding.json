@@ -59,7 +59,6 @@
     "docs": {
       "resignation_letter": "Ontslagbrief",
       "experience_letter": "Werkgeversverklaring",
-      "notice_period_proof": "Bewijs van opzegtermijn",
       "present_offer": "Ontslagbevestiging of aanbiedingsbrief"
     },
     "optional": "{{label}} (optioneel)",
@@ -139,7 +138,6 @@
     "pin": "Voer een geldige pincode in",
     "photo": "Voeg uw foto toe",
     "company": "Vul de bedrijfsnaam in",
-    "lastDay": "Vul uw laatste werkdag in",
     "lastDayRange": "Kies een dag in de afgelopen 5 jaar of de komende 6 maanden",
     "ctcRequired": "Vul een bedrag in",
     "ctc": "Vul een geldig bedrag in",
