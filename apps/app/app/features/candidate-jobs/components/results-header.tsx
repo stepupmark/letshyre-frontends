@@ -1,18 +1,11 @@
 import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@workspace/ui/components/select"
 import { Bookmark, BookmarkCheck } from "lucide-react"
 import type { ReactNode, Ref } from "react"
 
 import { AnimatedNumber } from "@/components/animated-number"
 
-import { PAGE_SIZE, SORTS, type Sort } from "../lib/search"
+import { PAGE_SIZE } from "../lib/search"
 
 export function ResultsHeader({
   headingRef,
@@ -20,8 +13,6 @@ export function ResultsHeader({
   total,
   page,
   shown,
-  sort,
-  onSort,
   saved,
   onToggleSaved,
   filters,
@@ -31,8 +22,6 @@ export function ResultsHeader({
   total: number | null
   page: number
   shown: number
-  sort: Sort
-  onSort: (sort: Sort) => void
   saved: boolean | null
   onToggleSaved: () => void
   filters: ReactNode
@@ -40,7 +29,6 @@ export function ResultsHeader({
   const { t } = useTranslation("candidateJobs")
   const locale = useLocale()
   const from = (page - 1) * PAGE_SIZE + 1
-  const sorts = SORTS.map((value) => ({ value, label: t(`sort.${value}`) }))
 
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
@@ -75,25 +63,6 @@ export function ResultsHeader({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {filters}
-        <Select
-          items={sorts}
-          value={sort}
-          onValueChange={(value) => {
-            if (value) onSort(value)
-          }}
-        >
-          <SelectTrigger aria-label={t("sort.label")} className="max-sm:h-11">
-            <span className="text-muted-foreground">{t("sort.label")}</span>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {sorts.map((item) => (
-              <SelectItem key={item.value} value={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
         {saved !== null && (
           <Button
             variant="outline"

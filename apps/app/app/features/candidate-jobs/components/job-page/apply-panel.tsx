@@ -6,12 +6,14 @@ import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useId } from "react"
 import { href } from "react-router"
+import { toast } from "sonner"
 
 import { AppLink } from "@/components/app-link"
 import { buttonLink } from "@/lib/button-link"
 import { duration, ease } from "@/lib/motion"
 
 import { appliedOn } from "../../lib/applications"
+import { missingInterview } from "../../lib/apply-error"
 import { isClosed } from "../../lib/job-facts"
 import { useApply } from "../../mutations/use-apply"
 import { type JobDetail } from "../../schemas/candidate-jobs.schema"
@@ -67,7 +69,13 @@ export function ApplyPanel({
               focus={apply.isError}
               applying={apply.isPending}
               onApply={() => {
-                apply.mutate(job.id)
+                apply.mutate(job.id, {
+                  // the panel already asks for an interview, so a second refusal needs a visible answer
+                  onError: (error) => {
+                    if (missingInterview(error))
+                      toast.error(t("apply.notInterviewed"))
+                  },
+                })
               }}
             />
           </m.div>

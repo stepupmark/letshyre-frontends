@@ -50,12 +50,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Lowongan dengan gaji minimal ini"
   },
-  "sort": {
-    "label": "Urutkan",
-    "newest": "Terbaru",
-    "salary": "Gaji tertinggi",
-    "experience": "Pengalaman paling sedikit"
-  },
   "saved": {
     "title": "Pencarian tersimpan",
     "save": "Simpan pencarian",
@@ -141,7 +135,8 @@
     "needsInterviewTitle": "Ikuti wawancara AI Anda dulu",
     "needsInterviewBody": "Anda bisa melamar setelah menyelesaikan wawancara AI.",
     "takeInterview": "Cara mengikuti wawancara",
-    "alreadyTaken": "Sudah ikut? Lamar"
+    "alreadyTaken": "Sudah ikut? Lamar",
+    "notInterviewed": "Anda belum mengikuti wawancara AI."
   },
   "next": {
     "guide": "Cara wawancara berjalan",

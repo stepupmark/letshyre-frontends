@@ -53,12 +53,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Jobs, die mindestens so viel zahlen"
   },
-  "sort": {
-    "label": "Sortieren nach",
-    "newest": "Neueste",
-    "salary": "Höchstes Gehalt",
-    "experience": "Wenigste Erfahrung"
-  },
   "saved": {
     "title": "Gespeicherte Suchen",
     "save": "Suche speichern",
@@ -148,7 +142,8 @@
     "needsInterviewTitle": "Machen Sie zuerst Ihr KI-Interview",
     "needsInterviewBody": "Sie können sich bewerben, sobald Sie ein KI-Interview abgeschlossen haben.",
     "takeInterview": "So machen Sie das Interview",
-    "alreadyTaken": "Schon erledigt? Bewerben"
+    "alreadyTaken": "Schon erledigt? Bewerben",
+    "notInterviewed": "Sie haben noch an keinem KI-Interview teilgenommen."
   },
   "next": {
     "guide": "So funktioniert das Interview",

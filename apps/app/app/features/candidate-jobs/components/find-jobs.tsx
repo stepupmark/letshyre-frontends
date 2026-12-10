@@ -81,10 +81,6 @@ export function FindJobs() {
             total={total}
             page={search.page}
             shown={jobs?.length ?? 0}
-            sort={search.sort}
-            onSort={(sort) => {
-              update({ sort })
-            }}
             saved={key ? saved.isSaved : null}
             onToggleSaved={saved.toggle}
             filters={<FilterSheet {...panel} total={total} />}

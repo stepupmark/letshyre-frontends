@@ -11,9 +11,6 @@ export const EMPLOYMENT_TYPES = [
 ] as const
 export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number]
 
-export const SORTS = ["newest", "salary", "experience"] as const
-export type Sort = (typeof SORTS)[number]
-
 export const PAY_STEPS = [3, 6, 10, 15, 25] as const
 export const MAX_EXPERIENCE = 30
 export const PAGE_SIZE = 20
@@ -26,15 +23,11 @@ export const EMPTY_SEARCH: JobSearch = {
   experience: null,
   pay: null,
   hideApplied: false,
-  sort: "newest",
   page: 1,
 }
 
 const isType = (value: string): value is EmploymentType =>
   (EMPLOYMENT_TYPES as readonly string[]).includes(value)
-
-const isSort = (value: string): value is Sort =>
-  (SORTS as readonly string[]).includes(value)
 
 const listOf = (params: URLSearchParams, key: string) => [
   ...new Set(
@@ -53,7 +46,6 @@ const numberOf = (raw: string | null, max = Infinity) => {
 
 export function readSearch(params: URLSearchParams): JobSearch {
   const page = Number.parseInt(params.get("page") ?? "", 10)
-  const sort = params.get("sort") ?? ""
   const experience = numberOf(
     params.get("exp") ?? params.get("experience"),
     MAX_EXPERIENCE
@@ -66,7 +58,6 @@ export function readSearch(params: URLSearchParams): JobSearch {
     experience: experience === null ? null : Math.round(experience),
     pay: numberOf(params.get("pay") ?? params.get("salary")),
     hideApplied: params.get("hide") === "applied",
-    sort: isSort(sort) ? sort : "newest",
     page: Number.isInteger(page) && page > 0 ? page : 1,
   }
 }
@@ -80,14 +71,13 @@ export function writeSearch(search: JobSearch) {
   if (search.experience !== null) params.set("exp", String(search.experience))
   if (search.pay !== null) params.set("pay", String(search.pay))
   if (search.hideApplied) params.set("hide", "applied")
-  if (search.sort !== "newest") params.set("sort", search.sort)
   if (search.page > 1) params.set("page", String(search.page))
   return params
 }
 
-/** The filters only, so the same search always has the same key whatever the page or order. */
+/** The filters only, so the same search always has the same key whatever the page. */
 export const searchKey = (search: JobSearch) =>
-  writeSearch({ ...search, sort: "newest", page: 1 }).toString()
+  writeSearch({ ...search, page: 1 }).toString()
 
 export const filterCount = (search: JobSearch) =>
   search.types.length +
@@ -95,12 +85,6 @@ export const filterCount = (search: JobSearch) =>
   Number(search.experience !== null) +
   Number(search.pay !== null) +
   Number(search.hideApplied)
-
-const ORDER: Record<Sort, { sort_by: string; order: string }> = {
-  newest: { sort_by: "created_at", order: "desc" },
-  salary: { sort_by: "salary", order: "desc" },
-  experience: { sort_by: "experience", order: "asc" },
-}
 
 export const toApiQuery = (search: JobSearch) => ({
   job_search: search.q || undefined,
@@ -111,7 +95,8 @@ export const toApiQuery = (search: JobSearch) => ({
   experience_max: search.experience ?? undefined,
   salary_min: search.pay ?? undefined,
   job_type: search.hideApplied ? "not_applied" : undefined,
-  ...ORDER[search.sort],
+  sort_by: "created_at",
+  order: "desc",
   page: search.page,
   limit: PAGE_SIZE,
 })

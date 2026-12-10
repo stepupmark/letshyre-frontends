@@ -1,4 +1,4 @@
-import type { EmploymentType, Sort } from "./lib/search"
+import type { EmploymentType } from "./lib/search"
 import type { Job } from "./schemas/candidate-jobs.schema"
 
 export interface JobSearch {
@@ -9,7 +9,6 @@ export interface JobSearch {
   experience: number | null
   pay: number | null
   hideApplied: boolean
-  sort: Sort
   page: number
 }
 

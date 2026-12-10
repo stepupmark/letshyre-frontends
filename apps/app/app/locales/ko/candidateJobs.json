@@ -50,12 +50,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "최소 이 금액을 주는 공고"
   },
-  "sort": {
-    "label": "정렬",
-    "newest": "최신순",
-    "salary": "연봉 높은순",
-    "experience": "경력 적은순"
-  },
   "saved": {
     "title": "저장한 검색",
     "save": "검색 저장",
@@ -141,7 +135,8 @@
     "needsInterviewTitle": "먼저 AI 면접을 보세요",
     "needsInterviewBody": "AI 면접을 마치면 지원할 수 있어요.",
     "takeInterview": "면접 보는 방법",
-    "alreadyTaken": "이미 보셨나요? 지원하기"
+    "alreadyTaken": "이미 보셨나요? 지원하기",
+    "notInterviewed": "아직 AI 면접을 보지 않았습니다."
   },
   "next": {
     "guide": "인터뷰 진행 방법",

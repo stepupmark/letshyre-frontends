@@ -53,12 +53,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Vacatures die minstens dit betalen"
   },
-  "sort": {
-    "label": "Sorteren op",
-    "newest": "Nieuwste",
-    "salary": "Hoogste salaris",
-    "experience": "Minste ervaring"
-  },
   "saved": {
     "title": "Opgeslagen zoekopdrachten",
     "save": "Zoekopdracht opslaan",
@@ -148,7 +142,8 @@
     "needsInterviewTitle": "Doe eerst je AI-gesprek",
     "needsInterviewBody": "U kunt solliciteren zodra u een AI-interview hebt afgerond.",
     "takeInterview": "Zo doe je het gesprek",
-    "alreadyTaken": "Al gedaan? Solliciteren"
+    "alreadyTaken": "Al gedaan? Solliciteren",
+    "notInterviewed": "Je hebt nog geen AI-interview gedaan."
   },
   "next": {
     "guide": "Hoe het interview werkt",

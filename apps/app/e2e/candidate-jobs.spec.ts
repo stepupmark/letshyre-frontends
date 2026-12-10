@@ -53,13 +53,9 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   await expect(page).toHaveURL(
     "/candidate/jobs?q=react&location=Pune&type=full_time&pay=6"
   )
-  await page.getByRole("combobox", { name: "Sort by" }).click()
-  await page.getByRole("option", { name: "Highest salary" }).click()
-  await expect.poll(() => searches.at(-1)?.get("sort_by")).toBe("salary")
-
   await page.getByRole("button", { name: "Save search" }).click()
   await page.getByRole("button", { name: "Clear all" }).click()
-  await expect(page).toHaveURL("/candidate/jobs?sort=salary")
+  await expect(page).toHaveURL("/candidate/jobs")
   await filters
     .getByRole("button", {
       name: "react · Pune · Full time · 6+ LPA",
@@ -119,7 +115,7 @@ test("without a finished interview, Apply turns into the way to take one", async
     "POST /user/v1/candidate_jobs/": async (route) => {
       attempts++
       // refused until the interview is done, then accepted
-      if (attempts > 1) {
+      if (attempts > 2) {
         await reply(route, { success: true, data: {} }, 201)
         return
       }
@@ -150,14 +146,19 @@ test("without a finished interview, Apply turns into the way to take one", async
   await expect(page.getByText("didn't go through")).toHaveCount(0)
 
   // the scorecard can lag behind the interview, so applying is never blocked outright
-  await page.getByRole("button", { name: "Already taken it? Apply" }).click()
+  const retry = page.getByRole("button", { name: "Already taken it? Apply" })
+  await retry.click()
+  await expect(
+    page.getByText("You haven't attended an AI interview yet.")
+  ).toBeVisible()
+  await retry.click()
   await expect(
     page
       .getByRole("region", { name: "Your application" })
       .getByRole("status")
       .filter({ hasText: "You've applied for this job" })
   ).toBeVisible()
-  expect(attempts).toBe(2)
+  expect(attempts).toBe(3)
   await axe(page)
 })
 

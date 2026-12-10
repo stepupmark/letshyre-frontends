@@ -50,12 +50,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "この金額以上の求人"
   },
-  "sort": {
-    "label": "並べ替え",
-    "newest": "新着順",
-    "salary": "年収が高い順",
-    "experience": "経験年数が少ない順"
-  },
   "saved": {
     "title": "保存した検索",
     "save": "検索を保存",
@@ -141,7 +135,8 @@
     "needsInterviewTitle": "まず AI 面接を受けましょう",
     "needsInterviewBody": "AI面接を終えると応募できます。",
     "takeInterview": "面接の受け方",
-    "alreadyTaken": "受験済みですか？応募する"
+    "alreadyTaken": "受験済みですか？応募する",
+    "notInterviewed": "まだAI面接を受けていません。"
   },
   "next": {
     "guide": "面接の流れ",

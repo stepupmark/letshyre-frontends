@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { href, useNavigate } from "react-router"
 import { toast } from "sonner"
 
-import { applyProblem } from "../lib/apply-error"
+import { applyProblem, missingInterview } from "../lib/apply-error"
 import { candidateJobsKeys } from "../queries/candidate-jobs.queries"
 import { applyForJob } from "../services/candidate-jobs.service"
 import { type JobDetail } from "../schemas/candidate-jobs.schema"
@@ -50,11 +50,11 @@ export function useApply({
       await markApplied(jobId)
     },
     onError: async (error, jobId) => {
-      const problem = applyProblem(error)
       // retrying can't help; the apply panel explains what to do instead
-      if (problem === "needsInterview") onNeedsInterview()
+      if (missingInterview(error)) onNeedsInterview()
       // applied in another tab, or the list was stale
-      else if (problem === "alreadyApplied") await markApplied(jobId)
+      else if (applyProblem(error) === "alreadyApplied")
+        await markApplied(jobId)
       else toast.error(t("apply.failed"))
     },
   })

@@ -53,12 +53,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Jobs that pay at least this"
   },
-  "sort": {
-    "label": "Sort by",
-    "newest": "Newest",
-    "salary": "Highest salary",
-    "experience": "Least experience"
-  },
   "saved": {
     "title": "Saved searches",
     "save": "Save search",
@@ -148,7 +142,8 @@
     "needsInterviewTitle": "Take your AI interview first",
     "needsInterviewBody": "You can apply once you've finished an AI interview.",
     "takeInterview": "How to take the interview",
-    "alreadyTaken": "Already taken it? Apply"
+    "alreadyTaken": "Already taken it? Apply",
+    "notInterviewed": "You haven't attended an AI interview yet."
   },
   "next": {
     "guide": "How the interview works",

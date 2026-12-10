@@ -7,14 +7,13 @@ const read = (query: string) => readSearch(new URLSearchParams(query))
 describe("readSearch", () => {
   test("round-trips through the URL", () => {
     const query =
-      "q=react&location=Pune&type=full_time&type=remote&industry=IT+%2F+Software&exp=3&pay=6&hide=applied&sort=salary&page=2"
+      "q=react&location=Pune&type=full_time&type=remote&industry=IT+%2F+Software&exp=3&pay=6&hide=applied&page=2"
     expect(writeSearch(read(query)).toString()).toBe(query)
   })
 
   test("drops values the API would reject with a 400", () => {
-    const search = read("type=freelance&type=contract&sort=random&page=-1")
+    const search = read("type=freelance&type=contract&page=-1")
     expect(search.types).toEqual(["contract"])
-    expect(search.sort).toBe("newest")
     expect(search.page).toBe(1)
   })
 
@@ -36,10 +35,8 @@ describe("readSearch", () => {
 })
 
 describe("searchKey", () => {
-  test("ignores page and sort so a saved search matches on any page", () => {
-    expect(searchKey(read("q=go&sort=salary&page=3"))).toBe(
-      searchKey(read("q=go"))
-    )
+  test("ignores the page so a saved search matches on any page", () => {
+    expect(searchKey(read("q=go&page=3"))).toBe(searchKey(read("q=go")))
   })
 })
 
@@ -59,10 +56,10 @@ describe("toApiQuery", () => {
     expect(query.industry_type).toBe("Finance,Retail")
   })
 
-  test("maps sort and the applied toggle", () => {
-    expect(toApiQuery(read("sort=experience&hide=applied"))).toMatchObject({
-      sort_by: "experience",
-      order: "asc",
+  test("lists newest first and maps the applied toggle", () => {
+    expect(toApiQuery(read("sort=salary&hide=applied"))).toMatchObject({
+      sort_by: "created_at",
+      order: "desc",
       job_type: "not_applied",
     })
     expect(toApiQuery(read(""))).toMatchObject({

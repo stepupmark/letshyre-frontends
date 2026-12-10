@@ -53,12 +53,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "वे नौकरियां जो कम से कम इतना देती हैं"
   },
-  "sort": {
-    "label": "क्रम",
-    "newest": "सबसे नई",
-    "salary": "सबसे ज़्यादा वेतन",
-    "experience": "सबसे कम अनुभव"
-  },
   "saved": {
     "title": "सहेजी गई खोजें",
     "save": "खोज सेव करें",
@@ -148,7 +142,8 @@
     "needsInterviewTitle": "पहले अपना AI इंटरव्यू दें",
     "needsInterviewBody": "AI इंटरव्यू पूरा करने के बाद आप आवेदन कर सकते हैं।",
     "takeInterview": "इंटरव्यू कैसे दें",
-    "alreadyTaken": "पहले ही दे दिया? आवेदन करें"
+    "alreadyTaken": "पहले ही दे दिया? आवेदन करें",
+    "notInterviewed": "आपने अभी तक कोई AI इंटरव्यू नहीं दिया है।"
   },
   "next": {
     "guide": "इंटरव्यू कैसे होता है",

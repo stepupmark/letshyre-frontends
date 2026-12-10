@@ -56,12 +56,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Offerte che pagano almeno questo"
   },
-  "sort": {
-    "label": "Ordina per",
-    "newest": "Più recenti",
-    "salary": "Stipendio più alto",
-    "experience": "Meno esperienza"
-  },
   "saved": {
     "title": "Ricerche salvate",
     "save": "Salva ricerca",
@@ -155,7 +149,8 @@
     "needsInterviewTitle": "Prima fai il colloquio con IA",
     "needsInterviewBody": "Puoi candidarti dopo aver completato un colloquio con IA.",
     "takeInterview": "Come fare il colloquio",
-    "alreadyTaken": "Già fatto? Candidati"
+    "alreadyTaken": "Già fatto? Candidati",
+    "notInterviewed": "Non hai ancora sostenuto un colloquio con l'IA."
   },
   "next": {
     "guide": "Come funziona il colloquio",

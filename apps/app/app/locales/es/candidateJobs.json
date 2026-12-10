@@ -56,12 +56,6 @@
     "salaryChip": "{{amount}}+",
     "salaryHint": "Empleos que pagan al menos esto"
   },
-  "sort": {
-    "label": "Ordenar por",
-    "newest": "Más recientes",
-    "salary": "Mayor salario",
-    "experience": "Menor experiencia"
-  },
   "saved": {
     "title": "Búsquedas guardadas",
     "save": "Guardar búsqueda",
@@ -155,7 +149,8 @@
     "needsInterviewTitle": "Primero haz tu entrevista con IA",
     "needsInterviewBody": "Puedes postularte cuando termines una entrevista con IA.",
     "takeInterview": "Cómo hacer la entrevista",
-    "alreadyTaken": "¿Ya la hiciste? Postúlate"
+    "alreadyTaken": "¿Ya la hiciste? Postúlate",
+    "notInterviewed": "Aún no has hecho ninguna entrevista con IA."
   },
   "next": {
     "guide": "Cómo funciona la entrevista",

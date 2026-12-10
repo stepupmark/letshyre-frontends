@@ -42,7 +42,7 @@ export function useJobSearch() {
       update({ ...EMPTY_SEARCH, q: search.q, location: search.location })
     },
     clearAll: () => {
-      update({ ...EMPTY_SEARCH, sort: search.sort })
+      update(EMPTY_SEARCH)
     },
     restore: (key: string) => {
       setParams((prev) => replace(new URLSearchParams(key), prev), {
