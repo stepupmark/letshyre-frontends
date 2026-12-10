@@ -5,13 +5,7 @@ import { useRouteFocus } from "@workspace/blocks/route-focus"
 import { ThemeProvider } from "@workspace/blocks/theme-provider"
 import { dirFor } from "@workspace/i18n"
 import { I18nProvider } from "@workspace/i18n/react"
-import {
-  lazy,
-  Suspense,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-} from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
 import type { Route } from "./+types/root"
@@ -32,22 +26,6 @@ const Toaster = lazy(() =>
 
 // English common is bundled so the error screen works before anything loads
 const messages = { en: { common } }
-
-// Sonner's own mobile breakpoint; below it toasts go on top so they never cover a sticky composer
-const narrow = "(max-width: 600px)"
-
-function useNarrow() {
-  return useSyncExternalStore(
-    (change) => {
-      const query = matchMedia(narrow)
-      query.addEventListener("change", change)
-      return () => {
-        query.removeEventListener("change", change)
-      }
-    },
-    () => matchMedia(narrow).matches
-  )
-}
 
 export const clientMiddleware = [namespaces(["common"])]
 
@@ -83,7 +61,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const [queryClient] = useState(createQueryClient)
-  const isNarrow = useNarrow()
   useRouteFocus()
 
   useEffect(() => {
@@ -98,7 +75,7 @@ export default function App() {
           <MotionProvider>
             <Outlet />
             <Suspense>
-              <Toaster position={isNarrow ? "top-center" : "bottom-center"} />
+              <Toaster position="top-center" />
             </Suspense>
           </MotionProvider>
         </QueryClientProvider>
