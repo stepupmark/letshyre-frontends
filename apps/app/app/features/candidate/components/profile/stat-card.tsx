@@ -24,7 +24,7 @@ export function StatCard({
       </span>
       <dl className="flex min-w-0 flex-col gap-0.5">
         <dt className="text-sm text-muted-foreground">{label}</dt>
-        <dd dir="ltr" className="text-lg font-semibold tabular-nums sm:text-xl">
+        <dd dir="ltr" className="text-lg font-semibold sm:text-xl">
           {value}
         </dd>
       </dl>
