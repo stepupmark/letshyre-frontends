@@ -23,7 +23,9 @@ test("a new candidate sets up their profile from photo to resume review", async 
   page,
   api,
   signInAs,
+  browserName,
 }) => {
+  test.slow(true, "the longest journey, close to 30s on a busy machine")
   let complete = false
   let sent = ""
   let sentBytes: Buffer = Buffer.alloc(0)
@@ -307,9 +309,11 @@ test("a new candidate sets up their profile from photo to resume review", async 
   expect(sent).toContain(
     'name="profile_photo"; filename="profile_photo.jpg"\r\nContent-Type: image/jpeg'
   )
-  expect(jpegSize(sentBytes, 'filename="profile_photo.jpg"')).toEqual([
-    720, 720,
-  ])
+  // Playwright's WebKit leaves file bytes out of the request body
+  if (browserName !== "webkit")
+    expect(jpegSize(sentBytes, 'filename="profile_photo.jpg"')).toEqual([
+      720, 720,
+    ])
   expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
   expect(sent).not.toContain('name="present_offer"')
 })

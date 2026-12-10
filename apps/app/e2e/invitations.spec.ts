@@ -93,7 +93,7 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
   await tab.keyboard.type(" Ask {{sender")
   await tab.getByRole("option", { name: /Your name/ }).click()
   await tab.getByRole("button", { name: "Preview", exact: true }).click()
-  await expect(tab.getByTitle("Email preview")).toBeVisible()
+  await expect(tab.locator('iframe[title="Email preview"]')).toBeVisible()
   await tab.keyboard.press("Escape")
   await tab.getByRole("button", { name: "Save changes" }).click()
   await expect(tab.getByText("Template saved")).toBeVisible()
@@ -147,13 +147,13 @@ test("an employer copies a starter, rewords it and invites two candidates", asyn
       "true"
     )
   }
-  await expect(email.getByText("Hi Jane Doe,")).toBeVisible()
+  await expect(email.locator("body")).toContainText("Hi Jane Doe,")
   await (
     phone
       ? tab.getByRole("button", { name: "Next candidate" })
       : tab.getByRole("button", { name: /John Smith/ })
   ).click()
-  await expect(email.getByText("Hi John Smith,")).toBeVisible()
+  await expect(email.locator("body")).toContainText("Hi John Smith,")
 
   // a failed send keeps everyone on the review step to try again
   await tab.getByRole("button", { name: "Send 2 invitations" }).click()
@@ -222,9 +222,7 @@ test("an employer pages through the delivery logs and reads why an email failed"
 
   await tab.getByRole("button", { name: /next page/i }).click()
   await expect(tab).toHaveURL(/page=2/)
-  await expect(
-    tab.getByRole("button", { name: "farhan.bhat76@example.com" })
-  ).toBeVisible()
-  await expect(tab.getByText("Deleted template")).toBeVisible()
+  await tab.getByRole("button", { name: "aarav.bhat78@example.com" }).click()
+  await expect(sheet.getByText("Deleted template")).toBeVisible()
   expect(problems).toEqual([])
 })

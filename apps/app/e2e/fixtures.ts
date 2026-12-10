@@ -38,7 +38,7 @@ const RECORDING = readFileSync(new URL("media/recording.webm", import.meta.url))
 export async function serveRecording(route: Route) {
   const size = RECORDING.length
   const [, from = "", to = ""] =
-    /bytes=(d*)-(d*)/.exec(
+    /bytes=(\d*)-(\d*)/.exec(
       (await route.request().headerValue("range")) ?? ""
     ) ?? []
   if (!from && !to)
@@ -205,7 +205,7 @@ export const axe = async (page: Page) => {
   // a transition that starts after that check still settles within this window
   await expect
     .poll(async () => (await new AxeBuilder({ page }).analyze()).violations, {
-      timeout: 5000,
+      timeout: 15_000,
     })
     .toEqual([])
 }

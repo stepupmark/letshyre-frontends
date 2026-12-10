@@ -4,6 +4,11 @@ import { expect, fixture, reply, serveRecording, test, watch } from "./fixtures"
 
 const SCORECARD = "GET /user/v1/employer_unlock_candidate/31/scorecard/"
 
+test.skip(
+  ({ browserName }) => browserName === "webkit",
+  "Playwright can't mock media requests in WebKit"
+)
+
 const timeOf = (video: Locator) =>
   video.evaluate((el: HTMLVideoElement) => el.currentTime)
 const speedOf = (video: Locator) =>
