@@ -5,11 +5,11 @@ const PORT = Number(process.env.E2E_PORT ?? 4181)
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  // more than two starve the preview server on slower machines and redirects time out
-  workers: 2,
+  workers: process.env.CI ? 4 : "50%",
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  reporter: process.env.CI ? [["html", { open: "never" }], ["list"]] : "list",
+  // nightly retries once, so a real failure costs two runs instead of three
+  retries: process.env.CI ? (process.env.NIGHTLY === "true" ? 1 : 2) : 0,
+  reporter: process.env.CI ? [["blob"], ["list"]] : "list",
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",

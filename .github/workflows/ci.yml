@@ -2,8 +2,9 @@ name: CI
 
 # Pull requests run lint, typecheck, unit tests and the builds for the apps their changes reach,
 # plus Lighthouse when marketing is one of them, and the app's sign-in, role and payment journeys
-# in Playwright when the app is. Every Playwright spec runs nightly. On main, the Deploy workflow
-# calls this before it ships, for all three apps. `ci` is the one job that waits for all the others.
+# in Playwright when the app is. Every Playwright spec runs nightly, split over four machines per
+# app. On main, the Deploy workflow calls this before it ships, for all three apps. `ci` is the one
+# job that waits for all the others.
 
 on:
   pull_request:
@@ -126,6 +127,10 @@ jobs:
     if: contains(fromJSON(needs.changes.outputs.apps), 'marketing')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        locales: [en, "ar,hi"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -145,12 +150,14 @@ jobs:
       # its own build, so it runs beside the marketing build job
       - run: pnpm turbo run build --filter=marketing --cache-dir=.turbo/cache
 
-      - run: pnpm --filter marketing lighthouse
+      - env:
+          LH_LOCALES: ${{ matrix.locales }}
+        run: pnpm --filter marketing lighthouse
 
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lighthouse-report
+          name: lighthouse-report-${{ matrix.locales == 'en' && 'en' || 'other' }}
           path: apps/marketing/lighthouse-report
           retention-days: 14
           if-no-files-found: ignore
@@ -166,8 +173,10 @@ jobs:
       fail-fast: false
       matrix:
         app: ${{ fromJSON(github.event_name == 'schedule' && needs.changes.outputs.apps || '["app"]') }}
+        shard: ${{ fromJSON(github.event_name == 'schedule' && '[1, 2, 3, 4]' || '[1]') }}
     env:
       NIGHTLY: ${{ github.event_name == 'schedule' }}
+      SHARDS: ${{ github.event_name == 'schedule' && 4 || 1 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -195,15 +204,52 @@ jobs:
 
       - env:
           APP: ${{ matrix.app }}
+          SHARD: ${{ matrix.shard }}
         run: |
           if [ "$NIGHTLY" = true ]; then
-            pnpm --filter "$APP" exec playwright test
+            pnpm --filter "$APP" exec playwright test --shard="$SHARD/$SHARDS"
           else
             pnpm --filter "$APP" exec playwright test --project=chromium               e2e/smoke.spec.ts e2e/auth.spec.ts e2e/roles.spec.ts               e2e/billing.spec.ts e2e/unlocked.spec.ts
           fi
 
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blob-report-${{ matrix.app }}-${{ matrix.shard }}
+          path: apps/${{ matrix.app }}/blob-report
+          retention-days: 1
+          if-no-files-found: ignore
+
+  # one HTML report per app from the shards that failed
+  e2e-report:
+    needs: [changes, e2e]
+    if: failure()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(github.event_name == 'schedule' && needs.changes.outputs.apps || '["app"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: blob-report-${{ matrix.app }}-*
+          path: apps/${{ matrix.app }}/all-blob-reports
+          merge-multiple: true
+
+      - env:
+          APP: ${{ matrix.app }}
+        run: |
+          [ -n "$(ls -A "apps/$APP/all-blob-reports" 2>/dev/null)" ] || exit 0
+          pnpm --filter "$APP" exec playwright merge-reports --reporter html all-blob-reports
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ matrix.app }}
           path: apps/${{ matrix.app }}/playwright-report

@@ -162,7 +162,7 @@ Run only the tests for what you changed, never the whole suite:
 ```bash
 pnpm --filter app exec vitest run app/lib/date.test.ts
 pnpm --filter app build
-pnpm --filter app exec playwright test e2e/interview-guide.spec.ts --project=chromium
+pnpm e2e:app e2e/interview-guide.spec.ts   # chromium; e2e:admin and e2e:marketing too
 ```
 
 ## Commands
@@ -175,6 +175,7 @@ Run from the root so Turbo handles ordering and caching.
 | `pnpm lint` / `typecheck` / `test` | Every workspace                                            |
 | `pnpm build`                       | Every app, with CSP and JS budget checks                   |
 | `pnpm test:e2e`                    | Playwright against the builds                              |
+| `pnpm e2e:<app> [spec]`            | One app's Playwright specs on Chromium                     |
 | `pnpm check`                       | lint + typecheck + test                                    |
 | `pnpm verify`                      | Everything CI runs                                         |
 | `pnpm format`                      | Prettier, which also sorts Tailwind classes                |
