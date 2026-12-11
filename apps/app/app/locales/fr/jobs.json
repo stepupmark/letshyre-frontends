@@ -126,8 +126,7 @@
     "submit": "Publier l'offre",
     "submitting": "Publication…",
     "submitFailed": "Nous n'avons pas pu publier l'offre. Tout ce que vous avez saisi est conservé, réessayez.",
-    "posted": "Offre publiée",
-    "postedBody": "Nous vérifions les nouvelles offres avant que les candidats ne les voient, généralement sous un jour ouvré."
+    "posted": "Offre publiée"
   },
   "form": {
     "fromJd": "Depuis votre fiche",

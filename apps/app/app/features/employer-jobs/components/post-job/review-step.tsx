@@ -84,9 +84,7 @@ export function ReviewStep({
             {
               onSuccess: (job) => {
                 onPosted()
-                toast.success(t("post.posted"), {
-                  description: t("post.postedBody"),
-                })
+                toast.success(t("post.posted"))
                 go(
                   job.id
                     ? href("/employer/jobs/:jobId", { jobId: job.id })

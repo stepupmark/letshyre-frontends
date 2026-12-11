@@ -121,8 +121,7 @@
     "submit": "Stelle veröffentlichen",
     "submitting": "Wird veröffentlicht…",
     "submitFailed": "Wir konnten die Stelle nicht veröffentlichen. Alle Eingaben sind noch da, versuchen Sie es erneut.",
-    "posted": "Stelle veröffentlicht",
-    "postedBody": "Wir prüfen neue Stellen, bevor Kandidaten sie sehen, meist innerhalb eines Werktags."
+    "posted": "Stelle veröffentlicht"
   },
   "form": {
     "fromJd": "Aus Ihrer Beschreibung",

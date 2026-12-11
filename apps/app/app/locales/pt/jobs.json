@@ -126,8 +126,7 @@
     "submit": "Publicar vaga",
     "submitting": "Publicando…",
     "submitFailed": "Não conseguimos publicar a vaga. Tudo o que você digitou continua aqui, então tente de novo.",
-    "posted": "Vaga publicada",
-    "postedBody": "Conferimos as vagas novas antes que os candidatos as vejam, geralmente em até um dia útil."
+    "posted": "Vaga publicada"
   },
   "form": {
     "fromJd": "Da sua descrição",

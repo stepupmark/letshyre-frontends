@@ -126,8 +126,7 @@
     "submit": "Pubblica offerta",
     "submitting": "Pubblicazione…",
     "submitFailed": "Non siamo riusciti a pubblicare l'offerta. Tutto ciò che hai inserito è ancora qui, quindi riprova.",
-    "posted": "Offerta pubblicata",
-    "postedBody": "Controlliamo le nuove offerte prima che i candidati le vedano, di solito entro un giorno lavorativo."
+    "posted": "Offerta pubblicata"
   },
   "form": {
     "fromJd": "Dalla tua descrizione",

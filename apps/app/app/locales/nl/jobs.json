@@ -121,8 +121,7 @@
     "submit": "Vacature plaatsen",
     "submitting": "Bezig met plaatsen…",
     "submitFailed": "We konden de vacature niet plaatsen. Alles wat u invulde staat er nog, dus probeer het opnieuw.",
-    "posted": "Vacature geplaatst",
-    "postedBody": "We controleren nieuwe vacatures voordat kandidaten ze zien, meestal binnen een werkdag."
+    "posted": "Vacature geplaatst"
   },
   "form": {
     "fromJd": "Uit uw omschrijving",

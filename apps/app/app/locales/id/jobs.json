@@ -116,8 +116,7 @@
     "submit": "Pasang lowongan",
     "submitting": "Memasang…",
     "submitFailed": "Kami tidak bisa memasang lowongan. Semua yang Anda isi masih ada, jadi coba lagi.",
-    "posted": "Lowongan dipasang",
-    "postedBody": "Kami memeriksa lowongan baru sebelum kandidat melihatnya, biasanya dalam satu hari kerja."
+    "posted": "Lowongan dipasang"
   },
   "form": {
     "fromJd": "Dari deskripsi Anda",

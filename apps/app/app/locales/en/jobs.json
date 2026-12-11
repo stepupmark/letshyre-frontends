@@ -121,8 +121,7 @@
     "submit": "Post job",
     "submitting": "Posting…",
     "submitFailed": "We couldn't post the job. Everything you entered is still here, so try again.",
-    "posted": "Job posted",
-    "postedBody": "We check new jobs before candidates see them, usually within a working day."
+    "posted": "Job posted"
   },
   "form": {
     "fromJd": "From your JD",
