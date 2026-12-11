@@ -34,7 +34,7 @@ export function AboutPanel({ company }: { company: Company }) {
   return (
     <Panel title={t("about.title")}>
       {kyc.company_description?.trim() ? (
-        <p className="max-w-prose text-pretty whitespace-pre-line">
+        <p className="max-w-prose text-pretty wrap-anywhere whitespace-pre-line">
           {kyc.company_description}
         </p>
       ) : (

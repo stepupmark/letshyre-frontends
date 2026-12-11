@@ -39,5 +39,5 @@ function CandidateArea() {
   if (me.data.is_profile === false)
     return <Navigate to={href("/candidate/onboarding")} replace />
 
-  return <DashboardShell area="candidate" />
+  return <DashboardShell area="candidate" photo={me.data.profile_photo} />
 }

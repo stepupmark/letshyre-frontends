@@ -20,7 +20,13 @@ import { Topbar } from "./topbar"
 const sidebarWasOpen = () =>
   !document.cookie.split("; ").includes("sidebar_state=false")
 
-export function DashboardShell({ area }: { area: Area }) {
+export function DashboardShell({
+  area,
+  photo,
+}: {
+  area: Area
+  photo?: string | null
+}) {
   const { t } = useTranslation("shell")
   const [defaultOpen] = useState(sidebarWasOpen)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -37,6 +43,7 @@ export function DashboardShell({ area }: { area: Area }) {
         <NavigationProgress label={t("loading")} />
         <AppSidebar
           area={area}
+          photo={photo}
           side={dirFor(locale) === "rtl" ? "right" : "left"}
           onOpenShortcuts={openShortcuts}
         />

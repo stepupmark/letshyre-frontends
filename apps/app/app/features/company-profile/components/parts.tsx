@@ -118,7 +118,7 @@ export function CompanyLogo({
           key={file.name + String(file.lastModified)}
           ref={attach}
           alt=""
-          className="pop size-full object-contain p-1.5"
+          className="pop size-full object-cover"
         />
       ) : src && broken !== src ? (
         <img
@@ -127,7 +127,7 @@ export function CompanyLogo({
           onError={() => {
             setBroken(src)
           }}
-          className="size-full object-contain p-1.5"
+          className="size-full object-cover"
         />
       ) : (
         <span className="flex size-full items-center justify-center bg-muted">

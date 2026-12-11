@@ -2,6 +2,11 @@ import { useSession } from "@workspace/auth/react"
 import { LOCALE_ENGLISH_NAMES, LOCALE_NAMES } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@workspace/ui/components/avatar"
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -41,9 +46,11 @@ import { restartTips } from "../lib/tips"
 
 export function UserMenu({
   area,
+  photo,
   onOpenShortcuts,
 }: {
   area: Area
+  photo?: string | null
   onOpenShortcuts: () => void
 }) {
   const { t } = useTranslation("shell")
@@ -68,12 +75,12 @@ export function UserMenu({
           <DropdownMenuTrigger
             render={<SidebarMenuButton size="lg" aria-label={t("user.menu")} />}
           >
-            <span
-              aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-xs font-semibold text-primary"
-            >
-              {initials(name)}
-            </span>
+            <Avatar aria-hidden="true">
+              {photo && <AvatarImage src={photo} alt="" />}
+              <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                {initials(name)}
+              </AvatarFallback>
+            </Avatar>
             <span className="grid min-w-0 flex-1 text-start">
               <span className="truncate text-sm font-medium">{name}</span>
               <span className="truncate text-xs text-muted-foreground">

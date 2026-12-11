@@ -49,4 +49,5 @@ export const skillsSchema = z.looseObject({
 
 export const meSchema = z.looseObject({
   is_profile: z.boolean().nullish(),
+  profile_photo: z.string().nullish().catch(null),
 })

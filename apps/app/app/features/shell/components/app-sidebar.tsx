@@ -27,10 +27,12 @@ import { UserMenu } from "./user-menu"
 
 export function AppSidebar({
   area,
+  photo,
   side,
   onOpenShortcuts,
 }: {
   area: Area
+  photo?: string | null
   side: "left" | "right"
   onOpenShortcuts: () => void
 }) {
@@ -135,7 +137,7 @@ export function AppSidebar({
         </SidebarContent>
       </nav>
       <SidebarFooter>
-        <UserMenu area={area} onOpenShortcuts={onOpenShortcuts} />
+        <UserMenu area={area} photo={photo} onOpenShortcuts={onOpenShortcuts} />
       </SidebarFooter>
       <SidebarRail aria-label={t("toggleSidebar")} title={t("toggleSidebar")} />
     </Sidebar>
