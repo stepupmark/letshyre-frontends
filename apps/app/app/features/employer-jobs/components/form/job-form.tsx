@@ -14,14 +14,13 @@ import { SkillsInput } from "@/components/skills-input"
 
 import {
   EMPLOYMENT_TYPES,
-  experienceText,
-  salaryText,
-  today,
   WORK_MODES,
   type JobValues,
 } from "../../lib/job-values"
 import { type Industry } from "../../lib/job-mapping"
 import { Choice, FormSection, Labelled, LongText, Range } from "./fields"
+import { DeadlineField } from "./deadline-field"
+import { ResponsibilityList } from "./responsibility-list"
 
 type Name = FieldPath<JobValues>
 
@@ -80,12 +79,6 @@ export function JobForm({
     values.industry && !industries.some((i) => i.value === values.industry)
       ? [{ value: values.industry, label: values.industry }, ...industries]
       : industries
-
-  const salary = salaryText(values.salary_min ?? "", values.salary_max ?? "")
-  const experience = experienceText(
-    values.experience_min ?? "",
-    values.experience_max ?? ""
-  )
 
   return (
     <div className="flex flex-col gap-5">
@@ -156,10 +149,7 @@ export function JobForm({
             </Labelled>
           )}
         />
-        <Range
-          legend={t("form.experience")}
-          preview={experience || t("notGiven")}
-        >
+        <Range legend={t("form.experience")}>
           {text("experience_min", t("form.min"), NUMBER)}
           {text("experience_max", t("form.max"), NUMBER)}
         </Range>
@@ -167,9 +157,7 @@ export function JobForm({
           {text("education", t("form.education"), {
             placeholder: t("form.educationPlaceholder"),
           })}
-          {text("specialization", t("form.specialization"), {
-            hint: t("form.optional"),
-          })}
+          {text("specialization", t("form.specialization"))}
         </div>
       </FormSection>
 
@@ -179,7 +167,7 @@ export function JobForm({
         icon={Banknote}
         delay={120}
       >
-        <Range legend={t("form.salary")} preview={salary || t("notDisclosed")}>
+        <Range legend={t("form.salary")}>
           {text("salary_min", t("form.min"), DECIMAL)}
           {text("salary_max", t("form.max"), DECIMAL)}
         </Range>
@@ -190,7 +178,7 @@ export function JobForm({
             autoComplete: "country-name",
           })}
         </div>
-        {text("location", t("form.location"), { hint: t("form.locationHint") })}
+        {text("location", t("form.location"))}
       </FormSection>
 
       <FormSection
@@ -205,20 +193,15 @@ export function JobForm({
           label={label("overview", t("form.overview"))}
           rows={5}
         />
-        <LongText
+        <ResponsibilityList
           form={form}
-          name="responsibilities"
           label={label("responsibilities", t("form.responsibilities"))}
-          hint={t("form.responsibilitiesHint")}
-          rows={6}
         />
-        <div className="sm:w-1/2">
-          {text("deadline", t("form.deadline"), {
-            type: "date",
-            min: isNew ? today() : undefined,
-            max: "9999-12-31",
-          })}
-        </div>
+        <DeadlineField
+          form={form}
+          label={label("deadline", t("form.deadline"))}
+          isNew={isNew}
+        />
       </FormSection>
     </div>
   )

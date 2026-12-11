@@ -92,7 +92,7 @@ export function JobView({
             className="flex flex-col gap-0.5 border-b py-3"
           >
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="font-medium wrap-anywhere tabular-nums">{value}</dd>
+            <dd className="font-medium wrap-anywhere">{value}</dd>
           </m.div>
         ))}
       </dl>

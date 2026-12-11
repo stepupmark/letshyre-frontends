@@ -14,10 +14,14 @@ const PARSED = {
         required_skills: ["React", "TypeScript"],
         experience_min: 4,
         experience_max: 7,
+        salary_min_lpa: 18,
+        salary_max_lpa: 28,
         city: "Hyderabad",
         state: "Telangana",
         country: "India",
+        location: "Hitech City",
         minimum_education: "B.Tech",
+        specialization: "Computer Science",
         responsibilities: ["Build the review screens"],
         job_description: "We build hiring software.",
         number_of_openings: 2,
@@ -62,10 +66,10 @@ test("an employer posts a job from their JD after checking what it filled", asyn
     "Senior React Developer"
   )
   const marks = page.getByText("From your JD", { exact: true })
-  await expect(marks).toHaveCount(15)
+  await expect(marks).toHaveCount(19)
   // a field the employer changes is theirs now
   await page.getByLabel("City").fill("Secunderabad")
-  await expect(marks).toHaveCount(14)
+  await expect(marks).toHaveCount(18)
   await axe(page)
 
   // a refresh keeps the draft and the JD
@@ -100,8 +104,18 @@ test("an employer posts a job from their JD after checking what it filled", asyn
     .toBe(1)
   await page.reload()
   await expect(page.getByLabel("City")).toHaveValue("Secunderabad")
-  await expect(marks).toHaveCount(14)
+  await expect(marks).toHaveCount(18)
   await expect(page.getByText("Attach your JD again")).toHaveCount(0)
+  await expect(
+    page.getByText("Applications close Dec 31, 2099, in 73 years")
+  ).toBeVisible()
+
+  // starting over can be undone, JD and all
+  await page.getByRole("button", { name: "Start over" }).click()
+  await expect(page.getByLabel("City")).toHaveCount(0)
+  await page.getByRole("button", { name: "Undo" }).click()
+  await expect(page.getByLabel("City")).toHaveValue("Secunderabad")
+  await expect(marks).toHaveCount(18)
 
   await page.getByRole("button", { name: "Preview" }).click()
   const preview = page.getByRole("dialog", { name: "Senior React Developer" })
@@ -109,11 +123,20 @@ test("an employer posts a job from their JD after checking what it filled", asyn
   await expect(preview.getByText("4-7 years")).toBeVisible()
   await page.keyboard.press("Escape")
 
+  // Enter starts the next responsibility
+  await page.getByRole("textbox", { name: "Responsibility 1" }).press("End")
+  await page.getByRole("textbox", { name: "Responsibility 1" }).press("Enter")
+  await expect(
+    page.getByRole("textbox", { name: "Responsibility 2" })
+  ).toBeFocused()
+  await page.keyboard.type("Mentor two developers")
+
   await page.getByRole("button", { name: "Post job" }).click()
   await expect(page).toHaveURL("/employer/jobs/101")
   for (const part of [
     '"description":"We build hiring software."',
     '"city":"Secunderabad"',
+    '"responsibilities":["Build the review screens","Mentor two developers"]',
     '"work_mode":"hybrid"',
     '"skills_required":["React","TypeScript"]',
     '"application_deadline":"2099-12-31"',

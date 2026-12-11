@@ -10,9 +10,9 @@ import {
   SheetTitle,
 } from "@workspace/ui/components/sheet"
 import { Spinner } from "@workspace/ui/components/spinner"
-import { CircleAlert, Eye } from "lucide-react"
+import { CircleAlert, Eye, RotateCcw } from "lucide-react"
 import { useRef, useState } from "react"
-import { useWatch } from "react-hook-form"
+import { useFormState, useWatch } from "react-hook-form"
 import { href } from "react-router"
 import { toast } from "sonner"
 
@@ -62,6 +62,8 @@ export function ReviewStep({
   const [previewing, setPreviewing] = useState(false)
   const [jdMissing, setJdMissing] = useState(false)
   const values = useWatch({ control: form.control }) as JobValues
+  const { errors, isSubmitted } = useFormState({ control: form.control })
+  const unresolved = isSubmitted ? Object.keys(errors) : []
   const saves = useAutosave(values, () => {
     onSave({ values: form.getValues(), fromJd })
   })
@@ -150,11 +152,31 @@ export function ReviewStep({
           <Eye />
           {t("post.preview")}
         </Button>
-        <Button type="button" variant="ghost" size="lg" onClick={onStartOver}>
-          {t("post.startOver")}
-        </Button>
-        <div className="ms-auto">
+        {unresolved.length > 0 && (
+          <Button
+            type="button"
+            variant="link"
+            className="text-destructive"
+            onClick={() => {
+              form.setFocus(unresolved[0] as keyof JobValues)
+            }}
+          >
+            <CircleAlert />
+            {t("post.needsAttention", { count: unresolved.length })}
+          </Button>
+        )}
+        <div className="ms-auto flex items-center gap-3">
           <DraftSaved saves={saves} />
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={onStartOver}
+          >
+            <RotateCcw />
+            {t("post.startOver")}
+          </Button>
         </div>
       </div>
 

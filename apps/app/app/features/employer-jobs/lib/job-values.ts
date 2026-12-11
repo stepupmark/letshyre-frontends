@@ -17,12 +17,18 @@ type Messages = Record<
   | "openings"
   | "salary"
   | "salaryOrder"
+  | "salaryMin"
+  | "salaryMax"
   | "experience"
   | "experienceOrder"
+  | "experienceMin"
+  | "experienceMax"
   | "country"
   | "state"
   | "city"
+  | "location"
   | "education"
+  | "specialization"
   | "deadline"
   | "deadlinePast"
   | "overview"
@@ -53,9 +59,9 @@ export const makeJobSchema = (m: Messages, { isNew }: { isNew: boolean }) =>
       country: z.string().trim().min(1, m.country),
       state: z.string().trim().min(1, m.state),
       city: z.string().trim().min(1, m.city),
-      location: z.string(),
+      location: z.string().trim().min(1, m.location),
       education: z.string().trim().min(1, m.education),
-      specialization: z.string(),
+      specialization: z.string().trim().min(1, m.specialization),
       deadline: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/, m.deadline)
@@ -69,6 +75,7 @@ export const makeJobSchema = (m: Messages, { isNew }: { isNew: boolean }) =>
         whole: false,
         invalid: m.salary,
         order: m.salaryOrder,
+        missing: [m.salaryMin, m.salaryMax],
         path: ["salary_min", "salary_max"],
         ctx,
       })
@@ -77,6 +84,7 @@ export const makeJobSchema = (m: Messages, { isNew }: { isNew: boolean }) =>
         whole: true,
         invalid: m.experience,
         order: m.experienceOrder,
+        missing: [m.experienceMin, m.experienceMax],
         path: ["experience_min", "experience_max"],
         ctx,
       })
@@ -90,6 +98,7 @@ function checkRange(
     whole,
     invalid,
     order,
+    missing,
     path,
     ctx,
   }: {
@@ -97,13 +106,22 @@ function checkRange(
     whole: boolean
     invalid: string
     order: string
+    missing: [string, string]
     path: [string, string]
     ctx: z.RefinementCtx
   }
 ) {
   let ok = true
   for (const [i, value] of [min, max].entries()) {
-    if (!filled(value)) continue
+    if (!filled(value)) {
+      ctx.addIssue({
+        code: "custom",
+        message: missing[i] ?? "",
+        path: [path[i] ?? ""],
+      })
+      ok = false
+      continue
+    }
     const n = Number(value)
     if (
       !Number.isFinite(n) ||
@@ -115,13 +133,16 @@ function checkRange(
       ok = false
     }
   }
-  if (ok && filled(min) && filled(max) && Number(min) > Number(max))
+  if (ok && filled(min) && filled(max) && Number(min) >= Number(max))
     ctx.addIssue({ code: "custom", message: order, path: [path[1]] })
 }
 
 export type JobValues = z.infer<ReturnType<typeof makeJobSchema>>
 
-export const today = () => new Date().toISOString().slice(0, 10)
+export const daysFromToday = (days: number) =>
+  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+
+export const today = () => daysFromToday(0)
 
 export const EMPTY: JobValues = {
   title: "",

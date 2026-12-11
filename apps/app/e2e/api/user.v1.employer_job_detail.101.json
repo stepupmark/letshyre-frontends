@@ -11,7 +11,7 @@
     "city": "Hyderabad",
     "state": "Telangana",
     "country": "India",
-    "location": "",
+    "location": "Hitech City",
     "experience_min_years": 4,
     "experience_max_years": 7,
     "experience_required": "4-7 years",
@@ -27,7 +27,7 @@
     ],
     "skills_required": ["React", "TypeScript", "Testing"],
     "minimum_education": "Any graduate",
-    "specialization": "",
+    "specialization": "Computer Science",
     "jd_file_url": "https://files.example.com/jd/101.pdf",
     "ai_generated_jd": true
   }

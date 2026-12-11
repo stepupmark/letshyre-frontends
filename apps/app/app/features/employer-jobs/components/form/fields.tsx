@@ -1,4 +1,3 @@
-import { useTranslation } from "@workspace/i18n/react"
 import {
   Field,
   FieldDescription,
@@ -67,21 +66,15 @@ export function FormSection({
 
 export function Range({
   legend,
-  preview,
   children,
 }: {
   legend: string
-  preview: string
   children: ReactNode
 }) {
-  const { t } = useTranslation("jobs")
   return (
     <fieldset className="flex flex-col gap-3">
       <legend className="mb-3 text-sm font-medium">{legend}</legend>
       <div className="grid grid-cols-2 gap-4">{children}</div>
-      <p className="text-xs text-muted-foreground" aria-live="polite">
-        {t("form.candidatesSee", { value: preview })}
-      </p>
     </fieldset>
   )
 }
@@ -172,7 +165,7 @@ export function LongText({
   rows,
 }: {
   form: UseFormReturn<JobValues>
-  name: "overview" | "responsibilities"
+  name: "overview"
   label: ReactNode
   hint?: string
   rows: number
@@ -184,7 +177,7 @@ export function LongText({
         <Textarea
           id={id}
           rows={rows}
-          className="field-sizing-content min-h-28"
+          className="field-sizing-content max-h-96 min-h-28"
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           {...checkOnBlur(form, name)}

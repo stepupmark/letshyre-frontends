@@ -77,6 +77,8 @@ export function fromParsed(
   typedTitle: string,
   industries: Industry[]
 ): { values: JobValues; fromJd: Partial<JobValues> } {
+  // a JD that leaves pay out comes back as 0–0, which means not disclosed
+  const noPay = jd.salary_min_lpa === 0 && jd.salary_max_lpa === 0
   const found: Partial<JobValues> = {
     title: jd.job_title?.trim() ?? "",
     work_mode: workModeOf(jd.work_mode),
@@ -89,8 +91,8 @@ export function fromParsed(
         .map((s) => s.trim())
         .filter(Boolean),
     openings: jd.number_of_openings ? str(jd.number_of_openings) : "",
-    salary_min: str(jd.salary_min_lpa),
-    salary_max: str(jd.salary_max_lpa),
+    salary_min: noPay ? "" : str(jd.salary_min_lpa),
+    salary_max: noPay ? "" : str(jd.salary_max_lpa),
     experience_min: str(jd.experience_min),
     experience_max: str(jd.experience_max),
     country: jd.country?.trim() ?? "",
@@ -109,7 +111,11 @@ export function fromParsed(
     )
   ) as Partial<JobValues>
   return {
-    values: { ...EMPTY, title: typedTitle.trim(), ...fromJd },
+    values: {
+      ...EMPTY,
+      title: typedTitle.trim(),
+      ...fromJd,
+    },
     fromJd,
   }
 }

@@ -23,13 +23,24 @@ const valid: JobValues = {
   experience_max: "7",
   state: "Telangana",
   city: "Hyderabad",
+  location: "Hitech City",
   education: "Any graduate",
+  specialization: "Computer Science",
   deadline: "2999-01-31",
   overview: "We build hiring software.",
   responsibilities: "Own the review screens\n\nMentor two developers ",
 }
 
 describe("fromParsed", () => {
+  it("leaves the deadline empty when the JD has none", () => {
+    const { values } = fromParsed(
+      parsedJdSchema.parse({ job_title: "Designer" }),
+      "",
+      industries
+    )
+    expect(values.deadline).toBe("")
+  })
+
   it("normalises what the AI read and marks only the fields it filled", () => {
     const { values, fromJd } = fromParsed(
       parsedJdSchema.parse({
@@ -96,6 +107,29 @@ describe("toCreateForm", () => {
 })
 
 describe("makeJobSchema", () => {
+  it("needs both ends of the salary and experience ranges", () => {
+    const schema = makeJobSchema(messages, { isNew: true })
+    const blank = {
+      ...valid,
+      salary_min: "",
+      salary_max: "",
+      experience_min: "",
+      experience_max: "",
+    }
+    expect(
+      schema.safeParse(blank).error?.issues.map((issue) => issue.message)
+    ).toEqual(["salaryMin", "salaryMax", "experienceMin", "experienceMax"])
+  })
+
+  it("rejects a maximum equal to the minimum", () => {
+    const schema = makeJobSchema(messages, { isNew: true })
+    const same = { ...valid, experience_min: "3", experience_max: "3" }
+    expect(schema.safeParse(same).error?.issues[0]).toMatchObject({
+      path: ["experience_max"],
+      message: "experienceOrder",
+    })
+  })
+
   it("rejects a maximum below the minimum and a past deadline on new jobs only", () => {
     const fresh = makeJobSchema(messages, { isNew: true })
     const edit = makeJobSchema(messages, { isNew: false })
