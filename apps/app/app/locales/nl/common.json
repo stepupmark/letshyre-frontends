@@ -127,5 +127,9 @@
     "save": "Opslaan",
     "failed": "We konden deze afbeelding niet openen. Probeer een andere.",
     "cancel": "Annuleren"
+  },
+  "toast": {
+    "close": "Sluiten",
+    "region": "Meldingen"
   }
 }

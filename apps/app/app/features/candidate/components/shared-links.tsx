@@ -5,6 +5,7 @@ import { href, useSearchParams } from "react-router"
 import { toast } from "sonner"
 import { readTableParams, writeTableParams } from "@workspace/api/table-params"
 
+import { errorToast } from "@/lib/error-toast"
 import { AppLink } from "@/components/app-link"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { DataTable } from "@/components/data-table"
@@ -57,7 +58,7 @@ export function SharedLinks() {
       )
     },
     onFailed: () => {
-      toast.error(t("links.failed"))
+      errorToast(t("links.failed"))
     },
   })
 
@@ -67,7 +68,7 @@ export function SharedLinks() {
       toast.success(t("links.deleted"))
     },
     onFailed: () => {
-      toast.error(t("links.failed"))
+      errorToast(t("links.failed"))
     },
   })
 

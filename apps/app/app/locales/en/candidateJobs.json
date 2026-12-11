@@ -136,7 +136,7 @@
   "apply": {
     "button": "Apply",
     "sending": "Applying…",
-    "done": "Applied.",
+    "done": "Applied",
     "track": "See my applications",
     "failed": "Your application didn't go through. Try again in a moment.",
     "needsInterviewTitle": "Take your AI interview first",

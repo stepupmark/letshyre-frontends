@@ -20,8 +20,8 @@ import {
 import { CalendarClock, Share2 } from "lucide-react"
 import { useId, useMemo, useState } from "react"
 import { Controller, useForm, useWatch, type FieldPath } from "react-hook-form"
-import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 import { useLiveErrors } from "@/hooks/use-live-errors"
@@ -107,7 +107,7 @@ export function ShareForm({
         form.setError(name, { message })
         placed = true
       }
-      if (!placed) toast.error(t("share.failed"))
+      if (!placed) errorToast(t("share.failed"))
     },
   })
 

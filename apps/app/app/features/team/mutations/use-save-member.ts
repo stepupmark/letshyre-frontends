@@ -4,6 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { FieldPath, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
+
 import { TEAM_KEY } from "../queries/team.queries"
 import type { MemberValues } from "../schemas/member-form.schema"
 import type { Member } from "../schemas/team.schema"
@@ -52,7 +54,7 @@ export function useSaveMember({
         placed = true
       }
       if (!placed)
-        toast.error(
+        errorToast(
           error instanceof HttpError && error.backendMessage
             ? error.backendMessage
             : t("toast.saveFailed")

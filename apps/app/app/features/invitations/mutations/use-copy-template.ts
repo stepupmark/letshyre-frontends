@@ -2,6 +2,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
+
 import { failureOf } from "../lib/failure"
 import { templatesQuery } from "../queries/templates.queries"
 import type { Template } from "../schemas/template.schema"
@@ -27,7 +29,7 @@ export function useCopyTemplate({
     },
     onError: (error) => {
       const failure = failureOf(error)
-      toast.error(t("failed.copy"), {
+      errorToast(t("failed.copy"), {
         description: failure.reason ?? t(failure.key),
       })
     },

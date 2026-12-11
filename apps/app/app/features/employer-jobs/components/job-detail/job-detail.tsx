@@ -5,6 +5,7 @@ import { useState } from "react"
 import { href, useNavigate } from "react-router"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { AppLink } from "@/components/app-link"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { EmptyState } from "@/components/empty-state"
@@ -139,7 +140,7 @@ function Loaded({
               go(href("/employer/jobs"), { replace: true })
             },
             onError: () => {
-              toast.error(t("detail.deleteFailed"))
+              errorToast(t("detail.deleteFailed"))
             },
           })
         }}

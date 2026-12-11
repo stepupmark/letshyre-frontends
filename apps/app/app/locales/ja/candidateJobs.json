@@ -129,7 +129,7 @@
   "apply": {
     "button": "応募する",
     "sending": "応募中…",
-    "done": "応募しました。",
+    "done": "応募しました",
     "track": "応募状況を見る",
     "failed": "応募できませんでした。少ししてからもう一度お試しください。",
     "needsInterviewTitle": "まず AI 面接を受けましょう",

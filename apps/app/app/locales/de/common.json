@@ -127,5 +127,9 @@
     "save": "Speichern",
     "failed": "Dieses Bild lässt sich nicht öffnen. Versuchen Sie ein anderes.",
     "cancel": "Abbrechen"
+  },
+  "toast": {
+    "close": "Schließen",
+    "region": "Benachrichtigungen"
   }
 }

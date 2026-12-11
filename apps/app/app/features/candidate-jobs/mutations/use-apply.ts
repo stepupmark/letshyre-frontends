@@ -3,6 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { href, useNavigate } from "react-router"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
+
 import { applyProblem, missingInterview } from "../lib/apply-error"
 import { candidateJobsKeys } from "../queries/candidate-jobs.queries"
 import { applyForJob } from "../services/candidate-jobs.service"
@@ -55,7 +57,7 @@ export function useApply({
       // applied in another tab, or the list was stale
       else if (applyProblem(error) === "alreadyApplied")
         await markApplied(jobId)
-      else toast.error(t("apply.failed"))
+      else errorToast(t("apply.failed"))
     },
   })
 }

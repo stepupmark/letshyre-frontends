@@ -11,8 +11,8 @@ import {
 } from "@workspace/ui/components/select"
 import { FileText, Pencil, Trash2 } from "lucide-react"
 import { useId } from "react"
-import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { buttonLink } from "@/lib/button-link"
 import { undoToast } from "@/lib/undo-toast"
 
@@ -42,7 +42,7 @@ export function JobActions({
     const before = status
     changeStatus.mutate(next, {
       onError: () => {
-        toast.error(t("detail.statusFailed"))
+        errorToast(t("detail.statusFailed"))
       },
       onSuccess: () => {
         undoToast(
@@ -51,7 +51,7 @@ export function JobActions({
           () => {
             changeStatus.mutate(before, {
               onError: () => {
-                toast.error(t("detail.statusFailed"))
+                errorToast(t("detail.statusFailed"))
               },
             })
           }

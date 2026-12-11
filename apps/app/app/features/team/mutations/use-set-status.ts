@@ -1,7 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { undoToast } from "@/lib/undo-toast"
 
 import { nameOf } from "../lib/team"
@@ -30,7 +30,7 @@ export function useSetStatus() {
     },
     onError: (_error, _change, context) => {
       if (context?.before) client.setQueryData(queryKey, context.before)
-      toast.error(t("toast.statusFailed"))
+      errorToast(t("toast.statusFailed"))
     },
     onSettled: () => client.invalidateQueries({ queryKey }),
   })

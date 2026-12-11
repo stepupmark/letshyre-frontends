@@ -136,7 +136,7 @@
   "apply": {
     "button": "Solliciteren",
     "sending": "Bezig met solliciteren…",
-    "done": "Gesolliciteerd.",
+    "done": "Gesolliciteerd",
     "track": "Mijn sollicitaties bekijken",
     "failed": "Uw sollicitatie is niet doorgekomen. Probeer het zo opnieuw.",
     "needsInterviewTitle": "Doe eerst je AI-gesprek",

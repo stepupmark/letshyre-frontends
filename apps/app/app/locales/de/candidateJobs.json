@@ -136,7 +136,7 @@
   "apply": {
     "button": "Bewerben",
     "sending": "Bewerbung läuft…",
-    "done": "Beworben.",
+    "done": "Beworben",
     "track": "Meine Bewerbungen ansehen",
     "failed": "Ihre Bewerbung ist nicht durchgegangen. Versuchen Sie es gleich noch einmal.",
     "needsInterviewTitle": "Machen Sie zuerst Ihr KI-Interview",

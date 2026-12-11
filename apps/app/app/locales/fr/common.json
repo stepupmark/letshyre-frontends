@@ -129,5 +129,9 @@
     "save": "Enregistrer",
     "failed": "Impossible d'ouvrir cette image. Essayez-en une autre.",
     "cancel": "Annuler"
+  },
+  "toast": {
+    "close": "Fermer",
+    "region": "Notifications"
   }
 }

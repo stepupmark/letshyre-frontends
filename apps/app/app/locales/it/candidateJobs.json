@@ -143,7 +143,7 @@
   "apply": {
     "button": "Candidati",
     "sending": "Invio candidatura…",
-    "done": "Candidatura inviata.",
+    "done": "Candidatura inviata",
     "track": "Vedi le mie candidature",
     "failed": "La candidatura non è andata a buon fine. Riprova tra poco.",
     "needsInterviewTitle": "Prima fai il colloquio con IA",

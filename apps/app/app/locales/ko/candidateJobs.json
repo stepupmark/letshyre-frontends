@@ -129,7 +129,7 @@
   "apply": {
     "button": "지원하기",
     "sending": "지원하는 중…",
-    "done": "지원했어요.",
+    "done": "지원했어요",
     "track": "내 지원 현황 보기",
     "failed": "지원이 완료되지 않았어요. 잠시 후 다시 시도하세요.",
     "needsInterviewTitle": "먼저 AI 면접을 보세요",

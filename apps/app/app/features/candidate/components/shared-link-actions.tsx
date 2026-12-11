@@ -26,6 +26,7 @@ import {
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { CopyButton } from "@/components/copy-button"
 import { TextField } from "@/components/text-field"
 
@@ -126,7 +127,7 @@ export function EditLink({
       onClose()
     },
     onFailed: () => {
-      toast.error(t("links.failed"))
+      errorToast(t("links.failed"))
     },
   })
 

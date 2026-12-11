@@ -129,5 +129,9 @@
     "save": "Salvar",
     "failed": "Não conseguimos abrir esta imagem. Tente outra.",
     "cancel": "Cancelar"
+  },
+  "toast": {
+    "close": "Fechar",
+    "region": "Notificações"
   }
 }

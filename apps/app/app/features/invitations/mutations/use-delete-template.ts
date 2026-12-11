@@ -2,6 +2,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
+
 import { failureOf } from "../lib/failure"
 import { previewKey, templatesQuery } from "../queries/templates.queries"
 import type { Template } from "../schemas/template.schema"
@@ -22,7 +24,7 @@ export function useDeleteTemplate({ onDeleted }: { onDeleted: () => void }) {
     },
     onError: (error) => {
       const failure = failureOf(error)
-      toast.error(t("failed.delete"), {
+      errorToast(t("failed.delete"), {
         description: failure.reason ?? t(failure.key),
       })
     },

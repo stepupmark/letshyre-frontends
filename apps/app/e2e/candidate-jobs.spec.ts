@@ -80,7 +80,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   await axe(page)
 
   await page.getByRole("button", { name: "Apply" }).click()
-  await expect(page.getByText("Applied.", { exact: true })).toBeVisible()
+  await expect(page.getByText("Applied", { exact: true })).toBeVisible()
   expect(applied).toEqual({ job: JOB_ID })
   const application = page.getByRole("region", { name: "Your application" })
   await expect(

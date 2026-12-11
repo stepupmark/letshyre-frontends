@@ -143,7 +143,7 @@
   "apply": {
     "button": "Postularse",
     "sending": "Postulando…",
-    "done": "Candidatura enviada.",
+    "done": "Candidatura enviada",
     "track": "Ver mis candidaturas",
     "failed": "Su candidatura no se ha enviado. Inténtelo de nuevo en un momento.",
     "needsInterviewTitle": "Primero haz tu entrevista con IA",

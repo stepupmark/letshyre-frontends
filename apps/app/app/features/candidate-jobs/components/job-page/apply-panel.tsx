@@ -6,8 +6,8 @@ import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import { useId } from "react"
 import { href } from "react-router"
-import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { AppLink } from "@/components/app-link"
 import { buttonLink } from "@/lib/button-link"
 import { duration, ease } from "@/lib/motion"
@@ -73,7 +73,7 @@ export function ApplyPanel({
                   // the panel already asks for an interview, so a second refusal needs a visible answer
                   onError: (error) => {
                     if (missingInterview(error))
-                      toast.error(t("apply.notInterviewed"))
+                      errorToast(t("apply.notInterviewed"))
                   },
                 })
               }}

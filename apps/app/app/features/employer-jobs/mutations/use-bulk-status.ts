@@ -1,6 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
 import { undoToast } from "@/lib/undo-toast"
 
 import { statusOf } from "../lib/employer-jobs"
@@ -20,7 +21,7 @@ export function useBulkStatus() {
         onSuccess: (done) => {
           onDone()
           const failed = jobs.length - done.length
-          if (failed) toast.error(t("list.changeFailed", { count: failed }))
+          if (failed) errorToast(t("list.changeFailed", { count: failed }))
           if (!done.length) return
           undoToast(
             t("list.changed", {
@@ -38,10 +39,10 @@ export function useBulkStatus() {
                 .then(
                   (undone) => {
                     if (undone.length === done.length) toast(t("list.undone"))
-                    else toast.error(t("list.undoFailed"))
+                    else errorToast(t("list.undoFailed"))
                   },
                   () => {
-                    toast.error(t("list.undoFailed"))
+                    errorToast(t("list.undoFailed"))
                   }
                 )
             }

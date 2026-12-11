@@ -2,6 +2,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
+import { errorToast } from "@/lib/error-toast"
+
 import { nameOf } from "../lib/team"
 import { TEAM_KEY } from "../queries/team.queries"
 import type { Member } from "../schemas/team.schema"
@@ -19,7 +21,7 @@ export function useRemoveMember({ onRemoved }: { onRemoved: () => void }) {
       )
     },
     onError: () => {
-      toast.error(t("toast.removeFailed"))
+      errorToast(t("toast.removeFailed"))
     },
     onSettled: () => client.invalidateQueries({ queryKey: TEAM_KEY }),
   })
