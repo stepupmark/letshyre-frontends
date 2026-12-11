@@ -183,5 +183,32 @@
         "body": "इंटरव्यू के बाद आप नौकरियाँ देखकर अपने लिए सही नौकरियों पर आवेदन कर सकते हैं।"
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "पत्र पढ़ा जा रहा है",
+      "details": "लेटरहेड और हस्ताक्षर जाँचे जा रहे हैं",
+      "slow": "सामान्य से ज़्यादा समय लग रहा है"
+    },
+    "verified": "सत्यापित",
+    "needsAttention": "ध्यान दें",
+    "failed": "इस पत्र की जाँच नहीं हो सकी। यह अब भी जुड़ा हुआ है।",
+    "retry": "फिर से जाँचें",
+    "wrongType": "यह कोई दूसरा दस्तावेज़ लगता है",
+    "notVerified": "हम इस पत्र को सत्यापित नहीं कर सके",
+    "found": "मिला: {{detected}} · अपेक्षित: {{expected}}",
+    "expected": "अपेक्षित: {{expected}}",
+    "replace": "फ़ाइल बदलें",
+    "remove": "हटाएँ",
+    "attention_one": "{{count}} पर ध्यान देना है",
+    "attention_other": "{{count}} पर ध्यान देना है",
+    "types": {
+      "RESIGNATION_LETTER": "इस्तीफ़ा पत्र",
+      "EXPERIENCE_LETTER": "अनुभव पत्र",
+      "PRESENT_OFFER_LETTER": "मौजूदा ऑफ़र लेटर",
+      "RELIEVING_LETTER": "रिलीविंग लेटर",
+      "OFFER_LETTER": "ऑफ़र लेटर",
+      "NOTICE_PERIOD_PROOF": "नोटिस पीरियड का प्रमाण"
+    }
   }
 }

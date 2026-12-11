@@ -185,5 +185,33 @@
         "body": "Cuando termines la entrevista, podrás explorar empleos y postularte a los que encajen."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Leyendo la carta",
+      "details": "Revisando el membrete y la firma",
+      "slow": "Está tardando más de lo habitual"
+    },
+    "verified": "Verificada",
+    "needsAttention": "Requiere revisión",
+    "failed": "No pudimos revisar esta carta. Sigue adjunta.",
+    "retry": "Revisar de nuevo",
+    "wrongType": "Parece un documento diferente",
+    "notVerified": "No pudimos verificar esta carta",
+    "found": "Encontrado: {{detected}} · Esperado: {{expected}}",
+    "expected": "Esperado: {{expected}}",
+    "replace": "Reemplazar archivo",
+    "remove": "Quitar",
+    "attention_one": "{{count}} requiere revisión",
+    "attention_many": "{{count}} requieren revisión",
+    "attention_other": "{{count}} requieren revisión",
+    "types": {
+      "RESIGNATION_LETTER": "Carta de renuncia",
+      "EXPERIENCE_LETTER": "Carta de experiencia",
+      "PRESENT_OFFER_LETTER": "Carta de oferta actual",
+      "RELIEVING_LETTER": "Carta de liberación",
+      "OFFER_LETTER": "Carta de oferta",
+      "NOTICE_PERIOD_PROOF": "Comprobante del periodo de preaviso"
+    }
   }
 }

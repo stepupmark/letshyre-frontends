@@ -31,7 +31,37 @@ test("a new candidate sets up their profile from photo to resume review", async 
   let sentBytes: Buffer = Buffer.alloc(0)
   let polls = 0
   let uploads = 0
+  let proofCheck = ""
   await api({
+    "POST /user/v1/verify_candidate_document/": async (route) => {
+      const body = route.request().postData() ?? ""
+      if (body.includes('name="notice_period_prof"')) proofCheck = body
+      const wrong = body.includes('filename="wrong.pdf"')
+      const data = {
+        expected_doc_type: "RELIEVING_LETTER",
+        detected_document_type: wrong
+          ? "EXPERIENCE_LETTER"
+          : "RELIEVING_LETTER",
+        confidence_score: 0.88,
+        summary_reason: wrong
+          ? "No last working day or relieving statement."
+          : "Titled relieving letter, signed on company letterhead.",
+        red_flags: wrong ? ["No relieving statement"] : [],
+        verified: !wrong,
+      }
+      await (wrong
+        ? reply(
+            route,
+            {
+              success: false,
+              status: 400,
+              message: "Document verification failed.",
+              data,
+            },
+            400
+          )
+        : reply(route, { success: true, data }))
+    },
     "POST /user/v1/candidate_profile/": async (route) => {
       const body = route.request().postData()
       if (body) {
@@ -253,8 +283,29 @@ test("a new candidate sets up their profile from photo to resume review", async 
   // a chosen proof type needs its letter before moving on
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("Upload this document")).toBeVisible()
-  await files.nth(0).setInputFiles(pdf("relieving.pdf"))
+  await files.nth(0).setInputFiles(pdf("wrong.pdf"))
   await expect(page.getByText("Upload this document")).toBeHidden()
+  // a letter that isn't what it claims holds the step until it's replaced
+  await expect(
+    page.getByText("This looks like a different document")
+  ).toBeVisible()
+  await expect(
+    page.getByText("Found: Experience letter · Expected: Relieving letter")
+  ).toBeVisible()
+  await expect(documents.getByText("1 needs attention")).toBeVisible()
+  await axe(page)
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByRole("button", { name: "Replace file" })).toBeFocused()
+  const chooser = page.waitForEvent("filechooser")
+  await page.getByRole("button", { name: "Replace file" }).click()
+  await (await chooser).setFiles(pdf("relieving.pdf"))
+  await expect(page.getByText("relieving.pdf")).toBeVisible()
+  await expect(
+    page.getByText("This looks like a different document")
+  ).toBeHidden()
+  expect(proofCheck).toMatch(
+    /name="notice_period_prof_type"\r\n\r\nRelieving Letter/
+  )
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "Your resume" })).toBeVisible()

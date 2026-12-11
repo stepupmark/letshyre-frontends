@@ -4,8 +4,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import { ArrowRight } from "lucide-react"
 
 import { AnimatedNumber } from "@/components/animated-number"
-
-import { RollingText } from "../rolling-text"
+import { RollingText } from "@/components/motion/rolling-text"
 
 export function TopUpSummary({
   credits,
@@ -28,7 +27,7 @@ export function TopUpSummary({
           <dt className="text-sm text-muted-foreground">
             {t("topUps.youPay")}
           </dt>
-          <dd className="text-lg font-semibold">
+          <dd className="text-lg font-semibold tabular-nums">
             {price ? (
               <RollingText text={t("plusGst", { price })} />
             ) : (

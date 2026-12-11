@@ -11,6 +11,10 @@ import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 
 import { FileDropzone } from "@/components/file-dropzone"
 
+import type {
+  CheckState,
+  DocumentChecks,
+} from "../../hooks/use-document-checks"
 import { draftFiles } from "../../hooks/use-onboarding-draft"
 import {
   DOCUMENT_RULES,
@@ -21,6 +25,7 @@ import {
   type Values,
 } from "../../schemas/onboarding-form.schema"
 import { ChoiceField } from "./choice-field"
+import { CheckBadge, CheckStatus } from "./document-check"
 
 const ICONS: Record<DocumentField, LucideIcon> = {
   resignation_letter: FileSignature,
@@ -30,7 +35,13 @@ const ICONS: Record<DocumentField, LucideIcon> = {
 
 const LETTERS = DOCUMENTS.filter((name) => name !== "present_offer")
 
-export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
+export function DocumentsStep({
+  form,
+  checks,
+}: {
+  form: UseFormReturn<Values>
+  checks: DocumentChecks
+}) {
   const { t } = useTranslation("candidateOnboarding")
   const headingId = useId()
   const proofType = useWatch({
@@ -62,8 +73,13 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
           <h3 id={headingId} className="text-sm font-medium">
             {t("work.documents")}
           </h3>
-          <p className="shrink-0 text-xs font-medium tabular-nums">
+          <p className="flex shrink-0 gap-3 text-xs font-medium tabular-nums">
             {t("work.count", { added, total: LETTERS.length })}
+            {checks.blocking.length > 0 && (
+              <span className="text-danger">
+                {t("checks.attention", { count: checks.blocking.length })}
+              </span>
+            )}
           </p>
         </div>
         <div className="divide-y">
@@ -73,6 +89,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
               form={form}
               name={name}
               label={labelOf(name, t(`work.docs.${name}`))}
+              check={checks.byField[name]}
             />
           ))}
         </div>
@@ -98,6 +115,7 @@ export function DocumentsStep({ form }: { form: UseFormReturn<Values> }) {
             form={form}
             name="present_offer"
             label={t(`work.proofTypes.${proofType}`)}
+            check={checks.byField.present_offer}
           />
         </div>
       )}
@@ -109,10 +127,12 @@ function DocumentRow({
   form,
   name,
   label,
+  check,
 }: {
   form: UseFormReturn<Values>
   name: DocumentField
   label: string
+  check: CheckState | undefined
 }) {
   const error = form.formState.errors[name]?.message
 
@@ -129,12 +149,15 @@ function DocumentRow({
           value={field.value ?? null}
           inputRef={field.ref}
           error={error}
+          badge={check && <CheckBadge check={check} />}
           onSelect={(file) => {
             field.onChange(file ?? undefined)
             if (file) form.clearErrors(name)
             void draftFiles.save(name, file)
           }}
-        />
+        >
+          {(actions) => <CheckStatus check={check} {...actions} />}
+        </FileDropzone>
       )}
     />
   )

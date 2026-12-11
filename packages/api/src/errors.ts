@@ -22,6 +22,8 @@ export class HttpError extends ApiError {
   readonly reasons: string[]
   /** From the Retry-After header on a 429 or 503. */
   readonly retryAfterMs: number | undefined
+  /** The parsed body, for endpoints that send a result with an error status. */
+  readonly body: unknown
 
   constructor(status: number, body?: unknown, retryAfterMs?: number) {
     const { code, message } = readErrorBody(body)
@@ -32,6 +34,7 @@ export class HttpError extends ApiError {
     this.fieldErrors = fieldErrorsOf(body)
     this.reasons = reasonsOf(body)
     this.retryAfterMs = retryAfterMs
+    this.body = body
   }
 }
 

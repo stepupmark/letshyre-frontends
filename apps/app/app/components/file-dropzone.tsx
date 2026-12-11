@@ -2,12 +2,13 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Progress } from "@workspace/ui/components/progress"
 import { cn } from "@workspace/ui/lib/utils"
-import { Check, FileUp, RotateCw, X, type LucideIcon } from "lucide-react"
-import { useId, type Ref } from "react"
+import { FileUp, RotateCw, X, type LucideIcon } from "lucide-react"
+import { useId, type ReactNode, type Ref } from "react"
 
 import { UPLOAD_FAILED, useFileUpload } from "@/hooks/use-file-upload"
 import { formatBytes, type FileRules } from "@/lib/file-rules"
 
+import { PickedRow } from "./file-dropzone-row"
 import { FileImage } from "./file-image"
 
 export interface FileDropzoneProps {
@@ -31,6 +32,10 @@ export interface FileDropzoneProps {
   icon?: LucideIcon
   /** lets a form focus the picker when the file is missing */
   inputRef?: Ref<HTMLInputElement>
+  /** row layout: replaces the tick on a picked file's tile */
+  badge?: ReactNode
+  /** row layout: shown under a picked file */
+  children?: (actions: { replace: () => void; remove: () => void }) => ReactNode
 }
 
 /**
@@ -51,6 +56,8 @@ export function FileDropzone({
   layout = "box",
   icon: Icon = FileUp,
   inputRef,
+  badge,
+  children,
 }: FileDropzoneProps) {
   const { t } = useTranslation("common")
   const locale = useLocale()
@@ -63,6 +70,11 @@ export function FileDropzone({
     onUploaded,
     onRemove,
   })
+
+  const replace = () => {
+    remove()
+    requestAnimationFrame(() => document.getElementById(id)?.click())
+  }
 
   const types = rules.accept.join(", ").toUpperCase().replaceAll(".", "")
   const max = formatBytes(rules.maxBytes, locale)
@@ -94,74 +106,19 @@ export function FileDropzone({
   )
 
   if (layout === "row") {
-    if (state.status !== "idle" && state.status !== "invalid") {
-      const { file } = state
+    if (state.status !== "idle" && state.status !== "invalid")
       return (
-        <div className="flex flex-col gap-2 px-4 py-3.5">
-          <div className="flex items-center gap-3.5">
-            <div className="relative shrink-0">
-              {file.type.startsWith("image/") ? (
-                <FileImage
-                  file={file}
-                  className="size-10 shrink-0 rounded-md border object-cover"
-                />
-              ) : (
-                <span className="grid size-10 place-items-center rounded-lg bg-brand-muted text-brand-text">
-                  <Icon className="size-4.5" />
-                </span>
-              )}
-              {state.status !== "uploading" && state.status !== "failed" && (
-                <span className="pop absolute -inset-e-1 -bottom-1 grid size-4.5 place-items-center rounded-full bg-success text-background ring-2 ring-background">
-                  <Check className="size-3" strokeWidth={3} />
-                </span>
-              )}
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <p className="text-sm font-medium">{label}</p>
-              <p className="flex min-w-0 gap-1.5 text-xs text-muted-foreground">
-                <span className="truncate">{file.name}</span>
-                <span aria-hidden="true">·</span>
-                <span className="shrink-0 tabular-nums">
-                  {formatBytes(file.size, locale)}
-                </span>
-              </p>
-            </div>
-            {state.status !== "uploading" && (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t("upload.remove", { name: file.name })}
-                onClick={remove}
-              >
-                <X />
-              </Button>
-            )}
-          </div>
-          {state.status === "uploading" && (
-            <Progress
-              value={Math.round(state.progress * 100)}
-              aria-label={t("upload.uploading", { name: file.name })}
-            />
-          )}
-          {state.status === "failed" && (
-            <div
-              role="alert"
-              className="flex items-center justify-between gap-3 text-sm"
-            >
-              <p className="text-danger">{t(UPLOAD_FAILED[state.reason])}</p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => void start(file)}
-              >
-                <RotateCw />
-                {t("upload.retry")}
-              </Button>
-            </div>
-          )}
-        </div>
+        <PickedRow
+          state={state}
+          label={label}
+          icon={Icon}
+          badge={badge}
+          onRemove={remove}
+          onRetry={() => void start(state.file)}
+        >
+          {children?.({ replace, remove })}
+        </PickedRow>
       )
-    }
 
     return (
       <div>

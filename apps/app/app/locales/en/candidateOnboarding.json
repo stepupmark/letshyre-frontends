@@ -187,5 +187,32 @@
         "body": "Once your interview is done, you can explore jobs and apply to the ones that fit."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Reading the letter",
+      "details": "Checking the letterhead and signature",
+      "slow": "Taking longer than usual"
+    },
+    "verified": "Verified",
+    "needsAttention": "Needs attention",
+    "failed": "Couldn't check this letter. It's still attached.",
+    "retry": "Check again",
+    "wrongType": "This looks like a different document",
+    "notVerified": "We couldn't verify this letter",
+    "found": "Found: {{detected}} · Expected: {{expected}}",
+    "expected": "Expected: {{expected}}",
+    "replace": "Replace file",
+    "remove": "Remove",
+    "attention_one": "{{count}} needs attention",
+    "attention_other": "{{count}} need attention",
+    "types": {
+      "RESIGNATION_LETTER": "Resignation letter",
+      "EXPERIENCE_LETTER": "Experience letter",
+      "PRESENT_OFFER_LETTER": "Current offer letter",
+      "RELIEVING_LETTER": "Relieving letter",
+      "OFFER_LETTER": "Offer letter",
+      "NOTICE_PERIOD_PROOF": "Notice period proof"
+    }
   }
 }

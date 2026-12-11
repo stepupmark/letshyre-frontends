@@ -55,7 +55,10 @@ are in the design lab (`pnpm --filter app dev`, then `http://localhost:5174/_lab
   sliding out when removed, a re-pasted candidate's row tinting once, the add box shaking once
   when lines can't be read, the send summary filling in step by step (its preview crossfading to
   the chosen template and avatars popping into its stack), the reviewed email's subject
-  crossfading between candidates, and the sent envelope lifting in as the count rolls up.
+  crossfading between candidates, and the sent envelope lifting in as the count rolls up, and
+  while an onboarding letter is checked a scan line passing down its tile and its status line
+  rolling through what is being read, then the result badge popping in and a mismatch shaking
+  once.
 - Reduced motion: values jump, only fades remain (`MotionConfig reducedMotion="user"`).
 - Cost: ~10 kB gzip with the first paint, the `domMax` features (~29 kB) load after it.
 

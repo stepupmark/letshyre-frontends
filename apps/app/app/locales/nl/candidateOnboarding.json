@@ -183,5 +183,32 @@
         "body": "Na je interview kun je vacatures bekijken en solliciteren op de vacatures die bij je passen."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Brief wordt gelezen",
+      "details": "Briefhoofd en handtekening worden gecontroleerd",
+      "slow": "Dit duurt langer dan normaal"
+    },
+    "verified": "Geverifieerd",
+    "needsAttention": "Controle nodig",
+    "failed": "Deze brief kon niet worden gecontroleerd. Hij blijft bijgevoegd.",
+    "retry": "Opnieuw controleren",
+    "wrongType": "Dit lijkt een ander document",
+    "notVerified": "We konden deze brief niet verifiëren",
+    "found": "Gevonden: {{detected}} · Verwacht: {{expected}}",
+    "expected": "Verwacht: {{expected}}",
+    "replace": "Bestand vervangen",
+    "remove": "Verwijderen",
+    "attention_one": "{{count}} vraagt aandacht",
+    "attention_other": "{{count}} vragen aandacht",
+    "types": {
+      "RESIGNATION_LETTER": "Ontslagbrief",
+      "EXPERIENCE_LETTER": "Werkgeversverklaring",
+      "PRESENT_OFFER_LETTER": "Huidige aanbiedingsbrief",
+      "RELIEVING_LETTER": "Ontslagbevestiging",
+      "OFFER_LETTER": "Aanbiedingsbrief",
+      "NOTICE_PERIOD_PROOF": "Bewijs van opzegtermijn"
+    }
   }
 }

@@ -2,8 +2,10 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Alert, AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
+import type { ReactNode } from "react"
 import type { UseFormReturn } from "react-hook-form"
 
+import { StatusBadge } from "@/components/status-badge"
 import { SubmitProgress } from "@/components/submit-progress"
 import { parseIsoDate } from "@/lib/date"
 import { joinAddress } from "@/lib/address"
@@ -19,6 +21,7 @@ import {
 export function ReviewStep({
   form,
   resume,
+  attention,
   pending,
   progress,
   failed,
@@ -26,6 +29,7 @@ export function ReviewStep({
 }: {
   form: UseFormReturn<Values>
   resume: ResumeState
+  attention: number
   pending: boolean
   progress: number
   failed: string | null
@@ -40,7 +44,7 @@ export function ReviewStep({
   const docs = shown.filter((name) => values[name] instanceof File).length
   const missing = t("review.missing")
 
-  const rows: { step: StepId; title: string; body: string }[] = [
+  const rows: { step: StepId; title: string; body: ReactNode }[] = [
     {
       step: "you",
       title: t("steps.you"),
@@ -86,7 +90,16 @@ export function ReviewStep({
     {
       step: "documents",
       title: t("steps.documents"),
-      body: t("work.count", { added: docs, total: shown.length }),
+      body: (
+        <span className="flex flex-wrap items-center gap-2">
+          {t("work.count", { added: docs, total: shown.length })}
+          {attention > 0 && (
+            <StatusBadge tone="danger">
+              {t("checks.attention", { count: attention })}
+            </StatusBadge>
+          )}
+        </span>
+      ),
     },
     {
       step: "resume",

@@ -51,3 +51,9 @@ export const meSchema = z.looseObject({
   is_profile: z.boolean().nullish(),
   profile_photo: z.string().nullish().catch(null),
 })
+
+export const documentCheckSchema = z.looseObject({
+  expected_doc_type: z.string().nullish(),
+  detected_document_type: z.string().nullish(),
+  verified: z.boolean(),
+})

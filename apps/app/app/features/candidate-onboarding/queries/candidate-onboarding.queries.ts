@@ -1,8 +1,15 @@
-import { apiPath, parseWith, payloadOf } from "@workspace/api"
+import {
+  apiPath,
+  NetworkError,
+  parseWith,
+  payloadOf,
+  TimeoutError,
+} from "@workspace/api"
 import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api"
 
+import { fingerprint, type DocumentToCheck } from "../lib/document-check"
 import { toResumeStatus } from "../lib/resume-status"
 import {
   meSchema,
@@ -10,6 +17,7 @@ import {
   skillsSchema,
   statusSchema,
 } from "../schemas/candidate-onboarding.schema"
+import { verifyDocument } from "../services/candidate-onboarding.service"
 
 export const resumeStatusQuery = (jobId: string) =>
   queryOptions({
@@ -61,7 +69,7 @@ export const skillsQuery = (role: string) =>
     staleTime: Infinity,
   })
 
-/** The API reads the profile with a POST and no body. */
+// the API reads the profile with a POST and no body
 export const myProfileQuery = () =>
   queryOptions({
     queryKey: ["candidate", "me"],
@@ -71,4 +79,23 @@ export const myProfileQuery = () =>
         payloadOf(await api.post("user/v1/candidate_profile/"))
       ),
     staleTime: 5 * 60_000,
+  })
+
+// each check is an AI call, so a file is checked once and kept for the session
+export const documentCheckQuery = (doc: DocumentToCheck) =>
+  queryOptions({
+    queryKey: [
+      "candidate",
+      "document-check",
+      doc.field,
+      doc.proofType,
+      fingerprint(doc.file),
+    ],
+    queryFn: ({ signal }) => verifyDocument(doc, signal),
+    staleTime: Infinity,
+    gcTime: 30 * 60_000,
+    refetchOnWindowFocus: false,
+    retry: (count, error) =>
+      count < 1 &&
+      (error instanceof NetworkError || error instanceof TimeoutError),
   })

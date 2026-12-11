@@ -181,5 +181,31 @@
         "body": "Setelah wawancara selesai, Anda bisa menjelajahi lowongan dan melamar yang cocok."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Membaca surat",
+      "details": "Memeriksa kop surat dan tanda tangan",
+      "slow": "Ini memakan waktu lebih lama dari biasanya"
+    },
+    "verified": "Terverifikasi",
+    "needsAttention": "Perlu diperiksa",
+    "failed": "Surat ini tidak dapat diperiksa. Surat tetap terlampir.",
+    "retry": "Periksa lagi",
+    "wrongType": "Ini tampaknya dokumen yang berbeda",
+    "notVerified": "Kami tidak dapat memverifikasi surat ini",
+    "found": "Ditemukan: {{detected}} · Diharapkan: {{expected}}",
+    "expected": "Diharapkan: {{expected}}",
+    "replace": "Ganti file",
+    "remove": "Hapus",
+    "attention_other": "{{count}} perlu diperiksa",
+    "types": {
+      "RESIGNATION_LETTER": "Surat pengunduran diri",
+      "EXPERIENCE_LETTER": "Surat keterangan kerja",
+      "PRESENT_OFFER_LETTER": "Surat penawaran saat ini",
+      "RELIEVING_LETTER": "Surat pelepasan kerja",
+      "OFFER_LETTER": "Surat penawaran",
+      "NOTICE_PERIOD_PROOF": "Bukti masa pemberitahuan"
+    }
   }
 }

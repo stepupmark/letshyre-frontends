@@ -183,5 +183,32 @@
         "body": "Nach dem Interview können Sie Stellen ansehen und sich auf passende bewerben."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Brief wird gelesen",
+      "details": "Briefkopf und Unterschrift werden geprüft",
+      "slow": "Dauert länger als üblich"
+    },
+    "verified": "Bestätigt",
+    "needsAttention": "Bitte prüfen",
+    "failed": "Dieser Brief konnte nicht geprüft werden. Er bleibt angehängt.",
+    "retry": "Erneut prüfen",
+    "wrongType": "Das scheint ein anderes Dokument zu sein",
+    "notVerified": "Wir konnten diesen Brief nicht bestätigen",
+    "found": "Gefunden: {{detected}} · Erwartet: {{expected}}",
+    "expected": "Erwartet: {{expected}}",
+    "replace": "Datei ersetzen",
+    "remove": "Entfernen",
+    "attention_one": "{{count}} muss geprüft werden",
+    "attention_other": "{{count}} müssen geprüft werden",
+    "types": {
+      "RESIGNATION_LETTER": "Kündigungsschreiben",
+      "EXPERIENCE_LETTER": "Arbeitszeugnis",
+      "PRESENT_OFFER_LETTER": "Aktuelles Angebotsschreiben",
+      "RELIEVING_LETTER": "Freistellungsbescheinigung",
+      "OFFER_LETTER": "Angebotsschreiben",
+      "NOTICE_PERIOD_PROOF": "Nachweis der Kündigungsfrist"
+    }
   }
 }

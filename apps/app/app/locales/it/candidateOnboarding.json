@@ -185,5 +185,33 @@
         "body": "Finito il colloquio, potrai esplorare le offerte e candidarti a quelle adatte a te."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Lettura della lettera",
+      "details": "Controllo di intestazione e firma",
+      "slow": "Ci vuole più del solito"
+    },
+    "verified": "Verificata",
+    "needsAttention": "Da rivedere",
+    "failed": "Impossibile controllare questa lettera. Resta allegata.",
+    "retry": "Controlla di nuovo",
+    "wrongType": "Sembra un documento diverso",
+    "notVerified": "Non siamo riusciti a verificare questa lettera",
+    "found": "Trovato: {{detected}} · Atteso: {{expected}}",
+    "expected": "Atteso: {{expected}}",
+    "replace": "Sostituisci file",
+    "remove": "Rimuovi",
+    "attention_one": "{{count}} da rivedere",
+    "attention_many": "{{count}} da rivedere",
+    "attention_other": "{{count}} da rivedere",
+    "types": {
+      "RESIGNATION_LETTER": "Lettera di dimissioni",
+      "EXPERIENCE_LETTER": "Lettera di esperienza",
+      "PRESENT_OFFER_LETTER": "Lettera di offerta attuale",
+      "RELIEVING_LETTER": "Lettera di sollevamento dall'incarico",
+      "OFFER_LETTER": "Lettera di offerta",
+      "NOTICE_PERIOD_PROOF": "Prova del periodo di preavviso"
+    }
   }
 }

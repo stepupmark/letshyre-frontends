@@ -183,5 +183,32 @@
         "body": "انٹرویو مکمل ہونے کے بعد آپ نوکریاں دیکھ کر اپنی پسند کی نوکریوں پر درخواست دے سکتے ہیں۔"
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "خط پڑھا جا رہا ہے",
+      "details": "لیٹر ہیڈ اور دستخط کی جانچ ہو رہی ہے",
+      "slow": "معمول سے زیادہ وقت لگ رہا ہے"
+    },
+    "verified": "تصدیق شدہ",
+    "needsAttention": "توجہ درکار ہے",
+    "failed": "اس خط کی جانچ نہیں ہو سکی۔ یہ اب بھی منسلک ہے۔",
+    "retry": "دوبارہ جانچیں",
+    "wrongType": "یہ کوئی دوسری دستاویز لگتی ہے",
+    "notVerified": "ہم اس خط کی تصدیق نہیں کر سکے",
+    "found": "ملا: {{detected}} · متوقع: {{expected}}",
+    "expected": "متوقع: {{expected}}",
+    "replace": "فائل بدلیں",
+    "remove": "ہٹائیں",
+    "attention_one": "{{count}} پر توجہ درکار ہے",
+    "attention_other": "{{count}} پر توجہ درکار ہے",
+    "types": {
+      "RESIGNATION_LETTER": "استعفیٰ نامہ",
+      "EXPERIENCE_LETTER": "تجربے کا خط",
+      "PRESENT_OFFER_LETTER": "موجودہ آفر لیٹر",
+      "RELIEVING_LETTER": "ریلیونگ لیٹر",
+      "OFFER_LETTER": "آفر لیٹر",
+      "NOTICE_PERIOD_PROOF": "نوٹس پیریڈ کا ثبوت"
+    }
   }
 }

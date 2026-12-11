@@ -13,7 +13,6 @@ export function RollingText({ text }: { text: string }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: duration.fast, ease }}
-          className="tabular-nums"
         >
           {text}
         </m.span>

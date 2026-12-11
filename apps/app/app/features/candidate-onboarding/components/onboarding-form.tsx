@@ -10,6 +10,7 @@ import { useStepErrors } from "@/hooks/use-step-errors"
 import { useUnloadWarning } from "@/hooks/use-unload-warning"
 import { useLiveErrors } from "@/hooks/use-live-errors"
 
+import { useDocumentChecks } from "../hooks/use-document-checks"
 import {
   discardDraft,
   draftFiles,
@@ -42,6 +43,7 @@ const ALIASES: Record<string, keyof Values> = {
   location: "address_city",
   address: "address_line",
   notice_period_prof_type: "notice_period_proof_type",
+  notice_period_prof: "present_offer",
 }
 const RESUME_FIELDS = [
   "resume",
@@ -84,6 +86,7 @@ export function CandidateOnboarding({
     mode: "onSubmit",
   })
   useLiveErrors(form, { recheck: PAY_CHECKS })
+  const checks = useDocumentChecks(form.control)
   const saves = useDraftAutosave(form, resume)
   const restored = useStoredFiles(form, (file) => {
     setResume((prev) => (prev.review ? { ...prev, file } : prev))
@@ -191,7 +194,15 @@ export function CandidateOnboarding({
       />
     ),
     fieldsStep("work", <WorkStep form={form} />),
-    fieldsStep("documents", <DocumentsStep form={form} />),
+    {
+      ...fieldsStep("documents", <DocumentsStep form={form} checks={checks} />),
+      validate: async () => {
+        if (!(await form.trigger([...STEPS.documents], { shouldFocus: true })))
+          return false
+        document.querySelector<HTMLElement>("[data-replace]")?.focus()
+        return checks.blocking.length === 0
+      },
+    },
     {
       id: "resume",
       title: t("steps.resume"),
@@ -219,6 +230,7 @@ export function CandidateOnboarding({
         <ReviewStep
           form={form}
           resume={resume}
+          attention={checks.blocking.length}
           pending={submit.isPending}
           progress={progress}
           failed={failed}
@@ -242,8 +254,12 @@ export function CandidateOnboarding({
             onStepChange={setCurrent}
             onFinish={() =>
               form.handleSubmit(
-                (values) => {
+                async (values) => {
                   setFailed(null)
+                  if ((await checks.settle()).length > 0) {
+                    goTo("documents")
+                    return
+                  }
                   const problem = resumeProblem()
                   if (problem) {
                     setResumeError(problem)

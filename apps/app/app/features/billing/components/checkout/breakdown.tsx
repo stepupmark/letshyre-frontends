@@ -3,10 +3,10 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import * as m from "motion/react-m"
 
 import { duration, ease } from "@/lib/motion"
+import { RollingText } from "@/components/motion/rolling-text"
 
 import { formatRupees } from "../../lib/money"
 import type { Quote } from "../../schemas/billing.schema"
-import { RollingText } from "../rolling-text"
 
 export function Breakdown({
   quote,
@@ -53,7 +53,7 @@ export function Breakdown({
       />
       <div className="mt-1 flex items-baseline justify-between gap-4 border-t pt-3">
         <dt className="font-medium">{t("checkout.total")}</dt>
-        <dd className="text-2xl font-semibold tracking-tight">
+        <dd className="text-2xl font-semibold tracking-tight tabular-nums">
           <RollingText text={money(quote.total)} />
         </dd>
       </div>

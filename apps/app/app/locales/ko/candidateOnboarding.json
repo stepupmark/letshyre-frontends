@@ -181,5 +181,31 @@
         "body": "면접을 마치면 채용 공고를 살펴보고 맞는 곳에 지원할 수 있어요."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "서류를 읽는 중",
+      "details": "레터헤드와 서명을 확인하는 중",
+      "slow": "평소보다 오래 걸리고 있습니다"
+    },
+    "verified": "확인됨",
+    "needsAttention": "확인 필요",
+    "failed": "이 서류를 확인하지 못했습니다. 파일은 그대로 첨부되어 있습니다.",
+    "retry": "다시 확인",
+    "wrongType": "다른 서류로 보입니다",
+    "notVerified": "이 서류를 확인하지 못했습니다",
+    "found": "감지됨: {{detected}} · 예상: {{expected}}",
+    "expected": "예상: {{expected}}",
+    "replace": "파일 바꾸기",
+    "remove": "삭제",
+    "attention_other": "{{count}}개 확인 필요",
+    "types": {
+      "RESIGNATION_LETTER": "사직서",
+      "EXPERIENCE_LETTER": "경력증명서",
+      "PRESENT_OFFER_LETTER": "현재 오퍼 레터",
+      "RELIEVING_LETTER": "퇴직 확인서",
+      "OFFER_LETTER": "오퍼 레터",
+      "NOTICE_PERIOD_PROOF": "통지 기간 증빙"
+    }
   }
 }

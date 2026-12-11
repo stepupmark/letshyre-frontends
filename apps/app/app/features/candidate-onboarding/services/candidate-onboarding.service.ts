@@ -1,7 +1,14 @@
-import { parseWith, payloadOf, xhrUpload } from "@workspace/api"
+import { HttpError, parseWith, payloadOf, xhrUpload } from "@workspace/api"
 import { z } from "zod"
 
 import { api } from "@/lib/api"
+
+import {
+  requestOf,
+  toDocumentCheck,
+  type DocumentToCheck,
+} from "../lib/document-check"
+import { documentCheckSchema } from "../schemas/candidate-onboarding.schema"
 
 export async function uploadResume(
   file: File,
@@ -30,3 +37,26 @@ export const submitProfile = async (
   payloadOf(
     await xhrUpload(api, "user/v1/candidate_profile/", form, { onProgress })
   )
+
+const rejectedSchema = z.object({ data: documentCheckSchema })
+
+export async function verifyDocument(
+  doc: DocumentToCheck,
+  signal: AbortSignal
+) {
+  try {
+    const body = await xhrUpload(
+      api,
+      "user/v1/verify_candidate_document/",
+      requestOf(doc),
+      { signal }
+    )
+    return toDocumentCheck(parseWith(documentCheckSchema, payloadOf(body)))
+  } catch (error) {
+    // a rejected document is a 400 with the verdict in data
+    const rejected =
+      error instanceof HttpError ? rejectedSchema.safeParse(error.body) : null
+    if (rejected?.success) return toDocumentCheck(rejected.data.data)
+    throw error
+  }
+}

@@ -184,7 +184,7 @@ export const desiredOk = (v: { expected_ctc: string; desired_ctc: string }) =>
   Number(v.desired_ctc) > Number(v.expected_ctc)
 
 /** Once a proof type is chosen, that letter has to be uploaded. */
-export const letterOk = (v: {
+const letterOk = (v: {
   notice_period_proof_type: string
   present_offer?: File | null
 }) => !v.notice_period_proof_type || v.present_offer instanceof File

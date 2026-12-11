@@ -181,5 +181,31 @@
         "body": "面接が終わったら、求人を探して自分に合うものに応募できます。"
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "書類を読み取っています",
+      "details": "レターヘッドと署名を確認しています",
+      "slow": "通常より時間がかかっています"
+    },
+    "verified": "確認済み",
+    "needsAttention": "要確認",
+    "failed": "この書類を確認できませんでした。ファイルは添付されたままです。",
+    "retry": "もう一度確認",
+    "wrongType": "別の書類のようです",
+    "notVerified": "この書類を確認できませんでした",
+    "found": "検出: {{detected}} · 想定: {{expected}}",
+    "expected": "想定: {{expected}}",
+    "replace": "ファイルを差し替える",
+    "remove": "削除",
+    "attention_other": "{{count}}件 要確認",
+    "types": {
+      "RESIGNATION_LETTER": "退職届",
+      "EXPERIENCE_LETTER": "在籍証明書",
+      "PRESENT_OFFER_LETTER": "現在の内定通知書",
+      "RELIEVING_LETTER": "退職証明書",
+      "OFFER_LETTER": "内定通知書",
+      "NOTICE_PERIOD_PROOF": "退職予告期間の証明"
+    }
   }
 }

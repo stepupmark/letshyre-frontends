@@ -185,5 +185,33 @@
         "body": "Depois da entrevista, você pode explorar vagas e se candidatar às que combinam com você."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Lendo a carta",
+      "details": "Verificando o timbre e a assinatura",
+      "slow": "Está demorando mais que o normal"
+    },
+    "verified": "Verificada",
+    "needsAttention": "Precisa de revisão",
+    "failed": "Não foi possível verificar esta carta. Ela continua anexada.",
+    "retry": "Verificar novamente",
+    "wrongType": "Parece ser outro documento",
+    "notVerified": "Não conseguimos verificar esta carta",
+    "found": "Encontrado: {{detected}} · Esperado: {{expected}}",
+    "expected": "Esperado: {{expected}}",
+    "replace": "Substituir arquivo",
+    "remove": "Remover",
+    "attention_one": "{{count}} precisa de revisão",
+    "attention_many": "{{count}} precisam de revisão",
+    "attention_other": "{{count}} precisam de revisão",
+    "types": {
+      "RESIGNATION_LETTER": "Carta de demissão",
+      "EXPERIENCE_LETTER": "Carta de experiência",
+      "PRESENT_OFFER_LETTER": "Carta de oferta atual",
+      "RELIEVING_LETTER": "Carta de desligamento",
+      "OFFER_LETTER": "Carta de oferta",
+      "NOTICE_PERIOD_PROOF": "Comprovante de aviso prévio"
+    }
   }
 }

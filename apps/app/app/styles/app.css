@@ -182,6 +182,22 @@ input:autofill {
   }
 }
 
+/* a scan line passing down a file tile while the file is checked */
+@utility skim {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skim 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes skim {
+  from {
+    translate: 0 0.25rem;
+  }
+  to {
+    translate: 0 2.125rem;
+  }
+}
+
 @keyframes sweep {
   to {
     translate: 0 150px;

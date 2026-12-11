@@ -185,5 +185,33 @@
         "body": "Une fois l'entretien terminé, vous pourrez parcourir les offres et postuler à celles qui vous correspondent."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "Lecture de la lettre",
+      "details": "Vérification de l'en-tête et de la signature",
+      "slow": "Cela prend plus de temps que d'habitude"
+    },
+    "verified": "Vérifiée",
+    "needsAttention": "À revoir",
+    "failed": "Impossible de vérifier cette lettre. Elle reste jointe.",
+    "retry": "Vérifier à nouveau",
+    "wrongType": "Il semble s'agir d'un autre document",
+    "notVerified": "Nous n'avons pas pu vérifier cette lettre",
+    "found": "Trouvé : {{detected}} · Attendu : {{expected}}",
+    "expected": "Attendu : {{expected}}",
+    "replace": "Remplacer le fichier",
+    "remove": "Retirer",
+    "attention_one": "{{count}} à revoir",
+    "attention_many": "{{count}} à revoir",
+    "attention_other": "{{count}} à revoir",
+    "types": {
+      "RESIGNATION_LETTER": "Lettre de démission",
+      "EXPERIENCE_LETTER": "Certificat de travail",
+      "PRESENT_OFFER_LETTER": "Lettre d'offre actuelle",
+      "RELIEVING_LETTER": "Lettre de fin de contrat",
+      "OFFER_LETTER": "Lettre d'offre",
+      "NOTICE_PERIOD_PROOF": "Justificatif de préavis"
+    }
   }
 }

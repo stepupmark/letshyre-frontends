@@ -191,5 +191,36 @@
         "body": "بعد انتهاء مقابلتك، يمكنك تصفح الوظائف والتقديم على ما يناسبك منها."
       }
     }
+  },
+  "checks": {
+    "stages": {
+      "reading": "جارٍ قراءة الخطاب",
+      "details": "جارٍ التحقق من الترويسة والتوقيع",
+      "slow": "يستغرق وقتًا أطول من المعتاد"
+    },
+    "verified": "تم التحقق",
+    "needsAttention": "يحتاج إلى مراجعة",
+    "failed": "تعذّر التحقق من هذا الخطاب. لا يزال مرفقًا.",
+    "retry": "تحقق مرة أخرى",
+    "wrongType": "يبدو أن هذا مستند مختلف",
+    "notVerified": "تعذّر علينا التحقق من هذا الخطاب",
+    "found": "الموجود: {{detected}} · المتوقع: {{expected}}",
+    "expected": "المتوقع: {{expected}}",
+    "replace": "استبدال الملف",
+    "remove": "إزالة",
+    "attention_zero": "{{count}} تحتاج إلى مراجعة",
+    "attention_one": "{{count}} يحتاج إلى مراجعة",
+    "attention_two": "{{count}} تحتاج إلى مراجعة",
+    "attention_few": "{{count}} تحتاج إلى مراجعة",
+    "attention_many": "{{count}} تحتاج إلى مراجعة",
+    "attention_other": "{{count}} تحتاج إلى مراجعة",
+    "types": {
+      "RESIGNATION_LETTER": "خطاب الاستقالة",
+      "EXPERIENCE_LETTER": "شهادة الخبرة",
+      "PRESENT_OFFER_LETTER": "خطاب العرض الحالي",
+      "RELIEVING_LETTER": "خطاب إخلاء الطرف",
+      "OFFER_LETTER": "خطاب العرض",
+      "NOTICE_PERIOD_PROOF": "إثبات فترة الإشعار"
+    }
   }
 }
