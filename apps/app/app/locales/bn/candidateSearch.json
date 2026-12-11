@@ -18,9 +18,6 @@
   "errorBody": "আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
   "card": {
     "unnamed": "নামহীন প্রার্থী",
-    "years_one": "{{count}} বছর",
-    "years_other": "{{count}} বছর",
-    "underYear": "১ বছরের কম",
     "interviews_one": "{{count}}টি ইন্টারভিউ",
     "interviews_other": "{{count}}টি ইন্টারভিউ",
     "lastInterview": "ইন্টারভিউ {{when}}",

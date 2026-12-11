@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "സ്ഥാനാർത്ഥി",
     "fresher": "ഫ്രെഷർ",
-    "experience_one": "{{count}} വർഷത്തെ പരിചയം",
-    "experience_other": "{{count}} വർഷത്തെ പരിചയം",
     "matchedTo": "{{job}} ഉമായി പൊരുത്തപ്പെടുന്നു",
     "yours": "നിങ്ങളുടെ ഇന്റർവ്യൂ സ്കോർകാർഡ്",
     "taken": "{{date}}-ന് ഇന്റർവ്യൂ"

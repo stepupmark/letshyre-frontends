@@ -53,13 +53,11 @@
       "unlocked": "アンロック日",
       "actions": "操作"
     },
-    "years_other": "{{count}} 年",
     "verified": "確認済み",
     "scorecard": "スコアカード",
     "emptyTitle": "まだ誰もアンロックしていません",
     "emptyBody": "候補者プールや応募者一覧から候補者をアンロックすると、ここに詳細が表示されます。",
     "toPool": "候補者プールを開く",
-    "underYear": "1年未満",
     "payRead": "現在の年収 {{now}}、希望 {{next}}（ラク／年）",
     "notShared": "非公開",
     "payShort": "{{now}} → {{next}} LPA",

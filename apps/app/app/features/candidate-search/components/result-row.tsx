@@ -4,11 +4,12 @@ import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import type { KeyboardEvent } from "react"
 
+import { formatExperience } from "@/lib/experience"
 import { StatusBadge } from "@/components/status-badge"
 import { spring } from "@/lib/motion"
 import { relativeTime } from "@/lib/relative-time"
 
-import { nameOf, rowKey, tidyPlace, yearsOf } from "../lib/result"
+import { nameOf, rowKey, tidyPlace } from "../lib/result"
 import type { SearchResult } from "../schemas/candidate-search.schema"
 import { Highlight, PersonAvatar } from "./person"
 
@@ -34,7 +35,10 @@ export function ResultRow({
   const name = nameOf(row, t("card.unnamed"))
   const role = row.interviewed_role ?? row.current_role
   const place = tidyPlace(row.candidate_location)
-  const years = yearsOf(row.total_experience_years)
+  const years =
+    row.total_experience_years === null
+      ? null
+      : formatExperience(row.total_experience_years, locale, "short")
   const skills = row.skills_preview ?? []
   const interviews = row.completed_interviews_count ?? 0
   const activity = [
@@ -105,9 +109,7 @@ export function ResultRow({
                 aria-hidden="true"
                 className="size-3.5 shrink-0"
               />
-              {years === "under"
-                ? t("card.underYear")
-                : t("card.years", { count: years })}
+              {years}
             </span>
           )}
         </span>

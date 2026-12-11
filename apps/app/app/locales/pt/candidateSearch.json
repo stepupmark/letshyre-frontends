@@ -19,10 +19,6 @@
   "errorBody": "Verifique sua conexão e tente novamente.",
   "card": {
     "unnamed": "Candidato sem nome",
-    "years_one": "{{count}} ano",
-    "years_many": "{{count}} anos",
-    "years_other": "{{count}} anos",
-    "underYear": "Menos de 1 ano",
     "interviews_one": "{{count}} entrevista",
     "interviews_many": "{{count}} entrevistas",
     "interviews_other": "{{count}} entrevistas",

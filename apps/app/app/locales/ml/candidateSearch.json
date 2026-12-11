@@ -18,9 +18,6 @@
   "errorBody": "കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "card": {
     "unnamed": "പേരില്ലാത്ത ഉദ്യോഗാർഥി",
-    "years_one": "{{count}} വർഷം",
-    "years_other": "{{count}} വർഷം",
-    "underYear": "1 വർഷത്തിൽ താഴെ",
     "interviews_one": "{{count}} ഇന്റർവ്യൂ",
     "interviews_other": "{{count}} ഇന്റർവ്യൂകൾ",
     "lastInterview": "ഇന്റർവ്യൂ {{when}}",

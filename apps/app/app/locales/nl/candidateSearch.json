@@ -18,9 +18,6 @@
   "errorBody": "Controleer uw verbinding en probeer het opnieuw.",
   "card": {
     "unnamed": "Kandidaat zonder naam",
-    "years_one": "{{count}} jr",
-    "years_other": "{{count}} jr",
-    "underYear": "Minder dan 1 jr",
     "interviews_one": "{{count}} interview",
     "interviews_other": "{{count}} interviews",
     "lastInterview": "Interview {{when}}",

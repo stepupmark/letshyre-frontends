@@ -7,7 +7,6 @@
   "header": {
     "unnamed": "候補者",
     "fresher": "未経験",
-    "experience_other": "経験 {{count}} 年",
     "matchedTo": "{{job}} にマッチ",
     "yours": "あなたの面接スコアカード",
     "taken": "{{date}} に面接"

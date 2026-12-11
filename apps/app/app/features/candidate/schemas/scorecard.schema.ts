@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { experienceYears } from "@/lib/experience"
+
 // scores arrive as numbers or numeric strings, sometimes with decimals
 const score = z
   .union([z.number(), z.string()])
@@ -48,7 +50,7 @@ export const scorecardSchema = z
     candidate_role: text,
     candidate_profile_photo: text,
     candidate_location: text,
-    candidate_total_experience_years: score,
+    candidate_total_experience_years: experienceYears,
     matched_job_title: text,
     overall_score: score,
     created_at: text,

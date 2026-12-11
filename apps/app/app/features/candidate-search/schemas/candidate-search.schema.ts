@@ -1,6 +1,8 @@
 import { payloadOf } from "@workspace/api"
 import { z } from "zod"
 
+import { experienceYears } from "@/lib/experience"
+
 const text = z.string().nullish()
 
 const num = z
@@ -24,7 +26,7 @@ const resultSchema = z.looseObject({
   current_role: text,
   interviewed_role: text,
   interview_score: num,
-  total_experience_years: num,
+  total_experience_years: experienceYears,
   completed_interviews_count: num,
   last_interview_date: text,
   skills_preview: z.array(z.string()).nullish().catch(null),

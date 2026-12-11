@@ -18,9 +18,6 @@
   "errorBody": "ನಿಮ್ಮ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "card": {
     "unnamed": "ಹೆಸರಿಲ್ಲದ ಅಭ್ಯರ್ಥಿ",
-    "years_one": "{{count}} ವರ್ಷ",
-    "years_other": "{{count}} ವರ್ಷ",
-    "underYear": "1 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ",
     "interviews_one": "{{count}} ಸಂದರ್ಶನ",
     "interviews_other": "{{count}} ಸಂದರ್ಶನಗಳು",
     "lastInterview": "ಸಂದರ್ಶನ {{when}}",

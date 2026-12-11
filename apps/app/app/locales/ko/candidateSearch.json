@@ -17,8 +17,6 @@
   "errorBody": "연결을 확인하고 다시 시도하세요.",
   "card": {
     "unnamed": "이름 없는 후보자",
-    "years_other": "{{count}}년",
-    "underYear": "1년 미만",
     "interviews_other": "인터뷰 {{count}}개",
     "lastInterview": "면접 {{when}}",
     "unlocked": "잠금 해제됨",

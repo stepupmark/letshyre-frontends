@@ -18,9 +18,6 @@
   "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "card": {
     "unnamed": "Kandidat ohne Namen",
-    "years_one": "{{count}} J.",
-    "years_other": "{{count}} J.",
-    "underYear": "Unter 1 J.",
     "interviews_one": "{{count}} Interview",
     "interviews_other": "{{count}} Interviews",
     "lastInterview": "Interviewt {{when}}",

@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "Candidate",
     "fresher": "Fresher",
-    "experience_one": "{{count}} year of experience",
-    "experience_other": "{{count}} years of experience",
     "matchedTo": "Matched to {{job}}",
     "yours": "Your interview scorecard",
     "taken": "Interviewed {{date}}"

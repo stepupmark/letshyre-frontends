@@ -7,9 +7,6 @@
   "header": {
     "unnamed": "Candidato",
     "fresher": "Sem experiência",
-    "experience_one": "{{count}} ano de experiência",
-    "experience_many": "{{count}} anos de experiência",
-    "experience_other": "{{count}} anos de experiência",
     "matchedTo": "Correspondente a {{job}}",
     "yours": "Sua avaliação da entrevista",
     "taken": "Entrevista em {{date}}"

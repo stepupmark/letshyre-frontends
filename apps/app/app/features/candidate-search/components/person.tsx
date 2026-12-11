@@ -1,5 +1,5 @@
 import { safeUrl } from "@workspace/api"
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale } from "@workspace/i18n/react"
 import {
   Avatar,
   AvatarFallback,
@@ -7,7 +7,9 @@ import {
 } from "@workspace/ui/components/avatar"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { initials, splitMatch, tidyPlace, yearsOf } from "../lib/result"
+import { formatExperience } from "@/lib/experience"
+
+import { initials, splitMatch, tidyPlace } from "../lib/result"
 import type { SearchResult } from "../schemas/candidate-search.schema"
 
 export function PersonAvatar({
@@ -51,15 +53,11 @@ export function Facts({
   row: SearchResult
   className: string
 }) {
-  const { t } = useTranslation("candidateSearch")
-  const years = yearsOf(row.total_experience_years)
+  const locale = useLocale()
+  const years = row.total_experience_years
   const facts = [
     tidyPlace(row.candidate_location),
-    years === null
-      ? null
-      : years === "under"
-        ? t("card.underYear")
-        : t("card.years", { count: years }),
+    years === null ? null : formatExperience(years, locale, "short"),
   ].filter(Boolean)
   if (facts.length === 0) return null
   return <span className={cn("block", className)}>{facts.join(" · ")}</span>

@@ -1,10 +1,11 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
+import { formatExperience } from "@/lib/experience"
 import { StatusBadge } from "@/components/status-badge"
 import { formatScorePercent } from "@/lib/format"
 import { bandOf, toneOf } from "@/lib/score-band"
 
-import { experienceOf, payOf } from "../../lib/unlocked"
+import { payOf } from "../../lib/unlocked"
 import type { Unlocked } from "../../schemas/candidate-unlock.schema"
 
 export function Blank() {
@@ -12,16 +13,11 @@ export function Blank() {
 }
 
 export function Experience({ row }: { row: Unlocked }) {
-  const { t } = useTranslation("unlock")
-  const years = experienceOf(row.candidate_total_experience_years)
+  const locale = useLocale()
+  const value = row.candidate_total_experience_years
+  const years = value === null ? null : formatExperience(value, locale, "short")
   if (years === null) return <Blank />
-  return (
-    <span className="tabular-nums">
-      {years === "under"
-        ? t("list.underYear")
-        : t("list.years", { count: years })}
-    </span>
-  )
+  return <span className="tabular-nums">{years}</span>
 }
 
 export function Pay({ row }: { row: Unlocked }) {

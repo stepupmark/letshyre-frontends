@@ -7,9 +7,6 @@
   "header": {
     "unnamed": "Candidat",
     "fresher": "Débutant",
-    "experience_one": "{{count}} an d'expérience",
-    "experience_many": "{{count}} ans d'expérience",
-    "experience_other": "{{count}} ans d'expérience",
     "matchedTo": "Associé à {{job}}",
     "yours": "Votre grille d'entretien",
     "taken": "Entretien du {{date}}"

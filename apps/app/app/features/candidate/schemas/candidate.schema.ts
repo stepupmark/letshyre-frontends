@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { experienceYears } from "@/lib/experience"
+
 const text = z.string().nullish()
 
 const num = z
@@ -37,7 +39,7 @@ export const profileSchema = z.looseObject({
   candidate_address: z.unknown(),
   candidate_profile_photo: text,
   candidate_is_verified: z.boolean().nullish(),
-  candidate_total_experience_years: num,
+  candidate_total_experience_years: experienceYears,
   candidate_current_ctc: num,
   candidate_expected_ctc: num,
   candidate_desired_ctc: num,
@@ -96,7 +98,7 @@ export const ownProfileSchema = z.looseObject({
   role: text,
   location: text,
   address: z.unknown(),
-  total_experience_years: num,
+  total_experience_years: experienceYears,
   present_or_last_working_company: text,
   last_day_of_working: text,
   current_ctc: num,

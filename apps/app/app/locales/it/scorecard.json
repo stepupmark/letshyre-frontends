@@ -7,9 +7,6 @@
   "header": {
     "unnamed": "Candidato",
     "fresher": "Neolaureato",
-    "experience_one": "{{count}} anno di esperienza",
-    "experience_many": "{{count}} anni di esperienza",
-    "experience_other": "{{count}} anni di esperienza",
     "matchedTo": "Abbinato a {{job}}",
     "yours": "La tua scheda di valutazione del colloquio",
     "taken": "Colloquio del {{date}}"

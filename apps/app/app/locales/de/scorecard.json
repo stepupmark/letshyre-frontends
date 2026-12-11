@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "Kandidat",
     "fresher": "Berufseinsteiger",
-    "experience_one": "{{count}} Jahr Berufserfahrung",
-    "experience_other": "{{count}} Jahre Berufserfahrung",
     "matchedTo": "Passend zu {{job}}",
     "yours": "Ihre Interview-Scorecard",
     "taken": "Interview am {{date}}"

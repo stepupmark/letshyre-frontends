@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "అభ్యర్థి",
     "fresher": "నూతన పట్టభద్రుడు",
-    "experience_one": "{{count}} సంవత్సరం అనుభవం",
-    "experience_other": "{{count}} సంవత్సరాల అనుభవం",
     "matchedTo": "{{job}}తో మ్యాచ్ చేయబడింది",
     "yours": "మీ ఇంటర్వ్యూ స్కోర్‌కార్డ్",
     "taken": "{{date}}న ఇంటర్వ్యూ"

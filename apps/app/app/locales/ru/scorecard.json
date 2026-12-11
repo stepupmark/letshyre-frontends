@@ -7,10 +7,6 @@
   "header": {
     "unnamed": "Кандидат",
     "fresher": "Без опыта",
-    "experience_one": "{{count}} год опыта",
-    "experience_few": "{{count}} года опыта",
-    "experience_many": "{{count}} лет опыта",
-    "experience_other": "{{count}} лет опыта",
     "matchedTo": "Соответствует вакансии {{job}}",
     "yours": "Ваш оценочный лист интервью",
     "taken": "Интервью {{date}}"

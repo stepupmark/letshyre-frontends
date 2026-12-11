@@ -18,9 +18,6 @@
   "errorBody": "మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
   "card": {
     "unnamed": "పేరు లేని అభ్యర్థి",
-    "years_one": "{{count}} సం.",
-    "years_other": "{{count}} సం.",
-    "underYear": "1 సంవత్సరం కంటే తక్కువ",
     "interviews_one": "{{count}} ఇంటర్వ్యూ",
     "interviews_other": "{{count}} ఇంటర్వ్యూలు",
     "lastInterview": "ఇంటర్వ్యూ {{when}}",

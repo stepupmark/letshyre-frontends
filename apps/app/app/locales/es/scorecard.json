@@ -7,9 +7,6 @@
   "header": {
     "unnamed": "Candidato",
     "fresher": "Recién egresado",
-    "experience_one": "{{count}} año de experiencia",
-    "experience_many": "{{count}} años de experiencia",
-    "experience_other": "{{count}} años de experiencia",
     "matchedTo": "Coincide con {{job}}",
     "yours": "Su ficha de evaluación de la entrevista",
     "taken": "Entrevista del {{date}}"

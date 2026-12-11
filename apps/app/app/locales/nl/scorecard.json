@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "Kandidaat",
     "fresher": "Starter",
-    "experience_one": "{{count}} jaar ervaring",
-    "experience_other": "{{count}} jaar ervaring",
     "matchedTo": "Gematcht met {{job}}",
     "yours": "Uw interviewscorekaart",
     "taken": "Interview op {{date}}"

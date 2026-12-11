@@ -18,9 +18,6 @@
   "errorBody": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
   "card": {
     "unnamed": "بے نام امیدوار",
-    "years_one": "{{count}} سال",
-    "years_other": "{{count}} سال",
-    "underYear": "1 سال سے کم",
     "interviews_one": "{{count}} انٹرویو",
     "interviews_other": "{{count}} انٹرویو",
     "lastInterview": "انٹرویو {{when}}",

@@ -10,8 +10,6 @@
     "experience": "Experience",
     "copy": "Copy",
     "fresher": "Fresher",
-    "years_one": "{{count}} year",
-    "years_other": "{{count}} years",
     "empty": "The candidate hasn't added their background yet.",
     "skills": "Skills",
     "work": "Work",

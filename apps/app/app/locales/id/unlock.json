@@ -53,13 +53,11 @@
       "unlocked": "Dibuka",
       "actions": "Tindakan"
     },
-    "years_other": "{{count}} thn",
     "verified": "Terverifikasi",
     "scorecard": "Kartu skor",
     "emptyTitle": "Belum ada yang dibuka",
     "emptyBody": "Buka kandidat dari kumpulan atau daftar pelamar untuk melihat detailnya di sini.",
     "toPool": "Buka kumpulan kandidat",
-    "underYear": "Kurang dari 1 thn",
     "payRead": "Gaji saat ini {{now}}, harapan {{next}}, dalam lakh per tahun",
     "notShared": "tidak dicantumkan",
     "payShort": "{{now}} → {{next}} LPA",

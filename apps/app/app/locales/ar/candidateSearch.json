@@ -22,13 +22,6 @@
   "errorBody": "تحقق من اتصالك وحاول مرة أخرى.",
   "card": {
     "unnamed": "مرشح بلا اسم",
-    "years_zero": "أقل من سنة",
-    "years_one": "سنة واحدة",
-    "years_two": "سنتان",
-    "years_few": "{{count}} سنوات",
-    "years_many": "{{count}} سنة",
-    "years_other": "{{count}} سنة",
-    "underYear": "أقل من سنة",
     "interviews_zero": "لا مقابلات",
     "interviews_one": "مقابلة واحدة",
     "interviews_two": "مقابلتان",

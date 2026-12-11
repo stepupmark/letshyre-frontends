@@ -1,7 +1,9 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import type { ReactNode } from "react"
 
-import { experienceOf, payOf, placeOf, unlockedOn } from "../../lib/unlocked"
+import { formatExperience } from "@/lib/experience"
+
+import { payOf, placeOf, unlockedOn } from "../../lib/unlocked"
 import type { Unlocked } from "../../schemas/candidate-unlock.schema"
 import { Band } from "./facts"
 import { Person } from "./person"
@@ -18,15 +20,11 @@ export function UnlockedCard({
 }) {
   const { t } = useTranslation("unlock")
   const locale = useLocale()
-  const years = experienceOf(row.candidate_total_experience_years)
+  const value = row.candidate_total_experience_years
   const pay = payOf(row)
   const date = unlockedOn(row, locale)
   const facts = [
-    years === null
-      ? null
-      : years === "under"
-        ? t("list.underYear")
-        : t("list.years", { count: years }),
+    value === null ? null : formatExperience(value, locale, "short"),
     placeOf(row),
     pay && t("list.payShort", { now: pay.now ?? "—", next: pay.next ?? "—" }),
     date && t("list.unlockedOn", { date }),

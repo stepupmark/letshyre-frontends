@@ -17,8 +17,6 @@
   "errorBody": "接続を確認して、もう一度お試しください。",
   "card": {
     "unnamed": "名前のない候補者",
-    "years_other": "{{count}} 年",
-    "underYear": "1年未満",
     "interviews_other": "面接 {{count}} 件",
     "lastInterview": "面接 {{when}}",
     "unlocked": "アンロック済み",

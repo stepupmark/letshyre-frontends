@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "প্রার্থী",
     "fresher": "ফ্রেশার",
-    "experience_one": "{{count}} বছরের অভিজ্ঞতা",
-    "experience_other": "{{count}} বছরের অভিজ্ঞতা",
     "matchedTo": "{{job}} এর সাথে ম্যাচ করা হয়েছে",
     "yours": "আপনার ইন্টারভিউ স্কোরকার্ড",
     "taken": "{{date}}-এ ইন্টারভিউ"

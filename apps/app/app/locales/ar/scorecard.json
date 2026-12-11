@@ -7,12 +7,6 @@
   "header": {
     "unnamed": "المرشح",
     "fresher": "خريج جديد",
-    "experience_zero": "{{count}} سنوات خبرة",
-    "experience_one": "{{count}} سنة خبرة",
-    "experience_two": "سنتي خبرة",
-    "experience_few": "{{count}} سنوات خبرة",
-    "experience_many": "{{count}} سنة خبرة",
-    "experience_other": "{{count}} سنوات خبرة",
     "matchedTo": "مطابق لوظيفة {{job}}",
     "yours": "بطاقة تقييم مقابلتك",
     "taken": "أُجريت المقابلة في {{date}}"

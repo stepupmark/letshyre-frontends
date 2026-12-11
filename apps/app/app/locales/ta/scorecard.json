@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "வேட்பாளர்",
     "fresher": "புதியவர்",
-    "experience_one": "{{count}} ஆண்டு அனுபவம்",
-    "experience_other": "{{count}} ஆண்டுகள் அனுபவம்",
     "matchedTo": "{{job}}க்கு பொருந்தியது",
     "yours": "உங்கள் நேர்காணல் மதிப்பெண் அட்டை",
     "taken": "{{date}} அன்று நேர்காணல்"

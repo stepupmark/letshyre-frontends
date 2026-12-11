@@ -17,8 +17,6 @@
   "errorBody": "Periksa koneksi Anda dan coba lagi.",
   "card": {
     "unnamed": "Kandidat tanpa nama",
-    "years_other": "{{count}} thn",
-    "underYear": "Kurang dari 1 thn",
     "interviews_other": "{{count}} wawancara",
     "lastInterview": "Wawancara {{when}}",
     "unlocked": "Terbuka",

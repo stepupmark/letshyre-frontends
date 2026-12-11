@@ -18,9 +18,6 @@
   "errorBody": "अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
   "card": {
     "unnamed": "बिना नाम का उम्मीदवार",
-    "years_one": "{{count}} साल",
-    "years_other": "{{count}} साल",
-    "underYear": "1 साल से कम",
     "interviews_one": "{{count}} इंटरव्यू",
     "interviews_other": "{{count}} इंटरव्यू",
     "lastInterview": "इंटरव्यू {{when}}",

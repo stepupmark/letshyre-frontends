@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "امیدوار",
     "fresher": "فریشر",
-    "experience_one": "{{count}} سال کا تجربہ",
-    "experience_other": "{{count}} سال کا تجربہ",
     "matchedTo": "{{job}} سے مماثل",
     "yours": "آپ کا انٹرویو اسکور کارڈ",
     "taken": "{{date}} کو انٹرویو"

@@ -8,6 +8,7 @@ import {
 import { Badge } from "@workspace/ui/components/badge"
 import type { ReactNode } from "react"
 
+import { formatExperience } from "@/lib/experience"
 import { AnimatedNumber } from "@/components/animated-number"
 import { StatusBadge } from "@/components/status-badge"
 import { formatScore } from "@/lib/format"
@@ -148,7 +149,7 @@ function Facts({ report, own }: { report: Scorecard; own: boolean }) {
       ? null
       : years === 0
         ? t("header.fresher")
-        : t("header.experience", { count: years }),
+        : formatExperience(years, locale),
     taken && !Number.isNaN(taken.getTime())
       ? t("header.taken", {
           date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(

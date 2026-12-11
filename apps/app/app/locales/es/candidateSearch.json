@@ -19,10 +19,6 @@
   "errorBody": "Revise su conexión e inténtelo de nuevo.",
   "card": {
     "unnamed": "Candidato sin nombre",
-    "years_one": "{{count}} año",
-    "years_many": "{{count}} años",
-    "years_other": "{{count}} años",
-    "underYear": "Menos de 1 año",
     "interviews_one": "{{count}} entrevista",
     "interviews_many": "{{count}} entrevistas",
     "interviews_other": "{{count}} entrevistas",

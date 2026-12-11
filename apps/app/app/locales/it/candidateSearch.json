@@ -19,10 +19,6 @@
   "errorBody": "Controlla la connessione e riprova.",
   "card": {
     "unnamed": "Candidato senza nome",
-    "years_one": "{{count}} anno",
-    "years_many": "{{count}} anni",
-    "years_other": "{{count}} anni",
-    "underYear": "Meno di 1 anno",
     "interviews_one": "{{count}} colloquio",
     "interviews_many": "{{count}} colloqui",
     "interviews_other": "{{count}} colloqui",

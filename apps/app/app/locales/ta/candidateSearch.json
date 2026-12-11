@@ -18,9 +18,6 @@
   "errorBody": "இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
   "card": {
     "unnamed": "பெயரில்லாத வேட்பாளர்",
-    "years_one": "{{count}} ஆண்டு",
-    "years_other": "{{count}} ஆண்டுகள்",
-    "underYear": "1 ஆண்டுக்குக் குறைவு",
     "interviews_one": "{{count}} நேர்காணல்",
     "interviews_other": "{{count}} நேர்காணல்கள்",
     "lastInterview": "நேர்காணல் {{when}}",

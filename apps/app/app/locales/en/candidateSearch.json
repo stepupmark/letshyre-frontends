@@ -18,9 +18,6 @@
   "errorBody": "Check your connection and try again.",
   "card": {
     "unnamed": "Unnamed candidate",
-    "years_one": "{{count}} yr",
-    "years_other": "{{count}} yrs",
-    "underYear": "Under 1 yr",
     "interviews_one": "{{count}} interview",
     "interviews_other": "{{count}} interviews",
     "lastInterview": "Interviewed {{when}}",

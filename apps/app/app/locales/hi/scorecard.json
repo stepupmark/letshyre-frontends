@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "उम्मीदवार",
     "fresher": "फ्रेशर",
-    "experience_one": "{{count}} वर्ष का अनुभव",
-    "experience_other": "{{count}} वर्षों का अनुभव",
     "matchedTo": "{{job}} से मिलान किया गया",
     "yours": "आपका इंटरव्यू स्कोरकार्ड",
     "taken": "{{date}} को इंटरव्यू"

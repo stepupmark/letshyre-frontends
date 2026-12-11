@@ -20,11 +20,6 @@
   "errorBody": "Проверьте подключение и попробуйте ещё раз.",
   "card": {
     "unnamed": "Кандидат без имени",
-    "years_one": "{{count}} год",
-    "years_few": "{{count}} года",
-    "years_many": "{{count}} лет",
-    "years_other": "{{count}} года",
-    "underYear": "Меньше года",
     "interviews_one": "{{count}} интервью",
     "interviews_few": "{{count}} интервью",
     "interviews_many": "{{count}} интервью",

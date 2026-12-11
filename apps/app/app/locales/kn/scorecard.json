@@ -7,8 +7,6 @@
   "header": {
     "unnamed": "ಅಭ್ಯರ್ಥಿ",
     "fresher": "ಫ್ರೆಶರ್",
-    "experience_one": "{{count}} ವರ್ಷದ ಅನುಭವ",
-    "experience_other": "{{count}} ವರ್ಷಗಳ ಅನುಭವ",
     "matchedTo": "{{job}} ಗೆ ಹೊಂದಿಕೆಯಾಗಿದೆ",
     "yours": "ನಿಮ್ಮ ಸಂದರ್ಶನ ಸ್ಕೋರ್‌ಕಾರ್ಡ್",
     "taken": "{{date}} ರಂದು ಸಂದರ್ಶನ"

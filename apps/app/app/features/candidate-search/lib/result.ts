@@ -17,12 +17,6 @@ export const initials = (name: string) =>
     .join("")
     .toUpperCase()
 
-// one decimal, so 4.6 never shows as "5 yrs" next to a 5+ filter
-export const yearsOf = (years: number | null) => {
-  if (years == null || years <= 0) return null
-  return years < 1 ? ("under" as const) : Math.round(years * 10) / 10
-}
-
 /** Splits `text` around the first case-insensitive match of `term`. */
 export function splitMatch(text: string, term: string) {
   const at = term ? text.toLowerCase().indexOf(term.toLowerCase()) : -1

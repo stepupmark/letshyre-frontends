@@ -1,6 +1,8 @@
 import { payloadOf } from "@workspace/api"
 import { z } from "zod"
 
+import { experienceYears } from "@/lib/experience"
+
 const text = z.string().nullish()
 
 const num = z
@@ -33,7 +35,7 @@ const unlockedSchema = z.looseObject({
   candidate_is_verified: z.boolean().nullish(),
   candidate_tech_experience: z.record(z.string(), z.unknown()).nullish(),
   candidate_experience: z.array(z.looseObject({ role: text })).nullish(),
-  candidate_total_experience_years: num,
+  candidate_total_experience_years: experienceYears,
   candidate_location: text,
   candidate_current_ctc: num,
   candidate_expected_ctc: num,

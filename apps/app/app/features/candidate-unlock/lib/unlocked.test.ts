@@ -4,7 +4,7 @@ import {
   unlockedPageSchema,
   type Unlocked,
 } from "../schemas/candidate-unlock.schema"
-import { experienceOf, payOf, unlockedOn } from "./unlocked"
+import { payOf, unlockedOn } from "./unlocked"
 
 const row = (fields: Partial<Unlocked> = {}): Unlocked => ({
   id: "1",
@@ -14,19 +14,6 @@ const row = (fields: Partial<Unlocked> = {}): Unlocked => ({
   candidate_notice_period: null,
   ai_overall_score: null,
   ...fields,
-})
-
-describe("experienceOf", () => {
-  it("keeps under a year from reading as zero and one decimal otherwise", () => {
-    expect(experienceOf(0.4)).toBe("under")
-    expect(experienceOf(4.64)).toBe(4.6)
-    expect(experienceOf(3)).toBe(3)
-  })
-
-  it("treats missing or zero as unknown", () => {
-    expect(experienceOf(null)).toBeNull()
-    expect(experienceOf(0)).toBeNull()
-  })
 })
 
 describe("payOf", () => {
