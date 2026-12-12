@@ -1,17 +1,12 @@
-export interface AnalyticsConfig {
-  /** Only production should send anything. */
-  enabled: boolean
-  /** Turn off only if no consent banner is needed. */
-  requireConsent: boolean
-  metaPixelId?: string
-  /** Shared by both apps, e.g. `.letshyre.ai`. Omit on localhost. */
+export interface ConsentConfig {
+  /** Shared by the marketing site and the app, e.g. `.letshyre.ai`. Omit on localhost. */
   cookieDomain?: string
 }
 
-let config: AnalyticsConfig = { enabled: false, requireConsent: true }
+let config: ConsentConfig = {}
 
-export function configureAnalytics(next: Partial<AnalyticsConfig>) {
-  config = { ...config, ...next }
+export function configureConsent(next: ConsentConfig) {
+  config = next
 }
 
-export const getConfig = (): Readonly<AnalyticsConfig> => config
+export const getConfig = (): Readonly<ConsentConfig> => config

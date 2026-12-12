@@ -11,7 +11,7 @@ Hosting is S3 and CloudFront (docs/deployment.md, ADR 0022). "Staging" below is 
 - [ ] The employer and candidate pages are final, or still in `UNLISTED_PAGES` (noindex).
 - [ ] Beta env set: `VITE_ENV=production`, `VITE_INDEXABLE=false`,
       `VITE_SITE_URL=https://beta.letshyre.ai`, `VITE_APP_URL=https://app.letshyre.ai`,
-      `VITE_META_PIXEL_ID`, `VITE_COOKIE_DOMAIN=.letshyre.ai` (docs/deployment.md §6).
+      `VITE_COOKIE_DOMAIN=.letshyre.ai` (docs/deployment.md §6).
 - [ ] `pnpm verify` green, plus `pnpm --filter marketing lighthouse`.
 
 ## Staging UAT
@@ -26,7 +26,7 @@ Android Chrome:
       the open checkout). A Razorpay test-mode purchase completes and shows on Invoices.
 - [ ] Dashboard and Invoices "Buy credits" open billing.
 - [ ] App dashboards reachable from the handoff links: sign-in, interview (camera and mic prompt), scorecards.
-- [ ] Meta Pixel fires only after consent.
+- [ ] The cookie banner asks once, and "Cookie settings" in the footer asks again.
 - [ ] Browser console: no `Content-Security-Policy-Report-Only` violations.
 
 ## Production

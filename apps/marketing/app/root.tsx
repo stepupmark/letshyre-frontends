@@ -19,7 +19,6 @@ import {
 import type { Route } from "./+types/root"
 import { RouteError } from "./layouts/route-error"
 import { NotFoundPage } from "./layouts/not-found-page"
-import { usePageViews } from "./hooks/use-page-views"
 import { createQueryClient } from "./lib/query-client"
 import common from "./locales/en/common.json"
 import "./styles/app.css"
@@ -72,7 +71,6 @@ function Providers({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  usePageViews()
   useRouteFocus()
 
   return (

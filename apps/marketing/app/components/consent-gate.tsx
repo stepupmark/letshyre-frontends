@@ -6,7 +6,7 @@ import { Link } from "react-router"
 
 import { useConsentPending } from "@/hooks/use-consent-pending"
 import { useHydrated } from "@/hooks/use-hydrated"
-import { analyticsEnabled } from "@/lib/analytics"
+import { asksConsent } from "@/lib/analytics"
 import { PAGES } from "@/lib/pages"
 
 /** Shown after hydration only, so prerendered HTML never contains it. */
@@ -46,7 +46,7 @@ export function ConsentSettings() {
   const consent = useConsent()
   const hydrated = useHydrated()
 
-  if (!analyticsEnabled || !hydrated || !consent) return null
+  if (!asksConsent || !hydrated || !consent) return null
 
   return (
     <button

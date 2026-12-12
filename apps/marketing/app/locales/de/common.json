@@ -94,7 +94,7 @@
   },
   "consent": {
     "label": "Cookie-Einstellungen",
-    "body": "Wir verwenden Cookies, um die Wirkung unserer Anzeigen zu messen. Ohne Ihre Zustimmung wird nichts geteilt. <0>Datenschutzerklärung</0>",
+    "body": "Wir verwenden Cookies, um Sie angemeldet zu halten und zu verstehen, wie unsere Website genutzt wird. Analyse-Cookies werden nur mit Ihrer Zustimmung gesetzt. <0>Datenschutzerklärung</0>",
     "accept": "Akzeptieren",
     "reject": "Ablehnen"
   },

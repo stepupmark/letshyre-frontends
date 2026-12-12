@@ -6,7 +6,7 @@ import { expect, it, vi } from "vitest"
 import { renderPage } from "../../test/render"
 import { ConsentGate, ConsentSettings } from "./consent-gate"
 
-vi.mock("@/lib/analytics", () => ({ analyticsEnabled: true }))
+vi.mock("@/lib/analytics", () => ({ asksConsent: true }))
 
 it("lets a visitor who accepted take it back and asks again", async () => {
   renderPage(

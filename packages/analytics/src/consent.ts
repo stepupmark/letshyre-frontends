@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react"
 
-import { metaConsent } from "./adapters/meta-pixel.ts"
 import { getConfig } from "./config.ts"
 
 export const CONSENT_COOKIE = "lh_consent"
@@ -64,12 +63,10 @@ export function setConsent(analytics: boolean) {
     .filter(Boolean)
     .join("; ")
 
-  if (!analytics) removeTrackingCookies(cookieDomain)
-  metaConsent(analytics)
   for (const listener of listeners) listener()
 }
 
-/** Forgets the choice so the banner asks again. Tracking cookies go with it. */
+/** Forgets the choice so the banner asks again. */
 export function clearConsent() {
   const { cookieDomain } = getConfig()
   document.cookie = [
@@ -80,17 +77,7 @@ export function clearConsent() {
   ]
     .filter(Boolean)
     .join("; ")
-  removeTrackingCookies(cookieDomain)
-  metaConsent(false)
   for (const listener of listeners) listener()
-}
-
-function removeTrackingCookies(domain?: string) {
-  for (const name of ["_fbp", "_fbc"]) {
-    document.cookie = `${name}=; Path=/; Max-Age=0`
-    if (domain)
-      document.cookie = `${name}=; Path=/; Max-Age=0; Domain=${domain}`
-  }
 }
 
 function subscribe(listener: () => void) {

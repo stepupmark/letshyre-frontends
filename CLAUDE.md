@@ -38,7 +38,7 @@ packages/blocks             shared app pieces: logo, theme provider, error scree
 packages/api                fetch client, uploads, error types, table params
 packages/auth               session keys, refresh, role guards, safeNext
 packages/i18n               catalog loader, readiness checks, locale cookie, typed keys
-packages/analytics          consent-aware tracking
+packages/analytics          cookie consent choice
 packages/eslint-config      base, react and react-router-app presets plus local rules
 packages/typescript-config  shared tsconfigs
 tooling/                    ui-drift, CSP hashing, i18n apply, baseline capture

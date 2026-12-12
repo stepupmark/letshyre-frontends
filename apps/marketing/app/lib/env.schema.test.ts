@@ -6,7 +6,6 @@ const base = {
   VITE_SITE_URL: "https://beta.letshyre.ai",
   VITE_APP_URL: "https://app.letshyre.ai",
   VITE_API_BASE_URL: "https://api.letshyre.ai",
-  VITE_META_PIXEL_ID: "1",
 }
 
 describe("VITE_INDEXABLE", () => {

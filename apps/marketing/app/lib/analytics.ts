@@ -1,11 +1,8 @@
-import { configureAnalytics } from "@workspace/analytics"
+import { configureConsent } from "@workspace/analytics"
 
 import { env } from "./env"
 
-export const analyticsEnabled = env.VITE_ENV === "production"
+/** Whether visitors are asked about cookies; only production does. */
+export const asksConsent = env.VITE_ENV === "production"
 
-configureAnalytics({
-  enabled: analyticsEnabled,
-  metaPixelId: env.VITE_META_PIXEL_ID,
-  cookieDomain: env.VITE_COOKIE_DOMAIN,
-})
+configureConsent({ cookieDomain: env.VITE_COOKIE_DOMAIN })

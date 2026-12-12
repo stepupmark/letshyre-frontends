@@ -6,7 +6,7 @@ import { MailIcon } from "lucide-react"
 import { useId } from "react"
 import { Link } from "react-router"
 
-import { analyticsEnabled } from "@/lib/analytics"
+import { asksConsent } from "@/lib/analytics"
 import { PAGES } from "@/lib/pages"
 import { SITE } from "@/lib/seo/site"
 
@@ -23,7 +23,7 @@ export function LegalFooter({ ns }: { ns: LegalNamespace }) {
 
   return (
     <div className="flex flex-col gap-8 print:hidden">
-      {ns === "legalPolicy" && analyticsEnabled && (
+      {ns === "legalPolicy" && asksConsent && (
         <Button variant="outline" className="w-fit" onClick={clearConsent}>
           {t("legal.manageCookies")}
         </Button>

@@ -387,7 +387,6 @@ environment records a deployment there, and the build isn't one.
 | `VITE_APP_URL`       | `https://app.letshyre.ai`  | same                       |
 | `VITE_API_BASE_URL`  | `https://api.letshyre.ai`  | same                       |
 | `VITE_COOKIE_DOMAIN` | `.letshyre.ai`             | same                       |
-| `VITE_META_PIXEL_ID` | the pixel id               | same                       |
 | `INDEXNOW_KEY`       | empty                      | 8–128 letters, digits, `-` |
 
 **Environment variables**, on `marketing-production`, `app-production` and `admin-production`,
@@ -410,7 +409,6 @@ each limited to the `main` branch. Only the deploy job uses them.
   `https://app.letshyre.ai` as their link base.
 - Razorpay dashboard: add `app.letshyre.ai` to the allowed website domains. Live mode refuses
   checkout on unlisted domains.
-- Meta Pixel: allow `beta.letshyre.ai` and `www.letshyre.ai` in the pixel's traffic permissions.
 - Any OAuth or social sign-in redirect URIs move to `app.letshyre.ai`.
 - Tell the existing users (fewer than 10) the new address and that they'll sign in once more. Old
   dashboard bookmarks, password-reset emails and shared scorecard links stop working (decision A).

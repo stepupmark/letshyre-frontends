@@ -1,24 +1,11 @@
 # @workspace/analytics
 
-Consent-aware tracking. Today the only destination is the Meta Pixel.
+The visitor's answer to the cookie banner. No analytics tool is connected yet.
 
 ```ts
-configureAnalytics({
-  enabled: env.VITE_ENV === "production",
-  metaPixelId: env.VITE_META_PIXEL_ID,
-  cookieDomain: ".letshyre.ai",
-})
-
-pageView() // on every navigation
-track("Lead", { content_name: "contact" })
+configureConsent({ cookieDomain: ".letshyre.ai" })
 ```
 
-Nothing loads or sends unless all of these hold:
+The decision lives in the `lh_consent` cookie (`{ v: 1, analytics, ts }`, six months, shared across subdomains). `useConsent()` returns `null` until the visitor chooses, which is when the consent banner shows.
 
-1. `enabled` is true (production builds only),
-2. a pixel id is set,
-3. the visitor accepted analytics, unless `requireConsent: false`.
-
-The decision lives in the `lh_consent` cookie (`{ v: 1, analytics, ts }`, six months, shared across subdomains). `useConsent()` returns `null` until the visitor chooses, which is when the consent banner shows. Rejecting also clears Meta's `_fbp`/`_fbc` cookies.
-
-The pixel runs with `autoConfig` off and its own pushState PageViews disabled. Only Meta's standard events are typed, and params are limited to non-personal fields.
+A tool added later must load only when `useConsent()?.analytics` is true, stop when it's withdrawn, and have its origins added to the site's CSP (ADR 0012).

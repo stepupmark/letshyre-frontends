@@ -1,6 +1,6 @@
 import { useConsent } from "@workspace/analytics"
 
-import { analyticsEnabled } from "@/lib/analytics"
+import { asksConsent } from "@/lib/analytics"
 
 import { useHydrated } from "./use-hydrated"
 
@@ -8,5 +8,5 @@ import { useHydrated } from "./use-hydrated"
 export function useConsentPending() {
   const consent = useConsent()
   const hydrated = useHydrated()
-  return analyticsEnabled && hydrated && !consent
+  return asksConsent && hydrated && !consent
 }

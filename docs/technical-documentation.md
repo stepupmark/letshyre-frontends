@@ -143,7 +143,7 @@ packages/
   api/                    fetch client, uploads, error types, table params, safeUrl
   auth/                   session keys, token refresh, role guards, safeNext
   i18n/                   catalog loader, readiness checks, locale cookie, typed keys
-  analytics/              consent-aware tracking (Meta Pixel)
+  analytics/              cookie consent choice; no tracker connected
   eslint-config/          base, react and react-router-app presets plus local rules
   typescript-config/      shared tsconfigs
 tooling/
@@ -283,7 +283,6 @@ value.
 | `VITE_APP_URL`           |     ✓     |  ✓  |       | App origin                                             |
 | `VITE_API_BASE_URL`      |     ✓     |  ✓  |   ✓   | API origin; HTTPS required for production admin builds |
 | `VITE_COOKIE_DOMAIN`     |     ✓     |  ✓  |       | `.letshyre.ai` in production, empty on localhost       |
-| `VITE_META_PIXEL_ID`     |     ✓     |     |       | Required when `VITE_ENV=production`                    |
 | `VITE_INDEXABLE`         |     ✓     |     |       | `false` on beta; only a production build may be `true` |
 | `VITE_LANGUAGE_SWITCHER` |     ✓     |  ✓  |       | `true` shows language menus                            |
 | `INDEXNOW_KEY`           |     ✓     |     |       | IndexNow key; only used once marketing is indexable    |

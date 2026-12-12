@@ -256,7 +256,7 @@ describe("csp", () => {
   it("hashes executable inline scripts only", () => {
     const hash = createHash("sha256").update("window.a=1").digest("base64")
     const policy = pagePolicy(html, "https://api.letshyre.ai")
-    expect(policy).toContain(`script-src 'self' 'sha256-${hash}' https://`)
+    expect(policy).toContain(`script-src 'self' 'sha256-${hash}';`)
     expect(policy.match(/sha256-/g)).toHaveLength(1)
     expect(policy).toContain("connect-src 'self' https://api.letshyre.ai")
   })

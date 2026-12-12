@@ -94,7 +94,7 @@
   },
   "consent": {
     "label": "Preferensi cookie",
-    "body": "Kami menggunakan cookie untuk mengukur kinerja iklan kami. Tidak ada yang dibagikan tanpa persetujuan Anda. <0>Kebijakan privasi</0>",
+    "body": "Kami menggunakan cookie agar Anda tetap masuk dan untuk memahami bagaimana situs kami digunakan. Cookie analitik hanya dipasang jika Anda menyetujuinya. <0>Kebijakan privasi</0>",
     "accept": "Terima",
     "reject": "Tolak"
   },
