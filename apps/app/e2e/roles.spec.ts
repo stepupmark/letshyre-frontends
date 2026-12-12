@@ -7,11 +7,14 @@ const HOME: Record<keyof typeof USERS, { visit: string; lands: string }> = {
 }
 
 for (const [who, { visit, lands }] of Object.entries(HOME)) {
-  test(`${who} lands on their home`, async ({ page, signInAs }) => {
+  test(`${who} lands on their home`, async ({ page, api, signInAs }) => {
     test.skip(
       test.info().project.name !== "chromium",
       "routing is browser-independent"
     )
+    // the employer layout sends anyone without a proof of business to onboarding
+    if (who === "employerNew")
+      await api({ "GET /user/v1/employer_profile/": { data: { kyc: null } } })
     await signInAs(who as keyof typeof USERS)
     await page.goto(visit)
     await expect(page).toHaveURL(lands)
