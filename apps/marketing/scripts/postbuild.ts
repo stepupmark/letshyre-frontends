@@ -29,6 +29,7 @@ import {
   renderLlms,
 } from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
+import { heldBackLeaks } from "./held-back-leaks.ts"
 import { checkPage } from "./seo-checks.ts"
 import {
   blogSitemapPages,
@@ -258,6 +259,9 @@ for (const page of routes) {
 }
 
 problems.push(...strayPostPages(CLIENT, ready.get("blog") ?? [], pagePaths))
+
+if (!blog.previews)
+  problems.push(...heldBackLeaks(ROOT, join(CLIENT, "assets"), blog.date))
 
 // any unknown URL is answered with the 404 page, so its policy is the default
 let fallbackPolicy = "default-src 'self'"

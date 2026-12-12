@@ -46,8 +46,10 @@ the marketing site is already prerendered on a static host with hash-based CSP (
   `publishedAt` (a UTC date) is after the build date, never reach production. `publishedAt` may
   carry a UTC time (`2026-11-16T09:30`), which only orders posts published the same day; posts
   with the same date and time fall back to slug order. `blog:publish` writes the current UTC date
-  and time. `.github/workflows/scheduled-build.yml` calls the production deploy hook daily at
-  00:30 UTC, so a scheduled post goes live on its day. Dev and staging builds show them with a badge, so they can be reviewed in place.
+  and time. The Deploy workflow rebuilds the live commit daily at 00:30 UTC, so a scheduled post
+  goes live on its day. Dev and staging builds show them with a badge, so they can be reviewed in
+  place. A production build also leaves their text and images out of its assets
+  (`app/lib/blog/held-back.ts`), and postbuild fails if any get in.
 - **Headings are read twice, from the same rules.** rehype-slug gives the rendered h2s their ids;
   the parser reads the same ids from the source for the table of contents, so it is in the loader
   data at build time. A test compiles real MDX to keep the two in step.

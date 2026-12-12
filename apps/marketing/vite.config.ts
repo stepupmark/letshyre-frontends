@@ -1,3 +1,4 @@
+import { join } from "node:path"
 import mdx from "@mdx-js/rollup"
 import { reactRouter } from "@react-router/dev/vite"
 import tailwindcss from "@tailwindcss/vite"
@@ -5,8 +6,10 @@ import { defineConfig, loadEnv } from "vite"
 import { imagetools } from "vite-imagetools"
 
 import { startBlogBuild } from "./app/lib/blog/build.ts"
+import { heldBack, holdBackPosts } from "./app/lib/blog/held-back.ts"
 import { previewsOn } from "./app/lib/blog/list.ts"
 import { mdxOptions } from "./app/lib/blog/mdx-options.ts"
+import { mdxFiles } from "./app/lib/blog/read-posts.ts"
 import { parseEnv } from "./app/lib/env.schema.ts"
 
 const compileMdx = mdx(mdxOptions)
@@ -38,6 +41,14 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
+      holdBackPosts(
+        blog.previews
+          ? []
+          : heldBack(
+              mdxFiles(join(import.meta.dirname, "content/blog")),
+              blog.date
+            )
+      ),
       tailwindcss(),
       // a post photo imported without a query becomes AVIF and WebP srcsets for <Figure>
       imagetools({

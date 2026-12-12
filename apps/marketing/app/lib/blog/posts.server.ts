@@ -7,19 +7,20 @@ import { previewsOn } from "./list"
 import { blogModel } from "./model"
 import type { Post } from "./post"
 
-const sources = import.meta.glob<string>("/content/blog/*/*.mdx", {
+// the globs over posts take arrays so held-back.ts can add exclusions
+const sources = import.meta.glob<string>(["/content/blog/*/*.mdx"], {
   eager: true,
   query: "?raw",
   import: "default",
 })
 
-const ogImages = import.meta.glob<string>("/content/blog/*/og.jpg", {
+const ogImages = import.meta.glob<string>(["/content/blog/*/og.jpg"], {
   eager: true,
   query: "?url",
   import: "default",
 })
 
-const covers = import.meta.glob<string>("/content/blog/*/cover.svg", {
+const covers = import.meta.glob<string>(["/content/blog/*/cover.svg"], {
   eager: true,
   query: "?url",
   import: "default",
