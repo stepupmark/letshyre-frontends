@@ -4,6 +4,7 @@ import {
   companyKycSchema,
   hasKycProof,
   kycDocuments,
+  kycDocumentType,
   type CompanyKyc,
 } from "./company-kyc"
 
@@ -26,6 +27,31 @@ test("only the chosen proof counts, even when other files are on record", () => 
   expect(hasKycProof(udyam)).toBe(false)
   expect(hasKycProof({ ...udyam, udyam_number: "UDYAM-KA-03-0004521" })).toBe(
     true
+  )
+})
+
+test("reads the chosen proof from business_proof_type", () => {
+  const gst = kyc({
+    business_proof_type: "gst_certificate",
+    gst_certificate: FILE,
+  })
+  expect(kycDocumentType(gst)).toBe("GST certificate")
+  expect(labels(gst)).toEqual(["GST certificate"])
+  expect(hasKycProof(gst)).toBe(true)
+
+  const incorporation = kyc({ business_proof_type: "registration_certificate" })
+  expect(labels(incorporation)).toEqual(["Certificate of incorporation"])
+  expect(hasKycProof(incorporation)).toBe(false)
+
+  const udyam = kyc({
+    business_proof_type: "udyam_number",
+    udyam_number: "UDYAM-KA-03-0004521",
+  })
+  expect(kycDocumentType(udyam)).toBe("Udyam registration number")
+  expect(hasKycProof(udyam)).toBe(true)
+
+  expect(kycDocumentType(kyc({ business_proof_type: "pan_card" }))).toBe(
+    "pan_card"
   )
 })
 

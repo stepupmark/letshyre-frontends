@@ -16,6 +16,7 @@ export const companyKycSchema = z.object({
   website_url: text,
   company_description: text,
   company_industry: text,
+  business_proof_type: text,
   kyc_document_type: text,
   udyam_number: text,
   // before 2026-12 employers gave all three numbers instead of one proof
@@ -45,11 +46,23 @@ const DOCUMENT_TYPES: Partial<Record<string, string>> = {
   udyam: "Udyam registration number",
 }
 
+// business_proof_type names the proof's own field; applications before it sent kyc_document_type
+const BUSINESS_PROOF: Partial<Record<string, string>> = {
+  gst_certificate: "gst",
+  registration_certificate: "incorporation",
+  udyam_number: "udyam",
+}
+
+const chosenProof = (kyc: CompanyKyc) =>
+  kyc.business_proof_type
+    ? (BUSINESS_PROOF[kyc.business_proof_type] ?? kyc.business_proof_type)
+    : kyc.kyc_document_type
+
 /** The proof of business the employer chose; an unknown type shows as sent. */
-export const kycDocumentType = (kyc: CompanyKyc) =>
-  kyc.kyc_document_type
-    ? (DOCUMENT_TYPES[kyc.kyc_document_type] ?? kyc.kyc_document_type)
-    : null
+export const kycDocumentType = (kyc: CompanyKyc) => {
+  const type = chosenProof(kyc)
+  return type ? (DOCUMENT_TYPES[type] ?? type) : null
+}
 
 /** The files that count as proof: the chosen one, listed even when it is missing. */
 export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
@@ -59,7 +72,7 @@ export function kycDocuments(kyc: CompanyKyc): ViewerDocument[] {
   }
   const gst = { label: GST, url: kyc.gst_certificate }
 
-  switch (kyc.kyc_document_type) {
+  switch (chosenProof(kyc)) {
     case "gst":
       return [gst]
     case "incorporation":
@@ -105,7 +118,7 @@ export function isLinkedInAdminLink(href: string | null | undefined) {
 export function hasKycProof(kyc: CompanyKyc) {
   const uploaded = kycDocuments(kyc).some((doc) => safeUrl(doc.url))
 
-  switch (kyc.kyc_document_type) {
+  switch (chosenProof(kyc)) {
     case "gst":
     case "incorporation":
       return uploaded
