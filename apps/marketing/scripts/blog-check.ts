@@ -14,6 +14,7 @@ import { namesOf, parseTerm } from "../app/lib/blog/glossary.ts"
 import { postPath } from "../app/lib/blog/paths.ts"
 import { parsePost } from "../app/lib/blog/post.ts"
 import {
+  mdxFiles,
   readGuides,
   readPosts,
   readSeries,
@@ -28,6 +29,7 @@ import {
   SERIES_DIR,
 } from "../app/lib/readiness.ts"
 import { type Image, type Issue, lintBody, lintPost } from "./blog-lint.ts"
+import { blogLinksOf, scheduleIssues } from "./blog-schedule.ts"
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const REPO = resolve(ROOT, "../..")
@@ -190,6 +192,18 @@ async function check() {
     console.log(`error  ${(error as Error).message}`)
     count.error++
   }
+
+  // across every post, even when checking one: moving a post's date can break another post
+  const scheduled = mdxFiles(blogDir).map(([file, source]) => ({
+    ...parsePost(file, source),
+    file,
+    links: blogLinksOf(source),
+  }))
+  for (const issue of scheduleIssues(
+    scheduled,
+    readSeries(join(ROOT, SERIES_DIR))
+  ))
+    report(issue.file, [issue])
 
   for (const slug of folders) {
     const dir = join(blogDir, slug)
