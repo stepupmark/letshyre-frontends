@@ -1,4 +1,3 @@
-import { updateUser } from "@workspace/auth"
 import { useMutation } from "@tanstack/react-query"
 
 import type { Values } from "../schemas/onboarding-form.schema"
@@ -15,9 +14,6 @@ export const useSubmitKyc = ({
 }) =>
   useMutation({
     mutationFn: (values: Values) => submitKyc(values, onProgress),
-    onSuccess: () => {
-      updateUser({ is_profile_completed: true })
-      onSubmitted()
-    },
+    onSuccess: onSubmitted,
     onError: onFailed,
   })

@@ -6,6 +6,24 @@ export const PIN_CODE = /^[1-9][0-9]{5}$/
 export const KYC_DOCUMENT_TYPES = ["gst", "incorporation", "udyam"] as const
 export type KycDocumentType = (typeof KYC_DOCUMENT_TYPES)[number]
 
+/** The field that carries each proof, also sent as its business_proof_type. */
+export const BUSINESS_PROOF = {
+  gst: "gst_certificate",
+  incorporation: "registration_certificate",
+  udyam: "udyam_number",
+} as const satisfies Record<KycDocumentType, string>
+
+/** The proof an employer chose; records from before business_proof_type keep kyc_document_type. */
+export const kycDocumentTypeOf = (kyc: {
+  business_proof_type?: string | null
+  kyc_document_type?: string | null
+}) =>
+  KYC_DOCUMENT_TYPES.find(
+    (id) =>
+      BUSINESS_PROOF[id] === kyc.business_proof_type ||
+      id === kyc.kyc_document_type
+  )
+
 // UDYAM, state code, district code, serial
 export const UDYAM = /^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7}$/
 

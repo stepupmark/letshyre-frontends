@@ -10,16 +10,8 @@ const API = new URL(
 ).origin
 
 export const USERS = {
-  employer: {
-    role: "Employer",
-    is_profile_completed: true,
-    email: "employer@test.in",
-  },
-  employerNew: {
-    role: "Employer",
-    is_profile_completed: false,
-    email: "new@test.in",
-  },
+  employer: { role: "Employer", email: "employer@test.in" },
+  employerNew: { role: "Employer", email: "new@test.in" },
   candidate: { role: "Candidate", email: "candidate@test.in" },
 } as const
 

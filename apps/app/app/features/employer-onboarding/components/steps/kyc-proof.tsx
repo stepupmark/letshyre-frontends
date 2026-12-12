@@ -5,15 +5,11 @@ import { Controller, useWatch, type UseFormReturn } from "react-hook-form"
 import { FileDropzone } from "@/components/file-dropzone"
 import { TextField } from "@/components/text-field"
 import { useFieldValid } from "@/hooks/use-field-valid"
-import { formatUdyam } from "@/lib/company-ids"
+import { BUSINESS_PROOF, formatUdyam } from "@/lib/company-ids"
 import { checkOnBlur } from "@/lib/forms"
 
 import { draftFiles } from "../../hooks/use-onboarding-draft"
-import {
-  PROOF,
-  PROOF_RULES,
-  type Values,
-} from "../../schemas/onboarding-form.schema"
+import { PROOF_RULES, type Values } from "../../schemas/onboarding-form.schema"
 
 export function KycProof({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
@@ -41,7 +37,7 @@ export function KycProof({ form }: { form: UseFormReturn<Values> }) {
     )
   }
 
-  const name = PROOF[choice]
+  const name = BUSINESS_PROOF[choice]
   return (
     <Controller
       // each document keeps its own picker, so switching never shows the other's file

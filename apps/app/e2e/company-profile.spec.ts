@@ -81,7 +81,11 @@ test("an empty field links straight to its input in the edit form", async ({
       reply(route, {
         data: {
           user: "f6b4e989-32a1-47d3-ada8-5898587bc17b",
-          kyc: { company_name: "Acme Labs", kyc_status: "pending" },
+          kyc: {
+            company_name: "Acme Labs",
+            kyc_status: "pending",
+            business_proof_type: "registration_certificate",
+          },
         },
       }),
   })
@@ -107,7 +111,7 @@ test("an employer who gave a Udyam number sees it as their proof of business", a
           kyc: {
             company_name: "Acme Labs",
             kyc_status: "pending",
-            kyc_document_type: "udyam",
+            business_proof_type: "udyam_number",
             udyam_number: "UDYAM-KA-03-0004521",
           },
         },
@@ -162,12 +166,20 @@ test("when the profile fails to load, it says so and can retry", async ({
     "GET /user/v1/employer_profile/": (route) =>
       failing
         ? reply(route, {}, 500)
-        : reply(route, { data: { kyc: { company_name: "Acme Labs" } } }),
+        : reply(route, {
+            data: {
+              kyc: {
+                company_name: "Acme Labs",
+                business_proof_type: "gst_certificate",
+              },
+            },
+          }),
   })
   await signInAs("employer")
   await page.goto("/employer/company")
 
-  await expect(page.getByText("Company profile didn't load")).toBeVisible()
+  // the dashboard waits for this profile, so its own error screen shows first
+  await expect(page.getByRole("alert")).toBeVisible()
   failing = false
   await page.getByRole("button", { name: "Try again" }).click()
   await expect(page.getByRole("heading", { name: "Acme Labs" })).toBeVisible()

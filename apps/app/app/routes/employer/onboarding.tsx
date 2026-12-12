@@ -1,13 +1,49 @@
 import { useSession } from "@workspace/auth/react"
 import { useTranslation } from "@workspace/i18n/react"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
+import { href, Navigate } from "react-router"
 
+import { LoadError } from "@/components/query-state"
+import { companyQuery, hasBusinessProof } from "@/features/company-profile"
 import { OnboardingForm, Submitted } from "@/features/employer-onboarding"
 
 export default function EmployerOnboarding() {
+  const company = useQuery(companyQuery())
+  const [submitted, setSubmitted] = useState(false)
+
+  if (company.isPending) return <div aria-busy="true" className="min-h-96" />
+  if (company.isError && !company.data)
+    return (
+      <LoadError
+        onRetry={() => void company.refetch()}
+        retrying={company.isRefetching}
+      />
+    )
+  // after a submit the refreshed profile has a proof, and the thank-you screen has to stay
+  if (!submitted && hasBusinessProof(company.data))
+    return <Navigate to={href("/employer/dashboard")} replace />
+
+  return (
+    <Onboarding
+      submitted={submitted}
+      onSubmitted={() => {
+        setSubmitted(true)
+      }}
+    />
+  )
+}
+
+function Onboarding({
+  submitted,
+  onSubmitted,
+}: {
+  submitted: boolean
+  onSubmitted: () => void
+}) {
   const { t } = useTranslation(["onboarding", "common"])
   const session = useSession()
-  const [submitted, setSubmitted] = useState(false)
+  const queryClient = useQueryClient()
   const heading = useRef<HTMLHeadingElement>(null)
   const email =
     session.status === "signed-in" && typeof session.user.email === "string"
@@ -43,7 +79,11 @@ export default function EmployerOnboarding() {
           <OnboardingForm
             email={email}
             onSubmitted={() => {
-              setSubmitted(true)
+              onSubmitted()
+              // the dashboard gate reads this profile; a stale copy would send them back here
+              void queryClient.invalidateQueries({
+                queryKey: companyQuery().queryKey,
+              })
             }}
           />
         </div>

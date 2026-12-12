@@ -10,10 +10,10 @@ import {
 import { useId } from "react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 
-import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
+import { BUSINESS_PROOF, KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 import { checkOnLeave } from "@/lib/forms"
 
-import { PROOF, type Values } from "../../schemas/onboarding-form.schema"
+import type { Values } from "../../schemas/onboarding-form.schema"
 
 export function KycDocumentField({ form }: { form: UseFormReturn<Values> }) {
   const { t } = useTranslation("onboarding")
@@ -37,7 +37,10 @@ export function KycDocumentField({ form }: { form: UseFormReturn<Values> }) {
               if (!next) return
               field.onChange(next)
               // the last choice's errors don't apply to this one
-              form.clearErrors(["kyc_document_type", ...Object.values(PROOF)])
+              form.clearErrors([
+                "kyc_document_type",
+                ...Object.values(BUSINESS_PROOF),
+              ])
             }}
           >
             <SelectTrigger

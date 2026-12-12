@@ -283,13 +283,8 @@ describe("guards", () => {
     ).toBe("/candidate/jobs")
   })
 
-  it("holds employers on onboarding until their profile is complete", () => {
-    signIn({ role: "Employer", is_profile_completed: false })
-    expect(authRedirect(at("/employer/jobs"))).toBe("/employer/onboarding")
-    expect(authRedirect(at("/employer/onboarding"))).toBeNull()
-
-    signIn({ role: "Employer", is_profile_completed: true })
-    expect(authRedirect(at("/employer/onboarding"))).toBe("/employer/dashboard")
+  it("sends signed-in employers home from guest pages", () => {
+    signIn({ role: "Employer" })
     expect(guestRedirect()).toBe("/employer/dashboard")
   })
 
@@ -337,11 +332,11 @@ describe("session store", () => {
   })
 
   it("merges profile changes without storing tokens", () => {
-    signIn({ role: "Employer", is_profile_completed: false })
-    updateUser({ is_profile_completed: true, refresh_token: "r" })
+    signIn({ role: "Employer", email: "old@test.in" })
+    updateUser({ email: "new@test.in", refresh_token: "r" })
     expect(JSON.parse(localStorage.getItem("user") ?? "")).toEqual({
       role: "Employer",
-      is_profile_completed: true,
+      email: "new@test.in",
     })
   })
 

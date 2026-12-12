@@ -2,6 +2,10 @@ import type { Company } from "../schemas/company-profile.schema"
 
 export type Verification = "verified" | "pending" | "rejected"
 
+// any value counts, so a proof type added on the API never locks an employer out
+export const hasBusinessProof = (company: Company) =>
+  Boolean(company.kyc?.business_proof_type?.trim())
+
 export const verificationOf = (status: string | null | undefined) => {
   const value = status?.trim().toLowerCase()
   if (!value) return null

@@ -23,8 +23,6 @@ function signInFor(roles: Role[]) {
   return only && roles.length === 1 ? ROLE_SIGN_IN[only] : SIGN_IN
 }
 
-export const ONBOARDING = "/employer/onboarding"
-
 type SignedIn = Extract<Session, { status: "signed-in" }>
 
 const SELF = "https://self.invalid"
@@ -37,12 +35,8 @@ export function safeNext(target: unknown): string | null {
   return url.origin === SELF ? url.pathname + url.search + url.hash : null
 }
 
-export function homeFor(session: SignedIn) {
-  return session.role === ROLES.employer &&
-    session.user.is_profile_completed === false
-    ? ONBOARDING
-    : ROLE_HOME[session.role]
-}
+// the employer layout sends anyone without a proof of business on to onboarding
+export const homeFor = (session: SignedIn) => ROLE_HOME[session.role]
 
 /** Where a protected page has to send this visitor instead, or null to let them in. */
 export function authRedirect(
@@ -57,13 +51,6 @@ export function authRedirect(
   }
 
   if (roles.length > 0 && !roles.includes(session.role)) return homeFor(session)
-
-  if (session.role === ROLES.employer) {
-    const onOnboarding = url.pathname.startsWith(ONBOARDING)
-    const completed = session.user.is_profile_completed
-    if (completed === false && !onOnboarding) return ONBOARDING
-    if (completed === true && onOnboarding) return ROLE_HOME[session.role]
-  }
 
   return null
 }

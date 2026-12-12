@@ -3,9 +3,15 @@ import { cn } from "@workspace/ui/lib/utils"
 import { Check, MapPin } from "lucide-react"
 import { useWatch, type UseFormReturn } from "react-hook-form"
 
-import { formatUdyam, KYC_DOCUMENT_TYPES, mask, UDYAM } from "@/lib/company-ids"
+import {
+  BUSINESS_PROOF,
+  formatUdyam,
+  KYC_DOCUMENT_TYPES,
+  mask,
+  UDYAM,
+} from "@/lib/company-ids"
 
-import { PROOF, type Values } from "../../schemas/onboarding-form.schema"
+import type { Values } from "../../schemas/onboarding-form.schema"
 
 /** A certificate that collects a check once a document is chosen and once its proof is in. */
 export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
@@ -41,7 +47,7 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
       ok: Boolean(choice),
     },
     {
-      key: choice ? PROOF[choice] : "proof",
+      key: choice ? BUSINESS_PROOF[choice] : "proof",
       label: choice ? t(`kyc.options.${choice}`) : t("kyc.proof"),
       value: proof,
       ok: Boolean(proof),

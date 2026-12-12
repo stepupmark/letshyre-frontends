@@ -9,16 +9,16 @@ import { useWatch, type UseFormReturn } from "react-hook-form"
 
 import { FileImage } from "@/components/file-image"
 import { SubmitProgress } from "@/components/submit-progress"
-import { formatUdyam, KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
+import {
+  BUSINESS_PROOF,
+  formatUdyam,
+  KYC_DOCUMENT_TYPES,
+} from "@/lib/company-ids"
 import { formatBytes } from "@/lib/file-rules"
 import { industriesQuery } from "@/lib/industries"
 import { joinAddress } from "@/lib/address"
 
-import {
-  PROOF,
-  type StepId,
-  type Values,
-} from "../../schemas/onboarding-form.schema"
+import { type StepId, type Values } from "../../schemas/onboarding-form.schema"
 
 interface Row {
   label: string
@@ -124,7 +124,7 @@ export function OverviewStep({
                     }
                   : {
                       label: t("kyc.proof"),
-                      value: fileValue(values[PROOF[choice]]),
+                      value: fileValue(values[BUSINESS_PROOF[choice]]),
                     },
               ]
             : []),

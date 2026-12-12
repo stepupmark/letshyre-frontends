@@ -20,6 +20,7 @@
       "company_registration_number": "U72900KA2020PTC123456",
       "gst_number": "29ABCDE1234F1Z5",
       "pan_number": "ABCDE1234F",
+      "business_proof_type": "registration_certificate",
       "kyc_status": "Approved",
       "company_logo": null,
       "registration_certificate": "https://api.letshyre.ai/kyc/reg.pdf",

@@ -103,6 +103,8 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
     },
     "POST /user/v1/login_cookie/": (route) =>
       reply(route, signedIn(USERS.employerNew)),
+    "GET /user/v1/employer_profile/": (route) =>
+      reply(route, { data: { kyc: null } }),
   })
 
   await page.goto("/get-started")

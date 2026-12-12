@@ -7,7 +7,6 @@ import {
   isLinkedInAdmin,
   KYC_DOCUMENT_TYPES,
   UDYAM,
-  type KycDocumentType,
 } from "@/lib/company-ids"
 import type { FileRules } from "@/lib/file-rules"
 import { checkFile } from "@/lib/file-rules"
@@ -24,13 +23,6 @@ export const PROOF_RULES: FileRules = {
   accept: [".pdf", ".doc", ".docx"],
   maxBytes: MAX,
 }
-
-/** The one field that proves each option. */
-export const PROOF = {
-  gst: "gst_certificate",
-  incorporation: "registration_certificate",
-  udyam: "udyam_number",
-} as const satisfies Record<KycDocumentType, string>
 
 export const TEXT_FIELDS = [
   "company_name",

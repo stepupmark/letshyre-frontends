@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { axe, expect, reply, test } from "./fixtures"
+import { axe, expect, fixture, reply, test } from "./fixtures"
 
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
@@ -37,6 +37,14 @@ test("a new employer completes company details and KYC, reviews them, then reach
 }) => {
   let sent = ""
   await api({
+    // no proof of business until the form is sent
+    "GET /user/v1/employer_profile/": (route) =>
+      reply(
+        route,
+        sent
+          ? fixture("user.v1.employer_profile.json")
+          : { data: { kyc: null } }
+      ),
     "PATCH /user/v1/employer_kyc/": async (route) => {
       sent = route.request().postData() ?? ""
       await reply(route, { success: true })
@@ -177,18 +185,29 @@ test("a new employer completes company details and KYC, reviews them, then reach
   for (const part of [
     'name="company_name"',
     "Acme Labs",
-    'name="kyc_document_type"',
+    'name="business_proof_type"',
     "1 Hitech City, Hyderabad, Telangana 500081",
     'filename="logo.png"',
     'filename="gst.pdf"',
   ])
     expect(sent).toContain(part)
   // only the chosen document's proof is sent
-  expect(sent).toMatch(/name="kyc_document_type"\r\n\r\ngst\r\n/)
+  expect(sent).toMatch(/name="business_proof_type"\r\n\r\ngst_certificate\r\n/)
+  expect(sent).not.toContain('name="kyc_document_type"')
   expect(sent).not.toContain('name="udyam_number"')
   expect(sent).not.toContain('name="registration_certificate"')
 
   await page.getByRole("link", { name: "Go to the dashboard" }).click()
+  await expect(page).toHaveURL("/employer/dashboard")
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible()
+})
+
+test("an employer who has named a proof of business can't reopen onboarding", async ({
+  page,
+  signInAs,
+}) => {
+  await signInAs("employer")
+  await page.goto("/employer/onboarding")
   await expect(page).toHaveURL("/employer/dashboard")
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible()
 })

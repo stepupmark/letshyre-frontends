@@ -4,11 +4,31 @@ import {
   formatUdyam,
   isLinkedIn,
   isLinkedInAdmin,
+  kycDocumentTypeOf,
   PIN_CODE,
   UDYAM,
 } from "./company-ids"
 
 describe("company ids", () => {
+  it("reads the chosen proof from business_proof_type, or from kyc_document_type on older records", () => {
+    expect(kycDocumentTypeOf({ business_proof_type: "gst_certificate" })).toBe(
+      "gst"
+    )
+    expect(
+      kycDocumentTypeOf({ business_proof_type: "registration_certificate" })
+    ).toBe("incorporation")
+    expect(kycDocumentTypeOf({ business_proof_type: "udyam_number" })).toBe(
+      "udyam"
+    )
+    expect(kycDocumentTypeOf({ kyc_document_type: "udyam" })).toBe("udyam")
+    expect(
+      kycDocumentTypeOf({ business_proof_type: null, kyc_document_type: null })
+    ).toBeUndefined()
+    expect(
+      kycDocumentTypeOf({ business_proof_type: "pan_card" })
+    ).toBeUndefined()
+  })
+
   it("accepts well-formed PIN codes only", () => {
     expect(PIN_CODE.test("500081")).toBe(true)
     expect(PIN_CODE.test("050081")).toBe(false)

@@ -3,7 +3,6 @@ export {
   authRedirect,
   guestRedirect,
   homeFor,
-  ONBOARDING,
   PUBLIC_HOME,
   ROLE_HOME,
   ROLE_SIGN_IN,

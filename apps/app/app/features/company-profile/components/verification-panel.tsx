@@ -1,7 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { BadgeCheck, CircleAlert, Clock } from "lucide-react"
 
-import { KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
+import { kycDocumentTypeOf } from "@/lib/company-ids"
 
 import { verificationOf, type Verification } from "../lib/company"
 import type { Company } from "../schemas/company-profile.schema"
@@ -15,7 +15,7 @@ export function VerificationPanel({ company }: { company: Company }) {
   const kyc = company.kyc ?? {}
   const state: Verification = verificationOf(kyc.kyc_status) ?? "pending"
   const Icon = ICON[state]
-  const type = KYC_DOCUMENT_TYPES.find((id) => id === kyc.kyc_document_type)
+  const type = kycDocumentTypeOf(kyc)
   const ids = (
     [
       [t("legal.udyam"), kyc.udyam_number],

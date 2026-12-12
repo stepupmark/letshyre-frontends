@@ -17,7 +17,6 @@ export type Role = (typeof ROLES)[keyof typeof ROLES]
 
 export interface User {
   role: Role
-  is_profile_completed?: boolean
   [key: string]: unknown
 }
 

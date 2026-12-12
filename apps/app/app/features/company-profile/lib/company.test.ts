@@ -1,7 +1,29 @@
 import { describe, expect, it } from "vitest"
 
 import { companySchema } from "../schemas/company-profile.schema"
-import { accountOf, masked, missingOf, verificationOf } from "./company"
+import {
+  accountOf,
+  hasBusinessProof,
+  masked,
+  missingOf,
+  verificationOf,
+} from "./company"
+
+describe("hasBusinessProof", () => {
+  const proof = (kyc: unknown) => hasBusinessProof(companySchema.parse({ kyc }))
+
+  it("holds back an employer who hasn't named a proof of business", () => {
+    expect(proof(null)).toBe(false)
+    expect(proof({ company_name: "Acme Labs" })).toBe(false)
+    expect(proof({ business_proof_type: null })).toBe(false)
+    expect(proof({ business_proof_type: " " })).toBe(false)
+  })
+
+  it("lets in any proof type the API sends", () => {
+    expect(proof({ business_proof_type: "udyam_number" })).toBe(true)
+    expect(proof({ business_proof_type: "pan_card" })).toBe(true)
+  })
+})
 
 describe("verificationOf", () => {
   it("reads the review states the API sends", () => {
