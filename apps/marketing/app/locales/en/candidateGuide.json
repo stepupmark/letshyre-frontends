@@ -45,15 +45,15 @@
       },
       "photo": {
         "title": "A clear photo of your face",
-        "desc": "Take one with your camera, or upload a recent, well-lit JPG, PNG or WebP up to 10 MB."
+        "desc": "Take one with your camera, or upload a recent, well-lit JPG, PNG or WebP up to 5 MB."
       },
       "letters": {
-        "title": "Your work letters",
-        "desc": "Resignation letter, experience letter and a relieving or offer letter as notice period proof. Up to 5 MB each."
+        "title": "Your work letters, if you have them",
+        "desc": "Resignation, experience, and relieving or offer letters. All are optional. PDF or Word, up to 5 MB each."
       },
       "resume": {
         "title": "Your latest resume",
-        "desc": "A PDF exported from Word or Google Docs reads best. Scans and password-protected files often fail."
+        "desc": "A PDF or Word file, up to 5 MB. Scans and password-protected files often fail."
       },
       "computer": {
         "title": "A Windows computer",
@@ -76,7 +76,7 @@
     },
     "documents": {
       "title": "Add your documents and resume",
-      "lead": "The second half of setup proves your work history and tells our AI which role you're after. Only employers who unlock you can open your documents.",
+      "lead": "The second half of setup backs up your work history and tells our AI which role you're after. Only employers who unlock you can open your documents.",
       "note": "Scanned images and password-protected resumes often can't be read. If the upload fails, try a PDF exported from Word or Google Docs."
     },
     "app": {
@@ -128,27 +128,27 @@
     },
     "photo": {
       "title": "Add a clear photo of your face",
-      "body": "Take one with your camera or upload a JPG, PNG or WebP up to 10 MB. Employers see it next to your scorecard, and on interview day the app compares a live photo of you with it."
+      "body": "Take one with your camera or upload a JPG, PNG or WebP up to 5 MB. Employers see it next to your scorecard, and on interview day the app compares a live photo of you with it."
     },
     "work": {
       "title": "Your work and pay",
-      "body": "Your current or last company and your last working day. Then your current and expected pay in lakhs per year (LPA); expected pay can't be lower than current."
+      "body": "Your current, expected and desired pay in lakhs per year (LPA). Expected pay can't be lower than current, and desired pay must be higher than expected. Your current or last company and last working day are optional."
     },
     "places": {
       "title": "Where you want to work",
       "body": "The industry you want to work in and the cities you'd like to work from. Type a city and press Enter to add it; add as many as you like."
     },
     "letters": {
-      "title": "Upload your resignation and experience letters",
-      "body": "Your resignation letter, or your accepted resignation email saved as a PDF, and an experience letter from your current or last employer. Each file can be up to 5 MB."
+      "title": "Add your resignation and experience letters",
+      "body": "Both are optional. Upload each as a PDF or Word file, up to 5 MB. We check every letter as you add it; if one looks like a different document, replace or remove it to continue."
     },
     "proof": {
       "title": "Add your notice period proof",
-      "body": "Choose which letter you have, a relieving letter or an offer letter, and upload it. Already holding an offer elsewhere? Add it too; that one is optional."
+      "body": "This is optional too. If you have a relieving letter or an offer letter, choose which one and upload it. Once you've chosen a type, you need to add that letter or switch back to None."
     },
     "resume": {
       "title": "Upload your resume",
-      "body": "Our AI reads it, fills in your skills, experience and education, and suggests the roles that fit you. It usually takes under a minute. Fix anything it got wrong."
+      "body": "Our AI reads it, fills in your skills, experience and education, and suggests the roles that fit you. It usually takes under a minute. If something's wrong, upload a corrected file."
     },
     "pick": {
       "title": "Pick the role you want",
@@ -156,7 +156,7 @@
     },
     "review": {
       "title": "Check and finish",
-      "body": "One last look, then save. You can change anything later from your profile."
+      "body": "One last look at everything you've entered. Edit any step that needs it, then save your profile."
     },
     "computer": {
       "title": "Use a Windows computer",
@@ -343,7 +343,7 @@
       },
       "edit": {
         "q": "Can I change my profile later?",
-        "a": "Yes. Everything you entered during onboarding can be changed later from your profile."
+        "a": "Not from your profile page yet. You can go back and edit any step before you save, so check everything on the last one."
       },
       "unlock": {
         "q": "Will I know when an employer unlocks me?",

@@ -57,7 +57,7 @@ export function AccountScene() {
   )
 }
 
-const STEPS = ["details", "legal", "documents"] as const
+const STEPS = ["details", "kyc", "overview"] as const
 
 export function CompanyScene() {
   const { t } = useTranslation("employerGuide")

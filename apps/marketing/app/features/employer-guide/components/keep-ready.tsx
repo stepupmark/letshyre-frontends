@@ -2,9 +2,9 @@ import { Trans, useTranslation } from "@workspace/i18n/react"
 import {
   FileCheck2Icon,
   FileTextIcon,
-  HashIcon,
   ImageIcon,
   MailIcon,
+  MapPinIcon,
   SmartphoneIcon,
 } from "lucide-react"
 
@@ -16,8 +16,8 @@ import { READY_ANCHOR, READY_ITEMS } from "../lib/chapters"
 const ICONS = {
   email: MailIcon,
   mobile: SmartphoneIcon,
-  numbers: HashIcon,
-  documents: FileCheck2Icon,
+  address: MapPinIcon,
+  proof: FileCheck2Icon,
   logo: ImageIcon,
   jd: FileTextIcon,
 } as const

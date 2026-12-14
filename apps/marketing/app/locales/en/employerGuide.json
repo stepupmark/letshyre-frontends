@@ -38,17 +38,17 @@
         "title": "An Indian mobile number",
         "desc": "Ten digits. We text a code to confirm it and use it only for important account messages."
       },
-      "numbers": {
-        "title": "CIN, PAN and GSTIN",
-        "desc": "Your company registration number, the 10-character PAN and the 15-character GSTIN, plus your registered address."
+      "address": {
+        "title": "Your registered address",
+        "desc": "The street address, city, state and PIN code your company is registered at."
       },
-      "documents": {
-        "title": "Three documents",
-        "desc": "Your registration certificate, GST certificate and an address proof such as a utility bill or lease agreement."
+      "proof": {
+        "title": "One proof of business",
+        "desc": "Your GST certificate or certificate of incorporation as a PDF or Word file, up to 5 MB, or your Udyam registration number."
       },
       "logo": {
         "title": "A square logo",
-        "desc": "Candidates see it beside your jobs. Logos, scans and photos can be up to 5 MB each."
+        "desc": "Candidates see it beside your jobs. A JPG, PNG or WebP, up to 5 MB."
       },
       "jd": {
         "title": "A JD for your first job",
@@ -66,8 +66,8 @@
     },
     "company": {
       "title": "Set up and verify your company",
-      "lead": "Before candidates see your jobs, we check that your company is real. Setup is three short steps and takes about five minutes with your documents to hand. Progress is saved on your device as you go, so you can stop and come back.",
-      "note": "Candidates never see your registration numbers or documents. They see your name, logo, industry, website and description."
+      "lead": "Tell us about your company and give us one proof that it's a real business. Setup is three short steps and takes about five minutes. Progress is saved on your device as you go, so you can stop and come back.",
+      "note": "Candidates never see your proof of business. They see your name, logo, industry, website and description."
     },
     "post": {
       "title": "Post a job from your JD",
@@ -92,7 +92,7 @@
         "Name, email and phone",
         "Location and address",
         "Years of experience",
-        "Current and expected pay",
+        "Current, expected and desired pay",
         "Notice period",
         "Education",
         "Skills",
@@ -124,28 +124,24 @@
       "body": "Choose a password and accept the terms. From then on you sign in with your work email and this password, on any device."
     },
     "dashboard": {
-      "title": "Land on your dashboard",
-      "body": "You're signed in straight away, and the dashboard asks for your company's details first. That's the next chapter."
+      "title": "Go straight to company setup",
+      "body": "You're signed in straight away, and company setup opens. Your dashboard opens once you've submitted it. That's the next chapter."
     },
     "details": {
       "title": "Company details",
-      "body": "Your company's name, website, industry, LinkedIn page and an official email for account and billing messages. Add a sentence or two about what you do, up to 500 characters. Candidates read it beside your jobs, so write it for them."
+      "body": "Your company's name, industry and logo, then its website, public LinkedIn page and an official email. Describe what you do in 150 to 500 characters. Candidates read it beside your jobs, so write it for them. A square logo looks best."
     },
-    "legal": {
-      "title": "Registration and tax",
-      "body": "Your registration number (the CIN, like U72900TG2024PTC123456), PAN (like ABCDE1234F), GSTIN (like 36ABCDE1234F1Z5) and registered address. Our team checks these once and keeps them private."
-    },
-    "documents": {
-      "title": "Documents",
-      "body": "Upload your registration certificate, GST certificate and an address proof, plus your company logo. Clear scans or photos are fine, up to 5 MB each. A square logo looks best, because we show it in a square."
+    "kyc": {
+      "title": "KYC",
+      "body": "Choose one proof of business: your GST certificate, your certificate of incorporation or your Udyam registration number. Upload the certificate as a PDF or Word file, up to 5 MB, or type the Udyam number. Then add your registered address."
     },
     "submit": {
       "title": "Check and submit",
-      "body": "Everything comes together on one page, with a preview of how candidates will see your company. Edit any section, then submit."
+      "body": "The overview puts everything on one page. Edit either section if something's wrong, then submit for verification."
     },
     "verification": {
-      "title": "We review your documents",
-      "body": "Our team checks your details against the documents. If anything is missing or unclear, we email your official address with what to fix."
+      "title": "We review your details",
+      "body": "Our team checks your proof of business. If anything is missing or unclear, we email your official address with what to fix. You can post jobs and see candidates while you wait."
     },
     "upload": {
       "title": "Upload the JD and name the role",
@@ -351,8 +347,8 @@
     "code": "Check your email",
     "verify": "Verify",
     "details": "Details",
-    "legal": "Legal",
-    "documents": "Documents",
+    "kyc": "KYC",
+    "overview": "Overview",
     "review": "Under review",
     "fromJd": "From your JD",
     "matched": "AI matched",
@@ -370,8 +366,8 @@
     "title": "Questions employers ask",
     "items": {
       "documents": {
-        "q": "What happens after I submit my company documents?",
-        "a": "Our team checks your details against the documents. If anything is missing or unclear, we email your official address with what to fix."
+        "q": "What happens after I submit my company details?",
+        "a": "Our team checks your proof of business. If anything is missing or unclear, we email your official address with what to fix. You can post jobs and see candidates in the meantime."
       },
       "jd": {
         "q": "Why does every job need a JD file?",

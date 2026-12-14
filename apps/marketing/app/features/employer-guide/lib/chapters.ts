@@ -23,7 +23,7 @@ export const CHAPTER_ANCHORS: Record<ChapterId, string> = {
 
 export const CHAPTER_STEPS = {
   account: ["email", "mobile", "password", "dashboard"],
-  company: ["details", "legal", "documents", "submit", "verification"],
+  company: ["details", "kyc", "submit", "verification"],
   post: ["upload", "read", "check", "publish", "manage"],
   pool: ["pickJob", "mode", "list", "peek"],
   unlock: ["choose", "confirm", "unlocked", "findAgain"],
@@ -49,8 +49,8 @@ export const FAQ_ANCHOR = "questions"
 export const READY_ITEMS = [
   "email",
   "mobile",
-  "numbers",
-  "documents",
+  "address",
+  "proof",
   "logo",
   "jd",
 ] as const
