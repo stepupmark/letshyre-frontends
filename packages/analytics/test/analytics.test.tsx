@@ -4,13 +4,17 @@ import { afterEach, describe, expect, it } from "vitest"
 
 import {
   clearConsent,
+  configureConsent,
   parseConsent,
   readConsent,
   setConsent,
   useConsent,
 } from "../src/index.ts"
 
-afterEach(clearConsent)
+afterEach(() => {
+  clearConsent()
+  configureConsent({})
+})
 
 describe("consent cookie", () => {
   it("round-trips the decision", () => {
@@ -22,6 +26,14 @@ describe("consent cookie", () => {
 
   it("can be withdrawn so the banner asks again", () => {
     setConsent(true)
+    clearConsent()
+    expect(readConsent()).toBeNull()
+  })
+
+  it("can be withdrawn when the cookie is shared across subdomains", () => {
+    configureConsent({ cookieDomain: ".letshyre.ai" })
+    setConsent(true)
+    expect(readConsent()).toMatchObject({ analytics: true })
     clearConsent()
     expect(readConsent()).toBeNull()
   })
