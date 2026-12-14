@@ -23,7 +23,6 @@
     "credits_other": "{{count}} kredit",
     "rate": "Setiap kredit seharga {{price}}, paket apa pun yang Anda pilih.",
     "unavailable": "Harga tidak tersedia",
-    "seats_other": "Bagikan hasil dengan {{count}} rekan tim",
     "topUps": "Isi ulang kapan saja",
     "noExpiry": "Kredit tidak pernah kedaluwarsa",
     "buy": "Beli {{name}}",
@@ -55,9 +54,7 @@
       "cta": "Hubungi tim penjualan",
       "features": [
         "Semua yang ada di Business",
-        "Kredit sesuai kebutuhan rekrutmen Anda",
-        "Tim berukuran berapa pun",
-        "Dukungan khusus"
+        "Kredit sesuai kebutuhan rekrutmen Anda"
       ]
     },
     "trust": {
@@ -70,7 +67,7 @@
   },
   "compare": {
     "title": "Bandingkan paket",
-    "body": "Setiap paket membuka informasi kandidat yang sama. Yang berbeda adalah jumlah kredit, siapa di tim yang bisa melihat hasil, dan dukungan yang Anda dapat.",
+    "body": "Setiap paket membuka informasi kandidat yang sama. Yang berbeda adalah jumlah kredit dan apakah Anda bisa mengisi ulang.",
     "caption": "Isi setiap paket",
     "feature": "Fitur",
     "picker": "Paket untuk dibandingkan",
@@ -79,10 +76,8 @@
       "profiles": "Profil dan CV kandidat",
       "scorecards": "Kartu penilaian wawancara AI",
       "recordings": "Rekaman wawancara",
-      "seats": "Rekan tim yang bisa melihat hasil",
       "topUps": "Beli kredit tambahan",
-      "validity": "Masa berlaku kredit",
-      "support": "Dukungan khusus"
+      "validity": "Masa berlaku kredit"
     },
     "values": {
       "included": "Termasuk",
@@ -117,10 +112,6 @@
       {
         "q": "Apakah ini langganan?",
         "a": "Tidak. Setiap pembelian adalah pembayaran sekali. Tidak ada yang diperpanjang dan Anda tidak pernah ditagih otomatis."
-      },
-      {
-        "q": "Siapa di tim saya yang bisa melihat hasil?",
-        "a": "Free memungkinkan Anda berbagi hasil dengan 1 rekan tim, Pro dengan 5, dan Business dengan 25. Jika butuh lebih banyak kursi, paket khusus mencakup tim berukuran berapa pun."
       },
       {
         "q": "Bagaimana cara membayar?",

@@ -25,9 +25,6 @@
     "credits_other": "{{count}} créditos",
     "rate": "Cada crédito custa {{price}}, seja qual for o plano.",
     "unavailable": "Preço indisponível",
-    "seats_one": "Compartilhe resultados com {{count}} colega",
-    "seats_many": "Compartilhe resultados com {{count}} de colegas",
-    "seats_other": "Compartilhe resultados com {{count}} colegas",
     "topUps": "Recarregue quando quiser",
     "noExpiry": "Os créditos nunca expiram",
     "buy": "Comprar {{name}}",
@@ -59,9 +56,7 @@
       "cta": "Falar com vendas",
       "features": [
         "Tudo do Business",
-        "Créditos na medida das suas contratações",
-        "Qualquer tamanho de equipe",
-        "Suporte dedicado"
+        "Créditos na medida das suas contratações"
       ]
     },
     "trust": {
@@ -74,7 +69,7 @@
   },
   "compare": {
     "title": "Comparar planos",
-    "body": "Todos os planos desbloqueiam as mesmas informações do candidato. O que muda é quantos créditos você recebe, quem da equipe vê os resultados e o suporte.",
+    "body": "Todos os planos desbloqueiam as mesmas informações do candidato. O que muda é quantos créditos você recebe e se pode recarregar.",
     "caption": "O que cada plano inclui",
     "feature": "Recurso",
     "picker": "Plano para comparar",
@@ -83,10 +78,8 @@
       "profiles": "Perfil e currículo do candidato",
       "scorecards": "Avaliação da entrevista com IA",
       "recordings": "Gravação da entrevista",
-      "seats": "Colegas que veem os resultados",
       "topUps": "Comprar créditos extras",
-      "validity": "Validade dos créditos",
-      "support": "Suporte dedicado"
+      "validity": "Validade dos créditos"
     },
     "values": {
       "included": "Incluído",
@@ -127,10 +120,6 @@
       {
         "q": "Isso é uma assinatura?",
         "a": "Não. Cada compra é um pagamento único. Nada é renovado e você nunca é cobrado automaticamente."
-      },
-      {
-        "q": "Quem da minha equipe pode ver os resultados?",
-        "a": "O Free permite compartilhar resultados com 1 colega, o Pro com 5 e o Business com 25. Se precisar de mais lugares, um plano personalizado atende qualquer tamanho de equipe."
       },
       {
         "q": "Como pago?",

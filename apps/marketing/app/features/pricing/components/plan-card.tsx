@@ -52,7 +52,9 @@ export function PlanCard({
   const features = custom
     ? t("plans.custom.features", { returnObjects: true })
     : [
-        plan.seats !== null && t("plans.seats", { count: plan.seats }),
+        t("compare.rows.profiles"),
+        t("compare.rows.scorecards"),
+        t("compare.rows.recordings"),
         t("plans.noExpiry"),
         plan.topUps && t("plans.topUps"),
       ].filter((feature) => typeof feature === "string")

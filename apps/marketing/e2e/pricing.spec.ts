@@ -69,7 +69,7 @@ test("compares plans in a table with a caption and scoped headers", async ({
   const table = page.getByRole("table", { name: "What each plan includes" })
   await expect(table.locator("caption")).toHaveCount(1)
   await expect(table.locator("th[scope=col]")).toHaveCount(5)
-  await expect(table.locator("th[scope=row]")).toHaveCount(8)
+  await expect(table.locator("th[scope=row]")).toHaveCount(6)
 })
 
 test("on small screens the picker swaps the compared plan", async ({

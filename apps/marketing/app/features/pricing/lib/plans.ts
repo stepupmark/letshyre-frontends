@@ -7,9 +7,7 @@ export interface PricingPlan {
   id: string
   billing: Billing
   credits: number | null
-  seats: number | null
   topUps: boolean
-  support: boolean
   featured: boolean
   /** `null` until live prices load, and always for Custom. */
   price: number | null
@@ -26,11 +24,9 @@ export const isKnownPlan = (id: string): id is KnownPlan =>
   KNOWN_PLANS.some((known) => known === id)
 
 const plan = (
-  values: Pick<PricingPlan, "id" | "billing" | "credits" | "seats"> &
-    Partial<PricingPlan>
+  values: Pick<PricingPlan, "id" | "billing" | "credits"> & Partial<PricingPlan>
 ): PricingPlan => ({
   topUps: true,
-  support: false,
   featured: false,
   price: null,
   rate: null,
@@ -46,24 +42,20 @@ export const PLANS: PricingPlan[] = [
     id: "free",
     billing: "free",
     credits: 10,
-    seats: 1,
     topUps: false,
     price: 0,
   }),
-  plan({ id: "pro", billing: "credits", credits: 50, seats: 5 }),
+  plan({ id: "pro", billing: "credits", credits: 50 }),
   plan({
     id: "business",
     billing: "credits",
     credits: 100,
-    seats: 25,
     featured: true,
   }),
   plan({
     id: "custom",
     billing: "custom",
     credits: null,
-    seats: null,
-    support: true,
   }),
 ]
 
@@ -74,10 +66,8 @@ export const COMPARISON_ROWS = [
   "profiles",
   "scorecards",
   "recordings",
-  "seats",
   "topUps",
   "validity",
-  "support",
 ] as const
 
 export type ComparisonRow = (typeof COMPARISON_ROWS)[number]
@@ -92,12 +82,8 @@ export function comparisonValue(
   switch (row) {
     case "credits":
       return plan.credits
-    case "seats":
-      return plan.seats
     case "topUps":
       return plan.topUps
-    case "support":
-      return plan.support
     case "validity":
       return "noExpiry"
     case "profiles":
@@ -126,7 +112,6 @@ export function mergePlans(live: readonly Plan[]): PricingPlan[] {
         // sign-up credits aren't in the API, which only counts purchased ones
         credits:
           billing === "free" ? (local?.credits ?? item.credits) : item.credits,
-        seats: local?.seats ?? null,
         topUps: local?.topUps ?? true,
         featured: item.highlight,
         price: item.basePrice,

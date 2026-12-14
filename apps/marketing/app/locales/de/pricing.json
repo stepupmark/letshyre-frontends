@@ -24,8 +24,6 @@
     "credits_other": "{{count}} Credits",
     "rate": "Jeder Credit kostet {{price}}, egal welchen Tarif Sie wählen.",
     "unavailable": "Preis nicht verfügbar",
-    "seats_one": "Ergebnisse mit {{count}} Teammitglied teilen",
-    "seats_other": "Ergebnisse mit {{count}} Teammitgliedern teilen",
     "topUps": "Jederzeit aufladen",
     "noExpiry": "Credits verfallen nie",
     "buy": "{{name}} kaufen",
@@ -55,12 +53,7 @@
       "price": "Sprechen wir",
       "priceNote": "Preis nach Volumen",
       "cta": "Mit dem Vertrieb sprechen",
-      "features": [
-        "Alles aus Business",
-        "Credits passend zu Ihrem Bedarf",
-        "Jede Teamgröße",
-        "Persönlicher Support"
-      ]
+      "features": ["Alles aus Business", "Credits passend zu Ihrem Bedarf"]
     },
     "trust": {
       "label": "Warum der Kauf einfach ist",
@@ -72,7 +65,7 @@
   },
   "compare": {
     "title": "Tarife vergleichen",
-    "body": "Jeder Tarif schaltet dieselben Kandidateninformationen frei. Unterschiede gibt es bei der Zahl der Credits, wer im Team Ergebnisse sieht, und beim Support.",
+    "body": "Jeder Tarif schaltet dieselben Kandidateninformationen frei. Unterschiede gibt es nur bei der Zahl der Credits und der Möglichkeit, aufzuladen.",
     "caption": "Was jeder Tarif enthält",
     "feature": "Funktion",
     "picker": "Tarif zum Vergleich",
@@ -81,10 +74,8 @@
       "profiles": "Kandidatenprofil und Lebenslauf",
       "scorecards": "KI-Interview-Scorecard",
       "recordings": "Interviewaufzeichnung",
-      "seats": "Teammitglieder, die Ergebnisse sehen",
       "topUps": "Zusätzliche Credits kaufen",
-      "validity": "Ablauf der Credits",
-      "support": "Persönlicher Support"
+      "validity": "Ablauf der Credits"
     },
     "values": {
       "included": "Enthalten",
@@ -122,10 +113,6 @@
       {
         "q": "Ist das ein Abonnement?",
         "a": "Nein. Jeder Kauf ist eine Einmalzahlung. Nichts verlängert sich und es wird nie automatisch abgebucht."
-      },
-      {
-        "q": "Wer in meinem Team sieht die Ergebnisse?",
-        "a": "Mit Free teilen Sie Ergebnisse mit 1 Teammitglied, mit Pro mit 5 und mit Business mit 25. Brauchen Sie mehr Plätze, deckt ein individueller Tarif jede Teamgröße ab."
       },
       {
         "q": "Wie bezahle ich?",
