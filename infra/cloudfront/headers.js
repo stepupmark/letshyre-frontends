@@ -12,7 +12,7 @@ var COMMON = {
 
 // the one marketing host search engines may index; empty while marketing is on beta.
 // Set from marketing-hosts.json by `pnpm cloudfront:hosts`; edit that file, not this line.
-var INDEXED = ""
+var INDEXED = "www.letshyre.ai"
 
 var NOINDEX = { "x-robots-tag": "noindex, nofollow" }
 

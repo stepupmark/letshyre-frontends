@@ -3,7 +3,7 @@
 // follows the same order, so the e2e suite tests these rules against the build.
 
 // set from marketing-hosts.json by `pnpm cloudfront:hosts`; edit that file, not these lines
-var CANONICAL = "beta.letshyre.ai"
+var CANONICAL = "www.letshyre.ai"
 var ALSO_SERVE = []
 
 var LOCALES = "en|hi|fr|ja|ar|te|ta|es|nl|ru|kn|ml|ur|bn|de|pt|it|ko|id"
