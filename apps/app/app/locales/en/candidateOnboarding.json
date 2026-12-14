@@ -155,7 +155,11 @@
     "role": "Choose a role",
     "reason": "Tell us briefly why this role"
   },
-  "submitting": "Saving your profile… {{percent}}%",
+  "saving": {
+    "sending": "Sending your files",
+    "building": "Putting your profile together",
+    "stay": "Keep this page open until it's finished."
+  },
   "submitFailed": "Your profile wasn't saved. Your answers are still here; try again.",
   "preview": {
     "caption": "How employers see you",

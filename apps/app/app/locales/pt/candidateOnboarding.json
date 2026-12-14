@@ -153,7 +153,11 @@
     "role": "Escolha uma vaga",
     "reason": "Conte rapidamente por que esta vaga"
   },
-  "submitting": "Salvando seu perfil… {{percent}}%",
+  "saving": {
+    "sending": "Enviando seus arquivos",
+    "building": "Montando seu perfil",
+    "stay": "Mantenha esta página aberta até terminar."
+  },
   "submitFailed": "Seu perfil não foi salvo. Suas respostas continuam aqui; tente de novo.",
   "preview": {
     "caption": "Como as empresas veem você",

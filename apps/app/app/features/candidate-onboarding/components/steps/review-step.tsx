@@ -6,7 +6,6 @@ import type { ReactNode } from "react"
 import type { UseFormReturn } from "react-hook-form"
 
 import { StatusBadge } from "@/components/status-badge"
-import { SubmitProgress } from "@/components/submit-progress"
 import { parseIsoDate } from "@/lib/date"
 import { joinAddress } from "@/lib/address"
 
@@ -17,6 +16,7 @@ import {
   type StepId,
   type Values,
 } from "../../schemas/onboarding-form.schema"
+import { SavingProfile } from "./saving-profile"
 
 export function ReviewStep({
   form,
@@ -113,6 +113,9 @@ export function ReviewStep({
     },
   ]
 
+  if (pending)
+    return <SavingProfile values={values} resume={resume} progress={progress} />
+
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm text-muted-foreground">{t("review.lead")}</p>
@@ -142,12 +145,6 @@ export function ReviewStep({
         ))}
       </dl>
 
-      {pending && (
-        <SubmitProgress
-          progress={progress}
-          label={(percent) => t("submitting", { percent })}
-        />
-      )}
       {failed && (
         <Alert variant="destructive">
           <CircleAlert />

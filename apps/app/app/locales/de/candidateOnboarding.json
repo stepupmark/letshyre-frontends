@@ -151,7 +151,11 @@
     "role": "Wählen Sie eine Rolle",
     "reason": "Sagen Sie uns kurz, warum diese Rolle"
   },
-  "submitting": "Ihr Profil wird gespeichert… {{percent}} %",
+  "saving": {
+    "sending": "Ihre Dateien werden gesendet",
+    "building": "Ihr Profil wird zusammengestellt",
+    "stay": "Lassen Sie diese Seite geöffnet, bis alles fertig ist."
+  },
   "submitFailed": "Ihr Profil wurde nicht gespeichert. Ihre Antworten sind noch da; versuchen Sie es erneut.",
   "preview": {
     "caption": "So sehen dich Arbeitgeber",

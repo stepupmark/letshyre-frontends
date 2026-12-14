@@ -149,7 +149,11 @@
     "role": "Pilih posisi",
     "reason": "Jelaskan singkat mengapa posisi ini"
   },
-  "submitting": "Menyimpan profil Anda… {{percent}}%",
+  "saving": {
+    "sending": "Mengirim file Anda",
+    "building": "Menyusun profil Anda",
+    "stay": "Biarkan halaman ini terbuka sampai selesai."
+  },
   "submitFailed": "Profil Anda tidak tersimpan. Jawaban Anda masih ada; coba lagi.",
   "preview": {
     "caption": "Cara perusahaan melihat Anda",

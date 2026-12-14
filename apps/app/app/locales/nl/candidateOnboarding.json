@@ -151,7 +151,11 @@
     "role": "Kies een functie",
     "reason": "Vertel kort waarom deze functie"
   },
-  "submitting": "Uw profiel wordt opgeslagen… {{percent}}%",
+  "saving": {
+    "sending": "Uw bestanden worden verzonden",
+    "building": "Uw profiel wordt samengesteld",
+    "stay": "Houd deze pagina open tot het klaar is."
+  },
   "submitFailed": "Uw profiel is niet opgeslagen. Uw antwoorden staan er nog; probeer het opnieuw.",
   "preview": {
     "caption": "Zo zien werkgevers je",

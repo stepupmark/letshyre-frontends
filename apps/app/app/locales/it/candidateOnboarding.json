@@ -153,7 +153,11 @@
     "role": "Scegli un ruolo",
     "reason": "Spiega in breve perché questo ruolo"
   },
-  "submitting": "Salvataggio del profilo… {{percent}}%",
+  "saving": {
+    "sending": "Invio dei tuoi file",
+    "building": "Stiamo creando il tuo profilo",
+    "stay": "Tieni aperta questa pagina fino alla fine."
+  },
   "submitFailed": "Il profilo non è stato salvato. Le risposte sono ancora qui; riprova.",
   "preview": {
     "caption": "Come ti vedono le aziende",

@@ -153,7 +153,11 @@
     "role": "Choisissez un poste",
     "reason": "Expliquez brièvement pourquoi ce poste"
   },
-  "submitting": "Enregistrement de votre profil… {{percent}} %",
+  "saving": {
+    "sending": "Envoi de vos fichiers",
+    "building": "Création de votre profil",
+    "stay": "Gardez cette page ouverte jusqu'à la fin."
+  },
   "submitFailed": "Votre profil n'a pas été enregistré. Vos réponses sont conservées ; réessayez.",
   "preview": {
     "caption": "Ce que voient les recruteurs",

@@ -153,7 +153,11 @@
     "role": "Elija un puesto",
     "reason": "Explique brevemente por qué este puesto"
   },
-  "submitting": "Guardando su perfil… {{percent}} %",
+  "saving": {
+    "sending": "Enviando sus archivos",
+    "building": "Preparando su perfil",
+    "stay": "Mantenga esta página abierta hasta que termine."
+  },
   "submitFailed": "Su perfil no se ha guardado. Sus respuestas siguen aquí; inténtelo de nuevo.",
   "preview": {
     "caption": "Cómo te ven las empresas",
