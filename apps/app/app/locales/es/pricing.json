@@ -21,9 +21,6 @@
     "credits_other": "{{count}} créditos",
     "rate": "Cada crédito cuesta {{price}}, elijas el plan que elijas.",
     "unavailable": "Precio no disponible",
-    "seats_one": "Comparte resultados con {{count}} compañero",
-    "seats_many": "Comparte resultados con {{count}} de compañeros",
-    "seats_other": "Comparte resultados con {{count}} compañeros",
     "topUps": "Recarga cuando lo necesites",
     "noExpiry": "Los créditos no caducan",
     "buy": "Comprar {{name}}",
@@ -55,9 +52,7 @@
       "cta": "Hablar con ventas",
       "features": [
         "Todo lo de Business",
-        "Créditos a la medida de tus contrataciones",
-        "Cualquier tamaño de equipo",
-        "Soporte dedicado"
+        "Créditos a la medida de tus contrataciones"
       ]
     },
     "trust": {
@@ -70,7 +65,7 @@
   },
   "compare": {
     "title": "Comparar planes",
-    "body": "Todos los planes desbloquean la misma información del candidato. Cambia cuántos créditos recibes, quién de tu equipo ve los resultados y el soporte.",
+    "body": "Todos los planes desbloquean la misma información del candidato. Cambia cuántos créditos recibes y si puedes recargar.",
     "caption": "Qué incluye cada plan",
     "feature": "Función",
     "picker": "Plan para comparar",
@@ -79,10 +74,8 @@
       "profiles": "Perfil y currículum del candidato",
       "scorecards": "Evaluación de la entrevista con IA",
       "recordings": "Grabación de la entrevista",
-      "seats": "Compañeros que ven los resultados",
       "topUps": "Comprar créditos extra",
-      "validity": "Caducidad de los créditos",
-      "support": "Soporte dedicado"
+      "validity": "Caducidad de los créditos"
     },
     "values": {
       "included": "Incluido",
@@ -123,10 +116,6 @@
       {
         "q": "¿Es una suscripción?",
         "a": "No. Cada compra es un pago único. Nada se renueva y nunca se te cobra automáticamente."
-      },
-      {
-        "q": "¿Quién de mi equipo puede ver los resultados?",
-        "a": "Free te permite compartir resultados con 1 compañero, Pro con 5 y Business con 25. Si necesitas más plazas, un plan a medida cubre cualquier tamaño de equipo."
       },
       {
         "q": "¿Cómo pago?",

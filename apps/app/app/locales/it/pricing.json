@@ -21,9 +21,6 @@
     "credits_other": "{{count}} crediti",
     "rate": "Ogni credito costa {{price}}, qualunque piano tu scelga.",
     "unavailable": "Prezzo non disponibile",
-    "seats_one": "Condividi i risultati con {{count}} collega",
-    "seats_many": "Condividi i risultati con {{count}} di colleghi",
-    "seats_other": "Condividi i risultati con {{count}} colleghi",
     "topUps": "Ricarica quando vuoi",
     "noExpiry": "I crediti non scadono mai",
     "buy": "Acquista {{name}}",
@@ -55,9 +52,7 @@
       "cta": "Parla con le vendite",
       "features": [
         "Tutto ciò che include Business",
-        "Crediti su misura per le tue assunzioni",
-        "Team di qualsiasi dimensione",
-        "Supporto dedicato"
+        "Crediti su misura per le tue assunzioni"
       ]
     },
     "trust": {
@@ -70,7 +65,7 @@
   },
   "compare": {
     "title": "Confronta i piani",
-    "body": "Ogni piano sblocca le stesse informazioni sul candidato. Cambiano il numero di crediti, chi nel team vede i risultati e il supporto.",
+    "body": "Ogni piano sblocca le stesse informazioni sul candidato. Cambiano il numero di crediti e la possibilità di ricaricare.",
     "caption": "Cosa include ogni piano",
     "feature": "Funzione",
     "picker": "Piano da confrontare",
@@ -79,10 +74,8 @@
       "profiles": "Profilo e curriculum del candidato",
       "scorecards": "Valutazione del colloquio con IA",
       "recordings": "Registrazione del colloquio",
-      "seats": "Colleghi che vedono i risultati",
       "topUps": "Acquisto di crediti extra",
-      "validity": "Scadenza dei crediti",
-      "support": "Supporto dedicato"
+      "validity": "Scadenza dei crediti"
     },
     "values": {
       "included": "Incluso",
@@ -123,10 +116,6 @@
       {
         "q": "È un abbonamento?",
         "a": "No. Ogni acquisto è un pagamento unico. Nulla si rinnova e non ti viene mai addebitato nulla in automatico."
-      },
-      {
-        "q": "Chi nel mio team può vedere i risultati?",
-        "a": "Free ti permette di condividere i risultati con 1 collega, Pro con 5 e Business con 25. Se ti servono più posti, un piano personalizzato copre qualsiasi dimensione di team."
       },
       {
         "q": "Come pago?",

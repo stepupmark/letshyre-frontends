@@ -20,8 +20,6 @@
     "credits_other": "{{count}} credits",
     "rate": "Every credit costs {{price}}, whichever plan you choose.",
     "unavailable": "Price unavailable",
-    "seats_one": "Share results with {{count}} teammate",
-    "seats_other": "Share results with {{count}} teammates",
     "topUps": "Top up whenever you need",
     "noExpiry": "Credits never expire",
     "buy": "Buy {{name}}",
@@ -51,12 +49,7 @@
       "price": "Let's talk",
       "priceNote": "Priced on volume",
       "cta": "Talk to sales",
-      "features": [
-        "Everything in Business",
-        "Credits sized to your hiring",
-        "Any team size",
-        "Dedicated support"
-      ]
+      "features": ["Everything in Business", "Credits sized to your hiring"]
     },
     "trust": {
       "label": "Why buying is simple",
@@ -68,7 +61,7 @@
   },
   "compare": {
     "title": "Compare plans",
-    "body": "Every plan unlocks the same candidate information. What changes is how many credits you get, who on your team can see results, and the support you get.",
+    "body": "Every plan unlocks the same candidate information. What changes is how many credits you get and whether you can top up.",
     "caption": "What each plan includes",
     "feature": "Feature",
     "picker": "Plan to compare",
@@ -77,10 +70,8 @@
       "profiles": "Candidate profile and resume",
       "scorecards": "AI interview scorecard",
       "recordings": "Interview recording",
-      "seats": "Teammates who can view results",
       "topUps": "Buy extra credits",
-      "validity": "Credit expiry",
-      "support": "Dedicated support"
+      "validity": "Credit expiry"
     },
     "values": {
       "included": "Included",
@@ -118,10 +109,6 @@
       {
         "q": "Is this a subscription?",
         "a": "No. Every purchase is a one-time payment. Nothing renews and you're never charged automatically."
-      },
-      {
-        "q": "Who on my team can see results?",
-        "a": "Free lets you share results with 1 teammate, Pro with 5 and Business with 25. If you need more seats than that, a custom plan covers any team size."
       },
       {
         "q": "How do I pay?",

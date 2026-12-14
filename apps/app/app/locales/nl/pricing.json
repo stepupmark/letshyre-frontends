@@ -20,8 +20,6 @@
     "credits_other": "{{count}} credits",
     "rate": "Elke credit kost {{price}}, welk pakket u ook kiest.",
     "unavailable": "Prijs niet beschikbaar",
-    "seats_one": "Resultaten delen met {{count}} teamlid",
-    "seats_other": "Resultaten delen met {{count}} teamleden",
     "topUps": "Opwaarderen wanneer u wilt",
     "noExpiry": "Credits verlopen nooit",
     "buy": "{{name}} kopen",
@@ -51,12 +49,7 @@
       "price": "Laten we praten",
       "priceNote": "Prijs op basis van volume",
       "cta": "Praat met sales",
-      "features": [
-        "Alles uit Business",
-        "Credits afgestemd op uw werving",
-        "Elke teamgrootte",
-        "Persoonlijke ondersteuning"
-      ]
+      "features": ["Alles uit Business", "Credits afgestemd op uw werving"]
     },
     "trust": {
       "label": "Waarom kopen eenvoudig is",
@@ -68,7 +61,7 @@
   },
   "compare": {
     "title": "Pakketten vergelijken",
-    "body": "Elk pakket ontgrendelt dezelfde kandidaatgegevens. Wat verschilt is het aantal credits, wie in uw team resultaten ziet en de ondersteuning.",
+    "body": "Elk pakket ontgrendelt dezelfde kandidaatgegevens. Wat verschilt is het aantal credits en of u kunt opwaarderen.",
     "caption": "Wat elk pakket bevat",
     "feature": "Functie",
     "picker": "Pakket om te vergelijken",
@@ -77,10 +70,8 @@
       "profiles": "Kandidaatprofiel en cv",
       "scorecards": "Scorecard van het AI-interview",
       "recordings": "Interviewopname",
-      "seats": "Teamleden die resultaten zien",
       "topUps": "Extra credits kopen",
-      "validity": "Geldigheid van credits",
-      "support": "Persoonlijke ondersteuning"
+      "validity": "Geldigheid van credits"
     },
     "values": {
       "included": "Inbegrepen",
@@ -118,10 +109,6 @@
       {
         "q": "Is dit een abonnement?",
         "a": "Nee. Elke aankoop is een eenmalige betaling. Er wordt niets verlengd en er wordt nooit automatisch afgeschreven."
-      },
-      {
-        "q": "Wie in mijn team kan resultaten zien?",
-        "a": "Met Free deelt u resultaten met 1 teamlid, met Pro met 5 en met Business met 25. Hebt u meer plekken nodig, dan dekt een maatwerkpakket elke teamgrootte."
       },
       {
         "q": "Hoe betaal ik?",

@@ -21,9 +21,6 @@
     "credits_other": "{{count}} crédits",
     "rate": "Chaque crédit coûte {{price}}, quelle que soit l'offre choisie.",
     "unavailable": "Prix indisponible",
-    "seats_one": "Partager les résultats avec {{count}} collègue",
-    "seats_many": "Partager les résultats avec {{count}} de collègues",
-    "seats_other": "Partager les résultats avec {{count}} collègues",
     "topUps": "Rechargez quand vous voulez",
     "noExpiry": "Les crédits n'expirent jamais",
     "buy": "Acheter {{name}}",
@@ -55,9 +52,7 @@
       "cta": "Parler à l'équipe commerciale",
       "features": [
         "Tout ce qu'inclut Business",
-        "Crédits adaptés à vos recrutements",
-        "Toute taille d'équipe",
-        "Assistance dédiée"
+        "Crédits adaptés à vos recrutements"
       ]
     },
     "trust": {
@@ -70,7 +65,7 @@
   },
   "compare": {
     "title": "Comparer les offres",
-    "body": "Chaque offre débloque les mêmes informations sur les candidats. Ce qui change : le nombre de crédits, qui dans votre équipe voit les résultats et l'assistance.",
+    "body": "Chaque offre débloque les mêmes informations sur les candidats. Ce qui change : le nombre de crédits et la possibilité de recharger.",
     "caption": "Ce que comprend chaque offre",
     "feature": "Fonctionnalité",
     "picker": "Offre à comparer",
@@ -79,10 +74,8 @@
       "profiles": "Profil et CV du candidat",
       "scorecards": "Grille d'évaluation de l'entretien IA",
       "recordings": "Enregistrement de l'entretien",
-      "seats": "Collègues pouvant voir les résultats",
       "topUps": "Acheter des crédits supplémentaires",
-      "validity": "Expiration des crédits",
-      "support": "Assistance dédiée"
+      "validity": "Expiration des crédits"
     },
     "values": {
       "included": "Inclus",
@@ -123,10 +116,6 @@
       {
         "q": "Est-ce un abonnement ?",
         "a": "Non. Chaque achat est un paiement unique. Rien ne se renouvelle et vous n'êtes jamais débité automatiquement."
-      },
-      {
-        "q": "Qui dans mon équipe peut voir les résultats ?",
-        "a": "Free permet de partager les résultats avec 1 collègue, Pro avec 5 et Business avec 25. S'il vous faut plus de places, une offre sur mesure couvre toute taille d'équipe."
       },
       {
         "q": "Comment payer ?",

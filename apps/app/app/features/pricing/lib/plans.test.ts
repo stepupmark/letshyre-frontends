@@ -31,14 +31,13 @@ describe("mergePlans", () => {
 
   it("uses local sign-up credits for Free and live prices for paid plans", () => {
     expect(plans[0]).toMatchObject({ billing: "free", credits: 10, price: 0 })
-    expect(plans[1]).toMatchObject({ credits: 50, price: 2450, seats: 5 })
+    expect(plans[1]).toMatchObject({ credits: 50, price: 2450 })
   })
 
   it("keeps API copy for plans the catalog doesn't know", () => {
     expect(plans[2]).toMatchObject({
       name: "Starter",
       tagline: "New",
-      seats: null,
     })
   })
 })
