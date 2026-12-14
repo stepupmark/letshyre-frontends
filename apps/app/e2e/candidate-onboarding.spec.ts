@@ -395,3 +395,27 @@ test("signing out of onboarding leaves no draft on the device", async ({
     )
   ).toEqual([])
 })
+
+test("a reload that can't refresh the session offers a retry, not an empty form", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  let blocked = true
+  await api({
+    "POST /user/v1/candidate_profile/": (route) =>
+      blocked
+        ? reply(route, { detail: "no token" }, 401)
+        : reply(route, { success: true, data: { is_profile: false } }),
+    "POST /user/v1/login_refresh_cookie/": (route) => route.abort(),
+  })
+  await signInAs("candidate")
+  await page.goto("/candidate/onboarding")
+
+  const retry = page.getByRole("button", { name: "Try again" })
+  await expect(retry).toBeVisible()
+  await expect(page.getByLabel("Aadhaar number")).toHaveCount(0)
+  blocked = false
+  await retry.click()
+  await expect(page.getByLabel("Aadhaar number")).toBeVisible()
+})

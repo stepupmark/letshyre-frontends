@@ -16,6 +16,14 @@
     "retry": "Coba lagi",
     "goHome": "Ke dasbor Anda"
   },
+  "accountError": {
+    "title": "Akun Anda tidak dapat dimuat",
+    "body": "LetsHyre sedang tidak merespons. Tidak ada yang hilang. Coba lagi dalam beberapa menit, atau masuk lagi jika terus terjadi.",
+    "signIn": "Masuk lagi",
+    "device": "Perangkat Anda",
+    "offlineTitle": "Anda sedang offline",
+    "offlineBody": "Tidak ada yang hilang. Halaman ini akan dimuat sendiri setelah Anda kembali online."
+  },
   "table": {
     "selectAll": "Pilih semua baris",
     "selectRow": "Pilih {{name}}",
@@ -39,7 +47,8 @@
   },
   "state": {
     "error": "Tidak berhasil dimuat.",
-    "errorBody": "Tidak ada yang hilang. Periksa koneksi Anda lalu coba lagi.",
+    "errorBody": "Tidak ada yang hilang. Coba lagi sebentar lagi.",
+    "offlineBody": "Tidak ada yang hilang. Periksa koneksi Anda lalu coba lagi.",
     "retry": "Coba lagi",
     "loading": "Memuat",
     "refreshFailed": "Daftar ini gagal diperbarui, jadi mungkin sudah usang."

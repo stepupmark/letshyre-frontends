@@ -2,7 +2,8 @@ import { ROLES } from "@workspace/auth"
 import { useQuery } from "@tanstack/react-query"
 import { href, Navigate } from "react-router"
 
-import { LoadError } from "@/components/query-state"
+import { AccountError } from "@/components/account-error"
+import { BareHeader } from "@/components/bare-header"
 import { SessionGate } from "@/features/auth"
 import { myProfileQuery } from "@/features/candidate-onboarding"
 import { DashboardShell } from "@/features/shell"
@@ -26,15 +27,24 @@ export default function CandidateLayout() {
 function CandidateArea() {
   const me = useQuery(myProfileQuery())
   // wait for the profile so a candidate without one never sees the dashboard
-  if (me.isPending) return <div aria-busy="true" className="min-h-svh" />
-  if (me.isError && !me.data)
-    return (
-      <main className="grid min-h-svh place-items-center p-6">
-        <LoadError
-          onRetry={() => void me.refetch()}
-          retrying={me.isRefetching}
-        />
-      </main>
+  if (!me.data)
+    // a retry is pending again, so the count keeps the error on screen until it loads
+    return me.errorUpdateCount === 0 ? (
+      <div aria-busy="true" className="min-h-svh" />
+    ) : (
+      <>
+        <BareHeader />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto max-w-6xl px-4 outline-none sm:px-6"
+        >
+          <AccountError
+            onRetry={() => void me.refetch()}
+            retrying={me.isFetching}
+          />
+        </main>
+      </>
     )
   if (me.data.is_profile === false)
     return <Navigate to={href("/candidate/onboarding")} replace />

@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { href, Navigate } from "react-router"
 
-import { LoadError } from "@/components/query-state"
+import { AccountError } from "@/components/account-error"
 import { companyQuery, hasBusinessProof } from "@/features/company-profile"
 import { OnboardingForm, Submitted } from "@/features/employer-onboarding"
 
@@ -12,12 +12,14 @@ export default function EmployerOnboarding() {
   const company = useQuery(companyQuery())
   const [submitted, setSubmitted] = useState(false)
 
-  if (company.isPending) return <div aria-busy="true" className="min-h-96" />
-  if (company.isError && !company.data)
-    return (
-      <LoadError
+  if (!company.data)
+    // a retry is pending again, so the count keeps the error on screen until it loads
+    return company.errorUpdateCount === 0 ? (
+      <div aria-busy="true" className="min-h-96" />
+    ) : (
+      <AccountError
         onRetry={() => void company.refetch()}
-        retrying={company.isRefetching}
+        retrying={company.isFetching}
       />
     )
   // after a submit the refreshed profile has a proof, and the thank-you screen has to stay

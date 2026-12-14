@@ -16,6 +16,14 @@
     "retry": "다시 시도",
     "goHome": "대시보드로 이동"
   },
+  "accountError": {
+    "title": "계정을 불러오지 못했어요",
+    "body": "지금 LetsHyre가 응답하지 않아요. 잃어버린 건 없어요. 몇 분 뒤에 다시 시도하고, 계속되면 다시 로그인하세요.",
+    "signIn": "다시 로그인",
+    "device": "내 기기",
+    "offlineTitle": "오프라인 상태예요",
+    "offlineBody": "잃어버린 건 없어요. 다시 연결되면 이 페이지가 자동으로 열려요."
+  },
   "table": {
     "selectAll": "모든 행 선택",
     "selectRow": "{{name}} 선택",
@@ -39,7 +47,8 @@
   },
   "state": {
     "error": "불러오지 못했어요.",
-    "errorBody": "잃어버린 건 없어요. 연결을 확인하고 다시 시도하세요.",
+    "errorBody": "잃어버린 건 없어요. 잠시 후 다시 시도하세요.",
+    "offlineBody": "잃어버린 건 없어요. 연결을 확인하고 다시 시도하세요.",
     "retry": "다시 시도",
     "loading": "불러오는 중",
     "refreshFailed": "목록을 새로고침하지 못해 최신이 아닐 수 있습니다."

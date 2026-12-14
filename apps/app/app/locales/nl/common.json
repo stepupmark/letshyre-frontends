@@ -16,6 +16,14 @@
     "retry": "Opnieuw proberen",
     "goHome": "Naar uw dashboard"
   },
+  "accountError": {
+    "title": "We konden uw account niet laden",
+    "body": "LetsHyre reageert op dit moment niet. Er is niets verloren. Probeer het over een paar minuten opnieuw, of log opnieuw in als het blijft gebeuren.",
+    "signIn": "Opnieuw inloggen",
+    "device": "Uw apparaat",
+    "offlineTitle": "U bent offline",
+    "offlineBody": "Er is niets verloren. De pagina laadt vanzelf zodra u weer online bent."
+  },
   "table": {
     "selectAll": "Alle rijen selecteren",
     "selectRow": "{{name}} selecteren",
@@ -41,7 +49,8 @@
   },
   "state": {
     "error": "Dit is niet geladen.",
-    "errorBody": "Er is niets verloren. Controleer uw verbinding en probeer het opnieuw.",
+    "errorBody": "Er is niets verloren. Probeer het zo nog eens.",
+    "offlineBody": "Er is niets verloren. Controleer uw verbinding en probeer het opnieuw.",
     "retry": "Opnieuw proberen",
     "loading": "Laden",
     "refreshFailed": "Deze lijst is niet vernieuwd en kan verouderd zijn."

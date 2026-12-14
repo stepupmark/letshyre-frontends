@@ -16,6 +16,14 @@
     "retry": "Réessayer",
     "goHome": "Aller au tableau de bord"
   },
+  "accountError": {
+    "title": "Impossible de charger votre compte",
+    "body": "LetsHyre ne répond pas pour le moment. Rien n'est perdu. Réessayez dans quelques minutes, ou reconnectez-vous si cela persiste.",
+    "signIn": "Se reconnecter",
+    "device": "Votre appareil",
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineBody": "Rien n'est perdu. La page se chargera d'elle-même au retour de la connexion."
+  },
   "table": {
     "selectAll": "Sélectionner toutes les lignes",
     "selectRow": "Sélectionner {{name}}",
@@ -43,7 +51,8 @@
   },
   "state": {
     "error": "Le chargement a échoué.",
-    "errorBody": "Rien n'est perdu. Vérifiez votre connexion et réessayez.",
+    "errorBody": "Rien n'est perdu. Réessayez dans un instant.",
+    "offlineBody": "Rien n'est perdu. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
     "loading": "Chargement",
     "refreshFailed": "Cette liste ne s'est pas actualisée, elle peut être dépassée."

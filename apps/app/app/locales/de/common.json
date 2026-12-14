@@ -16,6 +16,14 @@
     "retry": "Erneut versuchen",
     "goHome": "Zu Ihrem Dashboard"
   },
+  "accountError": {
+    "title": "Ihr Konto konnte nicht geladen werden",
+    "body": "LetsHyre antwortet gerade nicht. Es ist nichts verloren. Versuchen Sie es in ein paar Minuten erneut, oder melden Sie sich neu an, falls es weiter passiert.",
+    "signIn": "Erneut anmelden",
+    "device": "Ihr Gerät",
+    "offlineTitle": "Sie sind offline",
+    "offlineBody": "Es ist nichts verloren. Die Seite lädt von selbst, sobald Sie wieder online sind."
+  },
   "table": {
     "selectAll": "Alle Zeilen auswählen",
     "selectRow": "{{name}} auswählen",
@@ -41,7 +49,8 @@
   },
   "state": {
     "error": "Das wurde nicht geladen.",
-    "errorBody": "Es ist nichts verloren. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "errorBody": "Es ist nichts verloren. Versuchen Sie es gleich noch einmal.",
+    "offlineBody": "Es ist nichts verloren. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
     "loading": "Wird geladen",
     "refreshFailed": "Diese Liste wurde nicht aktualisiert und ist vielleicht veraltet."

@@ -362,3 +362,67 @@ test("a candidate whose session ended on load is asked to sign in", async ({
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL("/candidate/applications")
 })
+
+test("an account that can't load can be opened by signing in again or reconnecting", async ({
+  page,
+  context,
+  api,
+  signInAs,
+}) => {
+  test.skip(
+    test.info().project.name !== "chromium",
+    "session handling is browser-independent"
+  )
+  let blocked = true
+  let hold = false
+  await api({
+    "POST /user/v1/candidate_profile/": async (route) => {
+      await expect.poll(() => hold).toBe(false)
+      await (blocked
+        ? reply(route, { detail: "no token" }, 401)
+        : reply(route, fixture("user.v1.candidate_profile.json")))
+    },
+    // what a blocked preflight looks like to the page
+    "POST /user/v1/login_refresh_cookie/": (route) => route.abort(),
+    "POST /user/v1/login_cookie/": async (route) => {
+      blocked = false
+      await reply(route, signedIn(USERS.candidate))
+    },
+  })
+  await signInAs("candidate")
+  await page.goto("/candidate/applications")
+  await expect(
+    page.getByRole("heading", { name: "We couldn't load your account" })
+  ).toBeVisible()
+  await axe(page)
+
+  hold = true
+  const retry = page.getByRole("button", { name: "Try again" })
+  await retry.click()
+  await expect(retry).toBeDisabled()
+  hold = false
+  await expect(retry).toBeEnabled()
+
+  await page.getByRole("button", { name: "Sign in again" }).click()
+  const dialog = page.getByRole("dialog", { name: "Sign in to continue" })
+  await dialog.getByLabel("Password", { exact: true }).fill("password")
+  await dialog.getByRole("button", { name: "Sign in" }).click()
+  await expect(
+    page.getByRole("heading", { name: "Applications" })
+  ).toBeVisible()
+
+  blocked = true
+  await page.reload()
+  await expect(
+    page.getByRole("heading", { name: "We couldn't load your account" })
+  ).toBeVisible()
+  await context.setOffline(true)
+  await expect(
+    page.getByRole("heading", { name: "You're offline" })
+  ).toBeVisible()
+  blocked = false
+  await context.setOffline(false)
+  await expect(
+    page.getByRole("heading", { name: "Applications" })
+  ).toBeVisible()
+})

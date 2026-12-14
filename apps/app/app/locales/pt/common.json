@@ -16,6 +16,14 @@
     "retry": "Tentar novamente",
     "goHome": "Ir para o painel"
   },
+  "accountError": {
+    "title": "Não foi possível carregar sua conta",
+    "body": "O LetsHyre não está respondendo no momento. Nada se perdeu. Tente de novo em alguns minutos, ou entre novamente se continuar.",
+    "signIn": "Entrar novamente",
+    "device": "Seu dispositivo",
+    "offlineTitle": "Você está offline",
+    "offlineBody": "Nada se perdeu. A página carrega sozinha quando a conexão voltar."
+  },
   "table": {
     "selectAll": "Selecionar todas as linhas",
     "selectRow": "Selecionar {{name}}",
@@ -43,7 +51,8 @@
   },
   "state": {
     "error": "Isto não carregou.",
-    "errorBody": "Nada se perdeu. Verifique sua conexão e tente de novo.",
+    "errorBody": "Nada se perdeu. Tente de novo daqui a pouco.",
+    "offlineBody": "Nada se perdeu. Verifique sua conexão e tente de novo.",
     "retry": "Tentar de novo",
     "loading": "Carregando",
     "refreshFailed": "Esta lista não foi atualizada, então pode estar desatualizada."

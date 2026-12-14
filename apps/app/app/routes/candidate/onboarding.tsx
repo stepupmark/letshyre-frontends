@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { href, Navigate } from "react-router"
 
+import { AccountError } from "@/components/account-error"
 import { GuideLink } from "@/components/guide-link"
 import {
   CandidateOnboarding,
@@ -38,8 +39,17 @@ export default function CandidateOnboardingPage() {
       </>
     )
   // a finished profile goes straight on, without the form flashing first
-  if (me.isPending) return <div aria-busy="true" className="min-h-96" />
-  if (me.data?.is_profile)
+  if (!me.data)
+    // a retry is pending again, so the count keeps the error on screen until it loads
+    return me.errorUpdateCount === 0 ? (
+      <div aria-busy="true" className="min-h-96" />
+    ) : (
+      <AccountError
+        onRetry={() => void me.refetch()}
+        retrying={me.isFetching}
+      />
+    )
+  if (me.data.is_profile)
     return <Navigate to={href("/candidate/jobs")} replace />
 
   return (

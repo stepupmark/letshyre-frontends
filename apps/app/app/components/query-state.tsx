@@ -5,6 +5,7 @@ import { RotateCw } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { useDelayed } from "@/hooks/use-delayed"
+import { useOnline } from "@/hooks/use-online"
 
 // a failed refetch keeps showing the last good data, with a note to retry
 export function QueryState<T>({
@@ -62,6 +63,7 @@ export function LoadError({
   onFirstPage?: () => void
 }) {
   const { t } = useTranslation("common")
+  const online = useOnline()
   return (
     <div
       role="alert"
@@ -70,7 +72,7 @@ export function LoadError({
       <div>
         <p className="font-medium">{title ?? t("state.error")}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {body ?? t("state.errorBody")}
+          {body ?? (online ? t("state.errorBody") : t("state.offlineBody"))}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

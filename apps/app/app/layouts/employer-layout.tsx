@@ -2,7 +2,8 @@ import { ROLES } from "@workspace/auth"
 import { useQuery } from "@tanstack/react-query"
 import { href, Navigate } from "react-router"
 
-import { LoadError } from "@/components/query-state"
+import { AccountError } from "@/components/account-error"
+import { BareHeader } from "@/components/bare-header"
 import { SessionGate } from "@/features/auth"
 import { companyQuery, hasBusinessProof } from "@/features/company-profile"
 import { DashboardShell } from "@/features/shell"
@@ -25,15 +26,24 @@ export default function EmployerLayout() {
 function EmployerArea() {
   const company = useQuery(companyQuery())
   // wait for the profile so an employer without a proof of business never sees the dashboard
-  if (company.isPending) return <div aria-busy="true" className="min-h-svh" />
-  if (company.isError && !company.data)
-    return (
-      <main className="grid min-h-svh place-items-center p-6">
-        <LoadError
-          onRetry={() => void company.refetch()}
-          retrying={company.isRefetching}
-        />
-      </main>
+  if (!company.data)
+    // a retry is pending again, so the count keeps the error on screen until it loads
+    return company.errorUpdateCount === 0 ? (
+      <div aria-busy="true" className="min-h-svh" />
+    ) : (
+      <>
+        <BareHeader />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto max-w-6xl px-4 outline-none sm:px-6"
+        >
+          <AccountError
+            onRetry={() => void company.refetch()}
+            retrying={company.isFetching}
+          />
+        </main>
+      </>
     )
   if (!hasBusinessProof(company.data))
     return <Navigate to={href("/employer/onboarding")} replace />
