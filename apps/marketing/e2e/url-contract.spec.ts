@@ -8,7 +8,7 @@ import {
   tagPath,
   topicPath,
 } from "../app/lib/blog/paths.ts"
-import { pageCount, TOPICS } from "../app/lib/blog/list.ts"
+import { pageCount, tagsOf, TOPICS } from "../app/lib/blog/list.ts"
 import { readiness } from "../app/lib/readiness.ts"
 
 const { posts } = readiness(fileURLToPath(new URL("..", import.meta.url)))
@@ -76,7 +76,7 @@ test.describe("url contract", () => {
       ["/en/blogs/page/1", 404],
       ["/en/blogs/tags/nonsense", 404],
     ]
-    const tag = post.tags[0]
+    const tag = tagsOf(posts.filter((p) => p.lang === "en"))[0]
     if (tag) expected.push([`/en${tagPath(tag)}`, 200])
     const pages = pageCount(posts.filter((p) => p.lang === "en").length)
     if (pages > 1) expected.push([`/en${indexPagePath(pages)}`, 200])

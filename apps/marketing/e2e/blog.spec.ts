@@ -92,17 +92,17 @@ test("a shared search link opens its results, and they survive a reload", async 
 test("on a phone, a reader jumps through a post's contents, saves it and finds it again", async ({
   page,
 }) => {
-  const title = 'How to answer "What are your salary expectations?"'
-  const section = "Say a range, in fixed pay"
+  const title = "What you can judge before you spend a credit"
+  const section = "Read them in pairs, not one at a time"
   await page.setViewportSize({ width: 360, height: 760 })
-  await page.goto("/en/blogs/salary-expectations")
+  await page.goto("/en/blogs/before-you-unlock")
   const save = page.getByRole("button", { name: "Save for later" })
   await expect(save).toBeVisible()
 
   const contents = page.getByRole("navigation", { name: "On this page" })
   await contents.getByText("On this page").click()
   await contents.getByRole("link", { name: section }).click()
-  await expect(page).toHaveURL(/#say-a-range/)
+  await expect(page).toHaveURL(/#read-them-in-pairs/)
   await expect(page.getByRole("heading", { name: section })).toBeInViewport()
   await expect(contents.getByRole("link", { name: section })).toBeHidden()
   await expect(contents).toContainText(section)
@@ -117,7 +117,7 @@ test("on a phone, a reader jumps through a post's contents, saves it and finds i
 
   const feed = await (await page.request.get("/en/blogs/feed.xml")).text()
   expect(feed).toContain("<rss")
-  expect(feed).toContain("/en/blogs/salary-expectations")
+  expect(feed).toContain("/en/blogs/before-you-unlock")
 })
 
 test("a post's topic links to a topic page that lists it", async ({ page }) => {
