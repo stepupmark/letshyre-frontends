@@ -31,12 +31,6 @@ export function Submitted({ role }: { role: string }) {
             <Play />
             {t("done.interview")}
           </AppLink>
-          <AppLink
-            to={href("/candidate/profile")}
-            className={buttonLink({ variant: "outline", size: "lg" })}
-          >
-            {t("done.profile")}
-          </AppLink>
           <p className="flex basis-full items-center gap-2 text-sm text-muted-foreground">
             <Monitor aria-hidden="true" className="size-4 shrink-0" />
             {t("done.desktop", { app })}
