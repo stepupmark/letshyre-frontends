@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre kann Cookies und ähnliche Technologien einsetzen, um Plattformfunktionalität, Sicherheit, Analysen, Leistung und Nutzererfahrung zu verbessern."
+            "text": "Cookies sind kleine Dateien, die eine Website in Ihrem Browser speichert. Wir verwenden sie, um Sie angemeldet zu halten, Ihre Einstellungen zu speichern und, nur mit Ihrer Zustimmung, um zu verstehen, wie unsere Website genutzt wird."
+          },
+          {
+            "type": "subheading",
+            "text": "Notwendige Cookies:"
           },
           {
             "type": "p",
-            "text": "Nutzer können Cookies über ihre Browsereinstellungen deaktivieren; bestimmte Plattformfunktionen funktionieren dann jedoch möglicherweise nicht ordnungsgemäß."
+            "text": "Diese sind immer aktiv. Die Plattform benötigt sie, um zu funktionieren, oder sie speichern eine von Ihnen getroffene Auswahl:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Anmeldung:"
+                },
+                " refresh_token und refresh_csrf halten Sie angemeldet und schützen Ihre Sitzung, bis Sie sich abmelden oder die Sitzung abläuft."
+              ],
+              [
+                {
+                  "highlight": "Sprache:"
+                },
+                " lh_locale speichert die von Ihnen gewählte Sprache 1 Jahr lang."
+              ],
+              [
+                {
+                  "highlight": "Cookie-Auswahl:"
+                },
+                " lh_consent speichert etwa 6 Monate lang, ob Sie Analyse-Cookies akzeptiert oder abgelehnt haben."
+              ],
+              [
+                {
+                  "highlight": "Seitenleiste:"
+                },
+                " sidebar_state speichert 7 Tage lang, ob die Seitenleiste Ihres Dashboards geöffnet oder geschlossen ist."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Einige Informationen, zum Beispiel nicht abgeschlossene Formulare, speichern wir außerdem im Speicher Ihres Browsers, damit Ihre Eingaben nicht verloren gehen."
+          },
+          {
+            "type": "subheading",
+            "text": "Analyse-Cookies:"
+          },
+          {
+            "type": "p",
+            "text": "Diese helfen uns zu verstehen, wie unsere Website genutzt wird. Wir setzen sie nur, wenn Sie sie im Cookie-Banner akzeptieren. Wenn Sie sie ablehnen, funktioniert die Website genauso."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies anderer Dienste:"
+          },
+          {
+            "type": "p",
+            "text": "Der Bezahlvorgang und die Videos, die Sie auf unserer Website abspielen, werden von anderen Unternehmen bereitgestellt. Diese können eigene Cookies setzen, für die deren eigene Datenschutzerklärungen gelten."
+          },
+          {
+            "type": "subheading",
+            "text": "Ihre Wahlmöglichkeiten:"
+          },
+          {
+            "type": "p",
+            "text": "Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ am Ende unserer Website ändern. Sie können Cookies auch in Ihren Browsereinstellungen blockieren oder löschen; dann werden Sie jedoch möglicherweise abgemeldet und einige Funktionen arbeiten nicht ordnungsgemäß."
           }
         ]
       },

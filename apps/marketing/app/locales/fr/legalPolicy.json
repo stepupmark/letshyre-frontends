@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre peut utiliser des cookies et des technologies similaires afin d'améliorer le fonctionnement de la plateforme, la sécurité, les analyses, la performance et l'expérience utilisateur."
+            "text": "Les cookies sont de petits fichiers qu'un site web enregistre dans votre navigateur. Nous les utilisons pour vous garder connecté, mémoriser vos choix et, uniquement avec votre accord, comprendre comment notre site est utilisé."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies nécessaires :"
           },
           {
             "type": "p",
-            "text": "Les utilisateurs peuvent choisir de désactiver les cookies via les paramètres de leur navigateur ; toutefois, certaines fonctionnalités de la plateforme pourraient ne plus fonctionner correctement."
+            "text": "Ils sont toujours actifs. La plateforme en a besoin pour fonctionner, ou ils mémorisent un choix que vous avez fait :"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Connexion :"
+                },
+                " refresh_token et refresh_csrf vous gardent connecté et protègent votre session jusqu'à votre déconnexion ou son expiration."
+              ],
+              [
+                {
+                  "highlight": "Langue :"
+                },
+                " lh_locale mémorise la langue que vous avez choisie pendant 1 an."
+              ],
+              [
+                {
+                  "highlight": "Choix des cookies :"
+                },
+                " lh_consent mémorise pendant environ 6 mois si vous avez accepté ou refusé les cookies d'analyse."
+              ],
+              [
+                {
+                  "highlight": "Barre latérale :"
+                },
+                " sidebar_state mémorise pendant 7 jours si la barre latérale de votre tableau de bord est ouverte ou fermée."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Nous conservons aussi certaines informations dans le stockage de votre navigateur, comme les formulaires inachevés, afin que vous ne perdiez pas votre travail."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies d'analyse :"
+          },
+          {
+            "type": "p",
+            "text": "Ils nous aident à comprendre comment notre site est utilisé. Nous ne les déposons que si vous les acceptez dans le bandeau de cookies. Si vous les refusez, le site fonctionne de la même façon."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies d'autres services :"
+          },
+          {
+            "type": "p",
+            "text": "Le paiement et les vidéos que vous choisissez de lire sur notre site sont fournis par d'autres entreprises. Elles peuvent déposer leurs propres cookies, régis par leurs propres politiques de confidentialité."
+          },
+          {
+            "type": "subheading",
+            "text": "Vos choix :"
+          },
+          {
+            "type": "p",
+            "text": "Vous pouvez modifier votre réponse à tout moment via « Paramètres des cookies » en bas de notre site. Vous pouvez aussi bloquer ou supprimer les cookies dans les paramètres de votre navigateur, mais vous pourriez être déconnecté et certaines fonctionnalités pourraient ne plus fonctionner correctement."
           }
         ]
       },

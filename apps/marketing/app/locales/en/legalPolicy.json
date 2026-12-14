@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre may use cookies and similar technologies to improve platform functionality, security, analytics, performance, and user experience."
+            "text": "Cookies are small files that a website saves in your browser. We use them to keep you signed in, to remember your choices and, only if you agree, to understand how our site is used."
+          },
+          {
+            "type": "subheading",
+            "text": "Necessary cookies:"
           },
           {
             "type": "p",
-            "text": "Users may choose to disable cookies through their browser settings; however, certain platform features may not function properly."
+            "text": "These are always on. The platform needs them to work, or they remember a choice you made:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Sign-in:"
+                },
+                " refresh_token and refresh_csrf keep you signed in and protect your session until you sign out or it expires."
+              ],
+              [
+                {
+                  "highlight": "Language:"
+                },
+                " lh_locale remembers your language. It lasts 1 year."
+              ],
+              [
+                {
+                  "highlight": "Cookie choice:"
+                },
+                " lh_consent remembers whether you accepted or rejected analytics cookies. It lasts about 6 months."
+              ],
+              [
+                {
+                  "highlight": "Sidebar:"
+                },
+                " sidebar_state remembers whether your dashboard sidebar is open or closed. It lasts 7 days."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We also keep some information in your browser's own storage, such as unfinished forms, so you don't lose your work."
+          },
+          {
+            "type": "subheading",
+            "text": "Analytics cookies:"
+          },
+          {
+            "type": "p",
+            "text": "These help us understand how our site is used. We set them only if you accept them in the cookie banner. If you reject them, the site works the same way."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies from other services:"
+          },
+          {
+            "type": "p",
+            "text": "Payment checkout and the videos you choose to play on our site are provided by other companies. They may set their own cookies, which their own privacy policies cover."
+          },
+          {
+            "type": "subheading",
+            "text": "Your choices:"
+          },
+          {
+            "type": "p",
+            "text": "You can change your answer at any time through “Cookie settings” at the bottom of our website. You can also block or delete cookies in your browser settings, but you may be signed out and some features may not work properly."
           }
         ]
       },

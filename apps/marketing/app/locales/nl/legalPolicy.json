@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre kan cookies en vergelijkbare technologieën gebruiken om de platformfunctionaliteit, beveiliging, analyse, prestaties en gebruikerservaring te verbeteren."
+            "text": "Cookies zijn kleine bestanden die een website in uw browser opslaat. We gebruiken ze om u ingelogd te houden, uw keuzes te onthouden en, alleen met uw toestemming, te begrijpen hoe onze site wordt gebruikt."
+          },
+          {
+            "type": "subheading",
+            "text": "Noodzakelijke cookies:"
           },
           {
             "type": "p",
-            "text": "Gebruikers kunnen ervoor kiezen cookies uit te schakelen via hun browserinstellingen; bepaalde platformfuncties werken in dat geval mogelijk niet correct."
+            "text": "Deze staan altijd aan. Het platform heeft ze nodig om te werken, of ze onthouden een keuze die u hebt gemaakt:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Inloggen:"
+                },
+                " refresh_token en refresh_csrf houden u ingelogd en beschermen uw sessie totdat u uitlogt of de sessie verloopt."
+              ],
+              [
+                {
+                  "highlight": "Taal:"
+                },
+                " lh_locale onthoudt de door u gekozen taal 1 jaar lang."
+              ],
+              [
+                {
+                  "highlight": "Cookiekeuze:"
+                },
+                " lh_consent onthoudt ongeveer 6 maanden of u analytische cookies hebt geaccepteerd of geweigerd."
+              ],
+              [
+                {
+                  "highlight": "Zijbalk:"
+                },
+                " sidebar_state onthoudt 7 dagen of de zijbalk van uw dashboard open of gesloten is."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We bewaren ook bepaalde gegevens in de opslag van uw browser, zoals niet-voltooide formulieren, zodat u uw werk niet kwijtraakt."
+          },
+          {
+            "type": "subheading",
+            "text": "Analytische cookies:"
+          },
+          {
+            "type": "p",
+            "text": "Deze helpen ons te begrijpen hoe onze site wordt gebruikt. We plaatsen ze alleen als u ze in de cookiebanner accepteert. Als u ze weigert, werkt de site op dezelfde manier."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies van andere diensten:"
+          },
+          {
+            "type": "p",
+            "text": "De betaalomgeving en de video's die u op onze site afspeelt, worden door andere bedrijven geleverd. Zij kunnen hun eigen cookies plaatsen, waarvoor hun eigen privacybeleid geldt."
+          },
+          {
+            "type": "subheading",
+            "text": "Uw keuzes:"
+          },
+          {
+            "type": "p",
+            "text": "U kunt uw antwoord op elk moment wijzigen via ‘Cookie-instellingen’ onderaan onze website. U kunt cookies ook blokkeren of verwijderen in uw browserinstellingen, maar dan wordt u mogelijk uitgelogd en werken sommige functies mogelijk niet goed."
           }
         ]
       },

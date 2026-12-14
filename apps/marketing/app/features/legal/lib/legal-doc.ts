@@ -12,7 +12,7 @@ export const LEGAL_DOCS = {
   },
   legalPolicy: {
     key: "policy",
-    updated: "2026-07-31",
+    updated: "2026-12-14",
     path: PAGES.privacy.path,
     label: "footer.links.privacy",
   },

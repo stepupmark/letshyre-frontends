@@ -2,7 +2,7 @@ import { axe, expect, test } from "./fixtures.ts"
 
 const DOCS = [
   { url: "/en/terms", title: "Terms and conditions", date: "2026-09-08" },
-  { url: "/en/privacy-policy", title: "Privacy policy", date: "2026-07-31" },
+  { url: "/en/privacy-policy", title: "Privacy policy", date: "2026-12-14" },
   { url: "/en/refund-policy", title: "Refund policy", date: "2026-07-31" },
 ]
 

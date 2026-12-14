@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "A LetsHyre poderá utilizar cookies e tecnologias semelhantes para melhorar a funcionalidade, a segurança, a análise, o desempenho e a experiência do utilizador na plataforma."
+            "text": "Os cookies são pequenos ficheiros que um site guarda no navegador do utilizador. Utilizamo-los para manter a sessão iniciada, lembrar as escolhas do utilizador e, apenas com o seu consentimento, compreender como o nosso site é utilizado."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies necessários:"
           },
           {
             "type": "p",
-            "text": "Os utilizadores podem optar por desativar os cookies através das definições do seu navegador; no entanto, determinadas funcionalidades da plataforma poderão não funcionar corretamente."
+            "text": "Estão sempre ativos. A plataforma precisa deles para funcionar ou servem para lembrar uma escolha feita pelo utilizador:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Início de sessão:"
+                },
+                " refresh_token e refresh_csrf mantêm a sessão iniciada e protegem-na até o utilizador sair ou a sessão expirar."
+              ],
+              [
+                {
+                  "highlight": "Idioma:"
+                },
+                " lh_locale lembra o idioma escolhido durante 1 ano."
+              ],
+              [
+                {
+                  "highlight": "Escolha de cookies:"
+                },
+                " lh_consent lembra, durante cerca de 6 meses, se o utilizador aceitou ou recusou os cookies de análise."
+              ],
+              [
+                {
+                  "highlight": "Barra lateral:"
+                },
+                " sidebar_state lembra, durante 7 dias, se a barra lateral do painel está aberta ou fechada."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Também guardamos algumas informações no armazenamento do navegador, como formulários por concluir, para que o trabalho não se perca."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies de análise:"
+          },
+          {
+            "type": "p",
+            "text": "Ajudam-nos a compreender como o nosso site é utilizado. Só os definimos se o utilizador os aceitar no aviso de cookies. Se os recusar, o site funciona da mesma forma."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookies de outros serviços:"
+          },
+          {
+            "type": "p",
+            "text": "O pagamento e os vídeos que o utilizador escolhe reproduzir no nosso site são fornecidos por outras empresas. Estas podem definir os seus próprios cookies, abrangidos pelas respetivas políticas de privacidade."
+          },
+          {
+            "type": "subheading",
+            "text": "As suas escolhas:"
+          },
+          {
+            "type": "p",
+            "text": "É possível alterar a resposta a qualquer momento em “Configurações de cookies”, no fim do nosso site. Também é possível bloquear ou eliminar cookies nas definições do navegador, mas a sessão poderá ser terminada e algumas funcionalidades poderão não funcionar corretamente."
           }
         ]
       },

@@ -240,11 +240,72 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre dapat menggunakan cookie dan teknologi serupa untuk meningkatkan fungsi platform, keamanan, analitik, kinerja, dan pengalaman pengguna."
+            "text": "Cookie adalah file kecil yang disimpan situs web di peramban Anda. Kami menggunakannya agar Anda tetap masuk, untuk mengingat pilihan Anda dan, hanya jika Anda setuju, untuk memahami bagaimana situs kami digunakan."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookie yang diperlukan:"
           },
           {
             "type": "p",
-            "text": "Pengguna dapat memilih untuk menonaktifkan cookie melalui pengaturan peramban mereka; namun, fitur platform tertentu mungkin tidak berfungsi dengan baik."
+            "text": "Cookie ini selalu aktif. Platform memerlukannya agar berfungsi, atau cookie ini mengingat pilihan yang Anda buat:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              [
+                {
+                  "highlight": "Masuk:"
+                },
+                " refresh_token dan refresh_csrf menjaga Anda tetap masuk dan melindungi sesi Anda hingga Anda keluar atau sesi berakhir."
+              ],
+              [
+                {
+                  "highlight": "Bahasa:"
+                },
+                " lh_locale mengingat bahasa yang Anda pilih selama 1 tahun."
+              ],
+              [
+                {
+                  "highlight": "Pilihan cookie:"
+                },
+                " lh_consent mengingat apakah Anda menerima atau menolak cookie analitik selama sekitar 6 bulan."
+              ],
+              [
+                {
+                  "highlight": "Bilah samping:"
+                },
+                " sidebar_state mengingat apakah bilah samping dasbor Anda terbuka atau tertutup selama 7 hari."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Kami juga menyimpan sebagian informasi di penyimpanan peramban Anda, seperti formulir yang belum selesai, agar pekerjaan Anda tidak hilang."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookie analitik:"
+          },
+          {
+            "type": "p",
+            "text": "Cookie ini membantu kami memahami bagaimana situs kami digunakan. Kami memasangnya hanya jika Anda menerimanya di banner cookie. Jika Anda menolaknya, situs tetap berfungsi seperti biasa."
+          },
+          {
+            "type": "subheading",
+            "text": "Cookie dari layanan lain:"
+          },
+          {
+            "type": "p",
+            "text": "Proses pembayaran dan video yang Anda putar di situs kami disediakan oleh perusahaan lain. Mereka dapat memasang cookie sendiri, yang diatur oleh kebijakan privasi mereka."
+          },
+          {
+            "type": "subheading",
+            "text": "Pilihan Anda:"
+          },
+          {
+            "type": "p",
+            "text": "Anda dapat mengubah jawaban kapan saja melalui “Pengaturan cookie” di bagian bawah situs web kami. Anda juga dapat memblokir atau menghapus cookie di pengaturan peramban, tetapi Anda mungkin akan keluar dari akun dan beberapa fitur mungkin tidak berfungsi dengan baik."
           }
         ]
       },
