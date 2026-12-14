@@ -58,6 +58,10 @@
     "copyLink": "Copy link",
     "copied": "Link copied",
     "related": "Keep reading",
+    "note": {
+      "title": "Please note",
+      "body": "This post is general information, put together from online and other sources and our own experience. Details can change or may not fit your situation, so check anything important before you act on it."
+    },
     "sources": "Sources",
     "sourceQuote": "“{{text}}”",
     "neighbours": "More in this topic",

@@ -58,6 +58,10 @@
     "copyLink": "Copiar enlace",
     "copied": "Enlace copiado",
     "related": "Sigue leyendo",
+    "note": {
+      "title": "Ten en cuenta",
+      "body": "Este artículo ofrece información general, reunida de fuentes en línea y de otro tipo y de nuestra propia experiencia. Los detalles pueden cambiar o no ajustarse a tu situación, así que comprueba todo lo importante antes de actuar."
+    },
     "sources": "Fuentes",
     "sourceQuote": "«{{text}}»",
     "neighbours": "Más sobre este tema",

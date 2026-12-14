@@ -58,6 +58,10 @@
     "copyLink": "Link kopiëren",
     "copied": "Link gekopieerd",
     "related": "Verder lezen",
+    "note": {
+      "title": "Let op",
+      "body": "Dit artikel bevat algemene informatie uit online en andere bronnen en uit onze eigen ervaring. Details kunnen veranderen of niet op jouw situatie van toepassing zijn, dus controleer belangrijke punten voordat je iets onderneemt."
+    },
     "sources": "Bronnen",
     "sourceQuote": "‘{{text}}’",
     "neighbours": "Meer over dit onderwerp",

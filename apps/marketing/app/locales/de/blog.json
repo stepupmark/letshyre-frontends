@@ -58,6 +58,10 @@
     "copyLink": "Link kopieren",
     "copied": "Link kopiert",
     "related": "Weiterlesen",
+    "note": {
+      "title": "Bitte beachten",
+      "body": "Dieser Beitrag enthält allgemeine Informationen aus Online- und anderen Quellen sowie aus unserer eigenen Erfahrung. Details können sich ändern oder nicht auf deine Situation zutreffen. Prüfe Wichtiges daher, bevor du danach handelst."
+    },
     "sources": "Quellen",
     "sourceQuote": "„{{text}}“",
     "neighbours": "Mehr zu diesem Thema",

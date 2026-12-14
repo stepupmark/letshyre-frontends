@@ -17,6 +17,7 @@ import { mdxComponents } from "./components/mdx"
 import { PostCta } from "./components/post-cta"
 import { PostHeader } from "./components/post-header"
 import { PostNeighbours } from "./components/post-neighbours"
+import { PostNote } from "./components/post-note"
 import { PostShare } from "./components/post-share"
 import { PostSeries } from "./components/post-series"
 import { PostSources } from "./components/post-sources"
@@ -138,7 +139,8 @@ export function PostPage({
               <QuoteShare url={url} title={post.title} />
             </Suspense>
           )}
-          <div className="max-w-prose">
+          <div className="flex max-w-prose flex-col gap-10 sm:gap-12">
+            <PostNote />
             <PostSources sources={post.sources} />
           </div>
           <footer className="flex max-w-prose flex-col gap-6 border-t pt-8 print:hidden">

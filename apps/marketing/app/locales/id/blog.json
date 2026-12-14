@@ -58,6 +58,10 @@
     "copyLink": "Salin tautan",
     "copied": "Tautan disalin",
     "related": "Baca selanjutnya",
+    "note": {
+      "title": "Harap diperhatikan",
+      "body": "Artikel ini berisi informasi umum yang dihimpun dari sumber online dan sumber lain serta pengalaman kami sendiri. Detailnya bisa berubah atau tidak sesuai dengan situasi Anda, jadi periksa hal-hal penting sebelum bertindak."
+    },
     "sources": "Sumber",
     "sourceQuote": "“{{text}}”",
     "neighbours": "Lainnya dalam topik ini",

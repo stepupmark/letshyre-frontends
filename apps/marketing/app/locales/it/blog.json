@@ -58,6 +58,10 @@
     "copyLink": "Copia link",
     "copied": "Link copiato",
     "related": "Continua a leggere",
+    "note": {
+      "title": "Nota bene",
+      "body": "Questo articolo contiene informazioni generali, raccolte da fonti online e di altro tipo e dalla nostra esperienza. I dettagli possono cambiare o non adattarsi alla tua situazione, quindi verifica le cose importanti prima di agire."
+    },
     "sources": "Fonti",
     "sourceQuote": "«{{text}}»",
     "neighbours": "Altro su questo argomento",
