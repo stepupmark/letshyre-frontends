@@ -1,7 +1,11 @@
 import { payloadOf, xhrUpload } from "@workspace/api"
 
 import { api } from "@/lib/api"
-import { BUSINESS_PROOF, formatUdyam } from "@/lib/company-ids"
+import {
+  BUSINESS_PROOF,
+  BUSINESS_PROOF_TYPE,
+  formatUdyam,
+} from "@/lib/company-ids"
 import { joinAddress } from "@/lib/address"
 
 import type { Values } from "../schemas/onboarding-form.schema"
@@ -24,7 +28,7 @@ export async function submitKyc(
   } = values
   const form = new FormData()
   for (const [key, value] of Object.entries(rest)) form.append(key, value)
-  if (choice) form.append("business_proof_type", BUSINESS_PROOF[choice])
+  if (choice) form.append("business_proof_type", BUSINESS_PROOF_TYPE[choice])
   const proof =
     choice &&
     {

@@ -39,12 +39,15 @@ test("reads the chosen proof from business_proof_type", () => {
   expect(labels(gst)).toEqual(["GST certificate"])
   expect(hasKycProof(gst)).toBe(true)
 
-  const incorporation = kyc({ business_proof_type: "registration_certificate" })
+  const incorporation = kyc({
+    business_proof_type: "certificate_of_incorporation",
+    gst_certificate: FILE,
+  })
   expect(labels(incorporation)).toEqual(["Certificate of incorporation"])
   expect(hasKycProof(incorporation)).toBe(false)
 
   const udyam = kyc({
-    business_proof_type: "udyam_number",
+    business_proof_type: "udyam_registration_number",
     udyam_number: "UDYAM-KA-03-0004521",
   })
   expect(kycDocumentType(udyam)).toBe("Udyam registration number")
@@ -52,6 +55,15 @@ test("reads the chosen proof from business_proof_type", () => {
 
   expect(kycDocumentType(kyc({ business_proof_type: "pan_card" }))).toBe(
     "pan_card"
+  )
+})
+
+test("still reads the proof types older applications sent", () => {
+  expect(
+    kycDocumentType(kyc({ business_proof_type: "registration_certificate" }))
+  ).toBe("Certificate of incorporation")
+  expect(kycDocumentType(kyc({ business_proof_type: "udyam_number" }))).toBe(
+    "Udyam registration number"
   )
 })
 

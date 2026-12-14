@@ -20,7 +20,9 @@ describe("hasBusinessProof", () => {
   })
 
   it("lets in any proof type the API sends", () => {
-    expect(proof({ business_proof_type: "udyam_number" })).toBe(true)
+    expect(proof({ business_proof_type: "udyam_registration_number" })).toBe(
+      true
+    )
     expect(proof({ business_proof_type: "pan_card" })).toBe(true)
   })
 })

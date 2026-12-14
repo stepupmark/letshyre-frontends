@@ -95,7 +95,7 @@ const KYCS = [
     company_industry: "Healthcare",
     official_email: "admin@saffronhealth.example.com",
     created_at: "2026-11-25T14:00:00Z",
-    business_proof_type: "udyam_number",
+    business_proof_type: "udyam_registration_number",
     udyam_number: "UDYAM-KA-03-0004521",
     company_registration_number: null,
     gst_number: null,

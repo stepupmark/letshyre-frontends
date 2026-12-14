@@ -84,7 +84,7 @@ test("an empty field links straight to its input in the edit form", async ({
           kyc: {
             company_name: "Acme Labs",
             kyc_status: "pending",
-            business_proof_type: "registration_certificate",
+            business_proof_type: "certificate_of_incorporation",
           },
         },
       }),
@@ -111,7 +111,7 @@ test("an employer who gave a Udyam number sees it as their proof of business", a
           kyc: {
             company_name: "Acme Labs",
             kyc_status: "pending",
-            business_proof_type: "udyam_number",
+            business_proof_type: "udyam_registration_number",
             udyam_number: "UDYAM-KA-03-0004521",
           },
         },

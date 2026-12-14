@@ -15,6 +15,12 @@ describe("company ids", () => {
       "gst"
     )
     expect(
+      kycDocumentTypeOf({ business_proof_type: "certificate_of_incorporation" })
+    ).toBe("incorporation")
+    expect(
+      kycDocumentTypeOf({ business_proof_type: "udyam_registration_number" })
+    ).toBe("udyam")
+    expect(
       kycDocumentTypeOf({ business_proof_type: "registration_certificate" })
     ).toBe("incorporation")
     expect(kycDocumentTypeOf({ business_proof_type: "udyam_number" })).toBe(

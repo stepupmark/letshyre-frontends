@@ -46,9 +46,11 @@ const DOCUMENT_TYPES: Partial<Record<string, string>> = {
   udyam: "Udyam registration number",
 }
 
-// business_proof_type names the proof's own field; applications before it sent kyc_document_type
+// older applications name the proof's own field, or only have kyc_document_type
 const BUSINESS_PROOF: Partial<Record<string, string>> = {
   gst_certificate: "gst",
+  certificate_of_incorporation: "incorporation",
+  udyam_registration_number: "udyam",
   registration_certificate: "incorporation",
   udyam_number: "udyam",
 }
