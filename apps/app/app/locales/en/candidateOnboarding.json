@@ -112,7 +112,7 @@
     "noEducation": "None found."
   },
   "review": {
-    "lead": "One last look. You can change any of this later from your profile.",
+    "lead": "One last look. Check everything before you save your profile.",
     "photoReady": "Photo added",
     "missing": "Not done yet",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",

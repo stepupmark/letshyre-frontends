@@ -108,7 +108,7 @@
     "noEducation": "No se encontró nada."
   },
   "review": {
-    "lead": "Un último vistazo. Puede cambiar todo esto más tarde desde su perfil.",
+    "lead": "Un último vistazo. Revise todo antes de guardar su perfil.",
     "photoReady": "Foto añadida",
     "missing": "Aún no está hecho",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",

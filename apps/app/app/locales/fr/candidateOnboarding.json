@@ -108,7 +108,7 @@
     "noEducation": "Rien trouvé."
   },
   "review": {
-    "lead": "Un dernier coup d'œil. Vous pourrez tout modifier plus tard depuis votre profil.",
+    "lead": "Un dernier coup d'œil. Vérifiez tout avant d'enregistrer votre profil.",
     "photoReady": "Photo ajoutée",
     "missing": "Pas encore fait",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",
