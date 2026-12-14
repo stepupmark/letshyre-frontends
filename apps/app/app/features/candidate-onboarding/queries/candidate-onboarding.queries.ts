@@ -88,7 +88,8 @@ export const documentCheckQuery = (doc: DocumentToCheck) =>
       "candidate",
       "document-check",
       doc.field,
-      doc.proofType,
+      // only the proof letter is sent with a type
+      doc.field === "present_offer" ? doc.proofType : null,
       fingerprint(doc.file),
     ],
     queryFn: ({ signal }) => verifyDocument(doc, signal),
