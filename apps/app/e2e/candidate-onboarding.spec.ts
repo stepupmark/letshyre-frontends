@@ -363,8 +363,8 @@ test("a new candidate sets up their profile from photo to resume review", async 
     expect(jpegSize(sentBytes, 'filename="profile_photo.jpg"')).toEqual([
       720, 720,
     ])
-  expect(sent).not.toContain('name="notice_period_prof"')
-  expect(sent).toContain('name="present_offer"; filename="relieving.pdf"')
+  expect(sent).toContain('name="notice_period_prof"; filename="relieving.pdf"')
+  expect(sent).not.toContain('name="present_offer"')
 })
 
 test("signing out of onboarding leaves no draft on the device", async ({

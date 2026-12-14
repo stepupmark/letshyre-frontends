@@ -38,7 +38,7 @@ export function profileForm(values: Values, resume: Resume) {
   put("experience_letter", values.experience_letter ?? null)
   // a draft restored from before the letter was tied to a proof type can still hold one
   put(
-    "present_offer",
+    "notice_period_prof",
     values.notice_period_proof_type ? (values.present_offer ?? null) : null
   )
   put("notice_period_prof_type", values.notice_period_proof_type || null)

@@ -55,11 +55,12 @@ it("sends the relieving or offer letter only with a proof type", () => {
     },
   } as unknown as Resume
 
-  expect(profileForm(values, resume).has("present_offer")).toBe(false)
-  expect(
-    profileForm(
-      { ...values, notice_period_proof_type: "Offer Letter" },
-      resume
-    ).get("present_offer")
-  ).toBeInstanceOf(File)
+  expect(profileForm(values, resume).has("notice_period_prof")).toBe(false)
+  const sent = profileForm(
+    { ...values, notice_period_proof_type: "Offer Letter" },
+    resume
+  )
+  expect(sent.get("notice_period_prof")).toBeInstanceOf(File)
+  expect(sent.get("notice_period_prof_type")).toBe("Offer Letter")
+  expect(sent.has("present_offer")).toBe(false)
 })
