@@ -1,6 +1,6 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
-import { formatExperience } from "@/lib/experience"
+import { formatYearsMonths } from "@/lib/experience"
 
 import type { Notice } from "../lib/profile-format"
 
@@ -8,7 +8,7 @@ export function useYearsText(years: number | null | undefined) {
   const { t } = useTranslation("candidate")
   const locale = useLocale()
   if (years == null) return null
-  return formatExperience(years, locale) ?? t("profile.fresher")
+  return formatYearsMonths(years, locale) ?? t("profile.fresher")
 }
 
 export function useNoticeText(notice: Notice) {

@@ -7,7 +7,7 @@ import {
 } from "@workspace/ui/components/avatar"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { formatExperience } from "@/lib/experience"
+import { formatYearsMonths } from "@/lib/experience"
 
 import { initials, splitMatch, tidyPlace } from "../lib/result"
 import type { SearchResult } from "../schemas/candidate-search.schema"
@@ -57,7 +57,7 @@ export function Facts({
   const years = row.total_experience_years
   const facts = [
     tidyPlace(row.candidate_location),
-    years === null ? null : formatExperience(years, locale, "short"),
+    years === null ? null : formatYearsMonths(years, locale, "short"),
   ].filter(Boolean)
   if (facts.length === 0) return null
   return <span className={cn("block", className)}>{facts.join(" · ")}</span>

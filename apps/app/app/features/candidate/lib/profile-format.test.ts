@@ -42,10 +42,13 @@ describe("profile formatting", () => {
     expect(addressOf("  ")).toBeNull()
   })
 
-  it("turns decimal years into months or years and leaves real dates alone", () => {
-    expect(durationOf("0.11 years", "en")).toBe("1 month")
-    expect(durationOf("0.02 yrs", "en")).toBe("1 month")
-    expect(durationOf("2.46 Years", "en")).toBe("2.5 years")
+  it("reads years.months as months under a year, keeps the digits from a year up, and leaves real dates alone", () => {
+    expect(durationOf("0.2 years", "en")).toBe("2 months")
+    expect(durationOf("0.11 years", "en")).toBe("11 months")
+    expect(durationOf("0.1 yrs", "en")).toBe("1 month")
+    expect(durationOf("1.11 years", "en")).toBe("1.11 years")
+    expect(durationOf("2.10 Years", "en")).toBe("2.10 years")
+    expect(durationOf("1 year", "en")).toBe("1 year")
     expect(durationOf("Jan 2021 – Present", "en")).toBe("Jan 2021 – Present")
     expect(durationOf("  ", "en")).toBeNull()
   })

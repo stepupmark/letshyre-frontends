@@ -1,15 +1,21 @@
 import { joinAddress } from "@/lib/address"
+import { toApiYears } from "@/lib/experience"
 
 import type { Review } from "../schemas/candidate-onboarding.schema"
 import type { Values } from "../schemas/onboarding-form.schema"
 import type { Resume } from "../types"
 
-/** "2 years 6 months" → 2.5, summed across every job. */
-export const yearsOf = (experience: Review["experience"]) =>
+const YEARS_MONTHS = /^(\d+)(?:\.(\d+))?\s*(?:years?|yrs?)$/i
+
+/** Whole months across every job, from "1.11 years" (years.months) or "2 years 6 months". */
+export const monthsOf = (experience: Review["experience"]) =>
   experience.reduce((sum, job) => {
-    const years = /(\d+)\s*year/i.exec(job.duration)?.[1]
-    const months = /(\d+)\s*month/i.exec(job.duration)?.[1]
-    return sum + Number(years ?? 0) + Number(months ?? 0) / 12
+    const text = job.duration.trim()
+    const short = YEARS_MONTHS.exec(text)
+    if (short) return sum + Number(short[1]) * 12 + Number(short[2] ?? 0)
+    const years = /(\d+)\s*year/i.exec(text)?.[1]
+    const months = /(\d+)\s*month/i.exec(text)?.[1]
+    return sum + Number(years ?? 0) * 12 + Number(months ?? 0)
   }, 0)
 
 /** The multipart body the API expects; it spells "prof" its own way. */
@@ -53,7 +59,7 @@ export function profileForm(values: Values, resume: Resume) {
   put("experience", JSON.stringify(review.experience))
   put("projects", JSON.stringify(review.projects))
   put("certifications", JSON.stringify(review.certifications))
-  put("total_experience_years", yearsOf(review.experience).toFixed(1))
+  put("total_experience_years", toApiYears(monthsOf(review.experience)))
   const byRole: Record<string, number> = {}
   for (const job of review.experience)
     if (job.role) byRole[job.role] = (byRole[job.role] ?? 0) + 1

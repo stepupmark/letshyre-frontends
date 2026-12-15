@@ -350,7 +350,7 @@ test("a new candidate sets up their profile from photo to resume review", async 
   expect(field("notice_period_prof_type")).toBe("Relieving Letter")
   expect(field("selected_role")).toBe("Frontend Developer")
   expect(field("resume_id")).toBe("88")
-  expect(field("total_experience_years")).toBe("2.5")
+  expect(field("total_experience_years")).toBe("2.6")
   expect(field("is_profile")).toBe("true")
   expect(JSON.parse(field("parsed_resume_data") ?? "{}")).toMatchObject({
     skills: ["React", "CSS"],

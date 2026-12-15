@@ -2,7 +2,7 @@ import { expect, it } from "vitest"
 
 import type { Values } from "../schemas/onboarding-form.schema"
 import type { Resume } from "../types"
-import { profileForm, yearsOf } from "./candidate-onboarding"
+import { monthsOf, profileForm } from "./candidate-onboarding"
 
 const job = (duration: string) => ({
   role: "",
@@ -13,9 +13,12 @@ const job = (duration: string) => ({
 
 it("adds up years and months across jobs, ignoring what it can't read", () => {
   expect(
-    yearsOf([job("2 years 6 months"), job("1 Year"), job("8 months")])
-  ).toBeCloseTo(4.17, 2)
-  expect(yearsOf([job("Jan 2020 – Present")])).toBe(0)
+    monthsOf([job("2 years 6 months"), job("1 Year"), job("8 months")])
+  ).toBe(50)
+  expect(monthsOf([job("1.1 years"), job("0.11 years"), job("0.2 yrs")])).toBe(
+    26
+  )
+  expect(monthsOf([job("Jan 2020 – Present")])).toBe(0)
 })
 
 it("sends the relieving or offer letter only with a proof type", () => {

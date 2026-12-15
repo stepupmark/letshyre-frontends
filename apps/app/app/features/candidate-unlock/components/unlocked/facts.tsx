@@ -1,6 +1,6 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
-import { formatExperience } from "@/lib/experience"
+import { formatYearsMonths } from "@/lib/experience"
 import { StatusBadge } from "@/components/status-badge"
 import { formatScorePercent } from "@/lib/format"
 import { bandOf, toneOf } from "@/lib/score-band"
@@ -15,7 +15,8 @@ export function Blank() {
 export function Experience({ row }: { row: Unlocked }) {
   const locale = useLocale()
   const value = row.candidate_total_experience_years
-  const years = value === null ? null : formatExperience(value, locale, "short")
+  const years =
+    value === null ? null : formatYearsMonths(value, locale, "short")
   if (years === null) return <Blank />
   return <span className="tabular-nums">{years}</span>
 }

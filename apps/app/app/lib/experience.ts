@@ -7,33 +7,39 @@ export const yearsFromApi = (value: number | string | null | undefined) => {
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(raw)
   if (!match) return null
   const years = Number(match[1])
-  const months = Number(match[2] ?? 0)
+  const part = match[2] ?? "0"
+  // a two-decimal column pads "1.7" to "1.70"
+  const months = Number(
+    Number(part) > 11 && part.endsWith("0") ? part.slice(0, -1) : part
+  )
   if (months > 11) return Number(raw)
   return years + months / 12
 }
+
+/** 41 months → "3.5"; 47 → "3.11". */
+export const toApiYears = (months: number) =>
+  `${Math.floor(months / 12)}.${months % 12}`
 
 export const experienceYears = z
   .union([z.number(), z.string()])
   .nullish()
   .transform(yearsFromApi)
 
-/** 1.8333 → "1 year, 10 months"; null when it rounds to under a month. */
-export function formatExperience(
+/** 3.5 → "3.6 years", 3.9167 → "3.11 years" (years.months), 0.75 → "9 months"; null under a month. */
+export function formatYearsMonths(
   years: number,
   locale: string,
   unitDisplay: "long" | "short" = "long"
 ) {
   const total = Math.round(years * 12)
   if (total <= 0) return null
-  const unit = (value: number, name: "year" | "month") =>
-    new Intl.NumberFormat(locale, {
-      style: "unit",
-      unit: name,
-      unitDisplay,
-    }).format(value)
-  const parts = [
-    total >= 12 ? unit(Math.floor(total / 12), "year") : null,
-    total % 12 ? unit(total % 12, "month") : null,
-  ].filter((part) => part !== null)
-  return new Intl.ListFormat(locale, { type: "unit" }).format(parts)
+  const months = total % 12
+  const digits = total >= 12 && months ? String(months).length : 0
+  return new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: total < 12 ? "month" : "year",
+    unitDisplay,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(total < 12 ? total : Math.floor(total / 12) + months / 10 ** digits)
 }

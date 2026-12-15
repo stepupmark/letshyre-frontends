@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 import type { KeyboardEvent } from "react"
 
-import { formatExperience } from "@/lib/experience"
+import { formatYearsMonths } from "@/lib/experience"
 import { StatusBadge } from "@/components/status-badge"
 import { spring } from "@/lib/motion"
 import { relativeTime } from "@/lib/relative-time"
@@ -38,7 +38,7 @@ export function ResultRow({
   const years =
     row.total_experience_years === null
       ? null
-      : formatExperience(row.total_experience_years, locale, "short")
+      : formatYearsMonths(row.total_experience_years, locale, "short")
   const skills = row.skills_preview ?? []
   const interviews = row.completed_interviews_count ?? 0
   const activity = [
