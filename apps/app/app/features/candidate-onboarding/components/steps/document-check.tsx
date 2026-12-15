@@ -60,32 +60,42 @@ export function CheckStatus({
     check.status === "checking"
       ? t(`checks.stages.${stage}`)
       : check.status === "failed"
-        ? t("checks.failed")
+        ? t("checks.unchecked")
         : check.kind === "verified"
           ? t("checks.verified")
           : t("checks.needsAttention")
 
   return (
     <div className="flex flex-col gap-2 ps-13.5">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <p
           role="status"
           className={cn(
             "text-xs",
-            check.status === "done"
-              ? verified
+            check.status === "checking"
+              ? "text-muted-foreground"
+              : verified
                 ? "font-medium text-success"
                 : "font-medium text-danger"
-              : "text-muted-foreground"
           )}
         >
           <RollingText text={line} />
         </p>
         {check.status === "failed" && (
-          <Button variant="outline" size="xs" onClick={check.retry}>
-            <RotateCw />
-            {t("checks.retry")}
-          </Button>
+          <>
+            <Button
+              variant="outline"
+              size="xs"
+              data-retry
+              onClick={check.retry}
+            >
+              <RotateCw />
+              {t("checks.retry")}
+            </Button>
+            <Button variant="ghost" size="xs" onClick={remove}>
+              {t("checks.remove")}
+            </Button>
+          </>
         )}
       </div>
 

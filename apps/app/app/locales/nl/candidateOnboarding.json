@@ -195,7 +195,7 @@
     },
     "verified": "Geverifieerd",
     "needsAttention": "Controle nodig",
-    "failed": "Deze brief kon niet worden gecontroleerd. Hij blijft bijgevoegd.",
+    "unchecked": "Deze brief kon niet worden gecontroleerd. Controleer hem opnieuw of verwijder hem.",
     "retry": "Opnieuw controleren",
     "wrongType": "Dit lijkt een ander document",
     "notVerified": "We konden deze brief niet verifiëren",

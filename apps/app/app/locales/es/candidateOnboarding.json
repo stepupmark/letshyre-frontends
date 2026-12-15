@@ -197,7 +197,7 @@
     },
     "verified": "Verificada",
     "needsAttention": "Requiere revisión",
-    "failed": "No pudimos revisar esta carta. Sigue adjunta.",
+    "unchecked": "No pudimos revisar esta carta. Vuelve a revisarla o quítala.",
     "retry": "Revisar de nuevo",
     "wrongType": "Parece un documento diferente",
     "notVerified": "No pudimos verificar esta carta",

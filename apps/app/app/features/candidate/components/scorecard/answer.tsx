@@ -67,11 +67,16 @@ export function Answer({ q, own }: { q: Question; own: boolean }) {
   if (type === "AUDIO") {
     const audio = safeUrl(q.candidate_audio_file_url)
     return audio ? (
+      // listen only: no download button and no "Save audio as…" menu
       // eslint-disable-next-line jsx-a11y/media-has-caption
       <audio
         controls
         preload="none"
         src={audio}
+        controlsList="nodownload"
+        onContextMenu={(event) => {
+          event.preventDefault()
+        }}
         className="w-full print:hidden"
       >
         {t("answers.audioUnsupported")}

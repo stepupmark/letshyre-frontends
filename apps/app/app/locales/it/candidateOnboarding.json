@@ -197,7 +197,7 @@
     },
     "verified": "Verificata",
     "needsAttention": "Da rivedere",
-    "failed": "Impossibile controllare questa lettera. Resta allegata.",
+    "unchecked": "Impossibile controllare questa lettera. Controllala di nuovo o rimuovila.",
     "retry": "Controlla di nuovo",
     "wrongType": "Sembra un documento diverso",
     "notVerified": "Non siamo riusciti a verificare questa lettera",

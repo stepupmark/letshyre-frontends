@@ -199,7 +199,7 @@
     },
     "verified": "Verified",
     "needsAttention": "Needs attention",
-    "failed": "Couldn't check this letter. It's still attached.",
+    "unchecked": "Couldn't check this letter. Check again or remove it.",
     "retry": "Check again",
     "wrongType": "This looks like a different document",
     "notVerified": "We couldn't verify this letter",

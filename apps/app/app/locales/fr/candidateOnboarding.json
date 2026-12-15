@@ -197,7 +197,7 @@
     },
     "verified": "Vérifiée",
     "needsAttention": "À revoir",
-    "failed": "Impossible de vérifier cette lettre. Elle reste jointe.",
+    "unchecked": "Impossible de vérifier cette lettre. Vérifiez-la à nouveau ou retirez-la.",
     "retry": "Vérifier à nouveau",
     "wrongType": "Il semble s'agir d'un autre document",
     "notVerified": "Nous n'avons pas pu vérifier cette lettre",

@@ -19,7 +19,7 @@ export type DocumentChecks = ReturnType<typeof useDocumentChecks>
 
 const FIELDS = ["notice_period_proof_type", ...DOCUMENTS] as const
 
-/** Checks every attached letter; a letter that isn't what it claims blocks the form. */
+/** Checks every attached letter; one that failed its check or isn't what it claims blocks the form. */
 export function useDocumentChecks(control: Control<Values>) {
   const queryClient = useQueryClient()
   const [proofType, ...files] = useWatch({ control, name: FIELDS })
@@ -51,10 +51,13 @@ export function useDocumentChecks(control: Control<Values>) {
 
   const blocking = DOCUMENTS.filter((field) => {
     const check = byField[field]
-    return check?.status === "done" && check.kind === "mismatch"
+    return (
+      check?.status === "failed" ||
+      (check?.status === "done" && check.kind === "mismatch")
+    )
   })
 
-  // waits for checks still running; a check that couldn't run doesn't block
+  // waits for checks still running and runs failed ones again
   const settle = async () => {
     const settled = await Promise.allSettled(
       docs.map((doc) => queryClient.query(documentCheckQuery(doc)))
@@ -63,7 +66,7 @@ export function useDocumentChecks(control: Control<Values>) {
       .filter((_, i) => {
         const result = settled[i]
         return (
-          result?.status === "fulfilled" && result.value.kind === "mismatch"
+          result?.status !== "fulfilled" || result.value.kind === "mismatch"
         )
       })
       .map(({ field }) => field)

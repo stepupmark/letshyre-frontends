@@ -32,10 +32,15 @@ test("a new candidate sets up their profile from photo to resume review", async 
   let polls = 0
   let uploads = 0
   let proofCheck = ""
+  let holdCheck = true
   await api({
     "POST /user/v1/verify_candidate_document/": async (route) => {
       const body = route.request().postData() ?? ""
       if (body.includes('name="notice_period_prof"')) proofCheck = body
+      if (body.includes('filename="broken.pdf"'))
+        return reply(route, { success: false, message: "Server error" }, 500)
+      if (body.includes('filename="relieving.pdf"'))
+        while (holdCheck) await new Promise((wait) => setTimeout(wait, 50))
       const wrong = body.includes('filename="wrong.pdf"')
       const data = {
         expected_doc_type: "RELIEVING_LETTER",
@@ -283,6 +288,16 @@ test("a new candidate sets up their profile from photo to resume review", async 
   // a chosen proof type needs its letter before moving on
   await page.getByRole("button", { name: "Continue" }).click()
   await expect(page.getByText("Upload this document")).toBeVisible()
+  // a letter whose check failed holds the step until it's checked or removed
+  await files.nth(0).setInputFiles(pdf("broken.pdf"))
+  await expect(
+    page.getByText("Couldn't check this letter. Check again or remove it.")
+  ).toBeVisible()
+  await expect(documents.getByText("1 needs attention")).toBeVisible()
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByRole("button", { name: "Check again" })).toBeFocused()
+  await page.getByRole("button", { name: "Remove", exact: true }).click()
+  await expect(page.getByText("broken.pdf")).toBeHidden()
   await files.nth(0).setInputFiles(pdf("wrong.pdf"))
   await expect(page.getByText("Upload this document")).toBeHidden()
   // a letter that isn't what it claims holds the step until it's replaced
@@ -303,10 +318,15 @@ test("a new candidate sets up their profile from photo to resume review", async 
   await expect(
     page.getByText("This looks like a different document")
   ).toBeHidden()
+  // Continue waits for a check still running instead of skipping it
+  await expect(page.getByText("Reading the letter")).toBeVisible()
+  await page.getByRole("button", { name: "Continue" }).click()
+  await expect(page.getByRole("button", { name: "Continue" })).toBeDisabled()
+  await expect(page.getByRole("heading", { name: "Your resume" })).toBeHidden()
+  holdCheck = false
   expect(proofCheck).toMatch(
     /name="notice_period_prof_type"\r\n\r\nRelieving Letter/
   )
-  await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByRole("heading", { name: "Your resume" })).toBeVisible()
   // the server's reason and missing fields are shown as sent

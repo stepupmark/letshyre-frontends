@@ -24,6 +24,12 @@ const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const api = new URL(env.VITE_API_BASE_URL).origin
 // uploaded photos, resumes and recordings are served by the API
 const media = [api]
+// recorded voice answers play from presigned S3 URLs; the global endpoint can
+// redirect to the regional one, and CSP checks the redirect target too
+const voiceAnswers = [
+  "https://letshyre-aws-prod.s3.amazonaws.com",
+  "https://letshyre-aws-prod.s3.ap-south-1.amazonaws.com",
+]
 // the invitation preview frame shows the logo the API puts in every email
 const emailAssets = ["https://letshyre.com"]
 
@@ -37,7 +43,7 @@ const policy = pagePolicy(html, {
   frame: ["https://api.razorpay.com"],
   connect: [api, "https://api.razorpay.com", "https://lumberjack.razorpay.com"],
   img: ["blob:", ...media, ...emailAssets],
-  media: ["blob:", ...media],
+  media: ["blob:", ...media, ...voiceAnswers],
 })
 writeFileSync(join(ROOT, "build/csp.map"), nginxMap(new Map(), policy))
 if (policy.length > POLICY_MAX) {

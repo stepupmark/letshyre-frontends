@@ -143,14 +143,10 @@ export function CandidateOnboarding({
   // the upload can't resume, so leaving mid-way needs a second thought
   useUnloadWarning(submit.isPending)
 
-  // after the error renders, so the invalid control is the one focused
-  const focusResume = () => {
+  // after the error renders, so the control it points at is the one focused
+  const focusLater = (selector: string, root: ParentNode | null = document) => {
     requestAnimationFrame(() => {
-      resumeBox.current
-        ?.querySelector<HTMLElement>(
-          '[aria-invalid="true"], input[type="file"], [role="radio"][tabindex="0"]'
-        )
-        ?.focus()
+      root?.querySelector<HTMLElement>(selector)?.focus()
     })
   }
 
@@ -199,9 +195,12 @@ export function CandidateOnboarding({
       validate: async () => {
         if (!(await form.trigger([...STEPS.documents], { shouldFocus: true })))
           return false
-        document.querySelector<HTMLElement>("[data-replace]")?.focus()
-        return checks.blocking.length === 0
+        if ((await checks.settle()).length === 0) return true
+        focusLater("[data-replace], [data-retry]")
+        return false
       },
+      isComplete: () =>
+        isDone("documents", form.getValues()) && checks.blocking.length === 0,
     },
     {
       id: "resume",
@@ -209,7 +208,11 @@ export function CandidateOnboarding({
       validate: () => {
         const problem = resumeProblem()
         setResumeError(problem)
-        if (problem) focusResume()
+        if (problem)
+          focusLater(
+            '[aria-invalid="true"], input[type="file"], [role="radio"][tabindex="0"]',
+            resumeBox.current
+          )
         return problem === undefined
       },
       isComplete: () => resumeProblem() === undefined,

@@ -193,7 +193,7 @@
     },
     "verified": "Terverifikasi",
     "needsAttention": "Perlu diperiksa",
-    "failed": "Surat ini tidak dapat diperiksa. Surat tetap terlampir.",
+    "unchecked": "Surat ini tidak dapat diperiksa. Periksa lagi atau hapus surat ini.",
     "retry": "Periksa lagi",
     "wrongType": "Ini tampaknya dokumen yang berbeda",
     "notVerified": "Kami tidak dapat memverifikasi surat ini",

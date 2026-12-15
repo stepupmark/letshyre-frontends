@@ -195,7 +195,7 @@
     },
     "verified": "Bestätigt",
     "needsAttention": "Bitte prüfen",
-    "failed": "Dieser Brief konnte nicht geprüft werden. Er bleibt angehängt.",
+    "unchecked": "Dieser Brief konnte nicht geprüft werden. Prüfen Sie ihn erneut oder entfernen Sie ihn.",
     "retry": "Erneut prüfen",
     "wrongType": "Das scheint ein anderes Dokument zu sein",
     "notVerified": "Wir konnten diesen Brief nicht bestätigen",
