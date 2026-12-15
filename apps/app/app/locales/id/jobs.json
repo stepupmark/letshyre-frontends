@@ -243,5 +243,22 @@
   "recent": {
     "heading": "Lowongan terbaru",
     "all": "Semua lowongan"
+  },
+  "applicants": {
+    "title": "Pelamar",
+    "lead_other": "{{count}} melamar",
+    "leadEmpty": "Belum ada yang melamar.",
+    "emptyTitle": "Belum ada pelamar",
+    "emptyBody": "Orang yang melamar pekerjaan ini muncul di sini. Anda juga bisa mencari orang di kumpulan kandidat.",
+    "pool": "Buka kumpulan kandidat",
+    "appliedOn": "Melamar {{when}}",
+    "unnamed": "Kandidat tanpa nama",
+    "status": {
+      "applied": "Melamar",
+      "shortlisted": "Masuk daftar pendek",
+      "selected": "Terpilih",
+      "hired": "Diterima kerja",
+      "rejected": "Ditolak"
+    }
   }
 }

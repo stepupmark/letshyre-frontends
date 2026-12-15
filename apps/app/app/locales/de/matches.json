@@ -33,15 +33,6 @@
     "experience_other": "{{count}} Jahre Erfahrung",
     "noSkills": "Für diese Person gibt es noch keine Skill-Daten."
   },
-  "applicants": {
-    "title": "Bewerber",
-    "lead_one": "{{count}} beworben · bester Match zuerst",
-    "lead_other": "{{count}} beworben · bester Match zuerst",
-    "leadEmpty": "Noch hat sich niemand beworben.",
-    "emptyTitle": "Noch keine Bewerber",
-    "emptyBody": "Bewerber erscheinen hier, sobald sie das KI-Interview abgeschlossen haben. Sie können auch im Kandidatenpool suchen.",
-    "pool": "Kandidatenpool öffnen"
-  },
   "errorTitle": "Die Bewerbungen wurden nicht geladen.",
   "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "scope": {

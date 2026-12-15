@@ -220,35 +220,48 @@ test("a job is edited in place", async ({ page, api, signInAs }) => {
   })
 })
 
-test("applicants are reviewed best match first, one after another", async ({
+test("a job's applicants are listed with their status, a page at a time", async ({
   page,
+  api,
   signInAs,
 }) => {
-  test.skip(
-    test.info().project.name === "mobile",
-    "j/k review is a keyboard feature"
-  )
+  const pages: string[] = []
+  await api({
+    "GET /user/v1/employer_candidate_job_management/101/": async (route) => {
+      const asked = new URL(route.request().url()).searchParams.get("page")
+      pages.push(asked ?? "")
+      const second = asked === "2"
+      await reply(route, {
+        success: true,
+        data: {
+          count: 3,
+          total_pages: 2,
+          results: second
+            ? [{ id: 503, name: "Meera Iyer", status: "REJECTED" }]
+            : [
+                { id: 501, name: "Arjun Mehta", status: "Shortlisted" },
+                { id: 502, name: "Kavya Rao", status: null },
+              ],
+        },
+      })
+    },
+  })
   await signInAs("employer")
   await page.goto("/employer/jobs/101/applicants")
 
-  await expect(page.getByText("3 applied · best match first")).toBeVisible()
-  const rows = page.getByRole("row")
-  await expect(rows.nth(1)).toContainText("Arjun Mehta")
-  await expect(rows.nth(1).getByText("86%", { exact: true })).toBeVisible()
-  await expect(rows.nth(3)).toContainText("Meera Iyer")
+  await expect(page.getByText("3 applicants")).toBeVisible()
+  const rows = page
+    .getByRole("list", { name: "Applicants" })
+    .getByRole("listitem")
+  await expect(rows.nth(0)).toContainText("Arjun Mehta")
+  await expect(rows.nth(0)).toContainText("Shortlisted")
+  // no status yet reads as applied
+  await expect(rows.nth(1)).toContainText("Applied")
   await axe(page)
 
-  await page.keyboard.press("j")
-  await page.keyboard.press("Enter")
-  const sheet = page.getByRole("dialog", { name: "Arjun Mehta" })
-  await sheet.getByRole("button", { name: "Why this match" }).click()
-  await expect(sheet.getByText("Five years of React")).toBeVisible()
-  await expect(sheet.getByText("1 of 3")).toBeVisible()
-  await page.keyboard.press("j")
-  await expect(page.getByRole("dialog", { name: "Kavya Rao" })).toBeVisible()
-  await expect(page).toHaveURL(/candidate=7/)
-
-  await page.keyboard.press("Escape")
-  await page.getByRole("tab", { name: /Under 40/ }).click()
-  await expect(page.getByRole("row")).toHaveCount(2)
+  await page.getByRole("button", { name: "Next" }).click()
+  await expect(page).toHaveURL(/page=2/)
+  await expect(rows).toHaveCount(1)
+  await expect(rows).toContainText("Rejected")
+  expect(pages).toEqual(["1", "2"])
 })

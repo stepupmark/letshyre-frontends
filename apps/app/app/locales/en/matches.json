@@ -33,15 +33,6 @@
     "experience_other": "{{count}} years of experience",
     "noSkills": "No skills data for this candidate yet."
   },
-  "applicants": {
-    "title": "Applicants",
-    "lead_one": "{{count}} applied · best match first",
-    "lead_other": "{{count}} applied · best match first",
-    "leadEmpty": "No one has applied yet.",
-    "emptyTitle": "No applicants yet",
-    "emptyBody": "Applicants show up here once they finish the AI interview. You can also find people in the candidate pool.",
-    "pool": "Open the candidate pool"
-  },
   "errorTitle": "Applicants didn't load.",
   "errorBody": "Check your connection and try again.",
   "scope": {

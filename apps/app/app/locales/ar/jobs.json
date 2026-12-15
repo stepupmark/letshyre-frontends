@@ -268,5 +268,27 @@
   "recent": {
     "heading": "أحدث الوظائف",
     "all": "كل الوظائف"
+  },
+  "applicants": {
+    "title": "المتقدمون",
+    "lead_zero": "لا متقدمين",
+    "lead_one": "متقدم واحد",
+    "lead_two": "متقدمان",
+    "lead_few": "{{count}} متقدمين",
+    "lead_many": "{{count}} متقدمًا",
+    "lead_other": "{{count}} متقدم",
+    "leadEmpty": "لم يتقدم أحد بعد.",
+    "emptyTitle": "لا متقدمين بعد",
+    "emptyBody": "يظهر هنا من يتقدم إلى هذه الوظيفة. يمكنك أيضًا البحث عن أشخاص في مجموعة المرشحين.",
+    "pool": "فتح مجموعة المرشحين",
+    "appliedOn": "تقدّم {{when}}",
+    "unnamed": "مرشح بلا اسم",
+    "status": {
+      "applied": "متقدم",
+      "shortlisted": "في القائمة المختصرة",
+      "selected": "مقبول",
+      "hired": "تم التوظيف",
+      "rejected": "مرفوض"
+    }
   }
 }

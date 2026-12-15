@@ -253,5 +253,24 @@
   "recent": {
     "heading": "Vagas recentes",
     "all": "Todas as vagas"
+  },
+  "applicants": {
+    "title": "Candidatos",
+    "lead_one": "{{count}} candidatura",
+    "lead_many": "{{count}} candidaturas",
+    "lead_other": "{{count}} candidaturas",
+    "leadEmpty": "Ninguém se candidatou ainda.",
+    "emptyTitle": "Ainda não há candidatos",
+    "emptyBody": "Quem se candidatar a esta vaga aparece aqui. Você também pode procurar pessoas no banco de candidatos.",
+    "pool": "Abrir o banco de candidatos",
+    "appliedOn": "Candidatou-se {{when}}",
+    "unnamed": "Candidato sem nome",
+    "status": {
+      "applied": "Candidatou-se",
+      "shortlisted": "Pré-selecionado",
+      "selected": "Selecionado",
+      "hired": "Contratado",
+      "rejected": "Recusado"
+    }
   }
 }

@@ -248,5 +248,23 @@
   "recent": {
     "heading": "Neueste Stellen",
     "all": "Alle Stellen"
+  },
+  "applicants": {
+    "title": "Bewerber",
+    "lead_one": "{{count}} beworben",
+    "lead_other": "{{count}} beworben",
+    "leadEmpty": "Noch hat sich niemand beworben.",
+    "emptyTitle": "Noch keine Bewerber",
+    "emptyBody": "Wer sich auf diese Stelle bewirbt, erscheint hier. Personen finden Sie auch im Kandidatenpool.",
+    "pool": "Kandidatenpool öffnen",
+    "appliedOn": "Beworben {{when}}",
+    "unnamed": "Kandidat ohne Namen",
+    "status": {
+      "applied": "Beworben",
+      "shortlisted": "In der engeren Wahl",
+      "selected": "Ausgewählt",
+      "hired": "Eingestellt",
+      "rejected": "Abgelehnt"
+    }
   }
 }

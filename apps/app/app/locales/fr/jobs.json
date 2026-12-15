@@ -253,5 +253,24 @@
   "recent": {
     "heading": "Offres récentes",
     "all": "Toutes les offres"
+  },
+  "applicants": {
+    "title": "Candidats",
+    "lead_one": "{{count}} candidature",
+    "lead_many": "{{count}} candidatures",
+    "lead_other": "{{count}} candidatures",
+    "leadEmpty": "Personne n'a encore postulé.",
+    "emptyTitle": "Aucun candidat pour l'instant",
+    "emptyBody": "Les personnes qui postulent à cette offre apparaissent ici. Vous pouvez aussi chercher dans le vivier de candidats.",
+    "pool": "Ouvrir le vivier de candidats",
+    "appliedOn": "A postulé {{when}}",
+    "unnamed": "Candidat sans nom",
+    "status": {
+      "applied": "Candidature reçue",
+      "shortlisted": "Présélectionné",
+      "selected": "Retenu",
+      "hired": "Embauché",
+      "rejected": "Refusé"
+    }
   }
 }

@@ -104,3 +104,19 @@ export const parsedJdSchema = z.looseObject({
 })
 
 export type ParsedJd = z.infer<typeof parsedJdSchema>
+
+const applicantSchema = z.looseObject({
+  id,
+  name: text,
+  profile_photo: text,
+  status: text,
+  created_at: text,
+})
+
+export type Applicant = z.infer<typeof applicantSchema>
+
+export const applicantsPageSchema = z.looseObject({
+  results: z.array(applicantSchema).catch([]),
+  count: z.number().nullish(),
+  total_pages: z.number().nullish(),
+})

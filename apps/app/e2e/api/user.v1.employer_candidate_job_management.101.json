@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "count": 3,
+    "total_pages": 1,
+    "results": [
+      {
+        "id": 501,
+        "name": "Arjun Mehta",
+        "profile_photo": null,
+        "status": "Shortlisted",
+        "created_at": "2026-12-10T09:30:00Z"
+      },
+      {
+        "id": 502,
+        "name": "Kavya Rao",
+        "profile_photo": null,
+        "status": "Applied",
+        "created_at": "2026-12-12T14:00:00Z"
+      },
+      {
+        "id": 503,
+        "name": "Meera Iyer",
+        "profile_photo": null,
+        "status": "REJECTED",
+        "created_at": "2026-12-01T11:15:00Z"
+      }
+    ]
+  }
+}

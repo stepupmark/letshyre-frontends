@@ -243,5 +243,22 @@
   "recent": {
     "heading": "최근 채용 공고",
     "all": "모든 채용 공고"
+  },
+  "applicants": {
+    "title": "지원자",
+    "lead_other": "{{count}}명 지원",
+    "leadEmpty": "아직 지원한 사람이 없어요.",
+    "emptyTitle": "아직 지원자가 없어요",
+    "emptyBody": "이 채용에 지원한 사람이 여기에 표시돼요. 후보자 풀에서 사람을 찾을 수도 있어요.",
+    "pool": "후보자 풀 열기",
+    "appliedOn": "{{when}} 지원",
+    "unnamed": "이름 없는 후보자",
+    "status": {
+      "applied": "지원함",
+      "shortlisted": "서류 통과",
+      "selected": "최종 선발",
+      "hired": "채용됨",
+      "rejected": "불합격"
+    }
   }
 }

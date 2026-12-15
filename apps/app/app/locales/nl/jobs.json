@@ -248,5 +248,23 @@
   "recent": {
     "heading": "Recente vacatures",
     "all": "Alle vacatures"
+  },
+  "applicants": {
+    "title": "Sollicitanten",
+    "lead_one": "{{count}} sollicitant",
+    "lead_other": "{{count}} sollicitanten",
+    "leadEmpty": "Er heeft nog niemand gesolliciteerd.",
+    "emptyTitle": "Nog geen sollicitanten",
+    "emptyBody": "Wie op deze vacature solliciteert, verschijnt hier. Je kunt ook mensen zoeken in de kandidatenpool.",
+    "pool": "Kandidatenpool openen",
+    "appliedOn": "Gesolliciteerd {{when}}",
+    "unnamed": "Kandidaat zonder naam",
+    "status": {
+      "applied": "Gesolliciteerd",
+      "shortlisted": "Op de shortlist",
+      "selected": "Geselecteerd",
+      "hired": "Aangenomen",
+      "rejected": "Afgewezen"
+    }
   }
 }

@@ -4,7 +4,11 @@ import { queryOptions } from "@tanstack/react-query"
 import { api } from "@/lib/api"
 
 import { capitalised } from "../lib/employer-jobs"
-import { jobSchema, jobsPageSchema } from "../schemas/employer-jobs.schema"
+import {
+  applicantsPageSchema,
+  jobSchema,
+  jobsPageSchema,
+} from "../schemas/employer-jobs.schema"
 import type { JobTab } from "../types"
 
 interface PageParams {
@@ -58,5 +62,33 @@ export const allJobsQuery = () =>
       )
       return [first, ...rest].flatMap((page) => page.results)
     },
+    staleTime: 30_000,
+  })
+
+export const applicantsQuery = (jobId: string, page: number) =>
+  queryOptions({
+    queryKey: ["employer", "jobs", "applicants", jobId, page],
+    queryFn: async () => {
+      const data = parseWith(
+        applicantsPageSchema,
+        payloadOf(
+          await api.get(
+            apiPath`user/v1/employer_candidate_job_management/${jobId}/`,
+            { query: { page } }
+          )
+        )
+      )
+      return {
+        applicants: data.results,
+        // without a count, the total is only known when everything fits on one page
+        total:
+          data.count ??
+          ((data.total_pages ?? 1) <= 1 ? data.results.length : null),
+        pages: Math.max(1, data.total_pages ?? 1),
+      }
+    },
+    // keep the last page on screen while paging, but not across jobs
+    placeholderData: (previous, previousQuery) =>
+      previousQuery?.queryKey[3] === jobId ? previous : undefined,
     staleTime: 30_000,
   })

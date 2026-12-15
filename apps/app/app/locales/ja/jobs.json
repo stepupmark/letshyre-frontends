@@ -243,5 +243,22 @@
   "recent": {
     "heading": "最近の求人",
     "all": "すべての求人"
+  },
+  "applicants": {
+    "title": "応募者",
+    "lead_other": "応募 {{count}} 件",
+    "leadEmpty": "まだ応募はありません。",
+    "emptyTitle": "応募者はまだいません",
+    "emptyBody": "この求人に応募した人がここに表示されます。候補者プールから探すこともできます。",
+    "pool": "候補者プールを開く",
+    "appliedOn": "{{when}}に応募",
+    "unnamed": "名前のない候補者",
+    "status": {
+      "applied": "応募済み",
+      "shortlisted": "選考中",
+      "selected": "内定",
+      "hired": "採用",
+      "rejected": "不採用"
+    }
   }
 }

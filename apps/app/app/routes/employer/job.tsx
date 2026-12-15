@@ -4,8 +4,12 @@ import { href, useMatch } from "react-router"
 
 import { AppLink } from "@/components/app-link"
 import { EmptyState } from "@/components/empty-state"
-import { isJobId, JobDetail, jobQuery } from "@/features/employer-jobs"
-import { matchesQuery } from "@/features/job-matches"
+import {
+  applicantsQuery,
+  isJobId,
+  JobDetail,
+  jobQuery,
+} from "@/features/employer-jobs"
 import { namespaces } from "@/lib/i18n"
 import { buttonLink } from "@/lib/button-link"
 
@@ -32,7 +36,7 @@ export default function JobPage({ params }: Route.ComponentProps) {
           editing={editing}
           onApplicantsIntent={() => {
             client
-              .query(matchesQuery(params.jobId, true))
+              .query(applicantsQuery(params.jobId, 1))
               .catch(() => undefined)
           }}
         />

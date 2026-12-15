@@ -31,14 +31,6 @@
     "experience_other": "Pengalaman {{count}} tahun",
     "noSkills": "Belum ada data keahlian untuk kandidat ini."
   },
-  "applicants": {
-    "title": "Pelamar",
-    "lead_other": "{{count}} melamar · kecocokan terbaik dulu",
-    "leadEmpty": "Belum ada yang melamar.",
-    "emptyTitle": "Belum ada pelamar",
-    "emptyBody": "Pelamar muncul di sini setelah menyelesaikan wawancara AI. Anda juga bisa mencari di kumpulan kandidat.",
-    "pool": "Buka kumpulan kandidat"
-  },
   "errorTitle": "Pelamar gagal dimuat.",
   "errorBody": "Periksa koneksi lalu coba lagi.",
   "scope": {

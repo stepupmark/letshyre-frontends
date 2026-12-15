@@ -35,16 +35,6 @@
     "experience_other": "{{count}} anos de experiência",
     "noSkills": "Ainda não há dados de habilidades deste candidato."
   },
-  "applicants": {
-    "title": "Candidatos",
-    "lead_one": "{{count}} candidatura · melhor correspondência primeiro",
-    "lead_many": "{{count}} candidaturas · melhor correspondência primeiro",
-    "lead_other": "{{count}} candidaturas · melhor correspondência primeiro",
-    "leadEmpty": "Ninguém se candidatou ainda.",
-    "emptyTitle": "Ainda não há candidatos",
-    "emptyBody": "Os candidatos aparecem aqui depois de concluir a entrevista com IA. Você também pode buscar no banco de candidatos.",
-    "pool": "Abrir o banco de candidatos"
-  },
   "errorTitle": "Os candidatos não carregaram.",
   "errorBody": "Verifique a conexão e tente de novo.",
   "scope": {

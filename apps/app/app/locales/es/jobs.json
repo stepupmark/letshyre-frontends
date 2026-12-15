@@ -253,5 +253,24 @@
   "recent": {
     "heading": "Empleos recientes",
     "all": "Todos los empleos"
+  },
+  "applicants": {
+    "title": "Candidatos",
+    "lead_one": "{{count}} candidatura",
+    "lead_many": "{{count}} candidaturas",
+    "lead_other": "{{count}} candidaturas",
+    "leadEmpty": "Aún no se ha postulado nadie.",
+    "emptyTitle": "Aún no hay candidatos",
+    "emptyBody": "Quienes se postulen a este empleo aparecerán aquí. También puedes buscar personas en la reserva de candidatos.",
+    "pool": "Abrir la reserva de candidatos",
+    "appliedOn": "Se postuló {{when}}",
+    "unnamed": "Candidato sin nombre",
+    "status": {
+      "applied": "Postulado",
+      "shortlisted": "Preseleccionado",
+      "selected": "Seleccionado",
+      "hired": "Contratado",
+      "rejected": "Rechazado"
+    }
   }
 }

@@ -253,5 +253,24 @@
   "recent": {
     "heading": "Offerte recenti",
     "all": "Tutte le offerte"
+  },
+  "applicants": {
+    "title": "Candidati",
+    "lead_one": "{{count}} candidatura",
+    "lead_many": "{{count}} candidature",
+    "lead_other": "{{count}} candidature",
+    "leadEmpty": "Nessuno si è ancora candidato.",
+    "emptyTitle": "Ancora nessun candidato",
+    "emptyBody": "Chi si candida a questa offerta compare qui. Puoi anche cercare persone nel bacino di candidati.",
+    "pool": "Apri il bacino di candidati",
+    "appliedOn": "Candidatura {{when}}",
+    "unnamed": "Candidato senza nome",
+    "status": {
+      "applied": "Candidato",
+      "shortlisted": "In shortlist",
+      "selected": "Selezionato",
+      "hired": "Assunto",
+      "rejected": "Scartato"
+    }
   }
 }

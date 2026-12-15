@@ -35,16 +35,6 @@
     "experience_other": "{{count}} ans d'expérience",
     "noSkills": "Pas encore de données de compétences pour ce candidat."
   },
-  "applicants": {
-    "title": "Candidats",
-    "lead_one": "{{count}} candidature · meilleure correspondance en premier",
-    "lead_many": "{{count}} candidatures · meilleure correspondance en premier",
-    "lead_other": "{{count}} candidatures · meilleure correspondance en premier",
-    "leadEmpty": "Personne n'a encore postulé.",
-    "emptyTitle": "Aucun candidat pour l'instant",
-    "emptyBody": "Les candidats apparaissent ici une fois leur entretien IA terminé. Vous pouvez aussi chercher dans le vivier de candidats.",
-    "pool": "Ouvrir le vivier de candidats"
-  },
   "errorTitle": "Les candidatures ne se sont pas chargées.",
   "errorBody": "Vérifiez votre connexion et réessayez.",
   "scope": {

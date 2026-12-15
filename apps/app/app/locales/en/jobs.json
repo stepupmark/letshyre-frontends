@@ -248,5 +248,23 @@
   "recent": {
     "heading": "Recent jobs",
     "all": "All jobs"
+  },
+  "applicants": {
+    "title": "Applicants",
+    "lead_one": "{{count}} applicant",
+    "lead_other": "{{count}} applicants",
+    "leadEmpty": "No one has applied yet.",
+    "emptyTitle": "No applicants yet",
+    "emptyBody": "People who apply to this job show up here. You can also find people in the candidate pool.",
+    "pool": "Open the candidate pool",
+    "appliedOn": "Applied {{when}}",
+    "unnamed": "Unnamed candidate",
+    "status": {
+      "applied": "Applied",
+      "shortlisted": "Shortlisted",
+      "selected": "Selected",
+      "hired": "Hired",
+      "rejected": "Rejected"
+    }
   }
 }
