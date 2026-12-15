@@ -4,12 +4,8 @@ import { SectionCard } from "@/components/section-card"
 import { SensitiveValue } from "@/components/sensitive-value"
 import { formatDate, formatLpa } from "@/lib/format"
 
+import { experienceText } from "../lib/experience"
 import type { CandidateProfile } from "../schemas/candidates.schema"
-
-function years(value: string | number | null | undefined) {
-  if (value === null || value === undefined || value === "") return null
-  return `${value} ${Number(value) === 1 ? "year" : "years"}`
-}
 
 export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
   return (
@@ -56,7 +52,7 @@ export function CandidateDetails({ profile }: { profile: CandidateProfile }) {
             },
             {
               label: "Total experience",
-              value: years(profile.total_experience_years),
+              value: experienceText(profile.total_experience_years),
             },
             { label: "Current CTC", value: formatLpa(profile.current_ctc) },
             { label: "Expected CTC", value: formatLpa(profile.expected_ctc) },

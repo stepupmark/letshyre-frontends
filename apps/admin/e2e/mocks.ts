@@ -471,7 +471,7 @@ export const MOCKS: Handlers = {
       projects: [],
       certifications: ["Advanced Excel", "Financial Modelling"],
       skills: ["Excel", "Tally", "Forecasting"],
-      total_experience_years: "5.5",
+      total_experience_years: "5.6",
       preferred_locations: ["Pune", "Mumbai"],
       current_ctc: "8.60",
       expected_ctc: 12,
