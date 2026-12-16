@@ -209,8 +209,13 @@ test("on a phone, filters open in a sheet and apply as they change", async ({
   await sheet.getByRole("button", { name: "Job type" }).click()
   await sheet.getByRole("checkbox", { name: "Internship" }).click()
   await sheet.getByRole("switch", { name: "Hide jobs I've applied to" }).click()
-  await expect.poll(() => searches.at(-1)?.get("job_type")).toBe("not_applied")
-  expect(searches.at(-1)?.get("employment_type")).toBe("internship")
+  // the two changes can go out as separate searches; the last one carries both
+  await expect
+    .poll(() => {
+      const last = searches.at(-1)
+      return [last?.get("job_type"), last?.get("employment_type")]
+    })
+    .toEqual(["not_applied", "internship"])
   await axe(page)
   await sheet.getByRole("button", { name: "Show 2 jobs" }).click()
   await expect(
