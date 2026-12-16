@@ -167,10 +167,6 @@
       "title": "Pick a job",
       "body": "The pool works one job at a time and lists your open jobs. It opens on your first job; switch to any other from the job menu."
     },
-    "mode": {
-      "title": "Choose AI matched or Applied",
-      "body": "AI matched searches every interviewed candidate on LetsHyre and suggests the people who fit this job best. Applied looks only at those who applied to it and ranks them the same way. The pool starts on AI matched."
-    },
     "list": {
       "title": "Read the list",
       "body": "Candidates are sorted best match first. Filter by match strength, Strong, Partial or Low, to focus where it counts."
@@ -352,7 +348,6 @@
     "review": "Under review",
     "fromJd": "From your JD",
     "matched": "AI matched",
-    "applied": "Applied",
     "strong": "Strong",
     "unlock": "Unlock · 1 credit",
     "balance": "Balance",
@@ -376,10 +371,6 @@
       "live": {
         "q": "How long until my job is live?",
         "a": "It's live as soon as you post it. You can edit it at any time."
-      },
-      "modes": {
-        "q": "What's the difference between AI matched and Applied?",
-        "a": "AI matched suggests the best-fitting people from every interviewed candidate on LetsHyre. Applied ranks only the people who applied to your job."
       },
       "beforeUnlock": {
         "q": "What can I see before I unlock a candidate?",

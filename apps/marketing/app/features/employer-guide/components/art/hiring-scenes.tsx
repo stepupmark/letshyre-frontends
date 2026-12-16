@@ -18,17 +18,9 @@ export function PoolScene() {
       <rect
         x={20}
         y={44}
-        width={124}
+        width={70}
         height={20}
         rx={10}
-        className="fill-muted"
-      />
-      <rect
-        x={22}
-        y={46}
-        width={66}
-        height={16}
-        rx={8}
         className="fill-primary"
       />
       <Label
@@ -38,9 +30,6 @@ export function PoolScene() {
         className="fill-primary-foreground font-semibold"
       >
         {t("scenes.matched")}
-      </Label>
-      <Label x={116} y={57} anchor="middle">
-        {t("scenes.applied")}
       </Label>
       <rect
         x={154}
