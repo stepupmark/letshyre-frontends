@@ -217,7 +217,7 @@
     },
     "share": {
       "title": "Share one scorecard",
-      "body": "For a hiring manager or interviewer who doesn't need an account, share the scorecard instead. Choose the job it's for, how many days the link lasts (up to 30) and how many times it can be opened."
+      "body": "For a hiring manager or interviewer who doesn't need an account, share the scorecard instead. Choose how many days the link lasts (up to 30) and how many times it can be opened, and name the job it's for if you like."
     },
     "links": {
       "title": "Keep track of links",
