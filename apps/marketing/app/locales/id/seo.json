@@ -3,5 +3,8 @@
   "notFound": {
     "title": "Halaman tidak ditemukan | letshyre.ai",
     "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan."
+  },
+  "product": {
+    "description": "Platform rekrutmen AI yang mempertemukan perusahaan dengan profesional berpengalaman, terverifikasi melalui analisis CV, wawancara AI sesuai peran, dan scorecard keterampilan."
   }
 }

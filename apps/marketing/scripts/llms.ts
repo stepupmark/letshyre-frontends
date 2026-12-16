@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { DEFAULT_LOCALE, localePath } from "@workspace/i18n"
 
 import {
@@ -49,10 +51,72 @@ export interface LlmsPage extends Link {
 
 const TITLE_SUFFIX = / \| letshyre\.ai$/
 
-/** llms.txt (llmstxt.org): the English pages, blog topics, posts and glossary, grouped, with what each one answers. */
+interface PlanFact {
+  name: string
+  base_price: string
+  credits_included: number
+}
+
+const rupees = (amount: number) =>
+  `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`
+
+const stripTags = (text: string) => text.replace(/<[^>]+>/g, "")
+
+/** Prices from the snapshot the pages render, then the English FAQ answers, one line each. */
+export function keyFacts(
+  prices: { plans: readonly PlanFact[]; costPerCredit: number },
+  faqs: readonly { q: string; a: string }[]
+): string[] {
+  const plans = prices.plans
+    .map((plan) => {
+      const price = rupees(Number(plan.base_price))
+      return plan.credits_included
+        ? `${plan.name} ${price} for ${plan.credits_included} credits`
+        : `${plan.name} ${price}`
+    })
+    .join("; ")
+  return [
+    `Plans, one-time payments in INR before GST: ${plans}. Extra credits cost ${rupees(prices.costPerCredit)} each.`,
+    ...faqs.map((faq) => `**${stripTags(faq.q)}** ${stripTags(faq.a)}`),
+  ]
+}
+
+export const readJson = (root: string, file: string): unknown =>
+  JSON.parse(readFileSync(join(root, file), "utf8"))
+
+/** The name, home's description as the summary, and key facts from the price snapshot (already parsed by the loaders) and the English FAQs. */
+export function readIntro(root: string) {
+  const snapshot = readJson(root, "app/lib/price-snapshot.json") as {
+    plans: { data: { results: PlanFact[] } }
+    creditPrice: { data: { cost_per_token: number } }
+  }
+  const catalog = (ns: string) =>
+    readJson(root, `app/locales/en/${ns}.json`) as {
+      meta: { description: string }
+      faq: { items: { q: string; a: string }[] }
+    }
+  const home = catalog("home")
+  return {
+    name: "LetsHyre",
+    summary: home.meta.description,
+    facts: keyFacts(
+      {
+        plans: snapshot.plans.data.results,
+        costPerCredit: snapshot.creditPrice.data.cost_per_token,
+      },
+      [...home.faq.items, ...catalog("pricing").faq.items]
+    ),
+  }
+}
+
+/** llms.txt (llmstxt.org): key facts, then the English pages, blog topics, posts and glossary, grouped. */
 export function renderLlms(
   site: string,
-  { name, summary }: { name: string; summary: string },
+  {
+    name,
+    summary,
+    facts = [],
+  }: { name: string; summary: string; facts?: readonly string[] },
   pages: LlmsPage[],
   blog: { topics?: Link[]; posts?: Link[]; glossary?: Link[] } = {}
 ): string {
@@ -77,7 +141,7 @@ export function renderLlms(
 > ${summary}
 
 Pages are in English at ${site}/en; translated pages list their languages with hreflang.
-
+${facts.length ? `\n${facts.map((fact) => `- ${fact}`).join("\n")}\n` : ""}
 ${sections.join("\n\n")}
 `
 }

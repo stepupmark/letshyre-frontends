@@ -3,5 +3,8 @@
   "notFound": {
     "title": "Page not found | letshyre.ai",
     "description": "The page you're looking for doesn't exist or has moved."
+  },
+  "product": {
+    "description": "AI hiring platform that matches employers with experienced professionals verified through resume analysis, role-based AI interviews and skill scorecards."
   }
 }

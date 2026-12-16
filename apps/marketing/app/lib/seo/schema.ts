@@ -1,6 +1,8 @@
 import { LOCALES, type Locale, localePath } from "@workspace/i18n"
 
 import type { Author } from "../blog/authors"
+import { PAGES } from "../pages"
+import { planOffers, type PriceSnapshot } from "../prices"
 import { absUrl, SITE } from "./site"
 
 export type JsonLd = Record<string, unknown>
@@ -218,3 +220,24 @@ export const softwareApplicationSchema = ({
   offers,
   publisher: { "@id": `${SITE.url}/#organization` },
 })
+
+/** The web product. Every page that includes it builds the same node, so engines see one set of facts. */
+export const productSchema = ({
+  lang,
+  description,
+  prices,
+}: {
+  lang: Locale
+  description: string
+  prices?: PriceSnapshot
+}): JsonLd =>
+  softwareApplicationSchema({
+    id: "software",
+    name: SITE.name,
+    description,
+    os: "Web",
+    url: absUrl(localePath(lang, PAGES.home.path)),
+    ...(prices && {
+      offers: planOffers(prices, absUrl(localePath(lang, PAGES.pricing.path))),
+    }),
+  })

@@ -3,5 +3,8 @@
   "notFound": {
     "title": "페이지를 찾을 수 없습니다 | letshyre.ai",
     "description": "찾으시는 페이지가 없거나 이동되었습니다."
+  },
+  "product": {
+    "description": "이력서 분석, 직무별 AI 인터뷰, 스킬 스코어카드로 검증된 경력 전문가와 기업을 연결하는 AI 채용 플랫폼."
   }
 }

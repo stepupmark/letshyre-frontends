@@ -5,8 +5,8 @@ import { initialScriptsOf, nginxMap, parseNginxMap } from "../../../tooling/csp"
 import { parsePost } from "../app/lib/blog/post"
 import { pagePolicy } from "./csp"
 import { renderFeed } from "../app/lib/blog/feed"
-import { renderLlms } from "./llms"
-import { checkPage, width } from "./seo-checks"
+import { keyFacts, renderLlms } from "./llms"
+import { checkPage, entityConflicts, width } from "./seo-checks"
 import {
   blogSitemapPages,
   newestOf,
@@ -154,7 +154,20 @@ describe("sitemap and robots", () => {
 describe("llms.txt", () => {
   const txt = renderLlms(
     SITE,
-    { name: "LetsHyre", summary: "Hire on evidence." },
+    {
+      name: "LetsHyre",
+      summary: "Hire on evidence.",
+      facts: keyFacts(
+        {
+          plans: [
+            { name: "Free", base_price: "0.00", credits_included: 0 },
+            { name: "Pro", base_price: "12500.00", credits_included: 50 },
+          ],
+          costPerCredit: 250,
+        },
+        [{ q: "Do credits <b>expire</b>?", a: "No." }]
+      ),
+    },
     [
       {
         id: "terms",
@@ -216,6 +229,30 @@ describe("llms.txt", () => {
       `## Glossary\n\n- [CTC](${SITE}/en/blogs/glossary/ctc): Cost to company.`
     )
     expect(txt.indexOf("## Glossary")).toBeLessThan(txt.indexOf("## Optional"))
+  })
+
+  it("states prices and FAQ answers before the first section", () => {
+    expect(txt).toContain(
+      "- Plans, one-time payments in INR before GST: Free ₹0; Pro ₹12,500 for 50 credits. Extra credits cost ₹250 each.\n- **Do credits expire?** No.\n"
+    )
+    expect(txt.indexOf("- **Do credits")).toBeLessThan(txt.indexOf("## "))
+  })
+})
+
+describe("entityConflicts", () => {
+  const ld = (node: object) =>
+    `<script type="application/ld+json">${JSON.stringify(node)}</script>`
+  const product = (name: string) =>
+    ld({ "@type": "SoftwareApplication", "@id": "#software", name })
+
+  it("flags a node described differently on two pages of one locale", () => {
+    expect(
+      entityConflicts([
+        { route: "/en", lang: "en", html: product("LetsHyre") },
+        { route: "/en/pricing", lang: "en", html: product("LetsHyre Pro") },
+        { route: "/hi", lang: "hi", html: product("लेट्सहायर") },
+      ])
+    ).toEqual(["/en/pricing: JSON-LD #software differs from /en"])
   })
 })
 

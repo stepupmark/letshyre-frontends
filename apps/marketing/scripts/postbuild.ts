@@ -26,11 +26,13 @@ import {
   type BlogCopy,
   englishBlog,
   type LlmsPage,
+  readIntro,
+  readJson,
   renderLlms,
 } from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
 import { heldBackLeaks } from "./held-back-leaks.ts"
-import { checkPage } from "./seo-checks.ts"
+import { checkPage, entityConflicts } from "./seo-checks.ts"
 import {
   blogSitemapPages,
   newestOf,
@@ -151,13 +153,12 @@ if (indexNowKey && !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey))
 else if (indexNowKey)
   writeFileSync(join(CLIENT, `${indexNowKey}.txt`), indexNowKey)
 
-const englishMeta = (id: PageId) => {
-  const ns = PAGES[id].namespaces[0]
-  const catalog = JSON.parse(
-    readFileSync(join(ROOT, `app/locales/en/${ns}.json`), "utf8")
-  ) as { meta: { title: string; description: string } }
-  return catalog.meta
-}
+const englishMeta = (id: PageId) =>
+  (
+    readJson(ROOT, `app/locales/en/${PAGES[id].namespaces[0]}.json`) as {
+      meta: { title: string; description: string }
+    }
+  ).meta
 const llmsPages: LlmsPage[] = [...ready]
   .filter(
     ([id, locales]) => locales.includes("en") && !UNLISTED_PAGES.includes(id)
@@ -167,12 +168,10 @@ writeFileSync(
   join(CLIENT, "llms.txt"),
   renderLlms(
     site,
-    { name: "LetsHyre", summary: englishMeta("home").description },
+    readIntro(ROOT),
     llmsPages,
     englishBlog(
-      JSON.parse(
-        readFileSync(join(ROOT, "app/locales/en/blog.json"), "utf8")
-      ) as BlogCopy,
+      readJson(ROOT, "app/locales/en/blog.json") as BlogCopy,
       posts,
       terms
     )
@@ -214,6 +213,7 @@ writeFileSync(
   )
 )
 
+const builtPages: { route: string; lang: string; html: string }[] = []
 for (const page of routes) {
   const route = localePath(page.lang, page.path)
   const file = htmlFile(route)
@@ -222,6 +222,7 @@ for (const page of routes) {
     continue
   }
   const html = readFileSync(file, "utf8")
+  builtPages.push({ route, lang: page.lang, html })
 
   for (const problem of checkPage(
     { ...page, locales: listedLocales(page.lang, page.locales), html },
@@ -258,6 +259,7 @@ for (const page of routes) {
   }
 }
 
+problems.push(...entityConflicts(builtPages))
 problems.push(...strayPostPages(CLIENT, ready.get("blog") ?? [], pagePaths))
 
 if (!blog.previews)

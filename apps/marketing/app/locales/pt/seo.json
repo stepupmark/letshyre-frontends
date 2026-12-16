@@ -3,5 +3,8 @@
   "notFound": {
     "title": "Página não encontrada | letshyre.ai",
     "description": "A página que procura não existe ou foi movida."
+  },
+  "product": {
+    "description": "Plataforma de contratação com IA que conecta empresas a profissionais experientes, verificados por análise de currículo, entrevistas com IA por função e scorecards de habilidades."
   }
 }

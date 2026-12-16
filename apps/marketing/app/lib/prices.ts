@@ -45,15 +45,3 @@ export const planOffers = (snapshot: PriceSnapshot, url: string): JsonLd[] => [
     },
   },
 ]
-
-/** The price range across plans, for pages that name the product but not each plan. */
-export function aggregateOffer(snapshot: PriceSnapshot): JsonLd {
-  const prices = snapshot.plans.map((plan) => plan.basePrice)
-  return {
-    "@type": "AggregateOffer",
-    priceCurrency: "INR",
-    lowPrice: String(Math.min(...prices)),
-    highPrice: String(Math.max(...prices)),
-    offerCount: prices.length,
-  }
-}

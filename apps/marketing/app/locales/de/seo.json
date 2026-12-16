@@ -3,5 +3,8 @@
   "notFound": {
     "title": "Seite nicht gefunden | letshyre.ai",
     "description": "Die gesuchte Seite existiert nicht oder wurde verschoben."
+  },
+  "product": {
+    "description": "KI-Recruiting-Plattform, die Arbeitgeber mit erfahrenen Fachkräften zusammenbringt, geprüft durch Lebenslaufanalyse, rollenbasierte KI-Interviews und Skill-Scorecards."
   }
 }

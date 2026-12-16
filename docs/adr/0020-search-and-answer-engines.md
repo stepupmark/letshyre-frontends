@@ -34,7 +34,12 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
   live API replaces it after hydration. Pricing carries an `Offer` per plan and a per-credit
   `UnitPriceSpecification`, home an `AggregateOffer`, all without GST. When prices change, update
   the snapshot in the same change as the API. Decided 2026-12-09.
-- `llms.txt` also lists the blog's topic hubs and the glossary with each term's short definition.
+- `llms.txt` also lists the blog's topic hubs and the glossary with each term's short definition,
+  and opens with key facts: plan prices from the price snapshot and the English home and pricing
+  FAQ answers. Added 2026-12-16.
+- The product is one `#software` node, built by `productSchema()` and identical on home and
+  pricing. Postbuild fails when nodes sharing an `@id` differ between pages of one locale, since
+  engines merge them. Added 2026-12-16.
 - A post can name a `reviewedBy` from `app/lib/blog/authors.ts`. The post shows "Reviewed by" and
   its WebPage carries `reviewedBy`, which is where Google reads it.
 - `sitemap.xml` is an index of `sitemap-pages.xml`, `sitemap-blog.xml` and `sitemap-glossary.xml`,

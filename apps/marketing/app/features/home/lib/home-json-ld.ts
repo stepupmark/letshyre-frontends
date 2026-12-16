@@ -1,36 +1,34 @@
-import { type Locale, localePath } from "@workspace/i18n"
+import type { Locale } from "@workspace/i18n"
 
-import { aggregateOffer, type PriceSnapshot } from "@/lib/prices"
+import type { PriceSnapshot } from "@/lib/prices"
 import type { Translate } from "@/lib/seo/page-meta"
 import {
   faqSchema,
   type JsonLd,
+  productSchema,
   ref,
-  softwareApplicationSchema,
   webPageSchema,
 } from "@/lib/seo/schema"
-import { absUrl } from "@/lib/seo/site"
 
 export function homeJsonLd({
   lang,
   t,
+  seo,
   path,
   data,
 }: {
   lang: Locale
   t: Translate
+  seo: Translate
   path: string
   data: { prices?: PriceSnapshot } | undefined
 }): JsonLd[] {
   const faq = t("faq.items", { returnObjects: true }) as unknown
   return [
-    softwareApplicationSchema({
-      id: "software",
-      name: t("meta.name"),
-      description: t("meta.schemaDescription"),
-      os: "Web",
-      url: absUrl(localePath(lang, path)),
-      ...(data?.prices && { offers: aggregateOffer(data.prices) }),
+    productSchema({
+      lang,
+      description: seo("product.description"),
+      prices: data?.prices,
     }),
     ...(Array.isArray(faq) ? [faqSchema(faq)] : []),
     webPageSchema({

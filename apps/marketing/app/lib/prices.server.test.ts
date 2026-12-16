@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { aggregateOffer, planOffers } from "./prices"
+import { planOffers } from "./prices"
 import { priceSnapshot } from "./prices.server"
 
 describe("price snapshot", () => {
@@ -19,10 +19,6 @@ describe("price snapshot", () => {
     expect(offers.at(-1)).toMatchObject({
       price: String(snapshot.costPerCredit),
       priceSpecification: { valueAddedTaxIncluded: false },
-    })
-    expect(aggregateOffer(snapshot)).toMatchObject({
-      lowPrice: "0",
-      offerCount: snapshot.plans.length,
     })
   })
 })

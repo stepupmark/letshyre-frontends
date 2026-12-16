@@ -1,6 +1,7 @@
 # Marketing search: SEO, answer engines and AI citations
 
-Status: proposal, nothing built. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
+Status: under way. Phase 0: IndexNow fixed; the rest needs account access. Phase 1: 1.1 and 1.4
+done, 1.2 and 1.3 wait on decisions 1–3. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
 site at `https://www.letshyre.ai`.
 
 Covers `apps/marketing` and its edge functions in `infra/cloudfront`. Translation quality and

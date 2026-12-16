@@ -38,12 +38,12 @@ export function collectMessages(
   return messages
 }
 
-/** The page's locale and a translator over every catalog its route matches loaded. */
 /** The page's own loader data, typed by the loader that returns it. */
 export const loaderDataOf = <Loader extends (...args: never[]) => unknown>(
   args: Pick<MetaArgs, "matches">
 ) => args.matches.at(-1)?.loaderData as Awaited<ReturnType<Loader>> | undefined
 
+/** The page's locale and a translator over every catalog its route matches loaded. */
 export function metaContext({
   matches,
   params,
@@ -63,6 +63,8 @@ export function pageMeta(
   jsonLd?: (ctx: {
     lang: Locale
     t: Translate
+    /** The layout's `seo` namespace, for copy shared across pages. */
+    seo: Translate
     path: string
     data: PageData | undefined
   }) => JsonLd[]
@@ -84,7 +86,14 @@ export function pageMeta(
       og: page.og,
       robots: data?.unlisted ? "noindex, nofollow" : undefined,
       // no breadcrumb: these pages sit one level under home and show no trail
-      jsonLd: jsonLd?.({ lang, t, path: page.path, data }) ?? [],
+      jsonLd:
+        jsonLd?.({
+          lang,
+          t,
+          seo: (key, options) => tr(`seo:${key}`, options),
+          path: page.path,
+          data,
+        }) ?? [],
     })
   }
 }

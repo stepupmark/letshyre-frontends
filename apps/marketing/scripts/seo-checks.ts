@@ -40,20 +40,29 @@ export function width(s: string): number {
   return n
 }
 
+/** Calls `visit` on every object in a JSON-LD tree, nested ones included. */
+function eachNode(
+  node: unknown,
+  visit: (record: Record<string, unknown>) => void
+): void {
+  if (Array.isArray(node)) {
+    for (const item of node) eachNode(item, visit)
+    return
+  }
+  if (!node || typeof node !== "object") return
+  const record = node as Record<string, unknown>
+  visit(record)
+  for (const value of Object.values(record)) eachNode(value, visit)
+}
+
 function jsonLdProblems(blocks: string[]): string[] {
   const defined = new Set<string>()
   const referenced = new Set<string>()
-  const walk = (node: unknown): void => {
-    if (Array.isArray(node)) {
-      node.forEach(walk)
-      return
-    }
-    if (!node || typeof node !== "object") return
-    const record = node as Record<string, unknown>
-    if (typeof record["@id"] === "string") {
-      ;(record["@type"] ? defined : referenced).add(record["@id"])
-    }
-    Object.values(record).forEach(walk)
+  const walk = (node: unknown) => {
+    eachNode(node, (record) => {
+      if (typeof record["@id"] === "string")
+        (record["@type"] ? defined : referenced).add(record["@id"])
+    })
   }
   try {
     for (const block of blocks) walk(JSON.parse(block))
@@ -134,5 +143,32 @@ export function checkPage(
       : "noindex build has an indexable page"
   )
 
+  return problems
+}
+
+/** Nodes that share an `@id` must match on every page of a locale; engines merge them by `@id`. */
+export function entityConflicts(
+  pages: readonly { route: string; lang: string; html: string }[]
+): string[] {
+  const seen = new Map<string, { route: string; json: string }>()
+  const problems: string[] = []
+  for (const { route, lang, html } of pages) {
+    for (const block of jsonLdOf(html)) {
+      try {
+        eachNode(JSON.parse(block), (record) => {
+          const id = record["@id"]
+          if (typeof id !== "string" || !record["@type"]) return
+          const { "@context": _, ...rest } = record
+          const json = JSON.stringify(rest)
+          const first = seen.get(`${lang} ${id}`)
+          if (!first) seen.set(`${lang} ${id}`, { route, json })
+          else if (first.json !== json)
+            problems.push(`${route}: JSON-LD ${id} differs from ${first.route}`)
+        })
+      } catch {
+        // checkPage already reports JSON-LD that doesn't parse
+      }
+    }
+  }
   return problems
 }

@@ -1,9 +1,7 @@
 {
   "meta": {
     "title": "Recrutement IA de professionnels expérimentés | letshyre.ai",
-    "description": "Recrutez des profils expérimentés sur preuves : analyse de CV par IA, entretiens par poste et grilles vérifiables.",
-    "name": "LetsHyre — Plateforme de recrutement IA pour professionnels expérimentés",
-    "schemaDescription": "Plateforme de recrutement IA qui met en relation employeurs et professionnels expérimentés, vérifiés par l'analyse de CV, des entretiens IA adaptés au poste et des grilles de compétences."
+    "description": "Recrutez des profils expérimentés sur preuves : analyse de CV par IA, entretiens par poste et grilles vérifiables."
   },
   "hero": {
     "eyebrow": "Le recrutement IA pour professionnels expérimentés",

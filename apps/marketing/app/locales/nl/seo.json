@@ -3,5 +3,8 @@
   "notFound": {
     "title": "Pagina niet gevonden | letshyre.ai",
     "description": "De pagina die je zoekt bestaat niet of is verplaatst."
+  },
+  "product": {
+    "description": "AI-wervingsplatform dat werkgevers koppelt aan ervaren professionals, gecontroleerd via cv-analyse, rolgerichte AI-interviews en vaardigheidsscorekaarten."
   }
 }
