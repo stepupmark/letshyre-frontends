@@ -4,7 +4,7 @@ import { isLocale, type Locale } from "@workspace/i18n"
 import { z } from "zod"
 
 import { TOPICS, type Topic } from "./list.ts"
-import { FILE, readMdx, SLUG } from "./post.ts"
+import { FILE, readMdx, SLUG, sourcesOf, type Source } from "./post.ts"
 
 const termSchema = z.strictObject({
   term: z.string().min(1),
@@ -13,7 +13,11 @@ const termSchema = z.strictObject({
   aliases: z.array(z.string().min(1)).default([]),
 })
 
-export type Term = z.output<typeof termSchema> & { id: string; lang: Locale }
+export type Term = z.output<typeof termSchema> & {
+  id: string
+  lang: Locale
+  sources: Source[]
+}
 
 const guideSchema = z.strictObject({
   title: z.string().min(1),
@@ -47,7 +51,8 @@ function idAndLang(file: string) {
 /** Reads `content/glossary/<id>/<lang>.mdx`. */
 export function parseTerm(file: string, source: string): Term {
   const { id, lang } = idAndLang(file)
-  return { ...readMdx(file, source, termSchema).data, id, lang }
+  const { data, tree } = readMdx(file, source, termSchema)
+  return { ...data, id, lang, sources: sourcesOf(tree) }
 }
 
 /** Reads `content/guides/<topic>/<lang>.mdx`, a topic page's opening guide. */

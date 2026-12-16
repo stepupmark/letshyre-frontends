@@ -143,7 +143,7 @@ export function PostPage({
             </Suspense>
           )}
           <div className="flex max-w-prose flex-col gap-10 sm:gap-12">
-            <PostNote />
+            <PostNote>{t("post.note.body")}</PostNote>
             <PostSources sources={post.sources} />
           </div>
           <footer className="flex max-w-prose flex-col gap-6 border-t pt-8 print:hidden">

@@ -243,6 +243,7 @@ describe("readiness", () => {
       term: "CTC",
       short: "Cost to company, the full yearly package.",
       aliases: [],
+      sources: [],
     })
     const tagged = ["a", "b", "c"].map((slug) => ({
       ...post(slug, "en", "2026-11-01"),

@@ -196,7 +196,7 @@ const attr = (node: Node, name: string) => {
   return typeof value === "string" ? value : undefined
 }
 
-function sourcesOf(tree: Node): Source[] {
+export function sourcesOf(tree: Node): Source[] {
   const definitions = new Map<string, string>()
   walk(tree, (node) => {
     if (node.type === "definition" && node.identifier && node.url)

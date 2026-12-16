@@ -9,6 +9,8 @@ import { plainComponents } from "./components/mdx/plain"
 import { BackLink } from "./components/back-link"
 import { BlogCrumbs } from "./components/blog-crumbs"
 import { PostCta } from "./components/post-cta"
+import { PostNote } from "./components/post-note"
+import { PostSources } from "./components/post-sources"
 import { PostGrid } from "./components/post-list"
 import { useMdxBody } from "./hooks/use-post-body"
 
@@ -53,6 +55,10 @@ export function TermPage({
         <article className="flex max-w-prose flex-col gap-5 text-base text-foreground/85 lg:text-lg/8">
           <TermBody term={term} />
         </article>
+        <div className="flex max-w-prose flex-col gap-10 sm:gap-12">
+          <PostNote>{t("glossary.note")}</PostNote>
+          <PostSources sources={term.sources} />
+        </div>
         {posts.length > 0 && (
           <section className="flex flex-col gap-6">
             <h2 className="text-xl font-semibold tracking-tight">
