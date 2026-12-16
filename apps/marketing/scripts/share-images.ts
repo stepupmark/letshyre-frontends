@@ -9,7 +9,7 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const PORT = 4179
 const BASE = `http://127.0.0.1:${PORT}`
 // the size buildMeta announces for every share image
-const SIZE = { width: 1024, height: 535 }
+const SIZE = { width: 1200, height: 630 }
 
 export const shareImageOf = (slug: string) =>
   join(ROOT, BLOG_DIR, slug, "og.jpg")

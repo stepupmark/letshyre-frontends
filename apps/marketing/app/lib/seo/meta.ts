@@ -21,7 +21,7 @@ interface MetaInput {
   /** Locales the page is published in; hreflang names the reviewed ones. */
   locales: readonly Locale[]
   og?: string
-  /** A share image by its built path, in place of `/og/<og>.jpg`; same 1024 × 535 size. */
+  /** A share image by its built path, in place of `/og/<og>.jpg`; same 1200 × 630 size. */
   image?: string
   jsonLd?: JsonLd[]
   robots?: string
@@ -90,8 +90,8 @@ export function buildMeta({
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
-    { property: "og:image:width", content: "1024" },
-    { property: "og:image:height", content: "535" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: alt },
     { property: "og:locale", content: OG_LOCALE[lang] },
     ...locales
