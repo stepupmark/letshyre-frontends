@@ -54,7 +54,7 @@ Sizes are rough estimates for one developer.
 | 1   | Which company facts may the site state? Legal name, city, founding year, founders.                             | Publish at least the legal name, the city (the terms already name Hyderabad courts) and the founding year. ADR 0020 left them out only because the site didn't state them. Once a page says them, the Organization can carry them.                      |
 | 2   | Who signs or reviews the money and employment-law posts (gratuity, labour codes, ESOPs, notice buyouts, CTC)?  | One named reviewer with a relevant background, such as an HR lead or a chartered accountant, on every post about pay, tax or labour law. These are "your money" topics, where Google weighs who wrote the advice most. The backlog already tracks this. |
 | 3   | The About page may be retired (see the memory note on unfinished pages). Where do the company facts live then? | Keep a page whose job is the company: About, or a short "Company" section on home. Answer engines need one page to cite for "who is behind LetsHyre".                                                                                                   |
-| 4   | How to make `letshyre.ai/<path>` redirect while DNS stays at GoDaddy (ADR 0027)?                               | First check GoDaddy's forwarding options for one that keeps the path. If there's none, decide whether a path-less redirect to home is acceptable. Very few links use the bare domain with a path today.                                                 |
+| 4   | Settled 2026-12-16: GoDaddy can't keep the path, so bare paths 404 and that's accepted for now (ADR 0027).     | First check GoDaddy's forwarding options for one that keeps the path. If there's none, decide whether a path-less redirect to home is acceptable. Very few links use the bare domain with a path today.                                                 |
 
 ## Findings
 
@@ -119,6 +119,10 @@ details on the page, expiry dates and removal of filled jobs. They're out of sco
 ## Phase 0: nothing broken on the live site
 
 ### 0.1 Redirect the bare domain with its path (H1)
+
+- **Done as far as GoDaddy allows:** `letshyre.ai/` 301s to `https://www.letshyre.ai/`, but paths
+  still 404 and no forwarding setting keeps them. Accepted for now and recorded in ADR 0027,
+  the launch checklist and docs/deployment.md.
 
 - **Do:** in GoDaddy, look for a forwarding option that keeps the path, set as a permanent 301
   to `https://www.letshyre.ai`. If GoDaddy has none, record decision 4 in ADR 0027 and in the

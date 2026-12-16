@@ -34,8 +34,8 @@ Android Chrome:
 - [ ] Move to `www.letshyre.ai` with the runbook in docs/deployment.md §10, in a low-traffic
       window: the "moving" hosts stage, DNS and apex forwarding in GoDaddy, then
       `VITE_SITE_URL=https://www.letshyre.ai`, `VITE_INDEXABLE=true` and the "live" stage.
-- [ ] `https://letshyre.ai/en/pricing` 301s to `https://www.letshyre.ai/en/pricing` (GoDaddy
-      forwarding), over HTTP and HTTPS.
+- [x] `letshyre.ai/` 301s to `https://www.letshyre.ai/` (GoDaddy forwarding), over HTTP and
+      HTTPS. Paths aren't kept: `letshyre.ai/en/pricing` is a 404, accepted (ADR 0027).
 - [ ] The deploy workflow's nightly run (00:30 UTC) is on, so blog posts dated in the future go
       live on their day.
 - [ ] Set `INDEXNOW_KEY` for production builds and run `pnpm --filter marketing indexnow` after

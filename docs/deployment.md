@@ -281,7 +281,8 @@ Checked against the current build (250 pages, 251 `.data` files, deepest page fo
 | `http://beta.letshyre.ai/en`                                           | 301 to `https://`                             | viewer protocol policy                                           |
 | `https://dXXXX.cloudfront.net/en/pricing?a=1`                          | 301 `https://beta.letshyre.ai/en/pricing?a=1` | router step 1                                                    |
 | `beta.letshyre.ai/…` after the move                                    | 301 to the same path on `www.letshyre.ai`     | router step 1                                                    |
-| `letshyre.ai/…` after the move                                         | 301 to `https://www.letshyre.ai/…`            | GoDaddy domain forwarding, not CloudFront                        |
+| `letshyre.ai/` after the move                                          | 301 to `https://www.letshyre.ai/`             | GoDaddy domain forwarding, not CloudFront                        |
+| `letshyre.ai/en/pricing` and any other path                            | 404 from GoDaddy's forwarder                  | GoDaddy forwarding can't keep the path (decision D)              |
 | `/`, `/?utm_source=x`, `/index.html`                                   | 301 `/en`, query kept                         | step 2                                                           |
 | `/en/pricing/index.html`, `/en/index.html`                             | 301 `/en/pricing`, `/en`                      | step 3                                                           |
 | `/en/`, `/en/pricing/`, `/en/pricing/?a=b`                             | 301 without the slash, query kept             | step 4                                                           |
@@ -693,12 +694,13 @@ Each stage below is one change to that file, committed, then **all three** heade
    with `curl -sI --resolve www.letshyre.ai:443:<an IP of dXXXX.cloudfront.net> https://www.letshyre.ai/en`:
    200 with `x-robots-tag: noindex, nofollow`.
 4. **DNS in GoDaddy**: point `www` at `dXXXX.cloudfront.net` with a CNAME. Then Domain → Forwarding:
-   forward `letshyre.ai` to `https://www.letshyre.ai`, **Permanent (301)**, forward only (no
-   masking); GoDaddy sets the apex records to its forwarders itself. Check with
-   `dig www.letshyre.ai CNAME` and `curl -sI http://letshyre.ai/en/pricing` and
-   `https://letshyre.ai/en/pricing` from a couple of networks. If GoDaddy drops the path or can't
-   answer HTTPS on the apex, note it and carry on: every canonical, link and sitemap entry uses
-   `www`, so only hand-typed bare-domain URLs land on the home page.
+   forward `letshyre.ai` to `https://www.letshyre.ai/`, **Permanent (301)**, forward only (no
+   masking); GoDaddy sets the apex records to its forwarders itself. Don't add a forward for `www`:
+   it would replace the CNAME. Check with `dig www.letshyre.ai CNAME` and
+   `curl -sI https://letshyre.ai/`, which should 301 to `https://www.letshyre.ai/` over HTTP and
+   HTTPS. Only the home page forwards: a path such as `letshyre.ai/en/pricing` gets a 404 from
+   GoDaddy's forwarder (checked 2026-12-16), and no forwarding setting changes that. Every
+   canonical, link and sitemap entry uses `www`, so search isn't affected.
 5. **Go live**, in this order, once `www` answers from CloudFront everywhere you check:
    1. Variables: `VITE_SITE_URL=https://www.letshyre.ai`, `VITE_INDEXABLE=true` and
       `INDEXNOW_KEY` (repository); `SITE_HOST=www.letshyre.ai` (`marketing-production`).
@@ -736,4 +738,7 @@ After step 5, also set the variables back and re-run the previous marketing and 
 - **D. DNS: stays at GoDaddy, so `www.letshyre.ai` is canonical** (settled 2026-12-09). The zone
   is at GoDaddy, which can't put a CNAME or ALIAS on the apex, and Route 53 isn't used. `www`,
   `beta`, `app` and `adm` are CNAMEs to CloudFront; GoDaddy's domain forwarding sends the bare
-  `letshyre.ai` to `https://www.letshyre.ai` with a 301. Brand text stays "letshyre.ai".
+  `letshyre.ai` to `https://www.letshyre.ai/` with a 301. It forwards the home page only; bare
+  URLs with a path 404, accepted for now (2026-12-16). If old links to bare paths start to matter,
+  the fixes are DNS at Cloudflare with a redirect rule, or a load balancer with static IPs that
+  redirects with the path. Brand text stays "letshyre.ai".

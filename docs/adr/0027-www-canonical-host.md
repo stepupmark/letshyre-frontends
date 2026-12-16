@@ -31,5 +31,6 @@ no test covered, and nothing checked that the build, the deploy target and the e
   variables and DNS.
 - HSTS `preload` is off the table while the apex forwards, since GoDaddy's forwarder doesn't send
   our HSTS header.
-- A hand-typed bare-domain URL depends on GoDaddy's forwarding keeping the path; every canonical,
-  link and sitemap entry uses `www`, so search doesn't.
+- GoDaddy's forwarding redirects only `letshyre.ai/`; a bare URL with a path gets a 404. Accepted
+  on 2026-12-16, since every canonical, link and sitemap entry uses `www`. The fixes, if it starts
+  to matter, are in docs/deployment.md, decision D.
