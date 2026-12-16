@@ -114,6 +114,8 @@ const AI_CRAWLERS: Record<
       "DuckAssistBot",
       "MistralAI-User",
       "Amazonbot",
+      "Meta-ExternalFetcher",
+      "Google-CloudVertexBot",
     ],
   },
   // collect text to train models

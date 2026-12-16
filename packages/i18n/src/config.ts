@@ -71,7 +71,7 @@ export const LOCALE_ENGLISH_NAMES: Record<Locale, string> = {
 }
 
 export const OG_LOCALE: Record<Locale, string> = {
-  en: "en_US",
+  en: "en_IN",
   hi: "hi_IN",
   fr: "fr_FR",
   ja: "ja_JP",

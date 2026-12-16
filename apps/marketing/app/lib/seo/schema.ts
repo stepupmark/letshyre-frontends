@@ -1,7 +1,7 @@
 import { LOCALES, type Locale, localePath } from "@workspace/i18n"
 
 import type { Author } from "../blog/authors"
-import { PAGES } from "../pages"
+import { isReviewed, PAGES } from "../pages"
 import { planOffers, type PriceSnapshot } from "../prices"
 import { absUrl, SITE } from "./site"
 
@@ -12,7 +12,7 @@ export const organizationSchema = (): JsonLd => ({
   "@type": "Organization",
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
-  url: SITE.url,
+  url: `${SITE.url}/`,
   logo: absUrl("/icon-512.png"),
   sameAs: SITE.sameAs,
   contactPoint: {
@@ -29,8 +29,9 @@ export const websiteSchema = (): JsonLd => ({
   "@id": `${SITE.url}/#website`,
   name: SITE.name,
   alternateName: SITE.domain,
-  url: SITE.url,
-  inLanguage: LOCALES,
+  url: `${SITE.url}/`,
+  // only the locales search can index (ADR 0007)
+  inLanguage: LOCALES.filter(isReviewed),
   publisher: { "@id": `${SITE.url}/#organization` },
 })
 
@@ -54,6 +55,8 @@ export function webPageSchema({
   about,
   mainEntity,
   reviewedBy,
+  image,
+  breadcrumb,
 }: {
   type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage"
   lang: Locale
@@ -66,6 +69,10 @@ export function webPageSchema({
   mainEntity?: JsonLd
   /** Who checked the page's facts; Google reads it from the WebPage, not the article. */
   reviewedBy?: Author
+  /** The page's share image, by its built path. */
+  image?: string
+  /** The page's BreadcrumbList, by `ref()`; it must be defined on the same page. */
+  breadcrumb?: JsonLd
 }): JsonLd {
   const url = absUrl(localePath(lang, path))
   return {
@@ -82,6 +89,10 @@ export function webPageSchema({
     ...(about ? { about } : {}),
     ...(mainEntity ? { mainEntity } : {}),
     ...(reviewedBy ? { reviewedBy: person(reviewedBy) } : {}),
+    ...(image
+      ? { primaryImageOfPage: { "@type": "ImageObject", url: absUrl(image) } }
+      : {}),
+    ...(breadcrumb ? { breadcrumb } : {}),
   }
 }
 
@@ -145,6 +156,7 @@ export const breadcrumbSchema = (
 ): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
+  "@id": `${absUrl(localePath(lang, trail.at(-1)?.path ?? ""))}#breadcrumb`,
   itemListElement: [{ name: homeName, path: "" }, ...trail].map((crumb, i) => ({
     "@type": "ListItem",
     position: i + 1,

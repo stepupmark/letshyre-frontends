@@ -1,3 +1,4 @@
+import { localePath } from "@workspace/i18n"
 import type { MetaArgs, MetaDescriptor } from "react-router"
 
 import { AUTHORS } from "../blog/authors"
@@ -8,7 +9,7 @@ import { buildMeta, feedLink } from "./meta"
 import { loaderDataOf, metaContext } from "./page-meta"
 import { postFaqSchema } from "./blog-schema"
 import { blogPostingSchema, breadcrumbSchema, webPageSchema } from "./schema"
-import { SITE } from "./site"
+import { absUrl, SITE } from "./site"
 
 export function postMeta({ matches, params }: MetaArgs): MetaDescriptor[] {
   const data = loaderDataOf<typeof postData>({ matches })
@@ -17,7 +18,12 @@ export function postMeta({ matches, params }: MetaArgs): MetaDescriptor[] {
   const { lang, t } = metaContext({ matches, params })
   const { post, locales, ogImage } = data
   const path = postPath(post.slug)
-  const modified = post.updatedAt ?? post.publishedAt
+  // a post with a publishing time keeps it, in UTC, so engines don't guess the zone
+  const published = post.publishedTime
+    ? `${post.publishedAt}T${post.publishedTime}:00Z`
+    : post.publishedAt
+  const modified = post.updatedAt ?? published
+  const url = absUrl(localePath(lang, path))
 
   return [
     ...buildMeta({
@@ -27,7 +33,7 @@ export function postMeta({ matches, params }: MetaArgs): MetaDescriptor[] {
       description: post.description,
       locales,
       image: ogImage,
-      article: { published: post.publishedAt, modified },
+      article: { published, modified },
       jsonLd: [
         breadcrumbSchema(lang, t("seo:homeCrumb"), [
           { name: t("blog:meta.crumb"), path: PAGES.blog.path },
@@ -41,13 +47,15 @@ export function postMeta({ matches, params }: MetaArgs): MetaDescriptor[] {
           description: post.description,
           dateModified: modified,
           reviewedBy: post.reviewedBy ? AUTHORS[post.reviewedBy] : undefined,
+          image: ogImage,
+          breadcrumb: { "@id": `${url}#breadcrumb` },
         }),
         blogPostingSchema({
           lang,
           path,
           headline: post.title,
           description: post.description,
-          datePublished: post.publishedAt,
+          datePublished: published,
           dateModified: modified,
           image: ogImage,
           author: post.author ? AUTHORS[post.author] : undefined,

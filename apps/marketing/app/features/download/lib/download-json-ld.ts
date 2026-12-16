@@ -34,7 +34,7 @@ export function downloadJsonLd({
     softwareApplicationSchema({
       id: "desktop-app",
       name: SITE.name,
-      description: t("meta.schemaDescription"),
+      description: t("meta.description"),
       os: "Windows",
       url: absUrl(localePath(lang, path)),
       downloadUrl: desktopDownloadUrl(env.VITE_API_BASE_URL, "windows"),
