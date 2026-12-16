@@ -2,7 +2,8 @@
 
 Status: under way. Phase 0: IndexNow fixed; the rest needs account access. Phase 1: 1.1 and 1.4
 done, 1.2 and 1.3 wait on decisions 1–3. Phases 2 and 3 done on 16 Dec, with the notes under each
-item. Phase 4 done the same day, with its notes. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
+item. Phases 4 and 5 done the same day, with their notes; the first monthly AI answers entry
+is still to be written. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
 site at `https://www.letshyre.ai`.
 
 Covers `apps/marketing` and its edge functions in `infra/cloudfront`. Translation quality and
@@ -330,6 +331,14 @@ content is English only.
   Console Core Web Vitals report shows "Good" INP and LCP on mobile once it has data.
 
 ## Phase 5: measure it and keep it that way
+
+- **Done:** the question list, results log and a Logs Insights query for AI referrals are in
+  `docs/baseline/README.md`. The weekly and monthly checks are in the launch checklist under
+  "After launch". The site has no analytics, so referrals come from the CloudFront logs.
+  - The entity check (1.1) and the illustration check (2.2) run in every postbuild. The byline
+    check waits on 1.3.
+  - Not yet: the first monthly entry. Asking 15 questions in five engines, signed out in a private
+    window, is a person's job; the live site is already indexable, so it can start now.
 
 - **Search consoles:** check each week for the first month, then monthly. Look at coverage,
   hreflang errors, the "Page with redirect" report (only `http://`, bare-domain and `beta.` URLs

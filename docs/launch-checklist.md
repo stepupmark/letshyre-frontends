@@ -59,3 +59,20 @@ Android Chrome:
 - After a clean week of report-only CSP: set `CSP_MODE=enforce` for the app and redeploy
   (docs/deployment.md §4.3).
 - Roll back if indexed pages drop more than 10% or errors spike: re-run the previous deploy.
+
+## After launch
+
+Weekly for the first month, then monthly:
+
+- Search Console and Bing Webmaster Tools: coverage, hreflang errors, the "Page with redirect"
+  report (still only `http://`, bare `letshyre.ai` and `beta.` URLs) and Core Web Vitals on
+  mobile. LCP and INP should read "Good"; Lighthouse in CI is a stand-in until the field data
+  comes in.
+- The rich results reports for FAQ, breadcrumbs and articles: no new errors.
+
+Monthly:
+
+- The AI answers check and the referral count in `docs/baseline/README.md`, with the results
+  written down there.
+- The AI crawler list in `apps/marketing/scripts/sitemap.ts`, against the engines' published
+  user agents (ADR 0020).

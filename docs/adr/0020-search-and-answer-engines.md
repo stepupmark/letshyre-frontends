@@ -27,7 +27,8 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 - `robots.txt` lets every crawler in, AI ones included. The site's job is to be found and cited.
   AI crawlers are named in two groups, answers (OAI-SearchBot, PerplexityBot, Claude-SearchBot…)
   and training (GPTBot, ClaudeBot, Google-Extended, CCBot…), both allowed, in `AI_CRAWLERS` in
-  `scripts/sitemap.ts`, so either can be closed on its own. Decided 2026-12-09.
+  `scripts/sitemap.ts`, so either can be closed on its own. Decided 2026-12-09. Agents change
+  often, so the list is checked monthly (docs/launch-checklist.md, "After launch").
 - Prices are in the prerendered HTML for crawlers that don't run JS. `app/lib/price-snapshot.json`
   holds the API's last answer; the home and pricing loaders read it through the API package's own
   parsers, so a snapshot the API couldn't have sent fails the build. The page renders it, then the
