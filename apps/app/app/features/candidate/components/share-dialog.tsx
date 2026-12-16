@@ -73,7 +73,7 @@ export function ShareDialog({
           {t("share.button")}
         </Button>
       )}
-      <DialogContent className="gap-6 sm:max-w-lg sm:p-6">
+      <DialogContent className="gap-6 sm:max-w-lg sm:p-6 lg:max-w-xl">
         {link ? (
           <m.div
             key="created"

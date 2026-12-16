@@ -65,8 +65,8 @@
     "button": "Delen",
     "title": "Scorekaart van {{name}} delen",
     "lead": "Iedereen met de link ziet de scorekaart en het profiel, zonder contactgegevens, tot hij verloopt of de weergaven op zijn.",
-    "job": "Voor welke vacature",
-    "chooseJob": "Kies een vacature",
+    "job": "Voor welke vacature (optioneel)",
+    "noJob": "Geen specifieke vacature",
     "days": "Verloopt na (dagen)",
     "daysHint": "Tot {{max}} dagen.",
     "views": "Weergavelimiet",
@@ -75,7 +75,6 @@
     "creating": "Bezig met maken…",
     "failed": "De link is niet gemaakt. Probeer het zo opnieuw.",
     "errors": {
-      "job": "Kies de vacature waarvoor u deelt.",
       "days": "Vul een heel getal van 1 tot {{max}} in.",
       "views": "Vul een heel getal van 1 of meer in."
     },

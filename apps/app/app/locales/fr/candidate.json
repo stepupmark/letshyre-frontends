@@ -66,8 +66,8 @@
     "button": "Partager",
     "title": "Partager la grille de {{name}}",
     "lead": "Toute personne disposant du lien peut voir la grille et le profil, sans les coordonnées, jusqu'à son expiration ou l'épuisement des vues.",
-    "job": "Pour quelle offre",
-    "chooseJob": "Choisir une offre",
+    "job": "Pour quelle offre (facultatif)",
+    "noJob": "Aucune offre en particulier",
     "days": "Expire après (jours)",
     "daysHint": "Jusqu'à {{max}} jours.",
     "views": "Limite de vues",
@@ -76,7 +76,6 @@
     "creating": "Création…",
     "failed": "Le lien n'a pas été créé. Réessayez dans un instant.",
     "errors": {
-      "job": "Choisissez l'offre pour laquelle vous partagez.",
       "days": "Saisissez un nombre entier de 1 à {{max}}.",
       "views": "Saisissez un nombre entier supérieur ou égal à 1."
     },

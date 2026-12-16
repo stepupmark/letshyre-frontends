@@ -63,7 +63,6 @@ export function ShareForm({
   const schema = useMemo(
     () =>
       makeShareSchema({
-        job: t("share.errors.job"),
         days: t("share.errors.days", { max: MAX_SHARE_DAYS }),
         views: t("share.errors.views"),
       }),
@@ -143,7 +142,9 @@ export function ShareForm({
             <Field data-invalid={Boolean(errors.job_id)}>
               <FieldLabel htmlFor={jobId}>{t("share.job")}</FieldLabel>
               <Select
-                items={jobs ?? []}
+                items={
+                  jobs && [{ value: null, label: t("share.noJob") }, ...jobs]
+                }
                 value={field.value || null}
                 onValueChange={(value) => {
                   field.onChange(value ?? "")
@@ -159,13 +160,10 @@ export function ShareForm({
                     errors.job_id ? `${jobId}-error` : undefined
                   }
                 >
-                  <SelectValue
-                    placeholder={
-                      jobs ? t("share.chooseJob") : t("common:state.loading")
-                    }
-                  />
+                  <SelectValue placeholder={t("common:state.loading")} />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value={null}>{t("share.noJob")}</SelectItem>
                   {(jobs ?? []).map((job) => (
                     <SelectItem key={job.value} value={job.value}>
                       {job.label}
@@ -196,7 +194,7 @@ export function ShareForm({
           />
         </div>
         {until && (
-          <p className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground tabular-nums">
+          <p className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
             <CalendarClock className="size-4 shrink-0" aria-hidden="true" />
             {t("share.summary", { date: until })}
           </p>

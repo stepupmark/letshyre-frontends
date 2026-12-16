@@ -64,8 +64,8 @@
     "button": "Bagikan",
     "title": "Bagikan kartu skor {{name}}",
     "lead": "Siapa pun yang punya tautan bisa melihat kartu skor dan profil, tanpa kontak, sampai tautan kedaluwarsa atau batas tayangannya habis.",
-    "job": "Untuk lowongan apa",
-    "chooseJob": "Pilih lowongan",
+    "job": "Untuk lowongan mana (opsional)",
+    "noJob": "Tanpa lowongan tertentu",
     "days": "Kedaluwarsa setelah (hari)",
     "daysHint": "Hingga {{max}} hari.",
     "views": "Batas tayangan",
@@ -74,7 +74,6 @@
     "creating": "Membuat…",
     "failed": "Tautan tidak dibuat. Coba lagi sebentar lagi.",
     "errors": {
-      "job": "Pilih lowongan yang terkait dengan berbagi ini.",
       "days": "Masukkan bilangan bulat dari 1 sampai {{max}}.",
       "views": "Masukkan bilangan bulat 1 atau lebih."
     },

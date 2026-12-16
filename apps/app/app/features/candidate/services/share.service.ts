@@ -12,7 +12,7 @@ export const createShareLink = async (unlockId: string, values: ShareValues) =>
       await api.post(
         apiPath`user/v1/employer_unlock_candidate/${unlockId}/share/`,
         {
-          job_id: values.job_id,
+          ...(values.job_id && { job_id: values.job_id }),
           expires_in_days: Number(values.expires_in_days),
           max_views: Number(values.max_views),
           match_engine: "v1",

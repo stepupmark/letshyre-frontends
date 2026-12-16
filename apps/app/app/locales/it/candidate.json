@@ -66,8 +66,8 @@
     "button": "Condividi",
     "title": "Condividi la scheda di {{name}}",
     "lead": "Chiunque abbia il link può vedere la scheda e il profilo, senza contatti, finché non scade o esaurisce le visualizzazioni.",
-    "job": "Per quale offerta",
-    "chooseJob": "Scegli un'offerta",
+    "job": "Per quale offerta (facoltativo)",
+    "noJob": "Nessuna offerta specifica",
     "days": "Scade dopo (giorni)",
     "daysHint": "Fino a {{max}} giorni.",
     "views": "Limite di visualizzazioni",
@@ -76,7 +76,6 @@
     "creating": "Creazione…",
     "failed": "Il link non è stato creato. Riprova tra poco.",
     "errors": {
-      "job": "Scegli l'offerta per cui condividi.",
       "days": "Inserisci un numero intero da 1 a {{max}}.",
       "views": "Inserisci un numero intero pari o superiore a 1."
     },

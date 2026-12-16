@@ -66,8 +66,8 @@
     "button": "Compartilhar",
     "title": "Compartilhar a avaliação de {{name}}",
     "lead": "Quem tiver o link pode ver a avaliação e o perfil, sem contatos, até expirar ou acabarem as visualizações.",
-    "job": "Para qual vaga",
-    "chooseJob": "Escolha uma vaga",
+    "job": "Para qual vaga (opcional)",
+    "noJob": "Nenhuma vaga específica",
     "days": "Expira em (dias)",
     "daysHint": "Até {{max}} dias.",
     "views": "Limite de visualizações",
@@ -76,7 +76,6 @@
     "creating": "Criando…",
     "failed": "O link não foi criado. Tente de novo em instantes.",
     "errors": {
-      "job": "Escolha a vaga para a qual está compartilhando.",
       "days": "Digite um número inteiro de 1 a {{max}}.",
       "views": "Digite um número inteiro igual ou maior que 1."
     },

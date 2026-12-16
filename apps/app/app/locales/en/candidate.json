@@ -65,8 +65,8 @@
     "button": "Share",
     "title": "Share {{name}}'s scorecard",
     "lead": "Anyone with the link can see the scorecard and profile, without contact details, until it expires or runs out of views.",
-    "job": "For which job",
-    "chooseJob": "Choose a job",
+    "job": "For which job (optional)",
+    "noJob": "No specific job",
     "days": "Expires after (days)",
     "daysHint": "Up to {{max}} days.",
     "views": "View limit",
@@ -75,7 +75,6 @@
     "creating": "Creating…",
     "failed": "The link wasn't created. Try again in a moment.",
     "errors": {
-      "job": "Choose the job you're sharing for.",
       "days": "Enter a whole number from 1 to {{max}}.",
       "views": "Enter a whole number of 1 or more."
     },

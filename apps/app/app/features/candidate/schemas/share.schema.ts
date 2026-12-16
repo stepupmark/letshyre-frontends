@@ -10,13 +10,10 @@ const whole = (min: number, max: number, message: string) =>
     .regex(/^\d+$/, message)
     .refine((value) => Number(value) >= min && Number(value) <= max, message)
 
-export const makeShareSchema = (m: {
-  job: string
-  days: string
-  views: string
-}) =>
+export const makeShareSchema = (m: { days: string; views: string }) =>
   z.object({
-    job_id: z.string().min(1, m.job),
+    // empty when the link isn't for a particular job
+    job_id: z.string(),
     expires_in_days: whole(1, MAX_SHARE_DAYS, m.days),
     max_views: whole(1, 1000, m.views),
   })

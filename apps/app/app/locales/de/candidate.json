@@ -65,8 +65,8 @@
     "button": "Teilen",
     "title": "Scorecard von {{name}} teilen",
     "lead": "Jeder mit dem Link sieht die Scorecard und das Profil ohne Kontaktdaten, bis er abläuft oder keine Aufrufe mehr übrig sind.",
-    "job": "Für welche Stelle",
-    "chooseJob": "Stelle wählen",
+    "job": "Für welche Stelle (optional)",
+    "noJob": "Keine bestimmte Stelle",
     "days": "Läuft ab nach (Tagen)",
     "daysHint": "Bis zu {{max}} Tage.",
     "views": "Aufruflimit",
@@ -75,7 +75,6 @@
     "creating": "Wird erstellt…",
     "failed": "Der Link wurde nicht erstellt. Versuchen Sie es gleich noch einmal.",
     "errors": {
-      "job": "Wählen Sie die Stelle, für die Sie teilen.",
       "days": "Geben Sie eine ganze Zahl von 1 bis {{max}} ein.",
       "views": "Geben Sie eine ganze Zahl ab 1 ein."
     },

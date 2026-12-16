@@ -66,8 +66,8 @@
     "button": "Compartir",
     "title": "Compartir la ficha de {{name}}",
     "lead": "Cualquiera con el enlace puede ver la ficha y el perfil, sin datos de contacto, hasta que caduque o se agoten las visitas.",
-    "job": "Para qué oferta",
-    "chooseJob": "Elija una oferta",
+    "job": "Para qué oferta (opcional)",
+    "noJob": "Ninguna oferta en particular",
     "days": "Caduca a los (días)",
     "daysHint": "Hasta {{max}} días.",
     "views": "Límite de visitas",
@@ -76,7 +76,6 @@
     "creating": "Creando…",
     "failed": "No se ha creado el enlace. Inténtelo de nuevo en un momento.",
     "errors": {
-      "job": "Elija la oferta para la que comparte.",
       "days": "Introduzca un número entero de 1 a {{max}}.",
       "views": "Introduzca un número entero de 1 o más."
     },

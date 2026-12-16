@@ -48,13 +48,9 @@ test("an employer reads an unlocked candidate and shares their scorecard", async
   const dialog = page.getByRole("dialog", {
     name: "Share Priya Nair's scorecard",
   })
-  await dialog.getByRole("button", { name: "Create link" }).click()
-  await expect(
-    dialog.getByText("Choose the job you're sharing for.")
-  ).toBeVisible()
-  expect(sent).toBeNull()
-
-  await dialog.getByRole("combobox", { name: "For which job" }).click()
+  await dialog
+    .getByRole("combobox", { name: "For which job (optional)" })
+    .click()
   await page.getByRole("option", { name: "Senior React Developer" }).click()
   await dialog.getByLabel("Expires after (days)").fill("7")
   await dialog.getByLabel("View limit").fill("5")
@@ -66,10 +62,46 @@ test("an employer reads an unlocked candidate and shares their scorecard", async
     ready.getByText(`${origin}/shared-scorecard/tok_31_abcdef`)
   ).toBeVisible()
   await expect(ready.getByText("5 views")).toBeVisible()
+  // the form's button is gone, so focus moves to what's done next
+  await expect(ready.getByRole("button", { name: "Copy link" })).toBeFocused()
   expect(sent).toEqual({
     job_id: "101",
     expires_in_days: 7,
     max_views: 5,
+    match_engine: "v1",
+  })
+})
+
+test("an employer shares a scorecard without naming a job", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  let sent: unknown = null
+  await api({
+    "POST /user/v1/employer_unlock_candidate/31/share/": async (route) => {
+      sent = route.request().postDataJSON()
+      await reply(route, {
+        success: true,
+        data: { share_token: "tok_31_abcdef", max_views: 20 },
+      })
+    },
+  })
+  await signInAs("employer")
+  await page.goto("/employer/candidates/31/scorecard")
+  await page.getByRole("button", { name: "Share" }).click()
+  const dialog = page.getByRole("dialog", {
+    name: "Share Priya Nair's scorecard",
+  })
+  await expect(
+    dialog.getByRole("combobox", { name: "For which job (optional)" })
+  ).toContainText("No specific job")
+  await dialog.getByRole("button", { name: "Create link" }).click()
+
+  await expect(page.getByRole("dialog", { name: "Link ready" })).toBeVisible()
+  expect(sent).toEqual({
+    expires_in_days: 14,
+    max_views: 20,
     match_engine: "v1",
   })
 })
