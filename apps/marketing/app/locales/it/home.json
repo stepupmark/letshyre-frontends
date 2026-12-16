@@ -160,6 +160,7 @@
     "jump": "Vai al passo {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Per i professionisti",
     "title": "Un colloquio.",
     "accent": "Mesi di visibilità.",
     "body": "Ha sostenuto un colloquio IA basato sul ruolo nell'app desktop, quando le faceva comodo. Per 90 giorni la sua scheda resta nel talent pool, dove la trovano le aziende che cercano il suo ruolo. Per i professionisti è gratis.",
@@ -198,6 +199,7 @@
     "more": "Vedi i prezzi"
   },
   "faq": {
+    "eyebrow": "Domande frequenti su LetsHyre",
     "title": "Domande,",
     "accent": "risposte.",
     "description": "Risposte chiare su come funziona LetsHyre per aziende e professionisti.",

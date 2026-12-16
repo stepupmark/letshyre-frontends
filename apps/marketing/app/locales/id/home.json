@@ -160,6 +160,7 @@
     "jump": "Ke langkah {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Untuk profesional",
     "title": "Wawancara sekali.",
     "accent": "Ditemukan berbulan-bulan.",
     "body": "Dia mengikuti wawancara AI sesuai peran di aplikasi desktop, pada waktu yang cocok baginya. Selama 90 hari scorecard-nya ada di talent pool, tempat perusahaan yang merekrut untuk perannya menemukannya. Gratis untuk profesional.",
@@ -198,6 +199,7 @@
     "more": "Lihat harga"
   },
   "faq": {
+    "eyebrow": "Pertanyaan umum tentang LetsHyre",
     "title": "Pertanyaan,",
     "accent": "terjawab.",
     "description": "Jawaban lugas tentang cara kerja LetsHyre untuk perusahaan dan profesional.",

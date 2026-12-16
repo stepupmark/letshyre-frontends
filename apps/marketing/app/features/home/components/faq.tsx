@@ -24,6 +24,9 @@ export function Faq() {
             id={titleId}
             className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
           >
+            <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
+              {t("faq.eyebrow")}
+            </span>
             {t("faq.title")} <span className="block">{t("faq.accent")}</span>
           </h2>
           <p className="mt-4 max-w-sm text-pretty text-muted-foreground">

@@ -42,9 +42,6 @@ function ProofStage({ titleId }: { titleId: string }) {
   return (
     <Container className="pin:grid pin:h-full pin:grid-cols-9 pin:grid-rows-[1fr_auto_auto_auto_1fr] pin:gap-x-16 pin:py-6 unpin:py-12 unpin:sm:py-20">
       <div className="pin:col-span-4 pin:col-start-1 pin:row-start-2">
-        <p className="text-sm font-semibold text-brand-text">
-          {t("proof.eyebrow")}
-        </p>
         <ProofTitle id={titleId} />
       </div>
       <ol className="pin:contents unpin:mt-12 unpin:grid unpin:gap-10 unpin:lg:grid-cols-3 unpin:lg:gap-6">
@@ -74,8 +71,11 @@ function ProofTitle({ id }: { id: string }) {
   return (
     <h2
       id={id}
-      className="pin:mt-5 pin:max-w-none pin:text-5xl pin:xl:text-6xl mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+      className="pin:max-w-none pin:text-5xl pin:xl:text-6xl max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
     >
+      <span className="pin:mb-5 mb-4 block text-sm font-semibold tracking-normal text-brand-text">
+        {t("proof.eyebrow")}
+      </span>
       {t("proof.title")} {t("proof.claims")}{" "}
       <m.span
         style={still ? undefined : { opacity: reveal, y: rise }}

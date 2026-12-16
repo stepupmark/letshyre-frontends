@@ -73,6 +73,9 @@ function Split({
           id={titleId}
           className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
         >
+          <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
+            {t("professionals.eyebrow")}
+          </span>
           {t("professionals.title")}{" "}
           <span className="block">{t("professionals.accent")}</span>
         </h2>

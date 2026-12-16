@@ -25,13 +25,13 @@ export function Pricing() {
     >
       <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <p className="text-sm font-semibold text-brand-text">
-            {t("pricing.eyebrow")}
-          </p>
           <h2
             id={titleId}
-            className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
           >
+            <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
+              {t("pricing.eyebrow")}
+            </span>
             {t("pricing.title")}{" "}
             <span className="block">{t("pricing.accent")}</span>
           </h2>

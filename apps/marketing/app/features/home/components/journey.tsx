@@ -56,13 +56,13 @@ function JourneyStage({ titleId }: { titleId: string }) {
   return (
     <div className="pin:pt-8 pin:pb-10 flex h-full flex-col py-12">
       <Container>
-        <p className="text-sm font-semibold text-brand-text">
-          {t("journey.eyebrow")}
-        </p>
         <h2
           id={titleId}
-          className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
         >
+          <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
+            {t("journey.eyebrow")}
+          </span>
           {t("journey.title")}
         </h2>
         {still ? null : <Rail labels={steps.map((step) => step.title)} />}

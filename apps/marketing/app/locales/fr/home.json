@@ -160,6 +160,7 @@
     "jump": "Aller à l'étape {{n}} : {{title}}"
   },
   "professionals": {
+    "eyebrow": "Pour les professionnels",
     "title": "Un seul entretien.",
     "accent": "Visible pendant des mois.",
     "body": "Elle a passé un entretien IA adapté au poste dans l'application de bureau, au moment qui lui convenait. Pendant 90 jours, sa grille reste dans le vivier de talents, où les employeurs qui recrutent pour son poste la trouvent. C'est gratuit pour les professionnels.",
@@ -198,6 +199,7 @@
     "more": "Voir les tarifs"
   },
   "faq": {
+    "eyebrow": "FAQ LetsHyre",
     "title": "Vos questions,",
     "accent": "nos réponses.",
     "description": "Des réponses claires sur le fonctionnement de LetsHyre pour les employeurs et les professionnels.",

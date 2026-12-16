@@ -160,6 +160,7 @@
     "jump": "Ir al paso {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Para profesionales",
     "title": "Una entrevista.",
     "accent": "Meses de visibilidad.",
     "body": "Hizo una entrevista con IA según el puesto en la app de escritorio, cuando le vino bien. Durante 90 días su evaluación está en el banco de talento, donde la encuentran las empresas que buscan su perfil. Es gratis para profesionales.",
@@ -198,6 +199,7 @@
     "more": "Ver precios"
   },
   "faq": {
+    "eyebrow": "Preguntas frecuentes sobre LetsHyre",
     "title": "Preguntas,",
     "accent": "respondidas.",
     "description": "Respuestas claras sobre cómo funciona LetsHyre para empresas y profesionales.",

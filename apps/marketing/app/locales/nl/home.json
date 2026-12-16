@@ -160,6 +160,7 @@
     "jump": "Ga naar stap {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Voor professionals",
     "title": "Eén keer interviewen.",
     "accent": "Maandenlang gevonden worden.",
     "body": "Ze deed een rolgericht AI-interview in de desktop-app, op een moment dat haar uitkwam. 90 dagen lang staat haar scorekaart in de talentpool, waar werkgevers die voor haar rol werven haar vinden. Voor professionals is het gratis.",
@@ -198,6 +199,7 @@
     "more": "Bekijk prijzen"
   },
   "faq": {
+    "eyebrow": "Veelgestelde vragen over LetsHyre",
     "title": "Vragen,",
     "accent": "beantwoord.",
     "description": "Heldere antwoorden over hoe LetsHyre werkt voor werkgevers en professionals.",

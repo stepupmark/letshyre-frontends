@@ -160,6 +160,7 @@
     "jump": "Go to step {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "For professionals",
     "title": "Interview once.",
     "accent": "Get found for months.",
     "body": "She took a role-based AI interview in the desktop app, at a time that suited her. For 90 days her scorecard sits in the talent pool, where employers hiring for her role find her. It's free for professionals.",
@@ -198,6 +199,7 @@
     "more": "See pricing"
   },
   "faq": {
+    "eyebrow": "LetsHyre FAQ",
     "title": "Questions,",
     "accent": "answered.",
     "description": "Straight answers about how LetsHyre works for employers and professionals.",

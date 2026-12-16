@@ -160,6 +160,7 @@
     "jump": "Zu Schritt {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Für Fachkräfte",
     "title": "Einmal interviewen.",
     "accent": "Monatelang gefunden werden.",
     "body": "Sie hat ein rollenbasiertes KI-Interview in der Desktop-App gemacht, wann es ihr passte. 90 Tage lang liegt ihre Scorecard im Talentpool, wo Arbeitgeber, die für ihre Rolle suchen, sie finden. Für Fachkräfte ist es kostenlos.",
@@ -198,6 +199,7 @@
     "more": "Preise ansehen"
   },
   "faq": {
+    "eyebrow": "Häufige Fragen zu LetsHyre",
     "title": "Fragen,",
     "accent": "beantwortet.",
     "description": "Klare Antworten darauf, wie LetsHyre für Arbeitgeber und Fachkräfte funktioniert.",

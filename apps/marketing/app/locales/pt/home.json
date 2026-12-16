@@ -160,6 +160,7 @@
     "jump": "Ir para a etapa {{n}}: {{title}}"
   },
   "professionals": {
+    "eyebrow": "Para profissionais",
     "title": "Uma entrevista.",
     "accent": "Meses sendo encontrada.",
     "body": "Ela fez uma entrevista com IA por função no app para desktop, na hora que lhe convinha. Por 90 dias o scorecard dela fica no banco de talentos, onde empresas que contratam para a função dela a encontram. É grátis para profissionais.",
@@ -198,6 +199,7 @@
     "more": "Ver preços"
   },
   "faq": {
+    "eyebrow": "Perguntas frequentes sobre a LetsHyre",
     "title": "Perguntas,",
     "accent": "respondidas.",
     "description": "Respostas diretas sobre como a LetsHyre funciona para empresas e profissionais.",
