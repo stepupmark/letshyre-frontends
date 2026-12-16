@@ -64,8 +64,10 @@ export function ReviewStep({
   const values = useWatch({ control: form.control }) as JobValues
   const { errors, isSubmitted } = useFormState({ control: form.control })
   const unresolved = isSubmitted ? Object.keys(errors) : []
+  // an autosave still pending when the post lands would bring the posted job back as a draft
+  const posted = useRef(false)
   const saves = useAutosave(values, () => {
-    onSave({ values: form.getValues(), fromJd })
+    if (!posted.current) onSave({ values: form.getValues(), fromJd })
   })
 
   return (
@@ -83,6 +85,7 @@ export function ReviewStep({
             { values: next, jd },
             {
               onSuccess: (job) => {
+                posted.current = true
                 onPosted()
                 toast.success(t("post.posted"))
                 go(
