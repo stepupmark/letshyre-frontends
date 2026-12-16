@@ -132,6 +132,15 @@ export function checkPage(
     `links to pages that aren't published here: ${redirected.join(", ")}`
   )
 
+  // sample people and jobs in illustrations mustn't be quoted as fact in snippets or AI answers
+  const quotable = [
+    ...html.matchAll(/<(?:div|section|span)\b[^>]*\brole="img"[^>]*>/g),
+  ].filter(([tag]) => !tag.includes("data-nosnippet"))
+  fail(
+    quotable.length === 0,
+    `${quotable.length} illustration(s) with role="img" lack data-nosnippet`
+  )
+
   problems.push(...jsonLdProblems(jsonLdOf(html)))
   fail(h1Count(html) === 1, `expected one <h1>, found ${h1Count(html)}`)
 

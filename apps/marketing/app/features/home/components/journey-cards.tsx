@@ -33,6 +33,7 @@ function Frame({
     <Tilt className={cn("max-w-sm", className)}>
       <div
         role="img"
+        data-nosnippet
         aria-label={label}
         className="rounded-2xl border bg-background p-4"
       >

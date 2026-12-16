@@ -20,6 +20,7 @@ export function HeroResume({
   return (
     <div
       role="img"
+      data-nosnippet
       aria-label={t("hero.resume.label")}
       className={cn(
         "flex flex-col gap-5 rounded-3xl border bg-card p-5",
