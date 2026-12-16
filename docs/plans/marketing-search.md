@@ -1,7 +1,8 @@
 # Marketing search: SEO, answer engines and AI citations
 
 Status: under way. Phase 0: IndexNow fixed; the rest needs account access. Phase 1: 1.1 and 1.4
-done, 1.2 and 1.3 wait on decisions 1–3. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
+done, 1.2 and 1.3 wait on decisions 1–3. Phases 2 and 3 done on 16 Dec, with the notes under each
+item. Phase 4 next. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
 site at `https://www.letshyre.ai`.
 
 Covers `apps/marketing` and its edge functions in `infra/cloudfront`. Translation quality and
@@ -194,6 +195,10 @@ content is English only.
 
 ### 2.1 Descriptive headings and a definition near the top (M3)
 
+- **Done:** each home section's eyebrow is now part of its `h2` ("How it works From job post to
+  first call."), and professionals and the FAQ got eyebrows of their own. The hero already says
+  what LetsHyre is, so no new definition block was added.
+
 - **Do:** keep the slogans as display lines, but give each home section a heading that names its
   topic: how it works, what candidates are, pricing, FAQ. Place a two-sentence definition of
   LetsHyre (what it is, who it's for, how you pay) under the hero, as plain text. Do the same on
@@ -204,6 +209,10 @@ content is English only.
   built HTML's heading outline reads as a list of topics. Arabic still lays out correctly.
 
 ### 2.2 Keep demo content out of snippets (M2)
+
+- **Done:** the hero resume and journey cards carry `data-nosnippet`, and postbuild fails any
+  `role="img"` illustration without it. The employer guide's worked examples ("Unlock one
+  interview for Meera") are real explanations and stay quotable.
 
 - **Do:** add `data-nosnippet` to the wrapper of every illustration that shows sample people,
   resumes, jobs or scores. `aria-hidden` already hides some from screen readers; this hides them
@@ -216,6 +225,10 @@ content is English only.
 
 ### 2.3 Glossary pages worth landing on (M4)
 
+- **Done in part:** term titles read "CTC: what it means". The terms already carry worked
+  examples, so making them longer waits for the named reviewer in 1.3, since most are about pay
+  and labour law.
+
 - **Do:** change `termTitle` to the question people search for, such as "What is CTC? Meaning
   and example". Extend each term to a full answer: the definition first, a worked example with
   Indian figures, a common mistake, related terms and one cited source. Merge or drop terms
@@ -226,6 +239,11 @@ content is English only.
   postbuild's title width check. Each term page has at least one h2 below the definition.
 
 ### 2.4 Contextual internal links (M5)
+
+- **Done in part:** pricing and both guides end with "Further reading", picked in
+  `FURTHER_READING` in `app/lib/pages.ts`. Each post shows once it's published in that locale.
+  The glossary stays out of the footer: it exists only in English, and footer links are gated by
+  page id.
 
 - **Do:** add a "Read more" block to pricing and each guide that links to two or three posts on
   the same subject, chosen in the page registry rather than in components. Add the glossary to the
@@ -241,6 +259,9 @@ content is English only.
 
 ### 3.1 1200 × 630 share images (M1)
 
+- **Done:** posts are redrawn at 1200 × 630. The page images in `public/og` have no source in the
+  repo, so they were scaled up from 1024 × 535. Re-export them from the design file when you can.
+
 - **Do:** generate page and post share images at 1200 × 630 and update the width and height
   tags. Regenerate the existing images with the scripts.
 - **Files:** `scripts/share-images.ts`, `scripts/blog-og.ts`, `app/lib/seo/meta.ts`,
@@ -250,6 +271,10 @@ content is English only.
   deploy.
 
 ### 3.2 Markup details (L2, L3, L4, L5, L6)
+
+- **Done, apart from two items:** `inDefinedTermSet` stays a URL, because a reference to another
+  page's `@id` fails postbuild's same-page check and a URL is valid. AboutPage keeps its own
+  description, like every other page's `schemaDescription`.
 
 - **Do:**
   - Write post dates as full ISO times with `+05:30`.
@@ -267,6 +292,8 @@ content is English only.
   Rich Results Test on one post and one term.
 
 ### 3.3 Keep the crawler list current (L7)
+
+- **Done:** Meta-ExternalFetcher and Google-CloudVertexBot were added to the answers group.
 
 - **Do:** add the agents published since 9 Dec, such as Meta-ExternalFetcher, and a dated note
   in ADR 0020 saying the list is reviewed each quarter.

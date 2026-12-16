@@ -46,6 +46,10 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
   so Search Console reports each kind of page on its own. IndexNow reads URLs through the index.
 - BreadcrumbList only where the page shows the trail: blog posts, topics, tags and glossary terms.
   Top-level pages sit one step under home and show none. Decided 2026-12-09.
+- Share images are 1200 × 630, the width Google Discover needs for large previews. Added
+  2026-12-16.
+- Illustrations with sample people or jobs (`role="img"`) carry `data-nosnippet`, so snippets and
+  AI answers don't quote them as fact; postbuild fails one without it. Added 2026-12-16.
 - Share titles (`og:title`, `twitter:title`) drop the ` | letshyre.ai` suffix, which
   `og:site_name` already says; the image alt names the logo and the headline the image shows.
 - Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
