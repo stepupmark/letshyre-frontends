@@ -10,8 +10,26 @@ vi.mock("@workspace/api/public", () => ({ subscribe: vi.fn() }))
 
 const subscribeMock = vi.mocked(subscribe)
 
+// the form loads as the footer nears the viewport; here it always has
+class InView {
+  readonly report: IntersectionObserverCallback
+  constructor(report: IntersectionObserverCallback) {
+    this.report = report
+  }
+  observe(target: Element) {
+    this.report(
+      [{ isIntersecting: true, target } as IntersectionObserverEntry],
+      this as unknown as IntersectionObserver
+    )
+  }
+  unobserve = vi.fn()
+  disconnect = vi.fn()
+  takeRecords = () => []
+}
+
 // load the lazy form up front so a busy test run doesn't outlast waitFor
 beforeAll(async () => {
+  vi.stubGlobal("IntersectionObserver", InView)
   await import("./subscribe-form")
 })
 

@@ -4,7 +4,6 @@ import { useRouteFocus } from "@workspace/blocks/route-focus"
 import { ThemeProvider } from "@workspace/blocks/theme-provider"
 import { dirFor, toLocale } from "@workspace/i18n"
 import { I18nProvider } from "@workspace/i18n/react"
-import { Toaster } from "@workspace/ui/components/sonner"
 import { useState } from "react"
 import {
   Links,
@@ -32,7 +31,8 @@ export const links: Route.LinksFunction = () => [
     crossOrigin: "anonymous",
   },
   { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-  { rel: "icon", href: "/favicon.png", type: "image/png" },
+  // a 192 px icon is enough for tabs and search results; favicon.png is 512 px and 52 kB
+  { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/site.webmanifest" },
 ]
@@ -62,10 +62,7 @@ function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeProvider>
-      <QueryClientProvider client={queryClient}>
-        {children}
-        <Toaster />
-      </QueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </ThemeProvider>
   )
 }

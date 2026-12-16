@@ -188,6 +188,8 @@ test("footer has its landmark, link columns and labelled social links", async ({
 test("newsletter validates, then confirms inline", async ({ page }) => {
   await page.goto("/en")
   const footer = page.getByRole("contentinfo")
+  // the form's code loads as the footer nears, the way a reader reaches it
+  await footer.scrollIntoViewIfNeeded()
   await footer.getByRole("button", { name: "Subscribe" }).click()
   await expect(footer.getByRole("alert")).toHaveText(
     "Enter your email address."

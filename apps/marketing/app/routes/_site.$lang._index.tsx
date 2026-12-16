@@ -1,10 +1,17 @@
-import { AssistantLauncher } from "@/features/assistant"
+import { lazy, Suspense } from "react"
+
 import { heroPreload, HomePage, homeJsonLd } from "@/features/home"
+import { useHydrated } from "@/hooks/use-hydrated"
 import { pageData } from "@/lib/page-data.server"
 import { priceSnapshot } from "@/lib/prices.server"
 import { pageMeta } from "@/lib/seo/page-meta"
 
 import type { Route } from "./+types/_site.$lang._index"
+
+// the launcher can't be used before hydration, so it stays out of the first load
+const AssistantLauncher = lazy(() =>
+  import("@/features/assistant").then((m) => ({ default: m.AssistantLauncher }))
+)
 
 export const loader = ({ params }: Route.LoaderArgs) => ({
   ...pageData(params.lang, "home"),
@@ -16,10 +23,16 @@ export const meta = pageMeta("home", homeJsonLd)
 export const links: Route.LinksFunction = heroPreload
 
 export default function HomeRoute() {
+  const hydrated = useHydrated()
+
   return (
     <>
       <HomePage />
-      <AssistantLauncher />
+      {hydrated && (
+        <Suspense>
+          <AssistantLauncher />
+        </Suspense>
+      )}
     </>
   )
 }

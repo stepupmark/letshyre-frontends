@@ -1,5 +1,6 @@
 import { localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { Toaster } from "@workspace/ui/components/sonner"
 import { cn } from "@workspace/ui/lib/utils"
 import { lazy, Suspense, useEffect } from "react"
 import { Link } from "react-router"
@@ -95,6 +96,8 @@ export function PostPage({
 
   return (
     <div className="relative">
+      {/* the only page that toasts, so the rest of the site skips sonner */}
+      <Toaster />
       <ReadProgress />
       <BackToTop label={t("post.backToTop")} />
       <PostHeader
