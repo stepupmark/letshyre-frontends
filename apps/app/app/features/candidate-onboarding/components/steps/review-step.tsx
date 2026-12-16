@@ -1,5 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
 import type { ReactNode } from "react"
@@ -146,10 +147,10 @@ export function ReviewStep({
       </dl>
 
       {failed && (
-        <Alert variant="destructive">
+        <ErrorAlert>
           <CircleAlert />
           <AlertDescription>{failed}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
     </div>
   )

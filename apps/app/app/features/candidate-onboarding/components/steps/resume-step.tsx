@@ -1,9 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { useQuery } from "@tanstack/react-query"
@@ -109,11 +106,11 @@ export function ResumeStep({
         }}
       />
       {upload.isError && (
-        <Alert variant="destructive">
+        <ErrorAlert>
           <CircleAlert />
           <AlertTitle>{t("resume.uploadFailed")}</AlertTitle>
           <AlertDescription>{t("resume.uploadFailedBody")}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
     </div>
   )
@@ -177,7 +174,7 @@ function Reading({
 
   if (tooLong)
     return (
-      <Alert variant="destructive">
+      <ErrorAlert>
         <CircleAlert />
         <AlertTitle>{t("resume.slowTitle")}</AlertTitle>
         <AlertDescription className="flex flex-col items-start gap-3">
@@ -186,7 +183,7 @@ function Reading({
             {t("resume.tryAnother")}
           </Button>
         </AlertDescription>
-      </Alert>
+      </ErrorAlert>
     )
 
   return (

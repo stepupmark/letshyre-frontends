@@ -1,11 +1,8 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { DEFAULT_LOCALE, localePath } from "@workspace/i18n"
 import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlertIcon, SendIcon } from "lucide-react"
@@ -224,14 +221,14 @@ export function ContactForm({
 
       {failure && (
         <div className="px-5 pb-4 sm:px-6">
-          <Alert variant="destructive">
+          <ErrorAlert>
             <CircleAlertIcon aria-hidden />
             <AlertTitle>{t(`form.errors.${failure.kind}`)}</AlertTitle>
             {/* the backend only writes English */}
             {failure.detail && lang === DEFAULT_LOCALE && (
               <AlertDescription>{failure.detail}</AlertDescription>
             )}
-          </Alert>
+          </ErrorAlert>
         </div>
       )}
 

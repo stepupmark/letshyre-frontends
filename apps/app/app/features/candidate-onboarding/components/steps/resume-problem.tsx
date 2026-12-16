@@ -1,9 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
 
@@ -23,7 +20,7 @@ export function ResumeProblem({
   const { t, i18n } = useTranslation("candidateOnboarding")
   const fields = new Intl.ListFormat(i18n.language, { type: "conjunction" })
   return (
-    <Alert variant="destructive">
+    <ErrorAlert>
       <CircleAlert />
       <AlertTitle>{message ?? t("resume.failedTitle")}</AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-3">
@@ -41,6 +38,6 @@ export function ResumeProblem({
           {t("resume.tryAnother")}
         </Button>
       </AlertDescription>
-    </Alert>
+    </ErrorAlert>
   )
 }

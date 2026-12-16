@@ -1,5 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
 import { useId, useState } from "react"
@@ -71,10 +72,10 @@ export function UploadStep({
           }}
         />
         {failed && (
-          <Alert variant="destructive">
+          <ErrorAlert>
             <CircleAlert />
             <AlertDescription>{t("post.readFailed")}</AlertDescription>
-          </Alert>
+          </ErrorAlert>
         )}
         <div className="border-t pt-5">
           <Button

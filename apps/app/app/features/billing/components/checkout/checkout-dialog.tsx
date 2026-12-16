@@ -1,3 +1,4 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Alert,
@@ -94,7 +95,7 @@ function Review({
 
       <div className="flex flex-col gap-4">
         {quote.isError && !quote.data ? (
-          <Alert variant="destructive">
+          <ErrorAlert>
             <CircleAlert />
             <AlertTitle>{t("checkout.quoteError")}</AlertTitle>
             <AlertDescription>
@@ -109,7 +110,7 @@ function Review({
                 {t("checkout.retry")}
               </Button>
             </AlertDescription>
-          </Alert>
+          </ErrorAlert>
         ) : (
           <Breakdown quote={quote.data} coupon={checkout.coupon} />
         )}

@@ -1,6 +1,7 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { dirFor } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import {
   Sheet,
@@ -131,10 +132,10 @@ export function ReviewStep({
       <JobForm form={form} industries={industries} fromJd={fromJd} isNew />
 
       {post.isError && (
-        <Alert variant="destructive">
+        <ErrorAlert>
           <CircleAlert />
           <AlertDescription>{t("post.submitFailed")}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
 
       <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">

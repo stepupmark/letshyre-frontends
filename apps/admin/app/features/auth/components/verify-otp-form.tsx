@@ -1,9 +1,10 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import {
   Field,
@@ -89,9 +90,9 @@ export function VerifyOtpForm({
     >
       <FieldGroup>
         {error && (
-          <Alert variant="destructive">
+          <ErrorAlert>
             <AlertDescription>{getErrorMessage(error)}</AlertDescription>
-          </Alert>
+          </ErrorAlert>
         )}
         <Controller
           control={form.control}

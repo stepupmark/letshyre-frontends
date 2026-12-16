@@ -1,12 +1,9 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useState } from "react"
 import { Link, useLocation, useParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { ArrowRight, Check, X } from "lucide-react"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 
 import { CompanyCard } from "@/components/company-kyc-details"
@@ -108,10 +105,10 @@ function KycReview({ id }: { id: string }) {
       }
     >
       {status === "Rejected" && record?.verification_remarks?.trim() && (
-        <Alert variant="destructive" className="mb-4">
+        <ErrorAlert className="mb-4">
           <AlertTitle>Rejected</AlertTitle>
           <AlertDescription>{record.verification_remarks}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
 
       {record && (

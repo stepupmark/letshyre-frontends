@@ -1,5 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlert } from "lucide-react"
@@ -50,10 +51,10 @@ export function EditJob({
     >
       <JobForm form={form} industries={industries} isNew={false} />
       {save.isError && (
-        <Alert variant="destructive">
+        <ErrorAlert>
           <CircleAlert />
           <AlertDescription>{t("detail.saveFailed")}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
       <div className="sticky bottom-3 z-10 flex flex-wrap gap-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">
         <Button type="submit" size="lg" disabled={save.isPending}>

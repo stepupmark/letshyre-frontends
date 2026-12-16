@@ -1,5 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { useQuery } from "@tanstack/react-query"
@@ -143,10 +144,10 @@ export function OverviewStep({
         />
       )}
       {failed && (
-        <Alert variant="destructive">
+        <ErrorAlert>
           <CircleAlert />
           <AlertDescription>{failed}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
     </div>
   )

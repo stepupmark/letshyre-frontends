@@ -1,5 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { Trans, useTranslation } from "@workspace/i18n/react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { ArrowUpRight, Check, ShieldAlert } from "lucide-react"
@@ -116,10 +117,10 @@ export function CodeStep({
       <SentTo destination={destination} onChange={onChangeDestination} />
 
       {locked && (
-        <Alert id={`${id}-locked`} variant="destructive" role="alert">
+        <ErrorAlert id={`${id}-locked`} role="alert">
           <ShieldAlert />
           <AlertDescription>{t("code.locked")}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
 
       <div className="flex flex-col gap-2.5">

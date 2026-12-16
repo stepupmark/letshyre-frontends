@@ -1,7 +1,8 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { LoaderCircle } from "lucide-react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import {
   Field,
@@ -39,11 +40,11 @@ export function RequestOtpForm({
     >
       <FieldGroup>
         {sendOtp.error && (
-          <Alert variant="destructive">
+          <ErrorAlert>
             <AlertDescription>
               {getErrorMessage(sendOtp.error)}
             </AlertDescription>
-          </Alert>
+          </ErrorAlert>
         )}
         <Controller
           control={form.control}

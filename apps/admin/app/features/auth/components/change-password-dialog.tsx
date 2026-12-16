@@ -1,7 +1,8 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { LoaderCircle } from "lucide-react"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import {
   Dialog,
@@ -98,11 +99,11 @@ export function ChangePasswordDialog({
           </DialogHeader>
           <FieldGroup className="py-4">
             {changePassword.error && (
-              <Alert variant="destructive">
+              <ErrorAlert>
                 <AlertDescription>
                   {getErrorMessage(changePassword.error)}
                 </AlertDescription>
-              </Alert>
+              </ErrorAlert>
             )}
             {FIELDS.map(({ name, label, autoComplete }) => (
               <Controller

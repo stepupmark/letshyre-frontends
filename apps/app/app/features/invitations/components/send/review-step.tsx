@@ -1,9 +1,6 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Switch } from "@workspace/ui/components/switch"
@@ -67,11 +64,11 @@ export function ReviewStep({
   return (
     <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
       {problem && (
-        <Alert variant="destructive" className="lg:col-span-2">
+        <ErrorAlert className="lg:col-span-2">
           <CircleAlert />
           <AlertTitle>{t("failed.send")}</AlertTitle>
           <AlertDescription>{problem}</AlertDescription>
-        </Alert>
+        </ErrorAlert>
       )}
       <aside className="min-w-0 overflow-hidden rounded-lg border max-lg:hidden lg:sticky lg:top-20">
         <h3

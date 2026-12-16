@@ -1,10 +1,11 @@
+import { ErrorAlert } from "@workspace/blocks/error-alert"
 import {
   homeFor,
   readSession,
   RoleNotAllowedError,
   safeNext,
 } from "@workspace/auth"
-import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { Spinner } from "@workspace/ui/components/spinner"
@@ -82,10 +83,10 @@ export function SignInForm({
     >
       {failure && (
         <Shake error={failure}>
-          <Alert variant="destructive">
+          <ErrorAlert>
             <CircleAlert />
             <AlertDescription>{failure}</AlertDescription>
-          </Alert>
+          </ErrorAlert>
         </Shake>
       )}
       <FieldGroup>
