@@ -7,7 +7,7 @@
     "name": "LetsHyre-blog",
     "tagTitle": "Artikelen over {{tag}}, LetsHyre-blog | letshyre.ai",
     "glossaryTitle": "Wervingsbegrippen: CTC, opzegtermijn en meer | letshyre.ai",
-    "termTitle": "{{term}}, wervingsbegrippen | letshyre.ai"
+    "termTitle": "{{term}}: wat het betekent | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",

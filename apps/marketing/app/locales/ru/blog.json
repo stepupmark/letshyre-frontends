@@ -7,7 +7,7 @@
     "name": "Блог LetsHyre",
     "tagTitle": "Статьи о теме «{{tag}}», блог LetsHyre | letshyre.ai",
     "glossaryTitle": "Словарь найма: CTC, срок уведомления и другое | letshyre.ai",
-    "termTitle": "{{term}}, словарь найма | letshyre.ai"
+    "termTitle": "{{term}}: что это значит | letshyre.ai"
   },
   "index": {
     "eyebrow": "Блог",

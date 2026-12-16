@@ -7,7 +7,7 @@
     "name": "Blog de LetsHyre",
     "tagTitle": "Artículos sobre {{tag}}, blog de LetsHyre | letshyre.ai",
     "glossaryTitle": "Glosario de contratación: CTC, preaviso y más | letshyre.ai",
-    "termTitle": "{{term}}, glosario de contratación | letshyre.ai"
+    "termTitle": "{{term}}: qué significa | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",

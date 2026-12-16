@@ -7,7 +7,7 @@
     "name": "Blog di LetsHyre",
     "tagTitle": "Articoli su {{tag}}, blog di LetsHyre | letshyre.ai",
     "glossaryTitle": "Glossario delle assunzioni: CTC, preavviso e altro | letshyre.ai",
-    "termTitle": "{{term}}, glossario delle assunzioni | letshyre.ai"
+    "termTitle": "{{term}}: cosa significa | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",

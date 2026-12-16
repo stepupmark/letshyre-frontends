@@ -7,7 +7,7 @@
     "name": "Blog LetsHyre",
     "tagTitle": "Artikel tentang {{tag}}, blog LetsHyre | letshyre.ai",
     "glossaryTitle": "Glosarium rekrutmen: CTC, masa pemberitahuan, dll | letshyre.ai",
-    "termTitle": "{{term}}, glosarium rekrutmen | letshyre.ai"
+    "termTitle": "{{term}}: apa artinya | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",

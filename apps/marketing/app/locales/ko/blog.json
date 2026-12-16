@@ -7,7 +7,7 @@
     "name": "LetsHyre 블로그",
     "tagTitle": "{{tag}} 관련 글, LetsHyre 블로그 | letshyre.ai",
     "glossaryTitle": "채용 용어집: CTC, 퇴사 통보 기간 등 | letshyre.ai",
-    "termTitle": "{{term}}, 채용 용어집 | letshyre.ai"
+    "termTitle": "{{term}}의 의미 | letshyre.ai"
   },
   "index": {
     "eyebrow": "블로그",

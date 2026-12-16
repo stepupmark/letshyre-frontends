@@ -7,7 +7,7 @@
     "name": "LetsHyre blog",
     "tagTitle": "Posts about {{tag}}, LetsHyre blog | letshyre.ai",
     "glossaryTitle": "Hiring glossary: CTC, notice periods and more | letshyre.ai",
-    "termTitle": "{{term}}, hiring glossary | letshyre.ai"
+    "termTitle": "{{term}}: what it means | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",
