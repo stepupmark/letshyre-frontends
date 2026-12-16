@@ -45,6 +45,11 @@ export const SEO_ALLOWLIST: {
       "a SoftwareApplication with an Offer per plan, so prices are in the HTML (ADR 0020)",
   },
   {
+    page: "/pricing",
+    field: "faqQuestions",
+    reason: "team sharing was dropped from the plans, and its question with it",
+  },
+  {
     page: "",
     field: "title",
     reason: "home copy rewritten around hiring experienced professionals",
