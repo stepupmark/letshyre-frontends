@@ -4,23 +4,19 @@ import { useQuery } from "@tanstack/react-query"
 import { useId } from "react"
 
 import { AnimatedNumber } from "@/components/animated-number"
+import { useDelayed } from "@/hooks/use-delayed"
 
 import { bandCounts } from "../lib/job-matches"
 import { matchesQuery } from "../queries/job-matches.queries"
 
-export function PoolOverview({
-  jobId,
-  appliedOnly,
-}: {
-  jobId: string
-  appliedOnly: boolean
-}) {
+export function PoolOverview({ jobId }: { jobId: string }) {
   const { t } = useTranslation("matches")
-  const query = useQuery(matchesQuery(jobId, appliedOnly))
+  const query = useQuery(matchesQuery(jobId))
   const data = query.data
   const counts = data && bandCounts(data.matches)
   const matched = data?.matched_candidates_count ?? counts?.all ?? 0
   const total = data?.total_candidates
+  const slow = useDelayed(query.isLoading, 5000)
 
   return (
     <>
@@ -28,10 +24,20 @@ export function PoolOverview({
         {data && total != null ? t("overview.summary", { matched, total }) : ""}
       </p>
       {query.isPending ? (
-        <OverviewSkeleton />
+        <div className="flex flex-col gap-2">
+          <OverviewSkeleton />
+          {slow && (
+            <p
+              role="status"
+              className="text-sm text-pretty text-muted-foreground"
+            >
+              {t("overview.slow")}
+            </p>
+          )}
+        </div>
       ) : !counts || counts.all === 0 ? null : (
         <Overview
-          title={appliedOnly ? t("overview.applied") : t("overview.matched")}
+          title={t("overview.matched")}
           matched={matched}
           total={total}
           top={counts.strong}

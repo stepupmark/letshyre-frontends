@@ -31,20 +31,17 @@
     "experience_other": "경력 {{count}}년",
     "noSkills": "이 후보자의 스킬 정보가 아직 없습니다."
   },
-  "errorTitle": "지원자를 불러오지 못했습니다.",
+  "errorTitle": "후보자를 불러오지 못했습니다.",
   "errorBody": "연결을 확인하고 다시 시도하세요.",
-  "scope": {
-    "label": "보기",
-    "matched": "AI 매칭",
-    "applied": "지원자"
-  },
+  "errorSlow": "매칭이 평소보다 오래 걸리고 있습니다. 몇 분 후에 다시 시도하세요.",
+  "errorServer": "저희 쪽에 문제가 생겼습니다. 다시 시도하세요.",
   "overview": {
     "matched": "AI가 매칭한 후보자",
-    "applied": "매칭된 지원자",
     "ofTotal": "풀의 {{total}}명 중",
     "top": "70점 이상: <n>{{count}}</n>",
     "showing": "{{matched}}명 중 {{shown}}명 표시",
-    "summary": "후보자 {{total}}명 중 {{matched}}명 매칭"
+    "summary": "후보자 {{total}}명 중 {{matched}}명 매칭",
+    "slow": "가장 적합한 후보자를 찾고 있습니다. 몇 분 걸릴 수 있습니다."
   },
   "scores": {
     "ai": "AI 매칭",

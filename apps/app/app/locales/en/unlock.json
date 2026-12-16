@@ -35,7 +35,6 @@
     "postJob": "Post a job",
     "emptyTitle": "No matches yet",
     "emptyBody": "Our AI keeps matching as candidates finish interviews. Check back soon.",
-    "emptyApplied": "No one has applied to this job yet.",
     "jobsFailed": "Your jobs didn't load.",
     "missingTitle": "This job isn't open any more",
     "missingBody": "It may have been closed or removed. Matches only come from open jobs.",

@@ -61,3 +61,5 @@ export const matchesSchema = z.looseObject({
   total_candidates: z.number().nullish(),
   matched_candidates_count: z.number().nullish(),
 })
+
+export type Matches = z.infer<typeof matchesSchema>

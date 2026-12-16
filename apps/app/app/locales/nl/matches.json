@@ -33,20 +33,17 @@
     "experience_other": "{{count}} jaar ervaring",
     "noSkills": "Nog geen vaardigheidsgegevens voor deze kandidaat."
   },
-  "errorTitle": "De sollicitanten zijn niet geladen.",
+  "errorTitle": "De kandidaten zijn niet geladen.",
   "errorBody": "Controleer je verbinding en probeer het opnieuw.",
-  "scope": {
-    "label": "Toon",
-    "matched": "Door AI gematcht",
-    "applied": "Gesolliciteerd"
-  },
+  "errorSlow": "Het zoeken naar matches duurt langer dan normaal. Probeer het over een paar minuten opnieuw.",
+  "errorServer": "Er ging iets mis aan onze kant. Probeer het opnieuw.",
   "overview": {
     "matched": "Door AI gematchte kandidaten",
-    "applied": "Sollicitanten die matchen",
     "ofTotal": "van {{total}} in de pool",
     "top": "Score van 70 of hoger: <n>{{count}}</n>",
     "showing": "{{shown}} van {{matched}} getoond",
-    "summary": "{{matched}} van {{total}} kandidaten passen"
+    "summary": "{{matched}} van {{total}} kandidaten passen",
+    "slow": "De beste kandidaten worden gezocht. Dit kan een paar minuten duren."
   },
   "scores": {
     "ai": "AI-match",

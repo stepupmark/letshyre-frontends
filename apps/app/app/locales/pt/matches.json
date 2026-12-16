@@ -37,18 +37,15 @@
   },
   "errorTitle": "Os candidatos não carregaram.",
   "errorBody": "Verifique a conexão e tente de novo.",
-  "scope": {
-    "label": "Mostrar",
-    "matched": "Ligados pela IA",
-    "applied": "Candidatados"
-  },
+  "errorSlow": "A busca por candidatos está demorando mais que o normal. Tente de novo em alguns minutos.",
+  "errorServer": "Algo deu errado do nosso lado. Tente de novo.",
   "overview": {
     "matched": "Candidatos encontrados pela IA",
-    "applied": "Candidatos inscritos que correspondem",
     "ofTotal": "de {{total}} no banco",
     "top": "Com 70 ou mais: <n>{{count}}</n>",
     "showing": "Mostrando {{shown}} de {{matched}}",
-    "summary": "{{matched}} de {{total}} candidatos combinam"
+    "summary": "{{matched}} de {{total}} candidatos combinam",
+    "slow": "Procurando os melhores candidatos. Isso pode levar alguns minutos."
   },
   "scores": {
     "ai": "Compatibilidade IA",

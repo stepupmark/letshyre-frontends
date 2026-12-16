@@ -37,7 +37,6 @@
     "postJob": "Publier une offre",
     "emptyTitle": "Pas encore de correspondances",
     "emptyBody": "Notre IA continue d'associer des candidats à mesure qu'ils terminent leurs entretiens. Revenez bientôt.",
-    "emptyApplied": "Personne n'a encore postulé à cette offre.",
     "jobsFailed": "Vos offres ne se sont pas chargées.",
     "missingTitle": "Cette offre n’est plus ouverte",
     "missingBody": "Elle a peut-être été fermée ou supprimée. Les correspondances viennent uniquement des offres ouvertes.",

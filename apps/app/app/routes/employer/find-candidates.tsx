@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { PageHeader } from "@/components/page-header"
 import { CandidateSearch, SEARCH_KEY } from "@/features/candidate-search"
 import { UnlockPanel } from "@/features/candidate-unlock"
-import { MATCHES_KEY } from "@/features/job-matches"
+import { markUnlocked } from "@/features/job-matches"
 import { namespaces } from "@/lib/i18n"
 
 export const handle = { crumb: "findCandidates" } as const
@@ -25,10 +25,10 @@ export default function FindCandidatesPage() {
             candidateId={row.candidate_id}
             name={row.candidate_name ?? ""}
             matchedRole={row.interviewed_role}
-            onUnlocked={() =>
+            onUnlocked={(count) =>
               Promise.all([
                 queryClient.invalidateQueries({ queryKey: SEARCH_KEY }),
-                queryClient.invalidateQueries({ queryKey: MATCHES_KEY }),
+                markUnlocked(queryClient, row.candidate_id, count),
               ])
             }
           />

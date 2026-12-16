@@ -33,20 +33,17 @@
     "experience_other": "{{count}} Jahre Erfahrung",
     "noSkills": "Für diese Person gibt es noch keine Skill-Daten."
   },
-  "errorTitle": "Die Bewerbungen wurden nicht geladen.",
+  "errorTitle": "Die Kandidaten wurden nicht geladen.",
   "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-  "scope": {
-    "label": "Anzeigen",
-    "matched": "Von der KI gematcht",
-    "applied": "Beworben"
-  },
+  "errorSlow": "Die Suche nach passenden Kandidaten dauert länger als gewöhnlich. Versuchen Sie es in ein paar Minuten erneut.",
+  "errorServer": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es erneut.",
   "overview": {
     "matched": "Von der KI gefundene Kandidaten",
-    "applied": "Passende Bewerber",
     "ofTotal": "von {{total}} im Pool",
     "top": "70 oder mehr Punkte: <n>{{count}}</n>",
     "showing": "{{shown}} von {{matched}} angezeigt",
-    "summary": "{{matched}} von {{total}} Kandidaten passen"
+    "summary": "{{matched}} von {{total}} Kandidaten passen",
+    "slow": "Die besten Kandidaten werden gesucht. Das kann ein paar Minuten dauern."
   },
   "scores": {
     "ai": "KI-Match",

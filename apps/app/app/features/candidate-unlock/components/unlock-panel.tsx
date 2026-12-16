@@ -43,7 +43,7 @@ export function UnlockPanel({
   candidateId: string
   name: string
   matchedRole?: string | null
-  onUnlocked?: () => Promise<unknown>
+  onUnlocked?: (count: number) => unknown
 }) {
   const { t } = useTranslation("unlock")
   const locale = useLocale()
@@ -59,7 +59,7 @@ export function UnlockPanel({
   const back = `${location.pathname}${location.search}`
 
   const unlock = useUnlock(candidateId, {
-    onUnlocked: async (left) => {
+    onUnlocked: async (left, count) => {
       const used = cost
       setSelected(new Set())
       toast.success(t("done", { name }), {
@@ -69,7 +69,7 @@ export function UnlockPanel({
         }),
         position: "top-center",
       })
-      await onUnlocked?.()
+      await onUnlocked?.(count)
     },
   })
 

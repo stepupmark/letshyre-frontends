@@ -37,18 +37,15 @@
   },
   "errorTitle": "Los candidatos no se cargaron.",
   "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
-  "scope": {
-    "label": "Mostrar",
-    "matched": "Coincidencias de la IA",
-    "applied": "Postulados"
-  },
+  "errorSlow": "La búsqueda de coincidencias está tardando más de lo normal. Inténtalo de nuevo en unos minutos.",
+  "errorServer": "Algo salió mal por nuestra parte. Inténtalo de nuevo.",
   "overview": {
     "matched": "Candidatos encontrados por la IA",
-    "applied": "Postulantes que coinciden",
     "ofTotal": "de {{total}} en el grupo",
     "top": "Con 70 o más: <n>{{count}}</n>",
     "showing": "Mostrando {{shown}} de {{matched}}",
-    "summary": "{{matched}} de {{total}} candidatos coinciden"
+    "summary": "{{matched}} de {{total}} candidatos coinciden",
+    "slow": "Buscando a los mejores candidatos. Puede tardar unos minutos."
   },
   "scores": {
     "ai": "Coincidencia IA",

@@ -10,7 +10,7 @@ const api = createHttpClient({ baseUrl: env.VITE_API_BASE_URL })
 const plans = await getPublicPlans(api, { signal })
 ```
 
-- 15 s timeout per attempt. GETs retry twice with backoff on network errors, timeouts, 429 and 5xx. POSTs never retry.
+- 15 s timeout per attempt. GETs retry twice with backoff on network errors, timeouts, 429 and 5xx. POSTs never retry. A slow endpoint passes its own `timeoutMs`, and `retries: 0` if it's costly to repeat.
 - Every failure is an `ApiError`: `NetworkError`, `TimeoutError`, `HttpError` (`status`, `code`, `backendMessage`) or `ResponseShapeError`.
 - Responses use the `{ success, data, message }` envelope. `unwrap(schema)` returns the parsed `data`; `success: false` throws `HttpError` even on a 200.
 - `getAuthHeader` and `onUnauthorized` are for the dashboard app. The public client sets neither, so it never sends a token.

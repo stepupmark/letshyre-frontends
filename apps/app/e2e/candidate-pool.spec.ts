@@ -1,4 +1,4 @@
-import { axe, expect, reply, test } from "./fixtures"
+import { axe, expect, fixture, reply, test } from "./fixtures"
 
 const INTERVIEWS = "GET /user/v1/employer_candidate_interviews/5/"
 
@@ -9,7 +9,12 @@ test("an employer unlocks a candidate after seeing the cost", async ({
 }) => {
   let sent: unknown = null
   let credits = 12
+  let matched = 0
   await api({
+    "GET /user/v1/employer_job_ai/matching/101/": (route) => {
+      matched++
+      return reply(route, fixture("user.v1.employer_job_ai.matching.101.json"))
+    },
     "GET /payment/v1/employer_credits/": (route) =>
       reply(route, { data: { available_credits: credits } }),
     [INTERVIEWS]: (route) =>
@@ -66,6 +71,11 @@ test("an employer unlocks a candidate after seeing the cost", async ({
     panel.getByText("Everything for this candidate is unlocked.")
   ).toBeVisible()
   expect(sent).toEqual({ candidate: 5, interview: [501, 502] })
+  // marked in place: matching is slow, so an unlock must not ask for it again
+  await expect(
+    page.locator("tr", { hasText: "Arjun Mehta" }).getByText("Unlocked")
+  ).toBeVisible()
+  expect(matched).toBe(1)
 
   await panel.getByRole("link", { name: "See unlocked candidates" }).click()
   await expect(page).toHaveURL("/employer/candidates/unlocked")

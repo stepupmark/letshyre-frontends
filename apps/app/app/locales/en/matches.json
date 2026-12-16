@@ -33,20 +33,17 @@
     "experience_other": "{{count}} years of experience",
     "noSkills": "No skills data for this candidate yet."
   },
-  "errorTitle": "Applicants didn't load.",
+  "errorTitle": "Candidates didn't load.",
   "errorBody": "Check your connection and try again.",
-  "scope": {
-    "label": "Show",
-    "matched": "AI matched",
-    "applied": "Applied"
-  },
+  "errorSlow": "Finding matches is taking longer than usual. Try again in a few minutes.",
+  "errorServer": "Something went wrong on our side. Try again.",
   "overview": {
     "matched": "AI matched candidates",
-    "applied": "Applicants who match",
     "ofTotal": "of {{total}} in the pool",
     "top": "Scoring 70 or more: <n>{{count}}</n>",
     "showing": "Showing {{shown}} of {{matched}}",
-    "summary": "{{matched}} of {{total}} candidates match"
+    "summary": "{{matched}} of {{total}} candidates match",
+    "slow": "Finding the best matches. This can take a few minutes."
   },
   "scores": {
     "ai": "AI match",

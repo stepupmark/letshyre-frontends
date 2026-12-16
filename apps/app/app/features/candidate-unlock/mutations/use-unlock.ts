@@ -12,20 +12,25 @@ import { unlockCandidate } from "../services/candidate-unlock.service"
 /** Spends credits, then refreshes the balance and the interviews it unlocked. */
 export function useUnlock(
   candidateId: string,
-  { onUnlocked }: { onUnlocked: (creditsLeft: number | undefined) => unknown }
+  {
+    onUnlocked,
+  }: {
+    onUnlocked: (creditsLeft: number | undefined, count: number) => unknown
+  }
 ) {
   const queryClient = useQueryClient()
   const credits = creditsQuery().queryKey
   const interviews = interviewsQuery(candidateId).queryKey
   return useMutation({
     mutationFn: (ids: (string | number)[]) => unlockCandidate(candidateId, ids),
-    onSuccess: async () => {
+    onSuccess: async (_, ids) => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: credits }),
         queryClient.invalidateQueries({ queryKey: interviews }),
         queryClient.invalidateQueries({ queryKey: UNLOCKED_KEY }),
       ])
-      await onUnlocked(queryClient.getQueryData(credits)?.available_credits)
+      const left = queryClient.getQueryData(credits)?.available_credits
+      await onUnlocked(left, ids.length)
     },
     onError: (error) => {
       void queryClient.invalidateQueries({ queryKey: credits })

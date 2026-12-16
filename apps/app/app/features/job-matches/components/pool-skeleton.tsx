@@ -9,12 +9,9 @@ export function PoolSkeleton() {
       aria-label={t("state.loading")}
       className="flex flex-col gap-6"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex w-full flex-col gap-2 sm:max-w-sm">
-          <Skeleton className="h-4 w-10" />
-          <Skeleton className="h-8 w-full" />
-        </div>
-        <Skeleton className="h-8 w-44" />
+      <div className="flex w-full flex-col gap-2 sm:max-w-sm">
+        <Skeleton className="h-4 w-10" />
+        <Skeleton className="h-8 w-full" />
       </div>
       <div className="flex flex-col gap-4 rounded-lg border bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">

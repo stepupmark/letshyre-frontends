@@ -37,7 +37,6 @@
     "postJob": "Publicar una oferta",
     "emptyTitle": "Aún no hay coincidencias",
     "emptyBody": "Nuestra IA sigue buscando coincidencias a medida que los candidatos terminan entrevistas. Vuelva pronto.",
-    "emptyApplied": "Aún no se ha postulado nadie a esta oferta.",
     "jobsFailed": "Tus empleos no se cargaron.",
     "missingTitle": "Este empleo ya no está abierto",
     "missingBody": "Puede que se haya cerrado o eliminado. Las coincidencias solo salen de empleos abiertos.",

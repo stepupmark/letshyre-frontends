@@ -13,6 +13,10 @@ export interface RequestOptions {
   headers?: Record<string, string>
   /** false for endpoints that must go out without a token, e.g. login. */
   auth?: boolean
+  /** For slow endpoints: how long to wait, a GET's retries included. */
+  timeoutMs?: number
+  /** Replaces the client's GET retries; 0 for a request too costly to repeat. */
+  retries?: number
 }
 
 export interface HttpClientOptions {
@@ -109,7 +113,7 @@ export function createHttpClient({
     path: string,
     body: Body,
     options: RequestOptions,
-    timeoutMs = defaultTimeout
+    timeoutMs = options.timeoutMs ?? defaultTimeout
   ) {
     const { url: target, headers } = prepare(path, options)
     // FormData sets its own multipart content type with the boundary
@@ -209,12 +213,14 @@ export function createHttpClient({
     run: (timeoutMs: number) => Promise<T>,
     options: RequestOptions
   ) {
-    const deadline = Date.now() + deadlineMs
+    const deadline = Date.now() + (options.timeoutMs ?? deadlineMs)
+    const attemptMs = options.timeoutMs ?? defaultTimeout
+    const attempts = options.retries ?? retries
     for (let attempt = 0; ; attempt++) {
       try {
-        return await run(Math.min(defaultTimeout, deadline - Date.now()))
+        return await run(Math.min(attemptMs, deadline - Date.now()))
       } catch (error) {
-        if (attempt >= retries || !isRetryable(error)) throw error
+        if (attempt >= attempts || !isRetryable(error)) throw error
         const wait = Math.max(
           retryDelayMs(attempt),
           error instanceof HttpError ? (error.retryAfterMs ?? 0) : 0

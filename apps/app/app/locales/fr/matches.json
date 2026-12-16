@@ -35,20 +35,17 @@
     "experience_other": "{{count}} ans d'expérience",
     "noSkills": "Pas encore de données de compétences pour ce candidat."
   },
-  "errorTitle": "Les candidatures ne se sont pas chargées.",
+  "errorTitle": "Les candidats ne se sont pas chargés.",
   "errorBody": "Vérifiez votre connexion et réessayez.",
-  "scope": {
-    "label": "Afficher",
-    "matched": "Associés par l'IA",
-    "applied": "Ont postulé"
-  },
+  "errorSlow": "La recherche de candidats prend plus de temps que d’habitude. Réessayez dans quelques minutes.",
+  "errorServer": "Un problème est survenu de notre côté. Réessayez.",
   "overview": {
     "matched": "Candidats trouvés par l’IA",
-    "applied": "Candidats qui correspondent",
     "ofTotal": "sur {{total}} dans le vivier",
     "top": "Score de 70 ou plus : <n>{{count}}</n>",
     "showing": "{{shown}} affichés sur {{matched}}",
-    "summary": "{{matched}} candidats sur {{total}} correspondent"
+    "summary": "{{matched}} candidats sur {{total}} correspondent",
+    "slow": "Recherche des meilleurs candidats. Cela peut prendre quelques minutes."
   },
   "scores": {
     "ai": "Score IA",

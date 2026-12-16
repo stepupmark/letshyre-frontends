@@ -37,7 +37,6 @@
     "postJob": "Publicar uma vaga",
     "emptyTitle": "Ainda não há correspondências",
     "emptyBody": "Nossa IA continua buscando correspondências à medida que os candidatos terminam as entrevistas. Volte em breve.",
-    "emptyApplied": "Ninguém se candidatou a esta vaga ainda.",
     "jobsFailed": "Suas vagas não carregaram.",
     "missingTitle": "Esta vaga não está mais aberta",
     "missingBody": "Ela pode ter sido fechada ou removida. As correspondências vêm só de vagas abertas.",

@@ -1,3 +1,5 @@
+import { HttpError, NetworkError, TimeoutError } from "@workspace/api"
+
 import { bandOf } from "@/lib/score-band"
 
 import type { Match } from "../schemas/job-matches.schema"
@@ -35,4 +37,25 @@ export function bandCounts(matches: Match[]) {
     counts[bandOf(matchScore(match))] += 1
   }
   return counts
+}
+
+// which message the pool shows when matching fails
+export const failureOf = (error: unknown) => {
+  if (
+    error instanceof TimeoutError ||
+    (error instanceof HttpError && error.status === 504)
+  )
+    return "errorSlow"
+  return error instanceof NetworkError ? "errorBody" : "errorServer"
+}
+
+// the list only counts unlocked attempts, so which ones get marked doesn't show
+export const withUnlocked = (match: Match, count: number): Match => {
+  let left = count
+  return {
+    ...match,
+    interview_attempts: match.interview_attempts?.map((attempt) =>
+      !attempt.unlocked && left-- > 0 ? { ...attempt, unlocked: true } : attempt
+    ),
+  }
 }

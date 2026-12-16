@@ -37,18 +37,15 @@
   },
   "errorTitle": "I candidati non si sono caricati.",
   "errorBody": "Controlla la connessione e riprova.",
-  "scope": {
-    "label": "Mostra",
-    "matched": "Abbinati dall'IA",
-    "applied": "Candidati"
-  },
+  "errorSlow": "La ricerca dei candidati sta richiedendo più tempo del solito. Riprova tra qualche minuto.",
+  "errorServer": "Qualcosa è andato storto da parte nostra. Riprova.",
   "overview": {
     "matched": "Candidati trovati dall’IA",
-    "applied": "Candidati che corrispondono",
     "ofTotal": "su {{total}} nel bacino",
     "top": "Punteggio di 70 o più: <n>{{count}}</n>",
     "showing": "{{shown}} di {{matched}} mostrati",
-    "summary": "{{matched}} candidati su {{total}} corrispondono"
+    "summary": "{{matched}} candidati su {{total}} corrispondono",
+    "slow": "Ricerca dei candidati migliori in corso. Potrebbe richiedere qualche minuto."
   },
   "scores": {
     "ai": "Match IA",

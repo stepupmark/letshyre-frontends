@@ -243,6 +243,28 @@ describe("createHttpClient", () => {
     ).rejects.toBeInstanceOf(TimeoutError)
   })
 
+  it("lets a slow request outlast the client's limits, and tries it once", async () => {
+    let calls = 0
+    server.use(
+      http.get(url("slow/"), async () => {
+        calls++
+        await delay(60)
+        return HttpResponse.json({ ok: true })
+      })
+    )
+    const strict = client({ timeoutMs: 20, deadlineMs: 40 })
+
+    await expect(strict.get("/slow/", { timeoutMs: 2_000 })).resolves.toEqual({
+      ok: true,
+    })
+    expect(calls).toBe(1)
+
+    await expect(
+      strict.get("/slow/", { timeoutMs: 20, retries: 0 })
+    ).rejects.toBeInstanceOf(TimeoutError)
+    expect(calls).toBe(2)
+  })
+
   it("rethrows the caller's abort without retrying", async () => {
     let calls = 0
     server.use(

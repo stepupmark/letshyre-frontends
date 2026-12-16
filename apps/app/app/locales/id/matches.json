@@ -31,20 +31,17 @@
     "experience_other": "Pengalaman {{count}} tahun",
     "noSkills": "Belum ada data keahlian untuk kandidat ini."
   },
-  "errorTitle": "Pelamar gagal dimuat.",
+  "errorTitle": "Kandidat gagal dimuat.",
   "errorBody": "Periksa koneksi lalu coba lagi.",
-  "scope": {
-    "label": "Tampilkan",
-    "matched": "Dicocokkan AI",
-    "applied": "Melamar"
-  },
+  "errorSlow": "Pencarian kecocokan memakan waktu lebih lama dari biasanya. Coba lagi beberapa menit lagi.",
+  "errorServer": "Ada masalah di sisi kami. Coba lagi.",
   "overview": {
     "matched": "Kandidat yang dicocokkan AI",
-    "applied": "Pelamar yang cocok",
     "ofTotal": "dari {{total}} di kumpulan",
     "top": "Skor 70 atau lebih: <n>{{count}}</n>",
     "showing": "Menampilkan {{shown}} dari {{matched}}",
-    "summary": "{{matched}} dari {{total}} kandidat cocok"
+    "summary": "{{matched}} dari {{total}} kandidat cocok",
+    "slow": "Mencari kandidat terbaik. Ini bisa memakan waktu beberapa menit."
   },
   "scores": {
     "ai": "Kecocokan AI",

@@ -10,6 +10,7 @@ import { bandOf } from "@/lib/score-band"
 import {
   BANDS,
   bandCounts,
+  failureOf,
   matchScore,
   type BandFilter,
 } from "../lib/job-matches"
@@ -27,19 +28,17 @@ const rowLabel = (match: Match) => match.candidate_name ?? match.candidate_id
 
 export function MatchList({
   jobId,
-  appliedOnly,
   empty,
   actions,
 }: {
   jobId: string
-  appliedOnly: boolean
   empty: ReactNode
   actions: (match: Match) => ReactNode
 }) {
   const { t } = useTranslation("matches")
   const [search, setSearch] = useSearchParams()
   const [openId, setOpenId] = useDetailParam("candidate")
-  const query = useQuery(matchesQuery(jobId, appliedOnly))
+  const query = useQuery(matchesQuery(jobId))
   const columns = useMatchColumns(setOpenId)
   const all = query.data?.matches
   const raw = search.get(BAND_PARAM)
@@ -94,7 +93,7 @@ export function MatchList({
         pending={query.isFetching}
         error={query.isError}
         onRetry={() => void query.refetch()}
-        loadError={{ title: t("errorTitle"), body: t("errorBody") }}
+        loadError={{ title: t("errorTitle"), body: t(failureOf(query.error)) }}
         empty={empty}
         filtered={band !== "all"}
         onClearFilters={() => {
