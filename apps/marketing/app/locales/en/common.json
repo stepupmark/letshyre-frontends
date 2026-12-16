@@ -112,5 +112,6 @@
   },
   "theme": {
     "toggle": "Switch between light and dark theme"
-  }
+  },
+  "furtherReading": "Further reading"
 }

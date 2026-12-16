@@ -4,6 +4,7 @@ import { buttonVariants } from "@workspace/ui/components/button"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 
+import { FurtherReading, type Reading } from "@/components/further-reading"
 import { CtaBand } from "@/components/cta-band"
 import { GuideToc } from "@/components/guide/guide-toc"
 import { HIGHLIGHT } from "@/components/highlight"
@@ -36,7 +37,11 @@ const EXTRAS: Partial<Record<ChapterId, () => ReactNode>> = {
   review: ProfileContents,
 }
 
-export function EmployerGuidePage() {
+export function EmployerGuidePage({
+  reading,
+}: {
+  reading: readonly Reading[]
+}) {
   const { t } = useTranslation("employerGuide")
   const lang = useLocale()
   const active = useActiveSection(ANCHORS)
@@ -98,6 +103,7 @@ export function EmployerGuidePage() {
           <GuideFaq />
         </div>
       </Container>
+      <FurtherReading posts={reading} />
       <CtaBand
         title={t("cta.title")}
         description={t("cta.desc")}

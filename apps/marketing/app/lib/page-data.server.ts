@@ -34,7 +34,13 @@ import { renderFeed } from "./blog/feed"
 import { relatedPosts } from "./blog/related"
 import { summarize } from "./blog/search"
 import { catalogReadiness, loadMessages } from "./messages.server"
-import { LAYOUT_NAMESPACES, PAGES, type PageId, UNLISTED_PAGES } from "./pages"
+import {
+  FURTHER_READING,
+  LAYOUT_NAMESPACES,
+  PAGES,
+  type PageId,
+  UNLISTED_PAGES,
+} from "./pages"
 import { SITE } from "./seo/site"
 
 const notFound = () => data(null, { status: 404 })
@@ -82,6 +88,12 @@ export function pageData(lang: string | undefined, id: PageId) {
     locales,
     // decided here so the list stays out of the client bundle
     unlisted: UNLISTED_PAGES.includes(id),
+    reading: (FURTHER_READING[id] ?? []).flatMap((slug) => {
+      const post = postsIn(lang).find((p) => p.slug === slug)
+      return post
+        ? [{ path: postPath(slug), title: post.title, text: post.description }]
+        : []
+    }),
   }
 }
 

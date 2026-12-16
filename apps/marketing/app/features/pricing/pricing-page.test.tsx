@@ -56,7 +56,7 @@ describe("PricingPage", () => {
   it("lists every plan with skeletons while prices load", () => {
     plans.mockImplementation(never)
     creditPrice.mockImplementation(never)
-    renderPage(<PricingPage />, { path: "/en/pricing" })
+    renderPage(<PricingPage reading={[]} />, { path: "/en/pricing" })
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Pay only for the candidates you unlock."
@@ -74,7 +74,7 @@ describe("PricingPage", () => {
   it("shows live prices and links each plan to the right place", async () => {
     plans.mockResolvedValue(LIVE)
     creditPrice.mockResolvedValue({ costPerCredit: 49 })
-    renderPage(<PricingPage />, { path: "/en/pricing" })
+    renderPage(<PricingPage reading={[]} />, { path: "/en/pricing" })
 
     expect(await within(card("Pro")).findByText("₹2,450")).toBeInTheDocument()
     expect(
@@ -104,7 +104,7 @@ describe("PricingPage", () => {
     plans.mockRejectedValueOnce(new Error("down")).mockResolvedValue(LIVE)
     creditPrice.mockResolvedValue({ costPerCredit: 49 })
     const user = userEvent.setup()
-    renderPage(<PricingPage />, { path: "/en/pricing" })
+    renderPage(<PricingPage reading={[]} />, { path: "/en/pricing" })
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "We couldn't load today's prices"

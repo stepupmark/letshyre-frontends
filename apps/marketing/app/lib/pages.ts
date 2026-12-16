@@ -43,6 +43,25 @@ export const PAGES = {
 
 export type PageId = keyof typeof PAGES
 
+/** Blog posts a page points readers to; each shows once it's published in the page's locale. */
+export const FURTHER_READING: Partial<Record<PageId, readonly string[]>> = {
+  pricing: [
+    "credits-vs-subscription",
+    "before-you-unlock",
+    "cost-of-a-slow-hire",
+  ],
+  employerGuide: [
+    "before-you-unlock",
+    "watch-the-recording",
+    "job-description-skills",
+  ],
+  candidateGuide: [
+    "first-ai-interview",
+    "talk-about-your-work",
+    "resume-after-ai",
+  ],
+}
+
 /** A retiring page and its successor. Each locale drops the old page once the successor ships there. */
 export const REPLACED_BY: Partial<Record<PageId, PageId>> = {
   interview: "candidateGuide",

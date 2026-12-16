@@ -23,4 +23,6 @@ export const meta = pageMeta("candidateGuide", ({ lang, t, path }) => [
   faqSchema(t("faq.items", { returnObjects: true })),
 ])
 
-export default CandidateGuidePage
+export default function Page({ loaderData }: Route.ComponentProps) {
+  return <CandidateGuidePage reading={loaderData.reading} />
+}

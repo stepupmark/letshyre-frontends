@@ -12,4 +12,6 @@ export const loader = ({ params }: Route.LoaderArgs) => ({
 
 export const meta = pageMeta("pricing", pricingJsonLd)
 
-export default PricingPage
+export default function Page({ loaderData }: Route.ComponentProps) {
+  return <PricingPage reading={loaderData.reading} />
+}
