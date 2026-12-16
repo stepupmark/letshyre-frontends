@@ -9,5 +9,6 @@ the original. Record a lasting decision as an ADR in [`docs/adr/`](../adr/README
 | [blog-voice.md](blog-voice.md)                               | Proposal, nothing built: a natural voice for the listen button |
 | [marketing-tools.md](marketing-tools.md)                     | Proposal, nothing built: calculators and a `/tools` hub        |
 | [marketing-pages-to-retire.md](marketing-pages-to-retire.md) | Waiting: the employers and candidates pages may be removed     |
+| [marketing-search.md](marketing-search.md)                   | Proposal, nothing built: SEO, answer engines and AI citations  |
 
 Each plan opens with a one-line status and names the files it covers.
