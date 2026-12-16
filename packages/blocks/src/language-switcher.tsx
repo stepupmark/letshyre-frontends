@@ -149,14 +149,14 @@ export function LanguageSwitcher({
                 hrefLang={locale}
                 aria-current={locale === current ? "true" : undefined}
                 onClick={() => onSelect?.(locale)}
-                className="flex items-center gap-3 rounded-md px-2.5 py-2 outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="group/lang flex items-center gap-3 rounded-md px-2.5 py-2 outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <span className="flex min-w-0 flex-1 flex-col text-start">
                   <span lang={locale} className="truncate font-medium">
                     {LOCALE_NAMES[locale]}
                   </span>
                   {locale !== "en" && (
-                    <span className="truncate text-xs text-muted-foreground">
+                    <span className="truncate text-xs text-muted-foreground group-hover/lang:text-foreground group-focus-visible/lang:text-foreground">
                       {LOCALE_ENGLISH_NAMES[locale]}
                     </span>
                   )}
