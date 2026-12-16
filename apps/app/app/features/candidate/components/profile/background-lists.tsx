@@ -43,6 +43,7 @@ function Row({
   title,
   subtitle,
   meta,
+  metaBeside = false,
   children,
 }: {
   icon: LucideIcon
@@ -51,8 +52,16 @@ function Row({
   title: string
   subtitle?: Text
   meta?: Text
+  metaBeside?: boolean
   children?: ReactNode
 }) {
+  const when = meta && (
+    <p className="flex items-center gap-1.5 text-sm text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0">
+      <CalendarDays aria-hidden="true" />
+      {meta}
+    </p>
+  )
+
   return (
     <m.li
       initial={{ opacity: 0, y: 8 }}
@@ -82,18 +91,16 @@ function Row({
         <Icon />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1 pt-0.5">
-        <p className="text-base font-semibold text-pretty">{title}</p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <p className="text-base font-semibold text-pretty">{title}</p>
+          {metaBeside && when}
+        </div>
         {subtitle && (
           <p className="text-sm font-medium text-pretty text-brand-text">
             {subtitle}
           </p>
         )}
-        {meta && (
-          <p className="flex items-center gap-1.5 text-sm text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0">
-            <CalendarDays aria-hidden="true" />
-            {meta}
-          </p>
-        )}
+        {!metaBeside && when}
         {children}
       </div>
     </m.li>
@@ -138,6 +145,7 @@ export function SchoolList({ schools }: { schools: School[] }) {
           title={school.institution ?? "—"}
           subtitle={school.degree}
           meta={durationOf(school.duration, locale)}
+          metaBeside
         />
       ))}
     </ol>
