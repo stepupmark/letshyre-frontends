@@ -2,7 +2,7 @@
 
 Status: under way. Phase 0: IndexNow fixed; the rest needs account access. Phase 1: 1.1 and 1.4
 done, 1.2 and 1.3 wait on decisions 1–3. Phases 2 and 3 done on 16 Dec, with the notes under each
-item. Phase 4 next. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
+item. Phase 4 done the same day, with its notes. Audited 16 Dec 2026 at `32e9d5ce`, against the code and the live
 site at `https://www.letshyre.ai`.
 
 Covers `apps/marketing` and its edge functions in `infra/cloudfront`. Translation quality and
@@ -301,6 +301,22 @@ content is English only.
 - **Verify:** `pnpm --filter marketing build`, then read `build/client/robots.txt`.
 
 ## Phase 4: a lighter home page (M6)
+
+- **Done:** home's initial JS went from 266 to 254 kB, and simulated mobile LCP from 5.7 to 4.9 s.
+  - The shell every page shares is most of the weight: Terms alone loads 233 kB. So the savings
+    came from code loaded before it was needed: the toaster now lives on the post page, the only
+    one that toasts; the assistant launcher loads after hydration; the newsletter form's
+    validation loads as the footer nears; and the icon link points at the 11 kB `icon-192.png`
+    instead of the 52 kB `favicon.png`.
+  - The home sections stay in the first load. Their text has to be in the prerendered HTML, and a
+    prerendered `Suspense` needs inline scripts the CSP blocks.
+  - Hydrating at once instead of after the first frame made no difference over three runs, so
+    `entry.client.tsx` keeps its delay and the backlog item is closed.
+  - Home has its own 260 kB budget. The site-wide 280 kB stays, because Contact is 270 kB with
+    its form.
+  - Lighthouse fails `/en` over 5.5 s LCP or 300 ms TBT, and still warns at the 2 s and 200 ms
+    targets. On a local server Lighthouse counts every early request as blocking first paint, so
+    every page reads 3.5 to 4 s FCP; Search Console's field data is the real measure.
 
 - **Do:** find what the home route loads before first paint with the Vite bundle report. The
   likely candidates are motion, the scroll scene, pointer effects and the assistant launcher.

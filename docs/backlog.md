@@ -51,9 +51,8 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
 
 - **Hard-coded drop shadows** with `rgb(15 23 42 / …)` in `features/about/components/art/hire-flow.tsx`.
   They don't change in dark mode.
-- **Check, change only if needed:** hydration waits on `requestAnimationFrame` in
-  `entry.client.tsx` (look at INP and TBT on throttled mobile); the consent banner and assistant
-  launcher sharing the bottom corner at 360px in `en` and `ar`.
+- **Check, change only if needed:** the consent banner and assistant launcher sharing the bottom
+  corner at 360px in `en` and `ar`.
 - **On hold until the pages are final:** translating the two guide namespaces (`candidateGuide`,
   `employerGuide`) and the RTL check that follows.
 - **Launch:** Search Console and Bing verified by DNS, then the sitemap resubmitted. The hosting
