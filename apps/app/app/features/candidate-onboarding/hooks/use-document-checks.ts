@@ -57,10 +57,16 @@ export function useDocumentChecks(control: Control<Values>) {
     )
   })
 
-  // waits for checks still running and runs failed ones again
+  // waits for checks still running; a failed one waits for Check again, since rerunning it here
+  // swaps its button out from under the focus that points the person at it
   const settle = async () => {
     const settled = await Promise.allSettled(
-      docs.map((doc) => queryClient.query(documentCheckQuery(doc)))
+      docs.map((doc) => {
+        const query = documentCheckQuery(doc)
+        return queryClient.getQueryState(query.queryKey)?.status === "error"
+          ? Promise.reject(new Error("check failed"))
+          : queryClient.query(query)
+      })
     )
     return docs
       .filter((_, i) => {
