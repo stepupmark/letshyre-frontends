@@ -117,7 +117,7 @@ Motion explains a change; it doesn't decorate (ADR 0008).
 
 - CSP is hash-based (ADR 0012). Don't add inline scripts or styles that need a new hash.
 - Each app's `scripts/postbuild.ts` checks the CSP and an initial JS budget (gzip): marketing
-  280 kB (plus 60 kB per HTML page), app 180 kB, admin 175 kB. Lazy-load anything a first screen
+  280 kB, 260 kB on home (plus 60 kB per HTML page), app 180 kB, admin 175 kB. Lazy-load anything a first screen
   doesn't need.
 - The refresh token lives in the API's HttpOnly cookie and the access token in memory only; never
   put a token in storage (ADR 0025, docs/security/token-storage.md).

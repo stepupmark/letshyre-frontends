@@ -54,6 +54,15 @@ module.exports = {
       assertMatrix: [
         { matchingUrlPattern: "^(?!.*/pricing$)", assertions: ASSERTIONS },
         {
+          // home fails on a regression; the warnings above keep the targets in view. Simulated
+          // slow 4G read 4.9 s LCP and ~130 ms TBT here in December 2026
+          matchingUrlPattern: "/en$",
+          assertions: {
+            "largest-contentful-paint": ["error", { maxNumericValue: 5500 }],
+            "total-blocking-time": ["error", { maxNumericValue: 300 }],
+          },
+        },
+        {
           // the live API refuses localhost, so the refresh over the price snapshot logs an error
           matchingUrlPattern: "/pricing$",
           assertions: {

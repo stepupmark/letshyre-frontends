@@ -46,8 +46,9 @@ const CLIENT = join(ROOT, "build/client")
 const HTML_BUDGET = 60 * 1024
 // a long post nears the cap one figure at a time; flag it while there's still room to trim
 const HTML_WARNING = 0.85 * HTML_BUDGET
-// react, react-router and i18next alone are ~130 kB; keep this a ratchet, not a target
+// react, react-router and i18next alone are ~130 kB; ratchets, not targets (home has ~5 kB spare)
 const JS_BUDGET = 280 * 1024
+const HOME_JS_BUDGET = 260 * 1024
 
 const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
 const site = env.VITE_SITE_URL.replace(/\/$/, "")
@@ -252,9 +253,10 @@ for (const page of routes) {
   const jsSize = initialScriptsOf(html)
     .map((src) => gzipSize(join(CLIENT, src)))
     .reduce((a, b) => a + b, 0)
-  if (jsSize > JS_BUDGET) {
+  const jsBudget = page.path === "" ? HOME_JS_BUDGET : JS_BUDGET
+  if (jsSize > jsBudget) {
     problems.push(
-      `${route}: initial JS is ${kb(jsSize)} gzip, budget ${kb(JS_BUDGET)}`
+      `${route}: initial JS is ${kb(jsSize)} gzip, budget ${kb(jsBudget)}`
     )
   }
 }
