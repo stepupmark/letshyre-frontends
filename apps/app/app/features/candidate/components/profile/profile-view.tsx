@@ -14,7 +14,6 @@ import {
 } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { CopyButton } from "@/components/copy-button"
 import { StatusBadge, type Tone } from "@/components/status-badge"
 
 import { useNoticeText, useYearsText } from "../../hooks/use-profile-text"
@@ -135,17 +134,12 @@ function Contact({ profile }: { profile: Profile }) {
       <dl className="grid gap-5 rounded-lg border p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
         <FactRow icon={Mail} label={t("profile.email")}>
           {email && (
-            <span className="flex min-w-0 items-center gap-2">
-              <a
-                href={`mailto:${email}`}
-                className="truncate underline-offset-4 hover:text-brand-text hover:underline"
-              >
-                {email}
-              </a>
-              <span className="print:hidden">
-                <CopyButton value={email} label={t("profile.copy")} />
-              </span>
-            </span>
+            <a
+              href={`mailto:${email}`}
+              className="block truncate underline-offset-4 hover:text-brand-text hover:underline"
+            >
+              {email}
+            </a>
           )}
         </FactRow>
         <FactRow icon={Phone} label={t("profile.phone")}>

@@ -8,10 +8,8 @@ import {
   CandidateProfileView,
   isRecordId,
   RecordState,
-  ShareDialog,
   unlockedProfileQuery,
 } from "@/features/candidate"
-import { useJobOptions } from "@/features/employer-jobs"
 import { namespaces } from "@/lib/i18n"
 import { buttonLink } from "@/lib/button-link"
 
@@ -29,7 +27,6 @@ export default function CandidateProfilePage({ params }: Route.ComponentProps) {
     ...unlockedProfileQuery(id),
     enabled: valid,
   })
-  const jobs = useJobOptions()
   const name = profile.data?.candidate_name
 
   return (
@@ -49,22 +46,15 @@ export default function CandidateProfilePage({ params }: Route.ComponentProps) {
           <CandidateProfileView
             profile={data}
             actions={
-              <>
-                <ShareDialog
-                  unlockId={data.id}
-                  name={data.candidate_name ?? ""}
-                  jobs={jobs}
-                />
-                <AppLink
-                  to={href("/employer/candidates/:candidateId/scorecard", {
-                    candidateId: data.id,
-                  })}
-                  className={buttonLink()}
-                >
-                  <ClipboardCheck />
-                  {t("profile.scorecard")}
-                </AppLink>
-              </>
+              <AppLink
+                to={href("/employer/candidates/:candidateId/scorecard", {
+                  candidateId: data.id,
+                })}
+                className={buttonLink()}
+              >
+                <ClipboardCheck />
+                {t("profile.scorecard")}
+              </AppLink>
             }
           />
         )}
