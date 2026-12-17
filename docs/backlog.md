@@ -55,5 +55,5 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
   corner at 360px in `en` and `ar`.
 - **On hold until the pages are final:** translating the two guide namespaces (`candidateGuide`,
   `employerGuide`) and the RTL check that follows.
-- **Launch:** Search Console and Bing verified by DNS, then the sitemap resubmitted. The hosting
-  steps are in [launch-checklist.md](launch-checklist.md) and [deployment.md](deployment.md).
+- **Launch:** the remaining hosting steps are in [launch-checklist.md](launch-checklist.md) and
+  [deployment.md](deployment.md). Search Console and Bing were verified on 17 Dec.

@@ -137,9 +137,12 @@ details on the page, expiry dates and removal of filled jobs. They're out of sco
 - **Done 16 Dec:** IndexNow had never sent anything. `INDEXNOW_KEY` is set in CI, but Turbo's
   strict env mode dropped it from the build, so postbuild never wrote the key file and the deploy
   step found `/<key>.txt` missing. `turbo.json` now lists it in the build task's `env`.
-- **Do:** verify `letshyre.ai` as a Domain property in Search Console and in Bing Webmaster Tools
-  by DNS record, and submit `https://www.letshyre.ai/sitemap.xml` to both. Run the Rich Results
-  Test on `/en`, `/en/pricing`, `/en/download`, one post and one glossary term.
+- **Done 17 Dec:** `letshyre.ai` is a Domain property in Search Console, verified by DNS TXT,
+  with the sitemap submitted and indexing requested for `/en`. Bing imported it from Search
+  Console. Old bare-domain pages (`letshyre.ai/en`, `/bn/`) still show as indexed; they return
+  404 and drop out on recrawl. Don't use the Removals tool on them: it also hides the `www` pages.
+- **Do:** run the Rich Results Test on `/en`, `/en/pricing`, `/en/download`, one post and one
+  glossary term.
 - **Files:** `turbo.json`, then ticking items in `docs/launch-checklist.md`.
 - **Verify:** both consoles list the three child sitemaps as read without errors. The deploy log
   shows "indexnow: sent N url(s)". `https://www.letshyre.ai/<key>.txt` returns the key.

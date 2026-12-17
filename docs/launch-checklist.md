@@ -38,13 +38,14 @@ Android Chrome:
       HTTPS. Paths aren't kept: `letshyre.ai/en/pricing` is a 404, accepted (ADR 0027).
 - [ ] The deploy workflow's nightly run (00:30 UTC) is on, so blog posts dated in the future go
       live on their day.
-- [ ] Set `INDEXNOW_KEY` for production builds and run `pnpm --filter marketing indexnow` after
+- [x] Set `INDEXNOW_KEY` for production builds and run `pnpm --filter marketing indexnow` after
       each deploy, so Bing and other IndexNow engines hear about new and updated posts
-      (ADR 0021).
+      (ADR 0021). The 16 Dec deploy sent 16 URLs and the key file answers 200.
 - [ ] Spot-check the URL contract (`docs/baseline/url-contract.md`) on the live site.
-- [ ] Submit `https://www.letshyre.ai/sitemap.xml` in Search Console and Bing Webmaster Tools.
+- [x] Submit `https://www.letshyre.ai/sitemap.xml` in Search Console and Bing Webmaster Tools.
       Verify both by DNS record, so no verification tag needs a CSP hash. Bing's index also feeds
-      Copilot and other AI search, so it's worth the same care as Google.
+      Copilot and other AI search, so it's worth the same care as Google. Done 17 Dec: Search
+      Console as a Domain property by DNS TXT, Bing imported from Search Console.
 - [ ] `https://www.letshyre.ai/llms.txt` and `/robots.txt` answer 200 from the live host.
 - [ ] Rich Results Test on `/en`, `/en/pricing` and `/en/download`: no errors.
 - [ ] Paste a `/employer/register` link into Slack or WhatsApp: the card shows LetsHyre and the
