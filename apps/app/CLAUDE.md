@@ -65,7 +65,7 @@ Screens are reviewed against docs/design/app-design.md. The patterns live in the
 
 Copy lives in `app/locales/<lang>/<namespace>.json`. A locale is offered only when every namespace
 passes the readiness checks and it is listed in `app/locales/reviewed.json`; otherwise the app falls
-back to English. Only shipping locales are bundled. `I18N_PREVIEW=1` builds every complete locale for
+back to English. Only shipping locales are bundled, and the build fails if a reviewed locale has missing keys. `I18N_PREVIEW=1` builds every complete locale for
 staging review.
 
 ## Tests

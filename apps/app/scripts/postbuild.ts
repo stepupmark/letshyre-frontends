@@ -1,4 +1,4 @@
-// Runs after `react-router build`: CSP for the SPA shell and the JS budget.
+// Runs after `react-router build`: CSP for the SPA shell, the JS budget and the shipped locales.
 
 import { readFileSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
@@ -13,6 +13,7 @@ import {
   POLICY_MAX,
 } from "../../../tooling/csp.ts"
 import { parseEnv } from "../app/lib/env.schema.ts"
+import { appLocales } from "./locales.ts"
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const CLIENT = join(ROOT, "build/client")
@@ -68,10 +69,17 @@ if (js > JS_BUDGET && process.env.I18N_PREVIEW !== "1") {
   problems.push(`initial JS is ${kb(js)} gzip, budget ${kb(JS_BUDGET)}`)
 }
 
+const locales = appLocales()
+if (locales.incomplete.length) {
+  problems.push(
+    `reviewed but missing translations, so left out: ${locales.incomplete.join(", ")}`
+  )
+}
+
 if (problems.length) {
   console.error(problems.map((p) => `✖ ${p}`).join("\n"))
   process.exit(1)
 }
 console.log(
-  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP in csp.map`
+  `postbuild: initial JS ${kb(js)} of ${kb(JS_BUDGET)}, CSP in csp.map, locales ${locales.shipped.join(" ")}`
 )

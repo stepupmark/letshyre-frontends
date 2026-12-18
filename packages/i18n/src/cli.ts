@@ -11,8 +11,9 @@ import { checkAll, readCatalogs, readinessFrom } from "./node/readiness.ts"
 
 const USAGE = `usage: lh-i18n <command> --locales <dir> [options]
 
-  check                        placeholder, plural and stale-key errors (missing keys are fine)
-  report                       translated share per locale
+  check [--complete]           placeholder, plural and stale-key errors; --complete adds missing keys
+        [--skip <ns,ns>]       namespaces left out of --complete, e.g. pages kept in English
+  report                       translated share and missing keys per locale
   readiness --pages <module>   ready locales per page (module exports PAGES, LAYOUT_NAMESPACES)
   unused --src <dir>           English keys no source file mentions`
 
@@ -21,6 +22,8 @@ const { positionals, values } = parseArgs({
   options: {
     locales: { type: "string" },
     pages: { type: "string" },
+    complete: { type: "boolean" },
+    skip: { type: "string" },
     src: { type: "string" },
   },
 })
@@ -36,7 +39,10 @@ const english = catalogs.get(DEFAULT_LOCALE) ?? new Map<string, Catalog>()
 
 switch (command) {
   case "check": {
-    const errors = checkAll(catalogs).filter((i) => i.kind !== "missing")
+    const skipped = new Set(values.skip?.split(","))
+    const errors = checkAll(catalogs).filter((i) =>
+      i.kind === "missing" ? values.complete && !skipped.has(i.ns) : true
+    )
     for (const i of errors)
       console.error(`${i.kind.padEnd(12)} ${i.locale}/${i.ns}  ${i.key}`)
     console.log(
@@ -56,10 +62,12 @@ switch (command) {
         missing.set(i.locale, (missing.get(i.locale) ?? 0) + 1)
     }
     for (const locale of LOCALES) {
-      const pct = total
-        ? Math.round(((total - (missing.get(locale) ?? 0)) / total) * 100)
-        : 100
-      console.log(`${locale.padEnd(3)} ${String(pct).padStart(3)}%`)
+      const gaps = missing.get(locale) ?? 0
+      // rounded down, so a locale with any gap never reads 100%
+      const pct = total ? Math.floor(((total - gaps) / total) * 100) : 100
+      console.log(
+        `${locale.padEnd(3)} ${String(pct).padStart(3)}%${gaps ? `  ${gaps} missing` : ""}`
+      )
     }
     break
   }

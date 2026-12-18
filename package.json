@@ -27,7 +27,8 @@
     "i18n:apply": "node tooling/i18n/apply.ts",
     "i18n:apply:app": "node tooling/i18n/apply.ts --app",
     "i18n:stale": "node tooling/i18n/stale.ts",
-    "verify": "turbo run lint typecheck --concurrency=2 && pnpm lint:tooling && pnpm typecheck:tooling && pnpm ui:drift && pnpm test:edge && pnpm test:deploy && pnpm knip && turbo run build test test:e2e --concurrency=1",
+    "i18n:check": "node packages/i18n/src/cli.ts check --complete --locales apps/app/app/locales && node packages/i18n/src/cli.ts check --complete --skip candidateGuide,employerGuide --locales apps/marketing/app/locales",
+    "verify": "turbo run lint typecheck --concurrency=2 && pnpm lint:tooling && pnpm typecheck:tooling && pnpm ui:drift && pnpm i18n:check && pnpm test:edge && pnpm test:deploy && pnpm knip && turbo run build test test:e2e --concurrency=1",
     "lint:tooling": "eslint tooling infra/cloudfront",
     "typecheck:tooling": "tsc -p tsconfig.json"
   },

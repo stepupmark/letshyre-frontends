@@ -29,11 +29,12 @@ A page is ready in a locale when every key of its namespaces exists there and pa
 
 ```bash
 lh-i18n check --locales app/locales
+lh-i18n check --complete --skip candidateGuide --locales app/locales
 lh-i18n report --locales app/locales
 lh-i18n readiness --locales app/locales --pages app/lib/pages.ts
 lh-i18n unused --locales app/locales --src app
 ```
 
-`check` fails on broken placeholders, incomplete plurals and stale keys. Missing keys are not errors; they only keep a page out of that locale.
+`check` fails on broken placeholders, incomplete plurals and stale keys. With `--complete` it also fails on missing keys, except in the namespaces given to `--skip`. `pnpm i18n:check` runs it for both apps in CI and before a push.
 
 Set `configureI18n({ pseudo: true })` in development to render pseudo-localized copy.

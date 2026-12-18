@@ -24,3 +24,6 @@ pre-push:
     tooling:
       glob: "{tooling,infra}/**/*.ts"
       run: pnpm lint:tooling && pnpm typecheck:tooling
+    i18n:
+      glob: "apps/*/app/locales/**/*.json"
+      run: pnpm i18n:check
