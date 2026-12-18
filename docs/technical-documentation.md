@@ -276,16 +276,17 @@ Run from the repository root so Turbo handles ordering and caching.
 Each app validates them in `app/lib/env.schema.ts` and the build fails on a missing or invalid
 value.
 
-| Variable                 | marketing | app | admin | Meaning                                                |
-| ------------------------ | :-------: | :-: | :---: | ------------------------------------------------------ |
-| `VITE_ENV`               |     ✓     |  ✓  |       | `production`, `staging` or `development`               |
-| `VITE_SITE_URL`          |     ✓     |  ✓  |       | Marketing origin; used in canonicals, sitemap, links   |
-| `VITE_APP_URL`           |     ✓     |  ✓  |       | App origin                                             |
-| `VITE_API_BASE_URL`      |     ✓     |  ✓  |   ✓   | API origin; HTTPS required for production admin builds |
-| `VITE_COOKIE_DOMAIN`     |     ✓     |  ✓  |       | `.letshyre.ai` in production, empty on localhost       |
-| `VITE_INDEXABLE`         |     ✓     |     |       | `false` on beta; only a production build may be `true` |
-| `VITE_LANGUAGE_SWITCHER` |     ✓     |  ✓  |       | `true` shows language menus                            |
-| `INDEXNOW_KEY`           |     ✓     |     |       | IndexNow key; only used once marketing is indexable    |
+| Variable                 | marketing | app | admin | Meaning                                                   |
+| ------------------------ | :-------: | :-: | :---: | --------------------------------------------------------- |
+| `VITE_ENV`               |     ✓     |  ✓  |       | `production`, `staging` or `development`                  |
+| `VITE_SITE_URL`          |     ✓     |  ✓  |       | Marketing origin; used in canonicals, sitemap, links      |
+| `VITE_APP_URL`           |     ✓     |  ✓  |       | App origin                                                |
+| `VITE_API_BASE_URL`      |     ✓     |  ✓  |   ✓   | API origin; HTTPS required for production admin builds    |
+| `VITE_COOKIE_DOMAIN`     |     ✓     |  ✓  |       | `.letshyre.ai` in production, empty on localhost          |
+| `VITE_INDEXABLE`         |     ✓     |     |       | `false` on beta; only a production build may be `true`    |
+| `VITE_LANGUAGE_SWITCHER` |     ✓     |  ✓  |       | `true` shows language menus                               |
+| `VITE_PSEUDO_LOCALE`     |           |  ✓  |       | `true` pseudo-translates the dev server; builds ignore it |
+| `INDEXNOW_KEY`           |     ✓     |     |       | IndexNow key; only used once marketing is indexable       |
 
 Adding a variable means updating the app's `env.schema.ts`, its `.env.example`, the `env` block
 in `.github/workflows/ci.yml`, and the build `env` in `.github/workflows/deploy.yml`.

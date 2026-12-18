@@ -15,6 +15,11 @@ const schema = z.object({
     .enum(["true", "false", ""])
     .optional()
     .transform((v) => v === "true"),
+  // "true" stretches and accents every string in the dev server, to show clipped or untranslated text
+  VITE_PSEUDO_LOCALE: z
+    .enum(["true", "false", ""])
+    .optional()
+    .transform((v) => v === "true"),
 })
 
 export type Env = z.output<typeof schema>

@@ -1,5 +1,6 @@
 import {
   addMessages,
+  configureI18n,
   createCatalogLoader,
   dirFor,
   isLocale,
@@ -14,6 +15,10 @@ import { env } from "../env"
 import { resolveLocale } from "./resolve"
 
 declare const __APP_LOCALES__: Locale[]
+
+// the DEV check lets production builds drop the pseudo-locale code
+if (import.meta.env.DEV && env.VITE_PSEUDO_LOCALE)
+  configureI18n({ pseudo: true })
 
 /** Locales whose every app namespace is translated; set at build time. */
 export const APP_LOCALES = __APP_LOCALES__

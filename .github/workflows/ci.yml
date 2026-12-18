@@ -29,6 +29,7 @@ env:
   VITE_API_BASE_URL: https://api.letshyre.ai
   VITE_INDEXABLE: "false"
   VITE_LANGUAGE_SWITCHER: "true"
+  VITE_PSEUDO_LOCALE: "false"
 
 jobs:
   changes:

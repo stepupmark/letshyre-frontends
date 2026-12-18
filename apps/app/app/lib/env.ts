@@ -7,4 +7,5 @@ export const env = {
   VITE_COOKIE_DOMAIN:
     raw.VITE_COOKIE_DOMAIN === "" ? undefined : raw.VITE_COOKIE_DOMAIN,
   VITE_LANGUAGE_SWITCHER: raw.VITE_LANGUAGE_SWITCHER === "true",
+  VITE_PSEUDO_LOCALE: raw.VITE_PSEUDO_LOCALE === "true",
 }
