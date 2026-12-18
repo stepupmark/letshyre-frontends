@@ -9,6 +9,7 @@ export const meta = () => [
   { title: seo.notFound.title },
   { name: "description", content: seo.notFound.description },
   { name: "robots", content: "noindex, follow" },
+  { name: "lh-status", content: "404" },
 ]
 
 export default function NotFound() {

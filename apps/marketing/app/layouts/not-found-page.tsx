@@ -3,6 +3,7 @@ import { I18nProvider } from "@workspace/i18n/react"
 import { useEffect, useState } from "react"
 
 import { NotFound } from "@/features/not-found"
+import { restoreRequestedUrl } from "@/lib/not-found-url"
 import common from "@/locales/en/common.json"
 import seo from "@/locales/en/seo.json"
 
@@ -36,6 +37,7 @@ export function NotFoundPage() {
   })
 
   useEffect(() => {
+    restoreRequestedUrl()
     const lang = location.pathname.split("/")[1]
     if (!isLocale(lang) || lang === "en") return
     let live = true

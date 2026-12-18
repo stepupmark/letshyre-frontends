@@ -78,6 +78,8 @@
     "body": "Puede que el enlace esté roto o que la página se haya movido. Revisa la dirección e inténtalo de nuevo.",
     "goHome": "Ir al inicio",
     "goBack": "Volver",
+    "inEnglish": "Leer en inglés",
+    "moved": "Ir a la nueva página",
     "report": "¿Crees que este enlace debería funcionar? <report>Avísanos</report>.",
     "reportSubject": "Enlace roto en letshyre.ai"
   },

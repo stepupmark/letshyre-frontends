@@ -78,6 +78,8 @@
     "body": "The link may be broken or the page may have moved. Check the address and try again.",
     "goHome": "Go to home",
     "goBack": "Go back",
+    "inEnglish": "Read it in English",
+    "moved": "Go to its new page",
     "report": "Think this link should work? <report>Tell us</report>.",
     "reportSubject": "Broken link on letshyre.ai"
   },
