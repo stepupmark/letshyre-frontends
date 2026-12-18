@@ -6,6 +6,7 @@ import * as m from "motion/react-m"
 import { useId, useState } from "react"
 import { href } from "react-router"
 
+import { joinFacts } from "@/lib/facts"
 import { AppLink } from "@/components/app-link"
 import { duration, ease } from "@/lib/motion"
 
@@ -79,7 +80,7 @@ export function RecentJobs() {
                       </span>
                       {meta.length > 0 && (
                         <span className="truncate text-xs text-muted-foreground tabular-nums">
-                          {meta.join(" · ")}
+                          {joinFacts(locale, meta)}
                         </span>
                       )}
                     </span>

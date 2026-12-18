@@ -1,9 +1,10 @@
 import { safeUrl } from "@workspace/api"
 import { useQuery } from "@tanstack/react-query"
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { CircleAlert, Pencil } from "lucide-react"
 import { href } from "react-router"
 
+import { joinFacts } from "@/lib/facts"
 import { AppLink } from "@/components/app-link"
 import { StatusBadge, type Tone } from "@/components/status-badge"
 import { buttonLink } from "@/lib/button-link"
@@ -26,6 +27,7 @@ const TONE: Record<Verification, Tone> = {
 
 export function CompanyHeader({ company }: { company: Company }) {
   const { t } = useTranslation("company")
+  const locale = useLocale()
   const industries = useQuery(industriesQuery())
   const kyc = company.kyc ?? {}
   const state = verificationOf(kyc.kyc_status)
@@ -34,9 +36,7 @@ export function CompanyHeader({ company }: { company: Company }) {
   const industry =
     industries.data?.find((item) => item.value === kyc.company_industry)
       ?.label ?? kyc.company_industry
-  const subtitle = [industry, kyc.company_address?.trim()]
-    .filter(Boolean)
-    .join(" · ")
+  const subtitle = joinFacts(locale, [industry, kyc.company_address?.trim()])
   const missing = missingOf(kyc)
   const firstField = missing.find((field) => field !== "company_logo")
   const edit = href("/employer/company/edit")

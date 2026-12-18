@@ -7,6 +7,7 @@ import { CircleAlert } from "lucide-react"
 import type { ReactNode } from "react"
 import type { UseFormReturn } from "react-hook-form"
 
+import { joinFacts } from "@/lib/facts"
 import { StatusBadge } from "@/components/status-badge"
 import { parseIsoDate } from "@/lib/date"
 import { joinAddress } from "@/lib/address"
@@ -51,7 +52,7 @@ export function ReviewStep({
       step: "you",
       title: t("steps.you"),
       body:
-        [
+        joinFacts(i18n.language, [
           gender && t(`you.genders.${gender}`),
           born &&
             dateTimeFormat(i18n.language, {
@@ -59,9 +60,7 @@ export function ReviewStep({
             }).format(born),
           aadhaar.length === 12 && `•••• •••• ${aadhaar.slice(-4)}`,
           joinAddress(values),
-        ]
-          .filter(Boolean)
-          .join(" · ") || missing,
+        ]) || missing,
     },
     {
       step: "photo",
@@ -73,7 +72,7 @@ export function ReviewStep({
       step: "work",
       title: t("steps.work"),
       body:
-        [
+        joinFacts(i18n.language, [
           values.present_or_last_working_company,
           values.current_ctc &&
             t("review.pay", {
@@ -85,9 +84,7 @@ export function ReviewStep({
             t("review.desired", { value: values.desired_ctc }),
           values.preferred_industry,
           values.preferred_locations.join(", "),
-        ]
-          .filter(Boolean)
-          .join(" · ") || missing,
+        ]) || missing,
     },
     {
       step: "documents",

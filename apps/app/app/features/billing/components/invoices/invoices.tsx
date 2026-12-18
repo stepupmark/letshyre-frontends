@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { ChevronRight, Printer } from "lucide-react"
 import { href, useSearchParams } from "react-router"
 
+import { joinFacts } from "@/lib/facts"
 import { AppLink } from "@/components/app-link"
 import { DataTable } from "@/components/data-table"
 import { DetailSheet } from "@/components/detail-sheet"
@@ -98,9 +99,7 @@ export function Invoices() {
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <Purchase invoice={row} />
               <span className="text-xs text-muted-foreground tabular-nums">
-                {[paidOn(row.paidAt, locale), row.number]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {joinFacts(locale, [paidOn(row.paidAt, locale), row.number])}
               </span>
             </span>
             <span className="font-medium tabular-nums">

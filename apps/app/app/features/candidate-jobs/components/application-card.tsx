@@ -1,6 +1,8 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { ChevronRight } from "lucide-react"
 
+import { joinFacts } from "@/lib/facts"
+
 import { useJobFacts } from "../hooks/use-job-facts"
 import { appliedOn } from "../lib/applications"
 import { companyOf } from "../lib/candidate-jobs"
@@ -14,7 +16,7 @@ export function ApplicationCard({ job, query }: { job: Job; query: string }) {
   const facts = useJobFacts(job)
   const company = companyOf(job)
   const applied = appliedOn(job, locale)
-  const meta = [facts.location, facts.salary].filter(Boolean).join(" · ")
+  const meta = joinFacts(locale, [facts.location, facts.salary])
   const status = statusOf(job.status)
   const extra = status === "Hired" || status === "Reserved" ? status : null
 

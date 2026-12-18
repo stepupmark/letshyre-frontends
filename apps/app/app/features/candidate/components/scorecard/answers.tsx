@@ -205,7 +205,9 @@ export function Answers({
                       <h3 className="text-xs font-medium text-brand-text">
                         {t("answers.assessment")}
                       </h3>
-                      <p className="max-w-prose text-pretty">{q.feedback}</p>
+                      <p dir="auto" className="max-w-prose text-pretty">
+                        {q.feedback}
+                      </p>
                     </div>
                   )}
                 </AccordionContent>

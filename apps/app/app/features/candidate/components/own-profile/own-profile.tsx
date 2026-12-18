@@ -1,5 +1,5 @@
 import { safeUrl } from "@workspace/api"
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { useQuery } from "@tanstack/react-query"
 import {
@@ -13,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react"
 
+import { joinFacts } from "@/lib/facts"
 import { LoadError } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
 
@@ -52,6 +53,7 @@ export function OwnProfile() {
 
 function Loaded({ profile }: { profile: Profile }) {
   const { t } = useTranslation("candidate")
+  const locale = useLocale()
   const years = useYearsText(profile.total_experience_years)
   const name = profile.name?.trim() ? profile.name.trim() : t("profile.unnamed")
   const latest = profile.experience?.[0]
@@ -69,8 +71,7 @@ function Loaded({ profile }: { profile: Profile }) {
         photo={safeUrl(profile.profile_photo)}
         verified={Boolean(profile.is_verified)}
         headline={
-          profile.role ??
-          [latest?.role, latest?.company].filter(Boolean).join(" · ")
+          profile.role ?? joinFacts(locale, [latest?.role, latest?.company])
         }
         facts={facts}
         aside={<CompletionRing profile={profile} />}

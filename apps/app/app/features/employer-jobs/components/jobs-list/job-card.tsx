@@ -2,6 +2,7 @@ import { useLocale } from "@workspace/i18n/react"
 import type { ReactNode } from "react"
 import { href } from "react-router"
 
+import { joinFacts } from "@/lib/facts"
 import { AppLink } from "@/components/app-link"
 
 import { useJobFacts } from "../../hooks/use-job-facts"
@@ -34,7 +35,7 @@ export function JobCard({ job, select }: { job: Job; select: ReactNode }) {
         </div>
         {details.length > 0 && (
           <p className="text-xs text-muted-foreground tabular-nums">
-            {details.join(" · ")}
+            {joinFacts(locale, details)}
           </p>
         )}
       </div>

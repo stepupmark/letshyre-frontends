@@ -9,6 +9,7 @@ import {
 import { Badge } from "@workspace/ui/components/badge"
 import type { ReactNode } from "react"
 
+import { joinFacts } from "@/lib/facts"
 import { formatYearsMonths } from "@/lib/experience"
 import { AnimatedNumber } from "@/components/animated-number"
 import { StatusBadge } from "@/components/status-badge"
@@ -161,7 +162,7 @@ function Facts({ report, own }: { report: Scorecard; own: boolean }) {
   if (facts.length === 0) return null
   return (
     <p className="text-sm text-pretty text-muted-foreground">
-      {facts.join(" · ")}
+      {joinFacts(locale, facts)}
     </p>
   )
 }

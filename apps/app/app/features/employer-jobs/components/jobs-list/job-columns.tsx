@@ -2,6 +2,7 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 import { href } from "react-router"
 
+import { joinFacts } from "@/lib/facts"
 import { AppLink } from "@/components/app-link"
 import type { DataTableColumn } from "@/lib/data-table-features"
 
@@ -38,7 +39,7 @@ export function useJobColumns() {
               </AppLink>
               {meta.length > 0 && (
                 <span className="text-xs text-muted-foreground">
-                  {meta.join(" · ")}
+                  {joinFacts(locale, meta)}
                 </span>
               )}
             </div>

@@ -1,6 +1,7 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import type { ReactNode } from "react"
 
+import { joinFacts } from "@/lib/facts"
 import { formatYearsMonths } from "@/lib/experience"
 
 import { payOf, placeOf, unlockedOn } from "../../lib/unlocked"
@@ -41,7 +42,7 @@ export function UnlockedCard({
       </div>
       {facts.length > 0 && (
         <p className="text-sm text-pretty text-muted-foreground tabular-nums">
-          {facts.join(" · ")}
+          {joinFacts(locale, facts)}
         </p>
       )}
       <UnlockedActions row={row} share={share} />

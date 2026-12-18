@@ -104,7 +104,10 @@ function History({
                   </p>
                 )}
                 {entry.description && (
-                  <p className="mt-3 max-w-prose text-sm text-pretty whitespace-pre-line text-foreground/80">
+                  <p
+                    dir="auto"
+                    className="mt-3 max-w-prose text-sm text-pretty whitespace-pre-line text-foreground/80"
+                  >
                     {entry.description}
                   </p>
                 )}

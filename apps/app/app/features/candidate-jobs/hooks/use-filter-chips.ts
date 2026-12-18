@@ -1,6 +1,7 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useQuery } from "@tanstack/react-query"
 
+import { joinFacts } from "@/lib/facts"
 import { industriesQuery } from "@/lib/industries"
 
 import type { JobSearch } from "../types"
@@ -13,6 +14,7 @@ export interface FilterChip {
 
 export function useFilterChips() {
   const { t } = useTranslation("candidateJobs")
+  const locale = useLocale()
   const industries = useQuery(industriesQuery())
   const industryLabel = (value: string) =>
     industries.data?.find((item) => item.value === value)?.label ?? value
@@ -54,9 +56,11 @@ export function useFilterChips() {
   }
 
   const describe = (search: JobSearch) =>
-    [search.q, search.location, ...chipsOf(search).map((chip) => chip.label)]
-      .filter(Boolean)
-      .join(" · ")
+    joinFacts(locale, [
+      search.q,
+      search.location,
+      ...chipsOf(search).map((chip) => chip.label),
+    ])
 
   return { chipsOf, describe }
 }

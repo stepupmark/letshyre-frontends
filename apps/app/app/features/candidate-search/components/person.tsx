@@ -7,6 +7,7 @@ import {
 } from "@workspace/ui/components/avatar"
 import { cn } from "@workspace/ui/lib/utils"
 
+import { joinFacts } from "@/lib/facts"
 import { formatYearsMonths } from "@/lib/experience"
 
 import { initials, splitMatch, tidyPlace } from "../lib/result"
@@ -60,5 +61,7 @@ export function Facts({
     years === null ? null : formatYearsMonths(years, locale, "short"),
   ].filter(Boolean)
   if (facts.length === 0) return null
-  return <span className={cn("block", className)}>{facts.join(" · ")}</span>
+  return (
+    <span className={cn("block", className)}>{joinFacts(locale, facts)}</span>
+  )
 }

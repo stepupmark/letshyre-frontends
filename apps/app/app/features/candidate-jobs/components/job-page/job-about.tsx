@@ -22,12 +22,12 @@ export function JobAbout({ job }: { job: JobDetail }) {
                   aria-hidden="true"
                   className="mt-1.75 size-1.5 shrink-0 rounded-full bg-foreground/30"
                 />
-                <span>{line}</span>
+                <span dir="auto">{line}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-pretty text-foreground/80">
+          <p dir="auto" className="text-sm text-pretty text-foreground/80">
             {lines[0] ?? t("detail.noDescription")}
           </p>
         )}

@@ -47,7 +47,7 @@
     "experienceAny": "أي",
     "salaryTitle": "الحد الأدنى للراتب",
     "salaryAny": "أي",
-    "salaryStep": "{{amount}}+ LPA",
+    "salaryStep": "\u2066{{amount}}+ LPA\u2069",
     "allIndustries": "عرض الكل ({{total}})",
     "fewerIndustries": "عرض أقل",
     "findIndustry": "ابحث عن قطاع",
@@ -62,7 +62,7 @@
     "experienceHint": "وظائف يشمل نطاقها سنوات خبرتك",
     "reset": "إعادة ضبط",
     "salaryUnit": "LPA",
-    "salaryChip": "{{amount}}+",
+    "salaryChip": "\u2066{{amount}}+\u2069",
     "salaryHint": "وظائف تدفع هذا المبلغ على الأقل"
   },
   "saved": {

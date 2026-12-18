@@ -35,7 +35,7 @@
     "experienceAny": "کوئی بھی",
     "salaryTitle": "کم از کم تنخواہ",
     "salaryAny": "کوئی بھی",
-    "salaryStep": "{{amount}}+ LPA",
+    "salaryStep": "\u2066{{amount}}+ LPA\u2069",
     "allIndustries": "سب دکھائیں ({{total}})",
     "fewerIndustries": "کم دکھائیں",
     "findIndustry": "صنعت تلاش کریں",
@@ -50,7 +50,7 @@
     "experienceHint": "وہ ملازمتیں جن کی حد میں آپ کا تجربہ آتا ہے",
     "reset": "ری سیٹ",
     "salaryUnit": "LPA",
-    "salaryChip": "{{amount}}+",
+    "salaryChip": "\u2066{{amount}}+\u2069",
     "salaryHint": "وہ ملازمتیں جو کم از کم اتنی تنخواہ دیتی ہیں"
   },
   "saved": {

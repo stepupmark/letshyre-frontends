@@ -66,7 +66,7 @@ function List({
             className="flex gap-2.5 text-pretty [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0"
           >
             {marker}
-            <span>{item}</span>
+            <span dir="auto">{item}</span>
           </li>
         ))}
       </ul>

@@ -3,6 +3,7 @@ import { Badge } from "@workspace/ui/components/badge"
 import * as m from "motion/react-m"
 import { useId, type ReactNode } from "react"
 
+import { joinFacts } from "@/lib/facts"
 import { duration, ease } from "@/lib/motion"
 
 import { dateLabel } from "../lib/format"
@@ -54,12 +55,10 @@ export function JobView({
     { label: t("detail.facts.place"), value: place },
     {
       label: t("detail.facts.workMode"),
-      value: [
+      value: joinFacts(locale, [
         mode && t(`workMode.${mode}`),
         employment && t(`employment.${employment}`),
-      ]
-        .filter(Boolean)
-        .join(" · "),
+      ]),
     },
     { label: t("detail.facts.industry"), value: industry },
     {
@@ -92,13 +91,15 @@ export function JobView({
             className="flex flex-col gap-0.5 border-b py-3"
           >
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="font-medium wrap-anywhere">{value}</dd>
+            <dd className="font-medium wrap-anywhere">
+              <bdi>{value}</bdi>
+            </dd>
           </m.div>
         ))}
       </dl>
 
       <Part title={t("detail.about")}>
-        <p className="max-w-prose text-pretty whitespace-pre-line">
+        <p dir="auto" className="max-w-prose text-pretty whitespace-pre-line">
           {values.overview.trim() || t("detail.none")}
         </p>
       </Part>
@@ -108,7 +109,7 @@ export function JobView({
           <ul className="flex max-w-prose list-disc flex-col gap-2 ps-5 marker:text-muted-foreground">
             {responsibilities.map((line, i) => (
               <li key={i} className="text-pretty">
-                {line}
+                <bdi>{line}</bdi>
               </li>
             ))}
           </ul>

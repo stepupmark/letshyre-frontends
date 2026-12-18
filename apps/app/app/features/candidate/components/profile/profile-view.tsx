@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { joinFacts } from "@/lib/facts"
 import { StatusBadge, type Tone } from "@/components/status-badge"
 
 import { useNoticeText, useYearsText } from "../../hooks/use-profile-text"
@@ -48,6 +49,7 @@ export function CandidateProfileView({
   actions?: ReactNode
 }) {
   const { t } = useTranslation("candidate")
+  const locale = useLocale()
   const years = useYearsText(profile.candidate_total_experience_years)
   const notice = useNoticeText(noticeOf(profile.candidate_notice_period))
   const name = profile.candidate_name?.trim()
@@ -79,7 +81,7 @@ export function CandidateProfileView({
         name={name}
         photo={safeUrl(profile.candidate_profile_photo)}
         verified={Boolean(profile.candidate_is_verified)}
-        headline={[latest?.role, latest?.company].filter(Boolean).join(" · ")}
+        headline={joinFacts(locale, [latest?.role, latest?.company])}
         facts={facts}
         aside={actions}
       />

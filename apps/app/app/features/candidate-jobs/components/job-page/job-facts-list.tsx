@@ -65,11 +65,8 @@ export function JobFactsList({ job }: { job: JobDetail }) {
               <Icon aria-hidden="true" className="size-4 shrink-0" />
               {t(`detail.${key}`)}
             </dt>
-            <dd
-              className="ps-5.5 text-sm font-medium wrap-break-word"
-              dir={key === "salary" ? "ltr" : undefined}
-            >
-              {value}
+            <dd className="ps-5.5 text-sm font-medium wrap-break-word">
+              <bdi>{value}</bdi>
             </dd>
           </div>
         ))}

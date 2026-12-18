@@ -122,7 +122,10 @@ export function JobList({ jobs }: { jobs: Job[] }) {
           meta={durationOf(job.duration, locale)}
         >
           {job.description && (
-            <p className="mt-2 text-sm text-pretty text-muted-foreground">
+            <p
+              dir="auto"
+              className="mt-2 text-sm text-pretty text-muted-foreground"
+            >
               {job.description}
             </p>
           )}
@@ -171,7 +174,10 @@ export function ProjectList({
             title={title ?? untitled}
           >
             {project.description && (
-              <p className="mt-1 text-sm text-pretty text-muted-foreground">
+              <p
+                dir="auto"
+                className="mt-1 text-sm text-pretty text-muted-foreground"
+              >
                 {project.description}
               </p>
             )}
