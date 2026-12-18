@@ -196,8 +196,8 @@ Don't claim a check passes without running it.
   changed) before a push.
 - CI (.github/workflows/ci.yml) runs lint, typecheck, unit tests, the tooling checks, `ui:drift`,
   `knip`, the builds and Lighthouse. Playwright runs the app's sign-in, role and billing journeys
-  on Chromium when the app changes, and every spec nightly; run the rest locally for what you
-  change. On `main`, CI runs inside the Deploy workflow, before anything ships.
+  on Chromium when the app changes, then `e2e/locales.spec.ts` on a build with every locale, and
+  every spec nightly; run the rest locally for what you change. On `main`, CI runs inside the Deploy workflow, before anything ships.
 - Record a significant decision as an ADR in `docs/adr/` and add it to the index.
 
 ## Anti-patterns
