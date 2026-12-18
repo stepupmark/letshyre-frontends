@@ -1,5 +1,5 @@
 import { useSession } from "@workspace/auth/react"
-import { LOCALE_ENGLISH_NAMES, LOCALE_NAMES } from "@workspace/i18n"
+import { LOCALE_NAMES } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import {
   Avatar,
@@ -12,12 +12,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
 import {
@@ -33,16 +28,18 @@ import {
   LogOut,
   UserRound,
 } from "lucide-react"
+import { useState } from "react"
 import { href } from "react-router"
 
 import { env } from "@/lib/env"
-import { APP_LOCALES, changeLocale, locale } from "@/lib/i18n"
+import { APP_LOCALES, locale } from "@/lib/i18n"
 import { useGo } from "@/lib/navigation"
 import { displayName, initials } from "@/lib/user-name"
 
 import { useSignOut } from "../hooks/use-sign-out"
 import type { Area } from "../lib/nav"
 import { restartTips } from "../lib/tips"
+import { LanguageDialog } from "./language-dialog"
 
 export function UserMenu({
   area,
@@ -57,12 +54,12 @@ export function UserMenu({
   const session = useSession()
   const go = useGo()
   const { leaving, signOut } = useSignOut()
+  const [choosing, setChoosing] = useState(false)
   if (session.status !== "signed-in") return null
 
   const { user } = session
   const email = typeof user.email === "string" ? user.email : undefined
   const name = displayName(user)
-  const languages = [locale, ...APP_LOCALES.filter((l) => l !== locale)]
   const employer = area === "employer"
   const profile = employer
     ? href("/employer/company")
@@ -112,42 +109,20 @@ export function UserMenu({
               {employer ? t("nav.companyProfile") : t("user.profile")}
             </DropdownMenuItem>
             {env.VITE_LANGUAGE_SWITCHER && APP_LOCALES.length > 1 && (
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <Languages />
-                  {t("user.language")}
-                  <span
-                    lang={locale}
-                    className="ms-auto truncate text-xs text-muted-foreground"
-                  >
-                    {LOCALE_NAMES[locale]}
-                  </span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent className="max-h-80 w-56 overflow-y-auto overscroll-contain">
-                  <DropdownMenuRadioGroup
-                    value={locale}
-                    onValueChange={(value) => {
-                      const next = APP_LOCALES.find((l) => l === value)
-                      if (next && next !== locale) changeLocale(next)
-                    }}
-                  >
-                    {languages.map((l) => (
-                      <DropdownMenuRadioItem key={l} value={l}>
-                        <span className="flex min-w-0 flex-col">
-                          <span lang={l} className="truncate font-medium">
-                            {LOCALE_NAMES[l]}
-                          </span>
-                          {l !== "en" && (
-                            <span className="truncate text-xs text-muted-foreground">
-                              {LOCALE_ENGLISH_NAMES[l]}
-                            </span>
-                          )}
-                        </span>
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
+              <DropdownMenuItem
+                onClick={() => {
+                  setChoosing(true)
+                }}
+              >
+                <Languages />
+                {t("user.language")}
+                <span
+                  lang={locale}
+                  className="ms-auto truncate text-xs text-muted-foreground"
+                >
+                  {LOCALE_NAMES[locale]}
+                </span>
+              </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={onOpenShortcuts}>
               <Keyboard />
@@ -168,6 +143,7 @@ export function UserMenu({
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        {choosing && <LanguageDialog open onOpenChange={setChoosing} />}
       </SidebarMenuItem>
     </SidebarMenu>
   )
