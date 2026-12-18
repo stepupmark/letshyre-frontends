@@ -3,9 +3,8 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import { Logo } from "@workspace/blocks/logo"
 import { useRouteFocus } from "@workspace/blocks/route-focus"
 import { ThemeProvider } from "@workspace/blocks/theme-provider"
-import { dirFor } from "@workspace/i18n"
 import { I18nProvider, useTranslation } from "@workspace/i18n/react"
-import { lazy, Suspense, useEffect, useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
 import type { Route } from "./+types/root"
@@ -42,7 +41,8 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr">
+    // lib/i18n sets the reader's language before React hydrates this
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,11 +62,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   const [queryClient] = useState(createQueryClient)
   useRouteFocus()
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = dirFor(locale)
-  }, [])
 
   return (
     <ThemeProvider>

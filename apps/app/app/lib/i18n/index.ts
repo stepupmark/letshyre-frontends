@@ -1,6 +1,7 @@
 import {
   addMessages,
   createCatalogLoader,
+  dirFor,
   isLocale,
   readLocaleCookie,
   writeLocaleCookie,
@@ -37,6 +38,12 @@ export const locale: Locale =
         languages: navigator.languages,
         ready: APP_LOCALES,
       })
+
+// before the first render, so Arabic and Urdu never paint left to right first
+if (typeof document !== "undefined") {
+  document.documentElement.lang = locale
+  document.documentElement.dir = dirFor(locale)
+}
 
 const load = createCatalogLoader(catalogs)
 
