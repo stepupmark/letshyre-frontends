@@ -1,3 +1,4 @@
+import { listFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
 import { Container, PageHeader } from "@/components/section"
@@ -44,7 +45,7 @@ export function TermPage({
         {term.aliases.length > 0 && (
           <p className="text-sm text-muted-foreground">
             {t("glossary.aka", {
-              names: new Intl.ListFormat(lang, { type: "disjunction" }).format(
+              names: listFormat(lang, { type: "disjunction" }).format(
                 term.aliases
               ),
             })}

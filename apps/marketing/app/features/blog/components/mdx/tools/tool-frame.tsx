@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useFormat, useTranslation } from "@workspace/i18n/react"
 import {
   type ComponentProps,
@@ -87,10 +88,11 @@ export function ToolField({
   )
 }
 
-const LAKH_GROUPS = new Intl.NumberFormat("en-IN")
-const RUPEE = new Intl.NumberFormat("en-IN", {
+const LAKH_GROUPS = numberFormat("en")
+const RUPEE = numberFormat("en", {
   style: "currency",
   currency: "INR",
+  currencyDisplay: "narrowSymbol",
 })
   .formatToParts(0)
   .find((part) => part.type === "currency")?.value

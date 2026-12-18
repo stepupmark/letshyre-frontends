@@ -21,7 +21,7 @@ test("a post's date reads the same day west of UTC once it hydrates", async ({
   await page.goto(POST)
   await expect(page.getByRole("button", { name: /save/i })).toBeVisible()
   const time = page.locator("header time").first()
-  const day = new Intl.DateTimeFormat("en", {
+  const day = new Intl.DateTimeFormat("en-IN", {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date((await time.getAttribute("datetime")) ?? ""))

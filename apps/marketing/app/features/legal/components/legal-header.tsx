@@ -27,7 +27,10 @@ export function LegalHeader({
           <CalendarIcon aria-hidden className="size-4 text-brand" />
           <time dateTime={updated}>
             {t("chrome.lastUpdated", {
-              date: format.date(updated, { dateStyle: "long" }),
+              date: format.date(updated, {
+                dateStyle: "long",
+                timeZone: "UTC",
+              }),
             })}
           </time>
         </span>
