@@ -1,6 +1,7 @@
 import i18next, { type i18n } from "i18next"
 
-import { DEFAULT_LOCALE, type Locale, toLocale } from "./config.ts"
+import { DEFAULT_LOCALE, dirFor, type Locale, toLocale } from "./config.ts"
+import { formatNumber } from "./format.ts"
 import { pseudoPostProcessor } from "./pseudo.ts"
 
 export interface Catalog {
@@ -22,6 +23,24 @@ export function configureI18n(options: { pseudo?: boolean }) {
   instances.clear()
 }
 
+// groups {{count}} as 1,200, and in Arabic and Urdu isolates names, emails and places in sentences
+const valueFormatter = {
+  type: "formatter" as const,
+  format(
+    value: unknown,
+    format: string | undefined,
+    lng: string | undefined,
+    options?: { interpolationkey?: string }
+  ) {
+    if (format) return value
+    if (typeof value === "number" && options?.interpolationkey === "count")
+      return formatNumber(lng ?? DEFAULT_LOCALE, value)
+    if (typeof value === "string" && value && dirFor(toLocale(lng)) === "rtl")
+      return `\u2068${value}\u2069`
+    return value
+  },
+}
+
 function reportMissing(lngs: readonly string[], ns: string, key: string) {
   const id = `${ns}:${key}`
   if (reported.has(id)) return
@@ -36,6 +55,7 @@ export function getI18n(lang: unknown): i18n {
   if (cached) return cached
 
   const instance = i18next.createInstance()
+  instance.use(valueFormatter)
   if (pseudo) instance.use(pseudoPostProcessor)
   void instance.init({
     lng,
@@ -43,7 +63,7 @@ export function getI18n(lang: unknown): i18n {
     resources: {},
     ns: [],
     defaultNS: false,
-    interpolation: { escapeValue: false },
+    interpolation: { escapeValue: false, alwaysFormat: true },
     initAsync: false,
     saveMissing: true,
     missingKeyHandler: reportMissing,

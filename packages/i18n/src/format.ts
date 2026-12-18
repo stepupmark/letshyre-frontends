@@ -1,21 +1,66 @@
-import type { Locale } from "./config.ts"
+const INDIAN = new Set(["en", "hi", "bn", "te", "ta", "kn", "ml", "ur"])
+
+// Indian grouping and dates for India's languages, and 0-9 digits everywhere, as invoices use
+export function intlLocale(locale: string): string {
+  const language = locale.split("-")[0] ?? locale
+  return `${INDIAN.has(language) ? `${language}-IN` : language}-u-nu-latn`
+}
 
 const cache = new Map<string, unknown>()
 
 function cached<T>(
   kind: string,
-  locale: Locale,
+  locale: string,
   options: object,
-  create: () => T
+  create: (tag: string) => T
 ): T {
-  const key = `${kind}|${locale}|${JSON.stringify(options)}`
+  const tag = intlLocale(locale)
+  const key = `${kind}|${tag}|${JSON.stringify(options)}`
   let formatter = cache.get(key) as T | undefined
   if (!formatter) {
-    formatter = create()
+    formatter = create(tag)
     cache.set(key, formatter)
   }
   return formatter
 }
+
+export const numberFormat = (
+  locale: string,
+  options: Intl.NumberFormatOptions = {}
+) =>
+  cached(
+    "number",
+    locale,
+    options,
+    (tag) => new Intl.NumberFormat(tag, options)
+  )
+
+export const dateTimeFormat = (
+  locale: string,
+  options: Intl.DateTimeFormatOptions = {}
+) =>
+  cached(
+    "date",
+    locale,
+    options,
+    (tag) => new Intl.DateTimeFormat(tag, options)
+  )
+
+export const relativeTimeFormat = (
+  locale: string,
+  options: Intl.RelativeTimeFormatOptions = { numeric: "auto" }
+) =>
+  cached(
+    "relative",
+    locale,
+    options,
+    (tag) => new Intl.RelativeTimeFormat(tag, options)
+  )
+
+export const listFormat = (
+  locale: string,
+  options: Intl.ListFormatOptions = { type: "conjunction" }
+) => cached("list", locale, options, (tag) => new Intl.ListFormat(tag, options))
 
 type DateInput = Date | string | number
 
@@ -25,20 +70,16 @@ function toDate(value: DateInput): Date | null {
 }
 
 export function formatNumber(
-  locale: Locale,
+  locale: string,
   value: number,
   options: Intl.NumberFormatOptions = {}
 ): string {
-  return cached(
-    "number",
-    locale,
-    options,
-    () => new Intl.NumberFormat(locale, options)
-  ).format(value)
+  return numberFormat(locale, options).format(value)
 }
 
+// narrowSymbol, or Spanish and Italian print "INR" and Indonesian "Rs"
 export function formatCurrency(
-  locale: Locale,
+  locale: string,
   value: number,
   currency = "INR",
   options: Intl.NumberFormatOptions = {}
@@ -46,24 +87,19 @@ export function formatCurrency(
   return formatNumber(locale, value, {
     style: "currency",
     currency,
+    currencyDisplay: "narrowSymbol",
     ...options,
   })
 }
 
 /** Returns `null` for values that aren't a valid date. */
 export function formatDate(
-  locale: Locale,
+  locale: string,
   value: DateInput,
   options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }
 ): string | null {
   const date = toDate(value)
-  if (!date) return null
-  return cached(
-    "date",
-    locale,
-    options,
-    () => new Intl.DateTimeFormat(locale, options)
-  ).format(date)
+  return date ? dateTimeFormat(locale, options).format(date) : null
 }
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -78,7 +114,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 
 /** "3 days ago", "in 2 hours". `now` is injectable for tests and prerendering. */
 export function formatRelative(
-  locale: Locale,
+  locale: string,
   value: DateInput,
   now: DateInput = Date.now()
 ): string | null {
@@ -91,24 +127,13 @@ export function formatRelative(
     "second",
     1,
   ]
-  const options = { numeric: "auto" } as const
-  return cached(
-    "relative",
-    locale,
-    options,
-    () => new Intl.RelativeTimeFormat(locale, options)
-  ).format(Math.round(seconds / size), unit)
+  return relativeTimeFormat(locale).format(Math.round(seconds / size), unit)
 }
 
 export function formatList(
-  locale: Locale,
+  locale: string,
   items: readonly string[],
   options: Intl.ListFormatOptions = { type: "conjunction" }
 ): string {
-  return cached(
-    "list",
-    locale,
-    options,
-    () => new Intl.ListFormat(locale, options)
-  ).format(items)
+  return listFormat(locale, options).format(items)
 }
