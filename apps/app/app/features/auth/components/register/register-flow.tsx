@@ -111,7 +111,10 @@ export function RegisterFlow({
           <AboutStage
             role={role}
             signIn={signIn}
-            defaults={{ name: data.name ?? "", email }}
+            defaults={{
+              name: data.name ?? "",
+              email: data.draftEmail ?? email,
+            }}
             onDraft={flow.update}
             onSent={(values) => {
               setRestartReason(null)

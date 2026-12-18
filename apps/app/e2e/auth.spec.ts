@@ -113,6 +113,9 @@ test("an employer registers, verifies email and mobile, and lands on onboarding"
 
   await page.getByLabel("Full name").fill("Priya Shah")
   await page.getByLabel("Work email").fill("priya@acme.in")
+  // a refresh or a language switch keeps what was typed
+  await page.reload()
+  await expect(page.getByLabel("Work email")).toHaveValue("priya@acme.in")
   await page.getByRole("button", { name: "Continue" }).click()
 
   await expect(page.getByText("We sent it to p••••@acme.in.")).toBeVisible()
