@@ -14,7 +14,7 @@ export function PageHeader({
       <div className="min-w-0">
         <h1
           tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none"
+          className="text-2xl font-semibold tracking-tight text-balance wrap-break-word text-brand-text outline-none"
         >
           {title}
         </h1>
@@ -22,7 +22,9 @@ export function PageHeader({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         )}
       </div>
-      {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
+      {actions && (
+        <div className="flex flex-wrap gap-2 sm:shrink-0">{actions}</div>
+      )}
     </div>
   )
 }

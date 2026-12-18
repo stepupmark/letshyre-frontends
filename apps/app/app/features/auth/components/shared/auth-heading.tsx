@@ -13,7 +13,7 @@ export function AuthHeading({
     <div className="flex flex-col gap-2">
       <h1
         tabIndex={-1}
-        className="text-[1.75rem]/tight font-semibold tracking-tight text-balance outline-none sm:text-[2rem]/tight"
+        className="text-[1.75rem]/tight font-semibold tracking-tight text-balance wrap-break-word outline-none sm:text-[2rem]/tight"
       >
         {title}
         {accent && (

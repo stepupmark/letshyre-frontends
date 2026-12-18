@@ -33,7 +33,7 @@ export function UploadStep({
   const [missing, setMissing] = useState<"file" | "title" | null>(null)
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-8">
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-8">
       <section
         aria-labelledby={id}
         className="settle flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:p-6"
@@ -41,7 +41,7 @@ export function UploadStep({
         <div className="flex flex-col gap-1">
           <h2
             id={id}
-            className="text-base font-semibold text-balance text-brand-text"
+            className="text-base font-semibold text-balance wrap-break-word text-brand-text"
           >
             {t("post.upload.title")}
           </h2>
@@ -80,6 +80,7 @@ export function UploadStep({
         <div className="border-t pt-5">
           <Button
             size="lg"
+            className="h-auto min-h-10 max-w-full py-2 text-center whitespace-normal"
             onClick={() => {
               if (!title.trim()) {
                 setMissing("title")

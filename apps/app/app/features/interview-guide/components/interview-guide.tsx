@@ -9,7 +9,7 @@ export function InterviewGuide() {
   const step = STEPS[active] ?? "download"
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:gap-12">
+    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:gap-12">
       <div className="flex flex-col gap-6 lg:pb-[35vh]">
         <div className="lg:hidden">
           <NeedCard />

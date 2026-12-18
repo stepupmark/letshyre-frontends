@@ -188,10 +188,10 @@ function LibraryTabs({
           <TabsTrigger
             key={item.value}
             value={item.value}
-            className="h-auto flex-none cursor-pointer gap-2 px-0 pt-1 pb-3 text-sm after:hidden data-active:text-brand-text"
+            className="h-auto min-w-0 flex-initial cursor-pointer gap-2 px-0 pt-1 pb-3 text-start text-sm whitespace-normal after:hidden data-active:text-brand-text"
           >
             {item.label}
-            <span className="rounded-full bg-muted px-2 text-xs text-muted-foreground tabular-nums">
+            <span className="shrink-0 rounded-full bg-muted px-2 text-xs text-muted-foreground tabular-nums">
               {item.count}
             </span>
             {item.value === tab && (

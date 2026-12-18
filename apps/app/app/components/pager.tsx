@@ -72,7 +72,7 @@ export function Pager({
           }}
         >
           <ChevronLeft className="rtl:-scale-x-100" />
-          {t("table.previous")}
+          <span className="max-sm:sr-only">{t("table.previous")}</span>
         </Button>
         <Button
           variant="outline"
@@ -82,7 +82,7 @@ export function Pager({
             onPage(page + 1)
           }}
         >
-          {t("table.next")}
+          <span className="max-sm:sr-only">{t("table.next")}</span>
           <ChevronRight className="rtl:-scale-x-100" />
         </Button>
       </div>

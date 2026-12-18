@@ -114,7 +114,7 @@ export function AppSidebar({
                           tooltip={t(`nav.${item.key}`)}
                           isActive={active}
                           aria-current={active ? "page" : undefined}
-                          className="relative isolate h-9 transition-colors hover:bg-sidebar-accent/70 max-md:h-10 data-active:bg-transparent data-active:text-primary data-active:hover:bg-transparent data-active:hover:text-primary [&_svg]:transition-transform [&_svg]:duration-150 hover:[&_svg]:scale-110 motion-reduce:[&_svg]:transition-none data-active:[&_svg]:text-primary"
+                          className="relative isolate h-auto min-h-9 transition-colors hover:bg-sidebar-accent/70 max-md:h-10 data-active:bg-transparent data-active:text-primary data-active:hover:bg-transparent data-active:hover:text-primary [&_svg]:transition-transform [&_svg]:duration-150 hover:[&_svg]:scale-110 motion-reduce:[&_svg]:transition-none data-active:[&_svg]:text-primary [&>span:last-child]:whitespace-normal"
                           render={<AppLink to={item.to} onClick={close} />}
                         >
                           {active && (
