@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Accordion,
@@ -30,7 +31,7 @@ export function Answers({
   onFilter: (onlyWrong: boolean) => void
 }) {
   const { t } = useTranslation("scorecard")
-  const number = new Intl.NumberFormat(useLocale())
+  const number = numberFormat(useLocale())
   const wrongCount = questions.filter(isWrong).length
   const shown = questions
     .map((q, i) => ({ q, i }))

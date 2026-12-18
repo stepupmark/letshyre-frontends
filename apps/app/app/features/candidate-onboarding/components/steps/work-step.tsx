@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import { Badge } from "@workspace/ui/components/badge"
 import {
@@ -35,10 +36,14 @@ export function WorkStep({ form }: { form: UseFormReturn<Values> }) {
     name: ["current_ctc", "expected_ctc", "address_city"],
   })
   const rupee =
-    new Intl.NumberFormat(i18n.language, { style: "currency", currency: "INR" })
+    numberFormat(i18n.language, {
+      style: "currency",
+      currency: "INR",
+      currencyDisplay: "narrowSymbol",
+    })
       .formatToParts(0)
       .find((part) => part.type === "currency")?.value ?? ""
-  const example = new Intl.NumberFormat(i18n.language).format(8.5)
+  const example = numberFormat(i18n.language).format(8.5)
   const raise =
     isValid("current_ctc") && isValid("expected_ctc")
       ? payRaise({ current_ctc: now, expected_ctc: next })

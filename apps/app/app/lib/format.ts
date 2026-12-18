@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 /** "Asha Menon" → "AM"; also splits on "@" for names that are still emails. */
 export const initialsOf = (name: string) =>
   name
@@ -9,18 +10,18 @@ export const initialsOf = (name: string) =>
 
 /** 0.33 → "33%", or "+33%" when signed. */
 export const formatPercent = (value: number, locale: string, signed = false) =>
-  new Intl.NumberFormat(locale, {
+  numberFormat(locale, {
     style: "percent",
     signDisplay: signed ? "exceptZero" : "auto",
   }).format(value)
 
 /** 24.5 → "24.5" and 80 → "80": a score keeps the precision the API sends. */
 export const formatScore = (value: number, locale: string) =>
-  new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
+  numberFormat(locale, { maximumFractionDigits: 2 }).format(value)
 
 /** 24.5 → "24.5%". */
 export const formatScorePercent = (value: number, locale: string) =>
-  new Intl.NumberFormat(locale, {
+  numberFormat(locale, {
     style: "percent",
     maximumFractionDigits: 2,
   }).format(value / 100)

@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
@@ -74,7 +75,7 @@ export function SharedLinks() {
 
   const toggle = setActive.mutate
   const columns = useMemo<DataTableColumn<SharedLink>[]>(() => {
-    const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
+    const date = dateTimeFormat(locale, { dateStyle: "medium" })
     return [
       {
         id: "candidate",

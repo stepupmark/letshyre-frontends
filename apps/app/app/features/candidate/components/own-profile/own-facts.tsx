@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Building2,
@@ -48,7 +49,7 @@ export function WorkFacts({ profile }: { profile: OwnProfile }) {
       </FactRow>
       <FactRow icon={CalendarDays} label={t("own.work.lastDay")}>
         {day && !Number.isNaN(day.getTime())
-          ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(day)
+          ? dateTimeFormat(locale, { dateStyle: "medium" }).format(day)
           : null}
       </FactRow>
     </dl>

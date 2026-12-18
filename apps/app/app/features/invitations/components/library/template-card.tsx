@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { PenLine, Send } from "lucide-react"
@@ -30,7 +31,7 @@ export function TemplateCard({
   const locale = useLocale()
   const block = sendBlock(template)
   const edited = template.updated_at
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+    ? dateTimeFormat(locale, { dateStyle: "medium" }).format(
         new Date(template.updated_at)
       )
     : null

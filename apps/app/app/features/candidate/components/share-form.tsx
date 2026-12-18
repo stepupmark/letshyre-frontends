@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpError } from "@workspace/api"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
@@ -90,7 +91,7 @@ export function ShareForm({
     Number.isInteger(views) &&
     views >= 1
   const until = valid
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+    ? dateTimeFormat(locale, { dateStyle: "medium" }).format(
         openedAt + days * 86_400_000
       )
     : null

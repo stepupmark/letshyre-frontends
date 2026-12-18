@@ -1,3 +1,5 @@
+import { dateTimeFormat } from "@workspace/i18n"
+
 import type { Unlocked } from "../schemas/candidate-unlock.schema"
 
 export const roleOf = (row: Unlocked) =>
@@ -34,7 +36,7 @@ export const placeOf = (row: Unlocked) => {
 export const unlockedOn = (row: Unlocked, locale: string, now = new Date()) => {
   const when = new Date(row.unlocked_date ?? "")
   if (Number.isNaN(when.getTime())) return null
-  return new Intl.DateTimeFormat(locale, {
+  return dateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: when.getFullYear() === now.getFullYear() ? undefined : "numeric",

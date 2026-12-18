@@ -97,7 +97,7 @@ test("a candidate searches, saves the search, applies and follows the applicatio
   await page.goto("/candidate/applications")
   const card = page.getByRole("article").filter({ hasText: "UI Engineer" })
   await expect(card.getByText("Kestrel Pay", { exact: true })).toBeVisible()
-  await expect(card.getByText("Applied Oct 12, 2026")).toBeVisible()
+  await expect(card.getByText("Applied 12 Oct 2026")).toBeVisible()
   await expect(card.getByText("Shortlisted")).toHaveCount(0)
   await expect(
     page.getByRole("navigation", { name: "Application stages" })

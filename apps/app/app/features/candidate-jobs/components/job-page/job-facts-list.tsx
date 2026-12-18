@@ -1,3 +1,4 @@
+import { dateTimeFormat, numberFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   BriefcaseBusiness,
@@ -16,7 +17,7 @@ import { type JobDetail } from "../../schemas/candidate-jobs.schema"
 const dateOf = (raw: string | null | undefined, locale: string) => {
   const date = raw ? new Date(`${raw.slice(0, 10)}T00:00:00`) : null
   return date && Number.isFinite(date.getTime())
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date)
+    ? dateTimeFormat(locale, { dateStyle: "medium" }).format(date)
     : null
 }
 
@@ -38,7 +39,7 @@ export function JobFactsList({ job }: { job: JobDetail }) {
     {
       key: "openings",
       icon: Users,
-      value: openings ? new Intl.NumberFormat(locale).format(openings) : null,
+      value: openings ? numberFormat(locale).format(openings) : null,
     },
     {
       key: "deadline",

@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
 import { formatYearsMonths } from "@/lib/experience"
@@ -24,7 +25,7 @@ export function useNoticeText(notice: Notice) {
     case "days":
       return t("profile.notice", {
         count: notice.days,
-        formatted: new Intl.NumberFormat(locale).format(notice.days),
+        formatted: numberFormat(locale).format(notice.days),
       })
   }
 }

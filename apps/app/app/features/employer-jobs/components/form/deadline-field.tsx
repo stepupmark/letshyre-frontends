@@ -1,3 +1,8 @@
+import {
+  dateTimeFormat,
+  numberFormat,
+  relativeTimeFormat,
+} from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import type { ReactNode } from "react"
@@ -11,7 +16,7 @@ import { daysFromToday, today, type JobValues } from "../../lib/job-values"
 const PICKS = [14, 30, 60] as const
 
 const daysLabel = (days: number, locale: string) =>
-  new Intl.NumberFormat(locale, {
+  numberFormat(locale, {
     style: "unit",
     unit: "day",
     unitDisplay: "long",
@@ -34,11 +39,11 @@ function useClosesText(value: string) {
   )
   if (!Number.isFinite(days) || days < 0) return undefined
   return t("form.deadlineCloses", {
-    date: new Intl.DateTimeFormat(locale, {
+    date: dateTimeFormat(locale, {
       dateStyle: "medium",
       timeZone: "UTC",
     }).format(new Date(value)),
-    relative: new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
+    relative: relativeTimeFormat(locale, { numeric: "auto" }).format(
       ...roughly(days)
     ),
   })

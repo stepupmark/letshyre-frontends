@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { FileDown } from "lucide-react"
 import * as m from "motion/react-m"
@@ -50,7 +51,7 @@ export function Receipt({ invoice }: { invoice: Invoice }) {
   const { t } = useTranslation("billing")
   const locale = useLocale()
   const money = (n: number) => formatRupees(locale, n)
-  const paid = new Intl.DateTimeFormat(locale, {
+  const paid = dateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(invoice.paidAt))

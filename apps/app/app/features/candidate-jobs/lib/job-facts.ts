@@ -1,3 +1,5 @@
+import { numberFormat } from "@workspace/i18n"
+
 import type { Job } from "../schemas/candidate-jobs.schema"
 
 const DAY = 86_400_000
@@ -5,7 +7,7 @@ const NEW_FOR_DAYS = 3
 const CLOSING_IN_DAYS = 7
 
 const numberOf = (value: number, locale: string) =>
-  new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+  numberFormat(locale, { maximumFractionDigits: 1 }).format(value)
 
 const span = (
   min: number | null | undefined,

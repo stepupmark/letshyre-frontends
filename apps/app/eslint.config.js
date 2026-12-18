@@ -39,6 +39,21 @@ export default [
     rules: { "no-restricted-imports": ["error", { paths: MOTION }] },
   },
   {
+    files: ["app/**/*.{ts,tsx}"],
+    ignores: ["app/features/*/{services,queries}/**", "app/lab/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "NewExpression[callee.object.name='Intl'][callee.property.name=/^(NumberFormat|DateTimeFormat|RelativeTimeFormat|ListFormat)$/]",
+          message:
+            "Use numberFormat, dateTimeFormat, relativeTimeFormat or listFormat from @workspace/i18n, which share one locale map.",
+        },
+      ],
+    },
+  },
+  {
     files: ["app/features/*/{queries,mutations}/**"],
     rules: { "no-restricted-imports": layer(["components", "hooks"]) },
   },

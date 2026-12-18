@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { safeUrl } from "@workspace/api"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
@@ -152,9 +153,7 @@ function Facts({ report, own }: { report: Scorecard; own: boolean }) {
         : formatYearsMonths(years, locale),
     taken && !Number.isNaN(taken.getTime())
       ? t("header.taken", {
-          date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-            taken
-          ),
+          date: dateTimeFormat(locale, { dateStyle: "medium" }).format(taken),
         })
       : null,
   ].filter(Boolean)

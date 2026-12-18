@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
 import { AlertDescription } from "@workspace/ui/components/alert"
@@ -53,7 +54,7 @@ export function ReviewStep({
         [
           gender && t(`you.genders.${gender}`),
           born &&
-            new Intl.DateTimeFormat(i18n.language, {
+            dateTimeFormat(i18n.language, {
               dateStyle: "medium",
             }).format(born),
           aadhaar.length === 12 && `•••• •••• ${aadhaar.slice(-4)}`,

@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { Controller, type UseFormReturn } from "react-hook-form"
@@ -27,7 +28,7 @@ export function YouStep({ form }: { form: UseFormReturn<Values> }) {
     const born = parseIsoDate(dob)
     const age = born && yearsBetween(born, startOfToday())
     return age !== null && age >= 0 && age < 100
-      ? new Intl.NumberFormat(i18n.language, {
+      ? numberFormat(i18n.language, {
           style: "unit",
           unit: "year",
           unitDisplay: "long",

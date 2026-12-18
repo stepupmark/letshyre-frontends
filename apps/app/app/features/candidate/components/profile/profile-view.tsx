@@ -1,3 +1,4 @@
+import { listFormat } from "@workspace/i18n"
 import { safeUrl } from "@workspace/api"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
@@ -178,7 +179,7 @@ function Preferences({ profile }: { profile: Profile }) {
         )}
         {places.length > 0 && (
           <FactRow icon={MapPin} label={t("own.preferences.places")}>
-            {new Intl.ListFormat(locale).format(places)}
+            {listFormat(locale).format(places)}
           </FactRow>
         )}
       </dl>

@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 
@@ -9,7 +10,7 @@ import { Pdf, Purchase } from "./receipt"
 
 export const paidOn = (iso: string, locale: string, now = new Date()) => {
   const when = new Date(iso)
-  return new Intl.DateTimeFormat(locale, {
+  return dateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: when.getFullYear() === now.getFullYear() ? undefined : "numeric",

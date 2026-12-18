@@ -107,7 +107,7 @@ test("an employer posts a job from their JD after checking what it filled", asyn
   await expect(marks).toHaveCount(18)
   await expect(page.getByText("Attach your JD again")).toHaveCount(0)
   await expect(
-    page.getByText("Applications close Dec 31, 2099, in 73 years")
+    page.getByText("Applications close 31 Dec 2099, in 73 years")
   ).toBeVisible()
 
   // starting over can be undone, JD and all

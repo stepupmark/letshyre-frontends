@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -92,9 +93,7 @@ export function SendResult({
             {role && <MetaItem icon={BriefcaseBusiness}>{role}</MetaItem>}
             <MetaItem icon={Clock}>
               <time dateTime={sentAt.toISOString()} className="tabular-nums">
-                {new Intl.DateTimeFormat(locale, { timeStyle: "short" }).format(
-                  sentAt
-                )}
+                {dateTimeFormat(locale, { timeStyle: "short" }).format(sentAt)}
               </time>
             </MetaItem>
           </ul>

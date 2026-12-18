@@ -1,3 +1,4 @@
+import { relativeTimeFormat } from "@workspace/i18n"
 /** "1998-08-15" → a local Date, or null unless it's a real yyyy-mm-dd day. */
 export function parseIsoDate(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
@@ -37,7 +38,7 @@ export function relativeDay(
   today = startOfToday()
 ) {
   const days = Math.round((date.getTime() - today.getTime()) / 86_400_000)
-  const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })
+  const format = relativeTimeFormat(locale, { numeric: "auto" })
   if (Math.abs(days) < 45) return format.format(days, "day")
   const months =
     (date.getFullYear() - today.getFullYear()) * 12 +

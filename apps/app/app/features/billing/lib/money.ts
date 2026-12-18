@@ -1,11 +1,14 @@
+import { numberFormat } from "@workspace/i18n"
+
 import { toPaise } from "./checkout"
 
 // paise always shown, unless `whole` and the amount is whole
 const rupees = (locale: string, value: number, whole: boolean) => {
   const digits = whole && Number.isInteger(value) ? 0 : 2
-  return new Intl.NumberFormat(`${locale}-IN`, {
+  return numberFormat(locale, {
     style: "currency",
     currency: "INR",
+    currencyDisplay: "narrowSymbol",
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   })

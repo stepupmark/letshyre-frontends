@@ -1,3 +1,5 @@
+import { dateTimeFormat } from "@workspace/i18n"
+
 import type { Job } from "../schemas/candidate-jobs.schema"
 import { companyOf } from "./candidate-jobs"
 import { matches } from "./match"
@@ -43,6 +45,6 @@ export const matchesApplication = (job: Job, q: string) =>
 export const appliedOn = (job: Job, locale: string) => {
   const date = job.applied_at ? new Date(job.applied_at) : null
   return date && Number.isFinite(date.getTime())
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date)
+    ? dateTimeFormat(locale, { dateStyle: "medium" }).format(date)
     : null
 }

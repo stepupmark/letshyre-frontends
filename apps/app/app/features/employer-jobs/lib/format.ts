@@ -1,3 +1,5 @@
+import { dateTimeFormat } from "@workspace/i18n"
+
 import type { Tone } from "@/components/status-badge"
 
 import type { Job } from "../schemas/employer-jobs.schema"
@@ -29,7 +31,7 @@ export const dateLabel = (iso: string | null | undefined, locale: string) => {
   const date = new Date(iso)
   return Number.isNaN(date.getTime())
     ? null
-    : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date)
+    : dateTimeFormat(locale, { dateStyle: "medium" }).format(date)
 }
 
 // older jobs only have the text, e.g. "8 - 12 LPA" or "Up to 10 LPA"
@@ -52,7 +54,7 @@ export const shortDate = (
   if (!iso) return null
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return null
-  return new Intl.DateTimeFormat(locale, {
+  return dateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: date.getFullYear() === now.getFullYear() ? undefined : "numeric",

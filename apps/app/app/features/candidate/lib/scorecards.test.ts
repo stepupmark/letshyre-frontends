@@ -21,7 +21,7 @@ describe("newestFirst", () => {
 describe("takenOn", () => {
   it("formats a valid date and returns null for junk", () => {
     expect(takenOn(item({ created_at: "2026-09-20T10:00:00Z" }), "en")).toBe(
-      "Sep 20, 2026"
+      "20 Sept 2026"
     )
     expect(takenOn(item({ created_at: "soon" }), "en")).toBeNull()
   })

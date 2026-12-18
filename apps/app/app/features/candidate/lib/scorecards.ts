@@ -1,3 +1,5 @@
+import { dateTimeFormat } from "@workspace/i18n"
+
 import type { ScorecardItem } from "../schemas/candidate.schema"
 
 export const timeOf = (item: ScorecardItem) => {
@@ -18,5 +20,5 @@ export const takenOn = (item: ScorecardItem, locale: string) => {
   const time = timeOf(item)
   return time === null
     ? null
-    : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(time)
+    : dateTimeFormat(locale, { dateStyle: "medium" }).format(time)
 }

@@ -1,3 +1,4 @@
+import { listFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { Slider } from "@workspace/ui/components/slider"
@@ -54,7 +55,7 @@ function TypeFilter({
       title={t("filters.type")}
       summary={
         picked.length > 0
-          ? new Intl.ListFormat(locale, { style: "narrow" }).format(picked)
+          ? listFormat(locale, { style: "narrow" }).format(picked)
           : null
       }
     >

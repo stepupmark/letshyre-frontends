@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -66,7 +67,7 @@ export function Created({ link, name }: { link: ShareLink; name: string }) {
               <li className="flex items-center gap-2">
                 <CalendarClock className="size-4" aria-hidden="true" />
                 {t("share.expires", {
-                  date: new Intl.DateTimeFormat(locale, {
+                  date: dateTimeFormat(locale, {
                     dateStyle: "medium",
                   }).format(expires),
                 })}

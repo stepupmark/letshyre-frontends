@@ -38,10 +38,10 @@ describe("unlockedOn", () => {
   it("drops the year when it is this year", () => {
     expect(
       unlockedOn(row({ unlocked_date: "2026-10-17T10:00:00Z" }), "en-US", now)
-    ).toBe("Oct 17")
+    ).toBe("17 Oct")
     expect(
       unlockedOn(row({ unlocked_date: "2025-03-02T10:00:00Z" }), "en-US", now)
-    ).toBe("Mar 2, 2025")
+    ).toBe("2 Mar 2025")
   })
 
   it("is null for a missing or broken date", () => {

@@ -1,4 +1,4 @@
-import { dirFor } from "@workspace/i18n"
+import { dateTimeFormat, dirFor } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Calendar } from "@workspace/ui/components/calendar"
 import {
@@ -36,7 +36,7 @@ export function DatePopover({
   const today = startOfToday()
   const dates = useQuery({ ...calendarLocaleQuery(locale), enabled: open })
   const format = (options: Intl.DateTimeFormatOptions) => (date: Date) =>
-    new Intl.DateTimeFormat(locale, options).format(date)
+    dateTimeFormat(locale, options).format(date)
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>

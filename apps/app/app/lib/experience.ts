@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { z } from "zod"
 
 // the API writes experience as years.months, so "1.10" is 1 year 10 months, not 1.1 years
@@ -35,7 +36,7 @@ export function formatYearsMonths(
   if (total <= 0) return null
   const months = total % 12
   const digits = total >= 12 && months ? String(months).length : 0
-  return new Intl.NumberFormat(locale, {
+  return numberFormat(locale, {
     style: "unit",
     unit: total < 12 ? "month" : "year",
     unitDisplay,

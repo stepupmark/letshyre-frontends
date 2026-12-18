@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Skeleton } from "@workspace/ui/components/skeleton"
@@ -42,7 +43,7 @@ export function TopUpSummary({
             </dt>
             <dd className="flex items-center gap-2 text-lg font-semibold tabular-nums">
               <span className="text-muted-foreground">
-                {new Intl.NumberFormat(locale).format(balance)}
+                {numberFormat(locale).format(balance)}
               </span>
               <ArrowRight
                 className="size-4 text-muted-foreground rtl:-scale-x-100"

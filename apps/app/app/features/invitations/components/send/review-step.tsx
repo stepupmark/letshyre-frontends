@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
@@ -45,7 +46,7 @@ export function ReviewStep({
     mark,
   })
   const company = preview.values.employer_company_name
-  const number = new Intl.NumberFormat(locale)
+  const number = numberFormat(locale)
 
   const move = (delta: number) => {
     const next = (((at + delta) % total) + total) % total

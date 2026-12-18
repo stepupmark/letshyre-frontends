@@ -1,3 +1,4 @@
+import { listFormat } from "@workspace/i18n"
 import { ErrorAlert } from "@workspace/blocks/error-alert"
 import { useTranslation } from "@workspace/i18n/react"
 import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
@@ -18,7 +19,7 @@ export function ResumeProblem({
   onRetry: () => void
 }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
-  const fields = new Intl.ListFormat(i18n.language, { type: "conjunction" })
+  const fields = listFormat(i18n.language, { type: "conjunction" })
   return (
     <ErrorAlert>
       <CircleAlert />

@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
@@ -90,7 +91,7 @@ export function ReadingStep({
                 </span>
                 {key === "uploading" && active && (
                   <span className="text-muted-foreground tabular-nums">
-                    {new Intl.NumberFormat(locale, {
+                    {numberFormat(locale, {
                       style: "percent",
                     }).format(progress)}
                   </span>

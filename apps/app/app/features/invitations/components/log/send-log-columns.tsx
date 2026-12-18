@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 
@@ -7,7 +8,7 @@ import type { SendLog } from "../../schemas/send-log.schema"
 import { SendStatusBadge } from "./send-status-badge"
 
 export const sentAt = (iso: string, locale: string) =>
-  new Intl.DateTimeFormat(locale, {
+  dateTimeFormat(locale, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(iso))

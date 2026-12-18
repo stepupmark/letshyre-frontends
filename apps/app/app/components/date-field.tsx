@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Field,
@@ -32,7 +33,7 @@ const SEPARATORS = ["/", ".", "-", " ", ","]
 /** The locale's own order and separator, e.g. DD/MM/YYYY for en-IN. */
 function layoutOf(locale: string) {
   // plain "en" means US order to Intl; our English users expect day first
-  const parts = new Intl.DateTimeFormat(locale === "en" ? "en-IN" : locale, {
+  const parts = dateTimeFormat(locale, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

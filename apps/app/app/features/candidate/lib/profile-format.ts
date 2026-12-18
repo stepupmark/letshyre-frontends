@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 // numbers without a country code are Indian
 export function phoneOf(raw: string | number | null | undefined) {
   const digits = String(raw ?? "").trim()
@@ -66,7 +67,7 @@ export function durationOf(raw: string | null | undefined, locale: string) {
   if (!match) return text
   const [, whole = "0", part = ""] = match
   const unit = (unit: "month" | "year", n: number, digits = 0) =>
-    new Intl.NumberFormat(locale, {
+    numberFormat(locale, {
       style: "unit",
       unit,
       unitDisplay: "long",

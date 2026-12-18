@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 import { animate, useMotionValue, useReducedMotion } from "motion/react"
 import { useEffect, useState } from "react"
 
@@ -38,9 +39,7 @@ export function AnimatedNumber({
 
   return (
     <span className="tabular-nums">
-      {new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(
-        shown
-      )}
+      {numberFormat(locale, { maximumFractionDigits: 2 }).format(shown)}
     </span>
   )
 }

@@ -1,3 +1,4 @@
+import { numberFormat } from "@workspace/i18n"
 export interface FileRules {
   /** extensions with the dot, e.g. [".pdf", ".docx"] */
   accept: readonly string[]
@@ -26,6 +27,6 @@ export function checkFile(
 export function formatBytes(bytes: number, locale: string) {
   const mb = bytes / (1024 * 1024)
   return mb >= 1
-    ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(mb)} MB`
-    : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(bytes / 1024)} KB`
+    ? `${numberFormat(locale, { maximumFractionDigits: 1 }).format(mb)} MB`
+    : `${numberFormat(locale, { maximumFractionDigits: 0 }).format(bytes / 1024)} KB`
 }
