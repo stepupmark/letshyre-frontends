@@ -106,7 +106,7 @@ export function PlanComparisonTable() {
                   scope={COL}
                   data-selected={plan.id === selected || undefined}
                   data-featured={plan.featured || undefined}
-                  className="h-12 px-4 text-center data-featured:bg-brand/10 max-md:not-data-selected:hidden"
+                  className="h-12 px-4 text-center whitespace-normal data-featured:bg-brand/10 max-md:not-data-selected:hidden"
                 >
                   {copy.name(plan)}
                   {plan.featured && (
@@ -130,7 +130,7 @@ export function PlanComparisonTable() {
                     key={plan.id}
                     data-selected={plan.id === selected || undefined}
                     data-featured={plan.featured || undefined}
-                    className="px-4 py-3 text-center tabular-nums data-featured:bg-brand/5 max-md:not-data-selected:hidden"
+                    className="px-4 py-3 text-center whitespace-normal tabular-nums data-featured:bg-brand/5 max-md:not-data-selected:hidden"
                   >
                     <Value value={comparisonValue(row, plan)} />
                   </TableCell>

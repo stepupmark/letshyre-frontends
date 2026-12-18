@@ -55,3 +55,27 @@ test.describe("language menu", () => {
     )
   })
 })
+
+// Malayalam and Tamil have the longest words, so they show overflow first
+test.describe("long scripts at phone width", () => {
+  test.use({ viewport: { width: 360, height: 780 } })
+
+  for (const path of ["/ml", "/ml/pricing", "/ta", "/ta/pricing"]) {
+    test(`${path} doesn't scroll sideways`, async ({ page }) => {
+      test.skip(!PAGES.some((p) => p.path === path), `${path} isn't built`)
+      await page.goto(path)
+      await expect(page.locator("html")).toHaveAttribute(
+        "lang",
+        path.slice(1, 3)
+      )
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+      expect(overflow).toBe(0)
+    })
+  }
+})
