@@ -84,7 +84,9 @@ Every app response carries `X-Robots-Tag: noindex, nofollow`.
 
 ## 3. Marketing → app handoff links
 
-All come from one module (`apps/marketing/app/lib/app-links.ts`) built from `VITE_APP_URL`.
+All come from one module (`apps/marketing/app/lib/app-links.ts`) built from `VITE_APP_URL`. Each
+carries `?lang=<locale>` for the page it's on; the app reads it first, saves it to `lh_locale` and
+removes it from the address.
 `VITE_APP_URL` is `https://app.letshyre.ai` in production.
 
 | Marketing CTA                                    | Path on `VITE_APP_URL`                 | Notes                                                                                           |

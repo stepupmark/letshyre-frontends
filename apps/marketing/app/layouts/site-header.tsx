@@ -15,7 +15,7 @@ import { Link } from "react-router"
 
 import { Container } from "@/components/section"
 import { usePagePath } from "@/hooks/use-page-path"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 import { useCompactNav } from "./site-header-compact"
 import { SiteLanguageSwitcher } from "./site-header-language"
@@ -40,6 +40,7 @@ function useScrolled() {
 }
 
 export function SiteHeader() {
+  const links = useAppLinks()
   const { t } = useTranslation("common")
   const lang = useLocale()
   const current = useCurrent()
@@ -146,7 +147,7 @@ export function SiteHeader() {
               className="hidden lg:inline-flex"
             />
             <a
-              href={APP_LINKS.getStarted}
+              href={links.getStarted}
               className={buttonVariants({
                 size: "lg",
                 className: "max-sm:hidden",

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 export function RegisterLink({ children }: { children?: ReactNode }) {
+  const links = useAppLinks()
   return (
-    <a href={APP_LINKS.candidateRegister} className="text-link">
+    <a href={links.candidateRegister} className="text-link">
       {children}
     </a>
   )

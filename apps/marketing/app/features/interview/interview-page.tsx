@@ -7,7 +7,7 @@ import { Link } from "react-router"
 import { HIGHLIGHT } from "@/components/highlight"
 import { Container, PageHeader } from "@/components/section"
 import { useActiveSection } from "@/hooks/use-active-section"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 
 import { GuidePath } from "./components/art/guide-path"
@@ -19,6 +19,7 @@ import { InterviewToc } from "./components/interview-toc"
 import { ANCHORS } from "./lib/sections"
 
 export function InterviewPage() {
+  const links = useAppLinks()
   const { t } = useTranslation("interview")
   const lang = useLocale()
   const active = useActiveSection(ANCHORS)
@@ -40,7 +41,7 @@ export function InterviewPage() {
             {t("cta.button")}
           </Link>
           <a
-            href={APP_LINKS.candidateRegister}
+            href={links.candidateRegister}
             className={buttonVariants({
               variant: "outline",
               size: "lg",

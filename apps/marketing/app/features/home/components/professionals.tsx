@@ -5,7 +5,7 @@ import * as m from "motion/react-m"
 import { ArrowRightIcon } from "lucide-react"
 import { useId, useRef } from "react"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 import { CtaLink, TextLink } from "@/components/cta-links"
 import { Container } from "@/components/section"
@@ -50,6 +50,7 @@ function Split({
   titleId: string
   progress: MotionValue<number>
 }) {
+  const links = useAppLinks()
   const { t } = useTranslation("home")
   const lang = useLocale()
   const from = dirFor(lang) === "rtl" ? -14 : 14
@@ -109,7 +110,7 @@ function Split({
           </span>
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <CtaLink href={APP_LINKS.candidateRegister}>
+          <CtaLink href={links.candidateRegister}>
             {t("professionals.cta")}
             <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
           </CtaLink>

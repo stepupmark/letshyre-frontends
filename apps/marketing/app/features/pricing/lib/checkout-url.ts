@@ -1,6 +1,6 @@
 import { type Locale, localePath } from "@workspace/i18n"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { appLinks } from "@/lib/app-links"
 import { PAGES } from "@/lib/pages"
 
 import type { PricingPlan } from "./plans"
@@ -17,13 +17,13 @@ export function planHref(
 ): { href: string; internal: boolean } {
   switch (plan.billing) {
     case "free":
-      return { href: APP_LINKS.employerRegister, internal: false }
+      return { href: appLinks(lang).employerRegister, internal: false }
     case "custom":
       return { href: salesContactPath(lang), internal: true }
     case "credits":
-      return { href: APP_LINKS.checkout(plan.id), internal: false }
+      return { href: appLinks(lang).checkout(plan.id), internal: false }
   }
 }
 
-export const topUpHref = (credits: number) =>
-  APP_LINKS.checkout(topUpKey(credits))
+export const topUpHref = (credits: number, lang: Locale) =>
+  appLinks(lang).checkout(topUpKey(credits))

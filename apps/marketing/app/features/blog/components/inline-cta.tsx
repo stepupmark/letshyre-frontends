@@ -4,6 +4,7 @@ import { use } from "react"
 import { Link } from "react-router"
 
 import { usePagePath } from "@/hooks/use-page-path"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 import { CTA_TARGETS, InlineCtaSlot } from "../lib/cta"
 
@@ -11,10 +12,12 @@ export function InlineCta({ before }: { before: string | undefined }) {
   const slot = use(InlineCtaSlot)
   const { t } = useTranslation("blog")
   const pagePath = usePagePath()
+  const links = useAppLinks()
   if (!slot || slot.before !== before) return null
 
   const { audience } = slot
   const target = CTA_TARGETS[audience]
+  const href = links[target.link]
 
   return (
     <aside
@@ -31,7 +34,7 @@ export function InlineCta({ before }: { before: string | undefined }) {
         </p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <a href={target.href} className={buttonVariants()}>
+        <a href={href} className={buttonVariants()}>
           {t(`cta.${audience}.primary`)}
         </a>
         <Link

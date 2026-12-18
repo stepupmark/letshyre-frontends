@@ -3,6 +3,7 @@ import { useTranslation } from "@workspace/i18n/react"
 import { CtaBand } from "@/components/cta-band"
 import { usePagePath } from "@/hooks/use-page-path"
 import type { Post } from "@/lib/blog/post"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 import { CTA_TARGETS } from "../lib/cta"
 import { readerAudience, rememberAudience } from "../lib/reader"
@@ -14,9 +15,11 @@ import { readerAudience, rememberAudience } from "../lib/reader"
 export function PostCta({ audience }: { audience: Post["audience"] }) {
   const { t } = useTranslation("blog")
   const pagePath = usePagePath()
+  const links = useAppLinks()
   const reader = readerAudience.useValue()
   const shown = audience === "everyone" ? (reader ?? "everyone") : audience
   const target = CTA_TARGETS[shown]
+  const href = links[target.link]
 
   return (
     <div
@@ -26,14 +29,14 @@ export function PostCta({ audience }: { audience: Post["audience"] }) {
         const link = (event.target as HTMLElement).closest("a")
         if (!link) return
         rememberAudience(
-          link.getAttribute("href") === target.href ? "employers" : "candidates"
+          link.getAttribute("href") === href ? "employers" : "candidates"
         )
       }}
     >
       <CtaBand
         title={t(`cta.${shown}.title`)}
         description={t(`cta.${shown}.description`)}
-        primary={{ label: t(`cta.${shown}.primary`), href: target.href }}
+        primary={{ label: t(`cta.${shown}.primary`), href: href }}
         secondary={{
           label: t(`cta.${shown}.secondary`),
           to: pagePath(target.page),

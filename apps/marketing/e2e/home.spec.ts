@@ -16,11 +16,11 @@ test("hero has one h1, both sign-up paths and stays light on a dark system", asy
   const hero = page.getByRole("region", { name: /Hire on evidence/ })
   await expect(hero.getByRole("link", { name: "I'm hiring" })).toHaveAttribute(
     "href",
-    /\/employer\/register$/
+    /\/employer\/register\?lang=en$/
   )
   await expect(
     hero.getByRole("link", { name: "I'm looking for a role" })
-  ).toHaveAttribute("href", /\/candidate\/register$/)
+  ).toHaveAttribute("href", /\/candidate\/register\?lang=en$/)
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/)
 })
 

@@ -5,7 +5,7 @@ import { expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
 import { PAGES } from "./pages.ts"
 
-// docs/baseline/url-contract.md §3: the only dashboard paths marketing may link to
+// docs/baseline/url-contract.md §3: the only dashboard paths marketing may link to, each with ?lang
 const CONTRACT = [
   /^\/$/,
   /^\/get-started$/,
@@ -47,10 +47,16 @@ for (const { path } of PAGES.filter((p) => p.lang === "en")) {
           (url.origin === new URL(page.url()).origin &&
             APP_PATHS.test(url.pathname))
       )
-      .map((url) => ({ origin: url.origin, path: url.pathname + url.search }))
+      .map((url) => {
+        const lang = url.searchParams.get("lang")
+        url.searchParams.delete("lang")
+        return { origin: url.origin, path: url.pathname + url.search, lang }
+      })
       .filter(
-        ({ origin, path }) =>
-          origin !== APP_ORIGIN || !CONTRACT.some((re) => re.test(path))
+        ({ origin, path, lang }) =>
+          origin !== APP_ORIGIN ||
+          lang !== "en" ||
+          !CONTRACT.some((re) => re.test(path))
       )
     expect(offContract).toEqual([])
   })

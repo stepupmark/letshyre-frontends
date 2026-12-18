@@ -3,7 +3,7 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { useId } from "react"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 import { CtaLink, TextLink } from "@/components/cta-links"
 import { Container } from "@/components/section"
@@ -12,6 +12,7 @@ import { Photo } from "./photo"
 import { Magnetic } from "./pointer-effects"
 
 export function Pricing() {
+  const links = useAppLinks()
   const { t } = useTranslation("home")
   const lang = useLocale()
   const titleId = useId()
@@ -61,7 +62,7 @@ export function Pricing() {
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Magnetic>
-              <CtaLink href={APP_LINKS.employerRegister}>
+              <CtaLink href={links.employerRegister}>
                 {t("pricing.cta")}
                 <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
               </CtaLink>

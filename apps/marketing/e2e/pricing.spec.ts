@@ -28,16 +28,16 @@ test("shows live prices and hands off to the right place", async ({ page }) => {
   await expect(card(page, "Business")).toContainText("₹4,900")
   await expect(
     card(page, "Pro").getByRole("link", { name: "Buy Pro" })
-  ).toHaveAttribute("href", /\/employer\/billing\?checkout=pro$/)
+  ).toHaveAttribute("href", /\/employer\/billing\?checkout=pro&lang=en$/)
   await expect(
     card(page, "Free").getByRole("link", { name: "Start free" })
-  ).toHaveAttribute("href", /\/employer\/register$/)
+  ).toHaveAttribute("href", /\/employer\/register\?lang=en$/)
   await expect(
     card(page, "Custom").getByRole("link", { name: "Talk to sales" })
   ).toHaveAttribute("href", "/en/contact?topic=sales")
   await expect(
     page.getByRole("link", { name: "Buy 100 credits for ₹4,900" })
-  ).toHaveAttribute("href", /checkout=100-credits$/)
+  ).toHaveAttribute("href", /checkout=100-credits&lang=en$/)
 
   await axe(page)
 })

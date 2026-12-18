@@ -5,7 +5,7 @@ import { useId } from "react"
 import { Link } from "react-router"
 
 import { SectionHeader } from "@/components/section"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 import { useDownloadState } from "../hooks/use-download-state"
 import { StepArt, type StepId } from "./art/step-art"
@@ -13,6 +13,7 @@ import { StepArt, type StepId } from "./art/step-art"
 const STEPS = ["download", "install", "interview"] as const satisfies StepId[]
 
 export function InstallSteps() {
+  const links = useAppLinks()
   const { t } = useTranslation("download")
   const format = useFormat()
   const { started } = useDownloadState()
@@ -85,7 +86,7 @@ export function InstallSteps() {
                       components={{
                         signIn: (
                           <Link
-                            to={APP_LINKS.candidateSignIn}
+                            to={links.candidateSignIn}
                             reloadDocument
                             className="text-link"
                           />

@@ -1,4 +1,4 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
 import { CoinsIcon } from "lucide-react"
@@ -17,6 +17,7 @@ import { PriceNotice } from "./price-notice"
 const LARGEST = Math.max(...TOP_UPS)
 
 export function TopUpPacks() {
+  const lang = useLocale()
   const { t } = useTranslation("pricing")
   const titleId = useId()
   const money = useMoney()
@@ -72,7 +73,7 @@ export function TopUpPacks() {
                     />
                   </div>
                   <a
-                    href={topUpHref(credits)}
+                    href={topUpHref(credits, lang)}
                     aria-label={
                       amount === null
                         ? t("topUps.ctaLabelNoPrice", { count: credits })

@@ -3,13 +3,14 @@ import { buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { useEffect, useState } from "react"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 /**
  * Both sign-up paths pinned to the bottom of a phone screen, from when the hero scrolls
  * away until the closing call to action, which repeats them, comes into view.
  */
 export function StickyCtas() {
+  const links = useAppLinks()
   const { t } = useTranslation("home")
   const shown = useBetweenCtas()
 
@@ -23,7 +24,7 @@ export function StickyCtas() {
     >
       <div className="mx-auto flex max-w-md gap-2">
         <a
-          href={APP_LINKS.employerRegister}
+          href={links.employerRegister}
           className={cn(
             buttonVariants({ size: "lg" }),
             "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"
@@ -32,7 +33,7 @@ export function StickyCtas() {
           {t("hero.ctaHiring")}
         </a>
         <a
-          href={APP_LINKS.candidateRegister}
+          href={links.candidateRegister}
           className={cn(
             buttonVariants({ size: "lg", variant: "outline" }),
             "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"

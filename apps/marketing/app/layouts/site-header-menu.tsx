@@ -23,7 +23,7 @@ import { Link } from "react-router"
 import { MenuIcon, XIcon } from "lucide-react"
 
 import { env } from "@/lib/env"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 import { SITE } from "@/lib/seo/site"
 
 import { FOOTER_COLUMNS } from "./site-footer-links"
@@ -41,6 +41,7 @@ const CANDIDATE_LINKS = FOOTER_COLUMNS[1].links.filter(
 )
 
 export function SiteHeaderMenu({ className }: { className?: string }) {
+  const links = useAppLinks()
   const { t } = useTranslation("common")
   const lang = useLocale()
   const current = useCurrent()
@@ -121,7 +122,9 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
             {CANDIDATE_LINKS.map((link) => (
               <MenuLink
                 key={link.label}
-                to={"href" in link ? link.href : localePath(lang, link.path)}
+                to={
+                  "app" in link ? links[link.app] : localePath(lang, link.path)
+                }
                 onClick={close}
               >
                 {t(link.label)}
@@ -140,10 +143,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
         </div>
 
         <SheetFooter className="border-t">
-          <a
-            href={APP_LINKS.getStarted}
-            className={buttonVariants({ size: "lg" })}
-          >
+          <a href={links.getStarted} className={buttonVariants({ size: "lg" })}>
             {t("nav.getStarted")}
           </a>
         </SheetFooter>

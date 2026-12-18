@@ -3,7 +3,7 @@ import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { type ReactNode, useId } from "react"
 
 import { Section, SectionHeader } from "@/components/section"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 
 import { CandidateArt, EmployerArt } from "./art/audience-art"
 
@@ -58,6 +58,7 @@ function AudienceCard({
 }
 
 export function Audiences() {
+  const links = useAppLinks()
   const { t } = useTranslation("about")
   const titleId = useId()
 
@@ -69,14 +70,14 @@ export function Audiences() {
           art={<EmployerArt />}
           heading={t("whatWeDo.employersHeading")}
           points={t("whatWeDo.employerPoints", { returnObjects: true })}
-          href={APP_LINKS.employerRegister}
+          href={links.employerRegister}
           linkLabel={t("whatWeDo.employersLink")}
         />
         <AudienceCard
           art={<CandidateArt />}
           heading={t("whatWeDo.candidatesHeading")}
           points={t("whatWeDo.candidatePoints", { returnObjects: true })}
-          href={APP_LINKS.candidateRegister}
+          href={links.candidateRegister}
           linkLabel={t("whatWeDo.candidatesLink")}
         />
       </div>

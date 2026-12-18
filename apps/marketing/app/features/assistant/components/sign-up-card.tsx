@@ -2,16 +2,18 @@ import { useTranslation } from "@workspace/i18n/react"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { ArrowRight, BriefcaseBusiness, UserRound } from "lucide-react"
 
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
+import type { AppLink } from "@/lib/app-links"
 
 const AUDIENCES = {
-  employers: { href: APP_LINKS.employerRegister, Icon: BriefcaseBusiness },
-  seekers: { href: APP_LINKS.candidateRegister, Icon: UserRound },
-}
+  employers: { link: "employerRegister", Icon: BriefcaseBusiness },
+  seekers: { link: "candidateRegister", Icon: UserRound },
+} satisfies Record<string, { link: AppLink; Icon: typeof UserRound }>
 
 export function SignUpCard({ audience }: { audience: keyof typeof AUDIENCES }) {
   const { t } = useTranslation("assistant")
-  const { href, Icon } = AUDIENCES[audience]
+  const { link, Icon } = AUDIENCES[audience]
+  const href = useAppLinks()[link]
 
   return (
     <div className="flex items-start gap-3 rounded-xl border p-3">

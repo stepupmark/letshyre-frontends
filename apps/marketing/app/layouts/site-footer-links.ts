@@ -1,4 +1,3 @@
-import { APP_LINKS } from "@/lib/app-links"
 import { PAGES } from "@/lib/pages"
 
 export const FOOTER_COLUMNS = [
@@ -14,7 +13,7 @@ export const FOOTER_COLUMNS = [
       },
       {
         label: "footer.links.employerRegister",
-        href: APP_LINKS.employerRegister,
+        app: "employerRegister",
       },
     ],
   },
@@ -35,7 +34,7 @@ export const FOOTER_COLUMNS = [
       { label: "footer.links.downloadApp", path: "/download" },
       {
         label: "footer.links.candidateRegister",
-        href: APP_LINKS.candidateRegister,
+        app: "candidateRegister",
       },
     ],
   },

@@ -7,9 +7,9 @@ test("closing call to action hands employers and candidates to sign-up", async (
   const cta = page.getByRole("region", { name: "Ready to hire or get hired?" })
   await expect(cta.getByRole("link", { name: "Start hiring" })).toHaveAttribute(
     "href",
-    /\/employer\/register$/
+    /\/employer\/register\?lang=en$/
   )
   await expect(
     cta.getByRole("link", { name: "Create your profile" })
-  ).toHaveAttribute("href", /\/candidate\/register$/)
+  ).toHaveAttribute("href", /\/candidate\/register\?lang=en$/)
 })

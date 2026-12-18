@@ -10,7 +10,7 @@ import { GuideToc } from "@/components/guide/guide-toc"
 import { HIGHLIGHT } from "@/components/highlight"
 import { Container, PageHeader } from "@/components/section"
 import { useActiveSection } from "@/hooks/use-active-section"
-import { APP_LINKS } from "@/lib/app-links"
+import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 
 import { JourneyMap } from "./components/art/journey-map"
@@ -39,6 +39,7 @@ export function CandidateGuidePage({
 }: {
   reading: readonly Reading[]
 }) {
+  const links = useAppLinks()
   const { t } = useTranslation("candidateGuide")
   const lang = useLocale()
   const active = useActiveSection(ANCHORS)
@@ -66,7 +67,7 @@ export function CandidateGuidePage({
       >
         <div className="mt-2 flex flex-wrap gap-3">
           <a
-            href={APP_LINKS.candidateRegister}
+            href={links.candidateRegister}
             className={buttonVariants({ size: "lg", className: "h-10 px-4" })}
           >
             {t("register")}
@@ -104,7 +105,7 @@ export function CandidateGuidePage({
       <CtaBand
         title={t("cta.title")}
         description={t("cta.desc")}
-        primary={{ label: t("cta.button"), href: APP_LINKS.candidateRegister }}
+        primary={{ label: t("cta.button"), href: links.candidateRegister }}
         secondary={{ label: t("cta.secondary"), to: download }}
       />
     </>
