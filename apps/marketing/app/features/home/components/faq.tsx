@@ -18,7 +18,7 @@ export function Faq() {
       aria-labelledby={titleId}
       className="border-t py-12 sm:py-20 lg:py-24"
     >
-      <Container className="grid gap-10 lg:grid-cols-5 lg:gap-20">
+      <Container className="grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
           <h2
             id={titleId}

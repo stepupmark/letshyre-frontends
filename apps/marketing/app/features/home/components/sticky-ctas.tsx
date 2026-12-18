@@ -24,7 +24,10 @@ export function StickyCtas() {
       <div className="mx-auto flex max-w-md gap-2">
         <a
           href={APP_LINKS.employerRegister}
-          className={cn(buttonVariants({ size: "lg" }), "h-11 flex-1")}
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"
+          )}
         >
           {t("hero.ctaHiring")}
         </a>
@@ -32,7 +35,7 @@ export function StickyCtas() {
           href={APP_LINKS.candidateRegister}
           className={cn(
             buttonVariants({ size: "lg", variant: "outline" }),
-            "h-11 flex-1"
+            "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"
           )}
         >
           {t("hero.ctaCandidate")}

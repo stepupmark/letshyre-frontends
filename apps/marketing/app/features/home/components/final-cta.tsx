@@ -49,7 +49,7 @@ function Closing({
   const zoom = useTransform(progress, [0, 1], [1.12, 1])
 
   return (
-    <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div className="max-lg:text-center">
         <h2
           id={titleId}

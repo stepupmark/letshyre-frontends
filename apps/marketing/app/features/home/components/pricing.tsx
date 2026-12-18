@@ -23,7 +23,7 @@ export function Pricing() {
       aria-labelledby={titleId}
       className="scroll-mt-20 py-12 outline-none sm:py-20 lg:py-24"
     >
-      <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <Container className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <h2
             id={titleId}

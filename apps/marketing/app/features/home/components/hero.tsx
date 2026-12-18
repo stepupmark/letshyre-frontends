@@ -20,14 +20,14 @@ export function Hero() {
 
   return (
     <ScrollScene fit="content" aria-labelledby={titleId} data-watch="hero">
-      <div className="pin:pt-16 pin:pb-0 mx-auto grid max-w-6xl items-center gap-12 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-0 lg:pb-8">
+      <div className="pin:pt-16 pin:pb-0 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-0 lg:pb-8">
         <div className="max-lg:text-center">
           <p className="text-sm font-semibold text-brand-text">
             {t("hero.eyebrow")}
           </p>
           <h1
             id={titleId}
-            className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl xl:text-7xl"
+            className="mt-5 text-4xl font-semibold tracking-tight text-balance wrap-break-word sm:text-6xl xl:text-7xl"
           >
             {t("hero.title")}{" "}
             <span className="block text-brand-text">{t("hero.accent")}</span>

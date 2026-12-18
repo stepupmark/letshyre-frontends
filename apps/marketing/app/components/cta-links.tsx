@@ -11,7 +11,11 @@ export function CtaLink({
 }: ComponentProps<"a">) {
   return (
     <a
-      className={cn(buttonVariants({ size: "lg" }), "h-12 px-6", className)}
+      className={cn(
+        buttonVariants({ size: "lg" }),
+        "h-auto min-h-12 max-w-full px-6 py-2 text-center whitespace-normal",
+        className
+      )}
       {...props}
     >
       {children}

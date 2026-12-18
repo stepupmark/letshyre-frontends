@@ -59,7 +59,7 @@ function Split({
   const pool = useTransform(progress, [0.75, 1], [0, 1])
 
   return (
-    <Container className="grid items-center gap-12 md:grid-cols-2 lg:gap-16">
+    <Container className="grid grid-cols-1 items-center gap-12 md:grid-cols-2 lg:gap-16">
       <m.div style={{ x: photoX, opacity }}>
         <Photo
           name="home/her-desk"
@@ -71,7 +71,7 @@ function Split({
       <m.div style={{ x: copyX, opacity }}>
         <h2
           id={titleId}
-          className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          className="text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl"
         >
           <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
             {t("professionals.eyebrow")}
