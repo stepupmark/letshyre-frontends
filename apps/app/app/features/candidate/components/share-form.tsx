@@ -24,7 +24,7 @@ import { Controller, useForm, useWatch, type FieldPath } from "react-hook-form"
 
 import { errorToast } from "@/lib/error-toast"
 import { TextField } from "@/components/text-field"
-import { checkOnBlur } from "@/lib/forms"
+import { asciiDigits, checkOnBlur } from "@/lib/forms"
 import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { useCreateShareLink } from "../mutations/use-shared-links"
@@ -184,14 +184,14 @@ export function ShareForm({
             hint={t("share.daysHint", { max: MAX_SHARE_DAYS })}
             inputMode="numeric"
             error={errors.expires_in_days?.message}
-            {...checkOnBlur(form, "expires_in_days")}
+            {...checkOnBlur(form, "expires_in_days", { format: asciiDigits })}
           />
           <TextField
             label={t("share.views")}
             hint={t("share.viewsHint")}
             inputMode="numeric"
             error={errors.max_views?.message}
-            {...checkOnBlur(form, "max_views")}
+            {...checkOnBlur(form, "max_views", { format: asciiDigits })}
           />
         </div>
         {until && (

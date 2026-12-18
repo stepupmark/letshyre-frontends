@@ -20,6 +20,7 @@ import {
 } from "react"
 
 import { toIsoDate } from "@/lib/date"
+import { asciiDigits } from "@/lib/forms"
 
 import { DatePopover, type CalendarRange } from "./date-popover"
 
@@ -110,7 +111,7 @@ export function DateField({
   }
 
   const type = (part: Part, raw: string) => {
-    const digits = raw.replace(/\D/g, "").slice(0, SIZE[part])
+    const digits = asciiDigits(raw).replace(/\D/g, "").slice(0, SIZE[part])
     const done =
       digits.length === SIZE[part] ||
       (digits.length === 1 && Number(digits) > MAX_LEAD[part])
@@ -132,7 +133,9 @@ export function DateField({
   }
 
   const paste = (event: ClipboardEvent<HTMLInputElement>) => {
-    const numbers = event.clipboardData.getData("text").match(/\d+/g)
+    const numbers = asciiDigits(event.clipboardData.getData("text")).match(
+      /\d+/g
+    )
     if (numbers?.length !== 3) return
     event.preventDefault()
     const named: Parts =

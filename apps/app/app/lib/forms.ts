@@ -186,15 +186,21 @@ export function liveErrors<T extends FieldValues>(
 
 const DIGIT = /\p{Nd}/u
 
-/** "٨٫٥" or "8,5" → "8.5", whatever keyboard it was typed on. */
-export function asciiDecimal(text: string) {
-  return text
-    .replace(/\p{Nd}/gu, (digit) => {
-      const code = digit.codePointAt(0) ?? 0
-      // every script's digits run 0–9 in order, so the run's start is its zero
-      let zero = code
-      while (DIGIT.test(String.fromCodePoint(zero - 1))) zero--
-      return String((code - zero) % 10)
-    })
-    .replace(/[,٫]/g, ".")
+/** "٩٨٧٦٥" or "৯৮৭৬৫" → "98765", whatever keyboard it was typed on. */
+export function asciiDigits(text: string) {
+  return text.replace(/\p{Nd}/gu, (digit) => {
+    const code = digit.codePointAt(0) ?? 0
+    // every script's digits run 0–9 in order, so the run's start is its zero
+    let zero = code
+    while (DIGIT.test(String.fromCodePoint(zero - 1))) zero--
+    return String((code - zero) % 10)
+  })
 }
+
+/** "٨٫٥" or "8,5" → "8.5". */
+export const asciiDecimal = (text: string) =>
+  asciiDigits(text).replace(/[,٫]/g, ".")
+
+// for patterns that can't use \p{Nd}: ASCII, Arabic, Persian and the Indic scripts the app speaks
+export const ANY_DIGIT =
+  "[0-9\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F]"

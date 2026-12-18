@@ -4,7 +4,14 @@ import { createFormControl, type UseFormReturn } from "react-hook-form"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 
-import { afterPress, asciiDecimal, checkOnBlur, liveErrors } from "./forms"
+import {
+  afterPress,
+  ANY_DIGIT,
+  asciiDecimal,
+  asciiDigits,
+  checkOnBlur,
+  liveErrors,
+} from "./forms"
 
 const press = (type: "pointerdown" | "pointerup") => {
   document.dispatchEvent(new Event(type))
@@ -35,6 +42,15 @@ describe("afterPress", () => {
 
     afterPress(check)
     expect(check).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe("asciiDigits", () => {
+  it("reads every script the app speaks as 0-9, and the code pattern accepts them", () => {
+    const typed = ["٧", "۷", "७", "৭", "௭", "౭", "೭", "൭", "7"]
+    expect(typed.map(asciiDigits)).toEqual(Array(typed.length).fill("7"))
+    expect(typed.every((d) => new RegExp(`^${ANY_DIGIT}$`).test(d))).toBe(true)
+    expect(asciiDigits("PIN ५६००३४")).toBe("PIN 560034")
   })
 })
 

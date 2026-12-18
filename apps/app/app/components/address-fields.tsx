@@ -4,7 +4,7 @@ import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
 import { TextField } from "@/components/text-field"
 import { useFieldValid } from "@/hooks/use-field-valid"
 import type { AddressValues } from "@/lib/address"
-import { checkOnBlur } from "@/lib/forms"
+import { asciiDigits, checkOnBlur } from "@/lib/forms"
 
 export function AddressFields<T extends AddressValues & FieldValues>({
   form,
@@ -14,12 +14,15 @@ export function AddressFields<T extends AddressValues & FieldValues>({
   labels: Record<"line" | "city" | "state" | "pin", string>
 }) {
   const isValid = useFieldValid(form)
-  const field = (name: keyof AddressValues) => {
+  const field = (
+    name: keyof AddressValues,
+    format?: (value: string) => string
+  ) => {
     const path = name as Path<T>
     return {
       valid: isValid(path),
       error: form.formState.errors[name]?.message as string | undefined,
-      ...checkOnBlur(form, path),
+      ...checkOnBlur(form, path, { format }),
     }
   }
 
@@ -47,7 +50,7 @@ export function AddressFields<T extends AddressValues & FieldValues>({
           inputMode="numeric"
           maxLength={6}
           className="tabular-nums"
-          {...field("address_pin")}
+          {...field("address_pin", asciiDigits)}
         />
       </div>
     </FieldGroup>

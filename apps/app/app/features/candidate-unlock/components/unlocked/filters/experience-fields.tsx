@@ -5,6 +5,7 @@ import { Label } from "@workspace/ui/components/label"
 import * as m from "motion/react-m"
 import { useId, useState } from "react"
 
+import { asciiDigits } from "@/lib/forms"
 import { spring } from "@/lib/motion"
 
 import { useFilterLabels } from "../../../hooks/use-filter-labels"
@@ -111,17 +112,13 @@ function CustomRange({
           </Label>
           <Input
             id={`${id}-min`}
-            type="number"
             inputMode="numeric"
-            min={0}
-            max={MAX_YEARS}
-            step={1}
             value={min}
             aria-invalid={invalid}
             aria-describedby={invalid ? `${id}-error` : undefined}
             className="tabular-nums max-md:h-11"
             onChange={(event) => {
-              setMin(event.target.value)
+              setMin(asciiDigits(event.target.value).replace(/\D/g, ""))
             }}
           />
         </div>
@@ -134,17 +131,13 @@ function CustomRange({
           </Label>
           <Input
             id={`${id}-max`}
-            type="number"
             inputMode="numeric"
-            min={0}
-            max={MAX_YEARS}
-            step={1}
             value={max}
             aria-invalid={invalid}
             aria-describedby={invalid ? `${id}-error` : undefined}
             className="tabular-nums max-md:h-11"
             onChange={(event) => {
-              setMax(event.target.value)
+              setMax(asciiDigits(event.target.value).replace(/\D/g, ""))
             }}
           />
         </div>

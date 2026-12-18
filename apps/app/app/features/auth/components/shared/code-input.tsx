@@ -1,6 +1,8 @@
 import { cn } from "@workspace/ui/lib/utils"
-import { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from "input-otp"
+import { OTPInput, OTPInputContext } from "input-otp"
 import { useContext } from "react"
+
+import { ANY_DIGIT, asciiDigits } from "@/lib/forms"
 
 type State = "idle" | "invalid" | "verified"
 
@@ -28,7 +30,7 @@ export function CodeInput({
     <OTPInput
       id={id}
       maxLength={length}
-      pattern={REGEXP_ONLY_DIGITS}
+      pattern={`^${ANY_DIGIT}+$`}
       inputMode="numeric"
       autoComplete="one-time-code"
       autoFocus
@@ -36,8 +38,12 @@ export function CodeInput({
       disabled={disabled}
       aria-invalid={state === "invalid"}
       aria-describedby={describedBy}
-      onChange={onChange}
-      onComplete={onComplete}
+      onChange={(next) => {
+        onChange(asciiDigits(next))
+      }}
+      onComplete={(code: string) => {
+        onComplete(asciiDigits(code))
+      }}
       className="disabled:cursor-not-allowed"
     >
       <div className="flex items-center gap-2 sm:gap-2.5">

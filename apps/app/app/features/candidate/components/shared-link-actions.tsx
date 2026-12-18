@@ -27,6 +27,7 @@ import { useState } from "react"
 import { toast } from "sonner"
 
 import { errorToast } from "@/lib/error-toast"
+import { asciiDigits } from "@/lib/forms"
 import { CopyButton } from "@/components/copy-button"
 import { TextField } from "@/components/text-field"
 
@@ -176,7 +177,7 @@ export function EditLink({
               value={days}
               error={errors.days}
               onChange={(event) => {
-                setDays(event.target.value)
+                setDays(asciiDigits(event.target.value))
               }}
             />
             <TextField
@@ -186,7 +187,7 @@ export function EditLink({
               value={views}
               error={errors.views}
               onChange={(event) => {
-                setViews(event.target.value)
+                setViews(asciiDigits(event.target.value))
               }}
             />
           </div>
