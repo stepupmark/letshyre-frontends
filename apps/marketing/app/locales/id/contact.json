@@ -9,7 +9,7 @@
       "name": "Nama Lengkap",
       "email": "Alamat Email",
       "subject": "Subjek",
-      "message": "Detail Pesan"
+      "message": "Pesan"
     },
     "privacy": "Kami menghargai privasi Anda. Dengan mengirimkan informasi Anda, Anda menyetujui <pp>Kebijakan Privasi</pp> LetsHyre.",
     "submit": "Kirim Pesan",
@@ -74,7 +74,7 @@
     "replyTime": "Tim kami biasanya merespons dalam waktu 2–4 jam."
   },
   "meta": {
-    "title": "Hubungi Kami | letshyre.ai",
+    "title": "Hubungi tim penjualan dan dukungan LetsHyre | letshyre.ai",
     "description": "Ada pertanyaan tentang wawancara AI, Scorecard, paket, atau kredit? Hubungi tim LetsHyre dan kami akan membalas.",
     "name": "Hubungi LetsHyre",
     "schemaDescription": "Hubungi tim dukungan dan penjualan LetsHyre.",

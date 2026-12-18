@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "Duur profielactiviteit",
+    "title": "Hoe lang een profiel actief blijft",
     "stages": {
       "live": {
         "when": "Dag 1",
@@ -102,7 +102,7 @@
     "startHiring": "Begin met aanwerven"
   },
   "meta": {
-    "title": "Over ons | letshyre.ai",
+    "title": "Over LetsHyre: AI-interviews voor werving | letshyre.ai",
     "description": "De aanpak van LetsHyre voor AI-interviews: geautomatiseerde selectie, functiegerichte vragen en geverifieerde scorecards.",
     "name": "Over LetsHyre",
     "schemaDescription": "Hoe LetsHyre AI gebruikt om screening, interviews en kandidaatsverificatie te automatiseren.",

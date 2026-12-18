@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "プロフィールの有効期間",
+    "title": "プロフィールが有効な期間",
     "stages": {
       "live": {
         "when": "1日目",
@@ -102,7 +102,7 @@
     "startHiring": "採用を始める"
   },
   "meta": {
-    "title": "会社概要 | letshyre.ai",
+    "title": "LetsHyreについて：採用のためのAI面接 | letshyre.ai",
     "description": "AI面接に対するLetsHyreの考え方。自動選考、職種別の質問、採用チームのための認証済みスコアカード。",
     "name": "LetsHyreについて",
     "schemaDescription": "LetsHyreがAIを活用してスクリーニング、面接、候補者検証を自動化する方法。",

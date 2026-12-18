@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "Dauer der Profilaktivität",
+    "title": "Wie lange ein Profil aktiv bleibt",
     "stages": {
       "live": {
         "when": "Tag 1",
@@ -102,7 +102,7 @@
     "startHiring": "Jetzt einstellen"
   },
   "meta": {
-    "title": "Über uns | letshyre.ai",
+    "title": "LetsHyre: KI-Interviews für die Personalsuche | letshyre.ai",
     "description": "Der Ansatz von LetsHyre für KI-Interviews: automatisches Screening, rollenbezogene Fragen und geprüfte Scorecards.",
     "name": "Über LetsHyre",
     "schemaDescription": "Wie LetsHyre KI einsetzt, um Screening, Interviews und Kandidatenverifizierung zu automatisieren.",

@@ -9,7 +9,7 @@
       "name": "Vollständiger Name",
       "email": "E-Mail-Adresse",
       "subject": "Betreff",
-      "message": "Nachrichtendetails"
+      "message": "Nachricht"
     },
     "privacy": "Wir legen großen Wert auf Ihre Privatsphäre. Mit dem Absenden Ihrer Angaben stimmen Sie den <pp>Datenschutzbestimmungen</pp> von LetsHyre zu.",
     "submit": "Nachricht senden",
@@ -74,7 +74,7 @@
     "replyTime": "Unser Team antwortet in der Regel innerhalb von 2–4 Stunden."
   },
   "meta": {
-    "title": "Kontakt | letshyre.ai",
+    "title": "Vertrieb und Support von LetsHyre kontaktieren | letshyre.ai",
     "description": "Fragen zu KI-Interviews, Scorecards, Tarifen oder Credits? Schreiben Sie dem LetsHyre-Team, wir melden uns.",
     "name": "LetsHyre kontaktieren",
     "schemaDescription": "Erreichen Sie den Support und Vertrieb von LetsHyre.",

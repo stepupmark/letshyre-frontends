@@ -9,7 +9,7 @@
       "name": "Nombre completo",
       "email": "Dirección de correo",
       "subject": "Asunto",
-      "message": "Detalles del mensaje"
+      "message": "Mensaje"
     },
     "privacy": "Valoramos tu privacidad. Al enviar tu información, aceptas la <pp>Política de Privacidad</pp> de LetsHyre.",
     "submit": "Enviar mensaje",
@@ -74,7 +74,7 @@
     "replyTime": "Nuestro equipo generalmente responde en 2–4 horas."
   },
   "meta": {
-    "title": "Contacto | letshyre.ai",
+    "title": "Contacta con ventas y soporte de LetsHyre | letshyre.ai",
     "description": "¿Dudas sobre entrevistas con IA, informes, planes o créditos? Escribe al equipo de LetsHyre y te responderemos.",
     "name": "Contactar LetsHyre",
     "schemaDescription": "Contacta al soporte y ventas de LetsHyre.",

@@ -9,7 +9,7 @@
       "name": "성명",
       "email": "이메일 주소",
       "subject": "제목",
-      "message": "상세 내용"
+      "message": "메시지"
     },
     "privacy": "저희는 고객님의 개인정보를 소중히 다룹니다. 정보를 제출하시면 LetsHyre의 <pp>개인정보 처리방침</pp>에 동의하는 것으로 간주됩니다.",
     "submit": "메시지 보내기",
@@ -74,7 +74,7 @@
     "replyTime": "저희 팀은 통상 2~4시간 이내에 답변드립니다."
   },
   "meta": {
-    "title": "문의하기 | letshyre.ai",
+    "title": "LetsHyre 영업 및 지원팀에 문의하기 | letshyre.ai",
     "description": "AI 면접, 스코어카드, 요금제, 크레딧에 대해 궁금한 점이 있으신가요? LetsHyre 팀에 문의해 주세요.",
     "name": "LetsHyre 문의",
     "schemaDescription": "LetsHyre 고객 지원 및 영업팀에 문의하세요.",

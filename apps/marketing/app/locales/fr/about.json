@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "Durée d'activité du profil",
+    "title": "Durée pendant laquelle un profil reste actif",
     "stages": {
       "live": {
         "when": "Jour 1",
@@ -102,7 +102,7 @@
     "startHiring": "Commencer à recruter"
   },
   "meta": {
-    "title": "À propos | letshyre.ai",
+    "title": "LetsHyre : entretiens IA pour recruter | letshyre.ai",
     "description": "L'approche de LetsHyre en matière d'entretiens IA : présélection automatisée, questions par poste et bilans vérifiés pour les recruteurs.",
     "name": "À propos de LetsHyre",
     "schemaDescription": "Comment LetsHyre utilise l'IA pour automatiser le tri, les entretiens et la vérification des candidats.",

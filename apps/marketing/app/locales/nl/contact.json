@@ -9,7 +9,7 @@
       "name": "Volledige naam",
       "email": "E-mailadres",
       "subject": "Onderwerp",
-      "message": "Berichtdetails"
+      "message": "Bericht"
     },
     "privacy": "Wij waarderen uw privacy. Door uw informatie in te dienen, gaat u akkoord met LetsHyre's <pp>Privacybeleid</pp>.",
     "submit": "Bericht versturen",
@@ -74,7 +74,7 @@
     "replyTime": "Ons team reageert doorgaans binnen 2–4 uur."
   },
   "meta": {
-    "title": "Contact | letshyre.ai",
+    "title": "Contact met sales en support van LetsHyre | letshyre.ai",
     "description": "Vragen over AI-interviews, scorecards, abonnementen of credits? Neem contact op met het team van LetsHyre.",
     "name": "Contact LetsHyre",
     "schemaDescription": "Bereik LetsHyre ondersteuning en verkoop.",

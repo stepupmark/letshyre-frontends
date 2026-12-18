@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "Durata di Attività del Profilo",
+    "title": "Per quanto tempo un profilo resta attivo",
     "stages": {
       "live": {
         "when": "Giorno 1",
@@ -102,7 +102,7 @@
     "startHiring": "Inizia ad Assumere"
   },
   "meta": {
-    "title": "Chi siamo | letshyre.ai",
+    "title": "Chi è LetsHyre: colloqui con IA per assumere | letshyre.ai",
     "description": "L'approccio di LetsHyre ai colloqui con IA: screening automatico, domande per ruolo e Scorecard verificate.",
     "name": "Chi è LetsHyre",
     "schemaDescription": "Come LetsHyre utilizza l'IA per automatizzare selezione, colloqui e verifica dei candidati.",

@@ -65,7 +65,7 @@
     }
   },
   "profileDuration": {
-    "title": "Durasi Aktivitas Profil",
+    "title": "Berapa lama profil tetap aktif",
     "stages": {
       "live": {
         "when": "Hari 1",
@@ -102,7 +102,7 @@
     "startHiring": "Mulai Merekrut"
   },
   "meta": {
-    "title": "Tentang Kami | letshyre.ai",
+    "title": "Tentang LetsHyre: wawancara AI untuk rekrutmen | letshyre.ai",
     "description": "Pendekatan LetsHyre terhadap wawancara AI: penyaringan otomatis, pertanyaan sesuai peran, dan Scorecard terverifikasi.",
     "name": "Tentang LetsHyre",
     "schemaDescription": "Bagaimana LetsHyre menggunakan AI untuk mengotomatisasi penyaringan, wawancara, dan verifikasi kandidat.",
