@@ -1,6 +1,6 @@
 # Multilingual: fixes and improvements for marketing and the app
 
-Status: phases 0 to 3 done on 18 Dec 2026; phases 4 to 6 not started. Reviewed 14 Dec 2026 at
+Status: phases 0 to 3 and 6 done on 18 Dec 2026; phase 4 postponed, phase 5 waits on reviewers. Reviewed 14 Dec 2026 at
 `2b2e59c4`.
 
 Covers the 19 locales in `apps/marketing` and `apps/app`, plus the shared code they use in
@@ -275,6 +275,8 @@ Readers see the benefit once the first locale passes review.
 
 ## Phase 4: errors and server text
 
+Postponed on 18 Dec 2026: server messages stay in English until the backend has error codes.
+
 ### 4.1 English messages from the server
 
 - **Problem:** raw server messages appear in every language in:
@@ -337,6 +339,14 @@ The app has no browser test in any language but English. Keep new ones small:
 - **Marketing:** add the same width check for `/ml` and `/ta` home and pricing to `i18n.spec.ts`.
 - **Pseudo-locale:** `configureI18n({ pseudo })` exists but nothing turns it on. Connect it to a
   development-only variable so long text shows up before translation.
+
+### What shipped
+
+- `apps/app/e2e/locales.spec.ts` checks hi, ml and ar on four pages at 360 px. An English-only build
+  skips it, so CI runs it after the app's specs on a build made with `I18N_PREVIEW=1`.
+- `i18n.spec.ts` checks `/ml`, `/ta` and their pricing pages at 360 px. It found the pricing table
+  scrolling sideways in Tamil: plan cells didn't wrap, and now do.
+- `VITE_PSEUDO_LOCALE=true` turns on the pseudo-locale in the app's dev server only.
 
 ## Later
 
