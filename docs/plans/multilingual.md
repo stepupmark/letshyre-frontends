@@ -1,6 +1,6 @@
 # Multilingual: fixes and improvements for marketing and the app
 
-Status: phases 0 and 1 done on 18 Dec 2026; phases 2 to 6 not started. Reviewed 14 Dec 2026 at
+Status: phases 0 to 2 done on 18 Dec 2026; phases 3 to 6 not started. Reviewed 14 Dec 2026 at
 `2b2e59c4`.
 
 Covers the 19 locales in `apps/marketing` and `apps/app`, plus the shared code they use in
@@ -36,7 +36,7 @@ Sizes are rough estimates for one developer and leave out review by native speak
 ## Decisions needed
 
 Settled: the app's translations are unreviewed, so `reviewed.json` goes back to `["en"]` (0.1) and each
-language returns after its review (5.3).
+language returns after its review (5.3). Decision 1 went with the recommendation: 0–9 everywhere.
 
 | #   | Question                                                   | Recommendation                                                                                                                                    |
 | --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -217,6 +217,14 @@ candidates"). Let them wrap to two lines or use shorter translations.
 - **Problem:** `features/legal/components/legal-header.tsx` formats a date with no time in the reader's
   own time zone. West of UTC it can show the day before, and differ from the prerendered page.
 - **Do:** pass `timeZone: "UTC"`.
+
+### What shipped, and what didn't
+
+- English dates now read day first everywhere ("4 Dec 2026"), as they do in India.
+- Kannada and Urdu keep Western grouping (1,234,567): that is what CLDR gives `kn-IN` and `ur-IN`.
+- Spanish groups four-digit prices without a separator (2450 ₹), per CLDR.
+- In Arabic and Urdu every string placed into a sentence is isolated, not only names and emails.
+- 2.3 still needs a reader of Arabic or Urdu to confirm the screens.
 
 ## Phase 3: keep the language
 
