@@ -1,6 +1,7 @@
 import {
   addMessages,
   createCatalogLoader,
+  isLocale,
   readLocaleCookie,
   writeLocaleCookie,
   type Locale,
@@ -16,10 +17,22 @@ declare const __APP_LOCALES__: Locale[]
 /** Locales whose every app namespace is translated; set at build time. */
 export const APP_LOCALES = __APP_LOCALES__
 
+// the marketing site's links carry ?lang; keep it as the choice and tidy the address
+function takeLinkedLocale(): string | null {
+  const url = new URL(window.location.href)
+  const linked = url.searchParams.get("lang")
+  if (linked === null) return null
+  url.searchParams.delete("lang")
+  window.history.replaceState(window.history.state, "", url)
+  if (isLocale(linked)) rememberLocale(linked)
+  return linked
+}
+
 export const locale: Locale =
   typeof document === "undefined"
     ? "en"
     : resolveLocale({
+        linked: takeLinkedLocale(),
         saved: readLocaleCookie(document.cookie),
         languages: navigator.languages,
         ready: APP_LOCALES,
