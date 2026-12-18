@@ -1,6 +1,6 @@
 # Multilingual: fixes and improvements for marketing and the app
 
-Status: phases 0 to 2 done on 18 Dec 2026; phases 3 to 6 not started. Reviewed 14 Dec 2026 at
+Status: phases 0 to 3 done on 18 Dec 2026; phases 4 to 6 not started. Reviewed 14 Dec 2026 at
 `2b2e59c4`.
 
 Covers the 19 locales in `apps/marketing` and `apps/app`, plus the shared code they use in
@@ -259,6 +259,19 @@ Readers see the benefit once the first locale passes review.
 
 - **Check:** `VITE_LANGUAGE_SWITCHER` must be `true` in production. The app picks a language from the
   browser even when the menu is hidden, so otherwise people can't change it back.
+
+### What shipped, and what didn't
+
+- Switching language reloads the page and keeps registration answers; the about step now also keeps a
+  typed email that no code was sent to yet.
+- The user menu opens a searchable list in a dialog. `lang` and `dir` are set when `lib/i18n` loads,
+  before React renders.
+- The 404 file is hydrated as `/404` and the address restored, so a missing guide renders one page
+  with a link to the English one, and `/en/interview-guide` links to the candidate guide.
+- 3.4 is unconfirmed: the live site shows no language menu, so the repository variable
+  `VITE_LANGUAGE_SWITCHER` is probably unset. Someone with access has to set it to `true`.
+- A local `apps/app/.env` with `VITE_COOKIE_DOMAIN=.letshyre.ai` makes localhost drop the language
+  cookie, so a switch doesn't stick there. Leave it empty for local work.
 
 ## Phase 4: errors and server text
 
