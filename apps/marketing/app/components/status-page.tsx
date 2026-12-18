@@ -35,7 +35,7 @@ export function StatusPage({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-4xl/[1.1] font-semibold tracking-tight text-balance outline-none sm:text-5xl/[1.05]"
+          className="text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance wrap-break-word outline-none"
         >
           {title}
         </h1>

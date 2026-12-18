@@ -1,6 +1,7 @@
 @import "@workspace/ui/globals.css";
 @import "@fontsource-variable/schibsted-grotesk/wght.css";
 @import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
+@import "../../../../packages/blocks/src/writing-systems.css";
 @source "../../../../packages/blocks/src";
 
 /* replaces the shared Outfit, which has no italic; the blog sets mentioned words in italics */

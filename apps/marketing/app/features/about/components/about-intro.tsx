@@ -20,7 +20,7 @@ export function AboutIntro() {
         <div className="flex flex-col gap-4">
           <h2
             id={headingId}
-            className="text-3xl/[1.15] font-semibold tracking-tight text-balance sm:text-4xl/[1.1]"
+            className="text-3xl/display sm:text-4xl/display font-semibold tracking-tight text-balance"
           >
             <Trans t={t} i18nKey="intro.title" components={HIGHLIGHT} />
           </h2>

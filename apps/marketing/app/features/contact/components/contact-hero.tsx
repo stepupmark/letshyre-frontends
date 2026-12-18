@@ -25,7 +25,7 @@ export function ContactHero() {
           </p>
           <h1
             id={titleId}
-            className="max-w-lg text-4xl/[1.1] font-semibold tracking-tight text-balance sm:text-5xl/[1.05]"
+            className="text-4xl/display sm:text-5xl/display max-w-lg font-semibold tracking-tight text-balance"
           >
             <Trans t={t} i18nKey="info.title" components={HIGHLIGHT} />
           </h1>

@@ -1,0 +1,38 @@
+/* Indic and Arabic scripts carry marks above and below the line, so Latin-tight line heights make
+   lines touch, and letter spacing pulls joined letters apart */
+@theme {
+  --leading-display: 1.1;
+}
+
+:root:is(
+  :lang(hi),
+  :lang(bn),
+  :lang(te),
+  :lang(ta),
+  :lang(kn),
+  :lang(ml),
+  :lang(ar),
+  :lang(ur)
+) {
+  --tracking-tighter: 0em;
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+  --tracking-widest: 0em;
+  --leading-tight: 1.45;
+  --leading-display: 1.35;
+  --text-3xl--line-height: 1.4;
+  --text-4xl--line-height: 1.35;
+  --text-5xl--line-height: 1.3;
+  --text-6xl--line-height: 1.25;
+  --text-7xl--line-height: 1.25;
+}
+
+/* Tamil and Malayalam words run long enough to overflow a phone at display sizes */
+@media (width < 40rem) {
+  :root:is(:lang(ta), :lang(ml)) {
+    --text-3xl: 1.625rem;
+    --text-4xl: 1.875rem;
+    --text-5xl: 2.25rem;
+  }
+}

@@ -90,7 +90,7 @@ export function PostHeader({
               ]}
             />
           </p>
-          <h1 className="text-4xl/[1.1] font-semibold tracking-tight text-balance sm:text-5xl/[1.05]">
+          <h1 className="text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance">
             {post.title}
           </h1>
           <p className="text-lg/7 text-pretty text-muted-foreground sm:text-xl/8">

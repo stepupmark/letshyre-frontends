@@ -15,7 +15,7 @@ export function PricingHero() {
         </p>
         <h1
           tabIndex={-1}
-          className="max-w-3xl text-4xl/[1.1] font-semibold tracking-tight text-balance outline-none sm:text-5xl/[1.05]"
+          className="text-4xl/display sm:text-5xl/display max-w-3xl font-semibold tracking-tight text-balance outline-none"
         >
           <Trans
             t={t}
