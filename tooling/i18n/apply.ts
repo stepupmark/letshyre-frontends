@@ -1,8 +1,8 @@
 // Writes a translation batch into the marketing catalogs, or the app's with --app.
 // A batch is one JSON file per locale, named <locale>.json: { "<ns>": { "<dotted.key>": "text" } }.
-// Plural keys use the locale's own categories ("plans.credits_few"). Existing translations win,
-// and every catalog is rewritten in English key order.
-// usage: node tooling/i18n/apply.ts <batch-dir> [--app] [--dry-run]
+// Plural keys use the locale's own categories ("plans.credits_few"). Existing translations win
+// unless --replace is given, and every catalog is rewritten in English key order.
+// usage: node tooling/i18n/apply.ts <batch-dir> [--app] [--replace] [--dry-run]
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, join, resolve } from "node:path"
@@ -28,9 +28,10 @@ const PLURAL = /_(zero|one|two|few|many|other)$/
 
 const [batchDir] = process.argv.slice(2).filter((a) => !a.startsWith("--"))
 const dryRun = process.argv.includes("--dry-run")
+const replace = process.argv.includes("--replace")
 if (!batchDir) {
   console.error(
-    "usage: node tooling/i18n/apply.ts <batch-dir> [--app] [--dry-run]"
+    "usage: node tooling/i18n/apply.ts <batch-dir> [--app] [--replace] [--dry-run]"
   )
   process.exit(1)
 }
@@ -45,7 +46,12 @@ const lookup = (node: Node | undefined, path: string[]): Node | undefined =>
     node
   )
 
-/** Rebuilds `english`'s shape with values from `current`, then `batch`. Gaps stay gaps. */
+function pick(existing: Node | undefined, incoming: string | undefined) {
+  const kept = typeof existing === "string" ? existing : undefined
+  return replace ? (incoming ?? kept) : (kept ?? incoming)
+}
+
+/** Rebuilds `english`'s shape from `current` and `batch`, in the order `replace` sets. Gaps stay gaps. */
 function merge(
   english: Node,
   current: Node | undefined,
@@ -54,8 +60,7 @@ function merge(
   path: string[] = []
 ): Node | undefined {
   if (typeof english === "string") {
-    const existing = lookup(current, path)
-    return typeof existing === "string" ? existing : batch[path.join(".")]
+    return pick(lookup(current, path), batch[path.join(".")])
   }
   // numbers and flags in the English shape aren't copy; every locale keeps them as they are
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- the JSON holds them, the type doesn't
@@ -82,11 +87,10 @@ function merge(
     done.add(base)
     for (const category of pluralCategories(locale)) {
       const form = `${base}_${category}`
-      const existing = lookup(current, [...path, form])
-      const value =
-        typeof existing === "string"
-          ? existing
-          : batch[[...path, form].join(".")]
+      const value = pick(
+        lookup(current, [...path, form]),
+        batch[[...path, form].join(".")]
+      )
       if (value !== undefined) out[form] = value
     }
   }
