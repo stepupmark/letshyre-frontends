@@ -32,9 +32,9 @@ describe("salaryOf", () => {
 describe("shortDate", () => {
   const now = new Date("2026-10-22T00:00:00Z")
   it("drops the year when it is this year", () => {
-    expect(shortDate("2026-09-20T09:30:00Z", "en-US", now)).toBe("Sep 20")
-    expect(shortDate("2025-01-02T09:30:00Z", "en-US", now)).toBe("Jan 2, 2025")
-    expect(shortDate("soon", "en-US", now)).toBeNull()
+    expect(shortDate("2026-09-20T09:30:00Z", "en", now)).toBe("20 Sept")
+    expect(shortDate("2025-01-02T09:30:00Z", "en", now)).toBe("2 Jan 2025")
+    expect(shortDate("soon", "en", now)).toBeNull()
   })
 })
 
