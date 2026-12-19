@@ -28,7 +28,7 @@ export const websiteSchema = (): JsonLd => ({
   "@type": "WebSite",
   "@id": `${SITE.url}/#website`,
   name: SITE.name,
-  alternateName: SITE.domain,
+  alternateName: [SITE.domain, "Lets Hyre"],
   url: `${SITE.url}/`,
   // only the locales search can index (ADR 0007)
   inLanguage: LOCALES.filter(isReviewed),

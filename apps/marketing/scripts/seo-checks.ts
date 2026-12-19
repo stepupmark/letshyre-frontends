@@ -87,7 +87,17 @@ export function checkPage(
   const self = site + localePath(lang, path)
 
   const title = titleOf(html)
-  fail(title.endsWith(TITLE_SUFFIX), `title should end with "${TITLE_SUFFIX}"`)
+  // the home title leads with the brand instead
+  if (path === "")
+    fail(
+      title.startsWith("LetsHyre: "),
+      `home title should start with "LetsHyre: "`
+    )
+  else
+    fail(
+      title.endsWith(TITLE_SUFFIX),
+      `title should end with "${TITLE_SUFFIX}"`
+    )
   fail(width(title) <= TITLE_MAX, `title wider than ${TITLE_MAX}: "${title}"`)
 
   const description = metaOf(html, "description")
