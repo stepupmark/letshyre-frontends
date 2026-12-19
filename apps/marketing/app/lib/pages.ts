@@ -12,7 +12,7 @@ export const PAGES = {
   interview: {
     path: "/interview-guide",
     namespaces: ["interview"],
-    og: "interview-guide",
+    og: "download",
   },
   employerGuide: {
     path: "/employer-guide",
