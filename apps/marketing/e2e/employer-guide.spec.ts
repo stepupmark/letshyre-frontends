@@ -36,7 +36,5 @@ test("footer links the guide only where it is published", async ({ page }) => {
     footer.getByRole("link", { name: "Employer guide" })
   ).toBeVisible()
   await page.goto("/hi/about")
-  await expect(
-    footer.getByRole("link", { name: "एम्प्लॉयर गाइड" })
-  ).toHaveCount(0)
+  await expect(footer.locator('a[href$="/employer-guide"]')).toHaveCount(0)
 })
