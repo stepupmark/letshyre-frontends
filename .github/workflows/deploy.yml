@@ -100,6 +100,12 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      - name: Verify translation reviews
+        if: matrix.app == 'app' || matrix.app == 'marketing'
+        env:
+          PROJECT: ${{ matrix.app }}
+        run: node tooling/i18n/quality.ts "$PROJECT" --verify
+
       # one at a time: parallel prerenders hit React Router's fixed 10 s timeout
       - run: pnpm turbo run build --filter=${{ matrix.app }} --concurrency=1
 

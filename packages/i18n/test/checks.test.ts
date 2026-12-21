@@ -38,16 +38,14 @@ describe("checkCatalog", () => {
     expect(kinds({})).toEqual(["missing:title", "missing:n"])
   })
 
-  it("flags placeholders that don't match", () => {
-    expect(
-      kinds({
-        title: "Привет",
-        n_one: "один",
-        n_few: "{{count}}",
-        n_many: "{{count}}",
-        n_other: "{{count}}",
-      })
-    ).toEqual(["placeholders:title"])
+  it("preserves repeated variables and balanced numeric and named tags", () => {
+    const source = { link: "<0><b>{{name}}</b></0> {{name}}" }
+    const check = (link: string) =>
+      checkCatalog("de", "x", source, { link }).map((i) => i.kind)
+    expect(check("{{name}} <0><b>{{name}}</b></0>")).toEqual([])
+    expect(check("<0><b>{{name}}</b></0>")).toEqual(["placeholders"])
+    expect(check("<0><b>{{name}}</0></b> {{name}}")).toEqual(["markup"])
+    expect(check("<0><b>{{name}}</b> {{name}}")).toEqual(["markup"])
   })
 
   it("flags plurals without every form the locale needs", () => {
@@ -69,10 +67,20 @@ describe("checkCatalog", () => {
     ).toEqual(["placeholders:n", "extra:gone"])
   })
 
-  it("treats a missing file as fully missing", () => {
-    expect(checkCatalog("de", "x", { a: "A" })).toEqual([
-      { locale: "de", ns: "x", key: "a", kind: "missing" },
-    ])
+  it("blocks blank text and invalid values inside lists and plurals", () => {
+    const issues = checkCatalog(
+      "de",
+      "x",
+      { steps: ["First", "Next"], n_one: "One", n_other: "Several" },
+      { steps: ["  ", null], n_one: "Eine", n_other: " " } as unknown as Catalog
+    )
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ key: "steps.0", kind: "blank" }),
+        expect.objectContaining({ key: "steps.1", kind: "invalid" }),
+        expect.objectContaining({ key: "n_other", kind: "blank" }),
+      ])
+    )
   })
 })
 

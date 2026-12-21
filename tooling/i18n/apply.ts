@@ -97,6 +97,7 @@ function merge(
   return out
 }
 
+const pending = new Map<string, Catalog>()
 let problems = 0
 for (const file of readdirSync(batchDir).filter((f) => f.endsWith(".json"))) {
   const locale = basename(file, ".json")
@@ -119,12 +120,17 @@ for (const file of readdirSync(batchDir).filter((f) => f.endsWith(".json"))) {
       console.error(`${locale}/${ns}: ${kind} ${key}`)
     }
     problems += issues.length
-    if (!dryRun) writeFileSync(target, JSON.stringify(merged, null, 2) + "\n")
+    pending.set(target, merged)
   }
   console.log(`${locale}: ${Object.keys(batch).join(", ")}`)
 }
 
 if (problems) {
-  console.error(`\n${problems} problem(s) left; fix the batch and run it again`)
+  console.error(`\n${problems} problem(s). No files written.`)
   process.exit(1)
+}
+
+if (!dryRun) {
+  for (const [file, catalog] of pending)
+    writeFileSync(file, JSON.stringify(catalog, null, 2) + "\n")
 }

@@ -11,7 +11,7 @@ import { checkAll, readCatalogs, readinessFrom } from "./node/readiness.ts"
 
 const USAGE = `usage: lh-i18n <command> --locales <dir> [options]
 
-  check [--complete]           placeholder, plural and stale-key errors; --complete adds missing keys
+  check [--complete]           validate values, markup, variables, plurals and extra keys; --complete adds missing keys
         [--skip <ns,ns>]       namespaces left out of --complete, e.g. pages kept in English
   report                       translated share and missing keys per locale
   readiness --pages <module>   ready locales per page (module exports PAGES, LAYOUT_NAMESPACES)

@@ -93,6 +93,14 @@ jobs:
       - run: pnpm test:edge
       - run: pnpm test:deploy
       - run: pnpm ui:drift
+      - name: Report translation quality
+        run: node tooling/i18n/quality.ts > i18n-quality.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i18n-quality
+          path: i18n-quality.json
+          retention-days: 14
       - run: pnpm i18n:check
       # knip resolves the apps' ./+types imports; a cached or skipped typecheck doesn't write them
       - run: pnpm --filter "./apps/*" exec react-router typegen

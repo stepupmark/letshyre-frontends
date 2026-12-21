@@ -1,7 +1,14 @@
 import type { Locale } from "../config.ts"
 import type { Catalog } from "../create-i18n.ts"
 
-export type IssueKind = "missing" | "placeholders" | "plural" | "extra"
+export type IssueKind =
+  | "missing"
+  | "placeholders"
+  | "plural"
+  | "extra"
+  | "blank"
+  | "markup"
+  | "invalid"
 
 export interface Issue {
   locale: Locale
@@ -10,45 +17,73 @@ export interface Issue {
   kind: IssueKind
 }
 
-/** These block a page from being ready in a locale. */
 export const BLOCKING: ReadonlySet<IssueKind> = new Set([
+  "blank",
+  "markup",
+  "invalid",
   "missing",
   "placeholders",
   "plural",
 ])
 
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
-const PLACEHOLDER =
-  /\{\{\s*([\w.]+)[^}]*\}\}|<\/?([a-zA-Z][\w-]*)[^>]*>|\$t\(([^)]+)\)/g
+const TOKEN = /\{\{\s*([\w.]+)\s*\}\}|<\/?[\w-]+\s*\/?>|\$t\([^)]+\)/g
 
-export function flatten(catalog: Catalog, prefix = ""): Map<string, string> {
+export function flatten(
+  catalog: Catalog,
+  invalid?: (key: string) => void,
+  source: Catalog = catalog
+) {
   const out = new Map<string, string>()
-  for (const [key, value] of Object.entries(catalog)) {
-    const path = prefix ? `${prefix}.${key}` : key
-    if (typeof value === "string") out.set(path, value)
-    else if (Array.isArray(value)) {
-      value.forEach((item, i) => {
-        if (typeof item === "string") out.set(`${path}.${i}`, item)
-        else for (const [k, v] of flatten(item, `${path}.${i}`)) out.set(k, v)
-      })
-    } else for (const [k, v] of flatten(value, path)) out.set(k, v)
+  function visit(value: unknown, path: string, expected: unknown) {
+    if (typeof value === "string" && path) out.set(path, value)
+    else if (typeof value === "number" && path && value === expected) return
+    else if (
+      value &&
+      typeof value === "object" &&
+      (path || !Array.isArray(value))
+    ) {
+      if (
+        Array.isArray(value) !== Array.isArray(expected) &&
+        expected !== undefined
+      )
+        invalid?.(path)
+      for (const [key, child] of Object.entries(value))
+        visit(
+          child,
+          path ? path + "." + key : key,
+          (expected as Record<string, unknown> | undefined)?.[key]
+        )
+    } else invalid?.(path || "<root>")
   }
+  visit(catalog, "", source)
   return out
 }
 
-export function placeholders(value: string): string[] {
-  const found = new Set<string>()
-  for (const m of value.matchAll(PLACEHOLDER)) {
-    found.add(m[1] ? `{{${m[1]}}}` : m[2] ? `<${m[2]}>` : `$t(${m[3] ?? ""})`)
+function tokens(text: string): string[] | null {
+  const stack: string[] = []
+  const found: string[] = []
+  for (const [token, name] of text.matchAll(TOKEN)) {
+    if (token.startsWith("</")) {
+      if (stack.pop() !== token.slice(2, -1).trim()) return null
+    } else if (token.startsWith("<") && !token.endsWith("/>")) {
+      stack.push(token.slice(1, -1).trim())
+    }
+    found.push(name ? "{{" + name + "}}" : token)
   }
-  return [...found].sort()
+  const rest = text.replace(TOKEN, "")
+  // The invitation editor shows a literal {{ keyboard shortcut.
+  found.push(...(rest.match(/\{\{(?![\w.])/g) ?? []))
+  if (stack.length || /\{\{[\w.]|\}\}|\$t\(|<\/?[\w-]+(?=\s|>|$)/.test(rest))
+    return null
+  return found.sort()
 }
 
 export function pluralCategories(locale: Locale): string[] {
   return new Intl.PluralRules(locale).resolvedOptions().pluralCategories
 }
 
-const sameSet = (a: string[], b: string[]) =>
+const sameTokens = (a: string[], b: string[]) =>
   a.length === b.length && a.every((v, i) => v === b[i])
 
 /** Compares one namespace of a locale against English. */
@@ -58,48 +93,68 @@ export function checkCatalog(
   english: Catalog,
   target: Catalog = {}
 ): Issue[] {
-  const en = flatten(english)
-  const tr = flatten(target)
   const issues: Issue[] = []
   const issue = (key: string, kind: IssueKind) =>
     issues.push({ locale, ns, key, kind })
+  const en = flatten(english)
+  const tr = flatten(target, (key) => issue(key, "invalid"), english)
+  const parsed = new Map<string, string[]>()
+  for (const [key, text] of tr) {
+    if (!text.trim()) issue(key, "blank")
+    const parts = tokens(text)
+    if (!parts) issue(key, "markup")
+    else parsed.set(key, parts)
+  }
 
-  const plurals = new Map<string, string>()
+  const plurals = new Set<string>()
   for (const [key, value] of en) {
     const base = key.replace(PLURAL_SUFFIX, "")
     if (base !== key) {
-      if (key.endsWith("_other")) plurals.set(base, value)
+      plurals.add(base)
       continue
     }
-    const translated = tr.get(key)
-    if (translated === undefined) issue(key, "missing")
-    else if (!sameSet(placeholders(value), placeholders(translated)))
+    const translated = parsed.get(key)
+    if (!tr.has(key)) issue(key, "missing")
+    else if (translated && !sameTokens(tokens(value) ?? [], translated))
       issue(key, "placeholders")
   }
 
   const required = pluralCategories(locale)
-  for (const [base, other] of plurals) {
-    const forms = required.map((cat) => tr.get(`${base}_${cat}`))
-    if (forms.every((f) => f === undefined)) {
+  for (const base of plurals) {
+    const other = en.get(base + "_other")
+    if (other === undefined) {
+      issue(base, "plural")
+      continue
+    }
+    const forms = required.map((cat) => base + "_" + cat)
+    if (forms.every((key) => !tr.has(key))) {
       issue(base, "missing")
       continue
     }
-    if (forms.some((f) => f === undefined)) issue(base, "plural")
-    // a form may drop {{count}} ("one credit"), but nothing else
-    const expected = placeholders(other).filter((p) => p !== "{{count}}")
-    const ok = forms.every((form) => {
-      if (form === undefined) return true
-      const got = placeholders(form).filter((p) => p !== "{{count}}")
-      return sameSet(expected, got)
-    })
-    if (!ok) issue(base, "placeholders")
+    if (forms.some((key) => !tr.has(key))) issue(base, "plural")
+    const zero = base + "_zero"
+    if (tr.has(zero) && !forms.includes(zero)) forms.push(zero)
+    const expected = tokens(other) ?? []
+    // A singular may spell out the count.
+    const withoutCount = expected.filter((p) => p !== "{{count}}")
+    if (
+      forms.some((key) => {
+        const got = parsed.get(key)
+        return (
+          got && !sameTokens(expected, got) && !sameTokens(withoutCount, got)
+        )
+      })
+    )
+      issue(base, "placeholders")
   }
 
-  if (target !== english) {
-    for (const key of tr.keys()) {
-      const base = key.replace(PLURAL_SUFFIX, "")
-      if (!en.has(key) && !plurals.has(base)) issue(key, "extra")
-    }
+  for (const key of tr.keys()) {
+    const base = key.replace(PLURAL_SUFFIX, "")
+    if (base !== key && plurals.has(base)) {
+      const category = key.slice(base.length + 1)
+      if (category !== "zero" && !required.includes(category))
+        issue(key, "plural")
+    } else if (!en.has(key)) issue(key, "extra")
   }
 
   return issues

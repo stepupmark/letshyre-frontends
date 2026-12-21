@@ -51,7 +51,7 @@
         "desc": "Entrez en contact avec des candidats disponibles immédiatement, en préavis et des professionnels expérimentés à la recherche active d'opportunités."
       },
       "payPerUnlock": {
-        "title": "Modèle de paiement à l'unité",
+        "title": "Paiement par déblocage",
         "desc": "Ne payez que lorsque vous choisissez de débloquer les informations d'un candidat pertinentes pour vos besoins de recrutement."
       },
       "transparency": {

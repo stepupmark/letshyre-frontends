@@ -1,6 +1,6 @@
 {
   "skipToContent": "본문 바로가기",
-  "copyright": "© {{year}} LetsHyre. All rights reserved.",
+  "copyright": "© {{year}} LetsHyre. 모든 권리 보유.",
   "nav": {
     "interviewGuide": "면접 가이드",
     "employerGuide": "채용 담당자 가이드",
@@ -43,7 +43,7 @@
       "interviewGuide": "면접 가이드",
       "employerGuide": "채용 담당자 가이드",
       "candidateGuide": "지원자 가이드",
-      "downloadApp": "애플리케이션 다운로드",
+      "downloadApp": "앱 다운로드",
       "pricing": "요금",
       "about": "회사 소개",
       "blog": "블로그",

@@ -49,10 +49,16 @@ export function readinessFrom(
   catalogs: Catalogs,
   pages: Readonly<Record<string, readonly string[]>>
 ): Map<string, Locale[]> {
+  const issues = checkAll(catalogs)
+  const sourceError = issues.find(
+    (i) => i.locale === DEFAULT_LOCALE && BLOCKING.has(i.kind)
+  )
+  if (sourceError)
+    throw new Error(
+      `i18n: ${sourceError.kind} en/${sourceError.ns}:${sourceError.key}`
+    )
   const blocked = new Set(
-    checkAll(catalogs)
-      .filter((i) => i.locale !== DEFAULT_LOCALE && BLOCKING.has(i.kind))
-      .map((i) => `${i.locale}/${i.ns}`)
+    issues.filter((i) => BLOCKING.has(i.kind)).map((i) => `${i.locale}/${i.ns}`)
   )
   const english = catalogs.get(DEFAULT_LOCALE)
 
@@ -62,10 +68,8 @@ export function readinessFrom(
         if (!english?.has(ns))
           throw new Error(`i18n: page "${page}" uses unknown namespace "${ns}"`)
       }
-      const ready = LOCALES.filter(
-        (locale) =>
-          locale === DEFAULT_LOCALE ||
-          namespaces.every((ns) => !blocked.has(`${locale}/${ns}`))
+      const ready = LOCALES.filter((locale) =>
+        namespaces.every((ns) => !blocked.has(`${locale}/${ns}`))
       )
       return [page, ready]
     })

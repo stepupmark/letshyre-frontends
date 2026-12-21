@@ -14,7 +14,7 @@
     "privacy": "저희는 고객님의 개인정보를 소중히 다룹니다. 정보를 제출하시면 LetsHyre의 <pp>개인정보 처리방침</pp>에 동의하는 것으로 간주됩니다.",
     "submit": "메시지 보내기",
     "sending": "전송 중...",
-    "successTitle": "메시지가 전송되었습니다!",
+    "successTitle": "메시지가 전송되었습니다",
     "successBody": "문의해 주셔서 감사합니다. 저희 지원팀이 메시지를 수신했으며 곧 답변드리겠습니다.",
     "validation": {
       "nameRequired": "이름을 입력하세요",

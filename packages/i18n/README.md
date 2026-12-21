@@ -23,7 +23,7 @@ Pass `messages` to `<I18nProvider>`. Keys are typed by declaring `CustomTypeOpti
 
 ## Readiness
 
-A page is ready in a locale when every key of its namespaces exists there and passes the placeholder and plural checks. English is always ready. Apps prerender, list in the sitemap and offer in the language switcher only ready locales.
+Each required namespace must have complete, nonblank translations with valid values, balanced tags, matching variables and locale-specific plural forms. Invalid English blocks the build. Marketing publishes complete pages and indexes reviewed languages. The app ships reviewed languages with all namespaces complete.
 
 ## CLI
 
@@ -35,6 +35,8 @@ lh-i18n readiness --locales app/locales --pages app/lib/pages.ts
 lh-i18n unused --locales app/locales --src app
 ```
 
-`check` fails on broken placeholders, incomplete plurals and stale keys. With `--complete` it also fails on missing keys, except in the namespaces given to `--skip`. `pnpm i18n:check` runs it for both apps in CI and before a push.
+`check` fails on invalid translations and extra keys. With `--complete` it also fails on missing keys, except in the namespaces given to `--skip`. `pnpm i18n:check` runs it for both apps in CI and before a push.
+
+Run `pnpm i18n:quality` for the per-language JSON report. See the [review guide](../../docs/i18n-glossary.md) for terminology, history flags and approval revisions.
 
 Set `configureI18n({ pseudo: true })` in development to render pseudo-localized copy.
