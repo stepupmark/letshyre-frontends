@@ -18,6 +18,7 @@ export function appLocales(dev = false) {
     readFileSync(join(LOCALES_DIR, "reviewed.json"), "utf8")
   ) as string[]
   return {
+    reviewed,
     shipped: preview
       ? complete
       : complete.filter((locale) => reviewed.includes(locale)),

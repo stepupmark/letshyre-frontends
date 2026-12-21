@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs"
+import { LOCALES } from "@workspace/i18n"
+
+import { isReviewed } from "../app/lib/pages.ts"
 import { axe, expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
-import { PAGES } from "./pages.ts"
-
-const LOCALES =
-  "en hi fr ja ar te ta es nl ru kn ml ur bn de pt it ko id".split(" ")
+import { PAGES, RTL } from "./pages.ts"
 
 test.beforeEach(async ({ page }) => {
   await mockApi(page)
@@ -55,26 +56,97 @@ test.describe("language menu", () => {
   })
 })
 
-// Malayalam and Tamil have the longest words, so they show overflow first
-test.describe("long scripts at phone width", () => {
+if (process.env.I18N_PREVIEW === "1") {
+  test("registration keeps the marketing language and sends changes back", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/ta/pricing")
+    const register = page.locator('a[href*="/employer/register"]').first()
+    await expect(register).toHaveAttribute(
+      "href",
+      "http://localhost:5175/employer/register?lang=ta"
+    )
+    await context.clearCookies({ name: "lh_locale" })
+    await register.click()
+    await expect(page).toHaveURL("http://localhost:5175/employer/register")
+    await expect(page.locator("html")).toHaveAttribute("lang", "ta")
+    const email = page.locator("input[type=email]")
+    await email.fill("priya@example.org")
+    await page.getByRole("button", { name: /Tamil/ }).click()
+    await page.locator('a[hreflang="de"]').click()
+    await expect(page.locator("html")).toHaveAttribute("lang", "de")
+    await expect(email).toHaveValue("priya@example.org")
+    await page.goto("/")
+    await expect(page).toHaveURL(/\/de$/)
+  })
+}
+
+test.describe("localized mobile pages", () => {
   test.use({ viewport: { width: 360, height: 780 } })
-
-  for (const path of ["/ml", "/ml/pricing", "/ta", "/ta/pricing"]) {
-    test(`${path} doesn't scroll sideways`, async ({ page }) => {
-      test.skip(!PAGES.some((p) => p.path === path), `${path} isn't built`)
-      await page.goto(path)
-      await expect(page.locator("html")).toHaveAttribute(
-        "lang",
-        path.slice(1, 3)
-      )
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
-
-      const overflow = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth
-      )
-      expect(overflow).toBe(0)
-    })
+  for (const path of [
+    "/ml",
+    "/ta",
+    "/ml/pricing",
+    "/ta/pricing",
+    "/ar/pricing",
+    "/ur/pricing",
+    "/de/pricing",
+    "/en/pricing",
+  ]) {
+    test(
+      path +
+        " fits a phone" +
+        (path.endsWith("/pricing") ? " and uses localized metadata" : ""),
+      async ({ page }) => {
+        const lang = path.slice(1, 3)
+        await page.goto(path)
+        const html = page.locator("html")
+        await expect(html).toHaveAttribute("lang", lang)
+        await expect(html).toHaveAttribute("dir", RTL.has(lang) ? "rtl" : "ltr")
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+        await page.evaluate(async () => {
+          await document.fonts.ready
+        })
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth)
+        ).toBe(360)
+        if (!path.endsWith("/pricing")) return
+        const { meta } = JSON.parse(
+          readFileSync(
+            new URL(
+              "../app/locales/" + lang + "/pricing.json",
+              import.meta.url
+            ),
+            "utf8"
+          )
+        ) as { meta: { title: string; description: string } }
+        await expect(page).toHaveTitle(meta.title)
+        await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+          "content",
+          meta.description
+        )
+        const canonical = await page
+          .locator('link[rel="canonical"]')
+          .getAttribute("href")
+        if (!canonical) throw new Error("Missing canonical URL")
+        expect(new URL(canonical).pathname).toBe(path)
+        const alternates = page.locator('link[rel="alternate"][hreflang]')
+        if (!isReviewed(lang)) {
+          await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+            "content",
+            /noindex/
+          )
+          await expect(alternates).toHaveCount(0)
+        } else {
+          await expect(
+            page.locator('link[hreflang="' + lang + '"]')
+          ).toHaveAttribute("href", canonical)
+          await expect(
+            page.locator('link[hreflang="x-default"]')
+          ).toHaveAttribute("href", new URL("/en/pricing", canonical).href)
+        }
+      }
+    )
   }
 })

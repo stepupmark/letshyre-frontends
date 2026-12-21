@@ -1,11 +1,5 @@
 name: CI
 
-# Pull requests run lint, typecheck, unit tests and the builds for the apps their changes reach,
-# plus Lighthouse when marketing is one of them, and the app's sign-in, role and payment journeys
-# in Playwright when the app is. Every Playwright spec runs nightly, split over four machines per
-# app. On main, the Deploy workflow calls this before it ships, for all three apps. `ci` is the one
-# job that waits for all the others.
-
 on:
   pull_request:
   push:
@@ -172,11 +166,9 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # pull requests and deploys: the journeys that touch sessions, roles and money, on Chromium;
-  # nightly: every spec of every app on every project
   e2e:
     needs: changes
-    if: github.event_name == 'schedule' || contains(fromJSON(needs.changes.outputs.apps), 'app')
+    if: github.event_name == 'schedule' || contains(fromJSON(needs.changes.outputs.apps), 'app') || contains(fromJSON(needs.changes.outputs.apps), 'marketing')
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event_name == 'schedule' && 60 || 25 }}
     strategy:
@@ -215,20 +207,24 @@ jobs:
       - env:
           APP: ${{ matrix.app }}
           SHARD: ${{ matrix.shard }}
+          APP_CHANGED: ${{ contains(fromJSON(needs.changes.outputs.apps), 'app') }}
         run: |
           if [ "$NIGHTLY" = true ]; then
             pnpm --filter "$APP" exec playwright test --shard="$SHARD/$SHARDS"
-          else
-            pnpm --filter "$APP" exec playwright test --project=chromium               e2e/smoke.spec.ts e2e/auth.spec.ts e2e/roles.spec.ts               e2e/billing.spec.ts e2e/unlocked.spec.ts
+          elif [ "$APP_CHANGED" = true ]; then
+            pnpm --filter app exec playwright test --project=chromium \
+              e2e/smoke.spec.ts e2e/auth.spec.ts e2e/roles.spec.ts \
+              e2e/billing.spec.ts e2e/unlocked.spec.ts e2e/locales.spec.ts
           fi
 
-      # the locales only ship once reviewed, so check them in a build that has them all
       - if: matrix.app == 'app' && matrix.shard == 1
         env:
           I18N_PREVIEW: "1"
         run: |
-          pnpm turbo run build --filter=app --cache-dir=.turbo/cache
+          pnpm turbo run build --filter=app --filter=marketing --cache-dir=.turbo/cache
           pnpm --filter app exec playwright test --project=chromium e2e/locales.spec.ts
+          PLAYWRIGHT_BLOB_OUTPUT_DIR="$GITHUB_WORKSPACE/apps/app/blob-report" \
+            pnpm --filter marketing exec playwright test --project=chromium e2e/i18n.spec.ts
 
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

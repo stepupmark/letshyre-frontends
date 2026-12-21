@@ -27,9 +27,14 @@ export default defineConfig({
       grepInvert: /@chromium-only/,
     },
   ],
-  webServer: {
-    command: `node e2e/serve.ts ${PORT}`,
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: `node e2e/serve.ts ${PORT}`,
+      port: PORT,
+      reuseExistingServer: !process.env.CI,
+    },
+    ...(process.env.I18N_PREVIEW === "1"
+      ? [{ command: "node ../app/e2e/serve.ts 5175", port: 5175 }]
+      : []),
+  ],
 })
