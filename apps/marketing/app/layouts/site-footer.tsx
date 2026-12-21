@@ -1,6 +1,5 @@
 import { Logo } from "@workspace/blocks/logo"
-import { localePath } from "@workspace/i18n"
-import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { useTranslation } from "@workspace/i18n/react"
 import { ArrowUpRightIcon } from "lucide-react"
 import { Link } from "react-router"
 
@@ -19,7 +18,6 @@ import { SiteLanguageSwitcher } from "./site-header-language"
 
 export function SiteFooter() {
   const { t } = useTranslation("common")
-  const lang = useLocale()
   const published = usePublished()
   const links = useAppLinks()
   const pagePath = usePagePath()
@@ -67,7 +65,7 @@ export function SiteFooter() {
                           to={
                             "app" in item
                               ? links[item.app]
-                              : localePath(lang, item.path)
+                              : pagePath(item.page)
                           }
                           className="group/link inline-flex items-center gap-1 rounded-sm py-1 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                         >

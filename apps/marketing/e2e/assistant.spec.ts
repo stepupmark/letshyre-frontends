@@ -15,7 +15,11 @@ test("the assistant opens from home, answers and passes axe", async ({
   )
   await page.goto("/en")
 
-  await page.getByRole("button", { name: "Open chat assistant" }).click()
+  const launcher = page.getByRole("button", { name: "Open chat assistant" })
+  const reject = page.getByRole("button", { name: "Reject", exact: true })
+  await expect(launcher.or(reject)).toBeVisible()
+  if (await reject.isVisible()) await reject.click()
+  await launcher.click()
   const dialog = page.getByRole("dialog", { name: "LetsHyre Assistant" })
   await expect(dialog).toBeVisible()
 
@@ -28,9 +32,7 @@ test("the assistant opens from home, answers and passes axe", async ({
   await axe(page, '[role="dialog"]')
 
   await page.keyboard.press("Escape")
-  await expect(
-    page.getByRole("button", { name: "Open chat assistant" })
-  ).toBeFocused()
+  await expect(launcher).toBeFocused()
 })
 
 test("other pages don't load the assistant", async ({ page }) => {

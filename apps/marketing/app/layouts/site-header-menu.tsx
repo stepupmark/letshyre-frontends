@@ -1,5 +1,5 @@
 import { Logo } from "@workspace/blocks/logo"
-import { dirFor, localePath } from "@workspace/i18n"
+import { dirFor } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
@@ -23,7 +23,9 @@ import { Link } from "react-router"
 import { MenuIcon, XIcon } from "lucide-react"
 
 import { env } from "@/lib/env"
+import { usePublished } from "@/hooks/use-published"
 import { useAppLinks } from "@/hooks/use-app-links"
+import { usePagePath } from "@/hooks/use-page-path"
 import { SITE } from "@/lib/seo/site"
 
 import { FOOTER_COLUMNS } from "./site-footer-links"
@@ -35,13 +37,10 @@ import {
   useProductItems,
 } from "./site-header-nav"
 
-// the guides already have their own group in the menu
-const CANDIDATE_LINKS = FOOTER_COLUMNS[1].links.filter(
-  (link) => !("page" in link)
-)
-
 export function SiteHeaderMenu({ className }: { className?: string }) {
   const links = useAppLinks()
+  const published = usePublished()
+  const pagePath = usePagePath()
   const { t } = useTranslation("common")
   const lang = useLocale()
   const current = useCurrent()
@@ -68,7 +67,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
   const navLink = (item: NavItem) => (
     <MenuLink
       key={item.id}
-      to={localePath(lang, item.path)}
+      to={pagePath(item.page)}
       aria-current={current(item)}
       onClick={close}
       data-current={current(item) ? "" : undefined}
@@ -119,17 +118,21 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           </nav>
 
           <MenuGroup title={t("footer.candidates")}>
-            {CANDIDATE_LINKS.map((link) => (
-              <MenuLink
-                key={link.label}
-                to={
-                  "app" in link ? links[link.app] : localePath(lang, link.path)
-                }
-                onClick={close}
-              >
-                {t(link.label)}
-              </MenuLink>
-            ))}
+            {FOOTER_COLUMNS[1].links
+              .filter(
+                (link) =>
+                  "app" in link ||
+                  (link.page === "download" && published(link.page))
+              )
+              .map((link) => (
+                <MenuLink
+                  key={link.label}
+                  to={"app" in link ? links[link.app] : pagePath(link.page)}
+                  onClick={close}
+                >
+                  {t(link.label)}
+                </MenuLink>
+              ))}
           </MenuGroup>
 
           {env.VITE_LANGUAGE_SWITCHER && (

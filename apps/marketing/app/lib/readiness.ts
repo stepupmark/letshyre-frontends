@@ -1,6 +1,6 @@
 import { join } from "node:path"
 import type { Locale } from "@workspace/i18n"
-import { computeReadiness } from "@workspace/i18n/node"
+import { readCatalogs } from "@workspace/i18n/node"
 
 import { blogBuild } from "./blog/build.ts"
 import type { Term } from "./blog/glossary.ts"
@@ -10,7 +10,8 @@ import { feedPath, searchIndexPath } from "./blog/paths.ts"
 import type { Post } from "./blog/post.ts"
 import { mdxFiles } from "./blog/read-posts.ts"
 import type { BlogRoute } from "./blog/routes.ts"
-import { PAGES, type PageId, pageNamespaces, withoutReplaced } from "./pages.ts"
+import { catalogReadiness } from "./catalog-readiness.ts"
+import { PAGES, type PageId } from "./pages.ts"
 
 export { checkTerms } from "./blog/model.ts"
 
@@ -31,13 +32,8 @@ export function readiness(
   terms: Term[]
   routes: BlogRoute[]
 } {
-  const catalogs = withoutReplaced(
-    computeReadiness({
-      localesDir: join(root, LOCALES_DIR),
-      pages: Object.fromEntries(
-        Object.keys(PAGES).map((id) => [id, pageNamespaces(id as PageId)])
-      ),
-    }) as Map<PageId, Locale[]>
+  const { pages, blogTools } = catalogReadiness(
+    readCatalogs(join(root, LOCALES_DIR))
   )
   const { posts, terms, routes } = blogModel(
     {
@@ -47,9 +43,9 @@ export function readiness(
       guides: [],
       series: [],
     },
-    { previews, blogLocales: catalogs.get("blog") ?? [], date }
+    { previews, blogTools, blogLocales: pages.get("blog") ?? [], date }
   )
-  return { pages: withBlogIndex(catalogs, posts), posts, terms, routes }
+  return { pages: withBlogIndex(pages, posts), posts, terms, routes }
 }
 
 /** Every `/<lang><path>` whose catalogs are complete, and every blog page. */

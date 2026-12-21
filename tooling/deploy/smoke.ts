@@ -129,9 +129,13 @@ if (app === "marketing") {
     .map((entry) => entry.name)
     .find((name) => !existsSync(join(client, "hi", name)))
 
-  await check("/", { status: 301, location: "/en" })
+  await check("/", {
+    status: 302,
+    location: "/en",
+    headers: { "cache-control": /private, no-store/ },
+  })
   await check("/?utm_source=smoke", {
-    status: 301,
+    status: 302,
     location: "/en?utm_source=smoke",
   })
   await check("/en/", { status: 301, location: "/en" })
@@ -158,7 +162,7 @@ if (app === "marketing") {
   })
   await check("/en/policy", { status: 404 })
   if (englishOnly) await check(`/hi/${englishOnly}`, { status: 404 })
-  await check("/index.html", { status: 301, location: "/en" })
+  await check("/index.html", { status: 302, location: "/en" })
   await check("/_deploy/manifest.json", { status: 404, type: HTML })
 } else {
   const route = app === "app" ? "/employer/dashboard" : "/candidates"

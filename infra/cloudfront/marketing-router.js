@@ -1,12 +1,10 @@
-// CloudFront Function, runtime cloudfront-js-2.0, viewer request on the marketing distribution's
-// default behavior. Rules and their order: docs/deployment.md §4.2. apps/marketing/e2e/serve.ts
-// follows the same order, so the e2e suite tests these rules against the build.
-
-// set from marketing-hosts.json by `pnpm cloudfront:hosts`; edit that file, not these lines
+// Generated settings: pnpm cloudfront:hosts
 var CANONICAL = "www.letshyre.ai"
 var ALSO_SERVE = []
 
 var LOCALES = "en|hi|fr|ja|ar|te|ta|es|nl|ru|kn|ml|ur|bn|de|pt|it|ko|id"
+var HOME_LOCALES = "en|hi|fr|ja|ar|te|ta|es|nl|ru|kn|ml|ur|bn|de|pt|it|ko|id"
+var HOMES = HOME_LOCALES.split("|")
 var LOCALE_PAGE = new RegExp("^/(" + LOCALES + ")(/[a-z0-9-]+){0,3}$")
 var FILE =
   /\.(html|data|js|css|json|xml|txt|webmanifest|ico|png|jpe?g|webp|avif|svg|woff2|csv|docx|xlsx)$/
@@ -25,14 +23,15 @@ function queryOf(querystring) {
   return parts.length ? "?" + parts.join("&") : ""
 }
 
-function redirect(location) {
+function redirect(location, temporary) {
   return {
-    statusCode: 301,
-    statusDescription: "Moved Permanently",
+    statusCode: temporary ? 302 : 301,
+    statusDescription: temporary ? "Found" : "Moved Permanently",
     headers: {
       location: { value: location },
-      // a mistaken redirect shouldn't stick in browsers for good
-      "cache-control": { value: "max-age=86400" },
+      "cache-control": {
+        value: temporary ? "private, no-store" : "max-age=86400",
+      },
       "strict-transport-security": { value: HSTS },
     },
   }
@@ -46,7 +45,12 @@ function handler(event) {
 
   if (host !== CANONICAL && ALSO_SERVE.indexOf(host) === -1)
     return redirect("https://" + CANONICAL + uri + query)
-  if (uri === "/" || uri === "/index.html") return redirect("/en" + query)
+  if (uri === "/" || uri === "/index.html") {
+    var cookie = request.cookies && request.cookies.lh_locale
+    var lang =
+      cookie && HOMES.indexOf(cookie.value) !== -1 ? cookie.value : "en"
+    return redirect("/" + lang + query, true)
+  }
   if (uri.endsWith("/index.html")) {
     return redirect(uri.slice(0, -"/index.html".length) + query)
   }

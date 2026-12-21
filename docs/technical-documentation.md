@@ -495,7 +495,7 @@ distribution config snapshots are committed under `infra/cloudfront/` so changes
 
 ### 12.1 Edge routing
 
-**Marketing router**, in order: wrong host → 301 to canonical host; `/` → 301 `/en`;
+**Marketing router**, in order: wrong host → 301 to canonical host; `/` or `/index.html` → private 302 to the published `lh_locale` homepage or `/en`;
 `…/index.html` → 301 bare path; trailing slash → 301 without it; known file extension → pass
 through; `/:locale/...` → rewrite to `…/index.html`; anything else → S3 404 and the prerendered
 404 page. Query strings are kept on every redirect.

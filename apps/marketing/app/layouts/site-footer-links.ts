@@ -1,14 +1,11 @@
-import { PAGES } from "@/lib/pages"
-
 export const FOOTER_COLUMNS = [
   {
     id: "product",
     title: "footer.product",
     links: [
-      { label: "footer.links.pricing", path: "/pricing" },
+      { label: "footer.links.pricing", page: "pricing" },
       {
         label: "footer.links.employerGuide",
-        path: PAGES.employerGuide.path,
         page: "employerGuide",
       },
       {
@@ -23,15 +20,13 @@ export const FOOTER_COLUMNS = [
     links: [
       {
         label: "footer.links.interviewGuide",
-        path: PAGES.interview.path,
         page: "interview",
       },
       {
         label: "footer.links.candidateGuide",
-        path: PAGES.candidateGuide.path,
         page: "candidateGuide",
       },
-      { label: "footer.links.downloadApp", path: "/download" },
+      { label: "footer.links.downloadApp", page: "download" },
       {
         label: "footer.links.candidateRegister",
         app: "candidateRegister",
@@ -42,18 +37,18 @@ export const FOOTER_COLUMNS = [
     id: "company",
     title: "footer.company",
     links: [
-      { label: "footer.links.about", path: "/about" },
-      { label: "footer.links.blog", path: PAGES.blog.path, page: "blog" },
-      { label: "footer.links.contact", path: "/contact" },
+      { label: "footer.links.about", page: "about" },
+      { label: "footer.links.blog", page: "blog" },
+      { label: "footer.links.contact", page: "contact" },
     ],
   },
   {
     id: "legal",
     title: "footer.legal",
     links: [
-      { label: "footer.links.terms", path: "/terms" },
-      { label: "footer.links.privacy", path: "/privacy-policy" },
-      { label: "footer.links.refund", path: "/refund-policy" },
+      { label: "footer.links.terms", page: "terms" },
+      { label: "footer.links.privacy", page: "privacy" },
+      { label: "footer.links.refund", page: "refund" },
     ],
   },
 ] as const

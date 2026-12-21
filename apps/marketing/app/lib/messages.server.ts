@@ -1,7 +1,7 @@
 import { type Catalog, type Locale, type Messages } from "@workspace/i18n"
-import { type Catalogs, readinessFrom } from "@workspace/i18n/node"
+import type { Catalogs } from "@workspace/i18n/node"
 
-import { PAGES, type PageId, pageNamespaces, withoutReplaced } from "./pages"
+import { catalogReadiness } from "./catalog-readiness"
 
 const files = import.meta.glob<Catalog>("../locales/*/*.json", {
   eager: true,
@@ -16,15 +16,7 @@ for (const [path, catalog] of Object.entries(files)) {
   catalogs.set(lang as Locale, byNs)
 }
 
-/** The locales each page's copy is complete in; the blog's narrows further to where posts ship. */
-export const catalogReadiness = withoutReplaced(
-  readinessFrom(
-    catalogs,
-    Object.fromEntries(
-      Object.keys(PAGES).map((id) => [id, pageNamespaces(id as PageId)])
-    )
-  ) as Map<PageId, Locale[]>
-)
+export const ready = catalogReadiness(catalogs)
 
 export function loadMessages(
   lang: Locale,

@@ -17,6 +17,7 @@ interface Header {
   value: string
 }
 interface Request {
+  cookies?: Record<string, Header>
   uri: string
   querystring: Record<string, { value: string; multiValue?: Header[] }>
   headers: Record<string, Header>
@@ -143,9 +144,20 @@ describe("marketing-router", () => {
     )
   })
 
-  it("normalises the root, index.html and trailing slashes", () => {
-    assert.equal(answer("/"), "301 /en")
-    assert.equal(answer("/index.html"), "301 /en")
+  it("uses only published home locales on root requests", () => {
+    const visit = (uri: string, value: string) =>
+      route({
+        request: { ...request(uri), cookies: { lh_locale: { value } } },
+      })
+    assert.equal(location(visit("/index.html", "hi")), "302 /hi")
+    assert.equal(location(visit("/", "xx")), "302 /en")
+    assert.equal(
+      location(visit("/fr/pricing", "hi")),
+      "rewrite /fr/pricing/index.html"
+    )
+  })
+
+  it("normalises index.html and trailing slashes", () => {
     assert.equal(answer("/en/index.html"), "301 /en")
     assert.equal(answer("/en/pricing/index.html"), "301 /en/pricing")
     assert.equal(answer("/en/"), "301 /en")
@@ -160,12 +172,14 @@ describe("marketing-router", () => {
         saved: { value: "" },
       }),
     })
-    assert.equal(location(result), "301 /en?utm_source=x&tag=a&tag=b&saved")
+    assert.equal(location(result), "302 /en?utm_source=x&tag=a&tag=b&saved")
   })
 
-  it("marks its redirects as short-lived and HTTPS-only", () => {
+  it("keeps preference redirects private and canonical redirects cacheable", () => {
     const result = route({ request: request("/") }) as Response
-    assert.equal(result.headers["cache-control"]?.value, "max-age=86400")
+    assert.equal(result.headers["cache-control"]?.value, "private, no-store")
+    const canonical = route({ request: request("/en/") }) as Response
+    assert.equal(canonical.headers["cache-control"]?.value, "max-age=86400")
     assert.match(
       result.headers["strict-transport-security"]?.value ?? "",
       /max-age=/

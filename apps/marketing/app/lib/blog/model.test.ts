@@ -33,7 +33,7 @@ const files = {
   posts: [
     post("today", "en", "2026-11-16"),
     post("tomorrow", "en", "2026-11-17"),
-    post("german", "de", "2026-11-01"),
+    post("german", "de", "2026-11-01", '<Tool name="salary-hike" />'),
   ],
   terms: [term("ctc", "en"), term("ctc", "de")],
   guides: [],
@@ -46,18 +46,21 @@ describe("blogModel", () => {
       blogModel(files, {
         previews: false,
         blogLocales: ["en"],
+        blogTools: ["en"],
         date,
       }).posts.map((p) => p.slug)
     expect(slugs("2026-11-16")).toEqual(["today"])
     expect(slugs("2026-11-17")).toEqual(["tomorrow", "today"])
   })
 
-  it("keeps glossary entries and routes to the locales that have a post", () => {
+  it("excludes calculator posts and their routes when tool translations are missing", () => {
     const model = blogModel(files, {
       previews: false,
-      blogLocales: ["en"],
+      blogLocales: ["en", "de"],
+      blogTools: ["en"],
       date: "2026-11-16",
     })
+    expect(model.posts.map((p) => p.slug)).toEqual(["today"])
     expect(model.terms.map((t) => `${t.lang}/${t.id}`)).toEqual(["en/ctc"])
     expect(new Set(model.routes.map((r) => r.lang))).toEqual(new Set(["en"]))
   })
@@ -69,7 +72,12 @@ describe("blogModel", () => {
           ...files,
           posts: [post("x", "en", "2026-11-01", '<Term id="gst">GST</Term>')],
         },
-        { previews: false, blogLocales: ["en"], date: "2026-11-16" }
+        {
+          previews: false,
+          blogLocales: ["en"],
+          blogTools: ["en"],
+          date: "2026-11-16",
+        }
       )
     ).toThrow(/Term id="gst"/)
   })

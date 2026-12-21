@@ -16,8 +16,8 @@ The sites launch without redirects ([ADR 0022](../adr/0022-hosting-s3-cloudfront
 | `/en/pricing/`                              | 301 → `/en/pricing`            | One URL per page                                      |
 | `/en/pricing/index.html`, `/en/index.html`  | 301 → `/en/pricing`, `/en`     | Same as above                                         |
 | `/en`                                       | **200**                        |                                                       |
-| `/`, `/index.html`                          | 301 → `/en`                    | Bots and first visits land on real content            |
-| `/hi/pricing` (page not published in `hi`)  | **404**                        | No fallback redirect; links only offer published ones |
+| `/`, `/index.html`                          | 302 → saved home or `/en`      | `private, no-store` for every root redirect            |
+| `/hi/candidate-guide` (English only)        | **404**                        | No fallback redirect; links only offer published ones |
 | `/xx/anything`, `/en/does-not-exist`        | **404** (prerendered 404 page) |                                                       |
 | `/en/policy`, `/en/home-v2` (old paths)     | **404**                        | Not redirected (ADR 0022)                             |
 | `/assets/<missing>`                         | 404                            | Never the HTML shell                                  |
@@ -85,8 +85,8 @@ Every app response carries `X-Robots-Tag: noindex, nofollow`.
 ## 3. Marketing → app handoff links
 
 All come from one module (`apps/marketing/app/lib/app-links.ts`) built from `VITE_APP_URL`. Each
-carries `?lang=<locale>` for the page it's on; the app reads it first, saves it to `lh_locale` and
-removes it from the address.
+carries the page language in `?lang=<locale>`. The app removes the parameter and updates
+`lh_locale` only when it supports that language.
 `VITE_APP_URL` is `https://app.letshyre.ai` in production.
 
 | Marketing CTA                                    | Path on `VITE_APP_URL`                 | Notes                                                                                           |
@@ -99,7 +99,7 @@ removes it from the address.
 | Pricing: Custom "Talk to sales"                  | marketing `/:lang/contact?topic=sales` | Stays on marketing                                                                              |
 | Download page: "Sign in" mention                 | `/candidate/sign-in`                    | The candidate sign-in page                                                                      |
 
-The language is carried across via the `lh_locale` cookie (`Domain=.letshyre.ai`), not the URL.
+Both sites share `lh_locale` on `.letshyre.ai`.
 
 ## 4. App → marketing links
 
@@ -112,7 +112,8 @@ the English guide until a locale is added to `GUIDE_LOCALES` there.
 
 docs/deployment.md has the CloudFront set-up. Whatever serves `build/client` must:
 
-- `/` and `/index.html` → 301 `/en`; `…/index.html` → 301 to the path without it.
+- `/` and `/index.html` → 302 to the published homepage selected by `lh_locale`, falling back to `/en`.
+- Explicit locale paths take precedence. Nested `…/index.html` URLs redirect permanently to the bare path.
 - Trailing slash → 301 to the same path without it.
 - Any host but the canonical one → 301 to the same path on it.
 - No other redirects.

@@ -1,7 +1,7 @@
 import type { Locale } from "@workspace/i18n"
 
 import { env } from "../env"
-import { catalogReadiness } from "../messages.server"
+import { ready } from "../messages.server"
 import { blogBuild } from "./build"
 import { previewsOn } from "./list"
 import { blogModel } from "./model"
@@ -63,7 +63,8 @@ const model = blogModel(
       process.env.BLOG_PREVIEWS === undefined
         ? previewsOn(env.VITE_ENV, import.meta.env.DEV)
         : build.previews,
-    blogLocales: catalogReadiness.get("blog") ?? [],
+    blogTools: ready.blogTools,
+    blogLocales: ready.pages.get("blog") ?? [],
     date: build.date,
   }
 )

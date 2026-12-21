@@ -1,5 +1,5 @@
 import { LanguageSwitcher } from "@workspace/blocks/language-switcher"
-import { LOCALES, localePath, writeLocaleCookie } from "@workspace/i18n"
+import { localePath, writeLocaleCookie } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import type { ComponentProps } from "react"
 import { useLocation } from "react-router"
@@ -18,13 +18,13 @@ export function SiteLanguageSwitcher(props: Props) {
   const { search, hash } = useLocation()
   const { locales, path } = usePageLocales()
 
-  if (!env.VITE_LANGUAGE_SWITCHER) return null
+  if (!env.VITE_LANGUAGE_SWITCHER || !locales.length) return null
 
   return (
     <LanguageSwitcher
       {...props}
       current={lang}
-      locales={locales.length ? locales : LOCALES}
+      locales={locales}
       label={t("nav.language")}
       searchLabel={t("nav.searchLanguage")}
       emptyLabel={t("nav.noLanguage")}

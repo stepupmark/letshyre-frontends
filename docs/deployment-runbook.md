@@ -65,8 +65,8 @@ records the decision.
   (OAC). S3 static website hosting stays off.
 - **The router function** (viewer request) sends any other host to the canonical one, and decides
   which S3 file answers a URL. For the SPAs: files under `/assets/` and a few root files pass
-  through; every other path gets `/index.html`. For marketing: `/` → `/en`, trailing slashes and
-  `/index.html` are stripped, locale pages map to `<path>/index.html`.
+  through; every other path gets `/index.html`. For marketing, `/` uses the saved homepage or `/en`.
+  The router strips trailing slashes and nested `/index.html` suffixes. Locale pages map to `<path>/index.html`.
 - **The headers function** (viewer response) turns each HTML file's CSP from S3 metadata into a
   header, removes every `x-amz-*` header, and adds HSTS, `nosniff`, `X-Frame-Options`,
   `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` and `X-Robots-Tag`.
@@ -150,7 +150,7 @@ Rules the workflow keeps:
 
 1. **Reads the build**: every file under `build/client`, minus files that must never be served:
    dotfiles, `*.md`, `*.xml.data`, `*.json.data`, and marketing's root `index.html` (a fallback
-   shell; `/` redirects to `/en` instead). Each file gets a content type from a fixed table (an
+   shell; the edge redirects `/` to a localized homepage). Each file gets a content type from a fixed table (an
    unknown extension fails the deploy), a cache header, and for HTML its CSP from `csp.map` as S3
    metadata (`x-amz-meta-csp`, `x-amz-meta-csp-mode`). Marketing's `404/index.html` gets no CSP
    metadata, because no viewer-response function runs on errors.
@@ -209,8 +209,9 @@ any response is a failure.
 
 **Marketing**
 
-- `/` → 301 `/en`; `/?utm_source=smoke` → 301 `/en?utm_source=smoke`; `/en/` → 301 `/en`;
-  `/en/pricing/index.html` → 301 `/en/pricing`; `/index.html` → 301 `/en`.
+- `/` and `/index.html` return 302 with `Cache-Control: private, no-store`. Without a saved language,
+  `/?utm_source=smoke` redirects to `/en?utm_source=smoke`. With `lh_locale=hi`, it redirects to `/hi?utm_source=smoke`.
+- `/en/` → 301 `/en` and `/en/pricing/index.html` → 301 `/en/pricing`.
 - `/en` and `/en/pricing`: 200 HTML with the CSP header and the security headers. `/en` has
   `X-Robots-Tag: noindex` exactly when the build's `/en` page is `noindex`, and none
   otherwise.

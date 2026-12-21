@@ -50,11 +50,13 @@ export function blogModel(
   {
     previews,
     blogLocales,
+    blogTools,
     date,
   }: {
     previews: boolean
     /** Locales whose blog copy is complete. */
     blogLocales: readonly Locale[]
+    blogTools: readonly Locale[]
     /** The UTC day the build treats as today. */
     date: string
   }
@@ -62,7 +64,7 @@ export function blogModel(
   const posts = publishedPosts(
     parsePosts(files.posts, previews, date),
     blogLocales
-  )
+  ).filter((post) => !post.tools || blogTools.includes(post.lang))
   const langs = new Set(posts.map((post) => post.lang))
   const terms = files.terms
     .map(([file, source]) => parseTerm(file, source))

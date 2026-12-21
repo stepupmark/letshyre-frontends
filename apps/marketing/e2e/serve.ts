@@ -6,6 +6,7 @@ import { createServer } from "node:http"
 import { extname, join, normalize, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { createGzip } from "node:zlib"
+import { LOCALES, readLocaleCookie } from "@workspace/i18n"
 
 import { parseNginxMap } from "../../../tooling/csp.ts"
 
@@ -17,8 +18,9 @@ const csp = existsSync(CSP_MAP)
   ? parseNginxMap(readFileSync(CSP_MAP, "utf8"))
   : undefined
 
-const LOCALES = "en|hi|fr|ja|ar|te|ta|es|nl|ru|kn|ml|ur|bn|de|pt|it|ko|id"
-const LOCALE_PAGE = new RegExp(`^/(${LOCALES})((?:/[a-z0-9-]+){1,3})?$`)
+const LOCALE_PAGE = new RegExp(
+  `^/(${LOCALES.join("|")})((?:/[a-z0-9-]+){1,3})?$`
+)
 
 // url-contract §5: what the host sends with every response
 const SECURITY_HEADERS = {
@@ -83,8 +85,12 @@ createServer((req, res) => {
   const redirect = (status: number, to: string) =>
     res.writeHead(status, { location: to + url.search }).end()
 
-  // the same order as infra/cloudfront/marketing-router.js; no other redirects exist
-  if (path === "/" || path === "/index.html") return redirect(301, "/en")
+  if (path === "/" || path === "/index.html") {
+    const saved = readLocaleCookie(req.headers.cookie ?? "")
+    const lang = saved && fileAt(`/${saved}/index.html`) ? saved : "en"
+    res.setHeader("cache-control", "private, no-store")
+    return redirect(302, "/" + lang)
+  }
   if (path.endsWith("/index.html"))
     return redirect(301, path.slice(0, -"/index.html".length))
   if (path.length > 1 && path.endsWith("/"))

@@ -1,5 +1,4 @@
 import { Logo } from "@workspace/blocks/logo"
-import { localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { buttonVariants } from "@workspace/ui/components/button"
 import {
@@ -85,7 +84,7 @@ export function SiteHeader() {
               {navItems.map((item) => (
                 <NavigationMenuItem key={item.id} className="shrink-0">
                   <Link
-                    to={localePath(lang, item.path)}
+                    to={pagePath(item.page)}
                     prefetch="intent"
                     aria-current={current(item)}
                     data-current={current(item) ? "" : undefined}
@@ -109,10 +108,7 @@ export function SiteHeader() {
                       <li key={item.id}>
                         <NavigationMenuLink
                           render={
-                            <Link
-                              to={localePath(lang, item.path)}
-                              prefetch="intent"
-                            />
+                            <Link to={pagePath(item.page)} prefetch="intent" />
                           }
                           active={current(item) === "page"}
                           closeOnClick

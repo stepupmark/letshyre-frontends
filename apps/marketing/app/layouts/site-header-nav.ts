@@ -12,7 +12,6 @@ const PRODUCT_ITEMS = [
     label: "nav.interviewGuide",
     description: "nav.interviewGuideDesc",
     icon: BotMessageSquareIcon,
-    path: PAGES.interview.path,
     page: "interview",
   },
   {
@@ -20,7 +19,6 @@ const PRODUCT_ITEMS = [
     label: "nav.candidateGuide",
     description: "nav.candidateGuideDesc",
     icon: BotMessageSquareIcon,
-    path: PAGES.candidateGuide.path,
     page: "candidateGuide",
   },
   {
@@ -28,48 +26,39 @@ const PRODUCT_ITEMS = [
     label: "nav.employerGuide",
     description: "nav.employerGuideDesc",
     icon: BookOpenCheckIcon,
-    path: PAGES.employerGuide.path,
     page: "employerGuide",
   },
 ] as const
 
-/** Product links, minus pages not published in this locale. */
 export function useProductItems() {
   const published = usePublished()
-  return PRODUCT_ITEMS.filter(
-    (item) => !("page" in item) || published(item.page)
-  )
+  return PRODUCT_ITEMS.filter((item) => published(item.page))
 }
 
 const NAV_ITEMS = [
-  { id: "pricing", label: "nav.pricing", path: "/pricing" },
-  { id: "blog", label: "nav.blog", path: PAGES.blog.path, page: "blog" },
-  { id: "about", label: "nav.about", path: "/about" },
-  { id: "contact", label: "nav.contact", path: "/contact" },
+  { id: "pricing", label: "nav.pricing", page: "pricing" },
+  { id: "blog", label: "nav.blog", page: "blog" },
+  { id: "about", label: "nav.about", page: "about" },
+  { id: "contact", label: "nav.contact", page: "contact" },
 ] as const
 
 export function useNavItems() {
   const published = usePublished()
-  return NAV_ITEMS.filter((item) => !("page" in item) || published(item.page))
+  return NAV_ITEMS.filter((item) => published(item.page))
 }
 
 export type NavItem =
   (typeof PRODUCT_ITEMS)[number] | (typeof NAV_ITEMS)[number]
 
-/**
- * aria-current for a nav item. The prerender sees `/en/pricing/`, so a trailing slash is
- * ignored to keep the hydrated markup identical. Blogs stays marked on its posts and topics.
- */
+// Prerendered paths may include a trailing slash.
 export function useCurrent() {
   const lang = useLocale()
   const pathname = useLocation().pathname.replace(/(.)\/$/, "$1")
 
   return (item: NavItem): "page" | "true" | undefined => {
-    const path = localePath(lang, item.path)
+    const path = localePath(lang, PAGES[item.page].path)
     if (path === pathname) return "page"
-    return "page" in item &&
-      item.page === "blog" &&
-      pathname.startsWith(`${path}/`)
+    return item.page === "blog" && pathname.startsWith(`${path}/`)
       ? "true"
       : undefined
   }

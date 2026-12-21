@@ -1,8 +1,11 @@
-// Writes marketing-hosts.json into the marketing router and the headers function, so the code
-// pasted into CloudFront always carries the hosts the repo says (docs/deployment.md §10).
 // usage: pnpm cloudfront:hosts
 
 import { readFileSync, writeFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+
+import { pageNamespaces } from "../../apps/marketing/app/lib/pages.ts"
+import { LOCALES } from "../../packages/i18n/src/config.ts"
+import { computeReadiness } from "../../packages/i18n/src/node/readiness.ts"
 
 export interface MarketingHosts {
   /** The host every other marketing host redirects to. */
@@ -37,12 +40,23 @@ const replaceLine = (source: string, name: string, value: string) => {
   return source.replace(line, `var ${name} = ${value}`)
 }
 
-export const routerWith = (source: string, hosts: MarketingHosts) =>
-  replaceLine(
-    replaceLine(source, "CANONICAL", JSON.stringify(hosts.canonical)),
+export function routerWith(source: string, hosts: MarketingHosts) {
+  const homes =
+    computeReadiness({
+      localesDir: fileURLToPath(
+        new URL("../../apps/marketing/app/locales", import.meta.url)
+      ),
+      pages: { home: pageNamespaces("home") },
+    }).get("home") ?? []
+  let router = replaceLine(source, "CANONICAL", JSON.stringify(hosts.canonical))
+  router = replaceLine(
+    router,
     "ALSO_SERVE",
     JSON.stringify(hosts.alsoServe).replaceAll(",", ", ")
   )
+  router = replaceLine(router, "LOCALES", JSON.stringify(LOCALES.join("|")))
+  return replaceLine(router, "HOME_LOCALES", JSON.stringify(homes.join("|")))
+}
 
 export const headersWith = (source: string, hosts: MarketingHosts) =>
   replaceLine(source, "INDEXED", JSON.stringify(hosts.indexed ?? ""))

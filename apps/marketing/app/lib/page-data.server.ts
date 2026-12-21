@@ -33,7 +33,7 @@ import {
 import { renderFeed } from "./blog/feed"
 import { relatedPosts } from "./blog/related"
 import { summarize } from "./blog/search"
-import { catalogReadiness, loadMessages } from "./messages.server"
+import { loadMessages, ready } from "./messages.server"
 import {
   FURTHER_READING,
   LAYOUT_NAMESPACES,
@@ -45,7 +45,7 @@ import { SITE } from "./seo/site"
 
 const notFound = () => data(null, { status: 404 })
 
-const readiness = withBlogIndex(catalogReadiness, allPosts)
+const readiness = withBlogIndex(ready.pages, allPosts)
 
 /** Locales the page is published in, for hreflang and the language switcher. */
 const readyLocales = (id: PageId): Locale[] => readiness.get(id) ?? []
@@ -71,7 +71,6 @@ export function publishedByLocale() {
   return byLocale
 }
 
-/** Runs at build time only. */
 export function layoutData(lang: string | undefined) {
   if (!isLocale(lang)) throw notFound()
   const published = (Object.keys(PAGES) as PageId[]).filter((id) =>
@@ -80,13 +79,20 @@ export function layoutData(lang: string | undefined) {
   return { lang, messages: loadMessages(lang, LAYOUT_NAMESPACES), published }
 }
 
+export function homeData(lang: string | undefined) {
+  const page = pageData(lang, "home")
+  return {
+    ...page,
+    assistant: isLocale(lang) && ready.assistant.includes(lang),
+  }
+}
+
 export function pageData(lang: string | undefined, id: PageId) {
   const locales = readyLocales(id)
   if (!isLocale(lang) || !locales.includes(lang)) throw notFound()
   return {
     messages: loadMessages(lang, PAGES[id].namespaces),
     locales,
-    // decided here so the list stays out of the client bundle
     unlisted: UNLISTED_PAGES.includes(id),
     reading: (FURTHER_READING[id] ?? []).flatMap((slug) => {
       const post = postsIn(lang).find((p) => p.slug === slug)
