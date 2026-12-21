@@ -114,7 +114,10 @@
     "dayShort": "DD",
     "monthShort": "MM",
     "yearShort": "YYYY",
-    "open": "کیلنڈر سے منتخب کریں"
+    "open": "کیلنڈر سے منتخب کریں",
+    "previousMonth": "پچھلا مہینہ",
+    "nextMonth": "اگلا مہینہ",
+    "selected": "منتخب"
   },
   "filters": {
     "remove": "{{filter}} ہٹائیں",
@@ -140,5 +143,10 @@
   "toast": {
     "close": "بند کریں",
     "region": "اطلاعات"
+  },
+  "validation": {
+    "invalid": "یہ قدر چیک کریں اور دوبارہ کوشش کریں۔",
+    "required": "یہ خانہ بھرنا ضروری ہے۔",
+    "unique": "یہ قدر پہلے سے استعمال میں ہے۔"
   }
 }

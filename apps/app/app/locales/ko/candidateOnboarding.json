@@ -108,7 +108,12 @@
     "experience": "경력",
     "noExperience": "이력서에서 경력을 찾지 못했습니다.",
     "education": "학력",
-    "noEducation": "찾지 못했어요."
+    "noEducation": "찾지 못했어요.",
+    "fields": {
+      "email": "이메일",
+      "phone": "휴대폰 번호",
+      "name": "이름"
+    }
   },
   "review": {
     "lead": "마지막으로 확인하세요. 프로필을 저장하기 전에 모든 내용을 확인해 주세요.",

@@ -114,7 +114,10 @@
     "dayShort": "DD",
     "monthShort": "MM",
     "yearShort": "YYYY",
-    "open": "कैलेंडर से चुनें"
+    "open": "कैलेंडर से चुनें",
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "selected": "चुना गया"
   },
   "filters": {
     "remove": "{{filter}} हटाएं",
@@ -140,5 +143,10 @@
   "toast": {
     "close": "बंद करें",
     "region": "सूचनाएँ"
+  },
+  "validation": {
+    "invalid": "यह जानकारी जाँचें और फिर से कोशिश करें।",
+    "required": "यह फ़ील्ड भरना ज़रूरी है।",
+    "unique": "यह जानकारी पहले से इस्तेमाल में है।"
   }
 }

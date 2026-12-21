@@ -108,7 +108,12 @@
     "experience": "Pengalaman",
     "noExperience": "Tidak ada pengalaman yang ditemukan di resume Anda.",
     "education": "Pendidikan",
-    "noEducation": "Tidak ditemukan."
+    "noEducation": "Tidak ditemukan.",
+    "fields": {
+      "email": "Email",
+      "phone": "Nomor ponsel",
+      "name": "Nama lengkap"
+    }
   },
   "review": {
     "lead": "Satu kali lagi diperiksa. Pastikan semuanya benar sebelum menyimpan profil Anda.",

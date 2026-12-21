@@ -2,6 +2,8 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { CircleAlert } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { serverText } from "@/lib/api-error"
+
 import type { SendLog } from "../../schemas/send-log.schema"
 import { sendStatusOf } from "../../lib/send-status"
 import { sentAt } from "./send-log-columns"
@@ -23,7 +25,10 @@ export function SendLogDetail({ log }: { log: SendLog }) {
           <div className="flex min-w-0 flex-col gap-1">
             <p className="font-medium">{t("log.detail.failedTitle")}</p>
             <p className="text-pretty wrap-break-word">
-              {log.error_detail ?? t("log.detail.noReason")}
+              {serverText(locale, log.error_detail) ??
+                (log.error_detail
+                  ? t("failure.refused")
+                  : t("log.detail.noReason"))}
             </p>
           </div>
         </div>

@@ -112,7 +112,10 @@
     "dayShort": "HH",
     "monthShort": "BB",
     "yearShort": "TTTT",
-    "open": "Pilih dari kalender"
+    "open": "Pilih dari kalender",
+    "previousMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "selected": "Dipilih"
   },
   "filters": {
     "remove": "Hapus {{filter}}",
@@ -138,5 +141,10 @@
   "toast": {
     "close": "Tutup",
     "region": "Notifikasi"
+  },
+  "validation": {
+    "invalid": "Periksa nilai ini dan coba lagi.",
+    "required": "Kolom ini wajib diisi.",
+    "unique": "Nilai ini sudah digunakan."
   }
 }

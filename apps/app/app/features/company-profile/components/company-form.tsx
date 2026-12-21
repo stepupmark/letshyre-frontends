@@ -1,4 +1,4 @@
-import { HttpError, safeUrl } from "@workspace/api"
+import { safeUrl } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -22,6 +22,7 @@ import { Controller, useWatch } from "react-hook-form"
 import { href, useNavigate } from "react-router"
 import { toast } from "sonner"
 
+import { useApiError } from "@/lib/api-error"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
@@ -47,6 +48,7 @@ export function CompanyForm({
   focus: string | null
 }) {
   const { t } = useTranslation(["company", "common"])
+  const apiError = useApiError()
   const navigate = useNavigate()
   const industries = useQuery(industriesQuery())
   const save = useSaveCompany()
@@ -85,16 +87,15 @@ export function CompanyForm({
           void navigate(profile)
         },
         onError: (error) => {
-          const fields =
-            error instanceof HttpError ? error.fieldErrors : undefined
+          const { fields } = apiError(error)
           let placed = false
           for (const name of FORM_FIELDS) {
-            const message = fields?.[name]
+            const message = fields[name]
             if (!message) continue
             form.setError(name, { message }, { shouldFocus: !placed })
             placed = true
           }
-          if (fields?.company_logo) {
+          if (fields.company_logo) {
             setLogoError(fields.company_logo)
             placed = true
           }

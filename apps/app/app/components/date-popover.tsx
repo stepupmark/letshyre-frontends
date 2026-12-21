@@ -1,4 +1,4 @@
-import { dateTimeFormat, dirFor } from "@workspace/i18n"
+import { dateTimeFormat, dirFor, relativeTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Calendar } from "@workspace/ui/components/calendar"
 import {
@@ -38,6 +38,8 @@ export function DatePopover({
   const format = (options: Intl.DateTimeFormatOptions) => (date: Date) =>
     dateTimeFormat(locale, options).format(date)
 
+  const fullDate = format({ dateStyle: "full" })
+
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger
@@ -58,6 +60,23 @@ export function DatePopover({
           startMonth={range.min}
           endMonth={range.max}
           disabled={[{ before: range.min }, { after: range.max }]}
+          labels={{
+            labelNav: () => t("date.open"),
+            labelNext: () => t("date.nextMonth"),
+            labelPrevious: () => t("date.previousMonth"),
+            labelMonthDropdown: () => t("date.month"),
+            labelYearDropdown: () => t("date.year"),
+            labelGrid: format({ month: "long", year: "numeric" }),
+            labelWeekday: format({ weekday: "long" }),
+            labelDayButton: (day, modifiers) =>
+              [
+                modifiers.today && relativeTimeFormat(locale).format(0, "day"),
+                fullDate(day),
+                modifiers.selected && t("date.selected"),
+              ]
+                .filter(Boolean)
+                .join(", "),
+          }}
           formatters={{
             formatCaption: format({ month: "long", year: "numeric" }),
             formatMonthDropdown: format({ month: "short" }),

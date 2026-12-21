@@ -122,7 +122,10 @@
     "dayShort": "DD",
     "monthShort": "MM",
     "yearShort": "YYYY",
-    "open": "اختر من التقويم"
+    "open": "اختر من التقويم",
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "selected": "محدّد"
   },
   "filters": {
     "remove": "إزالة {{filter}}",
@@ -148,5 +151,10 @@
   "toast": {
     "close": "إغلاق",
     "region": "الإشعارات"
+  },
+  "validation": {
+    "invalid": "تحقق من هذه القيمة وحاول مرة أخرى.",
+    "required": "هذا الحقل مطلوب.",
+    "unique": "هذه القيمة مستخدمة بالفعل."
   }
 }

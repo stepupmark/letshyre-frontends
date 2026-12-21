@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMemo, useRef, useState, type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
 
+import { useApiError } from "@/lib/api-error"
 import { DraftSaved } from "@/components/draft-saved"
 import { Wizard, type WizardStep } from "@/components/wizard"
 import { useStepErrors } from "@/hooks/use-step-errors"
@@ -63,6 +63,7 @@ export function CandidateOnboarding({
   onDone: (role: string) => void
 }) {
   const { t } = useTranslation(["candidateOnboarding", "common"])
+  const apiError = useApiError()
   const [start] = useState(startingDraft)
   const resumeBox = useRef<HTMLDivElement>(null)
   const [resume, setResume] = useState<ResumeState>(start.resume)
@@ -115,8 +116,8 @@ export function CandidateOnboarding({
     },
     onFailed: (error) => {
       setProgress(0)
-      const fields = error instanceof HttpError ? error.fieldErrors : undefined
-      const entries = Object.entries(fields ?? {})
+      const { fields, detail } = apiError(error)
+      const entries = Object.entries(fields)
       const forResume = entries.find(([field]) =>
         RESUME_FIELDS.includes(field)
       )?.[1]
@@ -132,11 +133,7 @@ export function CandidateOnboarding({
         ([field]) => !RESUME_FIELDS.includes(field) && !stepOf(fieldOf(field))
       )
       if ((!moved && !forResume) || unknown)
-        setFailed(
-          error instanceof HttpError && error.backendMessage
-            ? error.backendMessage
-            : t("submitFailed")
-        )
+        setFailed(detail ?? t("submitFailed"))
     },
   })
 

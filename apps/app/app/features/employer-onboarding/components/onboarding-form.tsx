@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 
+import { useApiError } from "@/lib/api-error"
 import { DraftSaved } from "@/components/draft-saved"
 import { Wizard, type WizardStep } from "@/components/wizard"
 import { useStepErrors } from "@/hooks/use-step-errors"
@@ -42,6 +42,7 @@ export function OnboardingForm({
   onSubmitted: () => void
 }) {
   const { t } = useTranslation("onboarding")
+  const apiError = useApiError()
   const [progress, setProgress] = useState(0)
   const [current, setCurrent] = useState<StepId>("company")
 
@@ -79,8 +80,8 @@ export function OnboardingForm({
     },
     onFailed: (error) => {
       setProgress(0)
-      const fields = error instanceof HttpError ? error.fieldErrors : undefined
-      const entries = Object.entries(fields ?? {})
+      const { fields, detail } = apiError(error)
+      const entries = Object.entries(fields)
       const known = entries
         .map(([name, message]) => [fieldOf(name), message] as const)
         .filter(([name]) => stepOf(name))
@@ -88,11 +89,7 @@ export function OnboardingForm({
         form.setError(name as keyof Values, { message })
       const moved = showFirst(known.map(([name]) => name))
       if (!moved || known.length < entries.length)
-        setFailed(
-          error instanceof HttpError && error.backendMessage
-            ? error.backendMessage
-            : t("submitFailed")
-        )
+        setFailed(detail ?? t("submitFailed"))
     },
   })
 

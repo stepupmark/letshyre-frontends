@@ -109,7 +109,12 @@
     "experience": "Experience",
     "noExperience": "None found on your resume.",
     "education": "Education",
-    "noEducation": "None found."
+    "noEducation": "None found.",
+    "fields": {
+      "email": "Email",
+      "phone": "Mobile number",
+      "name": "Full name"
+    }
   },
   "review": {
     "lead": "One last look. Check everything before you save your profile.",

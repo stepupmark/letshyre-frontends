@@ -109,7 +109,12 @@
     "experience": "Erfahrung",
     "noExperience": "In Ihrem Lebenslauf wurde keine Berufserfahrung gefunden.",
     "education": "Ausbildung",
-    "noEducation": "Nichts gefunden."
+    "noEducation": "Nichts gefunden.",
+    "fields": {
+      "email": "E-Mail",
+      "phone": "Handynummer",
+      "name": "Vollständiger Name"
+    }
   },
   "review": {
     "lead": "Ein letzter Blick. Prüfen Sie alles, bevor Sie Ihr Profil speichern.",

@@ -116,7 +116,10 @@
     "dayShort": "JJ",
     "monthShort": "MM",
     "yearShort": "AAAA",
-    "open": "Choisir dans le calendrier"
+    "open": "Choisir dans le calendrier",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "selected": "Sélectionné"
   },
   "filters": {
     "remove": "Retirer {{filter}}",
@@ -142,5 +145,10 @@
   "toast": {
     "close": "Fermer",
     "region": "Notifications"
+  },
+  "validation": {
+    "invalid": "Vérifiez cette valeur et réessayez.",
+    "required": "Ce champ est obligatoire.",
+    "unique": "Cette valeur est déjà utilisée."
   }
 }

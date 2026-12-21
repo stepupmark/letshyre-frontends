@@ -112,7 +112,10 @@
     "dayShort": "日",
     "monthShort": "月",
     "yearShort": "年",
-    "open": "カレンダーから選ぶ"
+    "open": "カレンダーから選ぶ",
+    "previousMonth": "前の月",
+    "nextMonth": "次の月",
+    "selected": "選択済み"
   },
   "filters": {
     "remove": "{{filter}}を解除",
@@ -138,5 +141,10 @@
   "toast": {
     "close": "閉じる",
     "region": "通知"
+  },
+  "validation": {
+    "invalid": "入力内容を確認して、もう一度お試しください。",
+    "required": "この項目は必須です。",
+    "unique": "この値はすでに使用されています。"
   }
 }

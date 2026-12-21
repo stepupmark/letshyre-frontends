@@ -114,7 +114,10 @@
     "dayShort": "DD",
     "monthShort": "MM",
     "yearShort": "JJJJ",
-    "open": "Kies in de kalender"
+    "open": "Kies in de kalender",
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "selected": "Geselecteerd"
   },
   "filters": {
     "remove": "{{filter}} verwijderen",
@@ -140,5 +143,10 @@
   "toast": {
     "close": "Sluiten",
     "region": "Meldingen"
+  },
+  "validation": {
+    "invalid": "Controleer deze waarde en probeer het opnieuw.",
+    "required": "Dit veld is verplicht.",
+    "unique": "Deze waarde is al in gebruik."
   }
 }

@@ -4,13 +4,14 @@ import { toast } from "sonner"
 
 import { errorToast } from "@/lib/error-toast"
 
-import { failureOf } from "../lib/failure"
+import { useInvitationFailure } from "../lib/failure"
 import { previewKey, templatesQuery } from "../queries/templates.queries"
 import type { Template } from "../schemas/template.schema"
 import { deleteTemplate } from "../services/templates.service"
 
 export function useDeleteTemplate({ onDeleted }: { onDeleted: () => void }) {
   const { t } = useTranslation("invitations")
+  const failureMessage = useInvitationFailure()
   const client = useQueryClient()
   return useMutation({
     mutationFn: (template: Template) => deleteTemplate(template.id),
@@ -23,9 +24,8 @@ export function useDeleteTemplate({ onDeleted }: { onDeleted: () => void }) {
       onDeleted()
     },
     onError: (error) => {
-      const failure = failureOf(error)
       errorToast(t("failed.delete"), {
-        description: failure.reason ?? t(failure.key),
+        description: failureMessage(error),
       })
     },
     onSettled: () =>

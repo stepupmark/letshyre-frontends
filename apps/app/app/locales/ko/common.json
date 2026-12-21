@@ -112,7 +112,10 @@
     "dayShort": "일",
     "monthShort": "월",
     "yearShort": "연도",
-    "open": "달력에서 선택"
+    "open": "달력에서 선택",
+    "previousMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "selected": "선택됨"
   },
   "filters": {
     "remove": "{{filter}} 해제",
@@ -138,5 +141,10 @@
   "toast": {
     "close": "닫기",
     "region": "알림"
+  },
+  "validation": {
+    "invalid": "입력한 값을 확인하고 다시 시도해 주세요.",
+    "required": "필수 입력 항목입니다.",
+    "unique": "이미 사용 중인 값입니다."
   }
 }

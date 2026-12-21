@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 
+import { serverText } from "@/lib/api-error"
 import { creditsQuery } from "@/lib/credits"
 
 import { createOrder, verifyPayment } from "../services/billing.service"
@@ -73,7 +74,7 @@ const failureOf = (error: unknown): Notice =>
 
 /** review → paying → razorpay → verifying → paid | unconfirmed. Closing Razorpay goes back to review. */
 export function useCheckout(item: CheckoutItem) {
-  const { t } = useTranslation("billing")
+  const { t, i18n } = useTranslation("billing")
   const queryClient = useQueryClient()
   const [coupon, setCoupon] = useState<string | null>(null)
   const [resumed] = useState(() => {
@@ -219,7 +220,8 @@ export function useCheckout(item: CheckoutItem) {
     coupon: applied,
     rejected:
       coupon && quote.data?.coupon && !quote.data.coupon.applied
-        ? (quote.data.coupon.error ?? t("checkout.coupon.rejected"))
+        ? (serverText(i18n.language, quote.data.coupon.error) ??
+          t("checkout.coupon.rejected"))
         : null,
     stage,
     busy,

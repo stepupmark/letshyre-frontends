@@ -5,7 +5,22 @@ import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
 
+import { serverText } from "@/lib/api-error"
+
 import type { ResumeProblemReason } from "../../lib/resume-status"
+
+const FIELD_LABELS = {
+  "phone number": "resume.fields.phone",
+  phone: "resume.fields.phone",
+  "mobile number": "resume.fields.phone",
+  email: "resume.fields.email",
+  "email address": "resume.fields.email",
+  name: "resume.fields.name",
+  "full name": "resume.fields.name",
+  skills: "resume.skills",
+  experience: "resume.experience",
+  education: "resume.education",
+} as const
 
 export function ResumeProblem({
   reason,
@@ -20,15 +35,24 @@ export function ResumeProblem({
 }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
   const fields = listFormat(i18n.language, { type: "conjunction" })
+  const labels = missing.flatMap((field) => {
+    if (i18n.language === "en") return [field]
+    const key = field.toLowerCase().replaceAll("_", " ")
+    return Object.hasOwn(FIELD_LABELS, key)
+      ? [t(FIELD_LABELS[key as keyof typeof FIELD_LABELS])]
+      : []
+  })
   return (
     <ErrorAlert>
       <CircleAlert />
-      <AlertTitle>{message ?? t("resume.failedTitle")}</AlertTitle>
+      <AlertTitle>
+        {serverText(i18n.language, message) ?? t("resume.failedTitle")}
+      </AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-3">
         <p className="text-pretty">
-          {reason === "incomplete"
+          {reason === "incomplete" && labels.length === missing.length
             ? t("resume.missing", {
-                fields: fields.format(missing),
+                fields: fields.format(labels),
                 count: missing.length,
               })
             : reason === "not-resume"

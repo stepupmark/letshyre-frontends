@@ -114,7 +114,10 @@
     "dayShort": "DD",
     "monthShort": "MM",
     "yearShort": "YYYY",
-    "open": "ক্যালেন্ডার থেকে বেছে নিন"
+    "open": "ক্যালেন্ডার থেকে বেছে নিন",
+    "previousMonth": "আগের মাস",
+    "nextMonth": "পরের মাস",
+    "selected": "নির্বাচিত"
   },
   "filters": {
     "remove": "{{filter}} সরান",
@@ -140,5 +143,10 @@
   "toast": {
     "close": "বন্ধ করুন",
     "region": "বিজ্ঞপ্তি"
+  },
+  "validation": {
+    "invalid": "এই তথ্য যাচাই করে আবার চেষ্টা করুন।",
+    "required": "এই ঘরটি পূরণ করা আবশ্যক।",
+    "unique": "এই তথ্য ইতিমধ্যেই ব্যবহৃত হচ্ছে।"
   }
 }

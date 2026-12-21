@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 import { useForm, type FieldPath } from "react-hook-form"
 
+import { useApiError } from "@/lib/api-error"
 import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { EMPTY, makeJobSchema, type JobValues } from "../lib/job-values"
@@ -35,6 +35,7 @@ export function useJobForm(
   { isNew }: { isNew: boolean }
 ) {
   const { t } = useTranslation("jobs")
+  const apiError = useApiError()
   const schema = useMemo(
     () =>
       makeJobSchema(
@@ -75,11 +76,10 @@ export function useJobForm(
   })
   useLiveErrors(form)
 
-  /** Puts the server's field errors on their fields; true if any landed. */
   const showServerErrors = (error: unknown) => {
-    const fields = error instanceof HttpError ? error.fieldErrors : undefined
+    const { fields } = apiError(error)
     let first: FieldPath<JobValues> | undefined
-    for (const [key, message] of Object.entries(fields ?? {})) {
+    for (const [key, message] of Object.entries(fields)) {
       const name = SERVER_FIELDS[key]
       if (!name) continue
       form.setError(name, { message })

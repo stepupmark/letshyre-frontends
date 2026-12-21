@@ -109,7 +109,12 @@
     "experience": "Ervaring",
     "noExperience": "Geen werkervaring gevonden in je cv.",
     "education": "Opleiding",
-    "noEducation": "Niets gevonden."
+    "noEducation": "Niets gevonden.",
+    "fields": {
+      "email": "E-mail",
+      "phone": "Mobiel nummer",
+      "name": "Volledige naam"
+    }
   },
   "review": {
     "lead": "Nog één keer bekijken. Controleer alles voordat u uw profiel opslaat.",

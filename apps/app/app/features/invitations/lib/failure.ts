@@ -1,4 +1,7 @@
 import { errorKey, HttpError } from "@workspace/api"
+import { useTranslation } from "@workspace/i18n/react"
+
+import { serverText } from "@/lib/api-error"
 
 const KEYS = {
   "errors.network": "failure.network",
@@ -8,15 +11,17 @@ const KEYS = {
 
 type Known = keyof typeof KEYS
 
-/** A refusal carries the server's own reason when it gave one. */
-export function failureOf(error: unknown) {
-  const key = errorKey(error, { fallback: "refused" })
-  if (key in KEYS) return { key: KEYS[key as Known], reason: undefined }
-  const reason =
-    error instanceof HttpError
-      ? (error.reasons[0] ??
-        Object.values(error.fieldErrors ?? {})[0] ??
-        error.backendMessage)
-      : undefined
-  return { key: "failure.refused" as const, reason }
+export function useInvitationFailure() {
+  const { t, i18n } = useTranslation("invitations")
+  return (error: unknown) => {
+    const key = errorKey(error, { fallback: "refused" })
+    if (key in KEYS) return t(KEYS[key as Known])
+    const reason =
+      error instanceof HttpError
+        ? (error.reasons[0] ??
+          Object.values(error.fieldErrors ?? {})[0] ??
+          error.backendMessage)
+        : undefined
+    return serverText(i18n.language, reason) ?? t("failure.refused")
+  }
 }

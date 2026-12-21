@@ -1,9 +1,9 @@
-import { HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { FieldPath, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
+import { useApiError } from "@/lib/api-error"
 import { errorToast } from "@/lib/error-toast"
 
 import { TEAM_KEY } from "../queries/team.queries"
@@ -27,6 +27,7 @@ export function useSaveMember({
   onSaved: (values: MemberValues) => void
 }) {
   const { t } = useTranslation("team")
+  const apiError = useApiError()
   const client = useQueryClient()
   return useMutation({
     mutationFn: (values: MemberValues) =>
@@ -45,20 +46,15 @@ export function useSaveMember({
       onSaved(values)
     },
     onError: (error) => {
-      const fields = error instanceof HttpError ? error.fieldErrors : undefined
+      const { fields, detail } = apiError(error)
       let placed = false
       for (const name of SERVER_FIELDS) {
-        const message = fields?.[name]
+        const message = fields[name]
         if (!message) continue
         form.setError(name, { message }, { shouldFocus: !placed })
         placed = true
       }
-      if (!placed)
-        errorToast(
-          error instanceof HttpError && error.backendMessage
-            ? error.backendMessage
-            : t("toast.saveFailed")
-        )
+      if (!placed) errorToast(detail ?? t("toast.saveFailed"))
     },
     onSettled: () => client.invalidateQueries({ queryKey: TEAM_KEY }),
   })

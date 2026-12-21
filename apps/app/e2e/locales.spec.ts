@@ -1,7 +1,8 @@
-import { expect, test } from "./fixtures"
+import ur from "../app/locales/ur/billing.json" with { type: "json" }
+import { appLocales } from "../scripts/locales"
+import { expect, fixture, reply, test } from "./fixtures"
 
-// Needs a build with these locales (I18N_PREVIEW=1); an English-only build skips it.
-// Malayalam has the longest text, so it catches most overflow.
+const { shipped } = appLocales()
 const LOCALES = [
   { lang: "hi", dir: "ltr" },
   { lang: "ml", dir: "ltr" },
@@ -24,6 +25,7 @@ for (const { lang, dir } of LOCALES) {
       context,
       signInAs,
     }) => {
+      test.skip(!shipped.includes(lang), "Locale unavailable in this build")
       await context.addCookies([
         { name: "lh_locale", value: lang, url: "http://localhost" },
       ])
@@ -32,10 +34,7 @@ for (const { lang, dir } of LOCALES) {
 
       const heading = page.getByRole("heading", { level: 1 })
       await expect(heading).toBeVisible()
-      test.skip(
-        (await page.locator("html").getAttribute("lang")) !== lang,
-        `this build doesn't ship ${lang}`
-      )
+      await expect(page.locator("html")).toHaveAttribute("lang", lang)
       await expect(page.locator("html")).toHaveAttribute("dir", dir)
       await expect(heading).not.toHaveText(/[A-Za-z]{3}/)
 
@@ -48,3 +47,40 @@ for (const { lang, dir } of LOCALES) {
     })
   }
 }
+
+test("Urdu checkout describes a rejected coupon in the selected language", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  test.skip(!shipped.includes("ur"), "Urdu unavailable in this build")
+  const quote = fixture("payment.v1.employer.calculate-token-cost.json")
+  await api({
+    "GET /payment/v1/employer/calculate-token-cost/": (route) => {
+      const code = new URL(route.request().url()).searchParams.get(
+        "coupon_code"
+      )
+      return reply(route, {
+        ...quote,
+        data: {
+          ...(quote.data as Record<string, unknown>),
+          coupon: code
+            ? { code, applied: false, error_message: "Expired coupon" }
+            : null,
+        },
+      })
+    },
+  })
+  await signInAs("employer")
+  await page.goto("/employer/billing?checkout=25-credits&lang=ur")
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+  const dialog = page.getByRole("dialog")
+  const coupon = ur.checkout.coupon
+  await dialog.getByRole("button", { name: coupon.toggle }).click()
+  const input = dialog.getByLabel(coupon.label, { exact: true })
+  await expect(input).toHaveAttribute("dir", "ltr")
+  await input.fill("EXPIRED")
+  await dialog.getByRole("button", { name: coupon.apply }).click()
+  await expect(input).toHaveAccessibleDescription(coupon.rejected)
+  await expect(dialog).not.toContainText("Expired coupon")
+})

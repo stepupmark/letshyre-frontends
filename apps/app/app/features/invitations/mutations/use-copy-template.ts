@@ -4,7 +4,7 @@ import { toast } from "sonner"
 
 import { errorToast } from "@/lib/error-toast"
 
-import { failureOf } from "../lib/failure"
+import { useInvitationFailure } from "../lib/failure"
 import { templatesQuery } from "../queries/templates.queries"
 import type { Template } from "../schemas/template.schema"
 import { copyTemplate } from "../services/templates.service"
@@ -15,6 +15,7 @@ export function useCopyTemplate({
   onCopied: (template: Template) => void
 }) {
   const { t } = useTranslation("invitations")
+  const failureMessage = useInvitationFailure()
   const client = useQueryClient()
   return useMutation({
     mutationFn: ({ source, name }: { source: Template; name: string }) =>
@@ -28,9 +29,8 @@ export function useCopyTemplate({
       onCopied(template)
     },
     onError: (error) => {
-      const failure = failureOf(error)
       errorToast(t("failed.copy"), {
-        description: failure.reason ?? t(failure.key),
+        description: failureMessage(error),
       })
     },
   })

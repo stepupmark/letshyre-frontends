@@ -108,7 +108,12 @@
     "experience": "職歴",
     "noExperience": "履歴書に職歴が見つかりませんでした。",
     "education": "学歴",
-    "noEducation": "見つかりませんでした。"
+    "noEducation": "見つかりませんでした。",
+    "fields": {
+      "email": "メールアドレス",
+      "phone": "携帯電話番号",
+      "name": "氏名"
+    }
   },
   "review": {
     "lead": "最後の確認です。プロフィールを保存する前に、すべての内容を確認してください。",

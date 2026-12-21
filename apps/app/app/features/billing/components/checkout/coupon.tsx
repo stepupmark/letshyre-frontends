@@ -73,6 +73,7 @@ export function Coupon({ checkout }: { checkout: Checkout }) {
           <Input
             id={id}
             value={code}
+            dir="ltr"
             autoComplete="off"
             autoCapitalize="characters"
             spellCheck={false}

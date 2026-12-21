@@ -110,7 +110,12 @@
     "experience": "Expérience",
     "noExperience": "Aucune expérience trouvée dans votre CV.",
     "education": "Formation",
-    "noEducation": "Rien trouvé."
+    "noEducation": "Rien trouvé.",
+    "fields": {
+      "email": "E-mail",
+      "phone": "Numéro de mobile",
+      "name": "Nom complet"
+    }
   },
   "review": {
     "lead": "Un dernier coup d'œil. Vérifiez tout avant d'enregistrer votre profil.",

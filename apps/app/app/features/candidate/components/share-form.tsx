@@ -1,6 +1,5 @@
 import { dateTimeFormat } from "@workspace/i18n"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { HttpError } from "@workspace/api"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -22,6 +21,7 @@ import { CalendarClock, Share2 } from "lucide-react"
 import { useId, useMemo, useState } from "react"
 import { Controller, useForm, useWatch, type FieldPath } from "react-hook-form"
 
+import { useApiError } from "@/lib/api-error"
 import { errorToast } from "@/lib/error-toast"
 import { TextField } from "@/components/text-field"
 import { asciiDigits, checkOnBlur } from "@/lib/forms"
@@ -60,6 +60,7 @@ export function ShareForm({
   onCreated: (link: ShareLink) => void
 }) {
   const { t } = useTranslation(["candidate", "common"])
+  const apiError = useApiError()
   const jobId = useId()
   const schema = useMemo(
     () =>
@@ -99,10 +100,10 @@ export function ShareForm({
   const create = useCreateShareLink(unlockId, {
     onCreated,
     onFailed: (error) => {
-      const fields = error instanceof HttpError ? error.fieldErrors : undefined
+      const { fields } = apiError(error)
       let placed = false
       for (const name of FIELDS) {
-        const message = fields?.[name]
+        const message = fields[name]
         if (!message) continue
         form.setError(name, { message })
         placed = true

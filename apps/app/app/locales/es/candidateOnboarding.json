@@ -110,7 +110,12 @@
     "experience": "Experiencia",
     "noExperience": "No encontramos experiencia en tu currículum.",
     "education": "Formación",
-    "noEducation": "No se encontró nada."
+    "noEducation": "No se encontró nada.",
+    "fields": {
+      "email": "Correo electrónico",
+      "phone": "Número de móvil",
+      "name": "Nombre completo"
+    }
   },
   "review": {
     "lead": "Un último vistazo. Revise todo antes de guardar su perfil.",
