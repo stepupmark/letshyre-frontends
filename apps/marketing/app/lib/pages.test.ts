@@ -5,13 +5,15 @@ import {
   FURTHER_READING,
   listedLocales,
   REPLACED_BY,
+  REVIEWED_LOCALES,
   UNLISTED_PAGES,
 } from "./pages"
 
 describe("what search engines are told", () => {
   it("names only reviewed locales in hreflang, and none from an unreviewed page", () => {
-    expect(listedLocales("en", ["en", "hi", "ar"])).toEqual(["en"])
-    expect(listedLocales("hi", ["en", "hi", "ar"])).toEqual([])
+    const published = [...REVIEWED_LOCALES, "unreviewed"]
+    expect(listedLocales("en", published)).toEqual(REVIEWED_LOCALES)
+    expect(listedLocales("unreviewed", published)).toEqual([])
   })
 
   it("never lists a retiring page, since it 404s once its successor ships", () => {

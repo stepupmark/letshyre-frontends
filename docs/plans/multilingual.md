@@ -322,31 +322,32 @@ Until then, mark English API text with `lang="en"` so screen readers pronounce i
 
 ### 5.3 Native review
 
-1. Build a preview with `I18N_PREVIEW=1`, so a reviewer sees every screen in context.
-2. Review in the order of decision 3: sign-in, billing, legal and error text first, then the rest.
-3. Add the locale to `reviewed.json` and to `REVIEWED_LOCALES` in `apps/marketing/app/lib/pages.ts` in
-   the same change, so both sites agree. For marketing that also puts the locale in the sitemap and
-   hreflang, and removes `noindex`.
-4. Record who reviewed it and when. Better still, keep one shared list that both apps read.
+App availability and marketing indexing have separate approvals. Follow the
+[review procedure](../i18n-glossary.md#recording-native-review) for each project.
 
-## Phase 6: tests
+## Phase 6 — Controlled rollout
 
-The app has no browser test in any language but English. Keep new ones small:
+Start with English and Hindi. Keep Hindi in app preview and leave its published marketing
+pages out of search until the corresponding review is recorded. Suggested later groups are
+Telugu, Tamil, Kannada and Malayalam, then Bengali, Urdu and Arabic, then French, Spanish,
+German, Portuguese, Italian and Dutch, then Japanese, Korean, Indonesian and Russian.
 
-- **App:** one Playwright spec for Hindi, Malayalam and Arabic that opens sign-in, the dashboard,
-  invitations and billing at 360 px. It checks `lang`, `dir`, translated headings and no sideways
-  scrolling. Malayalam has the widest text, so it catches most overflow.
-- **Marketing:** add the same width check for `/ml` and `/ta` home and pricing to `i18n.spec.ts`.
-- **Pseudo-locale:** `configureI18n({ pseudo })` exists but nothing turns it on. Connect it to a
-  development-only variable so long text shows up before translation.
-
-### What shipped
-
-- `apps/app/e2e/locales.spec.ts` checks hi, ml and ar on four pages at 360 px. An English-only build
-  skips it, so CI runs it after the app's specs on a build made with `I18N_PREVIEW=1`.
-- `i18n.spec.ts` checks `/ml`, `/ta` and their pricing pages at 360 px. It found the pricing table
-  scrolling sideways in Tamil: plan cells didn't wrap, and now do.
-- `VITE_PSEUDO_LOCALE=true` turns on the pseudo-locale in the app's dev server only.
+1. Run `node tooling/i18n/quality.ts`. Give the reviewer the English and translated copy,
+   flagged keys and critical revisions. Check sign-in, billing, legal and error text first.
+2. Use a local review build with `VITE_ENV=staging`, `I18N_PREVIEW=1`,
+   `VITE_LANGUAGE_SWITCHER=true` and `VITE_INDEXABLE=false`. Use localhost URLs and an empty
+   cookie domain. The beta marketing host shares the live app and cannot isolate a preview.
+3. Verify sign-in, dashboard, invitations and billing on a phone-width screen. Switch
+   languages on pricing, follow registration into the app and return to the marketing root.
+   Check that the saved language survives and the app retains entered form values.
+4. Record each sign-off separately. Run `node tooling/i18n/quality.ts --verify`. Build with
+   `VITE_ENV=production` and `I18N_PREVIEW` unset. Compare the app's emitted catalogs with
+   its approved list. Check marketing canonicals, robots, hreflang and sitemap membership
+   against its own approvals. Untranslated guides must still return 404.
+5. After deployment, check the smoke results for the saved-language redirect and localized
+   home page. Watch for missing keys, failed catalog requests and sign-in or checkout errors.
+   If a release regresses, redeploy the affected project's last good artifact and revert
+   its approval change before the next build. Leave the other project's approvals intact.
 
 ## Later
 

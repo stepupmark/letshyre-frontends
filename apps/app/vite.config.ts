@@ -9,9 +9,6 @@ import { appLocales } from "./scripts/locales.ts"
 
 const LOCALES_DIR = join(import.meta.dirname, "app/locales")
 
-// like import.meta.glob over the locales, but only the ones that ship, so
-// unreviewed catalogs stay out of the build; each locale's loaders sit in their
-// own chunk, so the initial bundle carries one import per locale, not per file
 function catalogs({
   shipped: locales,
   reviewed,
@@ -91,7 +88,13 @@ function devProxy(mode: string): Record<string, ProxyOptions> | undefined {
 }
 
 export default defineConfig(({ mode, command, isPreview }) => {
-  parseEnv(loadEnv(mode, import.meta.dirname, "VITE_"))
+  const env = parseEnv(loadEnv(mode, import.meta.dirname, "VITE_"))
+  if (
+    command === "build" &&
+    env.VITE_ENV === "production" &&
+    process.env.I18N_PREVIEW === "1"
+  )
+    throw new Error("I18N_PREVIEW cannot be enabled for a production build")
   const dev = command === "serve" && !isPreview && mode === "development"
   const locales = appLocales(dev)
 

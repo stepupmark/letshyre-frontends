@@ -70,11 +70,8 @@ export const REPLACED_BY: Partial<Record<PageId, PageId>> = {
 /** Never indexed or in the sitemap: retiring pages, which 404 once replaced. */
 export const UNLISTED_PAGES: readonly PageId[] = ["interview"]
 
-/**
- * Locales whose translations a person has reviewed (ADR 0007). Others are published for readers
- * but noindex, and left out of hreflang and the sitemap.
- */
-const REVIEWED_LOCALES: readonly string[] = ["en"]
+// Unreviewed pages stay readable but out of search results (ADR 0007).
+export const REVIEWED_LOCALES: readonly string[] = ["en"]
 
 export const isReviewed = (lang: string) => REVIEWED_LOCALES.includes(lang)
 

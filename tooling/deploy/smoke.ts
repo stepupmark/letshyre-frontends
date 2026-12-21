@@ -25,6 +25,7 @@ const cspHeader =
 const client = join(ROOT, "apps", app, "build", "client")
 
 interface Expect {
+  localeCookie?: string
   status: number
   location?: string
   type?: RegExp
@@ -36,11 +37,12 @@ interface Expect {
 const failures: string[] = []
 
 // an edge location that's still taking the invalidation can drop a request; three tries cover it
-async function fetchRetrying(url: string): Promise<Response> {
+async function fetchRetrying(url: string, locale?: string): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await fetch(url, {
         redirect: "manual",
+        headers: locale ? { cookie: "lh_locale=" + locale } : {},
         signal: AbortSignal.timeout(10_000),
       })
     } catch (error) {
@@ -54,7 +56,7 @@ async function check(path: string, expect: Expect, base = `https://${host}`) {
   const url = base + path
   let response: Response
   try {
-    response = await fetchRetrying(url)
+    response = await fetchRetrying(url, expect.localeCookie)
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
     console.log(`✖ ${url}`)
@@ -123,7 +125,6 @@ if (app === "marketing") {
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(
     readFileSync(join(client, "en/index.html"), "utf8")
   )
-  // a page in English that a reviewed locale doesn't have yet: it must 404 there, not redirect
   const englishOnly = readdirSync(join(client, "en"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
@@ -135,9 +136,12 @@ if (app === "marketing") {
     headers: { "cache-control": /private, no-store/ },
   })
   await check("/?utm_source=smoke", {
+    localeCookie: "hi",
     status: 302,
-    location: "/en?utm_source=smoke",
+    location: "/hi?utm_source=smoke",
+    headers: { "cache-control": /private, no-store/ },
   })
+  await check("/hi", page)
   await check("/en/", { status: 301, location: "/en" })
   await check("/en/pricing/index.html", {
     status: 301,

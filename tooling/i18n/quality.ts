@@ -2,8 +2,8 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 
-import { isReviewed } from "../../apps/marketing/app/lib/pages.ts"
-import { LOCALES } from "../../packages/i18n/src/config.ts"
+import { REVIEWED_LOCALES } from "../../apps/marketing/app/lib/pages.ts"
+import { isLocale, LOCALES } from "../../packages/i18n/src/config.ts"
 import type { Catalog } from "../../packages/i18n/src/create-i18n.ts"
 import { BLOCKING, flatten } from "../../packages/i18n/src/node/checks.ts"
 import {
@@ -68,6 +68,15 @@ function revision(app: Project, catalogs: Map<string, Catalog>) {
   return createHash("sha256").update(JSON.stringify(data)).digest("hex")
 }
 
+function validReviewDate(date: string) {
+  const parsed = new Date(date + "T00:00:00Z")
+  return (
+    Number.isFinite(parsed.getTime()) &&
+    parsed <= new Date() &&
+    parsed.toISOString().slice(0, 10) === date
+  )
+}
+
 function report(app: Project) {
   const dir = join(root, "apps", app, "app/locales")
   const catalogs = readCatalogs(dir)
@@ -79,7 +88,11 @@ function report(app: Project) {
       ? (JSON.parse(
           readFileSync(join(dir, "reviewed.json"), "utf8")
         ) as string[])
-      : LOCALES.filter(isReviewed)
+      : REVIEWED_LOCALES
+  if (!reviewed.includes("en") || reviewed.some((lang) => !isLocale(lang)))
+    throw new Error(
+      app + ": reviewed locales must include English and use supported codes"
+    )
   const locales = LOCALES.map((locale) => {
     const target = catalogs.get(locale) ?? new Map<string, Catalog>()
     const translation = revision(app, target)
@@ -91,7 +104,7 @@ function report(app: Project) {
       (approval?.source !== source ||
         approval.translation !== translation ||
         !approval.reviewer?.trim() ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(approval.date))
+        !validReviewDate(approval.date))
     if (needsReview) {
       console.error(
         `${app}/${locale}: renew native review for ${critical[app].join(", ")}`
