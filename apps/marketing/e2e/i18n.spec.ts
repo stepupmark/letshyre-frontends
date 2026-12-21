@@ -31,7 +31,7 @@ test.describe("language menu", () => {
   test.use({ axeAtEnd: false })
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("/en/pricing")
+    await page.goto("/en/pricing?utm_source=demo#plans")
     await page
       .getByRole("contentinfo")
       .getByRole("button", { name: /language/i })
@@ -44,15 +44,14 @@ test.describe("language menu", () => {
     await axe(page, "[role=dialog]")
   })
 
-  test("remembers the chosen language in a cookie", async ({
+  test("switches language without losing the query or anchor", async ({
     page,
     context,
   }) => {
-    await page.getByRole("dialog").getByRole("link").first().click()
+    await page.getByRole("dialog").locator('a[hreflang="hi"]').click()
+    await expect(page).toHaveURL(/\/hi\/pricing\?utm_source=demo#plans$/)
     const cookies = await context.cookies()
-    expect(cookies.find((c) => c.name === "lh_locale")?.value).toMatch(
-      /^[a-z]{2}$/
-    )
+    expect(cookies.find((c) => c.name === "lh_locale")?.value).toBe("hi")
   })
 })
 

@@ -32,8 +32,16 @@ export function writeLocaleCookie(
   locale: Locale,
   options?: { domain?: string }
 ) {
+  const domain = options?.domain?.toLowerCase().replace(/^\./, "")
+  const host = location.hostname
+  const shared =
+    domain &&
+    domain.includes(".") &&
+    !/^[\d.]+$/.test(domain) &&
+    (host === domain || host.endsWith(`.${domain}`))
+
   document.cookie = serializeLocaleCookie(locale, {
-    ...options,
+    domain: shared ? domain : undefined,
     secure: location.protocol === "https:",
   })
 }

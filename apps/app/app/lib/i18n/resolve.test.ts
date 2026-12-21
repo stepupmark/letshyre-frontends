@@ -1,28 +1,45 @@
-import { expect, test } from "vitest"
+// @vitest-environment jsdom
 
-import { resolveLocale } from "./resolve"
+import { expect, test, vi } from "vitest"
+
+import { initialLocale } from "./resolve"
 
 const ready = ["en", "de", "hi"] as const
 
-test("the site's link wins, then the saved choice, then the browser, then English", () => {
-  const languages = ["de-DE"]
-  expect(resolveLocale({ linked: "hi", saved: "de", languages, ready })).toBe(
-    "hi"
+test("a supported marketing link persists across reloads and keeps checkout state", () => {
+  document.cookie = "lh_locale=de; Path=/"
+  history.replaceState(
+    { idx: 1 },
+    "",
+    "/employer/billing?checkout=a%2Bb&lang=hi#plans"
   )
-  expect(resolveLocale({ linked: null, saved: "hi", languages, ready })).toBe(
-    "hi"
-  )
-  expect(
-    resolveLocale({ saved: null, languages: ["fr-FR", "de-AT"], ready })
-  ).toBe("de")
-  expect(resolveLocale({ saved: null, languages: ["fr"], ready })).toBe("en")
+
+  expect(initialLocale(ready, ".letshyre.ai")).toBe("hi")
+  expect(location.search + location.hash).toBe("?checkout=a%2Bb#plans")
+  expect(history.state).toEqual({ idx: 1 })
+  expect(initialLocale(ready)).toBe("hi")
 })
 
-test("a language the app doesn't ship falls through to the next choice", () => {
-  expect(
-    resolveLocale({ linked: "ar", saved: "hi", languages: [], ready })
-  ).toBe("hi")
-  expect(
-    resolveLocale({ linked: "xx", saved: "ar", languages: ["ar"], ready })
-  ).toBe("en")
+test("an unavailable language leaves the saved preference intact", () => {
+  document.cookie = "lh_locale=hi; Path=/"
+  history.replaceState(null, "", "/?lang=ar")
+
+  expect(initialLocale(ready)).toBe("hi")
+  expect(location.search).toBe("")
+  expect(document.cookie).toContain("lh_locale=hi")
+})
+
+test("browser fallback never replaces an unavailable saved language", () => {
+  document.cookie = "lh_locale=ar; Path=/"
+  history.replaceState(null, "", "/?lang=xx")
+  const languages = vi
+    .spyOn(navigator, "languages", "get")
+    .mockReturnValue(["fr", "de-AT"])
+  try {
+    expect(initialLocale(ready)).toBe("de")
+    expect(initialLocale(["en"])).toBe("en")
+    expect(document.cookie).toContain("lh_locale=ar")
+  } finally {
+    languages.mockRestore()
+  }
 })

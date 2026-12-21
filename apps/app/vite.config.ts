@@ -66,9 +66,10 @@ function devProxy(mode: string): Record<string, ProxyOptions> | undefined {
   }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command, isPreview }) => {
   parseEnv(loadEnv(mode, import.meta.dirname, "VITE_"))
-  const locales = appLocales().shipped
+  const dev = command === "serve" && !isPreview && mode === "development"
+  const locales = appLocales(dev).shipped
 
   return {
     resolve: { tsconfigPaths: true },

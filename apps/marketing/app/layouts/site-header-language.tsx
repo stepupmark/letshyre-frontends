@@ -2,6 +2,7 @@ import { LanguageSwitcher } from "@workspace/blocks/language-switcher"
 import { LOCALES, localePath, writeLocaleCookie } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import type { ComponentProps } from "react"
+import { useLocation } from "react-router"
 
 import { usePageLocales } from "@/hooks/use-page-locales"
 import { env } from "@/lib/env"
@@ -11,10 +12,10 @@ type Props = Pick<
   "display" | "side" | "closeOnScroll" | "className"
 >
 
-/** Lists the locales this page is published in, or every home when there's no page (the 404). */
 export function SiteLanguageSwitcher(props: Props) {
   const { t } = useTranslation("common")
   const lang = useLocale()
+  const { search, hash } = useLocation()
   const { locales, path } = usePageLocales()
 
   if (!env.VITE_LANGUAGE_SWITCHER) return null
@@ -27,7 +28,7 @@ export function SiteLanguageSwitcher(props: Props) {
       label={t("nav.language")}
       searchLabel={t("nav.searchLanguage")}
       emptyLabel={t("nav.noLanguage")}
-      hrefFor={(l) => localePath(l, path)}
+      hrefFor={(l) => localePath(l, path) + search + hash}
       onSelect={(l) => {
         writeLocaleCookie(l, { domain: env.VITE_COOKIE_DOMAIN })
       }}
