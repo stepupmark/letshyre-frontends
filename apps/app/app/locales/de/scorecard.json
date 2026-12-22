@@ -7,7 +7,7 @@
   "header": {
     "unnamed": "Kandidat",
     "fresher": "Berufseinsteiger",
-    "matchedTo": "Passend zu {{job}}",
+    "matchedTo": "Passend zur Stelle {{job}}",
     "yours": "Ihre Interview-Scorecard",
     "taken": "Interview am {{date}}"
   },
@@ -17,9 +17,9 @@
     "notScored": "Nicht bewertet",
     "basedOn_one": "Basiert auf {{count}} beantworteten Frage",
     "basedOn_other": "Basiert auf {{count}} beantworteten Fragen",
-    "howScored": "Wie wird bewertet?",
-    "howScoredBody": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Nutzen Sie die Bewertung als Ausgangspunkt für Ihre Entscheidung, nicht als Ersatz dafür.",
-    "howScoredYours": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie dann auf Klarheit, Relevanz und Tiefe. Arbeitgeber, die Ihr Profil freischalten, sehen dieselben Bewertungen, die Verbesserungsbereiche sind also ein guter Startpunkt."
+    "howScored": "Wie entsteht diese Bewertung?",
+    "howScoredBody": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie auf Klarheit, Relevanz und Tiefe. Nutzen Sie das Ergebnis als Ausgangspunkt für Ihre Entscheidung, nicht als Ersatz dafür.",
+    "howScoredYours": "Der KI-Interviewer bewertet jede Antwort im Hinblick auf die Rolle und prüft sie auf Klarheit, Relevanz und Tiefe. Arbeitgeber, die Ihr Profil freischalten, sehen dieselben Ergebnisse. Die Verbesserungsbereiche sind daher ein guter Ausgangspunkt."
   },
   "ring": {
     "score": "Gesamtergebnis {{score}} von 100"
@@ -28,23 +28,23 @@
     "heading": "Auf einen Blick",
     "strength": "Größte Stärke",
     "probe": "Nachfragen lohnt sich",
-    "improve": "Daran arbeiten",
+    "improve": "Verbesserungsbedarf",
     "match": "Passung zur Stelle",
     "seeWrong": "Falsche Antworten ansehen",
     "viewFit": "Passung ansehen"
   },
   "chapters": {
     "match": "Wie gut Profil und Antworten zu dieser Rolle passen.",
-    "communication": "Wie klar und sicher die eigenen Gedanken erklärt wurden.",
-    "types": "Ergebnisse für jede Art von beantworteter Frage.",
+    "communication": "Wie klar und sicher der Gedankengang erklärt wurde.",
+    "types": "Ergebnisse für jede Art von Frage.",
     "insights": "Was aufgefallen ist und wo sich genaueres Nachfragen lohnt.",
-    "recording": "Sehen Sie sich das Interview an und hören Sie es in eigenen Worten.",
+    "recording": "Sehen Sie sich das Interview im Original an.",
     "profile": "Erfahrung, Ausbildung und Links aus dem Profil.",
-    "answers": "Jede Frage, die Antwort und wie sie bewertet wurde."
+    "answers": "Jede Frage mit Antwort und Bewertung."
   },
   "footer": {
-    "sharedBy": "{{company}} hat diese Bewertung mit Ihnen geteilt",
-    "shared": "Diese Bewertung wurde mit Ihnen geteilt",
+    "sharedBy": "{{company}} hat diese Scorecard mit Ihnen geteilt",
+    "shared": "Diese Scorecard wurde mit Ihnen geteilt",
     "body": "Alle Kandidaten durchlaufen dasselbe strukturierte KI-Interview, daher sind die Ergebnisse vergleichbar.",
     "about": "Was ist {{app}}?"
   },
@@ -54,15 +54,15 @@
     "overall": "Gesamt",
     "role": "Rolle",
     "skills": "Fähigkeiten",
-    "why": "Warum dieser Match"
+    "why": "Darum passt es"
   },
   "metrics": {
     "heading": "Kommunikation",
     "clarity": "Klarheit",
     "relevance": "Relevanz",
     "confidence": "Selbstsicherheit",
-    "depth": "Gedankentiefe",
-    "keyConcept": "Abgedeckte Kernkonzepte"
+    "depth": "Gedankliche Tiefe",
+    "keyConcept": "Behandelte Kernkonzepte"
   },
   "types": {
     "heading": "Nach Fragetyp",
@@ -83,11 +83,11 @@
   "recording": {
     "heading": "Aufzeichnung",
     "unsupported": "Ihr Browser kann diese Aufzeichnung nicht abspielen.",
-    "failed": "Die Aufzeichnung wurde nicht geladen. Der Link ist vielleicht abgelaufen.",
+    "failed": "Die Aufzeichnung konnte nicht geladen werden. Der Link ist vielleicht abgelaufen.",
     "retry": "Erneut versuchen",
     "length": "Länge {{time}}",
     "expired": "Der Link zu dieser Aufzeichnung ist abgelaufen.",
-    "otherBrowser": "Versuchen Sie es in einem anderen Browser."
+    "otherBrowser": "Öffnen Sie sie in einem anderen Browser."
   },
   "profile": {
     "heading": "Profil",
@@ -107,7 +107,7 @@
   "answers": {
     "heading": "Antworten",
     "none": "Dieses Interview hat keine beantworteten Fragen.",
-    "expandAll": "Alle erweitern",
+    "expandAll": "Alle ausklappen",
     "collapseAll": "Alle einklappen",
     "number": "Frage {{number}}",
     "noQuestion": "Fragetext nicht verfügbar",
@@ -115,7 +115,7 @@
     "assessment": "Bewertung",
     "correct": "Richtig",
     "wrong": "Falsch",
-    "chosen": "Gewählte Antwort",
+    "chosen": "Gegebene Antwort",
     "correctAnswer": "Richtige Antwort",
     "noAnswer": "Keine Antwort gegeben.",
     "noCode": "Kein Code eingereicht.",
@@ -135,7 +135,7 @@
       "label": "Antworten filtern",
       "all": "Alle",
       "wrong": "Falsch",
-      "status": "{{shown}} von {{total}} Antworten werden angezeigt"
+      "status": "{{shown}} von {{total}} Antworten angezeigt"
     }
   },
   "toc": {
@@ -151,18 +151,18 @@
   "unavailable": {
     "invalid": {
       "title": "Dieser Link funktioniert nicht",
-      "body": "Er ist vielleicht falsch geschrieben oder wurde entfernt. Bitten Sie die Person, die ihn geteilt hat, um einen neuen Link."
+      "body": "Der Link enthält vielleicht einen Tippfehler oder wurde entfernt. Bitten Sie die Person, die ihn geteilt hat, um einen neuen Link."
     },
     "expired": {
       "title": "Dieser Link ist abgelaufen",
-      "body": "Geteilte Scorecards sind nur begrenzt verfügbar. Bitten Sie die Person, die sie geteilt hat, um einen neuen Link."
+      "body": "Geteilte Scorecards sind nur für begrenzte Zeit verfügbar. Bitten Sie die Person, die den Link geteilt hat, um einen neuen."
     },
     "limit": {
       "title": "Dieser Link hat sein Aufruflimit erreicht",
       "body": "Bitten Sie die Person, die ihn geteilt hat, um einen neuen Link."
     },
     "unavailable": {
-      "title": "Diese Scorecard wurde nicht geladen",
+      "title": "Diese Scorecard konnte nicht geladen werden",
       "body": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal."
     },
     "retry": "Erneut versuchen"
@@ -170,22 +170,22 @@
   "breakdown": {
     "title": "Woraus sich dieses Ergebnis zusammensetzt",
     "share": "Fragen: {{count}} von {{total}}",
-    "note": "Wie stark jeder Teil zählt, hängt von der Rolle ab. Diese Ergebnisse ergeben zusammen also nicht direkt das Gesamtergebnis."
+    "note": "Wie stark jeder Teil zählt, hängt von der Rolle ab. Die Teilergebnisse ergeben zusammengezählt daher nicht das Gesamtergebnis."
   },
   "compare": {
     "title": "Kandidaten vergleichen",
     "lead": "Interviewergebnisse nebeneinander. Das höchste Ergebnis jeder Zeile ist hervorgehoben.",
-    "criteria": "Kriterium",
-    "summary": "Überblick",
+    "criteria": "Kriterien",
+    "summary": "Zusammenfassung",
     "overall": "Gesamtergebnis",
     "highest": "Höchster Wert",
-    "tooFewTitle": "Wählen Sie mindestens zwei Kandidaten",
-    "tooFewBody": "Wählen Sie zwei oder drei freigeschaltete Kandidaten, um ihre Bewertungen nebeneinander zu vergleichen.",
-    "back": "Zurück zu freigeschalteten Kandidaten",
+    "tooFewTitle": "Wählen Sie mindestens zwei Kandidaten aus",
+    "tooFewBody": "Wählen Sie zwei oder drei freigeschaltete Kandidaten aus, um ihre Scorecards nebeneinander zu vergleichen.",
+    "back": "Zurück zu den freigeschalteten Kandidaten",
     "interviewedFor": "Interview für {{role}}",
     "remove": "{{name}} aus dem Vergleich entfernen",
-    "failed": "Diese Scorecard wurde nicht geladen.",
-    "errorTitle": "Diese Scorecards wurden nicht geladen.",
+    "failed": "Diese Scorecard konnte nicht geladen werden.",
+    "errorTitle": "Diese Scorecards konnten nicht geladen werden.",
     "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   }
 }

@@ -2,14 +2,14 @@
   "title": "Interview-Leitfaden",
   "lead": "Vom Download bis zur ersten Frage: So läuft es Schritt für Schritt ab.",
   "tip": "Tipp:",
-  "needTitle": "Das brauchst du",
+  "needTitle": "Das brauchen Sie",
   "needs": {
     "camera": "Eine funktionierende Kamera",
     "mic": "Ein Mikrofon",
     "screen": "Bildschirmfreigabe",
-    "room": "Einen ruhigen, hellen Raum"
+    "room": "Ein ruhiger, gut beleuchteter Raum"
   },
-  "mobileNote": "Interviews laufen auf einem Computer. Öffne diese Seite dort, um die App zu laden.",
+  "mobileNote": "Interviews laufen auf einem Computer. Öffnen Sie diese Seite dort, um die Desktop-App zu laden.",
   "phases": {
     "setup": "Einrichten",
     "security": "Sicherheitsprüfungen",
@@ -26,35 +26,35 @@
     },
     "dashboard": {
       "title": "Im Dashboard starten",
-      "body": "Wählen Sie „Interview starten“. Die App prüft Ihren Computer, bevor sich etwas anderes öffnet."
+      "body": "Klicken Sie auf „Take Interview“. Die App prüft Ihren Computer, bevor sich etwas anderes öffnet."
     },
     "clearEnv": {
       "title": "Andere Apps schließen",
       "body": "Browser, Bildschirmrekorder, KI-Assistenten und Videoanruf-Apps müssen geschlossen sein, bevor es weitergeht.",
-      "tip": "Beende sie auch über die Menüleiste oder den Infobereich, nicht nur ihre Fenster."
+      "tip": "Beenden Sie die Apps auch über die Menüleiste oder den Infobereich. Es reicht nicht, nur die Fenster zu schließen."
     },
     "permissions": {
       "title": "Kamera, Mikrofon und Bildschirm erlauben",
-      "body": "Alle drei werden für die Aufsicht gebraucht. Erlauben Sie jedes, wenn Ihr Computer fragt."
+      "body": "Alle drei Zugriffe sind für die Aufsicht nötig. Erlauben Sie jeden, wenn Ihr Computer danach fragt."
     },
     "verifyId": {
-      "title": "Bestätigen, dass Sie es sind",
-      "body": "Lesen Sie einen kurzen Satz laut vor, dann nimmt die Kamera ein Foto auf, das mit Ihrem Profilfoto verglichen wird.",
+      "title": "Identität bestätigen",
+      "body": "Lesen Sie einen kurzen Satz laut vor. Danach nimmt die Kamera ein Foto auf, das mit Ihrem Profilfoto verglichen wird.",
       "tip": "Schauen Sie in einem gut beleuchteten Raum direkt in die Kamera."
     },
     "chooseRole": {
       "title": "Rolle wählen",
-      "body": "Wählen Sie die Rolle, für die Sie das Interview führen. Vorausgewählt ist die aus Ihrem Profil."
+      "body": "Wählen Sie die Rolle, für die Sie das Interview absolvieren. Vorausgewählt ist die Rolle aus Ihrem Profil."
     },
     "begin": {
-      "title": "Beginnen",
-      "body": "Das Interview öffnet sich im Vollbild mit laufender Aufzeichnung. Beantworten Sie jede Frage in ihrer Zeit; Sie können zwischen Fragen wechseln, bis der Timer abläuft."
+      "title": "Interview beginnen",
+      "body": "Das Interview öffnet sich im Vollbild und wird aufgezeichnet. Beantworten Sie jede Frage in der vorgegebenen Zeit. Bis der Timer abläuft, können Sie zwischen den Fragen wechseln."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Anmelden",
-    "takeInterview": "Interview starten",
+    "takeInterview": "Take Interview",
     "clear": "Alles bereit",
     "camera": "Kamera",
     "mic": "Mikrofon",
@@ -66,7 +66,7 @@
       "c": "Produktdesigner"
     },
     "fromProfile": "Profil",
-    "recording": "Aufnahme",
+    "recording": "Aufzeichnung",
     "timer": "Noch 1:30",
     "question": "Frage 1",
     "next": "Weiter"

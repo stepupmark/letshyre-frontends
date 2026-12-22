@@ -4,10 +4,10 @@
   "nav": {
     "interviewGuide": "Interview-Leitfaden",
     "employerGuide": "Leitfaden für Arbeitgeber",
-    "candidateGuide": "Leitfaden für Bewerber",
+    "candidateGuide": "Leitfaden für Kandidaten",
     "interviewGuideDesc": "So absolvieren Sie Ihr KI-Interview, Schritt für Schritt",
-    "employerGuideDesc": "So funktioniert Einstellen bei LetsHyre, von der Registrierung bis zur Shortlist",
-    "candidateGuideDesc": "So funktioniert LetsHyre für dich, von der Registrierung bis zum Interviewtag",
+    "employerGuideDesc": "So funktioniert Recruiting mit LetsHyre, von der Registrierung bis zur engeren Wahl",
+    "candidateGuideDesc": "So funktioniert LetsHyre für Sie, von der Registrierung bis zum Interviewtag",
     "pricing": "Preise",
     "about": "Über uns",
     "contact": "Kontakt",
@@ -18,14 +18,14 @@
     "searchLanguage": "Sprache suchen",
     "noLanguage": "Keine Sprache gefunden",
     "logoAlt": "LetsHyre-Startseite",
-    "toggle": "Navigation umschalten",
+    "toggle": "Navigation ein- oder ausblenden",
     "close": "Menü schließen",
-    "siteNavigation": "Seitennavigation",
+    "siteNavigation": "Website-Navigation",
     "primaryAria": "Hauptnavigation",
     "mobileAria": "Mobile Navigation"
   },
   "footer": {
-    "tagline": "Stellen Sie die richtigen Leute ein – mit KI-Interviews, die Kandidaten anhand ihres Lebenslaufs bewerten.",
+    "tagline": "Stellen Sie die richtigen Menschen ein, mit KI-Interviews, die Kandidaten anhand ihres Lebenslaufs bewerten.",
     "product": "Produkt",
     "candidates": "Kandidaten",
     "company": "Unternehmen",
@@ -42,17 +42,17 @@
     "links": {
       "interviewGuide": "Interview-Leitfaden",
       "employerGuide": "Leitfaden für Arbeitgeber",
-      "candidateGuide": "Leitfaden für Bewerber",
+      "candidateGuide": "Leitfaden für Kandidaten",
       "downloadApp": "App herunterladen",
       "pricing": "Preise",
       "about": "Über uns",
       "blog": "Blog",
       "terms": "Allgemeine Geschäftsbedingungen",
       "privacy": "Datenschutzerklärung",
-      "refund": "Rückerstattungsrichtlinie",
+      "refund": "Rückerstattungs­richtlinie",
       "contact": "Kontakt",
       "employerRegister": "Arbeitgeberkonto erstellen",
-      "candidateRegister": "Bewerberprofil erstellen"
+      "candidateRegister": "Kandidatenprofil erstellen"
     },
     "nav": "Fußzeile",
     "opensApp": "(öffnet die LetsHyre-App)",
@@ -63,10 +63,10 @@
     "emailLabel": "E-Mail-Adresse",
     "subscribe": "Abonnieren",
     "subscribing": "Wird abonniert…",
-    "subscribed": "Abonnement erfolgreich gespeichert.",
-    "subscribeFailed": "Abonnement fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "subscribed": "Ihr Abonnement wurde gespeichert.",
+    "subscribeFailed": "Das Abonnieren hat nicht geklappt. Bitte versuchen Sie es erneut.",
     "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein.",
-    "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.",
+    "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@company.com.",
     "privacy": "Jederzeit abbestellbar. Lesen Sie unsere <pp>Datenschutzerklärung</pp>."
   },
   "pageState": {
@@ -80,16 +80,16 @@
     "goBack": "Zurück",
     "inEnglish": "Auf Englisch lesen",
     "moved": "Zur neuen Seite",
-    "report": "Sollte dieser Link funktionieren? <report>Sagen Sie es uns</report>.",
+    "report": "Müsste dieser Link funktionieren? <report>Sagen Sie es uns</report>.",
     "reportSubject": "Defekter Link auf letshyre.ai"
   },
   "error": {
     "label": "Fehler",
-    "title": "Diese Seite wurde nicht geladen",
-    "body": "Bei uns ist etwas schiefgelaufen. Lade die Seite neu, um es erneut zu versuchen, oder kontaktiere uns, wenn das Problem bleibt.",
+    "title": "Diese Seite konnte nicht geladen werden",
+    "body": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu oder kontaktieren Sie uns, falls es weiterhin passiert.",
     "retry": "Erneut versuchen",
     "goHome": "Zur Startseite",
-    "report": "Klappt es immer noch nicht? <report>Sag uns Bescheid</report>.",
+    "report": "Klappt es immer noch nicht? <report>Sagen Sie es uns</report>.",
     "reportSubject": "Seitenfehler auf letshyre.ai",
     "reference": "Fehler-ID {{id}}",
     "details": "Technische Details"
@@ -101,7 +101,7 @@
     "reject": "Ablehnen"
   },
   "legal": {
-    "related": "Verwandte Dokumente",
+    "related": "Zugehörige Dokumente",
     "manageCookies": "Cookie-Einstellungen verwalten",
     "copyLink": "Link zu „{{title}}“ kopieren",
     "linkCopied": "Link kopiert",
@@ -110,10 +110,10 @@
   "support": {
     "title": "Noch Fragen?",
     "body": "Schreiben Sie uns, unser Support-Team hilft Ihnen weiter.",
-    "contact": "Kontakt"
+    "contact": "Kontakt aufnehmen"
   },
   "theme": {
     "toggle": "Zwischen hellem und dunklem Design wechseln"
   },
-  "furtherReading": "Weiterlesen"
+  "furtherReading": "Mehr zum Thema"
 }

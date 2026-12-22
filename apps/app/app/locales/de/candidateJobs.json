@@ -1,18 +1,18 @@
 {
   "find": {
     "title": "Jobs finden",
-    "lead": "Entdecken Sie Stellen, die zu Ihren Fähigkeiten und Zielen passen.",
+    "lead": "Entdecken Sie Jobs, die zu Ihren Fähigkeiten und Zielen passen.",
     "titleFor": "{{q}}-Jobs",
     "titleIn": "{{q}}-Jobs in {{location}}",
     "titleWhere": "Jobs in {{location}}"
   },
   "applications": {
     "title": "Meine Bewerbungen",
-    "lead": "Wo jede Bewerbung steht und was als Nächstes passiert.",
+    "lead": "Der Stand jeder Bewerbung und wie es weitergeht.",
     "stages": "Bewerbungsphasen",
-    "countFailed": "Anzahl nicht geladen",
+    "countFailed": "Anzahl konnte nicht geladen werden",
     "find": "Auf dieser Seite suchen",
-    "noMatch": "Nichts auf dieser Seite passt zu „{{q}}“.",
+    "noMatch": "Auf dieser Seite passt nichts zu „{{q}}“.",
     "clearFind": "Suche löschen",
     "appliedOn": "Beworben am {{date}}",
     "viewJob": "Job ansehen",
@@ -20,7 +20,7 @@
     "count_other": "{{count}} Bewerbungen"
   },
   "filters": {
-    "keyword": "Titel, Skill oder Stichwort",
+    "keyword": "Jobtitel, Fähigkeit oder Stichwort",
     "location": "Stadt",
     "search": "Suchen",
     "title": "Filter",
@@ -31,7 +31,7 @@
     "doneCount_other": "{{count}} Jobs anzeigen",
     "type": "Anstellungsart",
     "industry": "Branche",
-    "experienceTitle": "Deine Erfahrung",
+    "experienceTitle": "Ihre Berufserfahrung",
     "experienceAny": "Beliebig",
     "salaryTitle": "Mindestgehalt",
     "salaryAny": "Beliebig",
@@ -40,14 +40,14 @@
     "fewerIndustries": "Weniger anzeigen",
     "findIndustry": "Branche suchen",
     "noIndustry": "Keine Branche gefunden",
-    "hideApplied": "Jobs ausblenden, auf die ich mich beworben habe",
+    "hideApplied": "Jobs ausblenden, auf die ich mich schon beworben habe",
     "clearFilters": "Filter zurücksetzen",
     "clearField": "{{field}} leeren",
     "recent": "Letzte Suchen",
     "editSearch": "Suche bearbeiten",
-    "fresher": "Berufseinstieg",
-    "experienceHintAny": "Ziehen, um Jobs zu deinen Jahren zu finden",
-    "experienceHint": "Jobs, deren Spanne deine Jahre einschließt",
+    "fresher": "Berufseinsteiger",
+    "experienceHintAny": "Regler ziehen, um passende Jobs für Ihre Berufserfahrung zu sehen",
+    "experienceHint": "Jobs, die zu Ihrer Berufserfahrung passen",
     "reset": "Zurücksetzen",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
@@ -82,7 +82,7 @@
   "results_other": "<n>{{count}}</n> Jobs",
   "found_one": "{{count}} Job gefunden",
   "found_other": "{{count}} Jobs gefunden",
-  "showing": "{{from}}–{{to}} werden angezeigt",
+  "showing": "{{from}}–{{to}} angezeigt",
   "searching": "Suche läuft…",
   "new": "Neu",
   "closesToday": "Endet heute",
@@ -90,28 +90,28 @@
   "closesIn_other": "Endet in {{count}} Tagen",
   "empty": {
     "title": "Gerade keine offenen Jobs",
-    "body": "Jede Woche kommen neue Rollen hinzu. Schauen Sie bald wieder vorbei oder halten Sie Ihre Scorecard aktuell, damit Arbeitgeber Sie finden.",
+    "body": "Jede Woche kommen neue Jobs hinzu. Schauen Sie bald wieder vorbei oder halten Sie Ihre Scorecard aktuell, damit Arbeitgeber Sie finden.",
     "filteredTitle": "Keine Jobs passen zu diesen Filtern",
-    "filteredBody": "Entferne einen davon oder setze alle zurück.",
+    "filteredBody": "Entfernen Sie einen Filter oder setzen Sie alle zurück.",
     "Applied": {
       "title": "Noch keine Bewerbungen",
       "body": "Jobs, auf die Sie sich bewerben, erscheinen hier mit ihrem aktuellen Stand."
     },
     "Shortlisted": {
       "title": "Noch nicht in der engeren Wahl",
-      "body": "Wenn ein Arbeitgeber Sie in die engere Wahl nimmt, erscheint der Job hier."
+      "body": "Wenn ein Arbeitgeber Sie in die engere Wahl nimmt, wandert der Job hierher."
     },
     "Selected": {
       "title": "Noch keine Zusagen",
       "body": "Jobs, bei denen ein Arbeitgeber Sie auswählt, erscheinen hier."
     },
     "Rejected": {
-      "title": "Hier ist nichts",
+      "title": "Hier ist nichts zu sehen",
       "body": "Bewerbungen, die nicht geklappt haben, erscheinen hier."
     }
   },
   "company": "Unternehmen",
-  "untitled": "Rolle ohne Titel",
+  "untitled": "Job ohne Titel",
   "moreSkills": "+{{count}} weitere",
   "status": {
     "Applied": "Beworben",
@@ -125,28 +125,28 @@
     "facts": "Jobdetails",
     "experience": "Erfahrung",
     "salary": "Gehalt",
-    "type": "Jobart",
+    "type": "Anstellungsart",
     "industry": "Branche",
     "openings": "Offene Stellen",
-    "deadline": "Bewerben bis",
+    "deadline": "Bewerbungsfrist",
     "skills": "Gesuchte Fähigkeiten",
-    "about": "Über die Rolle",
+    "about": "Über den Job",
     "noDescription": "Der Arbeitgeber hat keine Beschreibung hinzugefügt."
   },
   "apply": {
     "button": "Bewerben",
-    "sending": "Bewerbung läuft…",
+    "sending": "Bewerbung wird gesendet…",
     "done": "Beworben",
     "track": "Meine Bewerbungen ansehen",
-    "failed": "Ihre Bewerbung ist nicht durchgegangen. Versuchen Sie es gleich noch einmal.",
-    "needsInterviewTitle": "Machen Sie zuerst Ihr KI-Interview",
+    "failed": "Ihre Bewerbung konnte nicht gesendet werden. Versuchen Sie es gleich noch einmal.",
+    "needsInterviewTitle": "Absolvieren Sie zuerst Ihr KI-Interview",
     "needsInterviewBody": "Sie können sich bewerben, sobald Sie ein KI-Interview abgeschlossen haben.",
-    "takeInterview": "So machen Sie das Interview",
-    "alreadyTaken": "Schon erledigt? Bewerben",
+    "takeInterview": "So läuft das Interview ab",
+    "alreadyTaken": "Schon absolviert? Jetzt bewerben",
     "notInterviewed": "Sie haben noch an keinem KI-Interview teilgenommen."
   },
   "next": {
-    "guide": "So funktioniert das Interview",
+    "guide": "So läuft das Interview ab",
     "findJobs": "Jobs finden"
   },
   "job": {
@@ -156,12 +156,12 @@
     },
     "posted": "Veröffentlicht {{time}}",
     "application": "Ihre Bewerbung",
-    "closed": "Bewerbung geschlossen",
-    "closedBody": "Die Bewerbungsfrist für diese Stelle ist abgelaufen.",
-    "alreadyApplied": "Sie haben sich auf diese Stelle beworben",
+    "closed": "Bewerbungsfrist abgelaufen",
+    "closedBody": "Für diesen Job können Sie sich nicht mehr bewerben.",
+    "alreadyApplied": "Sie haben sich auf diesen Job beworben",
     "where": "Arbeitsort",
-    "notFoundTitle": "Diese Stelle ist nicht mehr verfügbar",
-    "notFoundBody": "Der Arbeitgeber hat sie vielleicht besetzt oder entfernt.",
-    "errorTitle": "Diese Stelle wurde nicht geladen"
+    "notFoundTitle": "Dieser Job ist nicht verfügbar",
+    "notFoundBody": "Der Arbeitgeber hat ihn vielleicht besetzt oder entfernt.",
+    "errorTitle": "Dieser Job konnte nicht geladen werden"
   }
 }

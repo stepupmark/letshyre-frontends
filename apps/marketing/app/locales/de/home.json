@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "LetsHyre: KI-Recruiting für erfahrene Fachkräfte",
-    "description": "Erfahrene Fachkräfte nach Belegen einstellen: KI-Lebenslaufanalyse, rollenbasierte Interviews, prüfbare Scorecards."
+    "description": "Erfahrene Fachkräfte auf Basis von Fakten einstellen: KI-Lebenslaufanalyse, rollenbasierte Interviews und nachprüfbare Scorecards."
   },
   "hero": {
     "eyebrow": "KI-Recruiting für erfahrene Fachkräfte",
-    "title": "Einstellen nach Belegen,",
-    "accent": "nicht nach Hoffnung.",
-    "description": "Jeder Kandidat bringt eine KI-Lebenslaufanalyse, rollenbasierte Interview-Scores und die vollständige Aufzeichnung mit. Lesen Sie zuerst die Belege und schalten Sie dann die Menschen frei, die einen Anruf wert sind.",
+    "title": "Einstellen mit Fakten,",
+    "accent": "nicht auf gut Glück.",
+    "description": "Zu jedem Kandidaten gibt es eine KI-Lebenslaufanalyse, Ergebnisse aus rollenbasierten Interviews und die vollständige Aufzeichnung. Sehen Sie sich zuerst die Fakten an und schalten Sie dann die Menschen frei, mit denen sich ein Gespräch lohnt.",
     "ctaHiring": "Ich stelle ein",
-    "ctaCandidate": "Ich suche eine Stelle",
+    "ctaCandidate": "Ich suche einen Job",
     "reassurance": "10 kostenlose Credits für Arbeitgeber. Für Fachkräfte immer kostenlos.",
     "photo": "Eine illustrierte Recruiterin prüft Lebensläufe mit einer Lupe.",
     "skip": "Rundgang überspringen",
@@ -19,12 +19,12 @@
       "name": "Vyshnavi Rao",
       "role": "Frontend-Entwicklerin · 7 Jahre",
       "summary": "Ergebnisorientierte Frontend-Entwicklerin und echte Teamplayerin, mit Leidenschaft für skalierbare, nutzerzentrierte Produkte.",
-      "skills": "Skills",
+      "skills": "Fähigkeiten",
       "claims": [
         "React-Expertin",
-        "10x-Entwicklerin",
+        "10x Engineer",
         "Lernt schnell",
-        "Starke Kommunikatorin"
+        "Kommunikationsstark"
       ],
       "experience": "Berufserfahrung",
       "jobs": [
@@ -44,24 +44,24 @@
   },
   "proof": {
     "eyebrow": "Warum LetsHyre",
-    "title": "Ein Lebenslauf zeigt Ihnen, was jemand",
+    "title": "Ein Lebenslauf sagt Ihnen, was jemand",
     "claims": "behauptet.",
-    "shows": "Ein Interview",
-    "interview": "zeigt es Ihnen.",
+    "shows": "zeigt es Ihnen.",
+    "interview": "Ein Interview",
     "stages": [
       {
         "label": "Was auf Ihrem Tisch landet",
-        "body": "Hunderte Lebensläufe, die sich gleich lesen und beeindrucken sollen.",
+        "body": "Hunderte Lebensläufe, die sich alle gleich lesen und beeindrucken sollen.",
         "photo": "Ein illustrierter Stapel Lebensläufe unter einer Lupe."
       },
       {
-        "label": "Was LetsHyre zuerst tut",
+        "label": "Was LetsHyre zuerst macht",
         "body": "Jeder Kandidat absolviert ein rollenbasiertes KI-Interview, bevor Sie ihn sehen.",
         "photo": "Ein illustrierter Kandidat erklärt seine Antworten in einem KI-Interview an seinem Laptop."
       },
       {
         "label": "Was Sie vor dem Anruf lesen",
-        "body": "Scores, eine Scorecard und die Aufzeichnung, damit Sie vergleichen, wie Menschen denken.",
+        "body": "Ergebnisse, eine Scorecard und die Aufzeichnung. So vergleichen Sie, wie Menschen denken.",
         "photo": "Eine illustrierte Interviewerin und ein Kandidat im Gespräch an einem kleinen Tisch."
       }
     ]
@@ -72,36 +72,36 @@
     "progress": "Schritt {{n}} von {{total}}",
     "steps": [
       {
-        "title": "Stelle ausschreiben",
-        "body": "Fügen Sie Ihre Stellenbeschreibung ein. LetsHyre erfasst die Rolle, die Skills und die Erfahrung, die Sie brauchen.",
+        "title": "Stelle veröffentlichen",
+        "body": "Fügen Sie Ihre Stellenbeschreibung ein. LetsHyre liest die Rolle, die Fähigkeiten und die Erfahrung aus, die Sie brauchen.",
         "photo": "Eine illustrierte Recruiterin an ihrem Schreibtisch veröffentlicht eine Stellenanzeige über ihr Tablet."
       },
       {
-        "title": "Kandidaten in Ihrem Pool finden",
+        "title": "Kandidaten im Pool finden",
         "body": "Öffnen Sie den Kandidatenpool, wählen Sie Ihre veröffentlichte Stelle und gehen Sie zu „Von der KI gefundene Kandidaten“.",
-        "photo": "Eine illustrierte Hiring-Managerin blickt auf ihr Tablet, während die besten Treffer in einer Menge von Kandidaten markiert werden."
+        "photo": "Eine illustrierte Personalverantwortliche blickt auf ihr Tablet, während in einer Menge von Kandidaten die passendsten eingekreist werden."
       },
       {
         "title": "Kandidaten-Einblicke ansehen",
-        "body": "Vergleichen Sie Kandidaten nach KI-Match, Skills, Rollenpassung, Interviews und Erfahrung und schalten Sie dann frei, um alle Details zu sehen.",
-        "photo": "Eine illustrierte Kandidatin neben ihren Match-Scores für Rolle, Skills, Interviews und Erfahrung, die vollständigen Einblicke gesperrt."
+        "body": "Vergleichen Sie Kandidaten nach KI-Match, Fähigkeiten, Rollenpassung, Interviews und Erfahrung. Schalten Sie sie dann frei, um alle Details zu sehen.",
+        "photo": "Eine illustrierte Kandidatin neben ihren Match-Scores für Rolle, Fähigkeiten, Interviews und Erfahrung, die vollständigen Einblicke sind gesperrt."
       },
       {
         "title": "Kontakt aufnehmen und einstellen",
         "body": "Sehen Sie Lebenslauf, Interviewvideo, Scorecard und Details des freigeschalteten Kandidaten, nehmen Sie Kontakt auf und setzen Sie Ihren Einstellungsprozess fort.",
-        "photo": "Eine illustrierte Hiring-Managerin schüttelt einem Kandidaten die Hand, nachdem sie sich über LetsHyre verbunden haben."
+        "photo": "Eine illustrierte Personalverantwortliche schüttelt einem Kandidaten die Hand, nachdem sie über LetsHyre in Kontakt gekommen sind."
       }
     ],
     "cards": {
       "job": {
-        "label": "Eine Stellenbeschreibung für eine Senior Frontend-Entwicklerin mit vier erkannten Anforderungen: React, TypeScript, 5+ Jahre und remote.",
+        "label": "Eine Stellenbeschreibung für einen Senior-Frontend-Entwickler mit vier erkannten Anforderungen: React, TypeScript, 5+ Jahre und Remote.",
         "kicker": "Stellenbeschreibung",
-        "title": "Senior Frontend-Entwicklerin",
+        "title": "Senior-Frontend-Entwickler",
         "found": "4 Anforderungen erkannt",
         "chips": ["React", "TypeScript", "5+ Jahre", "Remote"]
       },
       "shortlist": {
-        "label": "Von der KI gefundene Kandidaten für die Stelle Senior Frontend-Entwicklerin, nach KI-Match sortiert: Vyshnavi Rao 86, Arjun Mehta 74 und Meera Shah 68.",
+        "label": "Von der KI gefundene Kandidaten für die Stelle Senior-Frontend-Entwickler, nach KI-Match sortiert: Vyshnavi Rao 86, Arjun Mehta 74 und Meera Shah 68.",
         "title": "Von der KI gefundene Kandidaten",
         "match": "KI-Match",
         "people": [
@@ -123,13 +123,13 @@
         ]
       },
       "insights": {
-        "label": "Kandidaten-Einblicke zu Vyshnavi Rao: KI-Match 86 von 100, Skills 88, Rollenpassung 84, Interviews 78 und Erfahrung 90. Alle Details werden mit einem Credit freigeschaltet.",
+        "label": "Einblicke zu Vyshnavi Rao: KI-Match 86 von 100, Fähigkeiten 88, Rollenpassung 84, Interviews 78 und Erfahrung 90. Alle Details lassen sich mit einem Credit freischalten.",
         "kicker": "Kandidaten-Einblicke",
         "score": "86",
         "outOf": "/100",
         "rows": [
           {
-            "label": "Skills",
+            "label": "Fähigkeiten",
             "score": 88
           },
           {
@@ -161,9 +161,9 @@
   },
   "professionals": {
     "eyebrow": "Für Fachkräfte",
-    "title": "Einmal interviewen.",
+    "title": "Ein Interview.",
     "accent": "Monatelang gefunden werden.",
-    "body": "Sie hat ein rollenbasiertes KI-Interview in der Desktop-App gemacht, wann es ihr passte. 90 Tage lang liegt ihre Scorecard im Talentpool, wo Arbeitgeber, die für ihre Rolle suchen, sie finden. Für Fachkräfte ist es kostenlos.",
+    "body": "Sie hat ein rollenbasiertes KI-Interview in der Desktop-App absolviert, zu einer Zeit, die ihr passte. 90 Tage lang bleibt ihre Scorecard im Talentpool, wo Arbeitgeber sie finden, die für ihre Rolle einstellen. Für Fachkräfte ist das kostenlos.",
     "photo": "Eine illustrierte Fachkraft steht im Scheinwerferlicht, verbunden mit den Unternehmen ringsum.",
     "interviews": [
       {
@@ -172,7 +172,7 @@
       },
       {
         "label": "Interview 2",
-        "role": "Eine weitere Rolle oder ein neuer Versuch"
+        "role": "Eine andere Rolle oder ein neuer Versuch"
       },
       {
         "label": "Interview 3",
@@ -185,16 +185,12 @@
     "download": "App herunterladen"
   },
   "pricing": {
-    "eyebrow": "Bezahlen pro Freischaltung",
-    "title": "Zahlen Sie nur für die Menschen,",
+    "eyebrow": "Zahlen pro Freischaltung",
+    "title": "Zahlen Sie nur für Menschen,",
     "accent": "die Sie kennenlernen möchten.",
     "photo": "Eine Reihe von Kandidaten steht auf einer LetsHyre-Plattform, und die Person, die Sie freischalten, leuchtet blau.",
     "body": "Vergleichen Sie alle kostenlos. Ein Credit schaltet Lebenslauf, Kontaktdaten und Aufzeichnung frei, damit Sie sich auf Ihre Art melden können.",
-    "points": [
-      "Kein Abonnement",
-      "Credits verfallen nie",
-      "Kostenlos für Fachkräfte"
-    ],
+    "points": ["Kein Abo", "Credits verfallen nie", "Kostenlos für Fachkräfte"],
     "cta": "Mit 10 kostenlosen Credits starten",
     "more": "Preise ansehen"
   },
@@ -212,22 +208,22 @@
     "items": [
       {
         "q": "Was ist LetsHyre?",
-        "a": "LetsHyre ist eine KI-Recruiting-Plattform für erfahrene Fachkräfte. Kandidaten werden durch KI-Lebenslaufanalyse, rollenbasierte KI-Interviews und Skill-Scorecards geprüft, und Arbeitgeber finden sie per KI-Matching."
+        "a": "LetsHyre ist eine KI-Recruiting-Plattform für erfahrene Fachkräfte. Kandidaten werden durch KI-Lebenslaufanalyse, rollenbasierte KI-Interviews und Skill-Scorecards geprüft, und Arbeitgeber finden sie über das KI-Matching."
       },
       {
         "q": "Für wen ist LetsHyre?",
-        "a": "Für Arbeitgeber und HR-Teams, die erfahrene Leute einstellen, und für erfahrene Fachkräfte, auch in der Kündigungsfrist, die mehr als einen Lebenslauf für sich sprechen lassen wollen."
+        "a": "Für Arbeitgeber und HR-Teams, die erfahrene Menschen einstellen, und für erfahrene Fachkräfte, auch in der Kündigungsfrist, für die mehr sprechen soll als nur ein Lebenslauf."
       },
       {
         "q": "Was erhält ein Arbeitgeber, wenn er einen Kandidaten freischaltet?",
-        "a": "Den Lebenslauf, die Kontaktdaten, Dokumente, die KI-Skill-Scorecard und die vollständige Aufzeichnung des KI-Interviews. Danach kontaktieren Sie den Kandidaten und setzen den Prozess außerhalb von LetsHyre fort."
+        "a": "Den Lebenslauf, die Kontaktdaten, Dokumente, die KI-Skill-Scorecard und die vollständige Aufzeichnung des KI-Interviews. Danach kontaktieren Sie den Kandidaten und setzen den Einstellungsprozess außerhalb von LetsHyre fort."
       },
       {
         "q": "Wie werden Kandidaten bewertet?",
-        "a": "Jeder Kandidat absolviert rollenbasierte KI-Interviews, und jedes Interview ergibt eine Skill-Scorecard. LetsHyre kombiniert sie mit der Lebenslaufanalyse zu einem LetsHyre-Score, Job-Match und Skill-Match für jede Rolle."
+        "a": "Jeder Kandidat absolviert rollenbasierte KI-Interviews, und aus jedem Interview entsteht eine Skill-Scorecard. LetsHyre kombiniert sie mit der Lebenslaufanalyse und zeigt für jede Rolle einen LetsHyre-Score, einen Job-Match und einen Skill-Match."
       },
       {
-        "q": "Wie viele Interviews kann ein Kandidat machen?",
+        "q": "Wie viele Interviews kann ein Kandidat absolvieren?",
         "a": "Bis zu drei, für drei verschiedene Rollen oder mehrere Versuche für dieselbe Rolle."
       },
       {
@@ -236,25 +232,25 @@
       },
       {
         "q": "Kostet LetsHyre Fachkräfte etwas?",
-        "a": "Nein. LetsHyre ist für Fachkräfte kostenlos. Arbeitgeber zahlen nur mit Credits, wenn sie einen Kandidaten freischalten."
+        "a": "Nein. LetsHyre ist für Fachkräfte kostenlos. Arbeitgeber zahlen nur dann mit Credits, wenn sie einen Kandidaten freischalten."
       },
       {
         "q": "Ist jede Funktion schon verfügbar?",
-        "a": "LetsHyre ist im Early Access, und neue Funktionen kommen laufend hinzu. Wenn etwas fehlt, das Sie brauchen, kontaktieren Sie uns und sagen Sie uns, was Sie brauchen."
+        "a": "LetsHyre ist im Early Access und es kommen neue Funktionen hinzu. Falls Ihnen etwas fehlt, kontaktieren Sie uns und sagen Sie uns, was Sie brauchen."
       }
     ]
   },
   "final": {
     "title": "Starten Sie mit passenden Kandidaten,",
     "accent": "nicht mit einem Stapel Lebensläufe.",
-    "description": "Und wenn Sie diejenige oder derjenige sind, die eingestellt werden: Zeigen Sie mehr als Ihren Lebenslauf.",
+    "description": "Und falls Sie selbst eine Stelle suchen: Zeigen Sie mehr als Ihren Lebenslauf.",
     "photo": "Fünf illustrierte Fachkräfte stehen nebeneinander, verbunden durch ein Netz aus Linien."
   },
   "chatbot": {
     "title": "LetsHyre-Assistent",
-    "subtitle": "Fragen Sie uns alles",
+    "subtitle": "Fragen Sie uns, was Sie möchten",
     "launcherAria": "Chat-Assistenten öffnen",
-    "greeting": "Fragen zum Recruiting? Frag mich.",
+    "greeting": "Fragen zum Recruiting? Fragen Sie mich.",
     "dismiss": "Schließen",
     "close": "Chat schließen"
   }

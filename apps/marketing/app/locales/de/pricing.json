@@ -2,24 +2,24 @@
   "meta": {
     "title": "Preise: Zahlen pro Freischaltung | letshyre.ai",
     "description": "Starten Sie mit 10 kostenlosen Credits und kaufen Sie nur bei Bedarf nach, ohne Abo. Jede Freischaltung enthält Profil, Scorecard und Aufzeichnung.",
-    "name": "LetsHyre Preise",
-    "schemaDescription": "Credit-Tarife zum Freischalten KI-interviewter Kandidaten auf LetsHyre, vom kostenlosen Einstieg bis zu individuellen Tarifen für große Teams.",
+    "name": "LetsHyre-Preise",
+    "schemaDescription": "Credit-Tarife zum Freischalten von Kandidaten mit KI-Interview auf LetsHyre, vom kostenlosen Einstieg bis zu individuellen Tarifen für große Teams.",
     "crumb": "Preise"
   },
   "hero": {
     "eyebrow": "Preise",
     "title": "Zahlen Sie nur für die <hl>Kandidaten, die Sie freischalten</hl>.",
-    "body": "Credits schalten Kandidaten frei, die bereits ein LetsHyre-KI-Interview abgeschlossen haben. Sie kaufen sie einmal, es gibt keine Monatsrechnung und sie verfallen nicht.",
+    "body": "Mit Credits schalten Sie Kandidaten frei, die bereits ein KI-Interview bei LetsHyre abgeschlossen haben. Sie kaufen sie einmalig. Es gibt keine Monatsrechnung und die Credits verfallen nicht.",
     "includes": "Jede Freischaltung enthält",
     "items": [
       "Kandidatenprofil und Lebenslauf",
-      "KI-Interview-Scorecard",
+      "Scorecard aus dem KI-Interview",
       "Interviewaufzeichnung"
     ]
   },
   "plans": {
     "heading": "Tarife",
-    "note": "Preise in indischen Rupien, ohne GST, die im Checkout hinzukommt.",
+    "note": "Preise in indischen Rupien, ohne GST. Die GST wird an der Kasse hinzugerechnet.",
     "credits_one": "{{count}} Credit",
     "credits_other": "{{count}} Credits",
     "rate": "Jeder Credit kostet {{price}}, egal welchen Tarif Sie wählen.",
@@ -30,8 +30,8 @@
     "recommended": "Empfohlen",
     "free": {
       "name": "Free",
-      "audience": "Testen Sie es an einer echten Stelle",
-      "priceNote": "bei Registrierung",
+      "audience": "Zum Testen an einer echten Stelle",
+      "priceNote": "bei der Registrierung",
       "cta": "Kostenlos starten"
     },
     "pro": {
@@ -49,8 +49,8 @@
     },
     "custom": {
       "name": "Individuell",
-      "audience": "Für hohes Volumen und Personalagenturen",
-      "price": "Sprechen wir",
+      "audience": "Für viele Einstellungen und Personalagenturen",
+      "price": "Auf Anfrage",
       "priceNote": "Preis nach Volumen",
       "cta": "Mit dem Vertrieb sprechen",
       "features": ["Alles aus Business", "Credits passend zu Ihrem Bedarf"]
@@ -60,22 +60,22 @@
       "oneTime": "Einmalzahlung",
       "noRenewal": "Keine automatische Verlängerung",
       "noExpiry": "Credits verfallen nie",
-      "razorpay": "Sicherer Checkout mit Razorpay"
+      "razorpay": "Sichere Zahlung mit Razorpay"
     }
   },
   "compare": {
     "title": "Tarife vergleichen",
-    "body": "Jeder Tarif schaltet dieselben Kandidateninformationen frei. Unterschiede gibt es nur bei der Zahl der Credits und der Möglichkeit, aufzuladen.",
+    "body": "Jeder Tarif schaltet dieselben Kandidateninformationen frei. Unterschiede gibt es nur bei der Zahl der Credits und bei der Möglichkeit, Credits aufzuladen.",
     "caption": "Was jeder Tarif enthält",
     "feature": "Funktion",
-    "picker": "Tarif zum Vergleich",
+    "picker": "Tarif für den Vergleich",
     "rows": {
       "credits": "Enthaltene Credits",
       "profiles": "Kandidatenprofil und Lebenslauf",
-      "scorecards": "KI-Interview-Scorecard",
+      "scorecards": "Scorecard aus dem KI-Interview",
       "recordings": "Interviewaufzeichnung",
       "topUps": "Zusätzliche Credits kaufen",
-      "validity": "Ablauf der Credits"
+      "validity": "Verfall der Credits"
     },
     "values": {
       "included": "Enthalten",
@@ -95,7 +95,7 @@
     "ctaLabel_other": "{{count}} Credits für {{price}} kaufen",
     "ctaLabelNoPrice_one": "{{count}} Credit kaufen",
     "ctaLabelNoPrice_other": "{{count}} Credits kaufen",
-    "sameRate": "Jeder Credit kostet so viel wie in jedem Tarif."
+    "sameRate": "Jeder Credit kostet genauso viel wie in den Tarifen."
   },
   "faq": {
     "title": "Fragen zu den Preisen",
@@ -104,7 +104,7 @@
     "items": [
       {
         "q": "Was bekomme ich für einen Credit?",
-        "a": "Credits schalten Kandidaten frei, die ein LetsHyre-KI-Interview abgeschlossen haben. Ein freigeschalteter Kandidat zeigt Ihnen sein vollständiges Profil, den Lebenslauf, die KI-Scorecard und die Interviewaufzeichnung. Wie viele Credits eine Freischaltung kostet, sehen Sie vor der Bestätigung."
+        "a": "Mit Credits schalten Sie Kandidaten frei, die ein KI-Interview bei LetsHyre abgeschlossen haben. Danach sehen Sie das vollständige Profil, den Lebenslauf, die KI-Scorecard und die Interviewaufzeichnung. Wie viele Credits eine Freischaltung kostet, sehen Sie vor der Bestätigung."
       },
       {
         "q": "Verfallen Credits?",
@@ -116,17 +116,17 @@
       },
       {
         "q": "Wie bezahle ich?",
-        "a": "Zahlungen laufen über Razorpay, Sie können also UPI, Karte oder Netbanking nutzen. Die Preise sind in indischen Rupien, anfallende Steuern sehen Sie vor der Zahlung im Checkout."
+        "a": "Zahlungen laufen über Razorpay, Sie können also UPI, Karte oder Netbanking nutzen. Die Preise sind in indischen Rupien angegeben. Anfallende Steuern sehen Sie vor der Zahlung an der Kasse."
       },
       {
         "q": "Kann ich eine Rückerstattung erhalten?",
-        "a": "Wir prüfen Rückerstattungsanträge innerhalb von 7 Tagen bei doppelten Zahlungen, Abrechnungsfehlern oder einem Plattformproblem, durch das Sie nicht erhalten haben, wofür Sie bezahlt haben. Bereits freigeschaltete Profile können nicht erstattet werden. Alle Details stehen in der <refund>Rückerstattungsrichtlinie</refund>."
+        "a": "Wir prüfen Rückerstattungsanfragen, die Sie innerhalb von 7 Tagen stellen, bei doppelten Zahlungen, Abrechnungsfehlern oder einem Plattformproblem, durch das Sie die bezahlte Leistung nicht erhalten haben. Bereits freigeschaltete Profile können nicht erstattet werden. Alle Details stehen in der <refund>Rückerstattungsrichtlinie</refund>."
       }
     ]
   },
   "cta": {
     "title": "Starten Sie mit kostenlosen Credits.",
-    "body": "Erstellen Sie ein Arbeitgeberkonto, schreiben Sie eine Stelle aus und schalten Sie Ihre ersten Kandidaten frei, ohne etwas zu bezahlen.",
+    "body": "Erstellen Sie ein Arbeitgeberkonto, veröffentlichen Sie eine Stelle und schalten Sie Ihre ersten Kandidaten frei, ohne etwas zu bezahlen.",
     "primary": "Kostenloses Konto erstellen",
     "secondary": "Mit dem Vertrieb sprechen"
   },
@@ -137,7 +137,7 @@
     "retrying": "Wird erneut versucht",
     "error": {
       "title": "Die heutigen Preise konnten nicht geladen werden",
-      "body": "Tarife und Funktionen sind alle hier. Versuchen Sie es erneut, um die aktuellen Preise zu sehen."
+      "body": "Alle Tarife und Funktionen sehen Sie hier. Versuchen Sie es erneut, um die aktuellen Preise anzuzeigen."
     },
     "offline": {
       "title": "Sie sind offline",

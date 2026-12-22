@@ -1,6 +1,6 @@
 {
   "title": "Alles, was vor Ihrer <hl>ersten Frage</hl> passiert",
-  "intro": "Acht Schritte trennen Sie vom Interview. Hier erfahren Sie genau, was jeder Schritt beinhaltet, damit es am Tag selbst keine Überraschungen gibt.",
+  "intro": "Acht Schritte trennen Sie vom Interview. Hier erfahren Sie genau, was in jedem Schritt passiert, damit es am Interviewtag keine Überraschungen gibt.",
   "phases": {
     "setup": "Einrichten",
     "checks": "Prüfungen bestehen",
@@ -9,23 +9,23 @@
   "steps": {
     "download": {
       "title": "Desktop-App herunterladen",
-      "desc": "Interviews finden in der LetsHyre-Desktop-App statt, die die Sitzung absichert. <dl>Laden Sie die App herunter</dl> und installieren Sie sie auf Ihrem Windows-Computer."
+      "desc": "Interviews finden in der LetsHyre-Desktop-App statt, die für eine sichere Sitzung sorgt. <dl>Laden Sie die App herunter</dl> und installieren Sie sie auf Ihrem Windows-Computer."
     },
     "signIn": {
       "title": "Anmelden",
-      "desc": "Öffnen Sie die App und melden Sie sich mit Ihrem Bewerberkonto an. Neu bei LetsHyre? <reg>Erstellen Sie zuerst ein Konto</reg>. Dort liegen Ihre Interviewtermine, Ihr Profilfoto und Ihre Ergebnisse."
+      "desc": "Öffnen Sie die App und melden Sie sich mit Ihrem Kandidatenkonto an. Neu bei LetsHyre? <reg>Erstellen Sie zuerst ein Konto</reg>. Dort finden Sie Ihre verfügbaren Interviews, Ihr Profilfoto und Ihre Ergebnisse."
     },
     "dashboard": {
       "title": "Dashboard öffnen",
-      "desc": "Ihr Dashboard zeigt Ihr Profil und die für Sie offenen Interviewtermine. Wenn Sie auf „Interview starten“ klicken, führt die App eine kurze Sicherheitsprüfung durch, bevor sich etwas anderes öffnet."
+      "desc": "Ihr Dashboard zeigt Ihr Profil und die Interviews, die Ihnen offenstehen. Wenn Sie auf „Take Interview“ klicken, führt die App eine kurze Sicherheitsprüfung durch, bevor sich etwas anderes öffnet."
     },
     "clearEnv": {
       "title": "Andere Apps schließen",
-      "desc": "Die Sicherheitsprüfung sucht nach Apps, die ein faires Interview stören könnten, etwa Webbrowser, Bildschirmrekorder, KI-Assistenten und Videocall-Tools. Schließen Sie alles, was markiert wird, um fortzufahren.",
-      "tip": "Schließen Sie alle anderen Apps, bevor Sie auf „Interview starten“ klicken."
+      "desc": "Die Sicherheitsprüfung sucht nach Apps, die ein faires Interview beeinträchtigen könnten, etwa Webbrowser, Bildschirmrekorder, KI-Assistenten und Videoanruf-Apps. Schließen Sie alles, was gemeldet wird, um fortzufahren.",
+      "tip": "Schließen Sie alle anderen Apps, bevor Sie auf „Take Interview“ klicken."
     },
     "permissions": {
-      "title": "Kamera, Mikrofon und Bildschirm freigeben",
+      "title": "Kamera, Mikrofon und Bildschirm erlauben",
       "desc": "Die App fragt nach Zugriff auf Mikrofon, Kamera und Bildschirm. Sie braucht alle drei, um das Interview zu beaufsichtigen. Erlauben Sie daher jeden Zugriff, wenn Ihr Computer danach fragt."
     },
     "verifyId": {
@@ -34,12 +34,12 @@
       "tip": "Schauen Sie in einem gut beleuchteten Raum direkt in die Kamera."
     },
     "chooseRole": {
-      "title": "Stelle auswählen",
-      "desc": "Wählen Sie die Stelle, für die Sie sich bewerben. Sie können die Stelle aus Ihrem Onboarding behalten oder einen anderen Termin wählen, wenn mehrere offen sind."
+      "title": "Rolle wählen",
+      "desc": "Wählen Sie die Rolle, für die Sie das Interview absolvieren. Sie können die Rolle aus Ihrer Profileinrichtung beibehalten oder ein anderes Interview wählen, falls Ihnen mehrere offenstehen."
     },
     "begin": {
       "title": "Interview beginnen",
-      "desc": "Das Interview öffnet sich im Vollbild, die Bildschirmaufnahme läuft. Beantworten Sie jede Frage innerhalb ihres Zeitlimits. Bis der Sitzungstimer abläuft, können Sie zwischen den Fragen wechseln."
+      "desc": "Das Interview öffnet sich im Vollbild und der Bildschirm wird aufgezeichnet. Beantworten Sie jede Frage innerhalb ihres Zeitlimits. Bis der Sitzungstimer abläuft, können Sie zwischen den Fragen wechseln."
     }
   },
   "tip": "Tipp",
@@ -68,26 +68,26 @@
       },
       "room": {
         "title": "Ein ruhiger, gut beleuchteter Raum",
-        "desc": "Setzen Sie sich zum Licht, damit die Kamera Sie gut sieht, und halten Sie Hintergrundgeräusche gering."
+        "desc": "Setzen Sie sich so, dass Licht auf Ihr Gesicht fällt und die Kamera Sie gut sieht. Vermeiden Sie Hintergrundgeräusche."
       }
     }
   },
   "privacy": {
     "title": "Was wir aufzeichnen und warum",
-    "body": "Während des Interviews zeichnen wir Kamera, Mikrofon und Bildschirm auf. Arbeitgeber, die Ihr Profil freischalten, können die Aufzeichnung zusammen mit Ihrer KI-Bewertung ansehen. Ihr Live-Foto wird mit Ihrem Profilfoto verglichen, um zu bestätigen, dass Sie es sind. Details finden Sie in der <pp>Datenschutzerklärung</pp>."
+    "body": "Während des Interviews zeichnen wir Kamera, Mikrofon und Bildschirm auf. Arbeitgeber, die Ihr Profil freischalten, können die Aufzeichnung zusammen mit Ihrer KI-Scorecard ansehen. Ihr Live-Foto wird mit Ihrem Profilfoto verglichen, um Ihre Identität zu bestätigen. Details finden Sie in der <pp>Datenschutzerklärung</pp>."
   },
   "cta": {
     "title": "Bereit, wenn Sie es sind",
-    "desc": "Laden Sie die Desktop-App herunter, melden Sie sich an und klicken Sie auf „Interview starten“, sobald Sie bereit sind.",
+    "desc": "Laden Sie die Desktop-App herunter, melden Sie sich an und klicken Sie auf „Take Interview“, sobald Sie bereit sind.",
     "button": "App herunterladen",
     "secondary": "Konto erstellen"
   },
   "meta": {
-    "title": "KI-Interview-Leitfaden für Bewerber | letshyre.ai",
-    "description": "So funktioniert das KI-Interview von LetsHyre: was Sie brauchen, die Einrichtung der Desktop-App, die Identitätsprüfung und was beim Start passiert.",
-    "name": "KI-Interview-Leitfaden für Bewerber",
-    "schemaDescription": "Schritt-für-Schritt-Anleitung für den LetsHyre-Kandidateninterviewprozess.",
+    "title": "KI-Interview-Leitfaden für Kandidaten | letshyre.ai",
+    "description": "So funktioniert das KI-Interview von LetsHyre: was Sie brauchen, wie Sie die Desktop-App einrichten, die Identitätsprüfung und der Start.",
+    "name": "KI-Interview-Leitfaden für Kandidaten",
+    "schemaDescription": "Schritt-für-Schritt-Anleitung zum LetsHyre-Interview für Kandidaten.",
     "crumb": "Interview-Leitfaden",
-    "audience": "Bewerber"
+    "audience": "Kandidaten"
   }
 }

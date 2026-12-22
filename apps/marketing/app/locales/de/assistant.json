@@ -18,7 +18,7 @@
     "messagesLabel": "Chat-Nachrichten",
     "welcome": {
       "title": "Was möchten Sie wissen?",
-      "hint": "Fragen Sie zu Recruiting oder Jobsuche, oder wählen Sie eine Frage."
+      "hint": "Fragen Sie zu Recruiting oder Jobsuche oder wählen Sie eine Frage."
     },
     "topics": {
       "about": "Erste Schritte",
@@ -29,26 +29,26 @@
       "what": "Was ist LetsHyre?",
       "free": "Ist der Einstieg kostenlos?",
       "employersHow": "Wie funktioniert es für Arbeitgeber?",
-      "employersCost": "Was kostet das Einstellen?",
+      "employersCost": "Was kostet eine Einstellung?",
       "employersInterview": "Wie funktionieren KI-Interviews?",
-      "seekersHow": "Wie funktioniert es für Arbeitsuchende?",
+      "seekersHow": "Wie funktioniert es für Jobsuchende?",
       "seekersInterview": "Wie bereite ich mich auf mein Interview vor?",
       "seekersProfile": "Was sollte mein Profil enthalten?"
     },
-    "askNext": "Als Nächstes fragen",
+    "askNext": "Weitere Fragen",
     "signUp": {
       "employers": {
-        "title": "Bereit einzustellen?",
-        "body": "Erstellen Sie ein Arbeitgeberkonto, um Ihre erste Stelle auszuschreiben.",
+        "title": "Möchten Sie einstellen?",
+        "body": "Erstellen Sie ein Arbeitgeberkonto, um Ihre erste Stelle zu veröffentlichen.",
         "cta": "Arbeitgeberkonto erstellen"
       },
       "seekers": {
         "title": "Auf Jobsuche?",
-        "body": "Erstellen Sie Ihr Profil, um sich auf Stellen zu bewerben.",
-        "cta": "Bewerberprofil erstellen"
+        "body": "Erstellen Sie Ihr Profil, um sich auf Jobs zu bewerben.",
+        "cta": "Kandidatenprofil erstellen"
       }
     },
-    "notice": "KI-Antworten können falsch sein. Teilen Sie keine persönlichen Daten. <0>Datenschutzerklärung</0>",
+    "notice": "KI-Antworten können falsch sein. Geben Sie keine persönlichen Daten ein. <0>Datenschutzerklärung</0>",
     "stop": "Antwort stoppen",
     "stopped": "Sie haben diese Antwort gestoppt."
   }

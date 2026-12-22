@@ -30,11 +30,11 @@
     "applied": "Auf Ihre Stellen beworben",
     "documents": "Dokumente",
     "resume": "Lebenslauf",
-    "noticeProof": "Nachweis der Kündigungsfrist",
+    "noticeProof": "Nachweis zur Kündigungsfrist",
     "address": "Adresse",
     "scorecard": "Scorecard",
     "back": "Freigeschaltete Kandidaten",
-    "newTab": "(öffnet in neuem Tab)",
+    "newTab": "(öffnet in einem neuen Tab)",
     "status": {
       "applied": "Beworben",
       "shortlisted": "In der engeren Wahl",
@@ -45,7 +45,7 @@
     },
     "background": "Werdegang",
     "currentPay": "Aktuelles Gehalt",
-    "expectedPay": "Gehaltswunsch",
+    "expectedPay": "Erwartetes Gehalt",
     "desiredPay": "Wunschgehalt"
   },
   "scorecard": {
@@ -56,18 +56,18 @@
     "title": "Wir konnten diesen Kandidaten nicht finden",
     "body": "Der Link ist vielleicht unvollständig, oder der Kandidat ist für dieses Konto nicht freigeschaltet.",
     "scorecardTitle": "Noch keine Scorecard",
-    "scorecardBody": "Scorecards sind ein paar Minuten nach dem Interview fertig. Wenn es länger her ist, ist der Link vielleicht unvollständig.",
+    "scorecardBody": "Scorecards sind wenige Minuten nach dem Interview fertig. Falls es länger her ist, ist der Link vielleicht unvollständig.",
     "back": "Zurück zu den freigeschalteten Kandidaten",
     "backOwn": "Zurück zu Ihren Scorecards"
   },
   "share": {
     "button": "Teilen",
     "title": "Scorecard von {{name}} teilen",
-    "lead": "Jeder mit dem Link sieht die Scorecard und das Profil ohne Kontaktdaten, bis er abläuft oder keine Aufrufe mehr übrig sind.",
+    "lead": "Wer den Link hat, sieht die Scorecard und das Profil ohne Kontaktdaten, bis der Link abläuft oder das Aufruflimit erreicht ist.",
     "job": "Für welche Stelle (optional)",
     "noJob": "Keine bestimmte Stelle",
-    "days": "Läuft ab nach (Tagen)",
-    "daysHint": "Bis zu {{max}} Tage.",
+    "days": "Gültig für (Tage)",
+    "daysHint": "Höchstens {{max}} Tage.",
     "views": "Aufruflimit",
     "viewsHint": "Jedes Öffnen zählt als ein Aufruf.",
     "create": "Link erstellen",
@@ -81,15 +81,15 @@
     "readyLead": "Senden Sie ihn an die Personen, die die Scorecard von {{name}} sehen sollen.",
     "copy": "Link kopieren",
     "expires": "Läuft ab am {{date}}",
-    "viewLimit_one": "{{count}} Aufruf",
-    "viewLimit_other": "{{count}} Aufrufe",
-    "noLink": "Der Link wurde erstellt, kam aber in einer Form zurück, die wir nicht anzeigen können. Sie finden ihn unter „Geteilte Links“.",
+    "viewLimit_one": "Höchstens {{count}} Aufruf",
+    "viewLimit_other": "Höchstens {{count}} Aufrufe",
+    "noLink": "Der Link wurde erstellt, kann hier aber nicht angezeigt werden. Sie finden ihn unter „Geteilte Links“.",
     "done": "Fertig",
-    "summary": "Funktioniert bis {{date}} oder kürzer, wenn die Aufrufe aufgebraucht sind."
+    "summary": "Der Link funktioniert bis {{date}} oder bis das Aufruflimit erreicht ist."
   },
   "links": {
     "title": "Geteilte Links",
-    "lead": "Scorecards, die Sie außerhalb Ihres Teams geteilt haben. Widerrufen Sie einen Link, damit er sofort nicht mehr funktioniert.",
+    "lead": "Scorecards, die Sie außerhalb Ihres Teams geteilt haben. Wenn Sie einen Link widerrufen, funktioniert er sofort nicht mehr.",
     "columns": {
       "candidate": "Kandidat",
       "job": "Stelle",
@@ -117,38 +117,38 @@
     "deleteTitle": "Diesen Link löschen?",
     "deleteBody": "Der Link zur Scorecard von {{name}} funktioniert dann nicht mehr und verschwindet aus dieser Liste. Das lässt sich nicht rückgängig machen.",
     "editTitle": "Limits für {{name}} ändern",
-    "editLead": "Geben Sie dem Link mehr Zeit oder mehr Aufrufe. Wer ihn hat, nutzt weiter denselben Link.",
+    "editLead": "Verlängern Sie den Link oder erlauben Sie mehr Aufrufe. Der Link selbst bleibt gleich.",
     "extend": "Tage hinzufügen",
-    "extendHint": "0 behält das aktuelle Datum. Bis zu {{max}}.",
+    "extendHint": "Bei 0 bleibt das aktuelle Datum. Höchstens {{max}}.",
     "viewsHint_one": "Bisher {{count}}-mal genutzt.",
     "viewsHint_other": "Bisher {{count}}-mal genutzt.",
     "save": "Speichern",
     "errors": {
       "days": "Geben Sie eine ganze Zahl von 0 bis {{max}} ein.",
-      "views": "Geben Sie eine ganze Zahl von mindestens {{min}} ein."
+      "views": "Geben Sie eine ganze Zahl ab {{min}} ein."
     },
     "emptyTitle": "Noch keine geteilten Links",
-    "emptyBody": "Teilen Sie eine Scorecard von einem freigeschalteten Kandidaten, dann erscheint der Link hier.",
+    "emptyBody": "Teilen Sie die Scorecard eines freigeschalteten Kandidaten, dann erscheint der Link hier.",
     "toUnlocked": "Freigeschaltete Kandidaten öffnen"
   },
   "own": {
     "title": "Ihr Profil",
     "fromResume": "Aus Ihrem Lebenslauf. Arbeitgeber sehen dies, sobald sie Ihr Profil freischalten.",
-    "completion": "Profil vollständig",
+    "completion": "Vollständigkeit des Profils",
     "interviewsUsed": "{{used}} von {{max}} genutzt",
     "interviewsLeft_one": "(noch {{count}})",
     "interviewsLeft_other": "(noch {{count}})",
     "contact": {
       "title": "Kontakt",
-      "city": "Ihr Wohnort"
+      "city": "Wohnort"
     },
     "work": {
-      "title": "Arbeit",
+      "title": "Berufserfahrung",
       "company": "Aktuelles oder letztes Unternehmen",
       "lastDay": "Letzter Arbeitstag"
     },
     "preferences": {
-      "title": "Jobwünsche",
+      "title": "Berufliche Wünsche",
       "industry": "Branche",
       "places": "Wo Sie arbeiten möchten"
     },
@@ -156,27 +156,27 @@
       "resume": "Lebenslauf",
       "experience_letter": "Arbeitszeugnis",
       "resignation_letter": "Kündigungsschreiben",
-      "notice_period_prof": "Nachweis der Kündigungsfrist",
-      "present_offer": "Aufhebungsschreiben oder Angebotsschreiben"
+      "notice_period_prof": "Nachweis zur Kündigungsfrist",
+      "present_offer": "Austrittsbestätigung oder Angebotsschreiben"
     },
-    "completionScore": "Profil zu {{score}} % vollständig",
-    "emptyBackground": "Noch nichts aus Ihrem Lebenslauf."
+    "completionScore": "Profil zu {{score}} % vollständig",
+    "emptyBackground": "Aus Ihrem Lebenslauf liegt noch nichts vor."
   },
   "list": {
     "title": "Ihre Scorecards",
-    "lead": "Sehen Sie sich Ihre Interviewleistungen und das KI-generierte Feedback an.",
+    "lead": "Sehen Sie sich Ihre Interviewergebnisse und das KI-generierte Feedback an.",
     "interview": "Interview",
     "open": "Scorecard öffnen",
     "more": "+{{count}} weitere",
     "emptyTitle": "Noch keine Scorecards",
-    "emptyBody": "Führen Sie ein KI-Interview in der Desktop-App. Ihre Scorecard ist ein paar Minuten nach dem Ende fertig.",
+    "emptyBody": "Absolvieren Sie ein KI-Interview in der Desktop-App. Ihre Scorecard ist wenige Minuten danach fertig.",
     "download": "App herunterladen",
     "guide": "So funktioniert es",
     "latest": "Letztes Interview",
     "earlier": "Frühere Interviews",
     "noDate": "Datum unbekannt",
-    "errorTitle": "Ihre Scorecards wurden nicht geladen.",
-    "errorBody": "Sie sind weiter in Ihrem Konto gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "errorTitle": "Ihre Scorecards konnten nicht geladen werden.",
+    "errorBody": "Sie sind weiterhin in Ihrem Konto gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "attempts": "{{used}} von {{max}} Interviews genutzt"
   }
 }

@@ -1,13 +1,13 @@
 {
   "title": "Die LetsHyre-Interview-App herunterladen",
-  "subtitle": "Laden Sie die sichere Desktop-App herunter, um Ihre stabile, ablenkungsfreie Interviewsitzung zu starten.",
+  "subtitle": "Holen Sie sich die sichere Desktop-App für ein stabiles Interview ohne Ablenkung.",
   "platforms": {
     "title": "Wählen Sie Ihre Plattform"
   },
   "features": {
-    "distractionFree": "Führt das Interview im Vollbild aus",
-    "stable": "Prüft vor dem Start auf blockierte Apps",
-    "secure": "Beaufsichtigt per Kamera, Mikrofon und Bildschirm"
+    "distractionFree": "Zeigt das Interview im Vollbild",
+    "stable": "Prüft vor dem Start auf gesperrte Apps",
+    "secure": "Aufsicht per Kamera, Mikrofon und Bildschirm"
   },
   "loading": "Neueste Version wird gesucht…",
   "comingSoon": "Demnächst verfügbar",
@@ -16,7 +16,7 @@
   "copied": "Link kopiert",
   "next": {
     "body": "Der Download hat begonnen. Öffnen Sie als Nächstes das Installationsprogramm in Ihren Downloads.",
-    "link": "Zu den Schritten",
+    "link": "Schritte ansehen",
     "badge": "Als Nächstes"
   },
   "downloadFor": "Für {{os}} herunterladen",
@@ -41,14 +41,14 @@
     "title": "Vom Download zum Interview",
     "download": "Speichern Sie das Installationsprogramm von dieser Seite. Es ist eine einzige Datei.",
     "install": "Öffnen Sie die Datei und folgen Sie den Anweisungen. Windows fragt eventuell nach einer Bestätigung.",
-    "interview": "Öffnen Sie LetsHyre, <signIn>melden Sie sich</signIn> mit Ihrem Bewerberkonto an und klicken Sie auf „Interview starten“."
+    "interview": "Öffnen Sie LetsHyre, <signIn>melden Sie sich</signIn> mit Ihrem Kandidatenkonto an und klicken Sie auf „Take Interview“."
   },
   "faq": {
     "title": "Häufige Fragen",
     "items": [
       {
         "q": "Welche Computer werden unterstützt?",
-        "a": "Windows-Computer. Die macOS-Version ist in Arbeit, diese Seite bietet sie an, sobald sie fertig ist."
+        "a": "Windows-Computer. Die macOS-Version ist in Arbeit. Sobald sie fertig ist, finden Sie sie auf dieser Seite."
       },
       {
         "q": "Worauf greift die App während des Interviews zu?",
@@ -56,17 +56,17 @@
       },
       {
         "q": "Brauche ich ein Konto?",
-        "a": "Ja. Melden Sie sich mit dem Bewerberkonto an, mit dem Sie sich beworben haben, und klicken Sie auf Take Interview."
+        "a": "Ja. Melden Sie sich mit dem Kandidatenkonto an, mit dem Sie sich beworben haben, und klicken Sie auf „Take Interview“."
       },
       {
         "q": "Wie deinstalliere ich die App?",
-        "a": "Öffnen Sie Einstellungen, gehen Sie zu Apps, suchen Sie LetsHyre in der Liste und wählen Sie Deinstallieren."
+        "a": "Öffnen Sie die Einstellungen, gehen Sie zu „Apps“, suchen Sie LetsHyre in der Liste und wählen Sie „Deinstallieren“."
       }
     ]
   },
   "meta": {
     "title": "Desktop-App herunterladen | letshyre.ai",
-    "description": "Laden Sie die LetsHyre-Desktop-App für Windows und führen Sie Ihr Interview in einer stabilen, überwachten Umgebung.",
+    "description": "Laden Sie die LetsHyre-Desktop-App für Windows herunter und absolvieren Sie Ihr Interview stabil, ohne Ablenkung und unter Aufsicht.",
     "name": "Die LetsHyre-Desktop-App herunterladen",
     "schemaDescription": "Laden Sie die LetsHyre-Desktop-App für Windows herunter.",
     "crumb": "Download"

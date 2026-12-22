@@ -18,7 +18,7 @@
       "salary": "Gehalt"
     },
     "emptyTitle": "Noch keine Stellen",
-    "emptyBody": "Laden Sie eine Stellenbeschreibung hoch, und wir füllen das Formular für Sie aus. Passende Kandidaten erscheinen, sobald Sie die Stelle veröffentlichen.",
+    "emptyBody": "Laden Sie eine Stellenbeschreibung hoch, dann füllen wir das Formular für Sie aus. Passende Kandidaten erscheinen, sobald Sie die Stelle veröffentlichen.",
     "bulk": {
       "open": "Wieder öffnen",
       "pause": "Pausieren",
@@ -33,9 +33,9 @@
     "salaryExact": "{{value}} LPA",
     "salaryUpTo": "Bis {{max}} LPA",
     "salaryFrom": "Ab {{min}} LPA",
-    "undoFailed": "Rückgängig machen hat nicht geklappt. Versuchen Sie es erneut.",
-    "errorTitle": "Ihre Stellen wurden nicht geladen.",
-    "errorBody": "An ihnen hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "undoFailed": "Das konnte nicht rückgängig gemacht werden. Versuchen Sie es erneut.",
+    "errorTitle": "Ihre Stellen konnten nicht geladen werden.",
+    "errorBody": "An den Stellen hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "openings_one": "{{count}} offene Stelle",
     "openings_other": "{{count}} offene Stellen"
   },
@@ -69,34 +69,34 @@
   "posted": "Veröffentlicht am {{date}}",
   "post": {
     "title": "Stelle veröffentlichen",
-    "lead": "Laden Sie Ihre Stellenbeschreibung hoch, und wir füllen das Formular aus. Sie prüfen es und veröffentlichen dann.",
+    "lead": "Laden Sie Ihre Stellenbeschreibung hoch, dann füllen wir das Formular aus. Sie prüfen es und veröffentlichen die Stelle.",
     "steps": {
       "label": "Stelle veröffentlichen",
-      "upload": "Beschreibung hochladen",
-      "read": "KI liest sie",
+      "upload": "Hochladen",
+      "read": "KI liest aus",
       "review": "Prüfen und veröffentlichen"
     },
     "upload": {
       "title": "Beginnen Sie mit Ihrer Stellenbeschreibung",
-      "body": "Laden Sie Ihre Stellenbeschreibung hoch. Wir füllen jedes Feld, das wir können, und nichts wird veröffentlicht, bevor Sie es geprüft haben."
+      "body": "Laden Sie Ihre Stellenbeschreibung hoch. Wir füllen so viele Felder wie möglich aus. Nichts wird veröffentlicht, bevor Sie es geprüft haben."
     },
     "how": {
       "title": "So funktioniert es",
-      "upload": "Laden Sie Ihre vorhandene Beschreibung hoch",
+      "upload": "Laden Sie Ihre vorhandene Stellenbeschreibung hoch",
       "read": "Unsere KI erkennt Rolle, Fähigkeiten, Gehalt und Ort",
-      "check": "Prüfen Sie jedes Feld, ändern Sie, was Sie möchten, und veröffentlichen Sie"
+      "check": "Prüfen Sie jedes Feld, passen Sie es an und veröffentlichen Sie die Stelle"
     },
     "jdLabel": "Stellenbeschreibung",
     "titleLabel": "Jobtitel",
-    "titleHint": "Hilft uns, die richtige Rolle zu lesen, wenn die Datei mehrere enthält.",
-    "read": "Formular aus meiner Beschreibung füllen",
-    "reading": "Ihre Beschreibung wird gelesen…",
+    "titleHint": "Hilft uns, die richtige Rolle zu finden, falls die Datei mehrere enthält.",
+    "read": "Formular aus der Beschreibung ausfüllen",
+    "reading": "Ihre Stellenbeschreibung wird gelesen…",
     "readingHint": "Das dauert meist weniger als eine Minute. Lassen Sie diesen Tab geöffnet.",
     "stages": {
       "uploading": "Datei wird hochgeladen",
       "reading": "Details werden erkannt"
     },
-    "lookingFor": "Wir suchen nach",
+    "lookingFor": "Gesucht wird",
     "found": {
       "role": "Rolle",
       "skills": "Fähigkeiten",
@@ -104,27 +104,27 @@
       "place": "Ort"
     },
     "cancel": "Abbrechen",
-    "needFile": "Wählen Sie zuerst Ihre Beschreibungsdatei",
+    "needFile": "Wählen Sie zuerst die Datei mit Ihrer Stellenbeschreibung",
     "needTitle": "Geben Sie den Jobtitel ein",
-    "needFileToPost": "Fügen Sie Ihre Beschreibung hinzu, um diese Stelle zu veröffentlichen",
-    "readFailed": "Wir konnten diese Datei nicht lesen. Versuchen Sie eine andere PDF- oder Word-Datei.",
+    "needFileToPost": "Hängen Sie Ihre Stellenbeschreibung an, um diese Stelle zu veröffentlichen",
+    "readFailed": "Wir konnten diese Datei nicht lesen. Versuchen Sie es mit einer anderen PDF- oder Word-Datei.",
     "reattach": {
-      "title": "Beschreibung erneut anhängen",
-      "body": "Ihr Entwurf ist da, aber die Datei wurde auf diesem Gerät nicht gespeichert. Die Beschreibung wird mit der Stelle veröffentlicht."
+      "title": "Stellenbeschreibung erneut anhängen",
+      "body": "Ihr Entwurf ist noch da, aber die Datei wurde nicht auf diesem Gerät gespeichert. Die Stellenbeschreibung wird zusammen mit der Stelle veröffentlicht."
     },
     "startOver": "Von vorn beginnen",
-    "startedOver": "Neu begonnen",
+    "startedOver": "Von vorn begonnen",
     "undo": "Rückgängig",
     "needsAttention_one": "{{count}} Feld muss geprüft werden",
     "needsAttention_other": "{{count}} Felder müssen geprüft werden",
     "preview": "Vorschau",
     "submit": "Stelle veröffentlichen",
     "submitting": "Wird veröffentlicht…",
-    "submitFailed": "Wir konnten die Stelle nicht veröffentlichen. Alle Eingaben sind noch da, versuchen Sie es erneut.",
+    "submitFailed": "Wir konnten die Stelle nicht veröffentlichen. Alle Eingaben sind noch da. Versuchen Sie es erneut.",
     "posted": "Stelle veröffentlicht"
   },
   "form": {
-    "fromJd": "Aus Ihrer Beschreibung",
+    "fromJd": "Aus Ihrer Stellenbeschreibung",
     "sections": {
       "role": "Die Rolle",
       "people": "Wen Sie suchen",
@@ -132,32 +132,32 @@
       "description": "Beschreibung"
     },
     "sectionHints": {
-      "role": "Titel, Art und wie viele Personen Sie brauchen",
+      "role": "Titel, Art und Zahl der offenen Stellen",
       "people": "Fähigkeiten, Erfahrung und Ausbildung",
       "pay": "Gehalt und Arbeitsort",
-      "description": "Worum es in der Stelle geht und welche Aufgaben anfallen"
+      "description": "Worum es geht und welche Aufgaben anfallen"
     },
     "title": "Jobtitel",
     "workMode": "Arbeitsmodell",
     "employmentType": "Anstellungsart",
     "choose": "Bitte wählen",
     "industry": "Branche",
-    "openings": "Offene Plätze",
-    "skills": "Pflicht-Fähigkeiten",
+    "openings": "Offene Stellen",
+    "skills": "Erforderliche Fähigkeiten",
     "skillsHint": "Drücken Sie nach jeder Fähigkeit Enter oder Komma.",
     "experience": "Erfahrung (Jahre)",
     "salary": "Gehalt (Lakhs pro Jahr)",
     "min": "Minimum",
     "max": "Maximum",
     "education": "Mindestabschluss",
-    "educationPlaceholder": "z. B. B.Tech oder ein beliebiger Abschluss",
+    "educationPlaceholder": "z. B. B.Tech oder beliebiger Hochschulabschluss",
     "specialization": "Fachrichtung",
     "country": "Land",
     "state": "Bundesstaat",
     "city": "Stadt",
-    "location": "Gebiet oder Büro",
-    "deadline": "Bewerbung bis",
-    "deadlineCloses": "Bewerbungsschluss {{date}}, {{relative}}",
+    "location": "Stadtteil oder Büro",
+    "deadline": "Bewerbungsfrist",
+    "deadlineCloses": "Bewerbungsschluss: {{date}}, {{relative}}",
     "deadlinePicks": "Schnellauswahl",
     "overview": "Über die Stelle",
     "responsibilities": "Aufgaben",
@@ -179,25 +179,25 @@
     "experience": "Geben Sie ganze Jahre von 0 bis 50 ein",
     "experienceOrder": "Das Maximum muss größer als das Minimum sein",
     "experienceMin": "Geben Sie die Mindesterfahrung ein",
-    "experienceMax": "Geben Sie die Höchsterfahrung ein",
+    "experienceMax": "Geben Sie die maximale Erfahrung ein",
     "country": "Geben Sie ein Land ein",
     "state": "Geben Sie einen Bundesstaat ein",
     "city": "Geben Sie eine Stadt ein",
-    "location": "Geben Sie das Gebiet oder Büro ein",
+    "location": "Geben Sie den Stadtteil oder das Büro ein",
     "education": "Geben Sie den Mindestabschluss ein",
     "specialization": "Geben Sie die Fachrichtung ein",
     "deadline": "Wählen Sie ein Datum",
-    "deadlinePast": "Wählen Sie heute oder ein späteres Datum",
+    "deadlinePast": "Wählen Sie das heutige oder ein späteres Datum",
     "overview": "Beschreiben Sie die Stelle in ein paar Zeilen",
     "responsibilities": "Fügen Sie mindestens eine Aufgabe hinzu"
   },
   "preview": {
-    "title": "So sehen Kandidaten sie",
+    "title": "So sehen Kandidaten die Stelle",
     "lead": "Eine Vorschau der Stellenseite. Es ist noch nichts veröffentlicht.",
     "about": "Über die Stelle",
     "responsibilities": "Ihre Aufgaben",
-    "skills": "Pflicht-Fähigkeiten",
-    "applyBy": "Bewerbung bis {{date}}"
+    "skills": "Erforderliche Fähigkeiten",
+    "applyBy": "Bewerbungsfrist: {{date}}"
   },
   "detail": {
     "back": "Alle Stellen",
@@ -206,7 +206,7 @@
     "delete": "Löschen",
     "statusLabel": "Stellenstatus",
     "manage": "Diese Stelle verwalten",
-    "aiJd": "Aus der Beschreibung gefüllt",
+    "aiJd": "Aus der Stellenbeschreibung ausgefüllt",
     "overview": "Überblick",
     "facts": {
       "experience": "Erfahrung",
@@ -216,18 +216,18 @@
       "employment": "Anstellung",
       "industry": "Branche",
       "education": "Abschluss",
-      "openings": "Offene Plätze",
-      "applyBy": "Bewerbung bis"
+      "openings": "Offene Stellen",
+      "applyBy": "Bewerbungsfrist"
     },
     "about": "Über die Stelle",
     "responsibilities": "Aufgaben",
-    "skills": "Pflicht-Fähigkeiten",
+    "skills": "Erforderliche Fähigkeiten",
     "none": "Noch nichts hinzugefügt.",
-    "jdFile": "Ursprüngliche Beschreibung",
+    "jdFile": "Original der Stellenbeschreibung",
     "statusChanged": "Stelle ist jetzt {{status}}",
-    "statusFailed": "Der Status wurde nicht geändert. Versuchen Sie es erneut.",
+    "statusFailed": "Der Status konnte nicht geändert werden. Versuchen Sie es erneut.",
     "deleteTitle": "Diese Stelle löschen?",
-    "deleteBody": "Bewerber und Matches werden mitgelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteBody": "Bewerbungen und passende Kandidaten dieser Stelle werden mitgelöscht. Das lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Stelle löschen",
     "deleted": "Stelle gelöscht",
     "deleteFailed": "Die Stelle wurde nicht gelöscht. Versuchen Sie es erneut.",
@@ -238,12 +238,12 @@
     "saving": "Wird gespeichert…",
     "cancel": "Abbrechen",
     "saved": "Änderungen gespeichert",
-    "saveFailed": "Wir konnten Ihre Änderungen nicht speichern. Sie sind noch da, versuchen Sie es erneut.",
+    "saveFailed": "Wir konnten Ihre Änderungen nicht speichern. Sie sind noch da. Versuchen Sie es erneut.",
     "discardTitle": "Änderungen verwerfen?",
-    "discardBody": "Sie haben diese Stelle bearbeitet. Wenn Sie jetzt gehen, gehen diese Änderungen verloren.",
+    "discardBody": "Sie haben diese Stelle bearbeitet. Wenn Sie die Seite jetzt verlassen, gehen Ihre Änderungen verloren.",
     "discard": "Verwerfen",
-    "errorTitle": "Diese Stelle wurde nicht geladen.",
-    "errorBody": "An ihr hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "errorTitle": "Diese Stelle konnte nicht geladen werden.",
+    "errorBody": "An der Stelle hat sich nichts geändert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
   "recent": {
     "heading": "Neueste Stellen",
@@ -251,11 +251,11 @@
   },
   "applicants": {
     "title": "Bewerber",
-    "lead_one": "{{count}} beworben",
-    "lead_other": "{{count}} beworben",
+    "lead_one": "{{count}} Bewerber",
+    "lead_other": "{{count}} Bewerber",
     "leadEmpty": "Noch hat sich niemand beworben.",
     "emptyTitle": "Noch keine Bewerber",
-    "emptyBody": "Wer sich auf diese Stelle bewirbt, erscheint hier. Personen finden Sie auch im Kandidatenpool.",
+    "emptyBody": "Wer sich auf diese Stelle bewirbt, erscheint hier. Kandidaten finden Sie auch im Kandidatenpool.",
     "pool": "Kandidatenpool öffnen",
     "appliedOn": "Beworben {{when}}",
     "unnamed": "Kandidat ohne Namen",

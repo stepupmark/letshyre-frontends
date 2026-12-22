@@ -3,12 +3,12 @@
   "fields": {
     "candidate_name": "Name des Kandidaten",
     "job_role": "Stelle",
-    "employer_company_name": "Firmenname",
+    "employer_company_name": "Name des Unternehmens",
     "sender_name": "Ihr Name",
     "invite_link": "Einladungslink"
   },
   "library": {
-    "starter": "Start",
+    "starter": "Startvorlage",
     "subject": "Betreff:",
     "copy": "Kopie erstellen",
     "edit": "Bearbeiten",
@@ -16,7 +16,7 @@
     "delete": "Löschen",
     "actions": "Aktionen für {{name}}",
     "emptyTitle": "Noch keine eigenen Vorlagen",
-    "errorTitle": "Ihre Vorlagen wurden nicht geladen.",
+    "errorTitle": "Ihre Vorlagen konnten nicht geladen werden.",
     "tabs": {
       "label": "Vorlagengruppen",
       "yours": "Ihre Vorlagen",
@@ -26,7 +26,7 @@
     "editedOn": "Bearbeitet am {{date}}",
     "sendOne": "Senden",
     "emptyAction": "LetsHyre-Vorlagen ansehen",
-    "emptyHint": "Kopieren Sie eine Vorlage, um Ihre eigene zu erstellen.",
+    "emptyHint": "Kopieren Sie eine Startvorlage, um Ihre eigene zu erstellen.",
     "errorRetry": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "log": "Zustellprotokolle"
   },
@@ -41,19 +41,19 @@
   "delete": {
     "title": "„{{name}}“ löschen?",
     "confirm": "Vorlage löschen",
-    "note": "Wird für Ihr ganzes Team entfernt. Gesendete Einladungen bleiben unberührt."
+    "note": "Die Vorlage wird für Ihr ganzes Team entfernt. Gesendete Einladungen bleiben unberührt."
   },
   "toast": {
-    "copied": "„{{name}}“ ist bereit zum Bearbeiten",
+    "copied": "„{{name}}“ kann jetzt bearbeitet werden",
     "deleted": "„{{name}}“ gelöscht",
     "saved": "Vorlage gespeichert"
   },
   "editor": {
     "name": "Name der Vorlage",
     "subject": "Betreff",
-    "subjectPlaceholder": "Was Kandidaten im Posteingang sehen",
+    "subjectPlaceholder": "Was Kandidaten in ihrem Posteingang sehen",
     "body": "Nachricht",
-    "bodyPlaceholder": "Schreiben Sie Ihre Einladung. Tippen Sie {{, um ein Feld wie den Namen des Kandidaten einzufügen.",
+    "bodyPlaceholder": "Schreiben Sie Ihre Einladung. Mit {{ fügen Sie ein Feld ein, zum Beispiel den Namen des Kandidaten.",
     "editButton": "Schaltfläche bearbeiten",
     "save": "Änderungen speichern",
     "saving": "Wird gespeichert…",
@@ -65,14 +65,14 @@
     "unsaved": "Ungespeicherte Änderungen",
     "saved": "Alle Änderungen gespeichert",
     "preview": "Vorschau",
-    "fidelityNote": "Dieses Layout lässt sich hier nicht bearbeiten. Beim Umwandeln bleibt der Text, das Layout wird vereinfacht."
+    "fidelityNote": "Dieses Layout lässt sich hier nicht bearbeiten. Beim Umwandeln bleibt der Text erhalten, das Layout wird vereinfacht."
   },
   "errors": {
     "name": "Geben Sie einen Namen mit bis zu 120 Zeichen ein.",
     "subject": "Schreiben Sie einen Betreff mit bis zu 200 Zeichen.",
     "body": "Schreiben Sie die Nachricht, die Kandidaten lesen.",
     "inviteLink": "Fügen Sie den Einladungslink ein, damit Kandidaten ihr Interview starten können.",
-    "unknown": "Entfernen Sie Felder, die LetsHyre nicht ausfüllt; sie sind rot markiert."
+    "unknown": "Entfernen Sie die rot markierten Felder. LetsHyre kann sie nicht ausfüllen."
   },
   "toolbar": {
     "label": "Formatierung",
@@ -90,13 +90,13 @@
     "undo": "Rückgängig",
     "redo": "Wiederholen",
     "keys": {
-      "bold": "Ctrl B",
-      "italic": "Ctrl I",
-      "bullets": "Ctrl Shift 8",
-      "numbers": "Ctrl Shift 7",
-      "link": "Ctrl K",
-      "undo": "Ctrl Z",
-      "redo": "Ctrl Shift Z",
+      "bold": "Strg B",
+      "italic": "Strg I",
+      "bullets": "Strg Umschalt 8",
+      "numbers": "Strg Umschalt 7",
+      "link": "Strg K",
+      "undo": "Strg Z",
+      "redo": "Strg Umschalt Z",
       "field": "{{"
     }
   },
@@ -146,7 +146,7 @@
     "sampleRole": "Backend Engineer",
     "sampleCompany": "Ihr Unternehmen",
     "sampleSender": "Sie",
-    "sheetLead": "Die E-Mail, die ein Kandidat erhält, mit Ihren ungespeicherten Änderungen. Ändern Sie das Beispiel, um sie für jemand anderen zu sehen."
+    "sheetLead": "So sieht die E-Mail für Kandidaten aus, mit Ihren ungespeicherten Änderungen. Ändern Sie die Beispieldaten, um sie für eine andere Person zu sehen."
   },
   "ready": {
     "unknown": "Unbekannte Felder: {{fields}}",
@@ -159,7 +159,7 @@
     "prompt": "Ungespeicherte Änderungen wiederherstellen?"
   },
   "leave": {
-    "title": "Ohne Speichern verlassen?",
+    "title": "Seite ohne Speichern verlassen?",
     "body": "Ihre Änderungen an dieser Vorlage gehen verloren.",
     "confirm": "Ohne Speichern verlassen"
   },
@@ -180,24 +180,24 @@
     "add": "Zur Liste hinzufügen",
     "import": "Datei importieren",
     "dropHere": "Datei hier ablegen, um sie zu importieren",
-    "fileTooLarge": "Die Datei ist größer als 1 MB. Teilen Sie sie auf und laden Sie die Teile hoch.",
+    "fileTooLarge": "Diese Datei ist größer als 1 MB. Teilen Sie sie auf und laden Sie die Teile einzeln hoch.",
     "fileWrongType": "Verwenden Sie eine .csv-, .txt- oder .xlsx-Datei.",
     "fileUnreadable": "Die Datei konnte nicht gelesen werden. Speichern Sie sie als CSV und versuchen Sie es erneut.",
     "fileNoEmails": "In {{name}} wurden keine E-Mail-Adressen gefunden.",
-    "importHint": "Eine Person pro Zeile, mit Name und E-Mail. CSV, TXT oder Excel, bis 1 MB.",
+    "importHint": "Eine Person pro Zeile, mit Name und E-Mail-Adresse. CSV, TXT oder Excel, bis 1 MB.",
     "sample": "Beispiel herunterladen",
     "reportAdded_one": "{{count}} hinzugefügt",
     "reportAdded_other": "{{count}} hinzugefügt",
     "clear": "Liste leeren",
     "cleared": "Liste geleert",
-    "overLimit": "Senden Sie an höchstens {{max}} Kandidaten auf einmal.",
+    "overLimit": "Senden Sie höchstens {{max}} Einladungen auf einmal.",
     "nameFor": "Name für {{email}}",
     "namePlaceholder": "Namen hinzufügen",
     "remove": "{{email}} entfernen",
     "summaryTemplate": "Vorlage",
     "summaryRole": "Stelle",
-    "prevCandidate": "Vorherige Person",
-    "nextCandidate": "Nächste Person",
+    "prevCandidate": "Vorheriger Kandidat",
+    "nextCandidate": "Nächster Kandidat",
     "position": "{{current}} von {{total}}",
     "submit_one": "{{count}} Einladung senden",
     "submit_other": "{{count}} Einladungen senden",
@@ -205,11 +205,11 @@
     "errors": {
       "template": "Wählen Sie eine Vorlage zum Senden.",
       "none": "Fügen Sie mindestens einen Kandidaten hinzu.",
-      "names": "Geben Sie jedem Kandidaten einen Namen; damit wird er begrüßt.",
-      "role": "Geben Sie die Stelle ein, für die das Interview ist."
+      "names": "Geben Sie für jeden Kandidaten einen Namen ein. Er wird für die Anrede verwendet.",
+      "role": "Geben Sie die Stelle ein, um die es im Interview geht."
     },
-    "listNone": "Noch keine Personen.",
-    "sampleNote": "Die Vorschau nutzt Beispieldaten des Unternehmens.",
+    "listNone": "Noch keine Kandidaten.",
+    "sampleNote": "Die Vorschau verwendet Beispieldaten für das Unternehmen.",
     "highlightFields": "Felder hervorheben",
     "notReady": "Nicht bereit",
     "fix": "Beheben",
@@ -217,8 +217,8 @@
     "reportRepeat_other": "{{count}} doppelt",
     "reportUnread_one": "{{count}} ungültig",
     "reportUnread_other": "{{count}} ungültig",
-    "reportOverflow_one": "Über dem Limit, im Feld behalten: {{count}}",
-    "reportOverflow_other": "Über dem Limit, im Feld behalten: {{count}}",
+    "reportOverflow_one": "{{count}} über dem Limit, bleibt im Feld",
+    "reportOverflow_other": "{{count}} über dem Limit, bleiben im Feld",
     "leftover_one": "{{count}} Kandidat aus Ihrem letzten Entwurf steht noch auf der Liste.",
     "leftover_other": "{{count}} Kandidaten aus Ihrem letzten Entwurf stehen noch auf der Liste.",
     "leftoverKeep": "Behalten",
@@ -229,7 +229,7 @@
     "importedSome_one": "{{count}} von {{total}} aus {{name}} importiert",
     "importedSome_other": "{{count}} von {{total}} aus {{name}} importiert",
     "importedNone": "Alle aus {{name}} stehen bereits auf der Liste",
-    "importFull": "Die Liste ist voll, niemand aus {{name}} wurde hinzugefügt",
+    "importFull": "Die Liste ist voll. Aus {{name}} wurde niemand hinzugefügt",
     "importing": "Wird importiert…",
     "oneFileOnly": "Nur die erste Datei wurde importiert",
     "fileEmpty": "{{name}} ist leer."
@@ -241,9 +241,9 @@
     "missedTitle_one": "{{count}} nicht gesendet",
     "missedTitle_other": "{{count}} nicht gesendet",
     "queuedTitle": "Gesendet an",
-    "again": "Weitere senden",
+    "again": "Weitere Einladungen senden",
     "done": "Zurück zu den Einladungen",
-    "missedNote": "Bereits eingeladen oder kein E-Mail-Empfang möglich.",
+    "missedNote": "Bereits eingeladen oder E-Mails nicht zustellbar.",
     "tryAgain": "Erneut versuchen",
     "log": "Zustellprotokolle ansehen"
   },
@@ -261,7 +261,7 @@
   },
   "log": {
     "title": "Zustellprotokolle",
-    "lead": "Alle von Ihnen gesendeten Einladungs-E-Mails, die neuesten zuerst.",
+    "lead": "Alle Einladungs-E-Mails, die Sie gesendet haben, die neuesten zuerst.",
     "back": "Vorlagen",
     "columns": {
       "recipient": "Empfänger",
@@ -277,7 +277,7 @@
     "deletedTemplate": "Gelöschte Vorlage",
     "emptyTitle": "Noch keine Einladungen gesendet",
     "emptyBody": "E-Mails, die Sie an Kandidaten senden, erscheinen hier mit ihrem Zustellstatus.",
-    "errorTitle": "Ihre Zustellprotokolle wurden nicht geladen.",
+    "errorTitle": "Ihre Zustellprotokolle konnten nicht geladen werden.",
     "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "detail": {
       "description": "Einladungs-E-Mail",

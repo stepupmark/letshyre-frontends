@@ -2,13 +2,13 @@
   "title": "Dashboard",
   "postJob": "Stelle veröffentlichen",
   "attention": {
-    "heading": "Braucht Ihre Aufmerksamkeit",
+    "heading": "Das braucht Ihre Aufmerksamkeit",
     "addCredits": "Credits hinzufügen",
     "viewJobs": "Stellen ansehen",
     "postJob": "Stelle veröffentlichen",
     "creditsOut": {
       "title": "Sie haben keine Credits mehr",
-      "body": "Fügen Sie Credits hinzu, um Kontaktdaten von Kandidaten freizuschalten."
+      "body": "Fügen Sie Credits hinzu, um die Kontaktdaten von Kandidaten freizuschalten."
     },
     "creditsLow": {
       "title": "Ihre Credits werden knapp",
@@ -16,36 +16,36 @@
       "body_other": "Sie haben noch {{count}} Credits. Jede Freischaltung kostet einen."
     },
     "noOpenJobs": {
-      "title": "Keine Stellen sind offen",
-      "body_one": "{{count}} Stelle ist geschlossen oder im Entwurf. Öffnen Sie sie wieder, um weiter Bewerber zu bekommen.",
-      "body_other": "{{count}} Stellen sind geschlossen oder im Entwurf. Öffnen Sie eine wieder, um weiter Bewerber zu bekommen."
+      "title": "Keine offenen Stellen",
+      "body_one": "{{count}} Stelle ist geschlossen oder ein Entwurf. Öffnen Sie sie wieder, um weitere Bewerbungen zu erhalten.",
+      "body_other": "{{count}} Stellen sind geschlossen oder Entwürfe. Öffnen Sie eine davon wieder, um weitere Bewerbungen zu erhalten."
     },
     "noJobs": {
       "title": "Erste Stelle veröffentlichen",
-      "body": "Passende Kandidaten werden von unserer KI interviewt, bevor Sie sie sehen."
+      "body": "Unsere KI führt mit passenden Kandidaten ein Interview, bevor Sie sie sehen."
     },
     "clear": {
       "title": "Sie sind auf dem neuesten Stand.",
-      "body": "Gerade braucht nichts Ihre Aufmerksamkeit."
+      "body": "Im Moment ist nichts zu tun."
     }
   },
   "stats": {
-    "heading": "Einstellungen",
+    "heading": "Recruiting",
     "open": "Offene Stellen",
     "closed": "Geschlossen oder Entwurf",
     "applications": "Erhaltene Bewerbungen",
-    "errorTitle": "Ihre Recruiting-Zahlen wurden nicht geladen.",
-    "errorBody": "Credits funktionieren weiterhin. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    "errorTitle": "Ihre Recruiting-Zahlen konnten nicht geladen werden.",
+    "errorBody": "Ihre Credits können Sie weiterhin nutzen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
   "credits": {
     "heading": "Credits",
     "low": "Niedrig",
     "explain": "Ein Credit schaltet Kontaktdaten, Aufzeichnung und Lebenslauf eines Kandidaten frei.",
-    "used": "{{percent}} % Ihrer Credits genutzt",
+    "used": "{{percent}} % Ihrer Credits genutzt",
     "add": "Credits hinzufügen",
     "invoices": "Rechnungen",
     "usedLabel": "Bisher genutzt",
-    "error": "Ihr Guthaben wurde nicht geladen."
+    "error": "Ihr Guthaben konnte nicht geladen werden."
   },
   "setup": {
     "title": "Einrichtung abschließen",
@@ -58,7 +58,7 @@
     "job": {
       "title": "Erste Stelle veröffentlichen",
       "done": "Erledigt",
-      "todo": "Laden Sie eine Stellenbeschreibung hoch, und wir füllen das Formular aus.",
+      "todo": "Laden Sie eine Stellenbeschreibung hoch, dann füllen wir das Formular aus.",
       "action": "Stelle veröffentlichen"
     },
     "is": {

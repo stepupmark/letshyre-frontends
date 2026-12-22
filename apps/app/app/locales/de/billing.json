@@ -7,7 +7,7 @@
     "unit_other": "Credits",
     "body": "Jeder freigeschaltete Kandidat kostet einen Credit.",
     "low": "Ihr Guthaben wird knapp. Laden Sie vor der nächsten Freischaltung auf.",
-    "error": "Ihr Guthaben wurde nicht geladen. Es bleibt sicher erhalten."
+    "error": "Ihr Guthaben konnte nicht geladen werden. Es ist nicht verloren."
   },
   "invoices": "Rechnungen",
   "buyCredits": "Credits kaufen",
@@ -17,12 +17,12 @@
   "includes": {
     "title": "Jeder Credit enthält",
     "contact": "Kontaktdaten",
-    "scorecard": "Vollständige Bewertung",
+    "scorecard": "Vollständige Scorecard",
     "recording": "Interviewaufzeichnung und Lebenslauf",
     "noExpiry": "Kein Ablaufdatum"
   },
   "plans": {
-    "title": "Pakete",
+    "title": "Tarife",
     "lead": "Einmalige Zahlung, kein Abo. GST wird an der Kasse hinzugerechnet.",
     "popular": "Am beliebtesten",
     "once": "+ GST, einmalig",
@@ -30,31 +30,31 @@
     "credits_other": "{{count}} Credits",
     "rate": "{{rate}} pro Credit",
     "buy": "{{name}} kaufen",
-    "errorTitle": "Die Tarife wurden nicht geladen.",
-    "errorBody": "Aufladungen unten funktionieren weiterhin. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "errorTitle": "Die Tarife konnten nicht geladen werden.",
+    "errorBody": "Einzelne Credits können Sie unten weiterhin kaufen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "loading": "Tarife werden geladen",
-    "save": "{{percent}} % günstiger als Aufladungen"
+    "save": "{{percent}} % günstiger als Aufladungen"
   },
   "topUps": {
     "heading": "Andere Menge gewünscht?",
-    "body": "Wählen Sie ein Paket. Es wird Ihrem Guthaben direkt nach der Zahlung gutgeschrieben.",
+    "body": "Wählen Sie eine Menge. Die Credits werden Ihrem Guthaben direkt nach der Zahlung gutgeschrieben.",
     "credits_one": "{{count}} Credit",
     "credits_other": "{{count}} Credits",
     "buyLabel_one": "{{count}} Credit kaufen",
     "buyLabel_other": "{{count}} Credits kaufen",
-    "priceError": "Die Preise wurden nicht geladen, daher ist der Kauf pausiert.",
+    "priceError": "Die Preise konnten nicht geladen werden, daher ist der Kauf gerade nicht möglich.",
     "youPay": "Sie zahlen",
     "after": "Guthaben danach"
   },
   "unavailable": {
-    "title": "Dieses Paket ist nicht verfügbar",
-    "body": "Die Pakete haben sich vielleicht geändert, seit der Link erstellt wurde. Schließen Sie dies und wählen Sie unten eines aus.",
-    "failedTitle": "Wir konnten dieses Paket nicht laden",
-    "failedBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Es wurde nichts berechnet.",
+    "title": "Dieser Tarif ist nicht verfügbar",
+    "body": "Die Tarife haben sich vielleicht geändert, seit der Link erstellt wurde. Schließen Sie dieses Fenster und wählen Sie unten einen Tarif aus.",
+    "failedTitle": "Wir konnten diesen Tarif nicht laden",
+    "failedBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut. Es wurde nichts abgebucht.",
     "close": "Schließen"
   },
   "checkout": {
-    "planTitle": "Paket {{name}}",
+    "planTitle": "Tarif {{name}}",
     "topUpTitle_one": "{{count}} Credit",
     "topUpTitle_other": "{{count}} Credits",
     "summary_one": "{{count}} Credit, einmalig bezahlt. Credits verfallen nie.",
@@ -63,9 +63,9 @@
     "credits_other": "{{count}} Credits × {{rate}}",
     "couponLine": "Gutschein {{code}}",
     "discount": "Rabatt",
-    "gst": "GST ({{percent}} %)",
+    "gst": "GST ({{percent}} %)",
     "total": "Gesamt",
-    "quoteError": "Wir konnten Ihren Gesamtbetrag nicht berechnen. Es wurde nichts berechnet.",
+    "quoteError": "Wir konnten Ihren Gesamtbetrag nicht berechnen. Es wurde nichts abgebucht.",
     "retry": "Erneut versuchen",
     "coupon": {
       "toggle": "Haben Sie einen Gutscheincode?",
@@ -80,29 +80,29 @@
     "pay": "{{amount}} bezahlen",
     "payPending": "Bezahlen",
     "paying": "Zahlung wird gestartet…",
-    "secure": "Zahlungen werden über Razorpay abgewickelt. Mit der Zahlung stimmen Sie unseren <terms>Bedingungen</terms> und der <refund>Erstattungsrichtlinie</refund> zu.",
+    "secure": "Zahlungen werden über Razorpay abgewickelt. Mit der Zahlung stimmen Sie unseren <terms>Geschäftsbedingungen</terms> und der <refund>Rückerstattungsrichtlinie</refund> zu.",
     "razorpay_one": "{{count}} LetsHyre-Credit",
     "razorpay_other": "{{count}} LetsHyre-Credits",
     "notice": {
       "cancelled": {
         "title": "Zahlung abgebrochen",
-        "body": "Es wurde nichts berechnet. Zahlen Sie erneut, wenn Sie bereit sind."
+        "body": "Es wurde nichts abgebucht. Sie können jederzeit erneut bezahlen."
       },
       "failed": {
-        "title": "Die Zahlung ist nicht durchgegangen",
-        "body": "Es wurde nichts berechnet. Versuchen Sie es erneut oder nutzen Sie eine andere Zahlungsart."
+        "title": "Die Zahlung hat nicht geklappt",
+        "body": "Es wurde nichts abgebucht. Versuchen Sie es erneut oder nutzen Sie eine andere Zahlungsart."
       },
       "priceChanged": {
         "title": "Ihr Gesamtbetrag hat sich geändert",
-        "body": "Der Preis wurde aktualisiert, nachdem Sie dies geöffnet haben, und es wurde nichts berechnet. Prüfen Sie den neuen Betrag, bevor Sie bezahlen."
+        "body": "Der Preis hat sich geändert, nachdem Sie dieses Fenster geöffnet haben. Es wurde nichts abgebucht. Prüfen Sie den neuen Gesamtbetrag, bevor Sie bezahlen."
       },
       "blocked": {
-        "title": "Das Zahlungsfenster wurde nicht geladen",
-        "body": "Es wurde nichts berechnet. Prüfen Sie Ihre Verbindung; falls Sie einen Werbeblocker nutzen, erlauben Sie checkout.razorpay.com."
+        "title": "Das Zahlungsfenster konnte nicht geladen werden",
+        "body": "Es wurde nichts abgebucht. Prüfen Sie Ihre Verbindung. Falls Sie einen Werbeblocker nutzen, erlauben Sie checkout.razorpay.com."
       },
       "error": {
         "title": "Wir konnten die Zahlung nicht starten",
-        "body": "Es wurde nichts berechnet. Versuchen Sie es gleich noch einmal."
+        "body": "Es wurde nichts abgebucht. Versuchen Sie es gleich noch einmal."
       }
     },
     "verifying": {
@@ -110,9 +110,9 @@
       "body": "Das dauert ein paar Sekunden. Lassen Sie dieses Fenster geöffnet."
     },
     "paid": {
-      "title_one": "{{count}} Credit hinzugefügt",
-      "title_other": "{{count}} Credits hinzugefügt",
-      "body": "Wir haben {{amount}} erhalten. Ihre Rechnung finden Sie auf der Rechnungsseite.",
+      "title_one": "{{count}} Credit gutgeschrieben",
+      "title_other": "{{count}} Credits gutgeschrieben",
+      "body": "Wir haben {{amount}} erhalten. Ihre Rechnung finden Sie auf der Seite „Rechnungen“.",
       "balance": "Ihr Guthaben beträgt jetzt",
       "primary": "Kandidaten finden",
       "back": "Zurück zum Kandidaten",
@@ -120,7 +120,7 @@
     },
     "unconfirmed": {
       "title": "Wir konnten Ihre Zahlung noch nicht bestätigen",
-      "body": "Falls Geld abgebucht wurde, gehen Ihre Credits nicht verloren. Versuchen Sie es erneut oder kontaktieren Sie uns mit der Zahlungsreferenz unten.",
+      "body": "Falls Geld abgebucht wurde, sind Ihre Credits nicht verloren. Versuchen Sie es erneut oder kontaktieren Sie uns mit der Zahlungsreferenz unten.",
       "retry": "Erneut versuchen",
       "contact": "Support kontaktieren"
     },
@@ -128,7 +128,7 @@
   },
   "invoiceList": {
     "title": "Rechnungen",
-    "lead": "Jeder Credit-Kauf mit seinem Beleg.",
+    "lead": "Alle Ihre Credit-Käufe mit Beleg.",
     "columns": {
       "date": "Datum",
       "purchase": "Kauf",
@@ -136,14 +136,14 @@
       "total": "Gesamt",
       "pdf": "PDF"
     },
-    "plan": "Paket {{name}}",
+    "plan": "Tarif {{name}}",
     "topUp": "Aufladung",
     "preparing": "Wird erstellt",
     "emptyTitle": "Noch keine Rechnungen",
-    "emptyBody": "Ihr erster Kauf erscheint hier mit seinem Beleg.",
+    "emptyBody": "Ihr erster Kauf erscheint hier mit Beleg.",
     "spent": "{{amount}} ausgegeben",
-    "errorTitle": "Ihre Rechnungen wurden nicht geladen.",
-    "errorBody": "Ihre Käufe und Credits sind sicher. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "errorTitle": "Ihre Rechnungen konnten nicht geladen werden.",
+    "errorBody": "Ihre Käufe und Credits sind nicht verloren. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "creditsBought_one": "{{count}} Credit gekauft",
     "creditsBought_other": "{{count}} Credits gekauft"
   },

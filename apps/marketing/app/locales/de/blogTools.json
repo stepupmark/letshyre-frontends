@@ -1,13 +1,13 @@
 {
   "bonusClawback": {
-    "title": "Was ein Antrittsbonus wert ist, wenn Sie früh gehen",
+    "title": "Was eine Antrittsprämie wert ist, wenn Sie früh gehen",
     "ctc": "CTC pro Jahr",
-    "bonus": "Antrittsbonus",
+    "bonus": "Antrittsprämie",
     "months": "Monate, die Sie bleiben",
-    "inHand": "Bonus netto, nach Steuern",
+    "inHand": "Prämie netto, nach Steuern",
     "prorated": "Zurückzuzahlen, wenn anteilig",
     "full": "Zurückzuzahlen, wenn vollständig",
-    "note": "Geht von einer 12-monatigen Klausel aus. Eine Schätzung nach den Steuersätzen 2025-26 des neuen Steuersystems, wobei der Bonus zusätzlich zum Jahresgehalt besteuert wird. Ihr Arbeitgeber kann die Rückzahlung von Ihrer Schlussabrechnung abziehen, und die Steuer darauf bekommen Sie am leichtesten im selben Geschäftsjahr zurück."
+    "note": "Geht von einer Klausel über 12 Monate aus. Eine Schätzung nach den Steuerstufen des neuen indischen Steuersystems für 2025-26, wobei die Prämie zusätzlich zum Jahresgehalt besteuert wird. Ihr Arbeitgeber kann die Rückzahlung von Ihrer Schlussabrechnung abziehen. Die Steuer darauf bekommen Sie am leichtesten im selben Steuerjahr zurück."
   },
   "commuteCost": {
     "title": "Was Ihr Arbeitsweg kostet",
@@ -16,53 +16,53 @@
     "cost": "Kosten hin und zurück",
     "hours": "Stunden pro Monat unterwegs",
     "money": "Fahrtkosten pro Monat",
-    "workdays": "Achtstündige Tage pro Jahr",
-    "note": "Zählt jede Woche des Jahres als Arbeitswoche. Ziehen Sie Urlaub und Feiertage ab, um genauer zu rechnen. Die Kosten umfassen Taxi oder Benzin, Parken und alles andere, was die Fahrt kostet."
+    "workdays": "Arbeitstage zu acht Stunden pro Jahr",
+    "note": "Zählt jede Woche des Jahres als Arbeitswoche. Ziehen Sie Urlaub und Feiertage ab, um genauer zu rechnen. Die Kosten umfassen Taxi oder Kraftstoff, Parken und alles andere, was für die Fahrt anfällt."
   },
   "ctcTakeHome": {
-    "title": "Was ein CTC wirklich auszahlt",
+    "title": "Was Ihnen ein CTC auszahlt",
     "ctc": "CTC pro Jahr (₹)",
     "variable": "Variabler Anteil am CTC (%)",
     "basic": "Grundgehalt, in % des Fixgehalts",
     "monthly": "Netto pro Monat",
-    "variableAfterTax": "Variable nach Steuern, bei voller Auszahlung",
+    "variableAfterTax": "Variabler Anteil nach Steuern, bei voller Auszahlung",
     "tax": "Einkommensteuer für das Jahr",
-    "note": "Eine Schätzung nach den Stufen des neuen indischen Steuersystems für 2025-26, mit PF von 12 % des Grundgehalts, Gratuity innerhalb des CTC und 200 ₹ Professional Tax pro Monat. Der Zuschlag über 50 Lakh ist nicht enthalten, und die Gehaltsaufstellung deines Arbeitgebers bestimmt die echten Beträge."
+    "note": "Eine Schätzung nach den Steuerstufen des neuen indischen Steuersystems für 2025-26, mit PF in Höhe von 12 % des Grundgehalts, einer im CTC enthaltenen Gratuity und 200 ₹ Professional Tax pro Monat. Der Zuschlag ab 50 Lakh ₹ ist nicht enthalten. Die tatsächlichen Beträge ergeben sich aus der Gehaltsaufstellung Ihres Arbeitgebers."
   },
   "hireCost": {
-    "title": "Was dich deine offene Stelle kostet",
+    "title": "Was Ihre offene Stelle kostet",
     "salary": "Jahresgehalt für die Stelle (₹)",
-    "daysNow": "Tage, die du heute zum Besetzen brauchst",
-    "daysTarget": "Tage, auf die du kommen könntest",
-    "perDay": "Jeder Tag, an dem die Stelle leer bleibt",
+    "daysNow": "Tage, die Sie heute für die Besetzung brauchen",
+    "daysTarget": "Tage, die Sie erreichen könnten",
+    "perDay": "Kosten pro Tag, an dem die Stelle leer bleibt",
     "extra_one": "Der {{count}} zusätzliche Tag",
     "extra_other": "Die {{count}} zusätzlichen Tage",
-    "note": "Eine grobe Untergrenze: Jeder Tag zählt mit dem Gehalt der Stelle für diesen Tag. Die Kandidaten, die du beim Warten verlierst, sind nicht eingerechnet, und sie kosten meist mehr."
+    "note": "Eine grobe Untergrenze: Jeder Tag zählt mit dem Tagesgehalt der Stelle. Die Kandidaten, die Sie während des Wartens verlieren, sind nicht eingerechnet und kosten meist mehr."
   },
   "noticeBuyout": {
-    "title": "Wann deine Kündigungsfrist endet und was ein früherer Abschied kostet",
-    "resignedOn": "Du kündigst am",
+    "title": "Wann Ihre Kündigungsfrist endet und was ein früherer Ausstieg kostet",
+    "resignedOn": "Sie kündigen am",
     "noticeDays": "Kündigungsfrist (Tage)",
-    "monthlyPay": "Monatsgehalt für die Ablöse (₹)",
-    "joinOn": "Du möchtest anfangen am",
-    "freeFrom": "Frei für den Start ab",
-    "unserved": "Tage, die du nicht ableisten würdest",
-    "buyout": "Ablöse vor Steuern",
-    "note": "Zählt Kalendertage und ein Monatsgehalt geteilt durch 30. Die Regelung deines Arbeitgebers entscheidet über die echte Formel, ob Grund- oder Bruttogehalt zählt und ob eine Ablöse überhaupt möglich ist."
+    "monthlyPay": "Monatsgehalt als Grundlage für den Freikauf (₹)",
+    "joinOn": "Sie möchten anfangen am",
+    "freeFrom": "Frühester Start ab",
+    "unserved": "Tage, die Sie nicht mehr arbeiten würden",
+    "buyout": "Freikauf, vor Steuern",
+    "note": "Zählt Kalendertage und rechnet mit einem Monatsgehalt geteilt durch 30. Die Regelung Ihres Arbeitgebers bestimmt die tatsächliche Formel, ob Grund- oder Bruttogehalt zählt und ob ein Freikauf überhaupt möglich ist."
   },
   "money": {
     "lakh": "{{value}} Lakh",
     "crore": "{{value}} Crore"
   },
   "salaryHike": {
-    "title": "Was eine Gehaltserhöhung auf dem Lohnzettel bringt",
+    "title": "Was eine Gehaltserhöhung auf der Gehaltsabrechnung bringt",
     "current": "Aktueller CTC pro Jahr",
     "offered": "Angebotener CTC pro Jahr",
     "variable": "Variabler Anteil an jedem CTC (%)",
     "ctcHike": "Erhöhung des CTC",
-    "inHandHike": "Erhöhung des monatlichen Nettos",
+    "inHandHike": "Erhöhung des monatlichen Nettogehalts",
     "extra": "Monatlich mehr netto",
-    "note": "Eine Schätzung nach den Steuerstufen des neuen Steuersystems für 2025-26, mit gleichem variablem Anteil in beiden CTCs und einem Grundgehalt von der Hälfte des Fixgehalts. Variable Vergütung fehlt in den Monatswerten, weil sie nicht jeden Monat gezahlt wird."
+    "note": "Eine Schätzung nach den Steuerstufen des neuen indischen Steuersystems für 2025-26, mit gleichem variablem Anteil in beiden CTCs und einem Grundgehalt in Höhe der Hälfte des Fixgehalts. Der variable Anteil fehlt in den Monatswerten, weil er nicht jeden Monat gezahlt wird."
   },
   "offerCompare": {
     "title": "Zwei Angebote im ersten Jahr nebeneinander",
@@ -73,6 +73,6 @@
     "more": "Zahlt im ersten Jahr mehr",
     "ahead": "Angebot {{offer}}, um {{amount}}",
     "even": "Keines, beide gleich",
-    "note": "Zwölf Gehaltszahlungen, die variable Vergütung bei voller Auszahlung und die Antrittsprämie nach Steuern, nach den Steuerstufen des neuen Steuersystems für 2025-26 und mit einem Grundgehalt von der Hälfte des Fixgehalts. Fragen Sie, ob die Antrittsprämie zurückzuzahlen ist, wenn Sie innerhalb eines Jahres gehen."
+    "note": "Zwölf Gehaltszahlungen, der variable Anteil bei voller Auszahlung und die Antrittsprämie nach Steuern, nach den Steuerstufen des neuen indischen Steuersystems für 2025-26 und mit einem Grundgehalt in Höhe der Hälfte des Fixgehalts. Fragen Sie, ob die Antrittsprämie zurückzuzahlen ist, wenn Sie innerhalb eines Jahres gehen."
   }
 }

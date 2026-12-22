@@ -1,8 +1,8 @@
 {
   "title": "Unternehmensprofil",
   "unnamed": "Ihr Unternehmen",
-  "jobs_one": "{{open}} offen von {{count}} veröffentlichten Stelle",
-  "jobs_other": "{{open}} offen von {{count}} veröffentlichten Stellen",
+  "jobs_one": "{{open}} von {{count}} veröffentlichten Stelle offen",
+  "jobs_other": "{{open}} von {{count}} veröffentlichten Stellen offen",
   "missing_one": "{{count}} Angabe fehlt",
   "missing_other": "{{count}} Angaben fehlen",
   "kyc": {
@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn-Seite",
     "address": "Adresse",
     "description": "Über das Unternehmen",
-    "descriptionHint": "Kandidaten lesen dies in Ihren Stellenanzeigen. Bis zu 1000 Zeichen.",
+    "descriptionHint": "Kandidaten lesen dies in Ihren Stellenanzeigen. Höchstens 1000 Zeichen.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -26,14 +26,14 @@
     "label": "Logo",
     "upload": "Logo hochladen",
     "replace": "Logo ersetzen",
-    "hint": "Ein PNG, JPG oder WebP bis 5 MB. Es wird ganz angezeigt, ein quadratisches Logo passt am besten.",
+    "hint": "PNG, JPG oder WebP bis 5 MB. Das Logo wird vollständig angezeigt, daher passt ein quadratisches am besten.",
     "tooLarge": "Das Logo ist größer als 5 MB. Wählen Sie ein kleineres Bild.",
     "wrongType": "Verwenden Sie ein PNG-, JPG- oder WebP-Bild."
   },
   "account": {
     "title": "Ihr Konto",
     "name": "Name",
-    "email": "Anmelde-E-Mail",
+    "email": "E-Mail-Adresse für die Anmeldung",
     "phone": "Telefon"
   },
   "legal": {
@@ -62,26 +62,26 @@
     "none": "Keine Dokumente hinterlegt."
   },
   "errors": {
-    "email": "Geben Sie eine E-Mail wie hr@firma.de ein.",
+    "email": "Geben Sie eine E-Mail-Adresse wie hr@company.com ein.",
     "address": "Geben Sie die vollständige Adresse ein.",
     "industry": "Wählen Sie eine Branche.",
     "linkedin": "Geben Sie einen linkedin.com-Link ein oder lassen Sie das Feld leer.",
     "linkedinAdmin": "Geben Sie die öffentliche LinkedIn-Seite Ihres Unternehmens ein.",
-    "description": "Bleiben Sie bei 1000 Zeichen."
+    "description": "Verwenden Sie höchstens 1000 Zeichen."
   },
   "save": "Änderungen speichern",
   "saving": "Wird gespeichert…",
   "saved": "Unternehmensdaten gespeichert",
-  "saveFailed": "Das wurde nicht gespeichert. Ihre Änderungen sind noch da; versuchen Sie es erneut.",
+  "saveFailed": "Das konnte nicht gespeichert werden. Ihre Änderungen sind noch da. Versuchen Sie es erneut.",
   "editCompany": "Unternehmen bearbeiten",
   "back": "Zurück zum Unternehmensprofil",
-  "loadFailed": "Unternehmensprofil wurde nicht geladen",
-  "industriesFailed": "Branchen wurden nicht geladen.",
+  "loadFailed": "Unternehmensprofil konnte nicht geladen werden",
+  "industriesFailed": "Branchen konnten nicht geladen werden.",
   "unsaved": "Ungespeicherte Änderungen",
   "noChanges": "Noch keine Änderungen",
   "about": {
-    "title": "Über uns",
-    "empty": "Erzähl Bewerbenden, was dein Unternehmen macht."
+    "title": "Über das Unternehmen",
+    "empty": "Erzählen Sie Kandidaten, was Ihr Unternehmen macht."
   },
   "contact": {
     "title": "Kontakt"
@@ -94,17 +94,17 @@
     "linkedin": "LinkedIn-Seite hinzufügen"
   },
   "verification": {
-    "verified": "Bewerbende sehen ein Verifiziert-Abzeichen an deinen Stellen.",
-    "pending": "Wir prüfen deine Angaben. Das dauert meist einen Werktag.",
-    "rejected": "Etwas passte nicht. Wende dich an den Support, um deine Angaben zu korrigieren."
+    "verified": "Kandidaten sehen in Ihren Stellenanzeigen ein Abzeichen „Verifiziert“.",
+    "pending": "Wir prüfen Ihre Angaben. Das dauert meist einen Werktag.",
+    "rejected": "Etwas hat nicht übereingestimmt. Wenden Sie sich an den Support, um Ihre Angaben zu korrigieren."
   },
   "edit": {
     "title": "Unternehmen bearbeiten",
-    "lead": "Änderungen erscheinen sofort in deinen Stellenanzeigen."
+    "lead": "Änderungen erscheinen sofort in Ihren Stellenanzeigen."
   },
   "leave": {
-    "title": "Ohne Speichern verlassen?",
-    "body": "Deine Änderungen an den Unternehmensdaten gehen verloren.",
+    "title": "Seite ohne Speichern verlassen?",
+    "body": "Ihre Änderungen an den Unternehmensdaten gehen verloren.",
     "confirm": "Änderungen verwerfen"
   }
 }

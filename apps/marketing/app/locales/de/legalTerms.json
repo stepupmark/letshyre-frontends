@@ -1,6 +1,6 @@
 {
   "terms": {
-    "title": "Allgemeine Geschäftsbedingungen",
+    "title": "Allgemeine Geschäfts­bedingungen",
     "intro": [
       "Durch den Zugriff auf oder die Nutzung von LetsHyre („LetsHyre“, „wir“, „unser“ oder „uns“) erklären Sie sich mit diesen Allgemeinen Geschäftsbedingungen einverstanden. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie die Plattform bitte nicht."
     ],
@@ -16,10 +16,10 @@
           {
             "type": "ul",
             "items": [
-              "Lebenslauf-Prüfung",
+              "Prüfung von Lebensläufen",
               "Rollenbasierte KI-Interviews",
-              "Interview-Auswertungsbögen",
-              "Transparenz im Interviewprozess",
+              "Interview-Scorecards",
+              "Transparente Interviews",
               "Kandidatenprüfung"
             ]
           },
@@ -64,11 +64,11 @@
           },
           {
             "type": "p",
-            "text": "Arbeitgeber, Personalvermittler, Einstellungsverantwortliche und autorisierte Vertreter von Organisationen dürfen die Plattform für legitime Recruiting- und Einstellungszwecke nutzen."
+            "text": "Arbeitgeber, Recruiter, Personalverantwortliche und bevollmächtigte Vertreter von Organisationen dürfen die Plattform für legitime Recruiting- und Einstellungszwecke nutzen."
           },
           {
             "type": "p",
-            "text": "Arbeitgeber müssen korrekte Unternehmensinformationen bereitstellen und alle geltenden Beschäftigungs- und Recruiting-Gesetze einhalten."
+            "text": "Arbeitgeber müssen korrekte Unternehmensinformationen bereitstellen und alle geltenden Gesetze zu Beschäftigung und Personalgewinnung einhalten."
           }
         ]
       },
@@ -78,7 +78,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Kandidaten erklären sich damit einverstanden, dass:"
+            "text": "Kandidaten sichern zu, dass:"
           },
           {
             "type": "ul",
@@ -87,7 +87,7 @@
               "Lebensläufe, Beschäftigungshistorie, Qualifikationen und Erfahrungsangaben echt sind.",
               "KI-Interviews ehrlich und ohne Identitätstäuschung absolviert werden.",
               "Alle während der Interviews bereitgestellten Informationen ihre tatsächliche Berufserfahrung und Fähigkeiten widerspiegeln.",
-              "Sie keine mehrfachen irreführenden Profile erstellen oder betrügerische Handlungen begehen."
+              "Sie nicht mehrere irreführende Profile erstellen und keine betrügerischen Handlungen begehen."
             ]
           },
           {
@@ -110,7 +110,7 @@
           },
           {
             "type": "p",
-            "text": "LetsHyre kann Kandidaten erlauben, bis zu drei Interviewversuche zu absolvieren, um ihre Interview-Auswertungsbögen, Profilstärke und Sichtbarkeit für Arbeitgeber zu verbessern."
+            "text": "LetsHyre kann Kandidaten erlauben, bis zu drei Interviewversuche zu absolvieren, um ihre Interview-Scorecards, Profilstärke und Sichtbarkeit für Arbeitgeber zu verbessern."
           },
           {
             "type": "p",
@@ -128,7 +128,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Arbeitgeber erklären sich damit einverstanden, dass:"
+            "text": "Arbeitgeber sichern zu, dass:"
           },
           {
             "type": "ul",
@@ -137,7 +137,7 @@
               "Kandidateninformationen ausschließlich für Recruiting- und Einstellungszwecke verwendet werden.",
               "Kandidateninformationen nicht verkauft, weitergegeben, verbreitet oder missbraucht werden.",
               "Einstellungsaktivitäten allen geltenden Beschäftigungsgesetzen und -vorschriften entsprechen.",
-              "Arbeitgeber Kandidatendaten nicht für Marketing, Werbung oder branchenfremde Geschäftstätigkeiten verwenden."
+              "Arbeitgeber Kandidatendaten nicht für Marketing, Kundenwerbung oder sachfremde Geschäftstätigkeiten verwenden."
             ]
           }
         ]
@@ -158,14 +158,14 @@
             "type": "ul",
             "items": [
               [
-                "KI-generierte Interviewberichte und Einblicke ",
+                "KI-generierte Interviewberichte und Einblicke lediglich ",
                 {
-                  "tip": "als Unterstützung dienen sollen",
+                  "tip": "zur Unterstützung",
                   "tooltip": "Ein Hinweis oder eine Empfehlung, keine endgültige Garantie."
                 },
-                " für Einstellungsentscheidungen."
+                " bei Einstellungsentscheidungen dienen."
               ],
-              "Interview-Einblicke möglicherweise nicht immer vollständig genau oder umfassend sind.",
+              "Interview-Einblicke möglicherweise nicht immer ganz genau oder vollständig sind.",
               "KI-generierte Berichte nicht als alleinige Grundlage für Beschäftigungsentscheidungen betrachtet werden sollten.",
               "Endgültige Einstellungsentscheidungen ausschließlich in der Verantwortung der Arbeitgeber liegen.",
               "LetsHyre KI-gestützte Interview- und Kandidatenprüfungsdienste bereitstellt.",
@@ -180,7 +180,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre arbeitet nach einem Pay-per-Unlock-Modell für die Personalgewinnung."
+            "text": "LetsHyre arbeitet nach dem Modell „Zahlen pro Freischaltung“."
           },
           {
             "type": "p",
@@ -190,7 +190,7 @@
             "type": "ul",
             "items": [
               "Kandidatenprofile",
-              "Interview-Auswertungsbögen",
+              "Interview-Scorecards",
               "Interviewaufzeichnungen",
               "Kontaktinformationen der Kandidaten"
             ]
@@ -320,7 +320,7 @@
               "Kommunikation oder Vereinbarungen zwischen Kandidaten und Arbeitgebern.",
               "Geschäftliche Verluste oder Recruiting-Ergebnisse.",
               [
-                "Indirekte, zufällige, besondere oder ",
+                "Indirekte, zufällige oder besondere Schäden sowie ",
                 {
                   "tip": "Folgeschäden",
                   "tooltip": "Schäden, die nicht unmittelbar aus einer Handlung entstehen, sondern aus deren Folgen."
@@ -355,11 +355,11 @@
           },
           {
             "type": "p",
-            "text": "Alle Streitigkeiten, die sich aus der Nutzung von LetsHyre ergeben, unterliegen der Gerichtsbarkeit der Gerichte in Hyderabad, Telangana."
+            "text": "Für alle Streitigkeiten, die sich aus der Nutzung von LetsHyre ergeben, sind die Gerichte in Hyderabad, Telangana, zuständig."
           },
           {
             "type": "p",
-            "text": "Diese Allgemeinen Geschäftsbedingungen wurden in englischer Sprache verfasst. Übersetzungen dienen ausschließlich der Vereinfachung. Im Falle von Widersprüchen oder Abweichungen zwischen der englischen Fassung und einer übersetzten Fassung ist die englische Fassung maßgeblich."
+            "text": "Diese Allgemeinen Geschäftsbedingungen wurden in englischer Sprache verfasst. Übersetzungen dienen ausschließlich der Information. Im Falle von Widersprüchen oder Abweichungen zwischen der englischen Fassung und einer übersetzten Fassung ist die englische Fassung maßgeblich."
           }
         ]
       },
@@ -385,7 +385,7 @@
             "type": "contact",
             "intro": "Bei Fragen zu diesen Allgemeinen Geschäftsbedingungen wenden Sie sich bitte an:",
             "emailLabel": "E-Mail:",
-            "team": "LetsHyre Support-Team"
+            "team": "LetsHyre-Support-Team"
           }
         ]
       }
@@ -395,7 +395,7 @@
     "contents": "Inhalt",
     "readTime": "~{{count}} Min. Lesezeit",
     "backToTop": "Nach oben",
-    "translationNotice": "Dies ist eine Übersetzung, die der Vereinfachung dient. Maßgeblich ist die <en>englische Fassung</en>.",
+    "translationNotice": "Diese Übersetzung dient nur Ihrer Information. Maßgeblich ist die <en>englische Fassung</en>.",
     "lastUpdated": "Zuletzt aktualisiert am {{date}}"
   },
   "meta": {

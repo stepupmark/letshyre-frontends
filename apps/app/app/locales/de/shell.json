@@ -4,7 +4,7 @@
   "toggleSidebar": "Seitenleiste ein- oder ausblenden",
   "navigation": "Hauptnavigation",
   "groups": {
-    "hiring": "Einstellen",
+    "hiring": "Recruiting",
     "company": "Unternehmen",
     "you": "Sie",
     "help": "Hilfe"
@@ -38,17 +38,17 @@
     "buyCredits": "Credits kaufen",
     "keywords": {
       "dashboard": "Start Übersicht Zusammenfassung",
-      "postJob": "neu erstellen einstellen Stelle",
-      "jobs": "Stellen Anzeigen Bewerbende Rollen",
+      "postJob": "neu erstellen einstellen Stelle ausschreiben",
+      "jobs": "Stellen Anzeigen Bewerber Rollen",
       "candidatePool": "Talente Treffer Kandidaten",
-      "findCandidates": "suche talente personen rolle fähigkeit",
-      "unlocked": "Kontakte Auswahl vergleichen",
+      "findCandidates": "suchen Talente Personen Rolle Fähigkeit",
+      "unlocked": "Kontakte engere Wahl vergleichen",
       "invitations": "E-Mail einladen Vorlagen senden Kandidaten Interview",
       "companyProfile": "Unternehmen Verifizierung Logo Angaben",
       "team": "Mitglieder Kollegen einladen",
       "sharedLinks": "teilen Scorecards Links",
       "billing": "Rechnungen Credits Zahlungen Belege",
-      "findJobs": "suchen Rollen Stellen Arbeit",
+      "findJobs": "suchen Jobs Stellen Rollen Arbeit",
       "applications": "beworben Status Fortschritt",
       "scorecards": "Ergebnisse Interviews Bewertungen",
       "profile": "Lebenslauf Angaben Konto",
@@ -61,7 +61,7 @@
     "label_other": "{{count}} Credits",
     "add": "Credits hinzufügen",
     "loading": "Credits werden geladen",
-    "low": "Fast aufgebraucht: {{balance}}"
+    "low": "Credits werden knapp: {{balance}}"
   },
   "user": {
     "menu": "Kontomenü",
@@ -75,7 +75,7 @@
     "tips": "Tipps erneut anzeigen",
     "role": {
       "employer": "Arbeitgeber",
-      "candidate": "Bewerber"
+      "candidate": "Kandidat"
     }
   },
   "shortcuts": {
@@ -87,14 +87,14 @@
   },
   "tips": {
     "search": {
-      "title": "Überall hinspringen",
-      "body": "Finden Sie jede Seite oder Aktion, ohne Ihre aktuelle Arbeit zu verlassen."
+      "title": "Schnell überall hin",
+      "body": "Finden Sie jede Seite oder Aktion, ohne Ihre Arbeit zu unterbrechen."
     },
     "credits": {
       "title": "Ihr Credit-Guthaben",
-      "body": "Credits schalten die Kontaktdaten eines Kandidaten frei. Wählen Sie es aus, um mehr hinzuzufügen oder Rechnungen zu sehen."
+      "body": "Mit Credits schalten Sie die Kontaktdaten von Kandidaten frei. Klicken Sie auf das Guthaben, um Credits hinzuzufügen oder Rechnungen anzusehen."
     }
   },
   "closeMenu": "Menü schließen",
-  "backTo": "Zurück zu {{page}}"
+  "backTo": "Zurück: {{page}}"
 }

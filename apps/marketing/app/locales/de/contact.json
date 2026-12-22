@@ -1,7 +1,7 @@
 {
   "info": {
-    "title": "Nehmen Sie Kontakt auf <hl>mit unserem Team</hl>",
-    "description": "Haben Sie Fragen zu KI-Interviews, Kandidatenberichten, Tarifen, Guthaben oder technischen Problemen? Unser Support-Team hilft Ihnen gerne weiter."
+    "title": "Sprechen Sie mit dem <hl>LetsHyre-Team</hl>",
+    "description": "Haben Sie Fragen zu KI-Interviews, Kandidatenberichten, Tarifen, Credits oder technischen Problemen? Unser Support-Team hilft Ihnen gern weiter."
   },
   "form": {
     "title": "Nachricht senden",
@@ -11,11 +11,11 @@
       "subject": "Betreff",
       "message": "Nachricht"
     },
-    "privacy": "Wir legen großen Wert auf Ihre Privatsphäre. Mit dem Absenden Ihrer Angaben stimmen Sie den <pp>Datenschutzbestimmungen</pp> von LetsHyre zu.",
+    "privacy": "Ihre Privatsphäre ist uns wichtig. Mit dem Absenden Ihrer Angaben stimmen Sie der <pp>Datenschutzerklärung</pp> von LetsHyre zu.",
     "submit": "Nachricht senden",
-    "sending": "Wird gesendet...",
+    "sending": "Wird gesendet…",
     "successTitle": "Nachricht gesendet",
-    "successBody": "Vielen Dank für Ihre Kontaktaufnahme. Unser Support-Team hat Ihre Nachricht erhalten und wird sich in Kürze bei Ihnen melden.",
+    "successBody": "Vielen Dank für Ihre Nachricht. Unser Support-Team hat sie erhalten und meldet sich in Kürze bei Ihnen.",
     "validation": {
       "nameRequired": "Geben Sie Ihren Namen ein",
       "emailRequired": "Geben Sie Ihre E-Mail-Adresse ein",
@@ -23,7 +23,7 @@
       "messageRequired": "Schreiben Sie eine Nachricht",
       "nameMin": "Der Name muss mindestens 2 Zeichen lang sein",
       "nameMax": "Der Name darf höchstens 100 Zeichen lang sein",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+      "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein",
       "subjectMin": "Der Betreff muss mindestens 3 Zeichen lang sein",
       "subjectMax": "Der Betreff darf höchstens 200 Zeichen lang sein",
       "messageMin": "Die Nachricht muss mindestens 10 Zeichen lang sein",
@@ -48,10 +48,10 @@
       "name": "Ihr vollständiger Name",
       "email": "you@company.com",
       "subject": "Eine kurze Zusammenfassung",
-      "message": "Beschreiben Sie, wobei wir helfen können"
+      "message": "Beschreiben Sie, wobei Sie Hilfe brauchen"
     },
     "next": {
-      "received": "Ihre Nachricht ist da",
+      "received": "Wir haben Ihre Nachricht erhalten",
       "routed": "Sie geht an das richtige Team",
       "reply": "Wir antworten per E-Mail"
     }
@@ -64,14 +64,14 @@
       "copied": "E-Mail-Adresse kopiert"
     },
     "employers": {
-      "title": "Vergleichen Sie Tarife?",
+      "title": "Sie vergleichen Tarife?",
       "link": "Preise ansehen"
     },
     "candidates": {
-      "title": "Bereiten Sie sich auf ein Interview vor?",
-      "link": "Interviewleitfaden lesen"
+      "title": "Sie bereiten sich auf ein Interview vor?",
+      "link": "Interview-Leitfaden lesen"
     },
-    "replyTime": "Unser Team antwortet in der Regel innerhalb von 2–4 Stunden."
+    "replyTime": "Unser Team antwortet in der Regel innerhalb von 2 bis 4 Stunden."
   },
   "meta": {
     "title": "Vertrieb und Support von LetsHyre kontaktieren | letshyre.ai",

@@ -1,10 +1,10 @@
 {
-  "eyebrow": "Bewerberprofil",
+  "eyebrow": "Kandidatenprofil",
   "title": "Profil einrichten",
   "steps": {
     "you": "Über Sie",
     "photo": "Ihr Foto",
-    "work": "Arbeit und Wünsche",
+    "work": "Beruf und Wünsche",
     "documents": "Dokumente",
     "resume": "Ihr Lebenslauf",
     "review": "Prüfen und abschließen"
@@ -22,7 +22,7 @@
     "addressLine": "Adresse",
     "city": "Stadt",
     "state": "Bundesstaat",
-    "pin": "PIN-Code"
+    "pin": "Postleitzahl (PIN)"
   },
   "photo": {
     "lead": "Ein klares, aktuelles Foto Ihres Gesichts. Arbeitgeber sehen es neben Ihrer Scorecard.",
@@ -49,7 +49,7 @@
     "company": "Aktuelles oder letztes Unternehmen",
     "lastDay": "Letzter Arbeitstag",
     "current": "Aktuelles Gehalt (LPA)",
-    "expected": "Gehaltswunsch (LPA)",
+    "expected": "Erwartetes Gehalt (LPA)",
     "desired": "Wunschgehalt (LPA)",
     "industry": "Branche, in der Sie arbeiten möchten",
     "places": "Wo Sie arbeiten möchten",
@@ -59,13 +59,13 @@
     "docs": {
       "resignation_letter": "Kündigungsschreiben",
       "experience_letter": "Arbeitszeugnis",
-      "present_offer": "Aufhebungsschreiben oder Angebotsschreiben"
+      "present_offer": "Austrittsbestätigung oder Angebotsschreiben"
     },
     "optional": "{{label}} (optional)",
-    "proofType": "Art des Nachweises der Kündigungsfrist",
+    "proofType": "Art des Nachweises zur Kündigungsfrist",
     "noProofType": "Keiner",
     "proofTypes": {
-      "Relieving Letter": "Aufhebungsschreiben",
+      "Relieving Letter": "Austrittsbestätigung",
       "Offer Letter": "Angebotsschreiben"
     },
     "count": "{{added}} von {{total}} hinzugefügt",
@@ -75,36 +75,36 @@
     "lead": "Unsere KI liest Ihren Lebenslauf, schlägt passende Rollen vor und füllt Ihren Werdegang aus. Sie prüfen alles, bevor es gespeichert wird.",
     "label": "Lebenslauf",
     "hint": "Ihr aktuellster Lebenslauf eignet sich am besten.",
-    "uploadFailed": "Der Upload wurde nicht abgeschlossen",
+    "uploadFailed": "Der Upload ist nicht abgeschlossen",
     "uploadFailedBody": "Prüfen Sie Ihre Verbindung und wählen Sie die Datei erneut.",
     "stages": {
-      "upload": "Hochladen",
+      "upload": "Wird hochgeladen",
       "read": "Lebenslauf wird gelesen",
       "roles": "Passende Rollen werden gesucht"
     },
     "wait": "Das dauert meist weniger als eine Minute. Sie können auf dieser Seite bleiben.",
     "failedTitle": "Wir konnten diesen Lebenslauf nicht lesen",
-    "notResume": "Diese Datei sieht nicht wie ein Lebenslauf aus. Laden Sie die Datei mit Ihrer Berufserfahrung und Ihren Kontaktdaten hoch.",
+    "notResume": "Diese Datei sieht nicht wie ein Lebenslauf aus. Laden Sie einen Lebenslauf mit Ihrer Berufserfahrung und Ihren Kontaktdaten hoch.",
     "errorBody": "Beim Lesen Ihrer Datei ist etwas schiefgelaufen. Laden Sie sie erneut hoch.",
     "missing_one": "In Ihrem Lebenslauf fehlt: {{fields}}. Ergänzen Sie die Angabe und laden Sie die Datei erneut hoch.",
     "missing_other": "In Ihrem Lebenslauf fehlen: {{fields}}. Ergänzen Sie die Angaben und laden Sie die Datei erneut hoch.",
     "slowTitle": "Das dauert länger als üblich",
-    "slowBody": "Laden Sie erneut hoch oder kommen Sie in ein paar Minuten wieder; Ihre übrigen Antworten sind gespeichert.",
+    "slowBody": "Laden Sie die Datei erneut hoch oder kommen Sie in ein paar Minuten wieder. Ihre übrigen Antworten sind gespeichert.",
     "tryAnother": "Erneut hochladen",
-    "found": "Das haben wir aus {{name}} gelesen. Wenn etwas nicht stimmt, laden Sie eine korrigierte Datei hoch.",
+    "found": "Das haben wir aus {{name}} ausgelesen. Falls etwas nicht stimmt, laden Sie eine korrigierte Datei hoch.",
     "yourResume": "Ihrem Lebenslauf",
     "replace": "Andere Datei verwenden",
-    "roleTitle": "Die gewünschte Rolle",
-    "roleLead": "Vorgeschlagen anhand Ihres Lebenslaufs. Ihr KI-Interview ist für diese Rolle.",
-    "bestMatch": "Beste Übereinstimmung",
+    "roleTitle": "Ihre Wunschrolle",
+    "roleLead": "Vorschläge aus Ihrem Lebenslauf. Für diese Rolle führen Sie Ihr KI-Interview.",
+    "bestMatch": "Passt am besten",
     "noRoles": "Wir konnten aus Ihrem Lebenslauf keine Rolle vorschlagen. Sagen Sie uns, welche Sie möchten.",
     "otherRole": "Eigene Rolle",
     "customRole": "Rolle",
     "customRolePlaceholder": "Zum Beispiel Datenanalyst",
     "reason": "Warum diese Rolle?",
-    "reasonPlaceholder": "Ein, zwei Sätze zu Ihrer Erfahrung damit.",
-    "clarify": "Das ist recht allgemein. Was kommt dem am nächsten?",
-    "roleSkills": "Ihr Interview für {{role}} umfasst:",
+    "reasonPlaceholder": "Ein bis zwei Sätze zu Ihrer Erfahrung in dieser Rolle.",
+    "clarify": "Das ist recht allgemein. Was trifft es am ehesten?",
+    "roleSkills": "Themen in Ihrem Interview für {{role}}:",
     "skills": "Fähigkeiten",
     "experience": "Erfahrung",
     "noExperience": "In Ihrem Lebenslauf wurde keine Berufserfahrung gefunden.",
@@ -117,12 +117,12 @@
     }
   },
   "review": {
-    "lead": "Ein letzter Blick. Prüfen Sie alles, bevor Sie Ihr Profil speichern.",
+    "lead": "Prüfen Sie noch einmal alles, bevor Sie Ihr Profil speichern.",
     "photoReady": "Foto hinzugefügt",
-    "missing": "Noch nicht erledigt",
+    "missing": "Noch offen",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",
     "pay_other": "₹{{now}} → ₹{{next}} LPA",
-    "desired": "Wunsch ₹{{value}} LPA",
+    "desired": "Wunschgehalt ₹{{value}} LPA",
     "role_one": "{{role}}, {{count}} Fähigkeit",
     "role_other": "{{role}}, {{count}} Fähigkeiten",
     "edit": "{{step}} bearbeiten",
@@ -132,52 +132,52 @@
     "gender": "Wählen Sie Ihr Geschlecht",
     "dob": "Geben Sie Ihr Geburtsdatum ein",
     "dateInvalid": "Geben Sie ein gültiges Datum ein",
-    "dobFuture": "Dein Geburtsdatum kann nicht in der Zukunft liegen",
+    "dobFuture": "Ihr Geburtsdatum kann nicht in der Zukunft liegen",
     "dobOld": "Geben Sie ein gültiges Geburtsdatum ein",
     "adult": "Sie müssen mindestens 18 Jahre alt sein, um sich auf Jobs zu bewerben",
     "aadhaarRequired": "Geben Sie Ihre Aadhaar-Nummer ein",
     "aadhaar": "Geben Sie eine gültige Aadhaar-Nummer ein",
     "addressRequired": "Geben Sie Straße und Hausnummer ein",
-    "address": "Geben Sie eine gültige Adresse ein",
+    "address": "Geben Sie eine gültige Straße und Hausnummer ein",
     "cityRequired": "Geben Sie Ihre Stadt ein",
     "city": "Geben Sie eine gültige Stadt ein",
     "stateRequired": "Geben Sie Ihren Bundesstaat ein",
     "state": "Geben Sie einen gültigen Bundesstaat ein",
-    "pinRequired": "Geben Sie Ihre PIN-Postleitzahl ein",
-    "pin": "Geben Sie eine gültige PIN-Postleitzahl ein",
+    "pinRequired": "Geben Sie Ihre Postleitzahl ein",
+    "pin": "Geben Sie eine gültige Postleitzahl ein",
     "photo": "Fügen Sie Ihr Foto hinzu",
-    "company": "Geben Sie den Firmennamen ein",
-    "lastDayRange": "Wähle einen Tag in den letzten 5 Jahren oder den nächsten 6 Monaten",
+    "company": "Geben Sie den Namen des Unternehmens ein",
+    "lastDayRange": "Wählen Sie einen Tag in den letzten 5 Jahren oder den nächsten 6 Monaten",
     "ctcRequired": "Geben Sie einen Betrag ein",
     "ctc": "Geben Sie einen gültigen Betrag ein",
-    "expectedLow": "Der Gehaltswunsch darf nicht unter dem aktuellen Gehalt liegen",
-    "desiredLow": "Ihr Wunschgehalt muss höher als Ihr erwartetes Gehalt sein",
+    "expectedLow": "Das erwartete Gehalt darf nicht unter Ihrem aktuellen Gehalt liegen",
+    "desiredLow": "Ihr Wunschgehalt muss über Ihrem erwarteten Gehalt liegen",
     "industry": "Wählen Sie eine Branche",
     "locations": "Fügen Sie mindestens eine Stadt hinzu",
     "file": "Laden Sie dieses Dokument hoch",
-    "fileInvalid": "Verwenden Sie eine Datei eines akzeptierten Typs bis 5 MB",
+    "fileInvalid": "Verwenden Sie einen zulässigen Dateityp mit höchstens 5 MB",
     "resume": "Laden Sie Ihren Lebenslauf hoch",
     "role": "Wählen Sie eine Rolle",
-    "reason": "Sagen Sie uns kurz, warum diese Rolle"
+    "reason": "Sagen Sie uns kurz, warum Sie diese Rolle möchten"
   },
   "saving": {
     "sending": "Ihre Dateien werden gesendet",
     "building": "Ihr Profil wird zusammengestellt",
     "stay": "Lassen Sie diese Seite geöffnet, bis alles fertig ist."
   },
-  "submitFailed": "Ihr Profil wurde nicht gespeichert. Ihre Antworten sind noch da; versuchen Sie es erneut.",
+  "submitFailed": "Ihr Profil wurde nicht gespeichert. Ihre Antworten sind noch da. Versuchen Sie es erneut.",
   "preview": {
-    "caption": "So sehen dich Arbeitgeber",
-    "you": "Dein Name",
+    "caption": "So sehen Arbeitgeber Sie",
+    "you": "Ihr Name",
     "pay": "Gehalt",
     "industry": "Branche",
-    "skills": "Top-Fähigkeiten",
+    "skills": "Wichtigste Fähigkeiten",
     "aadhaar": "Aadhaar hinzugefügt",
     "photo": "Foto hinzugefügt"
   },
   "done": {
     "title": "Ihr Profil ist fertig!",
-    "lead": "Schließen Sie Ihr KI-Interview ab, um sich auf {{app}} auf Stellen bewerben zu können.",
+    "lead": "Absolvieren Sie Ihr KI-Interview, um sich auf {{app}} auf Jobs bewerben zu können.",
     "interview": "KI-Interview starten",
     "desktop": "Benötigt die {{app}}-Desktop-App",
     "nextHeading": "Wie es weitergeht",
@@ -187,27 +187,27 @@
         "body": "Ihr Profil ist gespeichert."
       },
       "interview": {
-        "title": "KI-Interview abschließen",
-        "body": "Führen Sie ein kurzes KI-Interview für {{role}}, um Ihre Bewertung zu erhalten."
+        "title": "KI-Interview absolvieren",
+        "body": "Absolvieren Sie ein kurzes KI-Interview für {{role}}, um Ihre Scorecard zu erhalten."
       },
       "apply": {
-        "title": "Auf Stellen bewerben",
-        "body": "Nach dem Interview können Sie Stellen ansehen und sich auf passende bewerben."
+        "title": "Auf Jobs bewerben",
+        "body": "Nach dem Interview können Sie Jobs ansehen und sich auf passende bewerben."
       }
     }
   },
   "checks": {
     "stages": {
-      "reading": "Brief wird gelesen",
+      "reading": "Schreiben wird gelesen",
       "details": "Briefkopf und Unterschrift werden geprüft",
-      "slow": "Dauert länger als üblich"
+      "slow": "Das dauert länger als üblich"
     },
     "verified": "Bestätigt",
     "needsAttention": "Bitte prüfen",
-    "unchecked": "Dieser Brief konnte nicht geprüft werden. Prüfen Sie ihn erneut oder entfernen Sie ihn.",
+    "unchecked": "Dieses Schreiben konnte nicht geprüft werden. Prüfen Sie es erneut oder entfernen Sie es.",
     "retry": "Erneut prüfen",
     "wrongType": "Das scheint ein anderes Dokument zu sein",
-    "notVerified": "Wir konnten diesen Brief nicht bestätigen",
+    "notVerified": "Wir konnten dieses Schreiben nicht bestätigen",
     "found": "Gefunden: {{detected}} · Erwartet: {{expected}}",
     "expected": "Erwartet: {{expected}}",
     "replace": "Datei ersetzen",
@@ -218,9 +218,9 @@
       "RESIGNATION_LETTER": "Kündigungsschreiben",
       "EXPERIENCE_LETTER": "Arbeitszeugnis",
       "PRESENT_OFFER_LETTER": "Aktuelles Angebotsschreiben",
-      "RELIEVING_LETTER": "Freistellungsbescheinigung",
+      "RELIEVING_LETTER": "Austrittsbestätigung",
       "OFFER_LETTER": "Angebotsschreiben",
-      "NOTICE_PERIOD_PROOF": "Nachweis der Kündigungsfrist"
+      "NOTICE_PERIOD_PROOF": "Nachweis zur Kündigungsfrist"
     }
   }
 }

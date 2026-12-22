@@ -1,12 +1,12 @@
 {
   "bands": {
     "all": "Alle",
-    "label": "Nach Treffer filtern"
+    "label": "Nach Match-Score filtern"
   },
   "range": {
-    "strong": "70%+",
-    "partial": "40%–69%",
-    "low": "Unter 40%"
+    "strong": "Ab 70 %",
+    "partial": "40–69 %",
+    "low": "Unter 40 %"
   },
   "columns": {
     "candidate": "Kandidat",
@@ -16,31 +16,31 @@
   },
   "years_one": "{{count}} J.",
   "years_other": "{{count}} J.",
-  "unnamed": "Unbenannter Kandidat",
+  "unnamed": "Kandidat ohne Namen",
   "unlockFor": "{{name}} freischalten",
   "unlocked": "Freigeschaltet",
   "partlyUnlocked": "{{unlocked}} von {{total}} freigeschaltet",
   "noInterview": "Noch kein Interview",
-  "sortedNote": "Bester Match zuerst",
+  "sortedNote": "Beste Übereinstimmung zuerst",
   "peek": {
-    "why": "Warum dieser Match",
+    "why": "Darum passt dieser Kandidat",
     "whyNote": "Aus dem KI-Interview und dem Lebenslauf. Prüfen Sie die Scorecard, bevor Sie entscheiden.",
-    "noReason": "Die KI hat hierfür keinen Grund genannt.",
-    "has": "Hat",
+    "noReason": "Die KI hat dafür keine Begründung angegeben.",
+    "has": "Vorhanden",
     "missing": "Fehlt",
-    "noneMissing": "Nichts aus der Liste der Stelle.",
+    "noneMissing": "Nichts von der Anforderungsliste.",
     "experience_one": "{{count}} Jahr Erfahrung",
     "experience_other": "{{count}} Jahre Erfahrung",
-    "noSkills": "Für diese Person gibt es noch keine Skill-Daten."
+    "noSkills": "Zu diesem Kandidaten gibt es noch keine Angaben zu Fähigkeiten."
   },
-  "errorTitle": "Die Kandidaten wurden nicht geladen.",
+  "errorTitle": "Die Kandidaten konnten nicht geladen werden.",
   "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "errorSlow": "Die Suche nach passenden Kandidaten dauert länger als gewöhnlich. Versuchen Sie es in ein paar Minuten erneut.",
   "errorServer": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es erneut.",
   "overview": {
     "matched": "Von der KI gefundene Kandidaten",
     "ofTotal": "von {{total}} im Pool",
-    "top": "70 oder mehr Punkte: <n>{{count}}</n>",
+    "top": "Score ab 70: <n>{{count}}</n>",
     "showing": "{{shown}} von {{matched}} angezeigt",
     "summary": "{{matched}} von {{total}} Kandidaten passen",
     "slow": "Die besten Kandidaten werden gesucht. Das kann ein paar Minuten dauern."
@@ -48,7 +48,7 @@
   "scores": {
     "ai": "KI-Match",
     "role": "Rolle",
-    "skills": "Skills",
+    "skills": "Fähigkeiten",
     "interview": "Interview"
   },
   "tableLabel": "Passende Kandidaten"
