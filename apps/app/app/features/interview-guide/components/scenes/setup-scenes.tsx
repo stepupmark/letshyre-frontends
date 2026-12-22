@@ -61,7 +61,7 @@ export function SignInScene({ play }: { play: boolean }) {
           play={play}
           delay={1200}
           from="up"
-          className="text-on-media mt-1 flex items-center justify-center gap-1.5 rounded-md bg-brand py-1.5 text-xs font-semibold"
+          className="mt-1 flex items-center justify-center gap-1.5 rounded-md bg-primary py-1.5 text-xs font-semibold text-primary-foreground"
         >
           {t("scene.signIn")}
           <Check className="size-3.5" strokeWidth={3} />
@@ -112,7 +112,7 @@ export function DashboardScene({ play }: { play: boolean }) {
           </div>
           <div className="relative flex flex-1 flex-col items-center justify-center gap-2 rounded-lg border bg-card p-3">
             <Line className="w-1/2" />
-            <span className="text-on-media relative rounded-md bg-brand px-3 py-1.5 text-xs font-semibold">
+            <span className="relative rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">
               {t("scene.takeInterview")}
               <Enter
                 play={play}

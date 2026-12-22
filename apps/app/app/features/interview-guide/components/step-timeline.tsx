@@ -97,7 +97,7 @@ function StepItem({
         className={cn(
           "relative grid size-8 shrink-0 place-items-center rounded-full border bg-card text-sm font-semibold text-muted-foreground tabular-nums transition-[background-color,border-color,color,scale] duration-300 motion-reduce:transition-none",
           current &&
-            "text-on-media scale-110 border-brand bg-brand shadow-[0_6px_16px_-6px_var(--brand)]"
+            "scale-110 border-primary bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_var(--brand)]"
         )}
       >
         {index + 1}

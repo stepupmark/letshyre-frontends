@@ -38,7 +38,7 @@ export function RoleScene({ play }: { play: boolean }) {
                   play={play}
                   delay={800}
                   from="pop"
-                  className="text-on-media rounded-full bg-brand px-1.5 py-px text-[0.625rem] font-semibold"
+                  className="rounded-full bg-primary px-1.5 py-px text-[0.625rem] font-semibold text-primary-foreground"
                 >
                   {t("scene.fromProfile")}
                 </Enter>
@@ -91,7 +91,7 @@ export function BeginScene({ play }: { play: boolean }) {
             play={play}
             delay={800}
             from="up"
-            className="text-on-media flex items-center gap-1 rounded-md bg-brand px-2.5 py-1 text-[0.625rem] font-semibold"
+            className="flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-[0.625rem] font-semibold text-primary-foreground"
           >
             {t("scene.next")}
             <Check className="size-3" strokeWidth={3} />

@@ -215,7 +215,7 @@ function Portrait({
         className="absolute inset-2.5 size-[calc(100%-1.25rem)] rounded-full object-cover"
       />
       {!building && (
-        <span className="absolute inset-x-0 -bottom-2 mx-auto w-fit rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-primary-foreground tabular-nums">
+        <span className="absolute inset-x-0 -bottom-2 mx-auto w-fit rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground tabular-nums">
           {label}
         </span>
       )}
