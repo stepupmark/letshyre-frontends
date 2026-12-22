@@ -5,9 +5,9 @@
     "interviewGuide": "Interviewgids",
     "employerGuide": "Gids voor werkgevers",
     "candidateGuide": "Gids voor kandidaten",
-    "interviewGuideDesc": "Zo doe je je AI-interview, stap voor stap",
+    "interviewGuideDesc": "Zo doet u uw AI-interview, stap voor stap",
     "employerGuideDesc": "Zo werkt werven op LetsHyre, van aanmelden tot shortlist",
-    "candidateGuideDesc": "Zo werkt LetsHyre voor jou, van aanmelden tot de dag van je interview",
+    "candidateGuideDesc": "Zo werkt LetsHyre voor u, van registratie tot de dag van uw interview",
     "pricing": "Prijzen",
     "about": "Over ons",
     "contact": "Contact",
@@ -18,9 +18,9 @@
     "searchLanguage": "Taal zoeken",
     "noLanguage": "Geen taal gevonden",
     "logoAlt": "LetsHyre-startpagina",
-    "toggle": "Navigatie aan/uit",
+    "toggle": "Navigatie openen of sluiten",
     "close": "Menu sluiten",
-    "siteNavigation": "Site navigatie",
+    "siteNavigation": "Sitenavigatie",
     "primaryAria": "Hoofdnavigatie",
     "mobileAria": "Mobiele navigatie"
   },
@@ -49,7 +49,7 @@
       "blog": "Blog",
       "terms": "Algemene voorwaarden",
       "privacy": "Privacybeleid",
-      "refund": "Terugbetalingsbeleid",
+      "refund": "Restitutiebeleid",
       "contact": "Contact",
       "employerRegister": "Werkgeversaccount aanmaken",
       "candidateRegister": "Kandidaatprofiel aanmaken"
@@ -62,12 +62,12 @@
     "emailPlaceholder": "name@company.com",
     "emailLabel": "E-mailadres",
     "subscribe": "Abonneren",
-    "subscribing": "Bezig met aanmelden…",
-    "subscribed": "Abonnement succesvol opgeslagen.",
-    "subscribeFailed": "Abonneren mislukt. Probeer het opnieuw.",
-    "emailRequired": "Voer uw e-mailadres in.",
-    "emailInvalid": "Voer een geldig e-mailadres in, zoals naam@bedrijf.nl.",
-    "privacy": "Je kunt je altijd afmelden. Lees ons <pp>privacybeleid</pp>."
+    "subscribing": "Bezig met abonneren…",
+    "subscribed": "U bent nu geabonneerd.",
+    "subscribeFailed": "Abonneren is niet gelukt. Probeer het opnieuw.",
+    "emailRequired": "Vul uw e-mailadres in.",
+    "emailInvalid": "Vul een geldig e-mailadres in, zoals name@company.com.",
+    "privacy": "U kunt zich altijd afmelden. Lees ons <pp>privacybeleid</pp>."
   },
   "pageState": {
     "loading": "Pagina wordt geladen"
@@ -78,7 +78,7 @@
     "body": "De link werkt misschien niet meer of de pagina is verplaatst. Controleer het adres en probeer het opnieuw.",
     "goHome": "Naar de homepage",
     "goBack": "Terug",
-    "inEnglish": "Lees het in het Engels",
+    "inEnglish": "Lees de pagina in het Engels",
     "moved": "Ga naar de nieuwe pagina",
     "report": "Zou deze link moeten werken? <report>Laat het ons weten</report>.",
     "reportSubject": "Kapotte link op letshyre.ai"
@@ -86,7 +86,7 @@
   "error": {
     "label": "Fout",
     "title": "Deze pagina is niet geladen",
-    "body": "Er ging iets mis aan onze kant. Laad de pagina opnieuw om het nog eens te proberen, of neem contact met ons op als het blijft gebeuren.",
+    "body": "Er ging iets mis bij ons. Laad de pagina opnieuw, of neem contact met ons op als het blijft gebeuren.",
     "retry": "Opnieuw proberen",
     "goHome": "Naar de homepage",
     "report": "Werkt het nog steeds niet? <report>Laat het ons weten</report>.",
@@ -109,7 +109,7 @@
   },
   "support": {
     "title": "Nog vragen?",
-    "body": "Schrijf ons en ons supportteam helpt je verder.",
+    "body": "Schrijf ons, dan helpt ons supportteam u verder.",
     "contact": "Neem contact op"
   },
   "theme": {

@@ -26,20 +26,20 @@
     "label": "Logo",
     "upload": "Logo uploaden",
     "replace": "Logo vervangen",
-    "hint": "Een PNG, JPG of WebP tot 5 MB. Het wordt helemaal getoond, dus een vierkant logo past het best.",
+    "hint": "Een PNG, JPG of WebP tot 5 MB. Het logo wordt volledig getoond, dus een vierkant logo past het best.",
     "tooLarge": "Het logo is groter dan 5 MB. Kies een kleinere afbeelding.",
     "wrongType": "Gebruik een PNG-, JPG- of WebP-afbeelding."
   },
   "account": {
     "title": "Uw account",
     "name": "Naam",
-    "email": "Inlog-e-mailadres",
+    "email": "E-mailadres om in te loggen",
     "phone": "Telefoon"
   },
   "legal": {
     "title": "Registratie",
-    "note": "Deze zijn gecontroleerd toen uw bedrijf werd geverifieerd. Neem contact op om ze te wijzigen.",
-    "document": "Bewijs van onderneming",
+    "note": "Deze gegevens zijn gecontroleerd toen uw bedrijf werd geverifieerd. Neem contact met ons op om ze te wijzigen.",
+    "document": "Bedrijfsbewijs",
     "types": {
       "gst": "GST-certificaat",
       "incorporation": "Oprichtingsakte",
@@ -59,52 +59,52 @@
     "address_proof": "Adresbewijs",
     "bank_proof": "Bankbewijs",
     "title": "Documenten",
-    "none": "Geen documenten bekend."
+    "none": "Geen documenten beschikbaar."
   },
   "errors": {
-    "email": "Vul een e-mailadres in zoals hr@bedrijf.nl.",
+    "email": "Vul een e-mailadres in zoals hr@company.com.",
     "address": "Vul het volledige adres in.",
     "industry": "Kies een sector.",
     "linkedin": "Vul een linkedin.com-link in, of laat het leeg.",
-    "linkedinAdmin": "Voer de openbare LinkedIn-pagina van uw bedrijf in.",
-    "description": "Houd het bij 1000 tekens."
+    "linkedinAdmin": "Vul de openbare LinkedIn-pagina van uw bedrijf in.",
+    "description": "Gebruik maximaal 1000 tekens."
   },
   "save": "Wijzigingen opslaan",
   "saving": "Bezig met opslaan…",
   "saved": "Bedrijfsgegevens opgeslagen",
-  "saveFailed": "Dat is niet opgeslagen. Uw wijzigingen staan er nog; probeer het opnieuw.",
+  "saveFailed": "Opslaan is niet gelukt. Uw wijzigingen staan er nog; probeer het opnieuw.",
   "editCompany": "Bedrijf bewerken",
   "back": "Terug naar bedrijfsprofiel",
   "loadFailed": "Bedrijfsprofiel is niet geladen",
-  "industriesFailed": "Branches zijn niet geladen.",
+  "industriesFailed": "Sectoren zijn niet geladen.",
   "unsaved": "Niet-opgeslagen wijzigingen",
   "noChanges": "Nog geen wijzigingen",
   "about": {
-    "title": "Over ons",
-    "empty": "Vertel kandidaten wat je bedrijf doet."
+    "title": "Over het bedrijf",
+    "empty": "Vertel kandidaten wat uw bedrijf doet."
   },
   "contact": {
     "title": "Contact"
   },
   "add": {
     "description": "Beschrijving toevoegen",
-    "industry": "Kies een branche",
+    "industry": "Kies een sector",
     "email": "Officieel e-mailadres toevoegen",
     "address": "Adres toevoegen",
-    "linkedin": "Je LinkedIn-pagina toevoegen"
+    "linkedin": "Uw LinkedIn-pagina toevoegen"
   },
   "verification": {
-    "verified": "Kandidaten zien een geverifieerd-badge bij je vacatures.",
-    "pending": "We controleren je gegevens. Dat duurt meestal één werkdag.",
-    "rejected": "Er klopte iets niet. Neem contact op met support om je gegevens te corrigeren."
+    "verified": "Kandidaten zien het label ‘Geverifieerd’ bij uw vacatures.",
+    "pending": "We controleren uw gegevens. Dat duurt meestal één werkdag.",
+    "rejected": "Sommige gegevens kloppen niet. Neem contact op met support om ze te corrigeren."
   },
   "edit": {
     "title": "Bedrijf bewerken",
-    "lead": "Wijzigingen staan direct in je vacatures."
+    "lead": "Wijzigingen zijn direct zichtbaar in uw vacatures."
   },
   "leave": {
-    "title": "Weggaan zonder opslaan?",
-    "body": "Je wijzigingen in de bedrijfsgegevens gaan verloren.",
-    "confirm": "Wijzigingen weggooien"
+    "title": "Weggaan zonder op te slaan?",
+    "body": "Uw wijzigingen in de bedrijfsgegevens gaan verloren.",
+    "confirm": "Wijzigingen verwerpen"
   }
 }

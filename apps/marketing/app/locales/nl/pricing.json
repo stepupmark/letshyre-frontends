@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "Prijzen: betaal per ontgrendelde kandidaat | letshyre.ai",
-    "description": "Begin met 10 gratis credits en koop alleen bij wanneer nodig, zonder abonnement. Elke ontgrendeling bevat profiel, scorecard en opname.",
-    "name": "LetsHyre prijzen",
+    "description": "Begin met 10 gratis credits en koop alleen bij wanneer u ze nodig hebt, zonder abonnement. Elke ontgrendeling bevat profiel, scorecard en opname.",
+    "name": "Prijzen van LetsHyre",
     "schemaDescription": "Creditpakketten om door AI geïnterviewde kandidaten op LetsHyre te ontgrendelen, van een gratis startpakket tot maatwerk voor grote teams.",
     "crumb": "Prijzen"
   },
   "hero": {
     "eyebrow": "Prijzen",
     "title": "Betaal alleen voor de <hl>kandidaten die u ontgrendelt</hl>.",
-    "body": "Credits ontgrendelen kandidaten die al een LetsHyre AI-interview hebben afgerond. U koopt ze één keer, er is geen maandfactuur en ze verlopen niet.",
+    "body": "Met credits ontgrendelt u kandidaten die al een AI-interview van LetsHyre hebben afgerond. U koopt ze één keer, zonder maandelijkse kosten, en ze verlopen niet.",
     "includes": "Elke ontgrendeling bevat",
     "items": [
       "Kandidaatprofiel en cv",
@@ -30,8 +30,8 @@
     "recommended": "Aanbevolen",
     "free": {
       "name": "Free",
-      "audience": "Probeer het op een echte vacature",
-      "priceNote": "bij aanmelding",
+      "audience": "Probeer het met een echte vacature",
+      "priceNote": "bij registratie",
       "cta": "Gratis beginnen"
     },
     "pro": {
@@ -49,10 +49,10 @@
     },
     "custom": {
       "name": "Maatwerk",
-      "audience": "Voor hoge volumes en recruitmentbureaus",
-      "price": "Laten we praten",
+      "audience": "Voor grootschalige werving en recruitmentbureaus",
+      "price": "In overleg",
       "priceNote": "Prijs op basis van volume",
-      "cta": "Praat met sales",
+      "cta": "Contact met sales",
       "features": ["Alles uit Business", "Credits afgestemd op uw werving"]
     },
     "trust": {
@@ -67,8 +67,8 @@
     "title": "Pakketten vergelijken",
     "body": "Elk pakket ontgrendelt dezelfde kandidaatgegevens. Wat verschilt is het aantal credits en of u kunt opwaarderen.",
     "caption": "Wat elk pakket bevat",
-    "feature": "Functie",
-    "picker": "Pakket om te vergelijken",
+    "feature": "Onderdeel",
+    "picker": "Te vergelijken pakket",
     "rows": {
       "credits": "Inbegrepen credits",
       "profiles": "Kandidaatprofiel en cv",
@@ -86,7 +86,7 @@
   },
   "topUps": {
     "title": "Meer credits nodig?",
-    "body": "Met Pro of Business kunt u altijd opwaarderen. Opgewaardeerde credits verlopen nooit, net als die uit uw pakket.",
+    "body": "Met Pro of Business kunt u altijd opwaarderen. Bijgekochte credits verlopen nooit, net als de credits uit uw pakket.",
     "credits_one": "{{count}} credit",
     "credits_other": "{{count}} credits",
     "priceNote": "excl. GST",
@@ -95,7 +95,7 @@
     "ctaLabel_other": "{{count}} credits kopen voor {{price}}",
     "ctaLabelNoPrice_one": "{{count}} credit kopen",
     "ctaLabelNoPrice_other": "{{count}} credits kopen",
-    "sameRate": "Elke credit kost hetzelfde als in elk abonnement."
+    "sameRate": "Elke credit kost evenveel als in elk pakket."
   },
   "faq": {
     "title": "Vragen over prijzen",
@@ -104,11 +104,11 @@
     "items": [
       {
         "q": "Wat krijg ik voor een credit?",
-        "a": "Credits ontgrendelen kandidaten die een LetsHyre AI-interview hebben afgerond. Een ontgrendelde kandidaat toont u het volledige profiel, cv, AI-scorecard en de interviewopname. U ziet hoeveel credits een ontgrendeling kost voordat u bevestigt."
+        "a": "Met credits ontgrendelt u kandidaten die een AI-interview van LetsHyre hebben afgerond. Van een ontgrendelde kandidaat ziet u het volledige profiel, het cv, de AI-scorecard en de interviewopname. U ziet hoeveel credits een ontgrendeling kost voordat u bevestigt."
       },
       {
         "q": "Verlopen credits?",
-        "a": "Nee. Credits blijven op uw account tot u ze gebruikt, of ze nu uit uw pakket komen of uit een opwaardering."
+        "a": "Nee. Credits blijven in uw account tot u ze gebruikt, of ze nu uit uw pakket of uit een opwaardering komen."
       },
       {
         "q": "Is dit een abonnement?",
@@ -120,21 +120,21 @@
       },
       {
         "q": "Kan ik mijn geld terugkrijgen?",
-        "a": "We beoordelen terugbetalingsverzoeken binnen 7 dagen bij dubbele betalingen, factuurfouten of een probleem met het platform waardoor u niet kreeg waarvoor u betaalde. Al ontgrendelde profielen worden niet terugbetaald. Het <refund>terugbetalingsbeleid</refund> geeft alle details."
+        "a": "We beoordelen restitutieverzoeken die binnen 7 dagen zijn ingediend bij dubbele betalingen, factuurfouten of een probleem met het platform waardoor u niet kreeg waarvoor u betaalde. Voor profielen die u al hebt ontgrendeld, is geen restitutie mogelijk. In het <refund>restitutiebeleid</refund> staan alle details."
       }
     ]
   },
   "cta": {
     "title": "Begin met gratis credits.",
-    "body": "Maak een werkgeversaccount, plaats een vacature en ontgrendel uw eerste kandidaten zonder iets te betalen.",
+    "body": "Maak een werkgeversaccount aan, plaats een vacature en ontgrendel uw eerste kandidaten zonder iets te betalen.",
     "primary": "Gratis account aanmaken",
-    "secondary": "Praat met sales"
+    "secondary": "Contact met sales"
   },
   "prices": {
     "loading": "Huidige prijzen laden",
     "slow": "De prijzen van vandaag worden nog opgehaald. Dit duurt langer dan normaal.",
     "retry": "Opnieuw proberen",
-    "retrying": "Opnieuw bezig",
+    "retrying": "Bezig met opnieuw proberen",
     "error": {
       "title": "We konden de prijzen van vandaag niet laden",
       "body": "Alle pakketten en functies staan hier. Probeer het opnieuw om de huidige prijzen te zien."

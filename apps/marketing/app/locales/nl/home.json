@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "LetsHyre: AI-werving voor ervaren professionals",
-    "description": "Neem ervaren professionals aan op bewijs: AI-cv-analyse, rolgerichte interviews en controleerbare scorekaarten."
+    "title": "LetsHyre: werven met AI voor ervaren professionals",
+    "description": "Neem ervaren professionals aan op basis van feiten. LetsHyre rangschikt kandidaten met AI-cv-analyse, functiegerichte interviews en controleerbare scorecards."
   },
   "hero": {
-    "eyebrow": "AI-werving voor ervaren professionals",
-    "title": "Neem aan op bewijs,",
+    "eyebrow": "Werven met AI voor ervaren professionals",
+    "title": "Werf op feiten,",
     "accent": "niet op hoop.",
-    "description": "Elke kandidaat heeft een AI-cv-analyse, scores uit rolgerichte interviews en de volledige opname. Lees eerst het bewijs en ontgrendel dan de mensen die een gesprek waard zijn.",
-    "ctaHiring": "Ik werf",
-    "ctaCandidate": "Ik zoek een functie",
+    "description": "Van elke kandidaat krijgt u een AI-analyse van het cv, scores uit functiegerichte interviews en de volledige opname. Bekijk eerst de feiten en ontgrendel daarna de mensen die een telefoontje waard zijn.",
+    "ctaHiring": "Ik werf personeel",
+    "ctaCandidate": "Ik zoek werk",
     "reassurance": "10 gratis credits voor werkgevers. Altijd gratis voor professionals.",
-    "photo": "Een getekende recruiter bekijkt cv's met een vergrootglas.",
+    "photo": "Illustratie van een recruiter die cv's bekijkt met een vergrootglas.",
     "skip": "Rondleiding overslaan",
     "resume": {
       "label": "Het cv van Vyshnavi Rao, ter illustratie: dezelfde beweringen als in elk cv.",
@@ -23,7 +23,7 @@
       "claims": [
         "Expert in React",
         "10x-engineer",
-        "Leert snel",
+        "Snelle leerling",
         "Sterke communicator"
       ],
       "experience": "Ervaring",
@@ -44,25 +44,25 @@
   },
   "proof": {
     "eyebrow": "Waarom LetsHyre",
-    "title": "Een cv vertelt je wat iemand",
+    "title": "Een cv vertelt u wat iemand",
     "claims": "beweert.",
-    "shows": "Een interview",
-    "interview": "laat het je zien.",
+    "shows": "laat het u zien.",
+    "interview": "Een interview",
     "stages": [
       {
-        "label": "Wat er op je bureau belandt",
+        "label": "Wat er op uw bureau belandt",
         "body": "Honderden cv's die op elkaar lijken, geschreven om indruk te maken.",
-        "photo": "Een getekende stapel cv's onder een vergrootglas."
+        "photo": "Illustratie van een stapel cv's onder een vergrootglas."
       },
       {
         "label": "Wat LetsHyre eerst doet",
-        "body": "Elke kandidaat doet een rolgericht AI-interview voordat jij hem ziet.",
-        "photo": "Een getekende kandidaat licht zijn antwoorden toe in een AI-interview op zijn laptop."
+        "body": "Elke kandidaat doet een functiegericht AI-interview voordat u het profiel ziet.",
+        "photo": "Illustratie van een kandidaat die op zijn laptop zijn antwoorden toelicht in een AI-interview."
       },
       {
-        "label": "Wat je leest vóór het gesprek",
-        "body": "Scores, een scorekaart en de opname, zodat je vergelijkt hoe mensen denken.",
-        "photo": "Een getekende interviewer en kandidaat in gesprek aan een kleine tafel."
+        "label": "Wat u leest vóór het gesprek",
+        "body": "Scores, een scorecard en de opname, zodat u kunt vergelijken hoe mensen denken.",
+        "photo": "Illustratie van een interviewer en een kandidaat in gesprek aan een kleine tafel."
       }
     ]
   },
@@ -73,32 +73,32 @@
     "steps": [
       {
         "title": "Plaats een vacature",
-        "body": "Plak je functieomschrijving. LetsHyre leest de rol, de vaardigheden en de ervaring die je nodig hebt.",
-        "photo": "Een getekende recruiter aan haar bureau plaatst een vacature vanaf haar tablet."
+        "body": "Plak uw functieomschrijving. LetsHyre leest eruit welke functie, vaardigheden en ervaring u zoekt.",
+        "photo": "Illustratie van een recruiter die aan haar bureau een vacature plaatst vanaf haar tablet."
       },
       {
-        "title": "Vind kandidaten in je pool",
-        "body": "Open de Kandidatenpool, kies je geplaatste vacature en ga naar ‘Door AI gematchte kandidaten’.",
-        "photo": "Een getekende hiring manager kijkt op haar tablet terwijl de beste matches in een menigte kandidaten worden omcirkeld."
+        "title": "Vind kandidaten in uw pool",
+        "body": "Open ‘Kandidatenpool’, kies uw geplaatste vacature en ga naar ‘Door AI gematchte kandidaten’.",
+        "photo": "Illustratie van een hiring manager die op haar tablet kijkt terwijl de beste matches in een menigte kandidaten worden omcirkeld."
       },
       {
-        "title": "Bekijk kandidaatinzichten",
-        "body": "Vergelijk kandidaten op AI-match, vaardigheden, rolfit, interviews en ervaring, en ontgrendel om alle details te zien.",
-        "photo": "Een getekende kandidaat naast haar matchscores voor rol, vaardigheden, interviews en ervaring, met de volledige inzichten vergrendeld."
+        "title": "Bekijk inzichten per kandidaat",
+        "body": "Vergelijk kandidaten op AI-match, vaardigheden, functiematch, interviews en ervaring. Ontgrendel daarna om alle details te zien.",
+        "photo": "Illustratie van een kandidaat naast haar scores voor functie, vaardigheden, interviews en ervaring, met de volledige inzichten vergrendeld."
       },
       {
-        "title": "Neem contact op en neem aan",
-        "body": "Bekijk het cv, de interviewvideo, de scorekaart en de gegevens van de ontgrendelde kandidaat, neem contact op en ga verder met je wervingsproces.",
-        "photo": "Een getekende hiring manager schudt een kandidaat de hand na het contact via LetsHyre."
+        "title": "Leg contact en neem aan",
+        "body": "Bekijk het cv, de interviewvideo, de scorecard en de gegevens van de ontgrendelde kandidaat. Neem daarna contact op en ga verder met uw wervingsproces.",
+        "photo": "Illustratie van een hiring manager die een kandidaat de hand schudt na het contact via LetsHyre."
       }
     ],
     "cards": {
       "job": {
-        "label": "Een functieomschrijving voor een senior frontend engineer, met vier gevonden eisen: React, TypeScript, 5+ jaar en remote.",
+        "label": "Een functieomschrijving voor een Senior frontend engineer, met vier gevonden eisen: React, TypeScript, 5+ jaar en op afstand.",
         "kicker": "Functieomschrijving",
         "title": "Senior frontend engineer",
         "found": "4 eisen gevonden",
-        "chips": ["React", "TypeScript", "5+ jaar", "Remote"]
+        "chips": ["React", "TypeScript", "5+ jaar", "Op afstand"]
       },
       "shortlist": {
         "label": "Door AI gematchte kandidaten voor Senior frontend engineer, gerangschikt op AI-match: Vyshnavi Rao 86, Arjun Mehta 74 en Meera Shah 68.",
@@ -107,24 +107,24 @@
         "people": [
           {
             "name": "Vyshnavi Rao",
-            "role": "Frontend engineer · 7 jr",
+            "role": "Frontend engineer · 7 jaar",
             "score": 86
           },
           {
             "name": "Arjun Mehta",
-            "role": "React-ontwikkelaar · 5 jr",
+            "role": "React-ontwikkelaar · 5 jaar",
             "score": 74
           },
           {
             "name": "Meera Shah",
-            "role": "UI-engineer · 6 jr",
+            "role": "UI-engineer · 6 jaar",
             "score": 68
           }
         ]
       },
       "insights": {
-        "label": "Kandidaatinzichten voor Vyshnavi Rao: AI-match 86 van 100, vaardigheden 88, rolfit 84, interviews 78 en ervaring 90. Alle details ontgrendel je met één credit.",
-        "kicker": "Kandidaatinzichten",
+        "label": "Inzichten over Vyshnavi Rao: AI-match 86 van 100, vaardigheden 88, functiematch 84, interviews 78 en ervaring 90. Alle details ontgrendelt u met één credit.",
+        "kicker": "Inzichten over kandidaat",
         "score": "86",
         "outOf": "/100",
         "rows": [
@@ -133,7 +133,7 @@
             "score": 88
           },
           {
-            "label": "Rolfit",
+            "label": "Functiematch",
             "score": 84
           },
           {
@@ -150,7 +150,7 @@
       "unlock": {
         "label": "Het dossier van Vyshnavi Rao, ontgrendeld voor één credit, met haar telefoonnummer zichtbaar.",
         "name": "Vyshnavi Rao",
-        "role": "Frontend engineer · 7 jr",
+        "role": "Frontend engineer · 7 jaar",
         "unlocked": "Ontgrendeld",
         "credit": "1 credit",
         "phone": "+91 98765 43210"
@@ -161,18 +161,18 @@
   },
   "professionals": {
     "eyebrow": "Voor professionals",
-    "title": "Eén keer interviewen.",
-    "accent": "Maandenlang gevonden worden.",
-    "body": "Ze deed een rolgericht AI-interview in de desktop-app, op een moment dat haar uitkwam. 90 dagen lang staat haar scorekaart in de talentpool, waar werkgevers die voor haar rol werven haar vinden. Voor professionals is het gratis.",
-    "photo": "Een getekende professional staat in de spotlight, verbonden met de bedrijven rondom.",
+    "title": "Eén interview.",
+    "accent": "Maandenlang vindbaar.",
+    "body": "Ze deed een functiegericht AI-interview in de desktopapp, op een moment dat haar uitkwam. Haar scorecard staat 90 dagen in de talentenpool, waar werkgevers die voor haar functie werven haar kunnen vinden. Voor professionals is het gratis.",
+    "photo": "Illustratie van een professional in de schijnwerpers, verbonden met de bedrijven eromheen.",
     "interviews": [
       {
         "label": "Interview 1",
-        "role": "Frontend engineer, haar hoofdrol"
+        "role": "Frontend engineer, haar belangrijkste functie"
       },
       {
         "label": "Interview 2",
-        "role": "Een andere rol, of een herkansing"
+        "role": "Een andere functie, of een herkansing"
       },
       {
         "label": "Interview 3",
@@ -180,16 +180,16 @@
       }
     ],
     "days": "90 dagen",
-    "daysLabel": "in de talentpool",
-    "cta": "Maak je profiel",
-    "download": "Download de app"
+    "daysLabel": "in de talentenpool",
+    "cta": "Maak uw profiel",
+    "download": "App downloaden"
   },
   "pricing": {
-    "eyebrow": "Betaal per ontgrendeling",
-    "title": "Betaal alleen voor de mensen",
-    "accent": "die je wilt ontmoeten.",
-    "photo": "Een rij kandidaten staat op een LetsHyre-platform, en degene die je ontgrendelt licht blauw op.",
-    "body": "Vergelijk iedereen gratis. Eén credit ontgrendelt een cv, de contactgegevens en de opname, zodat je op jouw manier contact opneemt.",
+    "eyebrow": "Betalen per ontgrendeling",
+    "title": "U betaalt alleen voor mensen",
+    "accent": "die u wilt ontmoeten.",
+    "photo": "Een rij kandidaten op een LetsHyre-platform. De kandidaat die u ontgrendelt, licht blauw op.",
+    "body": "Vergelijk iedereen gratis. Eén credit ontgrendelt het cv, de contactgegevens en de opname, zodat u op uw eigen manier contact kunt opnemen.",
     "points": [
       "Geen abonnement",
       "Credits verlopen nooit",
@@ -200,58 +200,58 @@
   },
   "faq": {
     "eyebrow": "Veelgestelde vragen over LetsHyre",
-    "title": "Vragen,",
+    "title": "Uw vragen,",
     "accent": "beantwoord.",
     "description": "Heldere antwoorden over hoe LetsHyre werkt voor werkgevers en professionals.",
     "contact": {
       "title": "Nog een vraag?",
-      "body": "Stuur hem naar ons en het team neemt contact met je op.",
+      "body": "Stuur uw vraag naar ons, dan neemt het team contact met u op.",
       "cta": "Neem contact op",
       "note": "we lezen ze allemaal"
     },
     "items": [
       {
         "q": "Wat is LetsHyre?",
-        "a": "LetsHyre is een AI-wervingsplatform voor ervaren professionals. Kandidaten worden gecontroleerd via AI-cv-analyse, rolgerichte AI-interviews en vaardigheidsscorekaarten, en werkgevers vinden ze via AI-matching."
+        "a": "LetsHyre is een AI-wervingsplatform voor ervaren professionals. Kandidaten worden geverifieerd met AI-cv-analyse, functiegerichte AI-interviews en vaardigheidsscorecards, en werkgevers vinden ze via AI-matching."
       },
       {
         "q": "Voor wie is LetsHyre?",
-        "a": "Voor werkgevers en HR-teams die ervaren mensen aannemen, en voor ervaren professionals, ook in hun opzegtermijn, die meer willen dan een cv dat voor hen spreekt."
+        "a": "Voor werkgevers en HR-teams die ervaren mensen aannemen, en voor ervaren professionals, ook in hun opzegtermijn, die meer willen laten zien dan een cv."
       },
       {
-        "q": "Wat krijgt een werkgever als hij een kandidaat ontgrendelt?",
-        "a": "Het cv, de contactgegevens, documenten, de AI-vaardigheidsscorekaart en de volledige opname van het AI-interview. Daarna neem je contact op met de kandidaat en ga je buiten LetsHyre verder met werven."
+        "q": "Wat krijgt een werkgever na het ontgrendelen van een kandidaat?",
+        "a": "Het cv, de contactgegevens, documenten, de AI-vaardigheidsscorecard en de volledige opname van het AI-interview. Daarna neemt u contact op met de kandidaat en gaat u buiten LetsHyre verder met werven."
       },
       {
         "q": "Hoe worden kandidaten beoordeeld?",
-        "a": "Elke kandidaat doet rolgerichte AI-interviews, en elk interview levert een vaardigheidsscorekaart op. LetsHyre combineert die met de cv-analyse tot een LetsHyre-score, functiematch en vaardigheidsmatch per rol."
+        "a": "Elke kandidaat doet functiegerichte AI-interviews, en elk interview levert een vaardigheidsscorecard op. LetsHyre combineert die met de cv-analyse tot een LetsHyre-score, een vacaturematch en een vaardigheidsmatch per functie."
       },
       {
         "q": "Hoeveel interviews kan een kandidaat doen?",
-        "a": "Tot drie, voor drie verschillende rollen of meer dan één poging voor dezelfde rol."
+        "a": "Maximaal drie, voor drie verschillende functies of met meerdere pogingen voor dezelfde functie."
       },
       {
-        "q": "Waarom blijven profielen 90 dagen staan?",
-        "a": "Zodat werkgevers mensen zien die actief zoeken. Een profiel blijft 90 dagen na het aanmaken in de talentpool."
+        "q": "Waarom blijven profielen 90 dagen actief?",
+        "a": "Zodat werkgevers mensen zien die actief zoeken. Een profiel blijft na het aanmaken 90 dagen in de talentenpool."
       },
       {
         "q": "Kost LetsHyre iets voor professionals?",
         "a": "Nee. LetsHyre is gratis voor professionals. Werkgevers betalen alleen met credits als ze een kandidaat ontgrendelen."
       },
       {
-        "q": "Is elke functie al live?",
-        "a": "LetsHyre is in early access en er komen nieuwe functies bij. Mist er iets wat je nodig hebt, neem dan contact op en vertel ons wat je nodig hebt."
+        "q": "Zijn alle functies al beschikbaar?",
+        "a": "LetsHyre is in early access en er komen nieuwe functies bij. Mist u iets? Neem dan contact met ons op en vertel ons wat u nodig hebt."
       }
     ]
   },
   "final": {
-    "title": "Begin met relevante kandidaten,",
+    "title": "Begin met passende kandidaten,",
     "accent": "niet met een stapel cv's.",
-    "description": "En als jij degene bent die wordt aangenomen: laat meer zien dan je cv.",
-    "photo": "Vijf getekende professionals naast elkaar, verbonden door een netwerk van lijnen."
+    "description": "Zoekt u zelf werk? Laat dan meer zien dan uw cv.",
+    "photo": "Illustratie van vijf professionals naast elkaar, verbonden door een netwerk van lijnen."
   },
   "chatbot": {
-    "title": "LetsHyre assistent",
+    "title": "LetsHyre-assistent",
     "subtitle": "Stel ons alles",
     "launcherAria": "Chatassistent openen",
     "greeting": "Vragen over werving? Vraag het mij.",

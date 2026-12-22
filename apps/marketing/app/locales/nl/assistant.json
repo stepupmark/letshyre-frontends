@@ -3,7 +3,7 @@
     "inputPlaceholder": "Stel een vraag…",
     "send": "Versturen",
     "sendAria": "Bericht versturen",
-    "thinking": "Denken…",
+    "thinking": "Bezig met nadenken…",
     "slow": "Nog even bezig…",
     "you": "U",
     "assistant": "Assistent",
@@ -17,8 +17,8 @@
     "latest": "Nieuw antwoord",
     "messagesLabel": "Chatberichten",
     "welcome": {
-      "title": "Wat wil je weten?",
-      "hint": "Vraag iets over werven of een baan vinden, of kies een vraag."
+      "title": "Wat wilt u weten?",
+      "hint": "Stel een vraag over werven of werk zoeken, of kies een vraag."
     },
     "topics": {
       "about": "Aan de slag",
@@ -39,12 +39,12 @@
     "signUp": {
       "employers": {
         "title": "Klaar om te werven?",
-        "body": "Maak een werkgeversaccount aan om je eerste vacature te plaatsen.",
+        "body": "Maak een werkgeversaccount aan om uw eerste vacature te plaatsen.",
         "cta": "Werkgeversaccount aanmaken"
       },
       "seekers": {
         "title": "Op zoek naar werk?",
-        "body": "Maak je profiel aan om te solliciteren op vacatures.",
+        "body": "Maak uw profiel aan en begin met solliciteren.",
         "cta": "Kandidaatprofiel aanmaken"
       }
     },

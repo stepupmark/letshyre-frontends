@@ -1,13 +1,13 @@
 {
   "title": "Credits kopen",
-  "intro": "Met credits ontgrendel je de AI-interviews van kandidaten. Eenmalig betalen, geen abonnement.",
+  "intro": "Met credits ontgrendelt u de AI-interviews van kandidaten. Eenmalig betalen, geen abonnement.",
   "balancePanel": {
-    "label": "Je saldo",
+    "label": "Uw saldo",
     "unit_one": "credit",
     "unit_other": "credits",
-    "body": "Elke kandidaat die je ontgrendelt kost één credit.",
-    "low": "Je saldo raakt op. Waardeer op voor je volgende ontgrendeling.",
-    "error": "Je saldo is niet geladen, maar het is veilig."
+    "body": "Elke kandidaat die u ontgrendelt, kost één credit.",
+    "low": "Uw saldo raakt op. Waardeer op voor uw volgende ontgrendeling.",
+    "error": "Uw saldo is niet geladen, maar het is veilig."
   },
   "invoices": "Facturen",
   "buyCredits": "Credits kopen",
@@ -17,7 +17,7 @@
   "includes": {
     "title": "Elke credit bevat",
     "contact": "Contactgegevens",
-    "scorecard": "Volledige beoordeling",
+    "scorecard": "Volledige scorecard",
     "recording": "Interviewopname en cv",
     "noExpiry": "Verloopt nooit"
   },
@@ -30,20 +30,20 @@
     "credits_other": "{{count}} credits",
     "rate": "{{rate}} per credit",
     "buy": "{{name}} kopen",
-    "errorTitle": "De abonnementen zijn niet geladen.",
-    "errorBody": "Opwaarderen hieronder werkt nog. Controleer je verbinding en probeer het opnieuw.",
-    "loading": "Abonnementen laden",
+    "errorTitle": "De pakketten zijn niet geladen.",
+    "errorBody": "Opwaarderen kan hieronder nog wel. Controleer uw verbinding en probeer het opnieuw.",
+    "loading": "Pakketten laden",
     "save": "{{percent}}% voordeliger dan opwaarderen"
   },
   "topUps": {
     "heading": "Een ander aantal nodig?",
-    "body": "Kies een pakket. Het staat in je saldo zodra je betaalt.",
+    "body": "Kies een pakket. De credits staan op uw saldo zodra u betaalt.",
     "credits_one": "{{count}} credit",
     "credits_other": "{{count}} credits",
     "buyLabel_one": "{{count}} credit kopen",
     "buyLabel_other": "{{count}} credits kopen",
-    "priceError": "De prijzen zijn niet geladen, dus kopen staat op pauze.",
-    "youPay": "Je betaalt",
+    "priceError": "De prijzen zijn niet geladen, dus kopen kan nu even niet.",
+    "youPay": "U betaalt",
     "after": "Saldo daarna"
   },
   "unavailable": {
@@ -80,13 +80,13 @@
     "pay": "{{amount}} betalen",
     "payPending": "Betalen",
     "paying": "Betaling wordt gestart…",
-    "secure": "Betalingen lopen via Razorpay. Door te betalen gaat u akkoord met onze <terms>voorwaarden</terms> en ons <refund>terugbetalingsbeleid</refund>.",
+    "secure": "Betalingen lopen via Razorpay. Door te betalen gaat u akkoord met onze <terms>voorwaarden</terms> en ons <refund>restitutiebeleid</refund>.",
     "razorpay_one": "{{count}} LetsHyre-credit",
     "razorpay_other": "{{count}} LetsHyre-credits",
     "notice": {
       "cancelled": {
         "title": "Betaling geannuleerd",
-        "body": "Er is niets afgeschreven. Betaal opnieuw wanneer u klaar bent."
+        "body": "Er is niets afgeschreven. Betaal opnieuw wanneer het u uitkomt."
       },
       "failed": {
         "title": "De betaling is niet gelukt",
@@ -97,7 +97,7 @@
         "body": "De prijs is bijgewerkt nadat u dit opende, en er is niets afgeschreven. Bekijk het nieuwe totaal voordat u betaalt."
       },
       "blocked": {
-        "title": "Het betaalvenster laadde niet",
+        "title": "Het betaalvenster is niet geladen",
         "body": "Er is niets afgeschreven. Controleer uw verbinding; gebruikt u een adblocker, sta dan checkout.razorpay.com toe."
       },
       "error": {
@@ -120,15 +120,15 @@
     },
     "unconfirmed": {
       "title": "We konden uw betaling nog niet bevestigen",
-      "body": "Als er geld van uw rekening is gegaan, raakt u uw credits niet kwijt. Probeer het opnieuw of neem contact met ons op met de betalingsreferentie hieronder.",
+      "body": "Als er geld van uw rekening is afgeschreven, bent u uw credits niet kwijt. Probeer het opnieuw of neem contact met ons op met de betalingsreferentie hieronder.",
       "retry": "Opnieuw proberen",
-      "contact": "Contact met support"
+      "contact": "Contact opnemen met support"
     },
     "reference": "Betalingsreferentie"
   },
   "invoiceList": {
     "title": "Facturen",
-    "lead": "Elke aankoop van credits, met de bon.",
+    "lead": "Elke aankoop van credits, met het betaalbewijs.",
     "columns": {
       "date": "Datum",
       "purchase": "Aankoop",
@@ -137,23 +137,23 @@
       "pdf": "PDF"
     },
     "plan": "Pakket {{name}}",
-    "topUp": "Bijkoop",
-    "preparing": "Wordt gemaakt",
+    "topUp": "Opwaardering",
+    "preparing": "Wordt opgesteld",
     "emptyTitle": "Nog geen facturen",
-    "emptyBody": "Uw eerste aankoop verschijnt hier met de bon.",
+    "emptyBody": "Uw eerste aankoop verschijnt hier met het betaalbewijs.",
     "spent": "{{amount}} uitgegeven",
-    "errorTitle": "Je facturen zijn niet geladen.",
-    "errorBody": "Je aankopen en credits zijn veilig. Controleer je verbinding en probeer het opnieuw.",
+    "errorTitle": "Uw facturen zijn niet geladen.",
+    "errorBody": "Uw aankopen en credits zijn veilig. Controleer uw verbinding en probeer het opnieuw.",
     "creditsBought_one": "{{count}} credit gekocht",
     "creditsBought_other": "{{count}} credits gekocht"
   },
   "receipt": {
-    "title": "Bon",
+    "title": "Betaalbewijs",
     "subtotal": "Subtotaal",
     "gst": "GST",
     "paidOn": "Betaald op",
     "pdf": "PDF",
     "print": "Afdrukken",
-    "noPdf": "De pdf-factuur wordt nog gemaakt. Kijk over een paar minuten opnieuw."
+    "noPdf": "De pdf-factuur wordt nog opgesteld. Kijk over een paar minuten opnieuw."
   }
 }

@@ -5,17 +5,17 @@
   "assistant": "Assistent",
   "greeting": "Hallo, ik ben de assistent van LetsHyre.",
   "ask": "Waarmee kan ik helpen?",
-  "askName": "Hoi {{name}}, waarmee kan ik helpen?",
+  "askName": "Hallo {{name}}, waarmee kan ik helpen?",
   "hint": {
-    "employer": "Vraag alles over uw werving. Deze vragen komen op deze pagina vaak voor:",
-    "candidate": "Vraag alles over uw zoektocht naar werk. Deze vragen komen op deze pagina vaak voor:"
+    "employer": "Stel een vraag over uw werving. Deze vragen komen op deze pagina vaak voor:",
+    "candidate": "Stel een vraag over uw zoektocht naar werk. Deze vragen komen op deze pagina vaak voor:"
   },
   "intro": {
-    "employer": "Vraag in je eigen woorden naar vacatures, kandidaten of credits, of begin met een vraag hieronder.",
-    "candidate": "Vraag in je eigen woorden naar solliciteren, het interview of je profiel, of begin met een vraag hieronder."
+    "employer": "Stel in uw eigen woorden een vraag over vacatures, kandidaten of credits, of begin met een vraag hieronder.",
+    "candidate": "Stel in uw eigen woorden een vraag over solliciteren, het interview of uw profiel, of begin met een vraag hieronder."
   },
   "input": "Stel een vraag",
-  "try": "Probeer “{{question}}”",
+  "try": "Probeer ‘{{question}}’",
   "enterHint": "Enter om te versturen · Shift + Enter voor een nieuwe regel",
   "send": "Versturen",
   "stop": "Antwoord stoppen",
@@ -30,7 +30,7 @@
   "copy": "Antwoord kopiëren",
   "copied": "Gekopieerd",
   "latest": "Nieuw antwoord",
-  "askNext": "Vraag hierna",
+  "askNext": "Vraag ook",
   "topics": {
     "jobs": "Vacatures",
     "candidates": "Kandidaten",
@@ -41,21 +41,21 @@
   },
   "prompts": {
     "firstJob": "Hoe plaats ik mijn eerste vacature?",
-    "readScorecard": "Hoe lees ik de scorekaart van een kandidaat?",
+    "readScorecard": "Hoe lees ik de scorecard van een kandidaat?",
     "credits": "Hoe werken credits?",
-    "betterJob": "Hoe schrijf ik een vacature die betere matches krijgt?",
+    "betterJob": "Hoe schrijf ik een vacature die betere matches oplevert?",
     "pauseJob": "Hoe pauzeer of sluit ik een vacature?",
     "matchScore": "Hoe wordt de matchscore berekend?",
     "unlockCost": "Wat kost het om een kandidaat te ontgrendelen?",
-    "shareScorecard": "Hoe deel ik een scorekaart met mijn team?",
-    "gstInvoice": "Kan ik een factuur met GST krijgen?",
+    "shareScorecard": "Hoe deel ik een scorecard met mijn team?",
+    "gstInvoice": "Kan ik een GST-factuur krijgen?",
     "findFit": "Hoe vind ik vacatures die bij mij passen?",
     "howInterview": "Hoe werkt het AI-interview?",
     "afterApply": "Wat gebeurt er nadat ik heb gesolliciteerd?",
     "shortlist": "Hoe bepalen werkgevers wie op de shortlist komt?",
-    "ownScore": "Hoe wordt mijn scorekaart berekend?",
+    "ownScore": "Hoe wordt mijn scorecard berekend?",
     "retake": "Kan ik het interview opnieuw doen?",
-    "standOut": "Hoe laat ik mijn profiel opvallen?",
+    "standOut": "Hoe zorg ik dat mijn profiel opvalt?",
     "whoSees": "Wie kan mijn documenten zien?",
     "needForInterview": "Wat heb ik nodig voor het interview?",
     "connectionDrops": "Wat als mijn internet uitvalt tijdens het interview?"

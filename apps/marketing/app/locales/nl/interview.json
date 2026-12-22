@@ -1,10 +1,10 @@
 {
-  "title": "Alles wat er gebeurt voor uw <hl>eerste vraag</hl>",
-  "intro": "Acht stappen staan tussen u en het sollicitatiegesprek. Hier is precies wat elke stap inhoudt, zodat er geen verrassingen zijn op de dag zelf.",
+  "title": "Alles wat er gebeurt vóór uw <hl>eerste vraag</hl>",
+  "intro": "Er zijn acht stappen tot het interview. Hieronder leest u precies wat elke stap inhoudt, zodat u op de dag zelf niet voor verrassingen komt te staan.",
   "phases": {
-    "setup": "Instellen",
-    "checks": "De controles doorlopen",
-    "start": "Uw interview starten"
+    "setup": "Voorbereiden",
+    "checks": "Controles doorlopen",
+    "start": "Interview starten"
   },
   "steps": {
     "download": {
@@ -13,33 +13,33 @@
     },
     "signIn": {
       "title": "Log in",
-      "desc": "Open de app en log in met uw kandidaatsaccount. Nieuw bij LetsHyre? <reg>Maak eerst een account aan</reg>. Daarin staan uw interviewmomenten, profielfoto en resultaten."
+      "desc": "Open de app en log in met uw kandidaataccount. Nieuw bij LetsHyre? <reg>Maak eerst een account aan</reg>. Daarin vindt u uw beschikbare interviews, profielfoto en resultaten."
     },
     "dashboard": {
       "title": "Open uw dashboard",
-      "desc": "Uw dashboard toont uw profiel en de interviewmomenten die voor u openstaan. Als u op Interview Nemen klikt, voert de app een korte beveiligingscontrole uit voordat er iets anders opent."
+      "desc": "Uw dashboard toont uw profiel en de interviews die voor u klaarstaan. Als u op ‘Take Interview’ klikt, voert de app een korte beveiligingscontrole uit voordat er iets anders opent."
     },
     "clearEnv": {
       "title": "Sluit andere apps",
       "desc": "De beveiligingscontrole zoekt naar apps die een eerlijk interview kunnen verstoren, zoals webbrowsers, schermrecorders, AI-assistenten en videobeltools. Sluit alles wat wordt gemarkeerd om verder te gaan.",
-      "tip": "Sluit alle andere apps voordat u op Interview Nemen klikt."
+      "tip": "Sluit alle andere apps voordat u op ‘Take Interview’ klikt."
     },
     "permissions": {
       "title": "Geef toegang tot camera, microfoon en scherm",
-      "desc": "De app vraagt toegang tot uw microfoon, camera en scherm. Alle drie zijn nodig om toezicht te houden op het interview, dus sta ze toe wanneer uw computer erom vraagt."
+      "desc": "De app vraagt toegang tot uw microfoon, camera en scherm. Alle drie zijn nodig om toezicht te houden op het interview, dus geef toegang wanneer uw computer erom vraagt."
     },
     "verifyId": {
       "title": "Bevestig uw identiteit",
-      "desc": "Lees een korte zin hardop voor om uw stem te registreren en laat de camera daarna een livefoto maken. We vergelijken die met de profielfoto in uw account.",
+      "desc": "Lees een korte zin hardop voor om uw stem te registreren en laat de camera daarna ter plekke een foto maken. We vergelijken die met de profielfoto in uw account.",
       "tip": "Kijk recht in de camera in een goed verlichte ruimte."
     },
     "chooseRole": {
       "title": "Kies uw functie",
-      "desc": "Selecteer de functie waarvoor u solliciteert. U kunt de functie uit uw onboarding houden of een ander moment kiezen als er meerdere openstaan."
+      "desc": "Kies de functie waarvoor u het interview doet. U kunt de functie uit uw registratie houden of een ander interview kiezen als er meerdere voor u klaarstaan."
     },
     "begin": {
       "title": "Begin uw interview",
-      "desc": "Het interview opent schermvullend met schermopname aan. Beantwoord elke vraag binnen de tijdslimiet. U kunt tussen vragen wisselen tot de sessietimer afloopt."
+      "desc": "Het interview opent schermvullend en de schermopname staat aan. Beantwoord elke vraag binnen de tijdslimiet. U kunt tussen vragen wisselen tot de sessietimer afloopt."
     }
   },
   "tip": "Tip",
@@ -52,11 +52,11 @@
     "items": {
       "computer": {
         "title": "Een Windows-computer",
-        "desc": "Het interview draait in de LetsHyre-desktopapp. Het kan niet op een telefoon of tablet."
+        "desc": "Het interview werkt in de desktopapp van LetsHyre. Op een telefoon of tablet is het niet mogelijk."
       },
       "camera": {
         "title": "Een werkende camera",
-        "desc": "Hij maakt uw verificatiefoto en blijft aan terwijl u antwoordt."
+        "desc": "Hiermee wordt uw verificatiefoto gemaakt. De camera blijft aan terwijl u antwoordt."
       },
       "microphone": {
         "title": "Een microfoon",
@@ -74,20 +74,20 @@
   },
   "privacy": {
     "title": "Wat we opnemen en waarom",
-    "body": "Tijdens het interview nemen we uw camera, microfoon en scherm op. Werkgevers die uw profiel ontgrendelen, kunnen de opname bekijken samen met uw AI-scorekaart. Uw livefoto wordt vergeleken met uw profielfoto om te bevestigen dat u het bent. Lees het <pp>privacybeleid</pp> voor de details."
+    "body": "Tijdens het interview nemen we uw camera, microfoon en scherm op. Werkgevers die uw profiel ontgrendelen, kunnen de opname samen met uw AI-scorecard bekijken. De foto die ter plekke wordt gemaakt, vergelijken we met uw profielfoto om te bevestigen dat u het bent. In het <pp>privacybeleid</pp> leest u de details."
   },
   "cta": {
-    "title": "Klaar wanneer u dat bent",
-    "desc": "Download de desktopapp, log in en klik op Interview Nemen wanneer u klaar bent.",
+    "title": "Begin wanneer u wilt",
+    "desc": "Download de desktopapp, log in en klik op ‘Take Interview’ wanneer u klaar bent.",
     "button": "App downloaden",
     "secondary": "Account aanmaken"
   },
   "meta": {
     "title": "AI-interviewgids voor kandidaten | letshyre.ai",
-    "description": "Hoe het AI-interview van LetsHyre werkt: wat u nodig hebt, de desktopapp instellen, de identiteitscontrole en wat er gebeurt als u begint.",
+    "description": "Hoe het AI-interview van LetsHyre werkt: wat u nodig hebt, de desktopapp instellen, de identiteitscontroles en wat er gebeurt als u begint.",
     "name": "AI-interviewgids voor kandidaten",
-    "schemaDescription": "Stapsgewijze handleiding voor het LetsHyre kandidaatsgesprekproces.",
+    "schemaDescription": "Stapsgewijze gids voor het interview van kandidaten bij LetsHyre.",
     "crumb": "Interviewgids",
-    "audience": "Sollicitanten"
+    "audience": "Kandidaten"
   }
 }

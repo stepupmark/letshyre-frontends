@@ -1,5 +1,5 @@
 {
-  "title": "Interviewscorekaart",
+  "title": "Interviewscorecard",
   "provenance": {
     "sharedBy": "Privé gedeeld door {{company}}. De link heeft een weergavelimiet en een vervaldatum, stuur hem dus niet door.",
     "private": "Privé gedeeld. De link heeft een weergavelimiet en een vervaldatum, stuur hem dus niet door."
@@ -8,7 +8,7 @@
     "unnamed": "Kandidaat",
     "fresher": "Starter",
     "matchedTo": "Gematcht met {{job}}",
-    "yours": "Uw interviewscorekaart",
+    "yours": "Uw interviewscorecard",
     "taken": "Interview op {{date}}"
   },
   "summary": {
@@ -17,34 +17,34 @@
     "notScored": "Geen score",
     "basedOn_one": "Gebaseerd op {{count}} beantwoorde vraag",
     "basedOn_other": "Gebaseerd op {{count}} beantwoorde vragen",
-    "howScored": "Hoe wordt dit gescoord?",
-    "howScoredBody": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Gebruik de score als startpunt voor uw beslissing, niet als vervanging ervan.",
-    "howScoredYours": "De AI-interviewer scoort elk antwoord tegen de functie en controleert het daarna op helderheid, relevantie en diepgang. Werkgevers die uw profiel ontgrendelen zien dezelfde scores, dus de verbeterpunten zijn een goed startpunt."
+    "howScored": "Hoe komt deze score tot stand?",
+    "howScoredBody": "De AI-interviewer beoordeelt elk antwoord op basis van de functie en kijkt daarna naar duidelijkheid, relevantie en diepgang. Gebruik de score als startpunt voor uw beslissing, niet als vervanging ervan.",
+    "howScoredYours": "De AI-interviewer beoordeelt elk antwoord op basis van de functie en kijkt daarna naar duidelijkheid, relevantie en diepgang. Werkgevers die uw profiel ontgrendelen, zien dezelfde scores, dus de verbeterpunten zijn een goed begin."
   },
   "ring": {
     "score": "Totaalscore {{score}} van 100"
   },
   "takeaways": {
     "heading": "In één oogopslag",
-    "strength": "Grootste kracht",
-    "probe": "Doorvragen waard",
-    "improve": "Om aan te werken",
+    "strength": "Sterkste punt",
+    "probe": "Om op door te vragen",
+    "improve": "Te verbeteren",
     "match": "Match met de functie",
     "seeWrong": "Foute antwoorden bekijken",
-    "viewFit": "Bekijk de match"
+    "viewFit": "Match bekijken"
   },
   "chapters": {
     "match": "Hoe goed profiel en antwoorden bij deze functie passen.",
     "communication": "Hoe duidelijk en zelfverzekerd de gedachtegang werd uitgelegd.",
     "types": "Scores per soort beantwoorde vraag.",
-    "insights": "Wat opviel, en waar je verder op kunt ingaan.",
-    "recording": "Bekijk het interview en hoor het in hun eigen woorden.",
+    "insights": "Wat opviel, en waar u verder op in kunt gaan.",
+    "recording": "Bekijk het interview en hoor de antwoorden zelf.",
     "profile": "Ervaring, opleiding en links uit het profiel.",
     "answers": "Elke vraag, het antwoord en hoe het is beoordeeld."
   },
   "footer": {
-    "sharedBy": "{{company}} heeft deze scorekaart met je gedeeld",
-    "shared": "Deze scorekaart is met je gedeeld",
+    "sharedBy": "{{company}} heeft deze scorecard met u gedeeld",
+    "shared": "Deze scorecard is met u gedeeld",
     "body": "Elke kandidaat doet hetzelfde gestructureerde AI-interview, dus de scores zijn vergelijkbaar.",
     "about": "Wat is {{app}}?"
   },
@@ -61,7 +61,7 @@
     "clarity": "Duidelijkheid",
     "relevance": "Relevantie",
     "confidence": "Zelfvertrouwen",
-    "depth": "Diepgang van denken",
+    "depth": "Diepgang",
     "keyConcept": "Behandelde kernbegrippen"
   },
   "types": {
@@ -70,7 +70,7 @@
     "correct_other": "{{correct}} van {{count}} goed",
     "mcq": "Meerkeuze",
     "pseudocode_mcq": "Pseudocode",
-    "coding": "Codering",
+    "coding": "Programmeren",
     "typing": "Schriftelijk",
     "audio": "Mondeling"
   },
@@ -85,7 +85,7 @@
     "unsupported": "Uw browser kan deze opname niet afspelen.",
     "failed": "De opname is niet geladen. De link is misschien verlopen.",
     "retry": "Opnieuw proberen",
-    "length": "Lengte {{time}}",
+    "length": "Duur {{time}}",
     "expired": "De link naar deze opname is verlopen.",
     "otherBrowser": "Probeer hem in een andere browser te openen."
   },
@@ -125,7 +125,7 @@
       "mcq": "Meerkeuze",
       "mcq_pseudocode": "Pseudocode",
       "pseudocode_mcq": "Pseudocode",
-      "coding": "Codering",
+      "coding": "Programmeren",
       "typing": "Schriftelijk",
       "audio": "Mondeling",
       "other": "Vraag"
@@ -135,7 +135,7 @@
       "label": "Antwoorden filteren",
       "all": "Alle",
       "wrong": "Fout",
-      "status": "{{shown}} van {{total}} antwoorden zichtbaar"
+      "status": "{{shown}} van {{total}} antwoorden getoond"
     }
   },
   "toc": {
@@ -151,41 +151,41 @@
   "unavailable": {
     "invalid": {
       "title": "Deze link werkt niet",
-      "body": "Hij is misschien verkeerd getypt of verwijderd. Vraag de persoon die hem deelde om een nieuwe link."
+      "body": "De link bevat misschien een typefout of is verwijderd. Vraag de afzender om een nieuwe link."
     },
     "expired": {
       "title": "Deze link is verlopen",
-      "body": "Gedeelde scorekaarten zijn maar een beperkte tijd beschikbaar. Vraag de persoon die hem deelde om een nieuwe link."
+      "body": "Gedeelde scorecards zijn maar een beperkte tijd beschikbaar. Vraag de afzender om een nieuwe link."
     },
     "limit": {
-      "title": "Deze link heeft zijn weergavelimiet bereikt",
-      "body": "Vraag de persoon die hem deelde om een nieuwe link."
+      "title": "Deze link heeft de weergavelimiet bereikt",
+      "body": "Vraag de afzender om een nieuwe link."
     },
     "unavailable": {
-      "title": "Deze scorekaart is niet geladen",
+      "title": "Deze scorecard is niet geladen",
       "body": "Er ging iets mis bij ons. Probeer het zo opnieuw."
     },
     "retry": "Opnieuw proberen"
   },
   "breakdown": {
-    "title": "Waar deze score uit bestaat",
+    "title": "Hoe deze score is opgebouwd",
     "share": "Vragen: {{count}} van {{total}}",
-    "note": "Hoe zwaar elk onderdeel telt, hangt af van de functie. Samen tellen deze scores dus niet direct op tot de totaalscore."
+    "note": "Hoe zwaar elk onderdeel meetelt, hangt af van de functie. Deze scores zijn dus niet simpelweg op te tellen tot de totaalscore."
   },
   "compare": {
     "title": "Kandidaten vergelijken",
     "lead": "Interviewscores naast elkaar. De hoogste score in elke rij is gemarkeerd.",
-    "criteria": "Criterium",
-    "summary": "Overzicht",
+    "criteria": "Criteria",
+    "summary": "Samenvatting",
     "overall": "Totaalscore",
     "highest": "Hoogste",
     "tooFewTitle": "Kies minstens twee kandidaten",
-    "tooFewBody": "Selecteer twee of drie ontgrendelde kandidaten om hun scorekaarten naast elkaar te vergelijken.",
+    "tooFewBody": "Selecteer twee of drie ontgrendelde kandidaten om hun scorecards naast elkaar te vergelijken.",
     "back": "Terug naar ontgrendelde kandidaten",
     "interviewedFor": "Interview voor {{role}}",
     "remove": "{{name}} uit de vergelijking halen",
     "failed": "Deze scorecard is niet geladen.",
     "errorTitle": "Deze scorecards zijn niet geladen.",
-    "errorBody": "Controleer je verbinding en probeer het opnieuw."
+    "errorBody": "Controleer uw verbinding en probeer het opnieuw."
   }
 }

@@ -1,29 +1,29 @@
 {
   "info": {
-    "title": "Neem contact op <hl>met ons team</hl>",
-    "description": "Heeft u vragen over AI-interviews, kandidaatrapporten, wervingsplannen, tegoeden of technische problemen? Onze supportspecialisten helpen u graag."
+    "title": "Praat met het <hl>LetsHyre-team</hl>",
+    "description": "Hebt u vragen over AI-interviews, kandidaatrapporten, wervingspakketten, credits of technische problemen? Onze supportspecialisten helpen u graag."
   },
   "form": {
-    "title": "Stuur een bericht",
+    "title": "Schrijf ons",
     "fields": {
       "name": "Volledige naam",
       "email": "E-mailadres",
       "subject": "Onderwerp",
       "message": "Bericht"
     },
-    "privacy": "Wij waarderen uw privacy. Door uw informatie in te dienen, gaat u akkoord met LetsHyre's <pp>Privacybeleid</pp>.",
+    "privacy": "Uw privacy is belangrijk voor ons. Door uw gegevens te versturen, gaat u akkoord met het <pp>privacybeleid</pp> van LetsHyre.",
     "submit": "Bericht versturen",
-    "sending": "Verzenden...",
-    "successTitle": "Bericht Verstuurd",
-    "successBody": "Bedankt voor uw bericht. Ons supportteam heeft uw bericht ontvangen en neemt spoedig contact met u op.",
+    "sending": "Bezig met versturen…",
+    "successTitle": "Bericht verstuurd",
+    "successBody": "Bedankt voor uw bericht. Ons supportteam heeft het ontvangen en neemt snel contact met u op.",
     "validation": {
-      "nameRequired": "Vul je naam in",
-      "emailRequired": "Vul je e-mailadres in",
+      "nameRequired": "Vul uw naam in",
+      "emailRequired": "Vul uw e-mailadres in",
       "subjectRequired": "Voeg een onderwerp toe",
       "messageRequired": "Schrijf een bericht",
       "nameMin": "Naam moet minimaal 2 tekens bevatten",
       "nameMax": "Naam mag maximaal 100 tekens bevatten",
-      "emailInvalid": "Voer een geldig e-mailadres in",
+      "emailInvalid": "Vul een geldig e-mailadres in",
       "subjectMin": "Onderwerp moet minimaal 3 tekens bevatten",
       "subjectMax": "Onderwerp mag maximaal 200 tekens bevatten",
       "messageMin": "Bericht moet minimaal 10 tekens bevatten",
@@ -32,26 +32,26 @@
       "subjectInvalid": "Vul een geldig onderwerp in",
       "messageInvalid": "Vul een geldig bericht in"
     },
-    "sendAnother": "Nog een bericht verzenden",
+    "sendAnother": "Nog een bericht versturen",
     "topics": {
       "sales": "Vraag over een maatwerkpakket"
     },
     "errors": {
-      "generic": "We konden uw bericht niet verzenden. Probeer het zo opnieuw.",
+      "generic": "We konden uw bericht niet versturen. Probeer het zo opnieuw.",
       "network": "We konden onze server niet bereiken. Controleer uw verbinding en probeer het opnieuw.",
-      "rateLimited": "U hebt in korte tijd meerdere berichten verzonden. Wacht een minuut en probeer het opnieuw.",
+      "rateLimited": "U hebt in korte tijd meerdere berichten verstuurd. Wacht een minuut en probeer het opnieuw.",
       "invalid": "Controleer de gemarkeerde velden en probeer het opnieuw."
     },
     "charCount": "{{used}} / {{max}} tekens",
     "successNext": "We antwoorden naar {{email}}.",
     "placeholders": {
-      "name": "Je volledige naam",
+      "name": "Uw volledige naam",
       "email": "you@company.com",
       "subject": "Een korte samenvatting",
-      "message": "Vertel ons waarmee we je kunnen helpen"
+      "message": "Vertel ons waarmee we u kunnen helpen"
     },
     "next": {
-      "received": "We hebben je bericht ontvangen",
+      "received": "We hebben uw bericht ontvangen",
       "routed": "Het gaat naar het juiste team",
       "reply": "We antwoorden per e-mail"
     }
@@ -59,28 +59,28 @@
   "channels": {
     "title": "Andere manieren om ons te bereiken",
     "email": {
-      "title": "E-mailondersteuning",
+      "title": "Support per e-mail",
       "copy": "E-mailadres kopiëren",
       "copied": "E-mailadres gekopieerd"
     },
     "employers": {
-      "title": "Vergelijkt u abonnementen?",
+      "title": "Pakketten vergelijken?",
       "link": "Bekijk prijzen"
     },
     "candidates": {
-      "title": "Bereidt u zich voor op een interview?",
+      "title": "Bereidt u een interview voor?",
       "link": "Lees de interviewgids"
     },
     "replyTime": "Ons team reageert doorgaans binnen 2–4 uur."
   },
   "meta": {
     "title": "Contact met sales en support van LetsHyre | letshyre.ai",
-    "description": "Vragen over AI-interviews, scorecards, abonnementen of credits? Neem contact op met het team van LetsHyre.",
-    "name": "Contact LetsHyre",
-    "schemaDescription": "Bereik LetsHyre ondersteuning en verkoop.",
+    "description": "Vragen over AI-interviews, scorecards, pakketten of credits? Neem contact op met het team van LetsHyre.",
+    "name": "Contact met LetsHyre",
+    "schemaDescription": "Neem contact op met support en sales van LetsHyre.",
     "crumb": "Contact"
   },
   "next": {
-    "title": "Wat er daarna gebeurt"
+    "title": "Wat er nu gebeurt"
   }
 }

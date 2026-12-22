@@ -24,8 +24,8 @@
       "pause": "Pauzeren",
       "close": "Sluiten"
     },
-    "changed_one": "{{count}} vacature is nu {{status}}",
-    "changed_other": "{{count}} vacatures zijn nu {{status}}",
+    "changed_one": "Nieuwe status van {{count}} vacature: {{status}}",
+    "changed_other": "Nieuwe status van {{count}} vacatures: {{status}}",
     "changeFailed_one": "{{count}} vacature kon niet worden gewijzigd. Probeer het opnieuw.",
     "changeFailed_other": "{{count}} vacatures konden niet worden gewijzigd. Probeer het opnieuw.",
     "undone": "Wijzigingen ongedaan gemaakt",
@@ -34,10 +34,10 @@
     "salaryUpTo": "Tot {{max}} LPA",
     "salaryFrom": "Vanaf {{min}} LPA",
     "undoFailed": "Ongedaan maken lukte niet. Probeer het opnieuw.",
-    "errorTitle": "Je vacatures zijn niet geladen.",
-    "errorBody": "Er is niets aan veranderd. Controleer je verbinding en probeer het opnieuw.",
-    "openings_one": "{{count}} vacature",
-    "openings_other": "{{count}} vacatures"
+    "errorTitle": "Uw vacatures zijn niet geladen.",
+    "errorBody": "Er is niets aan veranderd. Controleer uw verbinding en probeer het opnieuw.",
+    "openings_one": "{{count}} plek",
+    "openings_other": "{{count}} plekken"
   },
   "status": {
     "open": "Open",
@@ -60,25 +60,25 @@
     "contract": "Tijdelijk",
     "internship": "Stage"
   },
-  "years": "{{min}}–{{max}} jr",
-  "yearsExact_one": "{{count}} jr",
-  "yearsExact_other": "{{count}} jr",
+  "years": "{{min}}–{{max}} jaar",
+  "yearsExact_one": "{{count}} jaar",
+  "yearsExact_other": "{{count}} jaar",
   "fresher": "Starter",
   "notDisclosed": "Niet vermeld",
   "notGiven": "Niet opgegeven",
   "posted": "Geplaatst op {{date}}",
   "post": {
     "title": "Vacature plaatsen",
-    "lead": "Upload uw functieomschrijving en wij vullen het formulier in. U controleert het en plaatst het daarna.",
+    "lead": "Upload uw functieomschrijving en wij vullen het formulier in. U controleert het en plaatst dan de vacature.",
     "steps": {
       "label": "Vacature plaatsen",
       "upload": "Omschrijving uploaden",
-      "read": "AI leest mee",
+      "read": "AI leest de tekst",
       "review": "Controleren en plaatsen"
     },
     "upload": {
       "title": "Begin met uw functieomschrijving",
-      "body": "Upload uw functieomschrijving. We vullen elk veld in dat we kunnen, en niets wordt geplaatst voordat u het hebt gecontroleerd."
+      "body": "Upload uw functieomschrijving. We vullen zo veel mogelijk velden in en plaatsen niets voordat u alles hebt gecontroleerd."
     },
     "how": {
       "title": "Zo werkt het",
@@ -88,13 +88,13 @@
     },
     "jdLabel": "Functieomschrijving",
     "titleLabel": "Functietitel",
-    "titleHint": "Helpt ons de juiste functie te lezen als het bestand er meerdere bevat.",
-    "read": "Formulier vullen vanuit mijn omschrijving",
+    "titleHint": "Zo lezen we de juiste functie als het bestand er meerdere bevat.",
+    "read": "Invullen met mijn omschrijving",
     "reading": "Uw omschrijving wordt gelezen…",
     "readingHint": "Dit duurt meestal minder dan een minuut. Houd dit tabblad open.",
     "stages": {
       "uploading": "Uw bestand wordt geüpload",
-      "reading": "De details worden eruit gehaald"
+      "reading": "De gegevens worden uitgelezen"
     },
     "lookingFor": "We zoeken naar",
     "found": {
@@ -104,7 +104,7 @@
       "place": "Locatie"
     },
     "cancel": "Annuleren",
-    "needFile": "Kies eerst uw omschrijvingsbestand",
+    "needFile": "Kies eerst het bestand met uw omschrijving",
     "needTitle": "Vul de functietitel in",
     "needFileToPost": "Voeg uw omschrijving toe om deze vacature te plaatsen",
     "readFailed": "We konden dat bestand niet lezen. Probeer een ander PDF- of Word-bestand.",
@@ -150,17 +150,17 @@
     "min": "Minimum",
     "max": "Maximum",
     "education": "Minimale opleiding",
-    "educationPlaceholder": "bijv. B.Tech of een willekeurige graad",
+    "educationPlaceholder": "bijv. B.Tech of een andere graad",
     "specialization": "Specialisatie",
     "country": "Land",
     "state": "Deelstaat",
     "city": "Stad",
     "location": "Gebied of kantoor",
-    "deadline": "Solliciteren voor",
-    "deadlineCloses": "Sollicitaties sluiten op {{date}}, {{relative}}",
+    "deadline": "Solliciteren t/m",
+    "deadlineCloses": "Solliciteren kan tot en met {{date}}, {{relative}}",
     "deadlinePicks": "Snelle keuzes",
     "overview": "Over de functie",
-    "responsibilities": "Verantwoordelijkheden",
+    "responsibilities": "Taken",
     "responsibility": "Taak {{n}}",
     "addResponsibility": "Taak toevoegen",
     "removeResponsibility": "Taak {{n}} verwijderen"
@@ -173,11 +173,11 @@
     "skills": "Voeg minstens één vaardigheid toe",
     "openings": "Vul een heel getal in, 1 of meer",
     "salary": "Vul een bedrag van 0 tot 500 in",
-    "salaryOrder": "Maak het maximum groter dan het minimum",
+    "salaryOrder": "Het maximum moet hoger zijn dan het minimum",
     "salaryMin": "Vul het minimumsalaris in",
     "salaryMax": "Vul het maximumsalaris in",
     "experience": "Vul hele jaren van 0 tot 50 in",
-    "experienceOrder": "Maak het maximum groter dan het minimum",
+    "experienceOrder": "Het maximum moet hoger zijn dan het minimum",
     "experienceMin": "Vul de minimale ervaring in",
     "experienceMax": "Vul de maximale ervaring in",
     "country": "Vul een land in",
@@ -189,15 +189,15 @@
     "deadline": "Kies een datum",
     "deadlinePast": "Kies vandaag of een latere datum",
     "overview": "Beschrijf de functie in een paar regels",
-    "responsibilities": "Voeg minstens één verantwoordelijkheid toe"
+    "responsibilities": "Voeg minstens één taak toe"
   },
   "preview": {
-    "title": "Zo zien kandidaten het",
+    "title": "Zo zien kandidaten de vacature",
     "lead": "Een voorbeeld van de vacaturepagina. Er is nog niets geplaatst.",
     "about": "Over de functie",
     "responsibilities": "Wat u gaat doen",
     "skills": "Vereiste vaardigheden",
-    "applyBy": "Solliciteren voor {{date}}"
+    "applyBy": "Solliciteren t/m {{date}}"
   },
   "detail": {
     "back": "Alle vacatures",
@@ -206,7 +206,7 @@
     "delete": "Verwijderen",
     "statusLabel": "Status van de vacature",
     "manage": "Deze vacature beheren",
-    "aiJd": "Ingevuld vanuit omschrijving",
+    "aiJd": "Ingevuld op basis van omschrijving",
     "overview": "Overzicht",
     "facts": {
       "experience": "Ervaring",
@@ -217,22 +217,22 @@
       "industry": "Sector",
       "education": "Opleiding",
       "openings": "Aantal plekken",
-      "applyBy": "Solliciteren voor"
+      "applyBy": "Solliciteren t/m"
     },
     "about": "Over de functie",
-    "responsibilities": "Verantwoordelijkheden",
+    "responsibilities": "Taken",
     "skills": "Vereiste vaardigheden",
     "none": "Nog niets toegevoegd.",
     "jdFile": "Oorspronkelijke omschrijving",
     "statusChanged": "Vacature is nu {{status}}",
     "statusFailed": "De status is niet gewijzigd. Probeer het opnieuw.",
     "deleteTitle": "Deze vacature verwijderen?",
-    "deleteBody": "De sollicitanten en matches gaan mee. Dit kan niet ongedaan worden gemaakt.",
+    "deleteBody": "De sollicitanten en matches worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
     "deleteConfirm": "Vacature verwijderen",
     "deleted": "Vacature verwijderd",
     "deleteFailed": "De vacature is niet verwijderd. Probeer het opnieuw.",
     "notFoundTitle": "We konden deze vacature niet vinden",
-    "notFoundBody": "Hij is misschien verwijderd, of de link klopt niet.",
+    "notFoundBody": "De vacature is misschien verwijderd, of de link klopt niet.",
     "editing": "Bewerken",
     "save": "Wijzigingen opslaan",
     "saving": "Bezig met opslaan…",
@@ -243,7 +243,7 @@
     "discardBody": "U hebt deze vacature bewerkt. Als u nu weggaat, raakt u die wijzigingen kwijt.",
     "discard": "Verwerpen",
     "errorTitle": "Deze vacature is niet geladen.",
-    "errorBody": "Er is niets aan veranderd. Controleer je verbinding en probeer het opnieuw."
+    "errorBody": "Er is niets aan veranderd. Controleer uw verbinding en probeer het opnieuw."
   },
   "recent": {
     "heading": "Recente vacatures",
@@ -255,7 +255,7 @@
     "lead_other": "{{count}} sollicitanten",
     "leadEmpty": "Er heeft nog niemand gesolliciteerd.",
     "emptyTitle": "Nog geen sollicitanten",
-    "emptyBody": "Wie op deze vacature solliciteert, verschijnt hier. Je kunt ook mensen zoeken in de kandidatenpool.",
+    "emptyBody": "Wie op deze vacature solliciteert, verschijnt hier. U kunt ook mensen zoeken in de kandidatenpool.",
     "pool": "Kandidatenpool openen",
     "appliedOn": "Gesolliciteerd {{when}}",
     "unnamed": "Kandidaat zonder naam",

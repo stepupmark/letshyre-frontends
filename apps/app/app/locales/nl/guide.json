@@ -1,32 +1,32 @@
 {
   "title": "Interviewgids",
-  "lead": "Van download tot je eerste vraag: zo gaat het, stap voor stap.",
+  "lead": "Van download tot uw eerste vraag: zo gaat het, stap voor stap.",
   "tip": "Tip:",
-  "needTitle": "Wat je nodig hebt",
+  "needTitle": "Wat u nodig hebt",
   "needs": {
     "camera": "Een werkende camera",
     "mic": "Een microfoon",
     "screen": "Scherm delen",
     "room": "Een rustige, lichte ruimte"
   },
-  "mobileNote": "Interviews gaan via een computer. Open deze pagina daar om de app te downloaden.",
+  "mobileNote": "Interviews doet u op een computer. Open deze pagina daar om de desktopapp te downloaden.",
   "phases": {
-    "setup": "Installeren",
-    "security": "Veiligheidscontroles",
+    "setup": "Voorbereiden",
+    "security": "Beveiligingscontroles",
     "interview": "Het interview"
   },
   "steps": {
     "download": {
-      "title": "Installeer de desktop-app",
-      "body": "Interviews lopen alleen in de LetsHyre-desktop-app, zodat de sessie veilig blijft."
+      "title": "Installeer de desktopapp",
+      "body": "Interviews werken alleen in de desktopapp van LetsHyre, zodat de sessie beveiligd blijft."
     },
     "signIn": {
-      "title": "Log in op de app",
-      "body": "Gebruik hetzelfde e-mailadres en wachtwoord als hier. Uw profielfoto en resultaten gaan mee."
+      "title": "Log in bij de app",
+      "body": "Gebruik hetzelfde e-mailadres en wachtwoord als hier. Uw profielfoto en resultaten staan dan ook in de app."
     },
     "dashboard": {
       "title": "Begin bij uw dashboard",
-      "body": "Kies Interview starten. De app controleert uw computer voordat er iets anders opent."
+      "body": "Klik op ‘Take Interview’. De app controleert uw computer voordat er iets anders opent."
     },
     "clearEnv": {
       "title": "Sluit andere apps",
@@ -34,28 +34,28 @@
       "tip": "Sluit ze ook af via de menubalk of het systeemvak, niet alleen hun vensters."
     },
     "permissions": {
-      "title": "Sta camera, microfoon en scherm toe",
-      "body": "Alle drie zijn nodig voor het toezicht. Sta elk toe wanneer uw computer erom vraagt."
+      "title": "Geef toegang tot camera, microfoon en scherm",
+      "body": "Alle drie zijn nodig voor het toezicht. Geef toegang wanneer uw computer erom vraagt."
     },
     "verifyId": {
       "title": "Bevestig dat u het bent",
-      "body": "Lees een korte zin hardop voor, daarna maakt de camera een foto om met uw profielfoto te vergelijken.",
+      "body": "Lees een korte zin hardop voor. Daarna maakt de camera een foto om met uw profielfoto te vergelijken.",
       "tip": "Kijk recht in de camera in een goed verlichte ruimte."
     },
     "chooseRole": {
       "title": "Kies de functie",
-      "body": "Kies de functie waarvoor u het interview doet. De functie uit uw profiel staat al klaar."
+      "body": "Kies de functie waarvoor u het interview doet. De functie uit uw profiel is al geselecteerd."
     },
     "begin": {
-      "title": "Beginnen",
-      "body": "Het interview opent op volledig scherm met de opname aan. Beantwoord elke vraag binnen de tijd; u kunt tussen vragen wisselen tot de timer afloopt."
+      "title": "Begin",
+      "body": "Het interview opent schermvullend en de opname staat aan. Beantwoord elke vraag binnen de tijd; u kunt tussen vragen wisselen tot de timer afloopt."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Inloggen",
-    "takeInterview": "Interview starten",
-    "clear": "Alles klaar",
+    "takeInterview": "Take Interview",
+    "clear": "Alles in orde",
     "camera": "Camera",
     "mic": "Microfoon",
     "screen": "Scherm",
@@ -74,6 +74,6 @@
   "cta": {
     "button": "App downloaden",
     "forOs": "Downloaden voor {{os}}",
-    "body": "Opent de LetsHyre-website"
+    "body": "Opent de website van LetsHyre"
   }
 }

@@ -6,7 +6,7 @@
   "groups": {
     "hiring": "Werving",
     "company": "Bedrijf",
-    "you": "U",
+    "you": "Voor u",
     "help": "Hulp"
   },
   "nav": {
@@ -20,19 +20,19 @@
     "companyProfile": "Bedrijfsprofiel",
     "team": "Team",
     "sharedLinks": "Gedeelde links",
-    "billing": "Facturering",
+    "billing": "Facturatie",
     "findJobs": "Vacatures zoeken",
     "applications": "Mijn sollicitaties",
-    "scorecards": "Scorekaarten",
+    "scorecards": "Scorecards",
     "profile": "Profiel",
     "interviewGuide": "Interviewgids",
     "assistant": "Assistent"
   },
   "search": {
-    "button": "Zoek pagina's en acties…",
+    "button": "Pagina's en acties zoeken…",
     "shortcut": "Ctrl K",
     "title": "Zoeken",
-    "description": "Naar een pagina springen of een actie uitvoeren",
+    "description": "Ga naar een pagina of voer een actie uit",
     "empty": "Geen resultaten.",
     "actions": "Acties",
     "buyCredits": "Credits kopen",
@@ -42,7 +42,7 @@
       "jobs": "vacatures advertenties sollicitanten functies",
       "candidatePool": "talent matches kandidaten",
       "findCandidates": "zoeken talent mensen functie vaardigheid",
-      "unlocked": "contacten selectie vergelijken",
+      "unlocked": "contacten shortlist vergelijken",
       "invitations": "e-mail uitnodigen sjablonen versturen kandidaten interview",
       "companyProfile": "bedrijf verificatie logo gegevens",
       "team": "leden collega's uitnodigen",
@@ -50,7 +50,7 @@
       "billing": "facturen credits betalingen bonnen",
       "findJobs": "zoeken functies vacatures werk",
       "applications": "gesolliciteerd status voortgang",
-      "scorecards": "resultaten gesprekken scores",
+      "scorecards": "resultaten interviews scores",
       "profile": "cv gegevens account",
       "interviewGuide": "oefenen tips voorbereiding",
       "assistant": "hulp chat vragen"
@@ -71,7 +71,7 @@
     "noLanguage": "Geen taal gevonden",
     "shortcuts": "Sneltoetsen",
     "signOut": "Uitloggen",
-    "signingOut": "Afmelden…",
+    "signingOut": "Bezig met uitloggen…",
     "tips": "Tips opnieuw tonen",
     "role": {
       "employer": "Werkgever",
@@ -80,19 +80,19 @@
   },
   "shortcuts": {
     "title": "Sneltoetsen",
-    "description": "Werk sneller vanaf elke plek in je dashboard.",
-    "search": "Zoeken en naar pagina's springen",
+    "description": "Werk sneller vanaf elke plek in uw dashboard.",
+    "search": "Zoeken en naar pagina's gaan",
     "sidebar": "Zijbalk tonen of verbergen",
     "help": "Deze lijst tonen"
   },
   "tips": {
     "search": {
-      "title": "Overal heen springen",
-      "body": "Vind elke pagina of actie zonder te stoppen met waar je mee bezig bent."
+      "title": "Snel overal naartoe",
+      "body": "Vind elke pagina of actie zonder uw werk te onderbreken."
     },
     "credits": {
       "title": "Uw creditsaldo",
-      "body": "Credits ontgrendelen de contactgegevens van een kandidaat. Kies dit om er meer toe te voegen of facturen te bekijken."
+      "body": "Met credits ontgrendelt u de contactgegevens van een kandidaat. Selecteer uw saldo om credits toe te voegen of facturen te bekijken."
     }
   },
   "closeMenu": "Menu sluiten",

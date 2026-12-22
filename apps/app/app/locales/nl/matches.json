@@ -1,12 +1,12 @@
 {
   "bands": {
     "all": "Alle",
-    "label": "Filter op match"
+    "label": "Filteren op match"
   },
   "range": {
     "strong": "70%+",
     "partial": "40%–69%",
-    "low": "Onder 40%"
+    "low": "Onder de 40%"
   },
   "columns": {
     "candidate": "Kandidaat",
@@ -14,8 +14,8 @@
     "unlock": "Ontgrendelen",
     "experience": "Ervaring"
   },
-  "years_one": "{{count}} jr",
-  "years_other": "{{count}} jr",
+  "years_one": "{{count}} jaar",
+  "years_other": "{{count}} jaar",
   "unnamed": "Kandidaat zonder naam",
   "unlockFor": "{{name}} ontgrendelen",
   "unlocked": "Ontgrendeld",
@@ -24,31 +24,31 @@
   "sortedNote": "Beste match eerst",
   "peek": {
     "why": "Waarom deze match",
-    "whyNote": "Uit het AI-interview en het cv. Bekijk de scorekaart voordat u beslist.",
-    "noReason": "De AI gaf hiervoor geen reden.",
+    "whyNote": "Op basis van het AI-interview en het cv. Bekijk de scorecard voordat u beslist.",
+    "noReason": "De AI heeft hiervoor geen reden gegeven.",
     "has": "Heeft",
     "missing": "Mist",
-    "noneMissing": "Niets van de lijst van de vacature.",
+    "noneMissing": "Niets van wat de vacature vraagt.",
     "experience_one": "{{count}} jaar ervaring",
     "experience_other": "{{count}} jaar ervaring",
     "noSkills": "Nog geen vaardigheidsgegevens voor deze kandidaat."
   },
   "errorTitle": "De kandidaten zijn niet geladen.",
-  "errorBody": "Controleer je verbinding en probeer het opnieuw.",
+  "errorBody": "Controleer uw verbinding en probeer het opnieuw.",
   "errorSlow": "Het zoeken naar matches duurt langer dan normaal. Probeer het over een paar minuten opnieuw.",
-  "errorServer": "Er ging iets mis aan onze kant. Probeer het opnieuw.",
+  "errorServer": "Er ging iets mis bij ons. Probeer het opnieuw.",
   "overview": {
     "matched": "Door AI gematchte kandidaten",
     "ofTotal": "van {{total}} in de pool",
     "top": "Score van 70 of hoger: <n>{{count}}</n>",
     "showing": "{{shown}} van {{matched}} getoond",
     "summary": "{{matched}} van {{total}} kandidaten passen",
-    "slow": "De beste kandidaten worden gezocht. Dit kan een paar minuten duren."
+    "slow": "De beste matches worden gezocht. Dit kan een paar minuten duren."
   },
   "scores": {
     "ai": "AI-match",
     "role": "Functie",
-    "skills": "Vaardigheden",
+    "skills": "Skills",
     "interview": "Interview"
   },
   "tableLabel": "Passende kandidaten"

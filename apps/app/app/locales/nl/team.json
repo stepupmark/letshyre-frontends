@@ -1,6 +1,6 @@
 {
   "title": "Team",
-  "lead": "Mensen die samen met u vacatures kunnen plaatsen en kandidaten beoordelen.",
+  "lead": "Mensen die samen met u vacatures kunnen plaatsen en kandidaten kunnen beoordelen.",
   "add": "Lid toevoegen",
   "active": "Actief",
   "onHold": "Gepauzeerd",
@@ -9,9 +9,9 @@
   "hold": "Pauzeren",
   "activate": "Activeren",
   "remove": "Verwijderen",
-  "holdNote": "Gepauzeerde leden kunnen pas inloggen als u ze weer activeert. Hun vacatures blijven zoals ze zijn.",
-  "emptyTitle": "Voorlopig alleen u",
-  "emptyBody": "Voeg recruiters toe zodat ze vacatures plaatsen en kandidaten beoordelen op dit account.",
+  "holdNote": "Gepauzeerde leden kunnen pas weer inloggen als u ze activeert. Hun vacatures blijven zoals ze zijn.",
+  "emptyTitle": "U bent nog de enige",
+  "emptyBody": "Voeg recruiters toe, zodat ze op dit account vacatures kunnen plaatsen en kandidaten kunnen beoordelen.",
   "confirmTitle": "{{name}} verwijderen?",
   "confirmBody": "De toegang stopt meteen. Geplaatste vacatures blijven bij uw bedrijf. Dit kan niet ongedaan worden gemaakt.",
   "dialog": {
@@ -26,8 +26,8 @@
     "generate": "Genereren",
     "add": "Lid toevoegen",
     "save": "Wijzigingen opslaan",
-    "adding": "Toevoegen…",
-    "saving": "Opslaan…",
+    "adding": "Bezig met toevoegen…",
+    "saving": "Bezig met opslaan…",
     "emailChange": "Vanaf nu logt deze persoon in met het nieuwe e-mailadres.",
     "copy": "Wachtwoord kopiëren"
   },
@@ -44,11 +44,11 @@
     "removed": "{{name}} verwijderd",
     "statusFailed": "De status is niet gewijzigd. Probeer het opnieuw.",
     "removeFailed": "Verwijderen is niet gelukt. Probeer het opnieuw.",
-    "saveFailed": "Dat is niet opgeslagen. Probeer het opnieuw."
+    "saveFailed": "Opslaan is niet gelukt. Probeer het opnieuw."
   },
   "unnamed": "Naamloos lid",
-  "errorTitle": "Je team is niet geladen.",
-  "errorBody": "Iedereen houdt toegang. Controleer je verbinding en probeer het opnieuw.",
+  "errorTitle": "Uw team is niet geladen.",
+  "errorBody": "Iedereen heeft nog toegang. Controleer uw verbinding en probeer het opnieuw.",
   "summary_one": "{{count}} lid",
   "summary_other": "{{count}} leden",
   "onHoldCount_one": "{{count}} gepauzeerd",

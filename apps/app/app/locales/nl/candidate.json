@@ -9,7 +9,7 @@
     "location": "Locatie",
     "experience": "Ervaring",
     "fresher": "Starter",
-    "empty": "De kandidaat heeft zijn achtergrond nog niet toegevoegd.",
+    "empty": "De kandidaat heeft nog geen achtergrond toegevoegd.",
     "skills": "Vaardigheden",
     "work": "Werkervaring",
     "education": "Opleiding",
@@ -25,20 +25,20 @@
     "immediate": "Direct beschikbaar",
     "notice_one": "{{formatted}} dag opzegtermijn",
     "notice_other": "{{formatted}} dagen opzegtermijn",
-    "openTo": "Open voor {{places}}",
+    "openTo": "Wil werken in {{places}}",
     "industry": "Voorkeur voor {{industry}}",
     "applied": "Gesolliciteerd op uw vacatures",
     "documents": "Documenten",
     "resume": "Cv",
     "noticeProof": "Bewijs van opzegtermijn",
     "address": "Adres",
-    "scorecard": "Scorekaart",
+    "scorecard": "Scorecard",
     "back": "Ontgrendelde kandidaten",
     "newTab": "(opent in een nieuw tabblad)",
     "status": {
       "applied": "Gesolliciteerd",
       "shortlisted": "Op de shortlist",
-      "interviewed": "Gesprek gehad",
+      "interviewed": "Interview gedaan",
       "selected": "Geselecteerd",
       "hired": "Aangenomen",
       "rejected": "Afgewezen"
@@ -49,27 +49,27 @@
     "desiredPay": "Ideaal salaris"
   },
   "scorecard": {
-    "title": "Scorekaart",
+    "title": "Scorecard",
     "profile": "Profiel"
   },
   "missing": {
     "title": "We konden deze kandidaat niet vinden",
     "body": "De link is misschien onvolledig, of de kandidaat is niet ontgrendeld op dit account.",
-    "scorecardTitle": "Nog geen scorekaart",
-    "scorecardBody": "Scorekaarten zijn een paar minuten na het interview klaar. Is het langer geleden, dan is de link misschien onvolledig.",
+    "scorecardTitle": "Nog geen scorecard",
+    "scorecardBody": "Scorecards zijn een paar minuten na het interview klaar. Is het langer geleden, dan is de link misschien onvolledig.",
     "back": "Terug naar ontgrendelde kandidaten",
-    "backOwn": "Terug naar uw scorekaarten"
+    "backOwn": "Terug naar uw scorecards"
   },
   "share": {
     "button": "Delen",
-    "title": "Scorekaart van {{name}} delen",
-    "lead": "Iedereen met de link ziet de scorekaart en het profiel, zonder contactgegevens, tot hij verloopt of de weergaven op zijn.",
+    "title": "Scorecard van {{name}} delen",
+    "lead": "Iedereen met de link kan de scorecard en het profiel bekijken, zonder contactgegevens, totdat de link verloopt of de weergaven op zijn.",
     "job": "Voor welke vacature (optioneel)",
     "noJob": "Geen specifieke vacature",
     "days": "Verloopt na (dagen)",
     "daysHint": "Tot {{max}} dagen.",
     "views": "Weergavelimiet",
-    "viewsHint": "Elke keer openen telt als één weergave.",
+    "viewsHint": "Elke keer dat de link wordt geopend, telt als één weergave.",
     "create": "Link maken",
     "creating": "Bezig met maken…",
     "failed": "De link is niet gemaakt. Probeer het zo opnieuw.",
@@ -78,18 +78,18 @@
       "views": "Vul een heel getal van 1 of meer in."
     },
     "readyTitle": "Link klaar",
-    "readyLead": "Stuur hem naar de mensen die de scorekaart van {{name}} moeten zien.",
+    "readyLead": "Stuur hem naar de mensen die de scorecard van {{name}} moeten zien.",
     "copy": "Link kopiëren",
     "expires": "Verloopt op {{date}}",
     "viewLimit_one": "{{count}} weergave",
     "viewLimit_other": "{{count}} weergaven",
-    "noLink": "De link is gemaakt, maar kwam terug in een vorm die we niet kunnen tonen. U vindt hem onder Gedeelde links.",
+    "noLink": "De link is gemaakt, maar we kunnen hem hier niet tonen. U vindt hem onder Gedeelde links.",
     "done": "Klaar",
-    "summary": "Werkt tot {{date}}, of korter als de weergaven op zijn."
+    "summary": "Werkt tot {{date}}, of korter als de weergaven eerder op zijn."
   },
   "links": {
     "title": "Gedeelde links",
-    "lead": "Scorekaarten die u buiten uw team hebt gedeeld. Trek een link in om hem meteen te laten stoppen.",
+    "lead": "Scorecards die u buiten uw team hebt gedeeld. Trek een link in om hem meteen uit te schakelen.",
     "columns": {
       "candidate": "Kandidaat",
       "job": "Vacature",
@@ -110,16 +110,16 @@
     "revoke": "Intrekken",
     "restore": "Weer inschakelen",
     "delete": "Verwijderen",
-    "revoked": "Link naar de scorekaart van {{name}} ingetrokken",
+    "revoked": "Link naar de scorecard van {{name}} ingetrokken",
     "deleted": "Link verwijderd",
     "saved": "Link bijgewerkt",
     "failed": "Dat lukte niet. Probeer het opnieuw.",
     "deleteTitle": "Deze link verwijderen?",
-    "deleteBody": "De link naar de scorekaart van {{name}} werkt dan niet meer en verdwijnt uit deze lijst. Dit kan niet ongedaan worden gemaakt.",
+    "deleteBody": "De link naar de scorecard van {{name}} werkt dan niet meer en verdwijnt uit deze lijst. Dit kan niet ongedaan worden gemaakt.",
     "editTitle": "Limieten voor {{name}} wijzigen",
     "editLead": "Geef de link meer tijd of meer weergaven. Wie hem heeft, blijft dezelfde link gebruiken.",
     "extend": "Dagen toevoegen",
-    "extendHint": "0 houdt de huidige datum. Tot {{max}}.",
+    "extendHint": "Met 0 blijft de huidige datum staan. Tot {{max}}.",
     "viewsHint_one": "Tot nu toe {{count}} keer gebruikt.",
     "viewsHint_other": "Tot nu toe {{count}} keer gebruikt.",
     "save": "Opslaan",
@@ -128,7 +128,7 @@
       "views": "Vul een heel getal van minstens {{min}} in."
     },
     "emptyTitle": "Nog geen gedeelde links",
-    "emptyBody": "Deel een scorekaart van een ontgrendelde kandidaat en de link verschijnt hier.",
+    "emptyBody": "Deel een scorecard van een ontgrendelde kandidaat en de link verschijnt hier.",
     "toUnlocked": "Ontgrendelde kandidaten openen"
   },
   "own": {
@@ -144,7 +144,7 @@
     },
     "work": {
       "title": "Werk",
-      "company": "Huidig of laatste bedrijf",
+      "company": "Huidige of laatste werkgever",
       "lastDay": "Laatste werkdag"
     },
     "preferences": {
@@ -154,29 +154,29 @@
     },
     "docs": {
       "resume": "Cv",
-      "experience_letter": "Werkgeversverklaring",
+      "experience_letter": "Getuigschrift",
       "resignation_letter": "Ontslagbrief",
       "notice_period_prof": "Bewijs van opzegtermijn",
-      "present_offer": "Ontslagbevestiging of aanbiedingsbrief"
+      "present_offer": "Ontslagbevestiging of arbeidsaanbod"
     },
     "completionScore": "Profiel {{score}}% compleet",
     "emptyBackground": "Nog niets uit uw cv."
   },
   "list": {
-    "title": "Uw scorekaarten",
-    "lead": "Bekijk uw interviewprestaties en de door AI gegenereerde feedback.",
+    "title": "Uw scorecards",
+    "lead": "Bekijk hoe uw interviews zijn gegaan en lees de feedback van de AI.",
     "interview": "Interview",
-    "open": "Scorekaart openen",
+    "open": "Scorecard openen",
     "more": "+{{count}} meer",
-    "emptyTitle": "Nog geen scorekaarten",
-    "emptyBody": "Doe een AI-interview in de desktop-app. Uw scorekaart is een paar minuten na afloop klaar.",
+    "emptyTitle": "Nog geen scorecards",
+    "emptyBody": "Doe een AI-interview in de desktopapp. Uw scorecard is een paar minuten na afloop klaar.",
     "download": "App downloaden",
     "guide": "Hoe het werkt",
     "latest": "Laatste interview",
     "earlier": "Eerdere interviews",
     "noDate": "Datum onbekend",
-    "errorTitle": "Je scorecards zijn niet geladen.",
-    "errorBody": "Ze staan nog in je account. Controleer je verbinding en probeer het opnieuw.",
+    "errorTitle": "Uw scorecards zijn niet geladen.",
+    "errorBody": "Ze staan nog in uw account. Controleer uw verbinding en probeer het opnieuw.",
     "attempts": "{{used}} van {{max}} interviews gebruikt"
   }
 }

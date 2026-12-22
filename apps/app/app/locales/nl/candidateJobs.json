@@ -2,13 +2,13 @@
   "find": {
     "title": "Vacatures zoeken",
     "lead": "Ontdek vacatures die passen bij uw vaardigheden en ambities.",
-    "titleFor": "{{q}}-vacatures",
-    "titleIn": "{{q}}-vacatures in {{location}}",
+    "titleFor": "Vacatures voor {{q}}",
+    "titleIn": "Vacatures voor {{q}} in {{location}}",
     "titleWhere": "Vacatures in {{location}}"
   },
   "applications": {
     "title": "Mijn sollicitaties",
-    "lead": "Waar elke sollicitatie staat en wat er hierna gebeurt.",
+    "lead": "Zie hoe het met elke sollicitatie staat en wat er hierna gebeurt.",
     "stages": "Sollicitatiefasen",
     "countFailed": "Aantal niet geladen",
     "find": "Zoeken op deze pagina",
@@ -31,24 +31,24 @@
     "doneCount_other": "{{count}} vacatures tonen",
     "type": "Soort dienstverband",
     "industry": "Sector",
-    "experienceTitle": "Je ervaring",
+    "experienceTitle": "Uw ervaring",
     "experienceAny": "Alle",
     "salaryTitle": "Minimumsalaris",
     "salaryAny": "Alle",
     "salaryStep": "{{amount}}+ LPA",
     "allIndustries": "Alle {{total}} tonen",
     "fewerIndustries": "Minder tonen",
-    "findIndustry": "Branche zoeken",
-    "noIndustry": "Geen branche gevonden",
+    "findIndustry": "Sector zoeken",
+    "noIndustry": "Geen sector gevonden",
     "hideApplied": "Vacatures verbergen waarop ik heb gesolliciteerd",
     "clearFilters": "Filters wissen",
     "clearField": "{{field}} wissen",
     "recent": "Recente zoekopdrachten",
     "editSearch": "Zoekopdracht aanpassen",
     "fresher": "Starter",
-    "experienceHintAny": "Sleep om vacatures bij je jaren te vinden",
-    "experienceHint": "Vacatures waarvan de range je jaren omvat",
-    "reset": "Herstellen",
+    "experienceHintAny": "Sleep om vacatures te vinden die bij uw ervaring passen",
+    "experienceHint": "Vacatures die passen bij uw jaren ervaring",
+    "reset": "Wissen",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
     "salaryHint": "Vacatures die minstens dit betalen"
@@ -73,7 +73,7 @@
   },
   "facts": {
     "fresher": "Starters welkom",
-    "years": "{{years}} jr",
+    "years": "{{years}} jaar",
     "salary": "₹{{amount}} LPA",
     "openings_one": "{{count}} plek",
     "openings_other": "{{count}} plekken"
@@ -90,20 +90,20 @@
   "closesIn_other": "Sluit over {{count}} dagen",
   "empty": {
     "title": "Nu geen open vacatures",
-    "body": "Elke week komen er nieuwe functies bij. Kijk binnenkort opnieuw, of houd uw scorekaart actueel zodat werkgevers u vinden.",
+    "body": "Elke week komen er nieuwe functies bij. Kijk binnenkort opnieuw, of houd uw scorecard actueel zodat werkgevers u vinden.",
     "filteredTitle": "Geen vacatures passen bij deze filters",
-    "filteredBody": "Verwijder er één, of wis ze allemaal.",
+    "filteredBody": "Verwijder er een, of wis ze allemaal.",
     "Applied": {
       "title": "Nog geen sollicitaties",
-      "body": "Vacatures waarop u solliciteert, verschijnen hier met hun stand van zaken."
+      "body": "Vacatures waarop u solliciteert, verschijnen hier met de actuele status."
     },
     "Shortlisted": {
       "title": "Nog niet op een shortlist",
       "body": "Als een werkgever u op de shortlist zet, verschijnt de vacature hier."
     },
     "Selected": {
-      "title": "Nog geen aanbiedingen",
-      "body": "Vacatures waarvoor een werkgever u kiest, verschijnen hier."
+      "title": "Nog niet geselecteerd",
+      "body": "Vacatures waarvoor een werkgever u selecteert, verschijnen hier."
     },
     "Rejected": {
       "title": "Niets hier",
@@ -117,18 +117,18 @@
     "Applied": "Gesolliciteerd",
     "Shortlisted": "Op de shortlist",
     "Reserved": "In de wacht",
-    "Selected": "Gekozen",
+    "Selected": "Geselecteerd",
     "Hired": "Aangenomen",
-    "Rejected": "Niet gekozen"
+    "Rejected": "Niet geselecteerd"
   },
   "detail": {
     "facts": "Vacaturegegevens",
     "experience": "Ervaring",
     "salary": "Salaris",
-    "type": "Soort baan",
-    "industry": "Branche",
-    "openings": "Openstaande plekken",
-    "deadline": "Solliciteren vóór",
+    "type": "Soort dienstverband",
+    "industry": "Sector",
+    "openings": "Aantal plekken",
+    "deadline": "Solliciteren t/m",
     "skills": "Gezochte vaardigheden",
     "about": "Over de functie",
     "noDescription": "De werkgever heeft geen beschrijving toegevoegd."
@@ -138,12 +138,12 @@
     "sending": "Bezig met solliciteren…",
     "done": "Gesolliciteerd",
     "track": "Mijn sollicitaties bekijken",
-    "failed": "Uw sollicitatie is niet doorgekomen. Probeer het zo opnieuw.",
-    "needsInterviewTitle": "Doe eerst je AI-gesprek",
+    "failed": "Uw sollicitatie is niet verstuurd. Probeer het zo opnieuw.",
+    "needsInterviewTitle": "Doe eerst uw AI-interview",
     "needsInterviewBody": "U kunt solliciteren zodra u een AI-interview hebt afgerond.",
-    "takeInterview": "Zo doe je het gesprek",
+    "takeInterview": "Zo doet u het interview",
     "alreadyTaken": "Al gedaan? Solliciteren",
-    "notInterviewed": "Je hebt nog geen AI-interview gedaan."
+    "notInterviewed": "U hebt nog geen AI-interview gedaan."
   },
   "next": {
     "guide": "Hoe het interview werkt",
@@ -156,12 +156,12 @@
     },
     "posted": "Geplaatst {{time}}",
     "application": "Uw sollicitatie",
-    "closed": "Sollicitaties gesloten",
-    "closedBody": "De deadline voor deze functie is verstreken.",
-    "alreadyApplied": "Je hebt op deze vacature gesolliciteerd",
+    "closed": "Solliciteren is niet meer mogelijk",
+    "closedBody": "De sollicitatietermijn voor deze functie is verstreken.",
+    "alreadyApplied": "U hebt al op deze vacature gesolliciteerd",
     "where": "Waar u gaat werken",
     "notFoundTitle": "Deze vacature is niet beschikbaar",
-    "notFoundBody": "De werkgever heeft hem misschien ingevuld of verwijderd.",
+    "notFoundBody": "De werkgever heeft de vacature misschien vervuld of verwijderd.",
     "errorTitle": "Deze vacature is niet geladen"
   }
 }

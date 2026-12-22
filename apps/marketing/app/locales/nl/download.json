@@ -1,13 +1,13 @@
 {
   "title": "Download de LetsHyre-interviewapp",
-  "subtitle": "Haal de beveiligde desktop-app op om uw stabiele, afleidingsvrije interviewsessie te starten.",
+  "subtitle": "Download de beveiligde desktopapp en doe uw interview in een stabiele omgeving zonder afleiding.",
   "platforms": {
-    "title": "Kies je platform"
+    "title": "Kies uw platform"
   },
   "features": {
-    "distractionFree": "Voert het interview schermvullend uit",
-    "stable": "Controleert op geblokkeerde apps voordat u begint",
-    "secure": "Bewaakt via camera, microfoon en scherm"
+    "distractionFree": "Toont het interview schermvullend",
+    "stable": "Controleert vooraf op geblokkeerde apps",
+    "secure": "Toezicht via camera, microfoon en scherm"
   },
   "loading": "Nieuwste versie controleren…",
   "comingSoon": "Binnenkort beschikbaar",
@@ -15,9 +15,9 @@
   "copyLink": "Link naar deze pagina kopiëren",
   "copied": "Link gekopieerd",
   "next": {
-    "body": "De download is gestart. Open daarna het installatiebestand uit je downloads.",
+    "body": "De download is gestart. Open daarna het installatiebestand uit uw downloads.",
     "link": "Bekijk de stappen",
-    "badge": "Volgende"
+    "badge": "Volgende stap"
   },
   "downloadFor": "Downloaden voor {{os}}",
   "steps": {
@@ -34,29 +34,29 @@
     "version": "Versie {{version}}",
     "notYet": "Nog niet beschikbaar",
     "error": "We konden de nieuwste versie niet controleren.",
-    "unsupported": "De interviewapp werkt op een Windows-computer. Open deze pagina daar om hem te downloaden.",
+    "unsupported": "De interviewapp werkt op een Windows-computer. Open deze pagina daar om de app te downloaden.",
     "installer": "{{type}}-installatiebestand"
   },
   "install": {
     "title": "Van download tot interview",
     "download": "Sla het installatieprogramma op vanaf deze pagina. Het is één bestand.",
-    "install": "Open het bestand en volg de stappen. Windows kan om bevestiging vragen voordat het wordt uitgevoerd.",
-    "interview": "Open LetsHyre, <signIn>log in</signIn> met uw kandidaataccount en klik op Interview starten."
+    "install": "Open het bestand en volg de stappen. Windows kan om bevestiging vragen voordat het bestand wordt uitgevoerd.",
+    "interview": "Open LetsHyre, <signIn>log in</signIn> met uw kandidaataccount en klik op ‘Take Interview’."
   },
   "faq": {
     "title": "Veelgestelde vragen",
     "items": [
       {
         "q": "Welke computers worden ondersteund?",
-        "a": "Windows-computers. De macOS-versie komt eraan en deze pagina biedt hem aan zodra hij klaar is."
+        "a": "Windows-computers. De macOS-versie komt eraan. Zodra die klaar is, kunt u hem op deze pagina downloaden."
       },
       {
         "q": "Wat gebruikt de app tijdens het interview?",
-        "a": "Je camera, microfoon en scherm, zodat er toezicht op het interview kan zijn. Voordat je begint, controleert de app ook of er geen geblokkeerde apps draaien."
+        "a": "Uw camera, microfoon en scherm, zodat er toezicht op het interview is. Voordat u begint, controleert de app ook of er geen geblokkeerde apps draaien."
       },
       {
         "q": "Heb ik een account nodig?",
-        "a": "Ja. Meld je aan met het kandidaataccount waarmee je hebt gesolliciteerd en klik op Take Interview."
+        "a": "Ja. Log in met het kandidaataccount waarmee u hebt gesolliciteerd en klik op ‘Take Interview’."
       },
       {
         "q": "Hoe verwijder ik de app?",
@@ -65,10 +65,10 @@
     ]
   },
   "meta": {
-    "title": "Desktop-app downloaden | letshyre.ai",
-    "description": "Download de LetsHyre desktop-app voor Windows en doe je interview in een stabiele, afleidingsvrije en bewaakte omgeving.",
-    "name": "Download de LetsHyre desktop-app",
-    "schemaDescription": "Haal de LetsHyre desktop-app voor Windows.",
-    "crumb": "Downloaden"
+    "title": "Desktopapp downloaden | letshyre.ai",
+    "description": "Download de desktopapp van LetsHyre voor Windows en doe uw interview in een stabiele omgeving met toezicht en zonder afleiding.",
+    "name": "Download de desktopapp van LetsHyre",
+    "schemaDescription": "Download de desktopapp van LetsHyre voor Windows.",
+    "crumb": "Download"
   }
 }

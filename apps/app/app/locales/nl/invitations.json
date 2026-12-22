@@ -4,11 +4,11 @@
     "candidate_name": "Naam kandidaat",
     "job_role": "Functie",
     "employer_company_name": "Bedrijfsnaam",
-    "sender_name": "Je naam",
+    "sender_name": "Uw naam",
     "invite_link": "Uitnodigingslink"
   },
   "library": {
-    "starter": "Start",
+    "starter": "Basis",
     "subject": "Onderwerp:",
     "copy": "Kopie maken",
     "edit": "Bewerken",
@@ -16,32 +16,32 @@
     "delete": "Verwijderen",
     "actions": "Acties voor {{name}}",
     "emptyTitle": "Nog geen eigen sjablonen",
-    "errorTitle": "Je sjablonen zijn niet geladen.",
+    "errorTitle": "Uw sjablonen zijn niet geladen.",
     "tabs": {
       "label": "Sjabloongroepen",
-      "yours": "Je sjablonen",
+      "yours": "Uw sjablonen",
       "letshyre": "LetsHyre-sjablonen"
     },
     "inactive": "Inactief",
     "editedOn": "Bewerkt op {{date}}",
     "sendOne": "Versturen",
     "emptyAction": "LetsHyre-sjablonen bekijken",
-    "emptyHint": "Kopieer een sjabloon om je eigen te maken.",
-    "errorRetry": "Controleer je verbinding en probeer het opnieuw.",
-    "log": "Bezorglogboeken"
+    "emptyHint": "Kopieer een basissjabloon om er zelf een te maken.",
+    "errorRetry": "Controleer uw verbinding en probeer het opnieuw.",
+    "log": "Verzendlogboek"
   },
   "copy": {
     "title": "Kopie maken",
     "name": "Naam sjabloon",
     "suffix": "(kopie)",
-    "nameError": "Geef een naam van maximaal {{max}} tekens.",
+    "nameError": "Kies een naam van maximaal {{max}} tekens.",
     "submit": "Kopie maken",
-    "copying": "Kopiëren…"
+    "copying": "Bezig met kopiëren…"
   },
   "delete": {
     "title": "‘{{name}}’ verwijderen?",
     "confirm": "Sjabloon verwijderen",
-    "note": "Verwijderd voor je hele team. Verstuurde uitnodigingen blijven staan."
+    "note": "Wordt verwijderd voor uw hele team. Verstuurde uitnodigingen blijven ongewijzigd."
   },
   "toast": {
     "copied": "‘{{name}}’ staat klaar om te bewerken",
@@ -53,26 +53,26 @@
     "subject": "Onderwerp",
     "subjectPlaceholder": "Wat kandidaten in hun inbox zien",
     "body": "Bericht",
-    "bodyPlaceholder": "Schrijf je uitnodiging. Typ {{ om een veld zoals de naam van de kandidaat in te voegen.",
+    "bodyPlaceholder": "Schrijf uw uitnodiging. Typ {{ om een veld zoals de naam van de kandidaat in te voegen.",
     "editButton": "Knop bewerken",
     "save": "Wijzigingen opslaan",
-    "saving": "Opslaan…",
+    "saving": "Bezig met opslaan…",
     "copyToEdit": "Kopie maken om te bewerken",
     "fidelityConvert": "Omzetten en bewerken",
     "missingTitle": "Dit sjabloon bestaat niet meer",
-    "missingBody": "Misschien heeft iemand uit je team het verwijderd.",
+    "missingBody": "Misschien heeft iemand uit uw team het verwijderd.",
     "backToLibrary": "Terug naar sjablonen",
     "unsaved": "Niet-opgeslagen wijzigingen",
     "saved": "Alle wijzigingen opgeslagen",
     "preview": "Voorbeeld",
-    "fidelityNote": "Deze opmaak kan hier niet worden bewerkt. Omzetten houdt de tekst maar vereenvoudigt de opmaak."
+    "fidelityNote": "Deze opmaak kan hier niet worden bewerkt. Bij het omzetten blijft de tekst gelijk, maar wordt de opmaak eenvoudiger."
   },
   "errors": {
-    "name": "Geef een naam van maximaal 120 tekens.",
+    "name": "Kies een naam van maximaal 120 tekens.",
     "subject": "Schrijf een onderwerp van maximaal 200 tekens.",
-    "body": "Schrijf het bericht dat kandidaten lezen.",
+    "body": "Schrijf het bericht dat kandidaten te lezen krijgen.",
     "inviteLink": "Voeg de uitnodigingslink toe zodat kandidaten hun interview kunnen starten.",
-    "unknown": "Verwijder velden die LetsHyre niet invult; ze zijn rood gemarkeerd."
+    "unknown": "Verwijder velden die LetsHyre niet invult; ze staan in het rood."
   },
   "toolbar": {
     "label": "Opmaak",
@@ -88,7 +88,7 @@
     "button": "Knop",
     "callout": "Hulpkader",
     "undo": "Ongedaan maken",
-    "redo": "Opnieuw",
+    "redo": "Opnieuw uitvoeren",
     "keys": {
       "bold": "Ctrl B",
       "italic": "Ctrl I",
@@ -107,10 +107,10 @@
     "target": "Link gaat naar",
     "invite": "Uitnodigingslink",
     "web": "Webadres",
-    "inviteHint": "Elke kandidaat krijgt een eigen link om zich aan te melden en het interview te starten.",
+    "inviteHint": "Elke kandidaat krijgt een eigen link om zich te registreren en het interview te starten.",
     "url": "Webadres",
     "urlPlaceholder": "https://",
-    "urlError": "Voer een volledig adres in dat begint met https://",
+    "urlError": "Vul een volledig adres in dat begint met https://",
     "apply": "Link toepassen",
     "remove": "Link verwijderen"
   },
@@ -119,7 +119,7 @@
     "editTitle": "Knop bewerken",
     "lead": "Een knop valt meer op dan een link. Gebruik hem voor de belangrijkste actie.",
     "label": "Knoptekst",
-    "defaultLabel": "Start je interview",
+    "defaultLabel": "Start uw interview",
     "labelError": "Schrijf de tekst op de knop.",
     "style": "Stijl",
     "tones": {
@@ -144,9 +144,9 @@
     "sampleLegend": "Bekijken als",
     "sampleName": "Alex Morgan",
     "sampleRole": "Backend Engineer",
-    "sampleCompany": "Je bedrijf",
-    "sampleSender": "Jij",
-    "sheetLead": "De e-mail die een kandidaat krijgt, met je niet-opgeslagen wijzigingen. Wijzig het voorbeeld om hem voor iemand anders te zien."
+    "sampleCompany": "Uw bedrijf",
+    "sampleSender": "Uw naam",
+    "sheetLead": "De e-mail die een kandidaat krijgt, met uw niet-opgeslagen wijzigingen. Wijzig het voorbeeld om hem voor iemand anders te zien."
   },
   "ready": {
     "unknown": "Onbekende velden: {{fields}}",
@@ -155,13 +155,13 @@
   },
   "draft": {
     "restore": "Wijzigingen herstellen",
-    "discard": "Verwijderen",
+    "discard": "Verwerpen",
     "prompt": "Niet-opgeslagen wijzigingen herstellen?"
   },
   "leave": {
     "title": "Weggaan zonder op te slaan?",
-    "body": "Je wijzigingen aan dit sjabloon gaan verloren.",
-    "confirm": "Weggaan zonder opslaan"
+    "body": "Uw wijzigingen aan dit sjabloon gaan verloren.",
+    "confirm": "Weggaan zonder op te slaan"
   },
   "send": {
     "title": "Uitnodigingen versturen",
@@ -179,7 +179,7 @@
     "pastePlaceholder": "Jane Doe <jane@example.com>\njohn@example.com, John Smith",
     "add": "Aan lijst toevoegen",
     "import": "Bestand importeren",
-    "dropHere": "Zet het bestand neer om het te importeren",
+    "dropHere": "Laat het bestand los om het te importeren",
     "fileTooLarge": "Dat bestand is groter dan 1 MB. Splits het en upload de delen.",
     "fileWrongType": "Gebruik een .csv-, .txt- of .xlsx-bestand.",
     "fileUnreadable": "Het bestand kon niet worden gelezen. Sla het op als CSV en probeer het opnieuw.",
@@ -189,7 +189,7 @@
     "reportAdded_one": "{{count}} toegevoegd",
     "reportAdded_other": "{{count}} toegevoegd",
     "clear": "Lijst leegmaken",
-    "cleared": "Lijst gewist",
+    "cleared": "Lijst leeggemaakt",
     "overLimit": "Verstuur naar maximaal {{max}} kandidaten tegelijk.",
     "nameFor": "Naam voor {{email}}",
     "namePlaceholder": "Naam toevoegen",
@@ -201,12 +201,12 @@
     "position": "{{current}} van {{total}}",
     "submit_one": "{{count}} uitnodiging versturen",
     "submit_other": "{{count}} uitnodigingen versturen",
-    "sending": "Versturen…",
+    "sending": "Bezig met versturen…",
     "errors": {
       "template": "Kies een sjabloon om te versturen.",
       "none": "Voeg minstens één kandidaat toe.",
       "names": "Geef elke kandidaat een naam; die wordt in de aanhef gebruikt.",
-      "role": "Vul de functie van het interview in."
+      "role": "Vul de functie in waarvoor het interview is."
     },
     "listNone": "Nog geen kandidaten.",
     "sampleNote": "De voorbeeldweergave gebruikt voorbeeldgegevens van het bedrijf.",
@@ -219,8 +219,8 @@
     "reportUnread_other": "{{count}} ongeldig",
     "reportOverflow_one": "Boven de limiet, in het vak bewaard: {{count}}",
     "reportOverflow_other": "Boven de limiet, in het vak bewaard: {{count}}",
-    "leftover_one": "{{count}} kandidaat uit je laatste concept staat nog op de lijst.",
-    "leftover_other": "{{count}} kandidaten uit je laatste concept staan nog op de lijst.",
+    "leftover_one": "{{count}} kandidaat uit uw laatste concept staat nog op de lijst.",
+    "leftover_other": "{{count}} kandidaten uit uw laatste concept staan nog op de lijst.",
     "leftoverKeep": "Behouden",
     "leftoverClear": "Opnieuw beginnen",
     "removed": "{{email}} verwijderd",
@@ -230,7 +230,7 @@
     "importedSome_other": "{{count}} van {{total}} geïmporteerd uit {{name}}",
     "importedNone": "Iedereen in {{name}} staat al op de lijst",
     "importFull": "De lijst is vol, niemand uit {{name}} is toegevoegd",
-    "importing": "Importeren…",
+    "importing": "Bezig met importeren…",
     "oneFileOnly": "Alleen het eerste bestand is geïmporteerd",
     "fileEmpty": "{{name}} is leeg."
   },
@@ -245,23 +245,23 @@
     "done": "Terug naar uitnodigingen",
     "missedNote": "Al uitgenodigd of kan geen e-mail ontvangen.",
     "tryAgain": "Opnieuw proberen",
-    "log": "Bezorglogboeken bekijken"
+    "log": "Verzendlogboek bekijken"
   },
   "failed": {
     "copy": "De kopie is niet gemaakt",
-    "delete": "De sjabloon is niet verwijderd",
-    "save": "Je wijzigingen zijn niet opgeslagen",
+    "delete": "Het sjabloon is niet verwijderd",
+    "save": "Uw wijzigingen zijn niet opgeslagen",
     "send": "Er is niets verzonden"
   },
   "failure": {
-    "network": "Controleer je verbinding en probeer het opnieuw.",
+    "network": "Controleer uw verbinding en probeer het opnieuw.",
     "busy": "Te veel verzoeken. Wacht een minuut en probeer het opnieuw.",
     "server": "Er ging bij ons iets mis. Probeer het zo opnieuw.",
     "refused": "Controleer de gegevens en probeer het opnieuw."
   },
   "log": {
-    "title": "Bezorglogboeken",
-    "lead": "Alle uitnodigingsmails die je hebt verstuurd, nieuwste eerst.",
+    "title": "Verzendlogboek",
+    "lead": "Alle uitnodigingsmails die u hebt verstuurd, nieuwste eerst.",
     "back": "Sjablonen",
     "columns": {
       "recipient": "Ontvanger",
@@ -276,9 +276,9 @@
     },
     "deletedTemplate": "Verwijderd sjabloon",
     "emptyTitle": "Nog geen uitnodigingen verstuurd",
-    "emptyBody": "E-mails die je naar kandidaten stuurt, verschijnen hier met hun bezorgstatus.",
-    "errorTitle": "Je bezorglogboeken zijn niet geladen.",
-    "errorBody": "Controleer je verbinding en probeer het opnieuw.",
+    "emptyBody": "E-mails die u naar kandidaten stuurt, verschijnen hier met hun bezorgstatus.",
+    "errorTitle": "Uw verzendlogboek is niet geladen.",
+    "errorBody": "Controleer uw verbinding en probeer het opnieuw.",
     "detail": {
       "description": "Uitnodigingsmail",
       "failedTitle": "Deze e-mail is niet bezorgd",

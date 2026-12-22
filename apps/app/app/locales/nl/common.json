@@ -7,12 +7,12 @@
     "title": "We konden deze pagina niet vinden",
     "body": "De link is misschien oud, of de pagina is verplaatst.",
     "goHome": "Naar uw dashboard",
-    "back": "Ga terug",
+    "back": "Terug",
     "address": "Geopend adres"
   },
   "error": {
     "title": "Deze pagina is niet geladen",
-    "body": "Er ging iets mis bij ons. Laad de pagina opnieuw, of neem contact op als het blijft gebeuren.",
+    "body": "Er ging iets mis bij ons. Laad de pagina opnieuw, of neem contact met ons op als het blijft gebeuren.",
     "retry": "Opnieuw proberen",
     "goHome": "Naar uw dashboard"
   },
@@ -40,7 +40,7 @@
     "results_other": "{{count}} resultaten",
     "rowActions": "Acties voor {{name}}",
     "bulkActions": "Bulkacties",
-    "navigateHint": "om te bewegen,",
+    "navigateHint": "om te navigeren,",
     "openHint": "om te openen",
     "enterKey": "Enter",
     "pages": "Pagina's",
@@ -71,7 +71,7 @@
     "wrongType": "Dat bestandstype wordt niet geaccepteerd. Gebruik {{types}}.",
     "uploading": "{{name}} wordt geüpload",
     "failed": "Uploaden mislukt. Uw bestand staat er nog, dus u kunt het opnieuw proberen.",
-    "failedNetwork": "Het uploaden verloor de verbinding. Je bestand staat er nog, dus je kunt het opnieuw proberen.",
+    "failedNetwork": "De verbinding is tijdens het uploaden verbroken. Uw bestand staat er nog, dus u kunt het opnieuw proberen.",
     "failedTooLarge": "Dit bestand is te groot voor de server. Probeer een kleinere versie.",
     "retry": "Opnieuw proberen",
     "remove": "{{name}} verwijderen",
@@ -127,15 +127,15 @@
     "remove": "{{skill}} verwijderen"
   },
   "industries": {
-    "failed": "De branches zijn niet geladen."
+    "failed": "De sectoren zijn niet geladen."
   },
   "imageCrop": {
     "hint": "Sleep om te verplaatsen. Knijp of scrol om te zoomen.",
-    "area": "Uitsnedegebied. Pijltjestoetsen verplaatsen de afbeelding.",
+    "area": "Uitsnede. Met de pijltjestoetsen verplaatst u de afbeelding.",
     "zoom": "Zoom",
     "zoomIn": "Inzoomen",
     "zoomOut": "Uitzoomen",
-    "reset": "Herstellen",
+    "reset": "Terugzetten",
     "save": "Opslaan",
     "failed": "We konden deze afbeelding niet openen. Probeer een andere.",
     "cancel": "Annuleren"

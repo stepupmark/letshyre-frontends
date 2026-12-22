@@ -21,11 +21,11 @@
     "aadhaar": "Aadhaar-nummer",
     "addressLine": "Adres",
     "city": "Plaats",
-    "state": "Staat",
-    "pin": "PIN-code"
+    "state": "Deelstaat",
+    "pin": "Postcode (PIN)"
   },
   "photo": {
-    "lead": "Een duidelijke, recente foto van uw gezicht. Werkgevers zien hem naast uw scorekaart.",
+    "lead": "Een duidelijke, recente foto van uw gezicht. Werkgevers zien die naast uw scorecard.",
     "empty": "Nog geen foto",
     "pick": "Kies een foto of sleep hem hierheen",
     "viewfinder": "Camerabeeld",
@@ -39,14 +39,14 @@
     "change": "Foto wijzigen",
     "previewAlt": "Uw profielfoto",
     "deniedTitle": "Cameratoegang is geblokkeerd",
-    "deniedBody": "Sta de camera voor deze site toe in de adresbalk van uw browser en probeer het opnieuw. Of upload een foto.",
+    "deniedBody": "Geef in de adresbalk van uw browser toegang tot de camera voor deze site en probeer het opnieuw. U kunt ook een foto uploaden.",
     "missingTitle": "We konden geen camera vinden",
     "missingBody": "Upload in plaats daarvan een foto. Een goed belichte foto van uw gezicht werkt het best.",
     "tooLarge": "De foto is groter dan 5 MB. Kies een kleinere.",
     "wrongType": "Gebruik een JPG-, PNG- of WebP-foto."
   },
   "work": {
-    "company": "Huidig of laatste bedrijf",
+    "company": "Huidige of laatste werkgever",
     "lastDay": "Laatste werkdag",
     "current": "Huidig salaris (LPA)",
     "expected": "Gewenst salaris (LPA)",
@@ -58,15 +58,15 @@
     "documents": "Documenten",
     "docs": {
       "resignation_letter": "Ontslagbrief",
-      "experience_letter": "Werkgeversverklaring",
-      "present_offer": "Ontslagbevestiging of aanbiedingsbrief"
+      "experience_letter": "Getuigschrift",
+      "present_offer": "Ontslagbevestiging of arbeidsaanbod"
     },
     "optional": "{{label}} (optioneel)",
     "proofType": "Soort bewijs van opzegtermijn",
     "noProofType": "Geen",
     "proofTypes": {
       "Relieving Letter": "Ontslagbevestiging",
-      "Offer Letter": "Aanbiedingsbrief"
+      "Offer Letter": "Arbeidsaanbod"
     },
     "count": "{{added}} van {{total}} toegevoegd",
     "addPlace": "{{place}} toevoegen"
@@ -75,7 +75,7 @@
     "lead": "Onze AI leest uw cv, stelt passende functies voor en vult uw achtergrond in. U controleert alles voordat het wordt opgeslagen.",
     "label": "Cv",
     "hint": "Uw meest recente cv werkt het best.",
-    "uploadFailed": "Het uploaden is niet afgerond",
+    "uploadFailed": "Het uploaden is niet voltooid",
     "uploadFailedBody": "Controleer uw verbinding en kies het bestand opnieuw.",
     "stages": {
       "upload": "Uploaden",
@@ -84,12 +84,12 @@
     },
     "wait": "Dit duurt meestal minder dan een minuut. U kunt op deze pagina blijven.",
     "failedTitle": "We konden dit cv niet lezen",
-    "notResume": "Dit bestand lijkt geen cv. Upload het bestand met uw werkervaring en contactgegevens.",
+    "notResume": "Dit bestand lijkt geen cv te zijn. Upload het bestand met uw werkervaring en contactgegevens.",
     "errorBody": "Er ging iets mis bij het lezen van uw bestand. Upload het opnieuw.",
     "missing_one": "In uw cv ontbreekt uw {{fields}}. Voeg dit toe en upload het bestand opnieuw.",
     "missing_other": "In uw cv ontbreken uw {{fields}}. Voeg deze toe en upload het bestand opnieuw.",
     "slowTitle": "Dit duurt langer dan normaal",
-    "slowBody": "Upload opnieuw of kom over een paar minuten terug; uw andere antwoorden zijn opgeslagen.",
+    "slowBody": "Upload het bestand opnieuw of kom over een paar minuten terug; uw andere antwoorden zijn opgeslagen.",
     "tryAnother": "Opnieuw uploaden",
     "found": "Dit hebben we uit {{name}} gelezen. Klopt er iets niet, upload dan een gecorrigeerd bestand.",
     "yourResume": "uw cv",
@@ -98,7 +98,7 @@
     "roleLead": "Voorgesteld op basis van uw cv. Uw AI-interview is voor deze functie.",
     "bestMatch": "Beste match",
     "noRoles": "We konden geen functie voorstellen op basis van uw cv. Vertel ons welke u wilt.",
-    "otherRole": "Eigen functie",
+    "otherRole": "Andere functie",
     "customRole": "Functie",
     "customRolePlaceholder": "Bijvoorbeeld data-analist",
     "reason": "Waarom deze functie?",
@@ -107,7 +107,7 @@
     "roleSkills": "Uw interview voor {{role}} gaat over:",
     "skills": "Vaardigheden",
     "experience": "Ervaring",
-    "noExperience": "Geen werkervaring gevonden in je cv.",
+    "noExperience": "Niet gevonden in uw cv.",
     "education": "Opleiding",
     "noEducation": "Niets gevonden.",
     "fields": {
@@ -119,7 +119,7 @@
   "review": {
     "lead": "Nog één keer bekijken. Controleer alles voordat u uw profiel opslaat.",
     "photoReady": "Foto toegevoegd",
-    "missing": "Nog niet gedaan",
+    "missing": "Nog niet ingevuld",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",
     "pay_other": "₹{{now}} → ₹{{next}} LPA",
     "desired": "Ideaal ₹{{value}} LPA",
@@ -132,30 +132,30 @@
     "gender": "Kies uw geslacht",
     "dob": "Vul uw geboortedatum in",
     "dateInvalid": "Vul een geldige datum in",
-    "dobFuture": "Je geboortedatum kan niet in de toekomst liggen",
+    "dobFuture": "Uw geboortedatum kan niet in de toekomst liggen",
     "dobOld": "Vul een geldige geboortedatum in",
     "adult": "U moet 18 jaar of ouder zijn om te solliciteren",
     "aadhaarRequired": "Vul uw Aadhaar-nummer in",
     "aadhaar": "Vul een geldig Aadhaar-nummer in",
-    "addressRequired": "Voer uw straatadres in",
-    "address": "Voer een geldig straatadres in",
-    "cityRequired": "Voer uw stad in",
-    "city": "Voer een geldige stad in",
-    "stateRequired": "Voer uw staat in",
-    "state": "Voer een geldige staat in",
-    "pinRequired": "Voer uw pincode in",
-    "pin": "Voer een geldige pincode in",
+    "addressRequired": "Vul uw adres in",
+    "address": "Vul een geldig adres in",
+    "cityRequired": "Vul uw plaats in",
+    "city": "Vul een geldige plaats in",
+    "stateRequired": "Vul uw deelstaat in",
+    "state": "Vul een geldige deelstaat in",
+    "pinRequired": "Vul uw postcode in",
+    "pin": "Vul een geldige postcode in",
     "photo": "Voeg uw foto toe",
     "company": "Vul de bedrijfsnaam in",
     "lastDayRange": "Kies een dag in de afgelopen 5 jaar of de komende 6 maanden",
     "ctcRequired": "Vul een bedrag in",
     "ctc": "Vul een geldig bedrag in",
     "expectedLow": "Het gewenste salaris mag niet lager zijn dan uw huidige salaris",
-    "desiredLow": "Uw gewenste salaris moet hoger zijn dan uw verwachte salaris",
+    "desiredLow": "Uw ideale salaris moet hoger zijn dan uw gewenste salaris",
     "industry": "Kies een sector",
     "locations": "Voeg minstens één stad toe",
     "file": "Upload dit document",
-    "fileInvalid": "Gebruik een bestand van een toegestaan type, tot 5 MB",
+    "fileInvalid": "Gebruik een toegestaan bestandstype, tot 5 MB",
     "resume": "Upload uw cv",
     "role": "Kies een functie",
     "reason": "Vertel kort waarom deze functie"
@@ -167,32 +167,32 @@
   },
   "submitFailed": "Uw profiel is niet opgeslagen. Uw antwoorden staan er nog; probeer het opnieuw.",
   "preview": {
-    "caption": "Zo zien werkgevers je",
-    "you": "Je naam",
+    "caption": "Zo zien werkgevers u",
+    "you": "Uw naam",
     "pay": "Salaris",
-    "industry": "Branche",
+    "industry": "Sector",
     "skills": "Belangrijkste vaardigheden",
     "aadhaar": "Aadhaar toegevoegd",
     "photo": "Foto toegevoegd"
   },
   "done": {
-    "title": "Je profiel is klaar!",
-    "lead": "Rond je AI-interview af om op {{app}} te kunnen solliciteren.",
+    "title": "Uw profiel is klaar!",
+    "lead": "Rond uw AI-interview af om op {{app}} te kunnen solliciteren.",
     "interview": "AI-interview starten",
-    "desktop": "Vereist de desktop-app van {{app}}",
+    "desktop": "U hebt de desktopapp van {{app}} nodig",
     "nextHeading": "Wat er nu gebeurt",
     "timeline": {
       "saved": {
         "title": "Profiel aangemaakt",
-        "body": "Je profiel is opgeslagen."
+        "body": "Uw profiel is opgeslagen."
       },
       "interview": {
-        "title": "Rond je AI-interview af",
-        "body": "Doe een kort AI-interview voor {{role}} en krijg je scorekaart."
+        "title": "Rond uw AI-interview af",
+        "body": "Doe een kort AI-interview voor {{role}} en ontvang uw scorecard."
       },
       "apply": {
         "title": "Solliciteer op vacatures",
-        "body": "Na je interview kun je vacatures bekijken en solliciteren op de vacatures die bij je passen."
+        "body": "Na uw interview kunt u vacatures bekijken en solliciteren op functies die bij u passen."
       }
     }
   },
@@ -203,10 +203,10 @@
       "slow": "Dit duurt langer dan normaal"
     },
     "verified": "Geverifieerd",
-    "needsAttention": "Controle nodig",
+    "needsAttention": "Vraagt aandacht",
     "unchecked": "Deze brief kon niet worden gecontroleerd. Controleer hem opnieuw of verwijder hem.",
     "retry": "Opnieuw controleren",
-    "wrongType": "Dit lijkt een ander document",
+    "wrongType": "Dit lijkt een ander document te zijn",
     "notVerified": "We konden deze brief niet verifiëren",
     "found": "Gevonden: {{detected}} · Verwacht: {{expected}}",
     "expected": "Verwacht: {{expected}}",
@@ -216,10 +216,10 @@
     "attention_other": "{{count}} vragen aandacht",
     "types": {
       "RESIGNATION_LETTER": "Ontslagbrief",
-      "EXPERIENCE_LETTER": "Werkgeversverklaring",
-      "PRESENT_OFFER_LETTER": "Huidige aanbiedingsbrief",
+      "EXPERIENCE_LETTER": "Getuigschrift",
+      "PRESENT_OFFER_LETTER": "Huidig arbeidsaanbod",
       "RELIEVING_LETTER": "Ontslagbevestiging",
-      "OFFER_LETTER": "Aanbiedingsbrief",
+      "OFFER_LETTER": "Arbeidsaanbod",
       "NOTICE_PERIOD_PROOF": "Bewijs van opzegtermijn"
     }
   }
