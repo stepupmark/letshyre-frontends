@@ -12,7 +12,7 @@ To choose a language out of order, add “Review Urdu (`ur`) only” or substitu
 
 ## Progress tracker
 
-**12 of 18 completed · 6 pending · 0 in progress.** Completed reviews cover **41,443 entries**, with **10,867 corrected**. Pending languages have **20,466 entries** at the current baseline.
+**13 of 18 completed · 5 pending · 0 in progress.** Completed reviews cover **44,927 entries**, with **11,556 corrected**. Pending languages have **16,982 entries** at the current baseline.
 
 **Every Completed row is permanently locked.** Never review, edit, regenerate, reformat or stage that language again. This applies to future completions too. Report serious incidental findings separately. English (`en`) is the read-only source. Catalog validators may read all languages.
 
@@ -32,7 +32,7 @@ The two entry columns show the current baseline for open reviews and verified co
 | Spanish    | es   | Completed |       2,209 |             1,275 |       615 |             292 |         907 | `4e5d90d0`       |
 | German     | de   | Completed |       2,141 |             1,270 |       465 |             264 |         729 | `5948a122`       |
 | Portuguese | pt   | Completed |       2,209 |             1,275 |       296 |             480 |         776 | `7d55a291`       |
-| Italian    | it   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                |
+| Italian    | it   | Completed |       2,209 |             1,275 |       301 |             388 |         689 | `b7b2eb3f`       |
 | Dutch      | nl   | Pending   |       2,141 |             1,270 |         — |               — |           — | —                |
 | Russian    | ru   | Pending   |       2,277 |             1,280 |         — |               — |           — | —                |
 | Japanese   | ja   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                |
