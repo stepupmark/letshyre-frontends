@@ -1,7 +1,7 @@
 {
   "list": {
-    "title": "공고",
-    "lead": "올린 모든 공고예요.",
+    "title": "채용 공고",
+    "lead": "지금까지 올린 모든 공고예요.",
     "postJob": "공고 올리기",
     "tabs": {
       "all": "전체",
@@ -12,29 +12,29 @@
     "columns": {
       "title": "공고",
       "status": "상태",
-      "place": "지역",
+      "place": "근무지",
       "experience": "경력",
       "posted": "게시일",
-      "salary": "급여"
+      "salary": "연봉"
     },
     "emptyTitle": "아직 공고가 없어요",
-    "emptyBody": "직무 기술서를 올리면 양식을 대신 채워 드려요. 게시하면 바로 맞는 후보자가 보여요.",
+    "emptyBody": "직무 기술서를 올리면 양식을 대신 채워 드려요. 공고를 게시하면 바로 적합한 후보자를 볼 수 있어요.",
     "bulk": {
       "open": "다시 열기",
       "pause": "일시 중지",
       "close": "마감"
     },
-    "changed_other": "공고 {{count}}개가 이제 {{status}} 상태예요",
+    "changed_other": "공고 {{count}}개의 상태가 바뀌었어요: {{status}}",
     "changeFailed_other": "공고 {{count}}개를 변경하지 못했어요. 다시 시도하세요.",
     "undone": "변경을 취소했어요",
-    "salary": "{{min}}–{{max}} LPA",
+    "salary": "{{min}}~{{max}} LPA",
     "salaryExact": "{{value}} LPA",
     "salaryUpTo": "최대 {{max}} LPA",
-    "salaryFrom": "{{min}} LPA부터",
-    "undoFailed": "되돌리지 못했습니다. 다시 시도하세요.",
-    "errorTitle": "채용 공고를 불러오지 못했습니다.",
-    "errorBody": "공고에는 아무것도 바뀌지 않았습니다. 연결을 확인하고 다시 시도하세요.",
-    "openings_other": "{{count}}명 채용"
+    "salaryFrom": "{{min}} LPA 이상",
+    "undoFailed": "되돌리지 못했어요. 다시 시도하세요.",
+    "errorTitle": "채용 공고를 불러오지 못했어요.",
+    "errorBody": "공고 내용은 그대로예요. 연결을 확인하고 다시 시도하세요.",
+    "openings_other": "{{count}}명 모집"
   },
   "status": {
     "open": "채용 중",
@@ -49,7 +49,7 @@
   "workMode": {
     "on_site": "사무실 근무",
     "hybrid": "하이브리드",
-    "remote": "원격"
+    "remote": "원격 근무"
   },
   "employment": {
     "full_time": "정규직",
@@ -57,7 +57,7 @@
     "contract": "계약직",
     "internship": "인턴십"
   },
-  "years": "{{min}}–{{max}}년",
+  "years": "{{min}}~{{max}}년",
   "yearsExact_other": "{{count}}년",
   "fresher": "신입",
   "notDisclosed": "비공개",
@@ -67,19 +67,19 @@
     "title": "공고 올리기",
     "lead": "직무 기술서를 올리면 양식을 채워 드려요. 확인한 뒤 게시하세요.",
     "steps": {
-      "label": "채용 공고 게시",
+      "label": "채용 공고 올리기",
       "upload": "직무 기술서 업로드",
-      "read": "AI가 읽기",
+      "read": "AI 분석",
       "review": "확인 후 게시"
     },
     "upload": {
       "title": "직무 기술서로 시작하세요",
-      "body": "직무 기술서를 업로드하세요. 채울 수 있는 항목은 모두 채우며, 확인하기 전에는 아무것도 게시되지 않습니다."
+      "body": "직무 기술서를 업로드하세요. 채울 수 있는 항목은 모두 채우며, 확인하기 전에는 아무것도 게시되지 않아요."
     },
     "how": {
       "title": "진행 방식",
       "upload": "가지고 있는 직무 기술서 업로드",
-      "read": "AI가 직무, 기술, 급여, 근무지를 찾아냅니다",
+      "read": "AI가 직무, 기술, 연봉, 근무지를 찾아내요",
       "check": "각 항목을 확인하고 필요한 부분을 고친 뒤 게시"
     },
     "jdLabel": "직무 기술서",
@@ -96,20 +96,20 @@
     "found": {
       "role": "직무",
       "skills": "기술",
-      "pay": "급여",
+      "pay": "연봉",
       "place": "근무지"
     },
     "cancel": "취소",
     "needFile": "먼저 직무 기술서 파일을 선택하세요",
     "needTitle": "직무명을 입력하세요",
     "needFileToPost": "이 공고를 게시하려면 직무 기술서를 첨부하세요",
-    "readFailed": "파일을 읽지 못했습니다. 다른 PDF나 Word 파일을 사용해 보세요.",
+    "readFailed": "파일을 읽지 못했어요. 다른 PDF나 Word 파일을 사용해 보세요.",
     "reattach": {
       "title": "직무 기술서를 다시 첨부하세요",
-      "body": "임시 저장본은 있지만 파일은 이 기기에 저장되지 않았습니다. 직무 기술서는 공고와 함께 게시됩니다."
+      "body": "임시 저장본은 있지만 파일은 이 기기에 저장되지 않았어요. 직무 기술서는 공고와 함께 게시돼요."
     },
     "startOver": "처음부터 다시",
-    "startedOver": "처음부터 다시 시작했습니다",
+    "startedOver": "처음부터 다시 시작했어요",
     "undo": "실행 취소",
     "needsAttention_other": "확인이 필요한 항목: {{count}}",
     "preview": "미리보기",
@@ -119,29 +119,29 @@
     "posted": "공고를 게시했어요"
   },
   "form": {
-    "fromJd": "직무 기술서에서",
+    "fromJd": "직무 기술서에서 가져옴",
     "sections": {
       "role": "직무",
-      "people": "찾는 사람",
+      "people": "찾는 인재",
       "pay": "연봉과 근무지",
       "description": "설명"
     },
     "sectionHints": {
-      "role": "직무명, 고용 형태, 채용 인원",
+      "role": "직무명, 고용 형태, 모집 인원",
       "people": "기술, 경력, 학력",
-      "pay": "급여와 근무지",
+      "pay": "연봉과 근무지",
       "description": "업무 내용과 맡게 될 일"
     },
     "title": "직무명",
     "workMode": "근무 방식",
     "employmentType": "고용 형태",
     "choose": "선택하세요",
-    "industry": "업계",
-    "openings": "채용 인원",
-    "skills": "필수 역량",
-    "skillsHint": "역량마다 Enter나 쉼표를 누르세요.",
+    "industry": "업종",
+    "openings": "모집 인원",
+    "skills": "필수 기술",
+    "skillsHint": "기술을 하나 입력할 때마다 Enter나 쉼표를 누르세요.",
     "experience": "경력(년)",
-    "salary": "연봉(연간 라크)",
+    "salary": "연봉(단위: 10만 루피)",
     "min": "최소",
     "max": "최대",
     "education": "최소 학력",
@@ -164,15 +164,15 @@
     "title": "직무명을 입력하세요",
     "workMode": "근무 방식을 선택하세요",
     "employmentType": "고용 형태를 선택하세요",
-    "industry": "업계를 선택하세요",
-    "skills": "역량을 하나 이상 추가하세요",
+    "industry": "업종을 선택하세요",
+    "skills": "기술을 하나 이상 추가하세요",
     "openings": "1 이상의 정수를 입력하세요",
     "salary": "0부터 500까지의 금액을 입력하세요",
-    "salaryOrder": "최대값은 최소값보다 커야 합니다",
-    "salaryMin": "최소 급여를 입력하세요",
-    "salaryMax": "최대 급여를 입력하세요",
+    "salaryOrder": "최댓값은 최솟값보다 커야 해요",
+    "salaryMin": "최소 연봉을 입력하세요",
+    "salaryMax": "최대 연봉을 입력하세요",
     "experience": "0부터 50까지의 정수로 연수를 입력하세요",
-    "experienceOrder": "최대값은 최소값보다 커야 합니다",
+    "experienceOrder": "최댓값은 최솟값보다 커야 해요",
     "experienceMin": "최소 경력을 입력하세요",
     "experienceMax": "최대 경력을 입력하세요",
     "country": "국가를 입력하세요",
@@ -190,14 +190,14 @@
     "title": "후보자에게 보이는 모습",
     "lead": "공고 페이지 미리보기예요. 아직 아무것도 게시되지 않았어요.",
     "about": "직무 소개",
-    "responsibilities": "하게 될 일",
-    "skills": "필수 역량",
+    "responsibilities": "담당 업무",
+    "skills": "필수 기술",
     "applyBy": "{{date}}까지 지원"
   },
   "detail": {
     "back": "모든 공고",
     "applicants": "지원자",
-    "edit": "편집",
+    "edit": "수정",
     "delete": "삭제",
     "statusLabel": "공고 상태",
     "manage": "이 공고 관리",
@@ -206,20 +206,20 @@
     "facts": {
       "experience": "경력",
       "salary": "연봉",
-      "place": "지역",
+      "place": "근무지",
       "workMode": "근무 방식",
       "employment": "고용 형태",
-      "industry": "업계",
+      "industry": "업종",
       "education": "학력",
-      "openings": "채용 인원",
+      "openings": "모집 인원",
       "applyBy": "지원 마감일"
     },
     "about": "직무 소개",
     "responsibilities": "담당 업무",
-    "skills": "필수 역량",
+    "skills": "필수 기술",
     "none": "아직 추가된 내용이 없어요.",
     "jdFile": "원본 직무 기술서",
-    "statusChanged": "공고가 이제 {{status}} 상태예요",
+    "statusChanged": "공고 상태가 바뀌었어요: {{status}}",
     "statusFailed": "상태를 바꾸지 못했어요. 다시 시도하세요.",
     "deleteTitle": "이 공고를 삭제할까요?",
     "deleteBody": "지원자와 매칭도 함께 삭제돼요. 되돌릴 수 없어요.",
@@ -228,17 +228,17 @@
     "deleteFailed": "공고를 삭제하지 못했어요. 다시 시도하세요.",
     "notFoundTitle": "이 공고를 찾지 못했어요",
     "notFoundBody": "삭제되었거나 링크가 잘못되었을 수 있어요.",
-    "editing": "편집 중",
+    "editing": "수정 중",
     "save": "변경 사항 저장",
     "saving": "저장 중…",
     "cancel": "취소",
     "saved": "변경 사항을 저장했어요",
     "saveFailed": "변경 사항을 저장하지 못했어요. 내용은 그대로 있으니 다시 시도하세요.",
     "discardTitle": "변경 사항을 버릴까요?",
-    "discardBody": "이 공고를 편집했어요. 지금 나가면 변경 사항이 사라져요.",
+    "discardBody": "이 공고를 수정했어요. 지금 나가면 수정한 내용이 사라져요.",
     "discard": "버리기",
-    "errorTitle": "이 채용 공고를 불러오지 못했습니다.",
-    "errorBody": "공고에는 아무것도 바뀌지 않았습니다. 연결을 확인하고 다시 시도하세요."
+    "errorTitle": "이 채용 공고를 불러오지 못했어요.",
+    "errorBody": "공고 내용은 그대로예요. 연결을 확인하고 다시 시도하세요."
   },
   "recent": {
     "heading": "최근 채용 공고",
@@ -246,17 +246,17 @@
   },
   "applicants": {
     "title": "지원자",
-    "lead_other": "{{count}}명 지원",
+    "lead_other": "지원자 {{count}}명",
     "leadEmpty": "아직 지원한 사람이 없어요.",
     "emptyTitle": "아직 지원자가 없어요",
-    "emptyBody": "이 채용에 지원한 사람이 여기에 표시돼요. 후보자 풀에서 사람을 찾을 수도 있어요.",
+    "emptyBody": "이 공고에 지원한 사람이 여기에 표시돼요. 후보자 풀에서도 후보자를 찾을 수 있어요.",
     "pool": "후보자 풀 열기",
     "appliedOn": "{{when}} 지원",
     "unnamed": "이름 없는 후보자",
     "status": {
-      "applied": "지원함",
+      "applied": "지원 완료",
       "shortlisted": "서류 통과",
-      "selected": "최종 선발",
+      "selected": "합격",
       "hired": "채용됨",
       "rejected": "불합격"
     }

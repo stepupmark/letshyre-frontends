@@ -1,13 +1,13 @@
 {
-  "title": "LetsHyre 면접 앱 다운로드",
-  "subtitle": "안정적이고 방해받지 않는 인터뷰를 위해 보안 데스크톱 앱을 다운로드하세요.",
+  "title": "면접용 LetsHyre 앱 다운로드",
+  "subtitle": "안정적이고 방해 없는 면접을 위해 보안 데스크톱 앱을 다운로드하세요.",
   "platforms": {
     "title": "플랫폼 선택"
   },
   "features": {
     "distractionFree": "면접을 전체 화면으로 실행",
     "stable": "시작 전에 차단 대상 앱 확인",
-    "secure": "카메라, 마이크, 화면으로 감독"
+    "secure": "카메라, 마이크, 화면으로 부정행위 방지"
   },
   "loading": "최신 버전을 확인하는 중…",
   "comingSoon": "출시 예정",
@@ -23,7 +23,7 @@
   "steps": {
     "download": "다운로드",
     "install": "설치",
-    "interview": "인터뷰"
+    "interview": "면접"
   },
   "os": {
     "windows": "Windows",
@@ -32,7 +32,7 @@
   "release": {
     "detected": "사용 중인 컴퓨터",
     "version": "버전 {{version}}",
-    "notYet": "아직 사용할 수 없음",
+    "notYet": "아직 제공되지 않음",
     "error": "최신 버전을 확인하지 못했습니다.",
     "unsupported": "면접 앱은 Windows 컴퓨터에서 실행됩니다. 다운로드하려면 해당 컴퓨터에서 이 페이지를 여세요.",
     "installer": "{{type}} 설치 파일"
@@ -41,7 +41,7 @@
     "title": "다운로드부터 면접까지",
     "download": "이 페이지에서 설치 파일을 저장하세요. 파일은 하나뿐입니다.",
     "install": "파일을 열고 안내를 따르세요. 실행 전에 Windows가 확인을 요청할 수 있습니다.",
-    "interview": "LetsHyre를 열고 지원자 계정으로 <signIn>로그인</signIn>한 다음 면접 보기를 클릭하세요."
+    "interview": "LetsHyre를 열고 구직자 계정으로 <signIn>로그인</signIn>한 다음 ‘Take Interview’를 클릭하세요."
   },
   "faq": {
     "title": "자주 묻는 질문",
@@ -52,11 +52,11 @@
       },
       {
         "q": "면접 중에 앱은 무엇을 사용하나요?",
-        "a": "면접 감독을 위해 카메라, 마이크, 화면을 사용합니다. 시작하기 전에 차단된 앱이 실행 중이지 않은지도 확인합니다."
+        "a": "부정행위를 방지하기 위해 카메라, 마이크, 화면을 사용합니다. 시작하기 전에 차단 대상 앱이 실행 중이지 않은지도 확인합니다."
       },
       {
         "q": "계정이 필요한가요?",
-        "a": "네. 지원할 때 사용한 지원자 계정으로 로그인한 뒤 Take Interview를 클릭하세요."
+        "a": "네. 지원할 때 사용한 구직자 계정으로 로그인한 뒤 ‘Take Interview’를 클릭하세요."
       },
       {
         "q": "앱을 제거하려면 어떻게 하나요?",
@@ -66,9 +66,9 @@
   },
   "meta": {
     "title": "데스크톱 앱 다운로드 | letshyre.ai",
-    "description": "Windows용 LetsHyre 데스크톱 앱을 받아 안정적이고 방해 없는 감독 환경에서 면접에 참여하세요.",
+    "description": "Windows용 LetsHyre 데스크톱 앱을 다운로드하고, 안정적이고 방해 없으며 부정행위가 방지되는 환경에서 면접을 보세요.",
     "name": "LetsHyre 데스크톱 앱 다운로드",
-    "schemaDescription": "Windows용 LetsHyre 데스크톱 앱을 받으세요.",
+    "schemaDescription": "Windows용 LetsHyre 데스크톱 앱을 다운로드하세요.",
     "crumb": "다운로드"
   }
 }

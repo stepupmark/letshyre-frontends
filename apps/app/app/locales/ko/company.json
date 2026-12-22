@@ -2,7 +2,7 @@
   "title": "회사 프로필",
   "unnamed": "내 회사",
   "jobs_other": "공고 {{count}}개 중 {{open}}개 채용 중",
-  "missing_other": "빠진 정보 {{count}}개",
+  "missing_other": "누락된 정보 {{count}}개",
   "kyc": {
     "verified": "인증됨",
     "pending": "검토 중",
@@ -10,12 +10,12 @@
   },
   "details": {
     "email": "공식 이메일",
-    "industry": "업계",
-    "chooseIndustry": "업계 선택",
+    "industry": "업종",
+    "chooseIndustry": "업종 선택",
     "linkedin": "LinkedIn 페이지",
     "address": "주소",
     "description": "회사 소개",
-    "descriptionHint": "후보자가 공고에서 읽어요. 최대 1000자.",
+    "descriptionHint": "후보자가 채용 공고에서 읽는 내용이에요. 최대 1000자.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -24,19 +24,19 @@
     "label": "로고",
     "upload": "로고 업로드",
     "replace": "로고 교체",
-    "hint": "5MB 이하의 PNG, JPG 또는 WebP. 전체가 표시되므로 정사각형 로고가 가장 잘 맞습니다.",
-    "tooLarge": "로고가 5 MB를 넘어요. 더 작은 이미지를 선택하세요.",
+    "hint": "5MB 이하의 PNG, JPG 또는 WebP. 전체가 표시되므로 정사각형 로고가 가장 잘 맞아요.",
+    "tooLarge": "로고가 5MB를 넘어요. 더 작은 이미지를 선택하세요.",
     "wrongType": "PNG, JPG, WebP 이미지를 사용하세요."
   },
   "account": {
     "title": "내 계정",
     "name": "이름",
     "email": "로그인 이메일",
-    "phone": "전화"
+    "phone": "전화번호"
   },
   "legal": {
     "title": "등록 정보",
-    "note": "회사 인증 때 확인한 정보예요. 바꾸려면 문의하세요.",
+    "note": "회사 인증 때 확인한 정보예요. 변경하려면 문의하세요.",
     "document": "사업 증빙",
     "types": {
       "gst": "GST 증명서",
@@ -57,26 +57,26 @@
     "address_proof": "주소 증빙",
     "bank_proof": "은행 증빙",
     "title": "서류",
-    "none": "등록된 서류가 없습니다."
+    "none": "등록된 서류가 없어요."
   },
   "errors": {
-    "email": "hr@company.com 같은 이메일을 입력하세요.",
+    "email": "hr@company.com과 같은 이메일 주소를 입력하세요.",
     "address": "전체 주소를 입력하세요.",
-    "industry": "업계를 선택하세요.",
+    "industry": "업종을 선택하세요.",
     "linkedin": "linkedin.com 링크를 입력하거나 비워 두세요.",
     "linkedinAdmin": "회사의 공개 LinkedIn 페이지를 입력하세요.",
-    "description": "1000자 이내로 쓰세요."
+    "description": "1000자 이내로 작성하세요."
   },
   "save": "변경 사항 저장",
   "saving": "저장 중…",
   "saved": "회사 정보를 저장했어요",
-  "saveFailed": "저장되지 않았어요. 변경 내용은 그대로 있어요. 다시 시도하세요.",
+  "saveFailed": "저장하지 못했어요. 변경 내용은 그대로 있으니 다시 시도하세요.",
   "editCompany": "회사 정보 수정",
   "back": "회사 프로필로 돌아가기",
-  "loadFailed": "회사 프로필을 불러오지 못했습니다",
-  "industriesFailed": "업종을 불러오지 못했습니다.",
+  "loadFailed": "회사 프로필을 불러오지 못했어요",
+  "industriesFailed": "업종을 불러오지 못했어요.",
   "unsaved": "저장하지 않은 변경 사항",
-  "noChanges": "아직 변경 사항이 없습니다",
+  "noChanges": "아직 변경 사항이 없어요",
   "about": {
     "title": "회사 소개",
     "empty": "회사가 하는 일을 후보자에게 알려 주세요."
@@ -92,17 +92,17 @@
     "linkedin": "LinkedIn 페이지 추가"
   },
   "verification": {
-    "verified": "후보자는 채용 공고에서 인증 배지를 볼 수 있습니다.",
-    "pending": "정보를 확인하고 있습니다. 보통 영업일 기준 하루가 걸립니다.",
-    "rejected": "일치하지 않는 정보가 있습니다. 수정하려면 지원팀에 문의하세요."
+    "verified": "후보자는 채용 공고에서 인증 배지를 볼 수 있어요.",
+    "pending": "정보를 확인하고 있어요. 보통 영업일 기준 하루가 걸려요.",
+    "rejected": "일치하지 않는 정보가 있어요. 수정하려면 고객지원팀에 문의하세요."
   },
   "edit": {
     "title": "회사 정보 수정",
-    "lead": "변경 사항은 채용 공고에 바로 반영됩니다."
+    "lead": "변경 사항은 채용 공고에 바로 반영돼요."
   },
   "leave": {
     "title": "저장하지 않고 나갈까요?",
-    "body": "회사 정보에 대한 변경 사항이 사라집니다.",
+    "body": "회사 정보에서 변경한 내용이 사라져요.",
     "confirm": "변경 사항 버리기"
   }
 }

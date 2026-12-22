@@ -6,13 +6,13 @@
   "groups": {
     "hiring": "채용",
     "company": "회사",
-    "you": "나",
+    "you": "내 활동",
     "help": "도움말"
   },
   "nav": {
     "dashboard": "대시보드",
     "postJob": "공고 올리기",
-    "jobs": "공고",
+    "jobs": "채용 공고",
     "candidatePool": "후보자 풀",
     "findCandidates": "후보자 찾기",
     "unlocked": "잠금 해제한 후보자",
@@ -25,7 +25,7 @@
     "applications": "내 지원 현황",
     "scorecards": "평가표",
     "profile": "프로필",
-    "interviewGuide": "인터뷰 가이드",
+    "interviewGuide": "면접 가이드",
     "assistant": "어시스턴트"
   },
   "search": {
@@ -45,8 +45,8 @@
       "unlocked": "연락처 후보 비교",
       "invitations": "이메일 초대 템플릿 보내기 후보자 면접",
       "companyProfile": "회사 인증 로고 정보",
-      "team": "멤버 동료 초대",
-      "sharedLinks": "공유 스코어카드 링크",
+      "team": "팀원 동료 초대",
+      "sharedLinks": "공유 평가표 링크",
       "billing": "청구서 크레딧 결제 영수증",
       "findJobs": "검색 직무 채용 일자리",
       "applications": "지원 상태 진행",
@@ -67,14 +67,14 @@
     "profile": "프로필",
     "language": "언어",
     "searchLanguage": "언어 검색",
-    "noLanguage": "찾는 언어가 없습니다",
+    "noLanguage": "찾는 언어가 없어요",
     "shortcuts": "키보드 단축키",
     "signOut": "로그아웃",
     "signingOut": "로그아웃하는 중…",
     "tips": "도움말 다시 보기",
     "role": {
-      "employer": "고용주",
-      "candidate": "지원자"
+      "employer": "기업",
+      "candidate": "구직자"
     }
   },
   "shortcuts": {
@@ -91,7 +91,7 @@
     },
     "credits": {
       "title": "크레딧 잔액",
-      "body": "크레딧으로 후보자 연락처를 잠금 해제해요. 선택하면 충전하거나 인보이스를 볼 수 있어요."
+      "body": "크레딧으로 후보자 연락처를 잠금 해제할 수 있어요. 여기를 선택하면 크레딧을 추가하거나 인보이스를 볼 수 있어요."
     }
   },
   "closeMenu": "메뉴 닫기",

@@ -3,10 +3,10 @@
   "copyright": "© {{year}} LetsHyre. 모든 권리 보유.",
   "nav": {
     "interviewGuide": "면접 가이드",
-    "employerGuide": "채용 담당자 가이드",
-    "candidateGuide": "지원자 가이드",
+    "employerGuide": "기업 가이드",
+    "candidateGuide": "구직자 가이드",
     "interviewGuideDesc": "AI 면접을 보는 방법을 단계별로 안내합니다",
-    "employerGuideDesc": "가입부터 후보 선정까지, LetsHyre에서 채용하는 방법",
+    "employerGuideDesc": "가입부터 후보자 선정까지, LetsHyre에서 채용하는 방법",
     "candidateGuideDesc": "가입부터 면접 당일까지, LetsHyre 이용 방법",
     "pricing": "요금",
     "about": "회사 소개",
@@ -27,11 +27,11 @@
   "footer": {
     "tagline": "이력서를 바탕으로 후보자를 평가하는 AI 면접으로 적합한 인재를 채용하세요.",
     "product": "제품",
-    "candidates": "후보자",
+    "candidates": "구직자",
     "company": "회사",
     "legal": "법적 고지",
     "stayUpdated": "최신 소식 받기",
-    "newsletterDesc": "제품 소식과 채용 팁을 한 달에 한 번 정도 보내드려요.",
+    "newsletterDesc": "제품 소식과 채용 팁을 한 달에 한 번 정도 보내 드립니다.",
     "social": "소셜 미디어의 LetsHyre",
     "socialLinks": {
       "linkedin": "LinkedIn의 LetsHyre",
@@ -41,8 +41,8 @@
     },
     "links": {
       "interviewGuide": "면접 가이드",
-      "employerGuide": "채용 담당자 가이드",
-      "candidateGuide": "지원자 가이드",
+      "employerGuide": "기업 가이드",
+      "candidateGuide": "구직자 가이드",
       "downloadApp": "앱 다운로드",
       "pricing": "요금",
       "about": "회사 소개",
@@ -52,7 +52,7 @@
       "refund": "환불 정책",
       "contact": "문의",
       "employerRegister": "기업 계정 만들기",
-      "candidateRegister": "지원자 프로필 만들기"
+      "candidateRegister": "구직자 프로필 만들기"
     },
     "nav": "바닥글",
     "opensApp": "(LetsHyre 앱이 열립니다)",
@@ -63,11 +63,11 @@
     "emailLabel": "이메일 주소",
     "subscribe": "구독하기",
     "subscribing": "구독 중…",
-    "subscribed": "구독이 저장되었습니다.",
-    "subscribeFailed": "구독에 실패했습니다. 다시 시도해 주세요.",
+    "subscribed": "구독이 완료되었습니다.",
+    "subscribeFailed": "구독하지 못했습니다. 다시 시도해 주세요.",
     "emailRequired": "이메일 주소를 입력하세요.",
-    "emailInvalid": "name@company.com처럼 올바른 이메일 주소를 입력하세요.",
-    "privacy": "언제든지 구독을 취소할 수 있어요. <pp>개인정보 처리방침</pp>을 확인하세요."
+    "emailInvalid": "name@company.com과 같은 올바른 이메일 주소를 입력하세요.",
+    "privacy": "언제든지 구독을 취소할 수 있습니다. <pp>개인정보 처리방침</pp>을 확인하세요."
   },
   "pageState": {
     "loading": "페이지를 불러오는 중"
@@ -75,21 +75,21 @@
   "notFound": {
     "label": "오류 404",
     "title": "존재하지 않는 페이지입니다",
-    "body": "링크가 잘못되었거나 페이지가 이동했을 수 있어요. 주소를 확인하고 다시 시도해 주세요.",
+    "body": "링크가 잘못되었거나 페이지가 이동했을 수 있습니다. 주소를 확인하고 다시 시도해 주세요.",
     "goHome": "홈으로 가기",
     "goBack": "뒤로 가기",
     "inEnglish": "영어로 읽기",
     "moved": "새 페이지로 이동",
-    "report": "이 링크가 작동해야 한다고 생각하시나요? <report>알려 주세요</report>.",
-    "reportSubject": "letshyre.ai의 깨진 링크"
+    "report": "정상적인 링크인데 열리지 않나요? <report>알려 주세요</report>.",
+    "reportSubject": "letshyre.ai에서 열리지 않는 링크"
   },
   "error": {
     "label": "오류",
     "title": "페이지를 불러오지 못했습니다",
-    "body": "저희 쪽에서 문제가 발생했습니다. 페이지를 새로고침해 다시 시도하시고, 문제가 계속되면 문의해 주세요.",
+    "body": "시스템에 문제가 발생했습니다. 페이지를 새로고침해 다시 시도하시고, 문제가 계속되면 문의해 주세요.",
     "retry": "다시 시도",
     "goHome": "홈으로 가기",
-    "report": "여전히 안 되나요? <report>알려 주세요</report>.",
+    "report": "계속 열리지 않나요? <report>알려 주세요</report>.",
     "reportSubject": "letshyre.ai 페이지 오류",
     "reference": "오류 ID {{id}}",
     "details": "기술 세부 정보"
@@ -109,7 +109,7 @@
   },
   "support": {
     "title": "더 궁금한 점이 있으신가요?",
-    "body": "문의해 주시면 지원팀이 도와드립니다.",
+    "body": "문의해 주시면 고객지원팀이 도와드립니다.",
     "contact": "문의하기"
   },
   "theme": {

@@ -1,10 +1,10 @@
 {
   "chatbot": {
     "inputPlaceholder": "질문을 입력하세요…",
-    "send": "전송",
+    "send": "보내기",
     "sendAria": "메시지 보내기",
     "thinking": "생각 중…",
-    "slow": "아직 답변을 준비하고 있어요…",
+    "slow": "아직 답변을 준비하고 있습니다…",
     "you": "나",
     "assistant": "어시스턴트",
     "retry": "다시 시도",
@@ -23,15 +23,15 @@
     "topics": {
       "about": "시작하기",
       "employers": "기업용",
-      "seekers": "지원자용"
+      "seekers": "구직자용"
     },
     "prompts": {
       "what": "LetsHyre는 무엇인가요?",
       "free": "무료로 시작할 수 있나요?",
-      "employersHow": "기업 입장에서는 어떻게 작동하나요?",
+      "employersHow": "기업은 어떻게 이용하나요?",
       "employersCost": "채용 비용은 얼마인가요?",
       "employersInterview": "AI 면접은 어떻게 진행되나요?",
-      "seekersHow": "구직자 입장에서는 어떻게 작동하나요?",
+      "seekersHow": "구직자는 어떻게 이용하나요?",
       "seekersInterview": "면접은 어떻게 준비하나요?",
       "seekersProfile": "프로필에는 무엇을 넣어야 하나요?"
     },
@@ -45,11 +45,11 @@
       "seekers": {
         "title": "일자리를 찾고 계신가요?",
         "body": "프로필을 만들고 지원을 시작해 보세요.",
-        "cta": "지원자 프로필 만들기"
+        "cta": "구직자 프로필 만들기"
       }
     },
     "notice": "AI 답변은 틀릴 수 있습니다. 개인 정보는 공유하지 마세요. <0>개인정보 처리방침</0>",
     "stop": "답변 중지",
-    "stopped": "이 답변을 중지했어요."
+    "stopped": "이 답변을 중지했습니다."
   }
 }

@@ -8,11 +8,11 @@
   },
   "applications": {
     "title": "내 지원 현황",
-    "lead": "각 지원의 진행 상황과 다음 단계예요.",
+    "lead": "지원별 진행 상황과 다음 단계를 확인하세요.",
     "stages": "지원 단계",
-    "countFailed": "개수를 불러오지 못했습니다",
+    "countFailed": "지원 건수를 불러오지 못했어요",
     "find": "이 페이지에서 찾기",
-    "noMatch": "이 페이지에 “{{q}}”와 일치하는 항목이 없습니다.",
+    "noMatch": "이 페이지에 “{{q}}”에 해당하는 항목이 없어요.",
     "clearFind": "검색 지우기",
     "appliedOn": "{{date}} 지원",
     "viewJob": "공고 보기",
@@ -27,28 +27,28 @@
     "done": "채용 공고 보기",
     "doneCount_other": "공고 {{count}}개 보기",
     "type": "고용 형태",
-    "industry": "업계",
+    "industry": "업종",
     "experienceTitle": "내 경력",
     "experienceAny": "전체",
     "salaryTitle": "최소 연봉",
     "salaryAny": "전체",
-    "salaryStep": "{{amount}}+ LPA",
+    "salaryStep": "{{amount}} LPA 이상",
     "allIndustries": "모두 보기({{total}})",
     "fewerIndustries": "간단히 보기",
     "findIndustry": "업종 찾기",
-    "noIndustry": "일치하는 업종이 없습니다",
+    "noIndustry": "일치하는 업종이 없어요",
     "hideApplied": "지원한 공고 숨기기",
     "clearFilters": "필터 초기화",
     "clearField": "{{field}} 지우기",
     "recent": "최근 검색",
     "editSearch": "검색 수정",
     "fresher": "신입",
-    "experienceHintAny": "드래그해서 내 경력에 맞는 공고 찾기",
+    "experienceHintAny": "드래그해서 내 경력 연수에 맞는 공고를 찾으세요",
     "experienceHint": "내 경력이 범위에 포함되는 공고",
     "reset": "초기화",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
-    "salaryHint": "최소 이 금액을 주는 공고"
+    "salaryHint": "이 연봉 이상을 제시하는 공고"
   },
   "saved": {
     "title": "저장한 검색",
@@ -61,11 +61,11 @@
     "part_time": "파트타임",
     "internship": "인턴십",
     "contract": "계약직",
-    "remote": "원격"
+    "remote": "원격 근무"
   },
   "workModes": {
     "onsite": "사무실 근무",
-    "remote": "원격",
+    "remote": "원격 근무",
     "hybrid": "하이브리드"
   },
   "facts": {
@@ -74,40 +74,40 @@
     "salary": "₹{{amount}} LPA",
     "openings_other": "{{count}}명 모집"
   },
-  "results_other": "일자리 <n>{{count}}</n>개",
-  "found_other": "공고 {{count}}개를 찾았습니다",
-  "showing": "{{from}}–{{to}}개 표시 중",
+  "results_other": "채용 공고 <n>{{count}}</n>개",
+  "found_other": "공고 {{count}}개를 찾았어요",
+  "showing": "{{from}}~{{to}}개 표시 중",
   "searching": "검색 중…",
   "new": "신규",
   "closesToday": "오늘 마감",
-  "closesIn_other": "{{count}}일 후 마감",
+  "closesIn_other": "마감 {{count}}일 전",
   "empty": {
-    "title": "지금은 채용 중인 일자리가 없어요",
-    "body": "새 직무가 매주 올라와요. 곧 다시 확인하거나, 고용주가 찾을 수 있게 평가표를 최신으로 유지하세요.",
-    "filteredTitle": "이 필터에 맞는 공고가 없습니다",
+    "title": "지금은 채용 중인 공고가 없어요",
+    "body": "매주 새로운 직무가 올라와요. 나중에 다시 확인하거나, 기업이 나를 찾을 수 있게 평가표를 최신 상태로 유지하세요.",
+    "filteredTitle": "이 필터에 맞는 공고가 없어요",
     "filteredBody": "필터를 하나 해제하거나 모두 초기화하세요.",
     "Applied": {
-      "title": "아직 지원한 곳이 없어요",
-      "body": "지원한 일자리가 진행 상황과 함께 여기에 표시돼요."
+      "title": "아직 지원한 공고가 없어요",
+      "body": "지원한 공고와 진행 상황이 여기에 표시돼요."
     },
     "Shortlisted": {
-      "title": "아직 서류 통과가 없어요",
-      "body": "고용주가 서류 통과시키면 그 일자리가 여기로 옮겨져요."
+      "title": "아직 서류를 통과한 공고가 없어요",
+      "body": "기업이 서류를 통과시키면 해당 공고가 여기로 이동해요."
     },
     "Selected": {
       "title": "아직 합격 소식이 없어요",
-      "body": "고용주가 나를 선택한 일자리가 여기에 표시돼요."
+      "body": "합격한 공고가 여기에 표시돼요."
     },
     "Rejected": {
-      "title": "비어 있어요",
-      "body": "잘 안 된 지원이 여기에 표시돼요."
+      "title": "표시할 항목이 없어요",
+      "body": "불합격한 지원 내역이 여기에 표시돼요."
     }
   },
   "company": "회사",
   "untitled": "제목 없는 직무",
-  "moreSkills": "외 {{count}}개",
+  "moreSkills": "+{{count}}개 더",
   "status": {
-    "Applied": "지원",
+    "Applied": "지원 완료",
     "Shortlisted": "서류 통과",
     "Reserved": "보류",
     "Selected": "합격",
@@ -115,46 +115,46 @@
     "Rejected": "불합격"
   },
   "detail": {
-    "facts": "공고 상세",
+    "facts": "공고 정보",
     "experience": "경력",
     "salary": "연봉",
     "type": "고용 형태",
     "industry": "업종",
     "openings": "모집 인원",
     "deadline": "지원 마감일",
-    "skills": "찾는 역량",
+    "skills": "필요한 기술",
     "about": "직무 소개",
-    "noDescription": "고용주가 설명을 추가하지 않았어요."
+    "noDescription": "기업이 설명을 추가하지 않았어요."
   },
   "apply": {
     "button": "지원하기",
     "sending": "지원하는 중…",
-    "done": "지원했어요",
+    "done": "지원 완료",
     "track": "내 지원 현황 보기",
     "failed": "지원이 완료되지 않았어요. 잠시 후 다시 시도하세요.",
     "needsInterviewTitle": "먼저 AI 면접을 보세요",
     "needsInterviewBody": "AI 면접을 마치면 지원할 수 있어요.",
     "takeInterview": "면접 보는 방법",
     "alreadyTaken": "이미 보셨나요? 지원하기",
-    "notInterviewed": "아직 AI 면접을 보지 않았습니다."
+    "notInterviewed": "아직 AI 면접을 보지 않았어요."
   },
   "next": {
-    "guide": "인터뷰 진행 방법",
+    "guide": "면접 진행 방법",
     "findJobs": "일자리 찾기"
   },
   "job": {
     "back": {
       "results": "검색 결과로 돌아가기",
-      "applications": "내 지원 내역으로 돌아가기"
+      "applications": "내 지원 현황으로 돌아가기"
     },
     "posted": "{{time}} 게시",
-    "application": "내 지원",
+    "application": "내 지원 내역",
     "closed": "지원 마감",
-    "closedBody": "이 채용의 지원 기한이 지났습니다.",
-    "alreadyApplied": "이 채용에 지원했습니다",
+    "closedBody": "이 공고의 지원 기한이 지났어요.",
+    "alreadyApplied": "이미 지원한 공고예요",
     "where": "근무지",
-    "notFoundTitle": "이 채용 공고를 볼 수 없습니다",
-    "notFoundBody": "채용이 완료되었거나 공고가 삭제되었을 수 있습니다.",
-    "errorTitle": "채용 공고를 불러오지 못했습니다"
+    "notFoundTitle": "이 채용 공고를 볼 수 없어요",
+    "notFoundBody": "채용이 완료되었거나 공고가 삭제되었을 수 있어요.",
+    "errorTitle": "채용 공고를 불러오지 못했어요"
   }
 }

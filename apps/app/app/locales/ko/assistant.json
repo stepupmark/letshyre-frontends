@@ -5,7 +5,7 @@
   "assistant": "어시스턴트",
   "greeting": "안녕하세요, LetsHyre 어시스턴트예요.",
   "ask": "무엇을 도와드릴까요?",
-  "askName": "{{name}}님, 무엇을 도와드릴까요?",
+  "askName": "{{name}} 님, 무엇을 도와드릴까요?",
   "hint": {
     "employer": "채용에 관해 무엇이든 물어보세요. 이 페이지에서 자주 나오는 질문이에요:",
     "candidate": "구직 활동에 관해 무엇이든 물어보세요. 이 페이지에서 자주 나오는 질문이에요:"
@@ -26,7 +26,7 @@
   "retry": "다시 시도",
   "clear": "대화 지우기",
   "newChat": "새 채팅",
-  "cleared": "대화를 지웠습니다",
+  "cleared": "대화를 지웠어요",
   "copy": "답변 복사",
   "copied": "복사됨",
   "latest": "새 답변",
@@ -37,27 +37,27 @@
     "billing": "크레딧 및 결제",
     "applying": "지원하기",
     "interview": "AI 면접",
-    "profile": "프로필 및 스코어카드"
+    "profile": "프로필 및 평가표"
   },
   "prompts": {
     "firstJob": "첫 채용 공고는 어떻게 올리나요?",
-    "readScorecard": "후보자 평가표는 어떻게 읽나요?",
+    "readScorecard": "후보자 평가표는 어떻게 보나요?",
     "credits": "크레딧은 어떻게 작동하나요?",
-    "betterJob": "더 좋은 매칭을 받는 공고는 어떻게 쓰나요?",
-    "pauseJob": "공고를 일시 중지하거나 마감하려면?",
+    "betterJob": "적합한 후보자가 더 많이 매칭되는 공고는 어떻게 쓰나요?",
+    "pauseJob": "공고를 일시 중지하거나 마감하려면 어떻게 하나요?",
     "matchScore": "매칭 점수는 어떻게 계산되나요?",
     "unlockCost": "후보자 잠금 해제 비용은 얼마인가요?",
-    "shareScorecard": "평가표를 팀과 공유하려면?",
+    "shareScorecard": "평가표를 팀과 공유하려면 어떻게 하나요?",
     "gstInvoice": "GST 인보이스를 받을 수 있나요?",
     "findFit": "나에게 맞는 일자리는 어떻게 찾나요?",
-    "howInterview": "AI 인터뷰는 어떻게 진행되나요?",
+    "howInterview": "AI 면접은 어떻게 진행되나요?",
     "afterApply": "지원한 다음에는 어떻게 되나요?",
-    "shortlist": "고용주는 서류 통과자를 어떻게 정하나요?",
+    "shortlist": "기업은 서류 통과자를 어떻게 정하나요?",
     "ownScore": "내 평가표는 어떻게 계산되나요?",
-    "retake": "인터뷰를 다시 볼 수 있나요?",
-    "standOut": "프로필을 돋보이게 하려면?",
+    "retake": "면접을 다시 볼 수 있나요?",
+    "standOut": "프로필을 돋보이게 하려면 어떻게 하나요?",
     "whoSees": "내 서류는 누가 볼 수 있나요?",
-    "needForInterview": "인터뷰에 무엇이 필요한가요?",
-    "connectionDrops": "인터뷰 중에 인터넷이 끊기면요?"
+    "needForInterview": "면접에 무엇이 필요한가요?",
+    "connectionDrops": "면접 중에 인터넷이 끊기면 어떻게 되나요?"
   }
 }

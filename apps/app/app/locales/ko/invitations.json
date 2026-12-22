@@ -15,8 +15,8 @@
     "send": "초대 보내기",
     "delete": "삭제",
     "actions": "{{name}} 작업",
-    "emptyTitle": "아직 내 템플릿이 없습니다",
-    "errorTitle": "템플릿을 불러오지 못했습니다.",
+    "emptyTitle": "아직 내 템플릿이 없어요",
+    "errorTitle": "템플릿을 불러오지 못했어요.",
     "tabs": {
       "label": "템플릿 그룹",
       "yours": "내 템플릿",
@@ -26,7 +26,7 @@
     "editedOn": "{{date}} 수정됨",
     "sendOne": "보내기",
     "emptyAction": "LetsHyre 템플릿 둘러보기",
-    "emptyHint": "스타터를 복사해 나만의 템플릿을 만드세요.",
+    "emptyHint": "기본 템플릿을 복사해 나만의 템플릿을 만드세요.",
     "errorRetry": "연결을 확인하고 다시 시도하세요.",
     "log": "전송 기록"
   },
@@ -39,9 +39,9 @@
     "copying": "복사 중…"
   },
   "delete": {
-    "title": "“{{name}}”을(를) 삭제할까요?",
+    "title": "“{{name}}” 템플릿을 삭제할까요?",
     "confirm": "템플릿 삭제",
-    "note": "팀 전체에서 삭제됩니다. 이미 보낸 초대에는 영향이 없습니다."
+    "note": "팀 전체에서 삭제돼요. 이미 보낸 초대에는 영향이 없어요."
   },
   "toast": {
     "copied": "“{{name}}” 편집 준비 완료",
@@ -53,26 +53,26 @@
     "subject": "제목",
     "subjectPlaceholder": "후보자 받은편지함에 보이는 제목",
     "body": "메시지",
-    "bodyPlaceholder": "초대 메시지를 작성하세요. {{를 입력하면 후보자 이름 같은 필드를 넣을 수 있습니다.",
+    "bodyPlaceholder": "초대 메시지를 작성하세요. {{를 입력하면 후보자 이름 같은 필드를 넣을 수 있어요.",
     "editButton": "버튼 편집",
     "save": "변경 사항 저장",
     "saving": "저장 중…",
     "copyToEdit": "사본을 만들어 편집",
     "fidelityConvert": "변환 후 편집",
-    "missingTitle": "이 템플릿은 더 이상 없습니다",
-    "missingBody": "팀원이 삭제했을 수 있습니다.",
+    "missingTitle": "이 템플릿은 더 이상 없어요",
+    "missingBody": "팀원이 삭제했을 수 있어요.",
     "backToLibrary": "템플릿으로 돌아가기",
-    "unsaved": "저장되지 않은 변경 사항",
+    "unsaved": "저장하지 않은 변경 사항",
     "saved": "모든 변경 사항 저장됨",
     "preview": "미리보기",
-    "fidelityNote": "이 레이아웃은 여기서 편집할 수 없습니다. 변환하면 문구는 유지되고 레이아웃은 단순해집니다."
+    "fidelityNote": "이 레이아웃은 여기서 편집할 수 없어요. 변환하면 문구는 유지되고 레이아웃은 단순해져요."
   },
   "errors": {
     "name": "120자 이내로 이름을 지정하세요.",
-    "subject": "200자 이내로 제목을 작성하세요.",
+    "subject": "제목을 200자 이내로 작성하세요.",
     "body": "후보자가 읽을 메시지를 작성하세요.",
     "inviteLink": "후보자가 면접을 시작할 수 있도록 초대 링크를 넣으세요.",
-    "unknown": "LetsHyre가 채우지 않는 필드를 삭제하세요. 빨간색으로 표시됩니다."
+    "unknown": "LetsHyre가 채우지 않는 필드를 삭제하세요. 빨간색으로 표시돼요."
   },
   "toolbar": {
     "label": "서식",
@@ -84,7 +84,7 @@
     "insertField": "필드",
     "insertFieldHint": "또는 입력",
     "fields": "후보자마다 채워지는 필드",
-    "noFields": "일치하는 필드가 없습니다",
+    "noFields": "일치하는 필드가 없어요",
     "button": "버튼",
     "callout": "도움말 상자",
     "undo": "실행 취소",
@@ -107,7 +107,7 @@
     "target": "링크 대상",
     "invite": "초대 링크",
     "web": "웹 주소",
-    "inviteHint": "후보자마다 가입하고 면접을 시작할 수 있는 개별 링크를 받습니다.",
+    "inviteHint": "후보자마다 가입하고 면접을 시작할 수 있는 고유 링크를 받아요.",
     "url": "웹 주소",
     "urlPlaceholder": "https://",
     "urlError": "https://로 시작하는 전체 주소를 입력하세요",
@@ -117,7 +117,7 @@
   "button": {
     "addTitle": "버튼 추가",
     "editTitle": "버튼 편집",
-    "lead": "버튼은 링크보다 눈에 잘 띕니다. 주요 행동에 사용하세요.",
+    "lead": "버튼은 링크보다 눈에 잘 띄어요. 주요 행동에 사용하세요.",
     "label": "버튼 문구",
     "defaultLabel": "면접 시작하기",
     "labelError": "버튼 문구를 입력하세요.",
@@ -139,14 +139,14 @@
     "from": "보낸 사람",
     "to": "받는 사람",
     "subject": "제목",
-    "noSubject": "아직 제목이 없습니다",
+    "noSubject": "아직 제목이 없어요",
     "frame": "이메일 미리보기",
     "sampleLegend": "미리보기 대상",
     "sampleName": "Alex Morgan",
-    "sampleRole": "Backend Engineer",
+    "sampleRole": "백엔드 엔지니어",
     "sampleCompany": "우리 회사",
     "sampleSender": "나",
-    "sheetLead": "후보자가 받을 이메일을 저장하지 않은 변경 사항과 함께 보여 줍니다. 샘플을 바꾸면 다른 사람 기준으로 볼 수 있습니다."
+    "sheetLead": "후보자가 받을 이메일을 저장하지 않은 변경 사항과 함께 보여 줘요. 샘플을 바꾸면 다른 사람 기준으로 볼 수 있어요."
   },
   "ready": {
     "unknown": "알 수 없는 필드: {{fields}}",
@@ -160,7 +160,7 @@
   },
   "leave": {
     "title": "저장하지 않고 나갈까요?",
-    "body": "이 템플릿의 변경 사항이 사라집니다.",
+    "body": "이 템플릿의 변경 사항이 사라져요.",
     "confirm": "저장하지 않고 나가기"
   },
   "send": {
@@ -168,28 +168,28 @@
     "steps": {
       "template": "템플릿",
       "candidates": "후보자",
-      "review": "검토"
+      "review": "확인"
     },
     "templateLabel": "보낼 템플릿",
     "search": "템플릿 검색",
-    "noMatch": "“{{query}}”와 일치하는 템플릿이 없습니다.",
+    "noMatch": "“{{query}}”에 해당하는 템플릿이 없어요.",
     "change": "변경",
     "role": "직무",
     "paste": "후보자 추가",
     "pastePlaceholder": "Jane Doe <jane@example.com>\njohn@example.com, John Smith",
     "add": "목록에 추가",
     "import": "파일 가져오기",
-    "dropHere": "파일을 놓아 가져오기",
-    "fileTooLarge": "파일이 1MB를 넘습니다. 나눠서 업로드하세요.",
+    "dropHere": "파일을 놓으면 가져와요",
+    "fileTooLarge": "파일이 1MB를 넘어요. 나눠서 업로드하세요.",
     "fileWrongType": ".csv, .txt 또는 .xlsx 파일을 사용하세요.",
-    "fileUnreadable": "파일을 읽을 수 없습니다. CSV로 저장한 뒤 다시 시도하세요.",
-    "fileNoEmails": "{{name}}에서 이메일 주소를 찾지 못했습니다.",
+    "fileUnreadable": "파일을 읽을 수 없어요. CSV로 저장한 뒤 다시 시도하세요.",
+    "fileNoEmails": "{{name}}에서 이메일 주소를 찾지 못했어요.",
     "importHint": "한 줄에 한 명씩 이름과 이메일을 적어 주세요. CSV, TXT 또는 Excel, 최대 1MB.",
     "sample": "샘플 다운로드",
     "reportAdded_other": "{{count}}명 추가됨",
     "clear": "목록 비우기",
-    "cleared": "목록을 비웠습니다",
-    "overLimit": "한 번에 최대 {{max}}명에게 보낼 수 있습니다.",
+    "cleared": "목록을 비웠어요",
+    "overLimit": "한 번에 최대 {{max}}명에게 보낼 수 있어요.",
     "nameFor": "{{email}}의 이름",
     "namePlaceholder": "이름 추가",
     "remove": "{{email}} 삭제",
@@ -203,55 +203,55 @@
     "errors": {
       "template": "보낼 템플릿을 고르세요.",
       "none": "후보자를 한 명 이상 추가하세요.",
-      "names": "모든 후보자에게 이름을 입력하세요. 인사말에 쓰입니다.",
-      "role": "면접 직무를 입력하세요."
+      "names": "모든 후보자의 이름을 입력하세요. 인사말에 사용돼요.",
+      "role": "후보자가 면접을 볼 직무를 입력하세요."
     },
-    "listNone": "아직 후보자가 없습니다.",
-    "sampleNote": "미리보기에는 예시 회사 정보가 사용됩니다.",
+    "listNone": "아직 후보자가 없어요.",
+    "sampleNote": "미리보기에는 예시 회사 정보가 사용돼요.",
     "highlightFields": "필드 강조",
     "notReady": "준비 안 됨",
     "fix": "수정",
     "reportRepeat_other": "중복 {{count}}개",
-    "reportUnread_other": "잘못됨 {{count}}개",
-    "reportOverflow_other": "한도 초과, 입력란에 남김: {{count}}",
-    "leftover_other": "지난 초안의 후보자 {{count}}명이 아직 목록에 있습니다.",
+    "reportUnread_other": "잘못된 항목 {{count}}개",
+    "reportOverflow_other": "한도를 초과한 {{count}}명은 입력란에 남겨 두었어요",
+    "leftover_other": "지난 초안의 후보자 {{count}}명이 아직 목록에 있어요.",
     "leftoverKeep": "유지",
     "leftoverClear": "새로 시작",
     "removed": "{{email}} 삭제됨",
-    "imported_other": "{{name}}에서 후보자 {{count}}명을 가져왔습니다",
-    "importedSome_other": "{{name}}에서 {{total}}명 중 {{count}}명을 가져왔습니다",
-    "importedNone": "{{name}}의 모든 사람이 이미 목록에 있습니다",
-    "importFull": "목록이 가득 차서 {{name}}에서 아무도 추가되지 않았습니다",
+    "imported_other": "{{name}}에서 후보자 {{count}}명을 가져왔어요",
+    "importedSome_other": "{{name}}에서 {{total}}명 중 {{count}}명을 가져왔어요",
+    "importedNone": "{{name}}의 후보자가 모두 이미 목록에 있어요",
+    "importFull": "목록이 가득 차서 {{name}}의 후보자를 추가하지 못했어요",
     "importing": "가져오는 중…",
-    "oneFileOnly": "첫 번째 파일만 가져왔습니다",
-    "fileEmpty": "{{name}} 파일이 비어 있습니다."
+    "oneFileOnly": "첫 번째 파일만 가져왔어요",
+    "fileEmpty": "{{name}} 파일이 비어 있어요."
   },
   "result": {
-    "titleSent_other": "건의 초대가 발송 중",
-    "titleNone": "초대를 보내지 않았습니다",
-    "missedTitle_other": "{{count}}건 발송 안 됨",
+    "titleSent_other": "건의 초대를 보내는 중이에요",
+    "titleNone": "보낸 초대가 없어요",
+    "missedTitle_other": "{{count}}건을 보내지 못했어요",
     "queuedTitle": "보낸 대상",
     "again": "다른 그룹에 보내기",
-    "done": "초대로 돌아가기",
-    "missedNote": "이미 초대했거나 이메일을 받을 수 없습니다.",
+    "done": "초대 화면으로 돌아가기",
+    "missedNote": "이미 초대했거나 이메일을 받을 수 없는 후보자예요.",
     "tryAgain": "다시 시도",
     "log": "전송 기록 보기"
   },
   "failed": {
-    "copy": "사본을 만들지 못했습니다",
-    "delete": "템플릿을 삭제하지 못했습니다",
-    "save": "변경 사항을 저장하지 못했습니다",
-    "send": "아무것도 보내지 않았습니다"
+    "copy": "사본을 만들지 못했어요",
+    "delete": "템플릿을 삭제하지 못했어요",
+    "save": "변경 사항을 저장하지 못했어요",
+    "send": "초대를 보내지 못했어요"
   },
   "failure": {
     "network": "연결을 확인하고 다시 시도하세요.",
-    "busy": "요청이 너무 많습니다. 1분 후 다시 시도하세요.",
-    "server": "저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도하세요.",
+    "busy": "요청이 너무 많아요. 1분 후 다시 시도하세요.",
+    "server": "시스템에 문제가 생겼어요. 잠시 후 다시 시도하세요.",
     "refused": "내용을 확인하고 다시 시도하세요."
   },
   "log": {
     "title": "전송 기록",
-    "lead": "보낸 모든 초대 이메일을 최신순으로 보여 줍니다.",
+    "lead": "보낸 모든 초대 이메일을 최신순으로 보여 줘요.",
     "back": "템플릿",
     "columns": {
       "recipient": "받는 사람",
@@ -265,14 +265,14 @@
       "failed": "실패"
     },
     "deletedTemplate": "삭제된 템플릿",
-    "emptyTitle": "아직 보낸 초대가 없습니다",
-    "emptyBody": "후보자에게 보낸 이메일이 전송 상태와 함께 여기에 표시됩니다.",
-    "errorTitle": "전송 기록을 불러오지 못했습니다.",
+    "emptyTitle": "아직 보낸 초대가 없어요",
+    "emptyBody": "후보자에게 보낸 이메일이 전송 상태와 함께 여기에 표시돼요.",
+    "errorTitle": "전송 기록을 불러오지 못했어요.",
     "errorBody": "연결을 확인하고 다시 시도하세요.",
     "detail": {
       "description": "초대 이메일",
-      "failedTitle": "이 이메일은 전달되지 않았습니다",
-      "noReason": "이메일 서비스가 이유를 알려 주지 않았습니다."
+      "failedTitle": "이 이메일은 전달되지 않았어요",
+      "noReason": "이메일 서비스가 이유를 알려 주지 않았어요."
     }
   }
 }
