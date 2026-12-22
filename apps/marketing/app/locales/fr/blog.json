@@ -1,13 +1,13 @@
 {
   "meta": {
-    "title": "Blog : recrutement, carrière et tendances | letshyre.ai",
+    "title": "Blog : recrutement, carrière et tendances | letshyre.ai",
     "description": "Conseils de recrutement pour les employeurs, conseils de carrière pour les professionnels, tendances du recrutement et actualités produit de l'équipe LetsHyre.",
     "pageTitle": "Blog, page {{page}} | letshyre.ai",
     "crumb": "Blog",
     "name": "Blog LetsHyre",
     "tagTitle": "Articles sur {{tag}}, blog LetsHyre | letshyre.ai",
-    "glossaryTitle": "Glossaire du recrutement : CTC, préavis et plus | letshyre.ai",
-    "termTitle": "{{term}} : définition | letshyre.ai"
+    "glossaryTitle": "Glossaire du recrutement : CTC, préavis et plus | letshyre.ai",
+    "termTitle": "{{term}} : définition | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",
@@ -19,14 +19,14 @@
     "search": "Rechercher un article",
     "clear": "Effacer la recherche",
     "clearFilters": "Effacer les filtres",
-    "results": "Articles trouvés : {{count}}",
-    "noResults": "Aucun résultat pour « {{query}} »",
+    "results": "Articles trouvés : {{count}}",
+    "noResults": "Aucun résultat pour « {{query}} »",
     "noResultsHint": "Essayez avec moins de mots, ou parcourez les thèmes ci-dessus.",
     "pages": "Pages du blog",
     "page": "Page {{page}}",
     "newer": "Articles plus récents",
     "older": "Articles plus anciens",
-    "all": "Tout",
+    "all": "Tous",
     "topics": "Thèmes",
     "resultsTitle": "Résultats de recherche",
     "searching": "Recherche des articles…",
@@ -36,7 +36,7 @@
     "glossary": "Glossaire",
     "saved": "Articles enregistrés",
     "length": "Temps de lecture",
-    "noLengthResults": "Aucun article de cette longueur pour l’instant"
+    "noLengthResults": "Aucun article de cette longueur pour l'instant"
   },
   "post": {
     "published": "Publié le {{date}}",
@@ -60,10 +60,10 @@
     "related": "À lire ensuite",
     "note": {
       "title": "À noter",
-      "body": "Cet article donne des informations générales, issues de sources en ligne et autres ainsi que de notre propre expérience. Certains détails peuvent changer ou ne pas correspondre à votre situation : vérifiez tout point important avant d’agir."
+      "body": "Cet article donne des informations générales, issues de sources en ligne et autres ainsi que de notre propre expérience. Certains détails peuvent changer ou ne pas correspondre à votre situation : vérifiez tout point important avant d'agir."
     },
     "sources": "Sources",
-    "sourceQuote": "« {{text}} »",
+    "sourceQuote": "« {{text}} »",
     "neighbours": "Plus sur ce thème",
     "older": "Article précédent",
     "newer": "Article suivant",
@@ -71,7 +71,7 @@
     "tags": "Mots-clés",
     "listen": "Écouter",
     "pause": "Pause",
-    "keepListening": "Reprendre l’écoute",
+    "keepListening": "Reprendre l'écoute",
     "stopListening": "Arrêter la lecture",
     "player": "Écoute de cet article",
     "previous": "Partie précédente",
@@ -85,7 +85,7 @@
     "savedToast": "Enregistré pour plus tard",
     "unsavedToast": "Retiré des articles enregistrés",
     "viewSaved": "Voir les articles enregistrés",
-    "continue": "Reprendre là où vous vous êtes arrêté ?",
+    "continue": "Reprendre là où vous vous êtes arrêté ?",
     "continueAction": "Reprendre la lecture",
     "quoteActions": "Partager cette citation",
     "copyQuote": "Copier la citation",
@@ -105,68 +105,68 @@
   },
   "cta": {
     "employers": {
-      "title": "Entretiens et grilles d'évaluation prêts avant toute rencontre",
-      "description": "LetsHyre mène un entretien IA adapté au poste avec chaque candidat et fournit à votre équipe une grille d'évaluation à comparer.",
+      "title": "Des entretiens et des grilles d'évaluation prêts avant toute rencontre",
+      "description": "LetsHyre fait passer à chaque candidat un entretien IA adapté au poste et fournit à votre équipe une grille d'évaluation à comparer.",
       "primary": "Commencer avec 10 crédits gratuits",
       "secondary": "Voir les tarifs"
     },
     "candidates": {
       "title": "Votre CV dit ce que vous avez fait. Votre entretien montre comment vous travaillez.",
-      "description": "Créez votre profil, passez votre premier entretien IA et laissez les employeurs qui recrutent pour votre poste vous trouver.",
+      "description": "Créez votre profil, passez votre premier entretien IA et laissez les employeurs qui recrutent pour votre métier vous trouver.",
       "primary": "Créer votre profil",
       "secondary": "Comment ça marche pour les professionnels"
     },
     "everyone": {
-      "title": "Vous recrutez ou cherchez votre prochain poste ?",
-      "description": "Les employeurs reçoivent un entretien IA et une grille d'évaluation pour chaque candidat. Les professionnels ont un profil que trouvent les employeurs qui recrutent pour leur poste.",
+      "title": "Vous recrutez ou cherchez votre prochain poste ?",
+      "description": "Les employeurs disposent d'un entretien IA et d'une grille d'évaluation pour chaque candidat. Les professionnels ont un seul profil, visible des employeurs qui recrutent pour leur métier.",
       "primary": "Je recrute",
-      "secondary": "Je cherche un poste"
+      "secondary": "Je cherche un emploi"
     }
   },
   "mdx": {
     "avoid": "À éviter",
     "prefer": "À privilégier",
     "source": "Source",
-    "play": "Lire la vidéo : {{title}}",
-    "zoom": "Agrandir l’image",
+    "play": "Lire la vidéo : {{title}}",
+    "zoom": "Agrandir l'image",
     "close": "Fermer",
     "feature": {
       "employers": {
         "title": "Faites passer un entretien à chaque candidat avant de le rencontrer",
-        "description": "LetsHyre fait passer à chaque candidat un entretien IA adapté au poste et donne à votre équipe une grille à comparer."
+        "description": "LetsHyre fait passer à chaque candidat un entretien IA adapté au poste et donne à votre équipe une grille d'évaluation à comparer."
       },
       "candidates": {
         "title": "Montrez aux employeurs comment vous travaillez, pas seulement ce que vous avez fait",
-        "description": "Passez un entretien IA adapté au poste, et les employeurs qui recrutent pour votre métier voient votre grille et l’enregistrement."
+        "description": "Passez un entretien IA adapté au poste, et les employeurs qui recrutent pour votre métier voient votre grille d'évaluation et l'enregistrement."
       }
     },
     "callout": {
-      "note": "Remarque :",
-      "tip": "Conseil :",
-      "warning": "Attention :"
+      "note": "Remarque :",
+      "tip": "Conseil :",
+      "warning": "Attention :"
     },
     "download": "Fichier {{type}} à télécharger",
     "checklist": {
-      "progress": "{{done}} sur {{count}} fait",
+      "progress": "{{done}} sur {{count}} cochés",
       "download": "Télécharger en texte",
       "reset": "Tout décocher"
     }
   },
   "topicPage": {
-    "metaTitle": "{{topic}}, Blog LetsHyre | letshyre.ai",
+    "metaTitle": "{{topic}}, blog LetsHyre | letshyre.ai",
     "for": {
       "employers": "Pour les employeurs",
       "candidates": "Pour les professionnels",
       "both": "Pour les employeurs et les professionnels"
     },
     "description": {
-      "interviewing": "Préparer, mener et noter des entretiens qui comparent les candidats sur des preuves, pour ceux qui recrutent.",
+      "interviewing": "Préparer, mener et noter des entretiens qui comparent les candidats sur des éléments concrets, pour les personnes qui recrutent.",
       "hiring": "Décrire un poste, trouver des candidats et décider qui recruter, du premier brief à l'offre.",
       "careers": "Conseils aux professionnels expérimentés sur la recherche d'emploi, les entretiens et le passage au poste suivant.",
-      "trends": "Ce qui change dans le recrutement : les données, les règles et les outils à connaître pour employeurs et professionnels.",
+      "trends": "Ce qui change dans le recrutement : les données, les règles et les outils à connaître pour employeurs et professionnels.",
       "news": "Nouveautés produit, lancements et autres actualités de l'équipe LetsHyre."
     },
-    "others": "Plus d’articles du blog",
+    "others": "Plus d'articles du blog",
     "readingOrder": "À lire dans cet ordre"
   },
   "length": {
@@ -181,7 +181,7 @@
     "interviews": "Entretiens",
     "salary": "Salaire et offres",
     "india": "Inde",
-    "job-search": "Recherche d’emploi",
+    "job-search": "Recherche d'emploi",
     "hiring-process": "Processus de recrutement",
     "skills": "Compétences",
     "career-growth": "Évolution de carrière"
@@ -190,17 +190,17 @@
     "description": "Tous les articles du blog LetsHyre sur {{tag}}, des conseils de recrutement aux changements de poste, du plus récent au plus ancien."
   },
   "saved": {
-    "empty": "Rien d’enregistré pour l’instant",
-    "emptyHint": "Choisissez « Lire plus tard » sur un article et il apparaîtra ici.",
+    "empty": "Rien d'enregistré pour l'instant",
+    "emptyHint": "Choisissez « Lire plus tard » sur un article et il apparaîtra ici.",
     "browse": "Parcourir les articles"
   },
   "glossary": {
     "title": "Glossaire du recrutement",
-    "description": "Des définitions simples des mots qu’on croise en recrutant ou en cherchant un emploi, du CTC au rachat de préavis.",
+    "description": "Des définitions simples des mots qu'on croise en recrutant ou en cherchant un emploi, du CTC au rachat de préavis.",
     "aka": "Aussi appelé {{names}}",
-    "mentionedIn": "Articles qui l’utilisent",
+    "mentionedIn": "Articles qui l'utilisent",
     "readMore": "Lire la définition complète",
     "all": "Tous les termes",
-    "note": "Cette entrée est une information générale, pas un conseil juridique ou fiscal. Les lois, plafonds et dates changent : vérifiez tout point important avant d'agir."
+    "note": "Cette entrée est une information générale, pas un conseil juridique ou fiscal. Les lois, plafonds et dates changent : vérifiez tout point important avant d'agir."
   }
 }

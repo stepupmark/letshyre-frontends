@@ -12,7 +12,7 @@
     "stages": "Étapes de la candidature",
     "countFailed": "Nombre non chargé",
     "find": "Chercher sur cette page",
-    "noMatch": "Rien sur cette page ne correspond à « {{q}} ».",
+    "noMatch": "Rien sur cette page ne correspond à « {{q}} ».",
     "clearFind": "Effacer la recherche",
     "appliedOn": "Candidature le {{date}}",
     "viewJob": "Voir l'offre",
@@ -49,8 +49,8 @@
     "recent": "Recherches récentes",
     "editSearch": "Modifier la recherche",
     "fresher": "Débutant",
-    "experienceHintAny": "Faites glisser selon vos années",
-    "experienceHint": "Offres dont la fourchette inclut vos années",
+    "experienceHintAny": "Faites glisser pour indiquer vos années d'expérience",
+    "experienceHint": "Offres dont la fourchette inclut votre expérience",
     "reset": "Réinitialiser",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
@@ -75,7 +75,7 @@
     "hybrid": "Hybride"
   },
   "facts": {
-    "fresher": "Débutants bienvenus",
+    "fresher": "Débutants acceptés",
     "years": "{{years}} ans",
     "salary": "₹{{amount}} LPA",
     "openings_one": "{{count}} poste",
@@ -90,14 +90,14 @@
   "found_other": "{{count}} offres trouvées",
   "showing": "Affichage de {{from}} à {{to}}",
   "searching": "Recherche…",
-  "new": "Nouveau",
-  "closesToday": "Se termine aujourd'hui",
-  "closesIn_one": "Se termine dans {{count}} jour",
-  "closesIn_many": "Se termine dans {{count}} jours",
-  "closesIn_other": "Se termine dans {{count}} jours",
+  "new": "Nouvelle",
+  "closesToday": "Clôture aujourd'hui",
+  "closesIn_one": "Clôture dans {{count}} jour",
+  "closesIn_many": "Clôture dans {{count}} jours",
+  "closesIn_other": "Clôture dans {{count}} jours",
   "empty": {
     "title": "Aucune offre ouverte pour le moment",
-    "body": "De nouveaux postes sont publiés chaque semaine. Revenez bientôt, ou gardez votre grille à jour pour que les employeurs vous trouvent.",
+    "body": "De nouveaux postes sont publiés chaque semaine. Revenez bientôt, ou gardez votre grille d'évaluation à jour pour que les employeurs vous trouvent.",
     "filteredTitle": "Aucune offre ne correspond à ces filtres",
     "filteredBody": "Retirez-en un, ou effacez-les tous.",
     "Applied": {
@@ -109,7 +109,7 @@
       "body": "Quand un employeur vous présélectionne, l'offre apparaît ici."
     },
     "Selected": {
-      "title": "Aucune offre pour l'instant",
+      "title": "Aucune proposition pour l'instant",
       "body": "Les postes pour lesquels un employeur vous retient apparaissent ici."
     },
     "Rejected": {
@@ -132,9 +132,9 @@
     "facts": "Détails de l'offre",
     "experience": "Expérience",
     "salary": "Salaire",
-    "type": "Type de poste",
+    "type": "Type de contrat",
     "industry": "Secteur",
-    "openings": "Postes ouverts",
+    "openings": "Postes à pourvoir",
     "deadline": "Postuler avant le",
     "skills": "Compétences recherchées",
     "about": "À propos du poste",
@@ -145,11 +145,11 @@
     "sending": "Envoi…",
     "done": "Candidature envoyée",
     "track": "Voir mes candidatures",
-    "failed": "Votre candidature n'est pas passée. Réessayez dans un instant.",
+    "failed": "Votre candidature n'a pas été envoyée. Réessayez dans un instant.",
     "needsInterviewTitle": "Passez d'abord votre entretien IA",
     "needsInterviewBody": "Vous pourrez postuler une fois un entretien IA terminé.",
     "takeInterview": "Comment passer l'entretien",
-    "alreadyTaken": "Déjà passé ? Postuler",
+    "alreadyTaken": "Déjà passé ? Postuler",
     "notInterviewed": "Vous n'avez pas encore passé d'entretien IA."
   },
   "next": {

@@ -25,8 +25,8 @@
       "close": "Fermer"
     },
     "changed_one": "{{count}} offre est maintenant {{status}}",
-    "changed_many": "{{count}} offres sont maintenant {{status}}",
-    "changed_other": "{{count}} offres sont maintenant {{status}}",
+    "changed_many": "Nouveau statut de {{count}} offres : {{status}}",
+    "changed_other": "Nouveau statut de {{count}} offres : {{status}}",
     "changeFailed_one": "{{count}} offre n'a pas pu être modifiée. Réessayez.",
     "changeFailed_many": "{{count}} offres n'ont pas pu être modifiées. Réessayez.",
     "changeFailed_other": "{{count}} offres n'ont pas pu être modifiées. Réessayez.",
@@ -55,7 +55,7 @@
   "workMode": {
     "on_site": "Sur site",
     "hybrid": "Hybride",
-    "remote": "À distance"
+    "remote": "Télétravail"
   },
   "employment": {
     "full_time": "Temps plein",
@@ -129,11 +129,11 @@
     "posted": "Offre publiée"
   },
   "form": {
-    "fromJd": "Depuis votre fiche",
+    "fromJd": "D'après votre fiche de poste",
     "sections": {
       "role": "Le poste",
       "people": "Qui vous recherchez",
-      "pay": "Rémunération et lieu",
+      "pay": "Salaire et lieu",
       "description": "Description"
     },
     "sectionHints": {
@@ -181,10 +181,10 @@
     "salaryOrder": "Le maximum doit être supérieur au minimum",
     "salaryMin": "Saisissez le salaire minimum",
     "salaryMax": "Saisissez le salaire maximum",
-    "experience": "Saisissez un nombre d'années entier de 0 à 50",
+    "experience": "Saisissez un nombre entier d'années, de 0 à 50",
     "experienceOrder": "Le maximum doit être supérieur au minimum",
-    "experienceMin": "Saisissez l’expérience minimum",
-    "experienceMax": "Saisissez l’expérience maximum",
+    "experienceMin": "Saisissez l'expérience minimum",
+    "experienceMax": "Saisissez l'expérience maximum",
     "country": "Saisissez un pays",
     "state": "Saisissez un État",
     "city": "Saisissez une ville",
@@ -206,12 +206,12 @@
   },
   "detail": {
     "back": "Toutes les offres",
-    "applicants": "Candidats",
+    "applicants": "Candidatures",
     "edit": "Modifier",
     "delete": "Supprimer",
     "statusLabel": "Statut de l'offre",
     "manage": "Gérer cette offre",
-    "aiJd": "Rempli depuis la fiche",
+    "aiJd": "Rempli d'après la fiche de poste",
     "overview": "Aperçu",
     "facts": {
       "experience": "Expérience",
@@ -220,7 +220,7 @@
       "workMode": "Mode de travail",
       "employment": "Contrat",
       "industry": "Secteur",
-      "education": "Études",
+      "education": "Formation",
       "openings": "Postes à pourvoir",
       "applyBy": "Postuler avant le"
     },
@@ -231,8 +231,8 @@
     "jdFile": "Fiche de poste d'origine",
     "statusChanged": "L'offre est maintenant {{status}}",
     "statusFailed": "Le statut n'a pas changé. Réessayez.",
-    "deleteTitle": "Supprimer cette offre ?",
-    "deleteBody": "Ses candidats et correspondances seront supprimés avec elle. Cette action est irréversible.",
+    "deleteTitle": "Supprimer cette offre ?",
+    "deleteBody": "Ses candidatures et ses correspondances seront supprimées avec elle. Cette action est irréversible.",
     "deleteConfirm": "Supprimer l'offre",
     "deleted": "Offre supprimée",
     "deleteFailed": "L'offre n'a pas été supprimée. Réessayez.",
@@ -244,7 +244,7 @@
     "cancel": "Annuler",
     "saved": "Modifications enregistrées",
     "saveFailed": "Nous n'avons pas pu enregistrer vos modifications. Elles sont conservées, réessayez.",
-    "discardTitle": "Abandonner vos modifications ?",
+    "discardTitle": "Abandonner vos modifications ?",
     "discardBody": "Vous avez modifié cette offre. Partir maintenant fera perdre ces modifications.",
     "discard": "Abandonner",
     "errorTitle": "Cette offre ne s'est pas chargée.",
@@ -255,12 +255,12 @@
     "all": "Toutes les offres"
   },
   "applicants": {
-    "title": "Candidats",
+    "title": "Candidatures",
     "lead_one": "{{count}} candidature",
     "lead_many": "{{count}} candidatures",
     "lead_other": "{{count}} candidatures",
     "leadEmpty": "Personne n'a encore postulé.",
-    "emptyTitle": "Aucun candidat pour l'instant",
+    "emptyTitle": "Aucune candidature pour l'instant",
     "emptyBody": "Les personnes qui postulent à cette offre apparaissent ici. Vous pouvez aussi chercher dans le vivier de candidats.",
     "pool": "Ouvrir le vivier de candidats",
     "appliedOn": "A postulé {{when}}",

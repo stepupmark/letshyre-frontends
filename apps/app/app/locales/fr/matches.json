@@ -1,16 +1,16 @@
 {
   "bands": {
-    "all": "Toutes",
-    "label": "Filtrer par correspondance"
+    "all": "Tous",
+    "label": "Filtrer par adéquation"
   },
   "range": {
-    "strong": "70%+",
-    "partial": "40%–69%",
-    "low": "Moins de 40%"
+    "strong": "70 % et plus",
+    "partial": "40 % – 69 %",
+    "low": "Moins de 40 %"
   },
   "columns": {
     "candidate": "Candidat",
-    "match": "Correspondance",
+    "match": "Adéquation",
     "unlock": "Débloquer",
     "experience": "Expérience"
   },
@@ -18,18 +18,18 @@
   "years_many": "{{count}} ans",
   "years_other": "{{count}} ans",
   "unnamed": "Candidat sans nom",
-  "unlockFor": "Débloquer {{name}}",
+  "unlockFor": "Débloquer le profil de {{name}}",
   "unlocked": "Débloqué",
   "partlyUnlocked": "{{unlocked}} sur {{total}} débloqués",
-  "noInterview": "Pas encore d’entretien",
-  "sortedNote": "Meilleure correspondance en premier",
+  "noInterview": "Pas encore d'entretien",
+  "sortedNote": "Meilleures correspondances en premier",
   "peek": {
     "why": "Pourquoi cette correspondance",
-    "whyNote": "D'après l'entretien IA et le CV. Consultez la grille avant de décider.",
+    "whyNote": "D'après l'entretien IA et le CV. Consultez la grille d'évaluation avant de décider.",
     "noReason": "L'IA n'a pas donné de raison pour celle-ci.",
-    "has": "Possède",
-    "missing": "Manque",
-    "noneMissing": "Rien de la liste de l'offre.",
+    "has": "Compétences présentes",
+    "missing": "Compétences manquantes",
+    "noneMissing": "Aucune parmi celles de l'offre.",
     "experience_one": "{{count}} an d'expérience",
     "experience_many": "{{count}} ans d'expérience",
     "experience_other": "{{count}} ans d'expérience",
@@ -37,18 +37,18 @@
   },
   "errorTitle": "Les candidats ne se sont pas chargés.",
   "errorBody": "Vérifiez votre connexion et réessayez.",
-  "errorSlow": "La recherche de candidats prend plus de temps que d’habitude. Réessayez dans quelques minutes.",
+  "errorSlow": "La recherche de candidats prend plus de temps que d'habitude. Réessayez dans quelques minutes.",
   "errorServer": "Un problème est survenu de notre côté. Réessayez.",
   "overview": {
-    "matched": "Candidats trouvés par l’IA",
+    "matched": "Candidats trouvés par l'IA",
     "ofTotal": "sur {{total}} dans le vivier",
-    "top": "Score de 70 ou plus : <n>{{count}}</n>",
+    "top": "Score de 70 ou plus : <n>{{count}}</n>",
     "showing": "{{shown}} affichés sur {{matched}}",
     "summary": "{{matched}} candidats sur {{total}} correspondent",
     "slow": "Recherche des meilleurs candidats. Cela peut prendre quelques minutes."
   },
   "scores": {
-    "ai": "Score IA",
+    "ai": "Adéquation IA",
     "role": "Poste",
     "skills": "Compétences",
     "interview": "Entretien"

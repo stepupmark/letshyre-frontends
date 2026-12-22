@@ -33,14 +33,14 @@
     "resume": "CV",
     "noticeProof": "Justificatif de préavis",
     "address": "Adresse",
-    "scorecard": "Grille",
-    "back": "Candidats débloqués",
+    "scorecard": "Évaluation",
+    "back": "Profils débloqués",
     "newTab": "(s'ouvre dans un nouvel onglet)",
     "status": {
-      "applied": "Candidature envoyée",
+      "applied": "Candidature reçue",
       "shortlisted": "Présélectionné",
       "interviewed": "Entretien passé",
-      "selected": "Sélectionné",
+      "selected": "Retenu",
       "hired": "Embauché",
       "rejected": "Refusé"
     },
@@ -50,21 +50,21 @@
     "desiredPay": "Salaire idéal"
   },
   "scorecard": {
-    "title": "Grille",
+    "title": "Grille d'évaluation",
     "profile": "Profil"
   },
   "missing": {
     "title": "Nous n'avons pas trouvé ce candidat",
-    "body": "Le lien est peut-être incomplet, ou le candidat n'est pas débloqué sur ce compte.",
-    "scorecardTitle": "Pas encore de grille",
-    "scorecardBody": "Les grilles sont prêtes quelques minutes après la fin de l'entretien. Si cela fait plus longtemps, le lien est peut-être incomplet.",
-    "back": "Retour aux candidats débloqués",
-    "backOwn": "Retour à vos grilles"
+    "body": "Le lien est peut-être incomplet, ou le profil n'est pas débloqué sur ce compte.",
+    "scorecardTitle": "Pas encore de grille d'évaluation",
+    "scorecardBody": "Les grilles d'évaluation sont prêtes quelques minutes après la fin de l'entretien. Passé ce délai, le lien est peut-être incomplet.",
+    "back": "Retour aux profils débloqués",
+    "backOwn": "Retour à vos grilles d'évaluation"
   },
   "share": {
     "button": "Partager",
-    "title": "Partager la grille de {{name}}",
-    "lead": "Toute personne disposant du lien peut voir la grille et le profil, sans les coordonnées, jusqu'à son expiration ou l'épuisement des vues.",
+    "title": "Partager la grille d'évaluation de {{name}}",
+    "lead": "Toute personne disposant du lien peut voir la grille d'évaluation et le profil, sans les coordonnées, jusqu'à son expiration ou l'épuisement des vues.",
     "job": "Pour quelle offre (facultatif)",
     "noJob": "Aucune offre en particulier",
     "days": "Expire après (jours)",
@@ -79,7 +79,7 @@
       "views": "Saisissez un nombre entier supérieur ou égal à 1."
     },
     "readyTitle": "Lien prêt",
-    "readyLead": "Envoyez-le aux personnes qui doivent voir la grille de {{name}}.",
+    "readyLead": "Envoyez-le aux personnes qui doivent voir la grille d'évaluation de {{name}}.",
     "copy": "Copier le lien",
     "expires": "Expire le {{date}}",
     "viewLimit_one": "{{count}} vue",
@@ -87,11 +87,11 @@
     "viewLimit_other": "{{count}} vues",
     "noLink": "Le lien a été créé, mais il nous est revenu sous une forme que nous ne pouvons pas afficher. Retrouvez-le dans Liens partagés.",
     "done": "Terminé",
-    "summary": "Cesse de fonctionner le {{date}}, ou avant si les vues sont épuisées."
+    "summary": "Le lien cessera de fonctionner le {{date}}, ou plus tôt si les vues sont épuisées."
   },
   "links": {
     "title": "Liens partagés",
-    "lead": "Les grilles que vous avez partagées hors de votre équipe. Révoquez un lien pour qu'il cesse de fonctionner immédiatement.",
+    "lead": "Les grilles d'évaluation que vous avez partagées hors de votre équipe. Révoquez un lien pour qu'il cesse de fonctionner immédiatement.",
     "columns": {
       "candidate": "Candidat",
       "job": "Offre",
@@ -112,16 +112,16 @@
     "revoke": "Révoquer",
     "restore": "Réactiver",
     "delete": "Supprimer",
-    "revoked": "Lien vers la grille de {{name}} révoqué",
+    "revoked": "Lien vers la grille d'évaluation de {{name}} révoqué",
     "deleted": "Lien supprimé",
     "saved": "Lien mis à jour",
     "failed": "Cela n'a pas fonctionné. Réessayez.",
-    "deleteTitle": "Supprimer ce lien ?",
-    "deleteBody": "Le lien vers la grille de {{name}} cesse de fonctionner et quitte cette liste. Cette action est irréversible.",
+    "deleteTitle": "Supprimer ce lien ?",
+    "deleteBody": "Le lien vers la grille d'évaluation de {{name}} cessera de fonctionner et disparaîtra de cette liste. Cette action est irréversible.",
     "editTitle": "Modifier les limites pour {{name}}",
-    "editLead": "Donnez au lien plus de temps ou plus de vues. Ceux qui l'ont gardent le même lien.",
+    "editLead": "Prolongez le lien ou ajoutez des vues. Les personnes qui l'ont déjà gardent le même lien.",
     "extend": "Ajouter des jours",
-    "extendHint": "0 garde la date actuelle. Jusqu'à {{max}}.",
+    "extendHint": "0 conserve la date actuelle. Jusqu'à {{max}}.",
     "viewsHint_one": "Utilisé {{count}} fois jusqu'ici.",
     "viewsHint_many": "Utilisé {{count}} fois jusqu'ici.",
     "viewsHint_other": "Utilisé {{count}} fois jusqu'ici.",
@@ -131,8 +131,8 @@
       "views": "Saisissez un nombre entier d'au moins {{min}}."
     },
     "emptyTitle": "Aucun lien partagé pour l'instant",
-    "emptyBody": "Partagez une grille depuis un candidat débloqué, et le lien apparaîtra ici.",
-    "toUnlocked": "Ouvrir les candidats débloqués"
+    "emptyBody": "Partagez une grille d'évaluation depuis un profil débloqué, et le lien apparaîtra ici.",
+    "toUnlocked": "Ouvrir les profils débloqués"
   },
   "own": {
     "title": "Votre profil",
@@ -147,7 +147,7 @@
       "city": "Votre ville"
     },
     "work": {
-      "title": "Travail",
+      "title": "Emploi",
       "company": "Entreprise actuelle ou précédente",
       "lastDay": "Dernier jour de travail"
     },
@@ -163,24 +163,24 @@
       "notice_period_prof": "Justificatif de préavis",
       "present_offer": "Lettre de fin de contrat ou lettre d'offre"
     },
-    "completionScore": "Profil complet à {{score}} %",
-    "emptyBackground": "Rien de votre CV pour l'instant."
+    "completionScore": "Profil complet à {{score}} %",
+    "emptyBackground": "Aucune information de votre CV pour l'instant."
   },
   "list": {
-    "title": "Vos grilles",
+    "title": "Vos grilles d'évaluation",
     "lead": "Consultez vos performances en entretien et les retours générés par l'IA.",
     "interview": "Entretien",
-    "open": "Ouvrir la grille",
+    "open": "Ouvrir la grille d'évaluation",
     "more": "+{{count}} de plus",
-    "emptyTitle": "Pas encore de grille",
-    "emptyBody": "Passez un entretien IA dans l'application de bureau. Votre grille est prête quelques minutes après la fin.",
+    "emptyTitle": "Pas encore de grille d'évaluation",
+    "emptyBody": "Passez un entretien IA dans l'application de bureau. Votre grille d'évaluation est prête quelques minutes après la fin.",
     "download": "Télécharger l'application",
     "guide": "Comment ça marche",
     "latest": "Dernier entretien",
     "earlier": "Entretiens précédents",
     "noDate": "Date inconnue",
-    "errorTitle": "Vos scorecards ne se sont pas chargées.",
+    "errorTitle": "Vos grilles d'évaluation ne se sont pas chargées.",
     "errorBody": "Elles restent enregistrées dans votre compte. Vérifiez votre connexion et réessayez.",
-    "attempts": "{{used}} entretiens utilisés sur {{max}}"
+    "attempts": "Entretiens passés : {{used}} sur {{max}}"
   }
 }

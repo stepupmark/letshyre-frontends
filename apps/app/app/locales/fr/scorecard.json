@@ -1,5 +1,5 @@
 {
-  "title": "Grille d'entretien",
+  "title": "Grille d'évaluation de l'entretien",
   "provenance": {
     "sharedBy": "Partagée en privé par {{company}}. Le lien a une limite de vues et une date d'expiration, merci de ne pas le transférer.",
     "private": "Partagée en privé. Le lien a une limite de vues et une date d'expiration, merci de ne pas le transférer."
@@ -8,50 +8,50 @@
     "unnamed": "Candidat",
     "fresher": "Débutant",
     "matchedTo": "Associé à {{job}}",
-    "yours": "Votre grille d'entretien",
+    "yours": "Grille d'évaluation de votre entretien",
     "taken": "Entretien du {{date}}"
   },
   "summary": {
     "heading": "Synthèse",
     "outOf": "/ 100",
     "notScored": "Non noté",
-    "basedOn_one": "Basé sur {{count}} question répondue",
-    "basedOn_many": "Basé sur {{count}} questions répondues",
-    "basedOn_other": "Basé sur {{count}} questions répondues",
-    "howScored": "Comment est-ce noté ?",
+    "basedOn_one": "Basé sur {{count}} réponse",
+    "basedOn_many": "Basé sur {{count}} réponses",
+    "basedOn_other": "Basé sur {{count}} réponses",
+    "howScored": "Comment est-ce noté ?",
     "howScoredBody": "L'intervieweur IA note chaque réponse au regard du poste, puis vérifie sa clarté, sa pertinence et sa profondeur. Utilisez le score comme point de départ de votre décision, pas comme un substitut.",
-    "howScoredYours": "L'intervieweur IA note chaque réponse au regard du poste, puis vérifie sa clarté, sa pertinence et sa profondeur. Les employeurs qui débloquent votre profil voient les mêmes scores ; les axes d'amélioration sont donc un bon point de départ."
+    "howScoredYours": "L'intervieweur IA note chaque réponse au regard du poste, puis vérifie sa clarté, sa pertinence et sa profondeur. Les employeurs qui débloquent votre profil voient les mêmes scores ; les axes d'amélioration sont donc un bon point de départ."
   },
   "ring": {
     "score": "Score global {{score}} sur 100"
   },
   "takeaways": {
-    "heading": "En un coup d’œil",
+    "heading": "En un coup d'œil",
     "strength": "Point fort principal",
     "probe": "À approfondir",
     "improve": "À travailler",
     "match": "Adéquation au poste",
     "seeWrong": "Voir les réponses incorrectes",
-    "viewFit": "Voir l’adéquation"
+    "viewFit": "Voir l'adéquation"
   },
   "chapters": {
     "match": "Dans quelle mesure le profil et les réponses correspondent à ce poste.",
     "communication": "Avec quelle clarté et quelle assurance le raisonnement a été expliqué.",
     "types": "Les scores pour chaque type de question traité.",
-    "insights": "Ce qui ressort, et ce qui mérite d’être creusé.",
-    "recording": "Regardez l’entretien pour l’entendre dans ses propres mots.",
+    "insights": "Ce qui ressort, et ce qui mérite d'être creusé.",
+    "recording": "Regardez l'entretien pour l'entendre dans ses propres mots.",
     "profile": "Expérience, formation et liens issus du profil.",
     "answers": "Chaque question, la réponse donnée et son évaluation."
   },
   "footer": {
-    "sharedBy": "{{company}} a partagé cette fiche d’évaluation avec vous",
-    "shared": "Cette fiche d’évaluation a été partagée avec vous",
+    "sharedBy": "{{company}} a partagé cette grille d'évaluation avec vous",
+    "shared": "Cette grille d'évaluation a été partagée avec vous",
     "body": "Chaque candidat passe le même entretien structuré par IA, les scores sont donc comparables.",
-    "about": "Qu’est-ce que {{app}} ?"
+    "about": "Qu'est-ce que {{app}} ?"
   },
   "match": {
     "heading": "Adéquation au poste",
-    "headingFor": "Adéquation à {{job}}",
+    "headingFor": "Adéquation au poste {{job}}",
     "overall": "Globale",
     "role": "Poste",
     "skills": "Compétences",
@@ -72,7 +72,7 @@
     "correct_other": "{{correct}} sur {{count}} correctes",
     "mcq": "Choix multiple",
     "pseudocode_mcq": "Pseudocode",
-    "coding": "Codage",
+    "coding": "Programmation",
     "typing": "Écrit",
     "audio": "Oral"
   },
@@ -108,15 +108,15 @@
   },
   "answers": {
     "heading": "Réponses",
-    "none": "Cet entretien ne contient aucune question répondue.",
+    "none": "Aucune question n'a reçu de réponse dans cet entretien.",
     "expandAll": "Tout développer",
     "collapseAll": "Tout réduire",
     "number": "Question {{number}}",
     "noQuestion": "Texte de la question indisponible",
     "answer": "Réponse",
     "assessment": "Évaluation",
-    "correct": "Correct",
-    "wrong": "Incorrect",
+    "correct": "Correcte",
+    "wrong": "Incorrecte",
     "chosen": "Sa réponse",
     "correctAnswer": "Bonne réponse",
     "noAnswer": "Aucune réponse donnée.",
@@ -127,7 +127,7 @@
       "mcq": "Choix multiple",
       "mcq_pseudocode": "Pseudocode",
       "pseudocode_mcq": "Pseudocode",
-      "coding": "Codage",
+      "coding": "Programmation",
       "typing": "Écrit",
       "audio": "Oral",
       "other": "Question"
@@ -145,7 +145,7 @@
     "summary": "Synthèse",
     "communication": "Communication",
     "types": "Par type de question",
-    "insights": "Aperçus",
+    "insights": "Analyses",
     "recording": "Enregistrement",
     "profile": "Profil",
     "answers": "Réponses"
@@ -157,37 +157,37 @@
     },
     "expired": {
       "title": "Ce lien a expiré",
-      "body": "Les grilles partagées ne sont disponibles que pour une durée limitée. Demandez un nouveau lien à la personne qui l'a partagée."
+      "body": "Les grilles d'évaluation partagées ne sont disponibles que pour une durée limitée. Demandez un nouveau lien à la personne qui vous a envoyé celui-ci."
     },
     "limit": {
       "title": "Ce lien a atteint sa limite de vues",
       "body": "Demandez un nouveau lien à la personne qui l'a partagé."
     },
     "unavailable": {
-      "title": "Cette grille ne s'est pas chargée",
+      "title": "Cette grille d'évaluation ne s'est pas chargée",
       "body": "Un problème est survenu de notre côté. Réessayez dans un instant."
     },
     "retry": "Réessayer"
   },
   "breakdown": {
     "title": "Ce qui compose ce score",
-    "share": "Questions : {{count}} sur {{total}}",
-    "note": "Le poids de chaque partie dépend du poste : ces scores ne s’additionnent donc pas directement pour donner le score global."
+    "share": "Questions : {{count}} sur {{total}}",
+    "note": "Le poids de chaque partie dépend du poste : ces scores ne s'additionnent donc pas directement pour donner le score global."
   },
   "compare": {
     "title": "Comparer des candidats",
-    "lead": "Les scores d’entretien côte à côte. Le score le plus élevé de chaque ligne est mis en avant.",
+    "lead": "Les scores d'entretien côte à côte. Le score le plus élevé de chaque ligne est mis en avant.",
     "criteria": "Critère",
     "summary": "Synthèse",
     "overall": "Score global",
     "highest": "Le plus élevé",
     "tooFewTitle": "Choisissez au moins deux candidats",
-    "tooFewBody": "Sélectionnez deux ou trois candidats débloqués pour comparer leurs fiches côte à côte.",
-    "back": "Retour aux candidats débloqués",
+    "tooFewBody": "Sélectionnez deux ou trois profils débloqués pour comparer leurs grilles d'évaluation côte à côte.",
+    "back": "Retour aux profils débloqués",
     "interviewedFor": "Entretien pour {{role}}",
     "remove": "Retirer {{name}} de la comparaison",
-    "failed": "Cette scorecard ne s'est pas chargée.",
-    "errorTitle": "Ces scorecards ne se sont pas chargées.",
+    "failed": "Cette grille d'évaluation ne s'est pas chargée.",
+    "errorTitle": "Ces grilles d'évaluation ne se sont pas chargées.",
     "errorBody": "Vérifiez votre connexion et réessayez."
   }
 }

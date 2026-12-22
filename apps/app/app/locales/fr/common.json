@@ -55,14 +55,14 @@
     "offlineBody": "Rien n'est perdu. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
     "loading": "Chargement",
-    "refreshFailed": "Cette liste ne s'est pas actualisée, elle peut être dépassée."
+    "refreshFailed": "Cette liste ne s'est pas actualisée et n'est peut-être plus à jour."
   },
   "empty": {
     "filteredTitle": "Aucun résultat",
     "filteredBody": "Essayez une autre recherche ou effacez les filtres.",
     "clearFilters": "Effacer les filtres",
     "guide": "Comment ça marche",
-    "newTab": "(s’ouvre dans un nouvel onglet)"
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   },
   "upload": {
     "drop": "Glissez un fichier ici, ou",
@@ -73,7 +73,7 @@
     "wrongType": "Ce type de fichier n'est pas accepté. Utilisez {{types}}.",
     "uploading": "Import de {{name}}",
     "failed": "L'import a échoué. Votre fichier est toujours là, vous pouvez réessayer.",
-    "failedNetwork": "L'envoi a perdu la connexion. Votre fichier est toujours là, vous pouvez réessayer.",
+    "failedNetwork": "La connexion a été perdue pendant l'import. Votre fichier est toujours là, vous pouvez réessayer.",
     "failedTooLarge": "Ce fichier est trop volumineux pour le serveur. Essayez une version plus légère.",
     "retry": "Réessayer",
     "remove": "Retirer {{name}}",
@@ -81,8 +81,8 @@
   },
   "wizard": {
     "progress": "Progression",
-    "item": "Étape {{current}} sur {{total}} : {{title}}",
-    "itemDone": "Étape {{current}} sur {{total}} : {{title}}, terminée",
+    "item": "Étape {{current}} sur {{total}} : {{title}}",
+    "itemDone": "Étape {{current}} sur {{total}} : {{title}}, terminée",
     "back": "Retour",
     "next": "Continuer",
     "finish": "Terminer",

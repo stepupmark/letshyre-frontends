@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "LetsHyre: Recrutement IA de professionnels expérimentés",
-    "description": "Recrutez des profils expérimentés sur preuves : analyse de CV par IA, entretiens par poste et grilles vérifiables."
+    "description": "Recrutez des professionnels expérimentés sur des preuves : analyse de CV par IA, entretiens adaptés au poste et grilles d'évaluation vérifiables."
   },
   "hero": {
-    "eyebrow": "Le recrutement IA pour professionnels expérimentés",
+    "eyebrow": "Le recrutement par IA de professionnels expérimentés",
     "title": "Recrutez sur des preuves,",
     "accent": "pas sur des espoirs.",
-    "description": "Chaque candidat arrive avec une analyse de CV par IA, des scores d'entretien adaptés au poste et l'enregistrement complet. Lisez d'abord les preuves, puis débloquez les personnes qui méritent un appel.",
+    "description": "Chaque candidat arrive avec une analyse de CV par IA, des scores d'entretien adaptés au poste et l'enregistrement complet. Consultez d'abord les preuves, puis débloquez les profils qui méritent un appel.",
     "ctaHiring": "Je recrute",
-    "ctaCandidate": "Je cherche un poste",
-    "reassurance": "10 crédits offerts aux employeurs. Toujours gratuit pour les professionnels.",
-    "photo": "Une recruteuse illustrée examine des CV à la loupe.",
+    "ctaCandidate": "Je cherche un emploi",
+    "reassurance": "10 crédits gratuits pour les employeurs. Toujours gratuit pour les professionnels.",
+    "photo": "Illustration : une recruteuse examine des CV à la loupe.",
     "skip": "Passer la présentation",
     "resume": {
-      "label": "Le CV de Vyshnavi Rao, à titre d'illustration : les mêmes affirmations que dans tous les CV.",
+      "label": "Le CV de Vyshnavi Rao, à titre d'illustration : les mêmes affirmations que dans tous les CV.",
       "kicker": "CV",
       "name": "Vyshnavi Rao",
       "role": "Ingénieure frontend · 7 ans",
@@ -30,7 +30,7 @@
       "jobs": [
         {
           "title": "Ingénieure frontend · Nimbus Labs",
-          "dates": "2021 – aujourd’hui"
+          "dates": "2021 – aujourd'hui"
         },
         {
           "title": "Développeuse UI · Brightpath",
@@ -46,23 +46,23 @@
     "eyebrow": "Pourquoi LetsHyre",
     "title": "Un CV vous dit ce que quelqu'un",
     "claims": "affirme.",
-    "shows": "Un entretien",
-    "interview": "vous le montre.",
+    "shows": "vous le montre.",
+    "interview": "Un entretien",
     "stages": [
       {
         "label": "Ce qui arrive sur votre bureau",
         "body": "Des centaines de CV qui se ressemblent, écrits pour impressionner.",
-        "photo": "Une pile de CV illustrée sous une loupe."
+        "photo": "Illustration : une pile de CV sous une loupe."
       },
       {
         "label": "Ce que LetsHyre fait d'abord",
         "body": "Chaque candidat passe un entretien IA adapté au poste avant que vous ne le voyiez.",
-        "photo": "Un candidat illustré explique ses réponses lors d'un entretien IA sur son ordinateur portable."
+        "photo": "Illustration : un candidat explique ses réponses lors d'un entretien IA sur son ordinateur portable."
       },
       {
         "label": "Ce que vous lisez avant l'appel",
-        "body": "Des scores, une grille d'évaluation et l'enregistrement, pour comparer la façon dont les gens réfléchissent.",
-        "photo": "Une intervieweuse et un candidat illustrés en conversation autour d'une petite table."
+        "body": "Des scores, une grille d'évaluation et l'enregistrement, pour comparer la façon dont les candidats réfléchissent.",
+        "photo": "Illustration : une recruteuse et un candidat discutent autour d'une petite table."
       }
     ]
   },
@@ -73,36 +73,36 @@
     "steps": [
       {
         "title": "Publiez une offre",
-        "body": "Collez votre description de poste. LetsHyre comprend le rôle, les compétences et l'expérience dont vous avez besoin.",
-        "photo": "Une recruteuse illustrée publie une offre d'emploi depuis sa tablette, à son bureau."
+        "body": "Collez votre fiche de poste. LetsHyre identifie le poste, les compétences et l'expérience recherchés.",
+        "photo": "Illustration : à son bureau, une recruteuse publie une offre d'emploi depuis sa tablette."
       },
       {
         "title": "Trouvez des candidats dans votre vivier",
-        "body": "Ouvrez le Vivier de candidats, sélectionnez votre offre publiée et allez dans « Candidats trouvés par l’IA ».",
-        "photo": "Une responsable du recrutement illustrée consulte sa tablette tandis que les meilleurs profils d'une foule de candidats sont entourés."
+        "body": "Ouvrez « Vivier de candidats », sélectionnez votre offre publiée, puis allez dans « Candidats trouvés par l'IA ».",
+        "photo": "Illustration : une responsable du recrutement consulte sa tablette tandis que les meilleurs profils d'une foule de candidats sont entourés."
       },
       {
-        "title": "Voir les analyses des candidats",
-        "body": "Comparez les candidats selon l’adéquation IA, les compétences, l’adéquation au poste, les entretiens et l’expérience, puis débloquez pour voir tous les détails.",
-        "photo": "Une candidate illustrée à côté de ses scores d'adéquation pour le poste, les compétences, les entretiens et l'expérience, les analyses complètes verrouillées."
+        "title": "Consultez l'analyse des candidats",
+        "body": "Comparez les candidats selon l'adéquation IA, les compétences, l'adéquation au poste, les entretiens et l'expérience, puis débloquez pour voir tous les détails.",
+        "photo": "Illustration : une candidate à côté de ses scores d'adéquation pour le poste, les compétences, les entretiens et l'expérience, l'analyse complète étant verrouillée."
       },
       {
         "title": "Contactez et recrutez",
-        "body": "Accédez au CV, à la vidéo d’entretien, à la grille d’évaluation et aux informations du candidat débloqué, puis contactez-le et poursuivez votre recrutement.",
-        "photo": "Une responsable du recrutement illustrée serre la main d'un candidat après leur mise en relation sur LetsHyre."
+        "body": "Accédez au CV, à la vidéo d'entretien, à la grille d'évaluation et aux informations du profil débloqué, puis contactez le candidat et poursuivez votre recrutement.",
+        "photo": "Illustration : une responsable du recrutement serre la main d'un candidat après leur mise en relation sur LetsHyre."
       }
     ],
     "cards": {
       "job": {
-        "label": "Une description de poste d'ingénieure frontend senior, avec quatre exigences repérées : React, TypeScript, 5 ans et plus, et télétravail.",
-        "kicker": "Description de poste",
-        "title": "Ingénieure frontend senior",
+        "label": "Une fiche de poste d'ingénieur frontend senior, avec quatre exigences repérées : React, TypeScript, 5 ans et plus, et télétravail.",
+        "kicker": "Fiche de poste",
+        "title": "Ingénieur frontend senior",
         "found": "4 exigences repérées",
         "chips": ["React", "TypeScript", "5 ans et plus", "Télétravail"]
       },
       "shortlist": {
-        "label": "Candidats trouvés par l’IA pour le poste Ingénieure frontend senior, classés par adéquation IA : Vyshnavi Rao 86, Arjun Mehta 74 et Meera Shah 68.",
-        "title": "Candidats trouvés par l’IA",
+        "label": "Candidats trouvés par l'IA pour le poste d'ingénieur frontend senior, classés par adéquation IA : Vyshnavi Rao 86, Arjun Mehta 74 et Meera Shah 68.",
+        "title": "Candidats trouvés par l'IA",
         "match": "Adéquation IA",
         "people": [
           {
@@ -123,7 +123,7 @@
         ]
       },
       "insights": {
-        "label": "Analyse de Vyshnavi Rao : adéquation IA de 86 sur 100, compétences 88, adéquation au poste 84, entretiens 78 et expérience 90. Tous les détails se débloquent avec un crédit.",
+        "label": "Analyse de Vyshnavi Rao : adéquation IA de 86 sur 100, compétences 88, adéquation au poste 84, entretiens 78 et expérience 90. Tous les détails se débloquent avec un crédit.",
         "kicker": "Analyse du candidat",
         "score": "86",
         "outOf": "/100",
@@ -157,14 +157,14 @@
       }
     },
     "hint": "Continuez à faire défiler pour parcourir les étapes",
-    "jump": "Aller à l'étape {{n}} : {{title}}"
+    "jump": "Aller à l'étape {{n}} : {{title}}"
   },
   "professionals": {
     "eyebrow": "Pour les professionnels",
     "title": "Un seul entretien.",
     "accent": "Visible pendant des mois.",
-    "body": "Elle a passé un entretien IA adapté au poste dans l'application de bureau, au moment qui lui convenait. Pendant 90 jours, sa grille reste dans le vivier de talents, où les employeurs qui recrutent pour son poste la trouvent. C'est gratuit pour les professionnels.",
-    "photo": "Un professionnel illustré se tient sous un projecteur, relié aux entreprises tout autour.",
+    "body": "Elle a passé un entretien IA adapté au poste dans l'application de bureau, au moment qui lui convenait. Pendant 90 jours, sa grille d'évaluation reste dans le vivier de talents, où les employeurs qui recrutent pour son métier la trouvent. C'est gratuit pour les professionnels.",
+    "photo": "Illustration : un professionnel sous un projecteur, relié aux entreprises qui l'entourent.",
     "interviews": [
       {
         "label": "Entretien 1",
@@ -185,17 +185,17 @@
     "download": "Télécharger l'application"
   },
   "pricing": {
-    "eyebrow": "Payez au déblocage",
+    "eyebrow": "Paiement au déblocage",
     "title": "Ne payez que pour les personnes",
     "accent": "que vous voulez rencontrer.",
-    "photo": "Une rangée de candidats se tient sur une plateforme LetsHyre, et celui que vous débloquez s'illumine en bleu.",
-    "body": "Comparez tout le monde gratuitement. Un crédit débloque un CV, les coordonnées et l'enregistrement, pour que vous puissiez prendre contact à votre façon.",
+    "photo": "Une rangée de candidats se tient sur une plateforme LetsHyre, et celui dont vous débloquez le profil s'illumine en bleu.",
+    "body": "Comparez tous les candidats gratuitement. Un crédit débloque un CV, les coordonnées et l'enregistrement, pour que vous puissiez prendre contact à votre façon.",
     "points": [
       "Sans abonnement",
       "Les crédits n'expirent jamais",
       "Gratuit pour les professionnels"
     ],
-    "cta": "Commencer avec 10 crédits offerts",
+    "cta": "Commencer avec 10 crédits gratuits",
     "more": "Voir les tarifs"
   },
   "faq": {
@@ -204,58 +204,58 @@
     "accent": "nos réponses.",
     "description": "Des réponses claires sur le fonctionnement de LetsHyre pour les employeurs et les professionnels.",
     "contact": {
-      "title": "Encore une question ?",
+      "title": "Encore une question ?",
       "body": "Envoyez-la-nous et l'équipe vous répondra.",
       "cta": "Nous contacter",
       "note": "nous les lisons toutes"
     },
     "items": [
       {
-        "q": "Qu'est-ce que LetsHyre ?",
-        "a": "LetsHyre est une plateforme de recrutement IA pour professionnels expérimentés. Les candidats sont vérifiés par l'analyse de CV par IA, des entretiens IA adaptés au poste et des grilles de compétences, et les employeurs les trouvent grâce au matching IA."
+        "q": "Qu'est-ce que LetsHyre ?",
+        "a": "LetsHyre est une plateforme de recrutement IA pour professionnels expérimentés. Les candidats sont vérifiés par une analyse de CV par IA, des entretiens IA adaptés au poste et des grilles de compétences, et les employeurs les trouvent grâce à la mise en correspondance par IA."
       },
       {
-        "q": "À qui s'adresse LetsHyre ?",
+        "q": "À qui s'adresse LetsHyre ?",
         "a": "Aux employeurs et équipes RH qui recrutent des profils expérimentés, et aux professionnels expérimentés, y compris en préavis, qui veulent plus qu'un CV pour parler d'eux."
       },
       {
-        "q": "Qu'obtient un employeur en débloquant un candidat ?",
+        "q": "Qu'obtient un employeur en débloquant un profil ?",
         "a": "Le CV, les coordonnées, les documents, la grille de compétences IA et l'enregistrement complet de l'entretien IA. Vous contactez ensuite le candidat et poursuivez le recrutement en dehors de LetsHyre."
       },
       {
-        "q": "Comment les candidats sont-ils évalués ?",
-        "a": "Chaque candidat passe des entretiens IA adaptés au poste, et chaque entretien produit une grille de compétences. LetsHyre la combine à l'analyse du CV pour afficher un score LetsHyre, une adéquation au poste et une adéquation des compétences pour chaque rôle."
+        "q": "Comment les candidats sont-ils évalués ?",
+        "a": "Chaque candidat passe des entretiens IA adaptés au poste, et chaque entretien produit une grille de compétences. LetsHyre la combine à l'analyse du CV pour afficher un score LetsHyre, une adéquation au poste et une adéquation des compétences pour chaque poste."
       },
       {
-        "q": "Combien d'entretiens un candidat peut-il passer ?",
+        "q": "Combien d'entretiens un candidat peut-il passer ?",
         "a": "Jusqu'à trois, pour trois postes différents ou plusieurs tentatives pour le même poste."
       },
       {
-        "q": "Pourquoi les profils durent-ils 90 jours ?",
+        "q": "Pourquoi les profils durent-ils 90 jours ?",
         "a": "Pour que les employeurs voient des personnes en recherche active. Un profil reste dans le vivier de talents pendant 90 jours après sa création."
       },
       {
-        "q": "LetsHyre est-il payant pour les professionnels ?",
-        "a": "Non. LetsHyre est gratuit pour les professionnels. Les employeurs paient en crédits uniquement lorsqu'ils débloquent un candidat."
+        "q": "LetsHyre est-il payant pour les professionnels ?",
+        "a": "Non. LetsHyre est gratuit pour les professionnels. Les employeurs paient en crédits uniquement lorsqu'ils débloquent un profil."
       },
       {
-        "q": "Toutes les fonctionnalités sont-elles disponibles ?",
+        "q": "Toutes les fonctionnalités sont-elles disponibles ?",
         "a": "LetsHyre est en accès anticipé et de nouvelles fonctionnalités arrivent. Si quelque chose vous manque, contactez-nous et dites-nous ce dont vous avez besoin."
       }
     ]
   },
   "final": {
-    "title": "Commencez avec des candidats pertinents,",
-    "accent": "pas avec une pile de CV.",
+    "title": "Commencez par des candidats pertinents,",
+    "accent": "pas par une pile de CV.",
     "description": "Et si c'est vous qu'on recrute, allez au-delà de votre CV.",
-    "photo": "Cinq professionnels illustrés côte à côte, reliés par un réseau de lignes."
+    "photo": "Illustration : cinq professionnels côte à côte, reliés par un réseau de lignes."
   },
   "chatbot": {
     "title": "Assistant LetsHyre",
     "subtitle": "Posez-nous vos questions",
-    "launcherAria": "Ouvrir l'assistant de discussion",
-    "greeting": "Des questions sur le recrutement ? Demandez-moi.",
+    "launcherAria": "Ouvrir l'assistant",
+    "greeting": "Des questions sur le recrutement ? Demandez-moi.",
     "dismiss": "Fermer",
-    "close": "Fermer la discussion"
+    "close": "Fermer la conversation"
   }
 }

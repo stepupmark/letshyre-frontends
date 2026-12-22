@@ -28,8 +28,8 @@
     "label": "Logo",
     "upload": "Importer un logo",
     "replace": "Remplacer le logo",
-    "hint": "Un PNG, JPG ou WebP de 5 Mo maximum. Il est affiché en entier : un logo carré convient le mieux.",
-    "tooLarge": "Le logo dépasse 5 Mo. Choisissez une image plus petite.",
+    "hint": "Un PNG, JPG ou WebP de 5 Mo maximum. Il est affiché en entier : un logo carré convient le mieux.",
+    "tooLarge": "Le logo dépasse 5 Mo. Choisissez une image plus petite.",
     "wrongType": "Utilisez une image PNG, JPG ou WebP."
   },
   "account": {
@@ -64,7 +64,7 @@
     "none": "Aucun document enregistré."
   },
   "errors": {
-    "email": "Saisissez un e-mail comme rh@entreprise.com.",
+    "email": "Saisissez un e-mail comme hr@company.com.",
     "address": "Saisissez l'adresse complète.",
     "industry": "Choisissez un secteur.",
     "linkedin": "Saisissez un lien linkedin.com, ou laissez vide.",
@@ -74,7 +74,7 @@
   "save": "Enregistrer les modifications",
   "saving": "Enregistrement…",
   "saved": "Informations de l'entreprise enregistrées",
-  "saveFailed": "Cela n'a pas été enregistré. Vos modifications sont conservées ; réessayez.",
+  "saveFailed": "Cela n'a pas été enregistré. Vos modifications sont conservées ; réessayez.",
   "editCompany": "Modifier l'entreprise",
   "back": "Retour au profil de l'entreprise",
   "loadFailed": "Le profil de l'entreprise n'a pas pu être chargé",
@@ -96,17 +96,17 @@
     "linkedin": "Ajouter votre page LinkedIn"
   },
   "verification": {
-    "verified": "Les candidats voient un badge vérifié sur vos offres.",
+    "verified": "Les candidats voient un badge « Vérifiée » sur vos offres.",
     "pending": "Nous vérifions vos informations. Cela prend généralement un jour ouvré.",
-    "rejected": "Quelque chose ne correspondait pas. Contactez le support pour corriger vos informations."
+    "rejected": "Certaines informations ne correspondent pas. Contactez le support pour les corriger."
   },
   "edit": {
     "title": "Modifier l'entreprise",
     "lead": "Les modifications apparaissent tout de suite sur vos offres."
   },
   "leave": {
-    "title": "Quitter sans enregistrer ?",
-    "body": "Vos modifications des informations de l'entreprise seront perdues.",
+    "title": "Quitter sans enregistrer ?",
+    "body": "Les modifications apportées aux informations de l'entreprise seront perdues.",
     "confirm": "Abandonner les modifications"
   }
 }

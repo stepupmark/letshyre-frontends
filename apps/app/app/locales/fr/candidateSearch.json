@@ -1,21 +1,21 @@
 {
   "title": "Trouver des candidats",
-  "lead": "Cherchez parmi toutes les personnes qui ont passé un entretien IA, puis débloquez celles qui méritent une conversation.",
+  "lead": "Cherchez parmi toutes les personnes qui ont passé un entretien IA, puis débloquez le profil de celles qui méritent un échange.",
   "searchLabel": "Rechercher par poste ou compétence",
   "searchPlaceholder": "Essayez DevOps engineer, React ou Data analyst",
   "clearSearch": "Effacer la recherche",
   "searching": "Recherche en cours",
   "start": {
     "title": "Cherchez dans tous les entretiens IA",
-    "body": "Saisissez un poste ou une compétence ci-dessus. Les résultats s’affichent en liste ; ouvrez une personne pour voir son profil et la débloquer."
+    "body": "Saisissez un poste ou une compétence ci-dessus. Les résultats s'affichent en liste ; ouvrez une personne pour voir son profil et le débloquer."
   },
-  "count_one": "<n>{{count}}</n> candidat correspond à « {{search}} »",
-  "count_many": "<n>{{count}}</n> candidats correspondent à « {{search}} »",
-  "count_other": "<n>{{count}}</n> candidats correspondent à « {{search}} »",
-  "emptyTitle": "Personne ne correspond à « {{search}} »",
+  "count_one": "<n>{{count}}</n> candidat correspond à « {{search}} »",
+  "count_many": "<n>{{count}}</n> candidats correspondent à « {{search}} »",
+  "count_other": "<n>{{count}}</n> candidats correspondent à « {{search}} »",
+  "emptyTitle": "Personne ne correspond à « {{search}} »",
   "emptyBody": "Essayez un poste plus large, ou cherchez plutôt une compétence.",
   "emptyFiltered": "Essayez moins de filtres, ou un poste plus large.",
-  "errorTitle": "La recherche n’a pas abouti.",
+  "errorTitle": "La recherche n'a pas abouti.",
   "errorBody": "Vérifiez votre connexion et réessayez.",
   "card": {
     "unnamed": "Candidat sans nom",
@@ -28,20 +28,20 @@
     "moreSkills": "+{{n}}"
   },
   "preview": {
-    "interviewedFor": "Entretien pour {{role}}",
+    "interviewedFor": "Entretien passé pour {{role}}",
     "education": "Formation",
     "skills": "Compétences"
   },
   "filters": {
     "title": "Filtres",
     "experience": "Expérience",
-    "experienceLabel": "Années d’expérience",
+    "experienceLabel": "Années d'expérience",
     "any": "Toutes",
     "rangeShort": "{{min}}–{{max}}",
     "minShort": "{{min}}+",
     "range": "{{min}}–{{max}} ans",
     "minYears": "{{min}}+ ans",
-    "upTo": "Jusqu’à {{max}} ans",
+    "upTo": "Jusqu'à {{max}} ans",
     "custom": "Plage personnalisée",
     "min": "Au moins",
     "max": "Au plus",

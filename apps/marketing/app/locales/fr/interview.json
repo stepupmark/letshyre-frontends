@@ -13,20 +13,20 @@
     },
     "signIn": {
       "title": "Connectez-vous",
-      "desc": "Ouvrez l'application et connectez-vous avec votre compte candidat. Nouveau sur LetsHyre ? <reg>Créez d'abord un compte</reg>. Il contient vos créneaux d'entretien, votre photo de profil et vos résultats."
+      "desc": "Ouvrez l'application et connectez-vous avec votre compte candidat. Nouveau sur LetsHyre ? <reg>Créez d'abord un compte</reg>. Il regroupe vos entretiens disponibles, votre photo de profil et vos résultats."
     },
     "dashboard": {
       "title": "Ouvrez votre tableau de bord",
-      "desc": "Votre tableau de bord affiche votre profil et les créneaux d'entretien qui vous sont ouverts. Quand vous cliquez sur Passer l'entretien, l'application lance une rapide vérification de sécurité avant d'ouvrir quoi que ce soit."
+      "desc": "Votre tableau de bord affiche votre profil et les entretiens qui vous sont ouverts. Quand vous cliquez sur « Take Interview », l'application lance une rapide vérification de sécurité avant d'ouvrir quoi que ce soit."
     },
     "clearEnv": {
       "title": "Fermez les autres applications",
-      "desc": "La vérification de sécurité recherche les applications qui pourraient fausser l'entretien, comme les navigateurs web, les enregistreurs d'écran, les assistants IA et les outils d'appel vidéo. Fermez tout ce qu'elle signale pour continuer.",
-      "tip": "Fermez toutes les autres applications avant de cliquer sur Passer l'entretien."
+      "desc": "La vérification de sécurité recherche les applications qui pourraient nuire à l'équité de l'entretien, comme les navigateurs web, les enregistreurs d'écran, les assistants IA et les outils d'appel vidéo. Fermez tout ce qu'elle signale pour continuer.",
+      "tip": "Fermez toutes les autres applications avant de cliquer sur « Take Interview »."
     },
     "permissions": {
-      "title": "Autorisez la caméra, le micro et l'écran",
-      "desc": "L'application demande l'accès à votre micro, votre caméra et votre écran. Les trois sont nécessaires pour surveiller l'entretien. Autorisez chacun lorsque votre ordinateur le demande."
+      "title": "Autorisez l'accès à la caméra, au micro et à l'écran",
+      "desc": "L'application demande l'accès à votre micro, votre caméra et votre écran. Les trois sont nécessaires pour surveiller l'entretien : autorisez chaque accès lorsque votre ordinateur le demande."
     },
     "verifyId": {
       "title": "Vérifiez votre identité",
@@ -35,7 +35,7 @@
     },
     "chooseRole": {
       "title": "Choisissez votre poste",
-      "desc": "Sélectionnez le poste pour lequel vous passez l'entretien. Vous pouvez garder celui de votre inscription ou choisir un autre créneau si plusieurs vous sont ouverts."
+      "desc": "Sélectionnez le poste pour lequel vous passez l'entretien. Vous pouvez garder celui de votre inscription ou en choisir un autre si plusieurs entretiens vous sont ouverts."
     },
     "begin": {
       "title": "Commencez votre entretien",
@@ -60,7 +60,7 @@
       },
       "microphone": {
         "title": "Un micro",
-        "desc": "Utilisé pour l'enregistrement vocal et vos réponses orales."
+        "desc": "Utilisé pour enregistrer votre voix de référence et vos réponses orales."
       },
       "internet": {
         "title": "Une connexion internet stable",
@@ -74,11 +74,11 @@
   },
   "privacy": {
     "title": "Ce que nous enregistrons et pourquoi",
-    "body": "Pendant l'entretien, nous enregistrons votre caméra, votre micro et votre écran. Les employeurs qui débloquent votre profil peuvent regarder l'enregistrement avec votre évaluation IA. Votre photo en direct est comparée à votre photo de profil pour confirmer qu'il s'agit bien de vous. Consultez la <pp>politique de confidentialité</pp> pour en savoir plus."
+    "body": "Pendant l'entretien, nous enregistrons votre caméra, votre micro et votre écran. Les employeurs qui débloquent votre profil peuvent regarder l'enregistrement avec votre grille d'évaluation IA. Votre photo en direct est comparée à votre photo de profil pour confirmer qu'il s'agit bien de vous. Consultez la <pp>politique de confidentialité</pp> pour en savoir plus."
   },
   "cta": {
-    "title": "Quand vous serez prêt",
-    "desc": "Téléchargez l'application de bureau, connectez-vous et cliquez sur Passer l'entretien lorsque vous êtes prêt.",
+    "title": "Dès que vous serez prêt",
+    "desc": "Téléchargez l'application de bureau, connectez-vous et cliquez sur « Take Interview » lorsque vous êtes prêt.",
     "button": "Télécharger l'application",
     "secondary": "Créer un compte"
   },

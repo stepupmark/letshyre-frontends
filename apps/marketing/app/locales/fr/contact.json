@@ -1,7 +1,7 @@
 {
   "info": {
-    "title": "Contactez <hl>notre équipe</hl>",
-    "description": "Des questions sur les entretiens IA, les rapports de candidats, les forfaits, les crédits ou des problèmes techniques ? Nos spécialistes du support sont là pour vous aider."
+    "title": "Échangez avec <hl>l'équipe LetsHyre</hl>",
+    "description": "Des questions sur les entretiens IA, les rapports de candidats, les formules de recrutement, les crédits ou un problème technique ? Notre équipe de support est là pour vous aider."
   },
   "form": {
     "title": "Envoyer un message",
@@ -13,7 +13,7 @@
     },
     "privacy": "Nous respectons votre vie privée. En soumettant vos informations, vous acceptez la <pp>politique de confidentialité</pp> de LetsHyre.",
     "submit": "Envoyer le message",
-    "sending": "Envoi...",
+    "sending": "Envoi…",
     "successTitle": "Message envoyé",
     "successBody": "Merci de nous avoir contactés. Notre équipe de support a bien reçu votre message et vous répondra sous peu.",
     "validation": {
@@ -34,7 +34,7 @@
     },
     "sendAnother": "Envoyer un autre message",
     "topics": {
-      "sales": "Demande d'offre sur mesure"
+      "sales": "Demande de formule sur mesure"
     },
     "errors": {
       "generic": "Nous n'avons pas pu envoyer votre message. Réessayez dans un instant.",
@@ -64,23 +64,23 @@
       "copied": "Adresse e-mail copiée"
     },
     "employers": {
-      "title": "Vous comparez les offres ?",
+      "title": "Vous comparez les formules ?",
       "link": "Voir les tarifs"
     },
     "candidates": {
-      "title": "Vous préparez un entretien ?",
-      "link": "Lire le guide d'entretien"
+      "title": "Vous préparez un entretien ?",
+      "link": "Lire le guide de l'entretien"
     },
     "replyTime": "Notre équipe répond généralement sous 2 à 4 heures."
   },
   "meta": {
-    "title": "Contacter les ventes et le support LetsHyre | letshyre.ai",
-    "description": "Des questions sur les entretiens IA, les bilans, les offres ou les crédits ? Écrivez à l'équipe LetsHyre, nous vous répondrons.",
+    "title": "Contact commercial et support LetsHyre | letshyre.ai",
+    "description": "Des questions sur les entretiens IA, les grilles d'évaluation, les formules ou les crédits ? Écrivez à l'équipe LetsHyre, nous vous répondrons.",
     "name": "Contacter LetsHyre",
-    "schemaDescription": "Joignez le support et les ventes de LetsHyre.",
+    "schemaDescription": "Joignez le support et l'équipe commerciale de LetsHyre.",
     "crumb": "Contact"
   },
   "next": {
-    "title": "Et ensuite"
+    "title": "La suite"
   }
 }

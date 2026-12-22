@@ -1,7 +1,7 @@
 {
   "title": "Guide de l'entretien",
-  "lead": "Du téléchargement à votre première question : voici le déroulé, étape par étape.",
-  "tip": "Astuce :",
+  "lead": "Du téléchargement à votre première question : voici le déroulé, étape par étape.",
+  "tip": "Astuce :",
   "needTitle": "Ce qu'il vous faut",
   "needs": {
     "camera": "Une caméra qui fonctionne",
@@ -9,7 +9,7 @@
     "screen": "Le partage d'écran",
     "room": "Une pièce calme et bien éclairée"
   },
-  "mobileNote": "Les entretiens se passent sur un ordinateur. Ouvrez cette page dessus pour obtenir l'application.",
+  "mobileNote": "Les entretiens se déroulent sur ordinateur. Ouvrez-y cette page pour télécharger l'application.",
   "phases": {
     "setup": "Installation",
     "security": "Contrôles de sécurité",
@@ -26,7 +26,7 @@
     },
     "dashboard": {
       "title": "Commencer depuis votre tableau de bord",
-      "body": "Sélectionnez Passer l'entretien. L'application vérifie votre ordinateur avant que quoi que ce soit d'autre ne s'ouvre."
+      "body": "Sélectionnez « Take Interview ». L'application vérifie votre ordinateur avant que quoi que ce soit d'autre ne s'ouvre."
     },
     "clearEnv": {
       "title": "Fermer les autres applications",
@@ -48,13 +48,13 @@
     },
     "begin": {
       "title": "Commencer",
-      "body": "L'entretien s'ouvre en plein écran avec l'enregistrement actif. Répondez à chaque question dans le temps imparti ; vous pouvez passer d'une question à l'autre jusqu'à la fin du minuteur."
+      "body": "L'entretien s'ouvre en plein écran avec l'enregistrement actif. Répondez à chaque question dans le temps imparti ; vous pouvez passer d'une question à l'autre jusqu'à la fin du minuteur."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Se connecter",
-    "takeInterview": "Passer l'entretien",
+    "takeInterview": "Take Interview",
     "clear": "Tout est prêt",
     "camera": "Caméra",
     "mic": "Micro",

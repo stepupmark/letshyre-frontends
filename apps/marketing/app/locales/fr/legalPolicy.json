@@ -12,7 +12,7 @@
         "blocks": [
           {
             "type": "subheading",
-            "text": "Informations sur les Candidats :"
+            "text": "Informations sur les candidats :"
           },
           {
             "type": "p",
@@ -25,8 +25,8 @@
               "Adresse e-mail",
               "Numéro de téléphone",
               "CV",
-              "Historique professionnel",
-              "Qualifications académiques",
+              "Parcours professionnel",
+              "Diplômes et formation",
               "Compétences et expérience professionnelles",
               "Réponses aux entretiens IA",
               "Grilles d'évaluation d'entretien",
@@ -35,7 +35,7 @@
           },
           {
             "type": "subheading",
-            "text": "Informations sur les Employeurs :"
+            "text": "Informations sur les employeurs :"
           },
           {
             "type": "p",
@@ -55,7 +55,7 @@
           },
           {
             "type": "subheading",
-            "text": "Informations Techniques :"
+            "text": "Informations techniques :"
           },
           {
             "type": "p",
@@ -87,7 +87,7 @@
             "items": [
               "Créer et gérer les comptes utilisateurs",
               "Mettre en relation les candidats avec des opportunités d'emploi pertinentes",
-              "Mener des entretiens IA basés sur le poste",
+              "Mener des entretiens IA adaptés au poste",
               "Générer des grilles d'évaluation d'entretien et des analyses de candidats",
               "Faciliter les processus de recrutement et d'embauche",
               "Améliorer la performance de la plateforme et l'expérience utilisateur",
@@ -103,7 +103,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre utilise des technologies d'intelligence artificielle pour mener des entretiens basés sur le poste et générer des grilles d'évaluation et des analyses d'entretien."
+            "text": "LetsHyre utilise des technologies d'intelligence artificielle pour mener des entretiens adaptés au poste et générer des grilles d'évaluation et des analyses d'entretien."
           },
           {
             "type": "p",
@@ -132,7 +132,7 @@
           },
           {
             "type": "p",
-            "text": "Les grilles d'évaluation et analyses générées par IA sont destinées à aider les employeurs à évaluer les candidats et ne garantissent pas d'issue favorable à l'embauche."
+            "text": "Les grilles d'évaluation et analyses générées par IA sont destinées à aider les employeurs à évaluer les candidats et ne garantissent aucun résultat d'embauche."
           }
         ]
       },
@@ -155,7 +155,7 @@
           },
           {
             "type": "p",
-            "text": "Les profils de candidats peuvent être mis en correspondance et présentés aux employeurs en fonction des exigences du poste, de la pertinence du rôle, des compétences, de l'expérience et d'autres critères de correspondance."
+            "text": "Les profils de candidats peuvent être mis en correspondance et présentés aux employeurs en fonction des exigences du poste, de la pertinence du profil pour ce poste, des compétences, de l'expérience et d'autres critères de correspondance."
           },
           {
             "type": "p",
@@ -163,7 +163,7 @@
           },
           {
             "type": "p",
-            "text": "Les employeurs sont responsables de l'utilisation des informations des candidats uniquement à des fins de recrutement légitimes et conformément aux lois applicables."
+            "text": "Les employeurs sont tenus d'utiliser les informations des candidats uniquement à des fins de recrutement légitimes et conformément aux lois applicables."
           },
           {
             "type": "p",
@@ -177,11 +177,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Afin de maintenir un vivier de talents de haute qualité et activement disponible, les profils des candidats restent actifs sur la plateforme pendant une durée maximale de 90 jours à compter de la date de création du profil."
+            "text": "Afin de maintenir un vivier de talents de qualité et réellement disponibles, les profils des candidats restent actifs sur la plateforme pendant une durée maximale de 90 jours à compter de leur date de création."
           },
           {
             "type": "p",
-            "text": "Les candidats peuvent mettre à jour les informations de leur profil pendant cette période et participer à des entretiens IA supplémentaires, y compris des reprises pour le même poste ou des entretiens pour d'autres postes, conformément aux politiques de la plateforme."
+            "text": "Les candidats peuvent mettre à jour les informations de leur profil pendant cette période et participer à des entretiens IA supplémentaires, y compris de nouvelles tentatives pour le même poste ou des entretiens pour d'autres postes, conformément aux politiques de la plateforme."
           },
           {
             "type": "p",
@@ -189,7 +189,7 @@
           },
           {
             "type": "p",
-            "text": "À l'expiration de la période de 90 jours, les profils des candidats peuvent être définitivement retirés du vivier de candidats actifs de LetsHyre."
+            "text": "À l'expiration de la période de 90 jours, les profils des candidats peuvent être définitivement retirés du vivier actif de LetsHyre."
           },
           {
             "type": "p",
@@ -211,7 +211,7 @@
               "Accéder à leurs informations personnelles",
               "Demander la correction d'informations inexactes",
               "Demander la suppression de leur compte",
-              "Demander le retrait de leurs informations personnelles lorsque la loi le permet"
+              "Demander le retrait de leurs informations personnelles lorsque la loi applicable le prévoit"
             ]
           },
           {
@@ -230,7 +230,7 @@
           },
           {
             "type": "p",
-            "text": "Bien que nous prenions des mesures appropriées pour protéger les informations, aucune méthode de stockage électronique ou de transmission sur Internet ne peut être garantie totalement sécurisée."
+            "text": "Bien que nous prenions des mesures appropriées pour protéger les informations, aucune méthode de stockage électronique ou de transmission sur Internet ne peut être garantie comme totalement sécurisée."
           }
         ]
       },
@@ -244,36 +244,36 @@
           },
           {
             "type": "subheading",
-            "text": "Cookies nécessaires :"
+            "text": "Cookies nécessaires :"
           },
           {
             "type": "p",
-            "text": "Ils sont toujours actifs. La plateforme en a besoin pour fonctionner, ou ils mémorisent un choix que vous avez fait :"
+            "text": "Ils sont toujours actifs. La plateforme en a besoin pour fonctionner, ou ils mémorisent un choix que vous avez fait :"
           },
           {
             "type": "ul",
             "items": [
               [
                 {
-                  "highlight": "Connexion :"
+                  "highlight": "Connexion :"
                 },
                 " refresh_token et refresh_csrf vous gardent connecté et protègent votre session jusqu'à votre déconnexion ou son expiration."
               ],
               [
                 {
-                  "highlight": "Langue :"
+                  "highlight": "Langue :"
                 },
                 " lh_locale mémorise la langue que vous avez choisie pendant 1 an."
               ],
               [
                 {
-                  "highlight": "Choix des cookies :"
+                  "highlight": "Choix des cookies :"
                 },
                 " lh_consent mémorise pendant environ 6 mois si vous avez accepté ou refusé les cookies d'analyse."
               ],
               [
                 {
-                  "highlight": "Barre latérale :"
+                  "highlight": "Barre latérale :"
                 },
                 " sidebar_state mémorise pendant 7 jours si la barre latérale de votre tableau de bord est ouverte ou fermée."
               ]
@@ -285,7 +285,7 @@
           },
           {
             "type": "subheading",
-            "text": "Cookies d'analyse :"
+            "text": "Cookies d'analyse :"
           },
           {
             "type": "p",
@@ -293,7 +293,7 @@
           },
           {
             "type": "subheading",
-            "text": "Cookies d'autres services :"
+            "text": "Cookies d'autres services :"
           },
           {
             "type": "p",
@@ -301,11 +301,11 @@
           },
           {
             "type": "subheading",
-            "text": "Vos choix :"
+            "text": "Vos choix :"
           },
           {
             "type": "p",
-            "text": "Vous pouvez modifier votre réponse à tout moment via « Paramètres des cookies » en bas de notre site. Vous pouvez aussi bloquer ou supprimer les cookies dans les paramètres de votre navigateur, mais vous pourriez être déconnecté et certaines fonctionnalités pourraient ne plus fonctionner correctement."
+            "text": "Vous pouvez modifier votre réponse à tout moment via « Paramètres des cookies » en bas de notre site. Vous pouvez aussi bloquer ou supprimer les cookies dans les paramètres de votre navigateur, mais vous pourriez être déconnecté et certaines fonctionnalités pourraient ne plus fonctionner correctement."
           }
         ]
       },
@@ -349,7 +349,7 @@
             "type": "contact",
             "intro": "Pour toute question, demande ou préoccupation relative à la confidentialité, veuillez contacter :",
             "emailLabel": "E-mail :",
-            "team": "Équipe Support LetsHyre"
+            "team": "Équipe de support LetsHyre"
           }
         ]
       }
@@ -360,7 +360,7 @@
     "readTime": "~{{count}} min de lecture",
     "backToTop": "Retour en haut",
     "translationNotice": "Ceci est une traduction fournie à titre indicatif. Le texte officiel est la <en>version anglaise</en>.",
-    "lastUpdated": "Dernière mise à jour : {{date}}"
+    "lastUpdated": "Dernière mise à jour : {{date}}"
   },
   "meta": {
     "title": "Politique de confidentialité | letshyre.ai",

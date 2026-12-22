@@ -4,18 +4,18 @@
   "you": "Vous",
   "assistant": "Assistant",
   "greeting": "Bonjour, je suis l'assistant LetsHyre.",
-  "ask": "Comment puis-je vous aider ?",
-  "askName": "Bonjour {{name}}, comment puis-je vous aider ?",
+  "ask": "Comment puis-je vous aider ?",
+  "askName": "Bonjour {{name}}, comment puis-je vous aider ?",
   "hint": {
-    "employer": "Posez n'importe quelle question sur votre recrutement. Celles-ci reviennent souvent sur cette page :",
-    "candidate": "Posez n'importe quelle question sur votre recherche d'emploi. Celles-ci reviennent souvent sur cette page :"
+    "employer": "Posez n'importe quelle question sur votre recrutement. Celles-ci reviennent souvent sur cette page :",
+    "candidate": "Posez n'importe quelle question sur votre recherche d'emploi. Celles-ci reviennent souvent sur cette page :"
   },
   "intro": {
-    "employer": "Posez vos questions sur les offres, les candidats ou les crédits, ou commencez par une question ci-dessous.",
-    "candidate": "Posez vos questions sur les candidatures, l'entretien ou votre profil, ou commencez par une question ci-dessous."
+    "employer": "Posez vos questions avec vos propres mots sur les offres, les candidats ou les crédits, ou commencez par une question ci-dessous.",
+    "candidate": "Posez vos questions avec vos propres mots sur les candidatures, l'entretien ou votre profil, ou commencez par une question ci-dessous."
   },
   "input": "Poser une question",
-  "try": "Essayez « {{question}} »",
+  "try": "Essayez « {{question}} »",
   "enterHint": "Entrée pour envoyer · Maj + Entrée pour aller à la ligne",
   "send": "Envoyer",
   "stop": "Arrêter la réponse",
@@ -30,34 +30,34 @@
   "copy": "Copier la réponse",
   "copied": "Copié",
   "latest": "Nouvelle réponse",
-  "askNext": "Question suivante",
+  "askNext": "À demander ensuite",
   "topics": {
     "jobs": "Offres",
     "candidates": "Candidats",
     "billing": "Crédits et facturation",
-    "applying": "Postuler",
+    "applying": "Candidatures",
     "interview": "L'entretien IA",
-    "profile": "Profil et scorecard"
+    "profile": "Profil et grille d'évaluation"
   },
   "prompts": {
-    "firstJob": "Comment publier ma première offre ?",
-    "readScorecard": "Comment lire la grille d'un candidat ?",
-    "credits": "Comment fonctionnent les crédits ?",
-    "betterJob": "Comment rédiger une offre qui obtient de meilleures correspondances ?",
-    "pauseJob": "Comment suspendre ou fermer une offre ?",
-    "matchScore": "Comment le score de correspondance est-il calculé ?",
-    "unlockCost": "Combien coûte le déblocage d'un candidat ?",
-    "shareScorecard": "Comment partager une grille avec mon équipe ?",
-    "gstInvoice": "Puis-je obtenir une facture avec GST ?",
-    "findFit": "Comment trouver des offres qui me correspondent ?",
-    "howInterview": "Comment fonctionne l'entretien IA ?",
-    "afterApply": "Que se passe-t-il après ma candidature ?",
-    "shortlist": "Comment les employeurs choisissent-ils qui présélectionner ?",
-    "ownScore": "Comment ma grille est-elle calculée ?",
-    "retake": "Puis-je repasser l'entretien ?",
-    "standOut": "Comment faire ressortir mon profil ?",
-    "whoSees": "Qui peut voir mes documents ?",
-    "needForInterview": "De quoi ai-je besoin pour l'entretien ?",
-    "connectionDrops": "Que se passe-t-il si ma connexion coupe pendant l'entretien ?"
+    "firstJob": "Comment publier ma première offre ?",
+    "readScorecard": "Comment lire la grille d'évaluation d'un candidat ?",
+    "credits": "Comment fonctionnent les crédits ?",
+    "betterJob": "Comment rédiger une offre pour obtenir de meilleurs profils ?",
+    "pauseJob": "Comment suspendre ou fermer une offre ?",
+    "matchScore": "Comment le score de correspondance est-il calculé ?",
+    "unlockCost": "Combien coûte le déblocage d'un profil ?",
+    "shareScorecard": "Comment partager une grille d'évaluation avec mon équipe ?",
+    "gstInvoice": "Puis-je obtenir une facture avec GST ?",
+    "findFit": "Comment trouver des offres qui me correspondent ?",
+    "howInterview": "Comment fonctionne l'entretien IA ?",
+    "afterApply": "Que se passe-t-il après ma candidature ?",
+    "shortlist": "Comment les employeurs choisissent-ils qui présélectionner ?",
+    "ownScore": "Comment ma grille d'évaluation est-elle calculée ?",
+    "retake": "Puis-je repasser l'entretien ?",
+    "standOut": "Comment faire ressortir mon profil ?",
+    "whoSees": "Qui peut voir mes documents ?",
+    "needForInterview": "De quoi ai-je besoin pour l'entretien ?",
+    "connectionDrops": "Que se passe-t-il si ma connexion est coupée pendant l'entretien ?"
   }
 }

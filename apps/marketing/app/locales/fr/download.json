@@ -1,13 +1,13 @@
 {
   "title": "Téléchargez l'application d'entretien LetsHyre",
-  "subtitle": "Obtenez l'application de bureau sécurisée pour commencer votre session d'entretien stable et sans distraction.",
+  "subtitle": "Obtenez l'application de bureau sécurisée pour passer votre entretien dans de bonnes conditions, sans interruption ni distraction.",
   "platforms": {
     "title": "Choisissez votre plateforme"
   },
   "features": {
     "distractionFree": "Lance l'entretien en plein écran",
     "stable": "Vérifie les applications bloquées avant de commencer",
-    "secure": "Surveillé par caméra, micro et écran"
+    "secure": "Surveillance par caméra, micro et écran"
   },
   "loading": "Recherche de la dernière version…",
   "comingSoon": "Bientôt disponible",
@@ -34,41 +34,41 @@
     "version": "Version {{version}}",
     "notYet": "Pas encore disponible",
     "error": "Impossible de vérifier la dernière version.",
-    "unsupported": "L'application d'entretien fonctionne sur un ordinateur Windows. Ouvrez cette page sur celui-ci pour la télécharger.",
+    "unsupported": "L'application d'entretien fonctionne sur un ordinateur Windows. Ouvrez-y cette page pour la télécharger.",
     "installer": "Programme d'installation {{type}}"
   },
   "install": {
     "title": "Du téléchargement à l'entretien",
     "download": "Enregistrez le programme d'installation depuis cette page. C'est un seul fichier.",
     "install": "Ouvrez le fichier et suivez les instructions. Windows peut vous demander de confirmer avant de l'exécuter.",
-    "interview": "Ouvrez LetsHyre, <signIn>connectez-vous</signIn> avec votre compte candidat et cliquez sur Passer l'entretien."
+    "interview": "Ouvrez LetsHyre, <signIn>connectez-vous</signIn> avec votre compte candidat et cliquez sur « Take Interview »."
   },
   "faq": {
     "title": "Questions fréquentes",
     "items": [
       {
-        "q": "Quels ordinateurs sont pris en charge ?",
-        "a": "Les ordinateurs Windows. La version macOS arrive bientôt et cette page la proposera dès qu’elle sera prête."
+        "q": "Quels ordinateurs sont pris en charge ?",
+        "a": "Les ordinateurs Windows. La version macOS arrive bientôt et cette page la proposera dès qu'elle sera prête."
       },
       {
-        "q": "Qu'utilise l'application pendant l'entretien ?",
+        "q": "Qu'utilise l'application pendant l'entretien ?",
         "a": "Votre caméra, votre micro et votre écran, pour que l'entretien puisse être surveillé. Avant de commencer, elle vérifie aussi qu'aucune application bloquée n'est ouverte."
       },
       {
-        "q": "Ai-je besoin d’un compte ?",
-        "a": "Oui. Connectez-vous avec le compte candidat utilisé pour postuler, puis cliquez sur Take Interview."
+        "q": "Ai-je besoin d'un compte ?",
+        "a": "Oui. Connectez-vous avec le compte candidat utilisé pour postuler, puis cliquez sur « Take Interview »."
       },
       {
-        "q": "Comment désinstaller l’application ?",
+        "q": "Comment désinstaller l'application ?",
         "a": "Ouvrez Paramètres, allez dans Applications, trouvez LetsHyre dans la liste et choisissez Désinstaller."
       }
     ]
   },
   "meta": {
     "title": "Télécharger l'application de bureau | letshyre.ai",
-    "description": "Installez l'application de bureau LetsHyre pour Windows et passez votre entretien dans un environnement stable et surveillé.",
+    "description": "Installez l'application de bureau LetsHyre pour Windows et passez votre entretien dans un environnement stable, surveillé et sans distraction.",
     "name": "Télécharger l'application de bureau LetsHyre",
     "schemaDescription": "Obtenez l'application de bureau LetsHyre pour Windows.",
-    "crumb": "Télécharger"
+    "crumb": "Téléchargement"
   }
 }

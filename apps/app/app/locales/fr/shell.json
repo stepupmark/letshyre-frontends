@@ -15,7 +15,7 @@
     "jobs": "Offres",
     "candidatePool": "Vivier de candidats",
     "findCandidates": "Trouver des candidats",
-    "unlocked": "Candidats débloqués",
+    "unlocked": "Profils débloqués",
     "invitations": "Invitations",
     "companyProfile": "Profil de l'entreprise",
     "team": "Équipe",
@@ -23,7 +23,7 @@
     "billing": "Facturation",
     "findJobs": "Trouver des offres",
     "applications": "Mes candidatures",
-    "scorecards": "Grilles",
+    "scorecards": "Grilles d'évaluation",
     "profile": "Profil",
     "interviewGuide": "Guide de l'entretien",
     "assistant": "Assistant"
@@ -42,15 +42,15 @@
       "jobs": "offres annonces candidats postes",
       "candidatePool": "talents correspondances candidats",
       "findCandidates": "recherche talents personnes poste compétence",
-      "unlocked": "contacts sélection comparer",
+      "unlocked": "coordonnées présélection comparer candidats",
       "invitations": "e-mail inviter modèles envoyer candidats entretien",
       "companyProfile": "entreprise vérification logo informations",
       "team": "membres collègues inviter",
-      "sharedLinks": "partager évaluations liens",
+      "sharedLinks": "partager grilles évaluations liens",
       "billing": "factures crédits paiements reçus",
       "findJobs": "chercher postes offres travail",
       "applications": "candidature statut progression",
-      "scorecards": "résultats entretiens scores",
+      "scorecards": "résultats entretiens évaluations scores",
       "profile": "CV informations compte",
       "interviewGuide": "entraînement conseils préparation",
       "assistant": "aide chat questions"
@@ -62,7 +62,7 @@
     "label_other": "{{count}} crédits",
     "add": "Ajouter des crédits",
     "loading": "Chargement des crédits",
-    "low": "Bientôt épuisé : {{balance}}"
+    "low": "Bientôt épuisé : {{balance}}"
   },
   "user": {
     "menu": "Menu du compte",
@@ -88,7 +88,7 @@
   },
   "tips": {
     "search": {
-      "title": "Allez partout",
+      "title": "Accédez à tout",
       "body": "Trouvez une page ou une action sans quitter ce que vous faites."
     },
     "credits": {

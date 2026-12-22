@@ -17,8 +17,8 @@
     "latest": "Nouvelle réponse",
     "messagesLabel": "Messages de la discussion",
     "welcome": {
-      "title": "Que souhaitez-vous savoir ?",
-      "hint": "Posez une question sur le recrutement ou la recherche d’emploi, ou choisissez-en une."
+      "title": "Que souhaitez-vous savoir ?",
+      "hint": "Posez une question sur le recrutement ou la recherche d'emploi, ou choisissez-en une."
     },
     "topics": {
       "about": "Pour commencer",
@@ -29,26 +29,26 @@
       "what": "Qu'est-ce que LetsHyre ?",
       "free": "Est-ce gratuit pour commencer ?",
       "employersHow": "Comment ça marche pour les employeurs ?",
-      "employersCost": "Combien coûte un recrutement ?",
-      "employersInterview": "Comment fonctionnent les entretiens par IA ?",
+      "employersCost": "Combien coûte un recrutement ?",
+      "employersInterview": "Comment fonctionnent les entretiens IA ?",
       "seekersHow": "Comment ça marche pour les candidats ?",
-      "seekersInterview": "Comment préparer mon entretien ?",
-      "seekersProfile": "Que doit contenir mon profil ?"
+      "seekersInterview": "Comment préparer mon entretien ?",
+      "seekersProfile": "Que doit contenir mon profil ?"
     },
-    "askNext": "Questions suivantes",
+    "askNext": "À demander ensuite",
     "signUp": {
       "employers": {
-        "title": "Prêt à recruter ?",
+        "title": "Prêt à recruter ?",
         "body": "Créez un compte employeur pour publier votre première offre.",
         "cta": "Créer un compte employeur"
       },
       "seekers": {
-        "title": "Vous cherchez un emploi ?",
+        "title": "Vous cherchez un emploi ?",
         "body": "Créez votre profil pour commencer à postuler.",
         "cta": "Créer un profil candidat"
       }
     },
-    "notice": "Les réponses de l’IA peuvent être inexactes. Ne partagez pas de données personnelles. <0>Politique de confidentialité</0>",
+    "notice": "Les réponses de l'IA peuvent être inexactes. Ne partagez pas de données personnelles. <0>Politique de confidentialité</0>",
     "stop": "Arrêter la réponse",
     "stopped": "Vous avez arrêté cette réponse."
   }

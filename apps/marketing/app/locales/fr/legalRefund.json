@@ -11,7 +11,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre fonctionne selon un modèle de paiement à l'acte (« Pay-Per-Unlock »). Les employeurs peuvent effectuer des paiements uniques afin de débloquer :"
+            "text": "LetsHyre fonctionne selon un modèle de recrutement avec paiement par déblocage (« Pay-Per-Unlock »). Les employeurs peuvent effectuer des paiements uniques afin de débloquer :"
           },
           {
             "type": "ul",
@@ -24,7 +24,7 @@
           },
           {
             "type": "p",
-            "text": "Chaque achat de déblocage donne accès aux informations de profil, aux grilles d'évaluation d'entretien, aux enregistrements d'entretien et aux coordonnées du candidat sélectionné, sous réserve de disponibilité sur la plateforme."
+            "text": "Chaque achat de déblocage donne accès aux informations de profil, aux grilles d'évaluation d'entretien, aux enregistrements d'entretien et aux coordonnées du candidat sélectionné, sous réserve de la disponibilité de la plateforme."
           },
           {
             "type": "p",
@@ -45,8 +45,8 @@
             "items": [
               "Paiements en double pour le déblocage d'un même candidat.",
               "Facturation incorrecte causée par une erreur technique sur la plateforme LetsHyre.",
-              "Paiement réussi pour lequel l'accès aux informations du candidat acheté n'a pas été fourni en raison d'un problème de plateforme.",
-              "Transactions non autorisées vérifiées à l'issue d'une enquête."
+              "Paiement réussi, mais accès aux informations achetées sur le candidat non fourni en raison d'un problème de la plateforme.",
+              "Transactions non autorisées, confirmées à l'issue d'une enquête."
             ]
           },
           {
@@ -66,19 +66,19 @@
           {
             "type": "ul",
             "items": [
-              "Profils de candidats ayant été débloqués avec succès.",
-              "Grilles d'évaluation d'entretien ou enregistrements d'entretien ayant été consultés avec succès.",
-              "Coordonnées de candidats ayant été révélées avec succès.",
-              "Insatisfaction de l'employeur quant aux qualifications, compétences, expérience, capacités de communication ou adéquation d'un candidat pour un poste.",
-              "Impossibilité de contacter ou d'embaucher un candidat après le déblocage de son profil.",
+              "Profils de candidats débloqués avec succès.",
+              "Grilles d'évaluation ou enregistrements d'entretien effectivement consultés.",
+              "Coordonnées de candidats effectivement affichées.",
+              "Insatisfaction de l'employeur quant aux qualifications, aux compétences, à l'expérience ou aux capacités de communication d'un candidat, ou à son adéquation à un poste.",
+              "Absence de prise de contact avec un candidat ou d'embauche après le déblocage de son profil.",
               "Absence de réponse du candidat après le déblocage du profil.",
               "Changements dans les besoins de recrutement après le déblocage d'un candidat.",
-              "Issues d'embauche ou résultats de recrutement."
+              "Issue du processus d'embauche ou résultats du recrutement."
             ]
           },
           {
             "type": "p",
-            "text": "Une fois les informations du candidat débloquées avec succès et mises à la disposition de l'employeur, la transaction est considérée comme achevée."
+            "text": "Une fois les informations du profil débloquées avec succès et mises à la disposition de l'employeur, la transaction est considérée comme achevée."
           }
         ]
       },
@@ -96,7 +96,7 @@
           },
           {
             "type": "p",
-            "text": "Les remboursements approuvés seront traités via le mode de paiement d'origine utilisé pour la transaction. Les délais de traitement peuvent varier selon le prestataire de paiement ou l'établissement financier."
+            "text": "Les remboursements approuvés seront effectués via le mode de paiement d'origine de la transaction. Les délais de traitement peuvent varier selon le prestataire de paiement ou l'établissement financier."
           }
         ]
       },
@@ -106,7 +106,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre se réserve le droit de refuser toute demande de remboursement en cas de suspicion d'activité frauduleuse, d'usage abusif de la plateforme, de violation des Conditions Générales ou d'abus du processus de remboursement."
+            "text": "LetsHyre se réserve le droit de refuser toute demande de remboursement en cas de suspicion d'activité frauduleuse, d'usage abusif de la plateforme, de violation des Conditions Générales ou d'abus de la procédure de remboursement."
           },
           {
             "type": "p",
@@ -120,7 +120,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Si un utilisateur engage une rétrofacturation ou un litige de paiement auprès d'une banque, d'un émetteur de carte ou d'un prestataire de paiement, LetsHyre se réserve le droit d'enquêter sur la transaction et de fournir les documents pertinents au prestataire de paiement."
+            "text": "Si un utilisateur engage une rétrofacturation ou conteste un paiement auprès d'une banque, d'un émetteur de carte ou d'un prestataire de paiement, LetsHyre se réserve le droit d'enquêter sur la transaction et de transmettre les documents pertinents au prestataire chargé du traitement du paiement."
           },
           {
             "type": "p",
@@ -146,7 +146,7 @@
             "type": "contact",
             "intro": "Pour toute question relative à la facturation, aux paiements ou aux remboursements, veuillez contacter :",
             "emailLabel": "E-mail :",
-            "team": "Équipe Support LetsHyre"
+            "team": "Équipe de support LetsHyre"
           }
         ]
       }
@@ -157,7 +157,7 @@
     "readTime": "~{{count}} min de lecture",
     "backToTop": "Retour en haut",
     "translationNotice": "Ceci est une traduction fournie à titre indicatif. Le texte officiel est la <en>version anglaise</en>.",
-    "lastUpdated": "Dernière mise à jour : {{date}}"
+    "lastUpdated": "Dernière mise à jour : {{date}}"
   },
   "meta": {
     "title": "Politique de remboursement | letshyre.ai",

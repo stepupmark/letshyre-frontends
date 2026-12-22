@@ -1,15 +1,15 @@
 {
   "meta": {
-    "title": "Tarifs : payez par candidat débloqué | letshyre.ai",
-    "description": "Commencez avec 10 crédits gratuits et achetez-en seulement si besoin, sans abonnement. Chaque déblocage inclut le profil, la grille et l'enregistrement.",
+    "title": "Tarifs : payez par profil débloqué | letshyre.ai",
+    "description": "10 crédits gratuits, puis des achats au besoin, sans abonnement. Chaque déblocage inclut le profil, la grille d'évaluation et l'enregistrement.",
     "name": "Tarifs LetsHyre",
-    "schemaDescription": "Offres de crédits pour débloquer des candidats interviewés par IA sur LetsHyre, de l'offre gratuite aux offres sur mesure pour grandes équipes.",
+    "schemaDescription": "Formules de crédits pour débloquer les profils de candidats ayant passé un entretien IA sur LetsHyre, de la formule gratuite aux formules sur mesure pour les grandes équipes.",
     "crumb": "Tarifs"
   },
   "hero": {
     "eyebrow": "Tarifs",
-    "title": "Ne payez que les <hl>candidats que vous débloquez</hl>.",
-    "body": "Les crédits débloquent les candidats qui ont déjà terminé un entretien IA LetsHyre. Vous les achetez une fois, sans facture mensuelle, et ils n'expirent pas.",
+    "title": "Ne payez que pour les <hl>profils que vous débloquez</hl>.",
+    "body": "Les crédits débloquent les profils de candidats qui ont déjà terminé un entretien IA LetsHyre. Vous les achetez une seule fois, sans facture mensuelle, et ils n'expirent pas.",
     "includes": "Chaque déblocage comprend",
     "items": [
       "Profil et CV du candidat",
@@ -18,17 +18,17 @@
     ]
   },
   "plans": {
-    "heading": "Offres",
-    "note": "Les prix sont en roupies indiennes, hors GST ajoutée au paiement.",
+    "heading": "Formules",
+    "note": "Les prix sont en roupies indiennes, hors GST. Celle-ci est ajoutée au paiement.",
     "credits_one": "{{count}} crédit",
     "credits_many": "{{count}} de crédits",
     "credits_other": "{{count}} crédits",
-    "rate": "Chaque crédit coûte {{price}}, quelle que soit l'offre choisie.",
+    "rate": "Chaque crédit coûte {{price}}, quelle que soit la formule choisie.",
     "unavailable": "Prix indisponible",
     "topUps": "Rechargez quand vous voulez",
     "noExpiry": "Les crédits n'expirent jamais",
     "buy": "Acheter {{name}}",
-    "recommended": "Recommandé",
+    "recommended": "Recommandée",
     "free": {
       "name": "Free",
       "audience": "Essayez-le sur un vrai poste",
@@ -38,13 +38,13 @@
     "pro": {
       "name": "Pro",
       "audience": "Pour les équipes qui recrutent de temps en temps",
-      "priceNote": "plus GST, paiement unique",
+      "priceNote": "hors GST, paiement unique",
       "cta": "Acheter Pro"
     },
     "business": {
       "name": "Business",
       "audience": "Pour les équipes qui recrutent chaque mois",
-      "priceNote": "plus GST, paiement unique",
+      "priceNote": "hors GST, paiement unique",
       "badge": "Le plus de crédits",
       "cta": "Acheter Business"
     },
@@ -68,11 +68,11 @@
     }
   },
   "compare": {
-    "title": "Comparer les offres",
-    "body": "Chaque offre débloque les mêmes informations sur les candidats. Ce qui change : le nombre de crédits et la possibilité de recharger.",
-    "caption": "Ce que comprend chaque offre",
+    "title": "Comparer les formules",
+    "body": "Chaque formule débloque les mêmes informations sur les candidats. Ce qui change : le nombre de crédits et la possibilité de recharger.",
+    "caption": "Ce que comprend chaque formule",
     "feature": "Fonctionnalité",
-    "picker": "Offre à comparer",
+    "picker": "Formule à comparer",
     "rows": {
       "credits": "Crédits inclus",
       "profiles": "Profil et CV du candidat",
@@ -89,12 +89,12 @@
     }
   },
   "topUps": {
-    "title": "Besoin de plus de crédits ?",
-    "body": "Avec Pro ou Business, vous pouvez recharger à tout moment. Les crédits rechargés n'expirent jamais, comme ceux de votre offre.",
+    "title": "Besoin de plus de crédits ?",
+    "body": "Avec Pro ou Business, vous pouvez recharger à tout moment. Les crédits rechargés n'expirent jamais, comme ceux de votre formule.",
     "credits_one": "{{count}} crédit",
     "credits_many": "{{count}} de crédits",
     "credits_other": "{{count}} crédits",
-    "priceNote": "plus GST",
+    "priceNote": "hors GST",
     "cta": "Acheter",
     "ctaLabel_one": "Acheter {{count}} crédit pour {{price}}",
     "ctaLabel_many": "Acheter {{count}} de crédits pour {{price}}",
@@ -102,38 +102,38 @@
     "ctaLabelNoPrice_one": "Acheter {{count}} crédit",
     "ctaLabelNoPrice_many": "Acheter {{count}} de crédits",
     "ctaLabelNoPrice_other": "Acheter {{count}} crédits",
-    "sameRate": "Chaque crédit coûte le même prix que dans n'importe quelle offre."
+    "sameRate": "Chaque crédit coûte le même prix que dans n'importe quelle formule."
   },
   "faq": {
     "title": "Questions sur les tarifs",
-    "body": "Vous ne trouvez pas ce qu'il vous faut ?",
+    "body": "Vous ne trouvez pas ce qu'il vous faut ?",
     "contact": "Nous contacter",
     "items": [
       {
-        "q": "Que m'apporte un crédit ?",
-        "a": "Les crédits débloquent les candidats qui ont terminé un entretien IA LetsHyre. Un candidat débloqué vous montre son profil complet, son CV, sa grille IA et l'enregistrement de l'entretien. Vous voyez combien de crédits il faut avant de confirmer."
+        "q": "Que m'apporte un crédit ?",
+        "a": "Les crédits débloquent les profils des candidats qui ont terminé un entretien IA LetsHyre. Vous accédez alors au profil complet, au CV, à la grille d'évaluation IA et à l'enregistrement de l'entretien. Le nombre de crédits nécessaires s'affiche avant votre confirmation."
       },
       {
-        "q": "Les crédits expirent-ils ?",
-        "a": "Non. Les crédits restent sur votre compte jusqu'à leur utilisation, qu'ils viennent de votre offre ou d'une recharge."
+        "q": "Les crédits expirent-ils ?",
+        "a": "Non. Les crédits restent sur votre compte jusqu'à leur utilisation, qu'ils viennent de votre formule ou d'une recharge."
       },
       {
-        "q": "Est-ce un abonnement ?",
+        "q": "Est-ce un abonnement ?",
         "a": "Non. Chaque achat est un paiement unique. Rien ne se renouvelle et vous n'êtes jamais débité automatiquement."
       },
       {
-        "q": "Comment payer ?",
-        "a": "Les paiements passent par Razorpay : UPI, carte ou virement bancaire en ligne. Les prix sont en roupies indiennes et les taxes applicables s'affichent au paiement, avant de régler."
+        "q": "Comment payer ?",
+        "a": "Les paiements passent par Razorpay : vous pouvez utiliser UPI, une carte ou la banque en ligne. Les prix sont en roupies indiennes et les taxes applicables s'affichent avant le paiement."
       },
       {
-        "q": "Puis-je être remboursé ?",
-        "a": "Nous examinons les demandes de remboursement faites sous 7 jours en cas de double paiement, d'erreur de facturation ou d'un problème de la plateforme qui vous a privé de ce que vous avez payé. Les profils déjà débloqués ne sont pas remboursables. La <refund>politique de remboursement</refund> donne tous les détails."
+        "q": "Puis-je être remboursé ?",
+        "a": "Nous examinons les demandes de remboursement faites sous 7 jours en cas de paiement en double, d'erreur de facturation ou de problème de la plateforme vous ayant privé de ce que vous avez payé. Les profils déjà débloqués ne sont pas remboursables. La <refund>politique de remboursement</refund> donne tous les détails."
       }
     ]
   },
   "cta": {
     "title": "Commencez avec des crédits gratuits.",
-    "body": "Créez un compte employeur, publiez un poste et débloquez vos premiers candidats sans rien payer.",
+    "body": "Créez un compte employeur, publiez une offre et débloquez vos premiers profils sans rien payer.",
     "primary": "Créer un compte gratuit",
     "secondary": "Parler à l'équipe commerciale"
   },
@@ -144,7 +144,7 @@
     "retrying": "Nouvel essai",
     "error": {
       "title": "Impossible de charger les prix du jour",
-      "body": "Les offres et fonctionnalités sont toutes là. Réessayez pour voir leur prix actuel."
+      "body": "Les formules et fonctionnalités sont toutes là. Réessayez pour voir leur prix actuel."
     },
     "offline": {
       "title": "Vous êtes hors ligne",

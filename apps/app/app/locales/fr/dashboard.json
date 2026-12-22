@@ -41,9 +41,9 @@
   },
   "credits": {
     "heading": "Crédits",
-    "low": "Bas",
+    "low": "Faible",
     "explain": "Un crédit débloque les coordonnées, l'enregistrement et le CV d'un candidat.",
-    "used": "{{percent}} % de vos crédits utilisés",
+    "used": "{{percent}} % de vos crédits utilisés",
     "add": "Ajouter des crédits",
     "invoices": "Factures",
     "usedLabel": "Utilisé jusqu'ici",

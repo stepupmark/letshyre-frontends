@@ -3,19 +3,19 @@
   "fields": {
     "candidate_name": "Nom du candidat",
     "job_role": "Poste",
-    "employer_company_name": "Nom de l’entreprise",
+    "employer_company_name": "Nom de l'entreprise",
     "sender_name": "Votre nom",
-    "invite_link": "Lien d’invitation"
+    "invite_link": "Lien d'invitation"
   },
   "library": {
-    "starter": "Départ",
-    "subject": "Objet :",
+    "starter": "Modèle de base",
+    "subject": "Objet :",
     "copy": "Faire une copie",
     "edit": "Modifier",
     "send": "Envoyer des invitations",
     "delete": "Supprimer",
     "actions": "Actions pour {{name}}",
-    "emptyTitle": "Aucun modèle personnel pour l’instant",
+    "emptyTitle": "Aucun modèle personnel pour l'instant",
     "errorTitle": "Vos modèles ne se sont pas chargés.",
     "tabs": {
       "label": "Groupes de modèles",
@@ -26,9 +26,9 @@
     "editedOn": "Modifié le {{date}}",
     "sendOne": "Envoyer",
     "emptyAction": "Parcourir les modèles LetsHyre",
-    "emptyHint": "Copiez un modèle pour créer le vôtre.",
+    "emptyHint": "Copiez un modèle de base pour créer le vôtre.",
     "errorRetry": "Vérifiez votre connexion et réessayez.",
-    "log": "Journaux de remise"
+    "log": "Journal des envois"
   },
   "copy": {
     "title": "Faire une copie",
@@ -39,13 +39,13 @@
     "copying": "Copie…"
   },
   "delete": {
-    "title": "Supprimer « {{name}} » ?",
+    "title": "Supprimer « {{name}} » ?",
     "confirm": "Supprimer le modèle",
     "note": "Supprimé pour toute votre équipe. Les invitations envoyées ne changent pas."
   },
   "toast": {
-    "copied": "« {{name}} » est prêt à être modifié",
-    "deleted": "« {{name}} » supprimé",
+    "copied": "« {{name}} » est prêt à être modifié",
+    "deleted": "« {{name}} » supprimé",
     "saved": "Modèle enregistré"
   },
   "editor": {
@@ -59,8 +59,8 @@
     "saving": "Enregistrement…",
     "copyToEdit": "Faire une copie pour modifier",
     "fidelityConvert": "Convertir et modifier",
-    "missingTitle": "Ce modèle n’existe plus",
-    "missingBody": "Quelqu’un de votre équipe l’a peut-être supprimé.",
+    "missingTitle": "Ce modèle n'existe plus",
+    "missingBody": "Quelqu'un de votre équipe l'a peut-être supprimé.",
     "backToLibrary": "Retour aux modèles",
     "unsaved": "Modifications non enregistrées",
     "saved": "Toutes les modifications sont enregistrées",
@@ -71,8 +71,8 @@
     "name": "Donnez-lui un nom de 120 caractères maximum.",
     "subject": "Rédigez un objet de 200 caractères maximum.",
     "body": "Rédigez le message que liront les candidats.",
-    "inviteLink": "Ajoutez le lien d’invitation pour que les candidats puissent commencer leur entretien.",
-    "unknown": "Retirez les champs que LetsHyre ne remplit pas ; ils apparaissent en rouge."
+    "inviteLink": "Ajoutez le lien d'invitation pour que les candidats puissent commencer leur entretien.",
+    "unknown": "Retirez les champs que LetsHyre ne remplit pas ; ils apparaissent en rouge."
   },
   "toolbar": {
     "label": "Mise en forme",
@@ -86,7 +86,7 @@
     "fields": "Champs remplis pour chaque candidat",
     "noFields": "Aucun champ ne correspond",
     "button": "Bouton",
-    "callout": "Encadré d’aide",
+    "callout": "Encadré d'aide",
     "undo": "Annuler",
     "redo": "Rétablir",
     "keys": {
@@ -105,9 +105,9 @@
     "editTitle": "Modifier le lien",
     "lead": "Choisissez où le lien mène le candidat.",
     "target": "Le lien mène à",
-    "invite": "Lien d’invitation",
+    "invite": "Lien d'invitation",
     "web": "Adresse web",
-    "inviteHint": "Chaque candidat reçoit son propre lien pour s’inscrire et commencer l’entretien.",
+    "inviteHint": "Chaque candidat reçoit son propre lien pour s'inscrire et commencer l'entretien.",
     "url": "Adresse web",
     "urlPlaceholder": "https://",
     "urlError": "Saisissez une adresse complète commençant par https://",
@@ -117,9 +117,9 @@
   "button": {
     "addTitle": "Ajouter un bouton",
     "editTitle": "Modifier le bouton",
-    "lead": "Un bouton se remarque plus qu’un lien. Utilisez-le pour l’action principale.",
+    "lead": "Un bouton se remarque plus qu'un lien. Utilisez-le pour l'action principale.",
     "label": "Texte du bouton",
-    "defaultLabel": "Commencer l’entretien",
+    "defaultLabel": "Commencer l'entretien",
     "labelError": "Saisissez le texte du bouton.",
     "style": "Style",
     "tones": {
@@ -133,33 +133,33 @@
   },
   "preview": {
     "title": "Aperçu",
-    "device": "Taille de l’aperçu",
+    "device": "Taille de l'aperçu",
     "desktop": "Ordinateur",
     "phone": "Téléphone",
     "from": "De",
     "to": "À",
     "subject": "Objet",
-    "noSubject": "Pas encore d’objet",
-    "frame": "Aperçu de l’e-mail",
+    "noSubject": "Pas encore d'objet",
+    "frame": "Aperçu de l'e-mail",
     "sampleLegend": "Aperçu pour",
     "sampleName": "Alex Morgan",
     "sampleRole": "Backend Engineer",
     "sampleCompany": "Votre entreprise",
     "sampleSender": "Vous",
-    "sheetLead": "L’e-mail qu’un candidat reçoit, avec vos modifications non enregistrées. Changez l’exemple pour le voir pour quelqu’un d’autre."
+    "sheetLead": "L'e-mail qu'un candidat reçoit, avec vos modifications non enregistrées. Changez l'exemple pour le voir pour quelqu'un d'autre."
   },
   "ready": {
-    "unknown": "Champs inconnus : {{fields}}",
+    "unknown": "Champs inconnus : {{fields}}",
     "needSubject": "Ajoutez un objet",
     "needInvite": "Ajoutez le lien d'invitation"
   },
   "draft": {
     "restore": "Restaurer",
-    "discard": "Supprimer",
-    "prompt": "Restaurer les modifications non enregistrées ?"
+    "discard": "Abandonner",
+    "prompt": "Restaurer les modifications non enregistrées ?"
   },
   "leave": {
-    "title": "Quitter sans enregistrer ?",
+    "title": "Quitter sans enregistrer ?",
     "body": "Vos modifications de ce modèle seront perdues.",
     "confirm": "Quitter sans enregistrer"
   },
@@ -172,7 +172,7 @@
     },
     "templateLabel": "Modèle à envoyer",
     "search": "Rechercher un modèle",
-    "noMatch": "Aucun modèle ne correspond à « {{query}} ».",
+    "noMatch": "Aucun modèle ne correspond à « {{query}} ».",
     "change": "Modifier",
     "role": "Poste",
     "paste": "Ajouter des candidats",
@@ -180,11 +180,11 @@
     "add": "Ajouter à la liste",
     "import": "Importer un fichier",
     "dropHere": "Déposez le fichier pour l'importer",
-    "fileTooLarge": "Ce fichier dépasse 1 Mo. Divisez-le et importez les parties.",
+    "fileTooLarge": "Ce fichier dépasse 1 Mo. Divisez-le et importez les parties.",
     "fileWrongType": "Utilisez un fichier .csv, .txt ou .xlsx.",
     "fileUnreadable": "Impossible de lire ce fichier. Enregistrez-le en CSV et réessayez.",
     "fileNoEmails": "Aucune adresse e-mail trouvée dans {{name}}.",
-    "importHint": "Une personne par ligne, avec un nom et une adresse e-mail. CSV, TXT ou Excel, jusqu’à 1 Mo.",
+    "importHint": "Une personne par ligne, avec un nom et une adresse e-mail. CSV, TXT ou Excel, jusqu'à 1 Mo.",
     "sample": "Télécharger un exemple",
     "reportAdded_one": "{{count}} ajouté",
     "reportAdded_many": "{{count}} ajoutés",
@@ -207,8 +207,8 @@
     "errors": {
       "template": "Choisissez un modèle à envoyer.",
       "none": "Ajoutez au moins un candidat.",
-      "names": "Donnez un nom à chaque candidat ; il sert à le saluer.",
-      "role": "Saisissez le poste de l’entretien."
+      "names": "Donnez un nom à chaque candidat ; il sert à le saluer.",
+      "role": "Saisissez le poste de l'entretien."
     },
     "listNone": "Aucun candidat pour l'instant.",
     "sampleNote": "L'aperçu utilise des données d'entreprise fictives.",
@@ -221,9 +221,9 @@
     "reportUnread_one": "{{count}} invalide",
     "reportUnread_many": "{{count}} invalides",
     "reportUnread_other": "{{count}} invalides",
-    "reportOverflow_one": "Au-delà de la limite, gardés dans le champ : {{count}}",
-    "reportOverflow_many": "Au-delà de la limite, gardés dans le champ : {{count}}",
-    "reportOverflow_other": "Au-delà de la limite, gardés dans le champ : {{count}}",
+    "reportOverflow_one": "Au-delà de la limite, gardés dans le champ : {{count}}",
+    "reportOverflow_many": "Au-delà de la limite, gardés dans le champ : {{count}}",
+    "reportOverflow_other": "Au-delà de la limite, gardés dans le champ : {{count}}",
     "leftover_one": "{{count}} candidat de votre dernier brouillon est toujours dans la liste.",
     "leftover_many": "{{count}} candidats de votre dernier brouillon sont toujours dans la liste.",
     "leftover_other": "{{count}} candidats de votre dernier brouillon sont toujours dans la liste.",
@@ -237,7 +237,7 @@
     "importedSome_many": "{{count}} sur {{total}} importés depuis {{name}}",
     "importedSome_other": "{{count}} sur {{total}} importés depuis {{name}}",
     "importedNone": "Tout le monde dans {{name}} est déjà dans la liste",
-    "importFull": "La liste est pleine, personne de {{name}} n’a été ajouté",
+    "importFull": "La liste est pleine, personne de {{name}} n'a été ajouté",
     "importing": "Importation…",
     "oneFileOnly": "Seul le premier fichier a été importé",
     "fileEmpty": "{{name}} est vide."
@@ -246,7 +246,7 @@
     "titleSent_one": "invitation en route",
     "titleSent_many": "invitations en route",
     "titleSent_other": "invitations en route",
-    "titleNone": "Aucune invitation n’a été envoyée",
+    "titleNone": "Aucune invitation n'a été envoyée",
     "missedTitle_one": "{{count}} non envoyée",
     "missedTitle_many": "{{count}} non envoyées",
     "missedTitle_other": "{{count}} non envoyées",
@@ -255,13 +255,13 @@
     "done": "Retour aux invitations",
     "missedNote": "Déjà invité ou ne peut pas recevoir d'e-mails.",
     "tryAgain": "Réessayer",
-    "log": "Voir les journaux de remise"
+    "log": "Voir le journal des envois"
   },
   "failed": {
-    "copy": "La copie n’a pas été créée",
-    "delete": "Le modèle n’a pas été supprimé",
-    "save": "Vos modifications n’ont pas été enregistrées",
-    "send": "Rien n’a été envoyé"
+    "copy": "La copie n'a pas été créée",
+    "delete": "Le modèle n'a pas été supprimé",
+    "save": "Vos modifications n'ont pas été enregistrées",
+    "send": "Rien n'a été envoyé"
   },
   "failure": {
     "network": "Vérifiez votre connexion et réessayez.",
@@ -270,7 +270,7 @@
     "refused": "Vérifiez les informations et réessayez."
   },
   "log": {
-    "title": "Journaux de remise",
+    "title": "Journal des envois",
     "lead": "Tous les e-mails d'invitation que vous avez envoyés, les plus récents en premier.",
     "back": "Modèles",
     "columns": {
@@ -286,8 +286,8 @@
     },
     "deletedTemplate": "Modèle supprimé",
     "emptyTitle": "Aucune invitation envoyée pour l'instant",
-    "emptyBody": "Les e-mails que vous envoyez aux candidats apparaissent ici avec leur statut de remise.",
-    "errorTitle": "Vos journaux de remise n'ont pas pu être chargés.",
+    "emptyBody": "Les e-mails que vous envoyez aux candidats apparaissent ici avec leur statut d'envoi.",
+    "errorTitle": "Votre journal des envois ne s'est pas chargé.",
     "errorBody": "Vérifiez votre connexion et réessayez.",
     "detail": {
       "description": "E-mail d'invitation",

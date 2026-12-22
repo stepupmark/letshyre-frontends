@@ -14,21 +14,21 @@
     "industry": "Secteur",
     "industryPlaceholder": "Choisir un secteur",
     "linkedin": "Page LinkedIn de l'entreprise",
-    "description": "Que fait votre entreprise ?",
+    "description": "Que fait votre entreprise ?",
     "descriptionHint": "Au moins 150 caractères.",
     "descriptionCount": "{{count}} / {{limit}}",
     "address": "Adresse du siège",
     "addressLine": "Adresse",
     "city": "Ville",
     "state": "État",
-    "pin": "Code PIN",
+    "pin": "Code postal (PIN)",
     "logo": "Logo de l'entreprise",
     "logoHint": "Un format carré est idéal"
   },
   "documents": {
     "logoNotSquare": "Ce logo mesure {{width}} × {{height}}. Un logo carré rend mieux, car nous l'affichons dans un carré."
   },
-  "submitting": "Import de vos documents… {{percent}} %",
+  "submitting": "Import de vos documents… {{percent}} %",
   "submitFailed": "Nous n'avons pas pu envoyer vos informations. Tout ce que vous avez saisi est conservé, réessayez.",
   "validation": {
     "nameRequired": "Saisissez le nom de votre entreprise",
@@ -57,10 +57,10 @@
     "city": "Saisissez une ville valide",
     "stateRequired": "Saisissez votre État",
     "state": "Saisissez un État valide",
-    "pinRequired": "Saisissez votre code PIN",
-    "pin": "Saisissez un code PIN valide",
+    "pinRequired": "Saisissez votre code postal",
+    "pin": "Saisissez un code postal valide",
     "logoRequired": "Ajoutez le logo de votre entreprise",
-    "fileInvalid": "Utilisez un fichier d'un type accepté, jusqu'à 5 Mo"
+    "fileInvalid": "Utilisez un fichier d'un type accepté, jusqu'à 5 Mo"
   },
   "kyc": {
     "document": "Justificatif d'activité",

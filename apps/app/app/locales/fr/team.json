@@ -12,11 +12,11 @@
   "holdNote": "Les membres suspendus ne peuvent pas se connecter tant que vous ne les réactivez pas. Leurs offres restent inchangées.",
   "emptyTitle": "Vous êtes seul pour l'instant",
   "emptyBody": "Ajoutez des recruteurs pour qu'ils publient des offres et examinent des candidats sur ce compte.",
-  "confirmTitle": "Retirer {{name}} ?",
+  "confirmTitle": "Retirer {{name}} ?",
   "confirmBody": "L'accès est coupé immédiatement. Les offres publiées restent à votre entreprise. Cette action est irréversible.",
   "dialog": {
     "addTitle": "Ajouter un membre de l'équipe",
-    "addLead": "La personne rejoint l'équipe comme recruteur. Définissez un mot de passe et partagez-le avec elle ; elle se connecte avec son e-mail.",
+    "addLead": "La personne rejoint l'équipe comme recruteur. Définissez un mot de passe et partagez-le avec elle ; elle se connecte avec son e-mail.",
     "editTitle": "Modifier le membre de l'équipe",
     "editLead": "Les modifications s'appliquent à sa prochaine connexion.",
     "name": "Nom complet",
@@ -52,7 +52,7 @@
   "summary_one": "{{count}} membre",
   "summary_many": "{{count}} membres",
   "summary_other": "{{count}} membres",
-  "onHoldCount_one": "{{count}} en pause",
-  "onHoldCount_many": "{{count}} en pause",
-  "onHoldCount_other": "{{count}} en pause"
+  "onHoldCount_one": "{{count}} suspendu",
+  "onHoldCount_many": "{{count}} suspendus",
+  "onHoldCount_other": "{{count}} suspendus"
 }

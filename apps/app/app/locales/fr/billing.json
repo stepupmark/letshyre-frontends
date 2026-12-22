@@ -1,12 +1,12 @@
 {
   "title": "Acheter des crédits",
-  "intro": "Les crédits débloquent les entretiens IA des candidats. Paiement unique, sans abonnement.",
+  "intro": "Les crédits débloquent les entretiens IA des candidats. Payez une seule fois, sans abonnement.",
   "balancePanel": {
     "label": "Votre solde",
     "unit_one": "crédit",
     "unit_many": "crédits",
     "unit_other": "crédits",
-    "body": "Chaque candidat débloqué utilise un crédit.",
+    "body": "Chaque profil débloqué utilise un crédit.",
     "low": "Votre solde est bas. Rechargez avant le prochain déblocage.",
     "error": "Votre solde n'a pas pu être chargé. Il reste intact."
   },
@@ -18,7 +18,7 @@
   "includes": {
     "title": "Chaque crédit comprend",
     "contact": "Coordonnées",
-    "scorecard": "Évaluation complète",
+    "scorecard": "Grille d'évaluation complète",
     "recording": "Enregistrement de l'entretien et CV",
     "noExpiry": "Sans expiration"
   },
@@ -32,13 +32,13 @@
     "credits_other": "{{count}} crédits",
     "rate": "{{rate}} par crédit",
     "buy": "Acheter {{name}}",
-    "errorTitle": "Les offres ne se sont pas chargées.",
+    "errorTitle": "Les formules ne se sont pas chargées.",
     "errorBody": "Les recharges ci-dessous fonctionnent toujours. Vérifiez votre connexion et réessayez.",
-    "loading": "Chargement des offres",
-    "save": "{{percent}} % d'économie par rapport aux recharges"
+    "loading": "Chargement des formules",
+    "save": "{{percent}} % d'économie par rapport aux recharges"
   },
   "topUps": {
-    "heading": "Besoin d'une autre quantité ?",
+    "heading": "Besoin d'une autre quantité ?",
     "body": "Choisissez un pack. Il s'ajoute à votre solde dès le paiement.",
     "credits_one": "{{count}} crédit",
     "credits_many": "{{count}} crédits",
@@ -46,7 +46,7 @@
     "buyLabel_one": "Acheter {{count}} crédit",
     "buyLabel_many": "Acheter {{count}} crédits",
     "buyLabel_other": "Acheter {{count}} crédits",
-    "priceError": "Les prix ne se sont pas chargés, l'achat est donc en pause.",
+    "priceError": "Les prix ne se sont pas chargés, l'achat est donc suspendu.",
     "youPay": "Vous payez",
     "after": "Solde après achat"
   },
@@ -70,12 +70,12 @@
     "credits_other": "{{count}} crédits × {{rate}}",
     "couponLine": "Code promo {{code}}",
     "discount": "Remise",
-    "gst": "GST ({{percent}} %)",
+    "gst": "GST ({{percent}} %)",
     "total": "Total",
     "quoteError": "Nous n'avons pas pu calculer votre total. Rien n'a été débité.",
     "retry": "Réessayer",
     "coupon": {
-      "toggle": "Vous avez un code promo ?",
+      "toggle": "Vous avez un code promo ?",
       "label": "Code promo",
       "apply": "Appliquer",
       "applied": "{{code}} appliqué",
@@ -94,10 +94,10 @@
     "notice": {
       "cancelled": {
         "title": "Paiement annulé",
-        "body": "Rien n'a été débité. Payez à nouveau quand vous êtes prêt."
+        "body": "Rien n'a été débité. Reprenez le paiement quand vous le souhaitez."
       },
       "failed": {
-        "title": "Le paiement n'est pas passé",
+        "title": "Le paiement a échoué",
         "body": "Rien n'a été débité. Réessayez ou utilisez un autre moyen de paiement."
       },
       "priceChanged": {
@@ -106,7 +106,7 @@
       },
       "blocked": {
         "title": "La fenêtre de paiement ne s'est pas chargée",
-        "body": "Rien n'a été débité. Vérifiez votre connexion ; si vous utilisez un bloqueur de publicités, autorisez checkout.razorpay.com."
+        "body": "Rien n'a été débité. Vérifiez votre connexion ; si vous utilisez un bloqueur de publicités, autorisez checkout.razorpay.com."
       },
       "error": {
         "title": "Nous n'avons pas pu lancer le paiement",
@@ -129,7 +129,7 @@
     },
     "unconfirmed": {
       "title": "Nous n'avons pas encore pu confirmer votre paiement",
-      "body": "Si de l'argent a quitté votre compte, vos crédits ne sont pas perdus. Réessayez, ou contactez-nous avec la référence de paiement ci-dessous.",
+      "body": "Si votre compte a été débité, vos crédits ne sont pas perdus. Réessayez, ou contactez-nous avec la référence de paiement ci-dessous.",
       "retry": "Réessayer",
       "contact": "Contacter le support"
     },
