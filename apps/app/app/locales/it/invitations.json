@@ -3,7 +3,7 @@
   "fields": {
     "candidate_name": "Nome del candidato",
     "job_role": "Ruolo",
-    "employer_company_name": "Nome dell’azienda",
+    "employer_company_name": "Nome dell'azienda",
     "sender_name": "Il tuo nome",
     "invite_link": "Link di invito"
   },
@@ -15,20 +15,20 @@
     "send": "Invia inviti",
     "delete": "Elimina",
     "actions": "Azioni per {{name}}",
-    "emptyTitle": "Ancora nessun modello tuo",
+    "emptyTitle": "Non hai ancora modelli tuoi",
     "errorTitle": "I tuoi modelli non sono stati caricati.",
     "tabs": {
       "label": "Gruppi di modelli",
       "yours": "I tuoi modelli",
-      "letshyre": "Modelli LetsHyre"
+      "letshyre": "Modelli di LetsHyre"
     },
     "inactive": "Inattivo",
     "editedOn": "Modificato il {{date}}",
     "sendOne": "Invia",
-    "emptyAction": "Sfoglia i modelli LetsHyre",
-    "emptyHint": "Copia un modello per crearne uno tuo.",
+    "emptyAction": "Sfoglia i modelli di LetsHyre",
+    "emptyHint": "Copia un modello base per crearne uno tuo.",
     "errorRetry": "Controlla la connessione e riprova.",
-    "log": "Registri di consegna"
+    "log": "Registro delle consegne"
   },
   "copy": {
     "title": "Crea una copia",
@@ -39,13 +39,13 @@
     "copying": "Copia in corso…"
   },
   "delete": {
-    "title": "Eliminare “{{name}}”?",
+    "title": "Eliminare «{{name}}»?",
     "confirm": "Elimina modello",
     "note": "Viene rimosso per tutto il team. Gli inviti già inviati non cambiano."
   },
   "toast": {
-    "copied": "“{{name}}” è pronto da modificare",
-    "deleted": "“{{name}}” eliminato",
+    "copied": "«{{name}}» è pronto da modificare",
+    "deleted": "«{{name}}» eliminato",
     "saved": "Modello salvato"
   },
   "editor": {
@@ -59,19 +59,19 @@
     "saving": "Salvataggio…",
     "copyToEdit": "Crea una copia da modificare",
     "fidelityConvert": "Converti e modifica",
-    "missingTitle": "Questo modello non c’è più",
-    "missingBody": "Forse qualcuno del tuo team l’ha eliminato.",
+    "missingTitle": "Questo modello non c'è più",
+    "missingBody": "Forse qualcuno del tuo team l'ha eliminato.",
     "backToLibrary": "Torna ai modelli",
     "unsaved": "Modifiche non salvate",
     "saved": "Tutte le modifiche salvate",
     "preview": "Anteprima",
-    "fidelityNote": "Questo layout non si può modificare qui. Convertendolo il testo resta ma il layout si semplifica."
+    "fidelityNote": "Questo layout non si può modificare qui. Con la conversione il testo resta uguale, ma il layout si semplifica."
   },
   "errors": {
     "name": "Usa un nome di massimo 120 caratteri.",
     "subject": "Scrivi un oggetto di massimo 200 caratteri.",
     "body": "Scrivi il messaggio che leggeranno i candidati.",
-    "inviteLink": "Aggiungi il link di invito così i candidati possono iniziare il colloquio.",
+    "inviteLink": "Aggiungi il link di invito, così i candidati possono iniziare il colloquio.",
     "unknown": "Rimuovi i campi che LetsHyre non compila; sono evidenziati in rosso."
   },
   "toolbar": {
@@ -104,7 +104,7 @@
     "addTitle": "Aggiungi link",
     "editTitle": "Modifica link",
     "lead": "Scegli dove il link porta il candidato.",
-    "target": "Il link porta a",
+    "target": "Destinazione del link",
     "invite": "Link di invito",
     "web": "Indirizzo web",
     "inviteHint": "Ogni candidato riceve il proprio link per registrarsi e iniziare il colloquio.",
@@ -117,7 +117,7 @@
   "button": {
     "addTitle": "Aggiungi pulsante",
     "editTitle": "Modifica pulsante",
-    "lead": "Un pulsante si nota più di un link. Usalo per l’azione principale.",
+    "lead": "Un pulsante si nota più di un link. Usalo per l'azione principale.",
     "label": "Testo del pulsante",
     "defaultLabel": "Inizia il colloquio",
     "labelError": "Scrivi il testo del pulsante.",
@@ -129,7 +129,7 @@
     "insert": "Aggiungi pulsante",
     "apply": "Salva pulsante",
     "remove": "Rimuovi pulsante",
-    "linksTo": "Collega a"
+    "linksTo": "Porta a"
   },
   "preview": {
     "title": "Anteprima",
@@ -146,7 +146,7 @@
     "sampleRole": "Backend Engineer",
     "sampleCompany": "La tua azienda",
     "sampleSender": "Tu",
-    "sheetLead": "L’email che riceve un candidato, con le modifiche non salvate. Cambia l’esempio per vederla per qualcun altro."
+    "sheetLead": "L'email che riceve un candidato, con le modifiche non salvate. Cambia l'esempio per vederla per qualcun altro."
   },
   "ready": {
     "unknown": "Campi sconosciuti: {{fields}}",
@@ -177,7 +177,7 @@
     "role": "Ruolo",
     "paste": "Aggiungi candidati",
     "pastePlaceholder": "Jane Doe <jane@example.com>\njohn@example.com, John Smith",
-    "add": "Aggiungi all’elenco",
+    "add": "Aggiungi all'elenco",
     "import": "Importa file",
     "dropHere": "Rilascia il file per importarlo",
     "fileTooLarge": "Il file supera 1 MB. Dividilo e carica le parti.",
@@ -224,9 +224,9 @@
     "reportOverflow_one": "Oltre il limite, lasciati nel campo: {{count}}",
     "reportOverflow_many": "Oltre il limite, lasciati nel campo: {{count}}",
     "reportOverflow_other": "Oltre il limite, lasciati nel campo: {{count}}",
-    "leftover_one": "{{count}} candidato della tua ultima bozza è ancora nell’elenco.",
-    "leftover_many": "{{count}} candidati della tua ultima bozza sono ancora nell’elenco.",
-    "leftover_other": "{{count}} candidati della tua ultima bozza sono ancora nell’elenco.",
+    "leftover_one": "{{count}} candidato della tua ultima bozza è ancora nell'elenco.",
+    "leftover_many": "{{count}} candidati della tua ultima bozza sono ancora nell'elenco.",
+    "leftover_other": "{{count}} candidati della tua ultima bozza sono ancora nell'elenco.",
     "leftoverKeep": "Mantienili",
     "leftoverClear": "Ricomincia da capo",
     "removed": "{{email}} rimosso",
@@ -236,26 +236,26 @@
     "importedSome_one": "Importati {{count}} su {{total}} da {{name}}",
     "importedSome_many": "Importati {{count}} su {{total}} da {{name}}",
     "importedSome_other": "Importati {{count}} su {{total}} da {{name}}",
-    "importedNone": "Tutti quelli in {{name}} sono già nell’elenco",
-    "importFull": "L’elenco è pieno, nessuno da {{name}} è stato aggiunto",
+    "importedNone": "Tutti quelli in {{name}} sono già nell'elenco",
+    "importFull": "L'elenco è pieno: nessuno da {{name}} è stato aggiunto",
     "importing": "Importazione…",
     "oneFileOnly": "È stato importato solo il primo file",
     "fileEmpty": "{{name}} è vuoto."
   },
   "result": {
-    "titleSent_one": "invito in viaggio",
-    "titleSent_many": "inviti in viaggio",
-    "titleSent_other": "inviti in viaggio",
+    "titleSent_one": "invito in partenza",
+    "titleSent_many": "inviti in partenza",
+    "titleSent_other": "inviti in partenza",
     "titleNone": "Nessun invito è stato inviato",
     "missedTitle_one": "{{count}} non inviato",
     "missedTitle_many": "{{count}} non inviati",
     "missedTitle_other": "{{count}} non inviati",
-    "queuedTitle": "Inviato a",
+    "queuedTitle": "Inviati a",
     "again": "Invia un altro gruppo",
     "done": "Torna agli inviti",
-    "missedNote": "Già invitato o non può ricevere email.",
+    "missedNote": "Hanno già ricevuto un invito o non possono ricevere email.",
     "tryAgain": "Riprova",
-    "log": "Vedi registri di consegna"
+    "log": "Vedi il registro delle consegne"
   },
   "failed": {
     "copy": "La copia non è stata creata",
@@ -270,7 +270,7 @@
     "refused": "Controlla i dati e riprova."
   },
   "log": {
-    "title": "Registri di consegna",
+    "title": "Registro delle consegne",
     "lead": "Tutte le email di invito che hai inviato, dalla più recente.",
     "back": "Modelli",
     "columns": {
@@ -286,8 +286,8 @@
     },
     "deletedTemplate": "Modello eliminato",
     "emptyTitle": "Nessun invito inviato finora",
-    "emptyBody": "Le email che invii ai candidati compaiono qui con il loro stato di consegna.",
-    "errorTitle": "I registri di consegna non sono stati caricati.",
+    "emptyBody": "Le email che invii ai candidati compaiono qui con lo stato di consegna.",
+    "errorTitle": "Il registro delle consegne non si è caricato.",
     "errorBody": "Controlla la connessione e riprova.",
     "detail": {
       "description": "Email di invito",

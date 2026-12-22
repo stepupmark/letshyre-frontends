@@ -17,7 +17,7 @@
       "body_other": "Ti restano {{count}} crediti. Ogni sblocco ne usa uno."
     },
     "noOpenJobs": {
-      "title": "Nessuna offerta è aperta",
+      "title": "Nessuna offerta aperta",
       "body_one": "{{count}} offerta è chiusa o in bozza. Riaprila per continuare a ricevere candidati.",
       "body_many": "{{count}} offerte sono chiuse o in bozza. Riaprine una per continuare a ricevere candidati.",
       "body_other": "{{count}} offerte sono chiuse o in bozza. Riaprine una per continuare a ricevere candidati."
@@ -27,8 +27,8 @@
       "body": "I candidati adatti fanno il colloquio con la nostra IA prima che tu li veda."
     },
     "clear": {
-      "title": "Sei in pari.",
-      "body": "Al momento non serve nulla da parte tua."
+      "title": "È tutto in ordine.",
+      "body": "Al momento non devi fare nulla."
     }
   },
   "stats": {
@@ -36,12 +36,12 @@
     "open": "Offerte aperte",
     "closed": "Chiuse o in bozza",
     "applications": "Candidature ricevute",
-    "errorTitle": "I numeri delle assunzioni non si sono caricati.",
+    "errorTitle": "I dati sulle assunzioni non si sono caricati.",
     "errorBody": "I crediti funzionano ancora. Controlla la connessione e riprova."
   },
   "credits": {
     "heading": "Crediti",
-    "low": "Bassi",
+    "low": "In esaurimento",
     "explain": "Un credito sblocca contatti, registrazione e curriculum di un candidato.",
     "used": "{{percent}}% dei crediti usati",
     "add": "Aggiungi crediti",
@@ -51,7 +51,7 @@
   },
   "setup": {
     "title": "Completa la configurazione",
-    "progress": "{{done}} di {{total}} fatti",
+    "progress": "{{done}} di {{total}} completati",
     "hide": "Nascondi",
     "account": {
       "title": "Crea il tuo account",
@@ -60,7 +60,7 @@
     "job": {
       "title": "Pubblica la tua prima offerta",
       "done": "Fatto",
-      "todo": "Carica una descrizione del ruolo e compiliamo noi il modulo.",
+      "todo": "Carica una descrizione del ruolo e compileremo noi il modulo.",
       "action": "Pubblica un'offerta"
     },
     "is": {
@@ -68,5 +68,5 @@
       "todo": "(da fare)"
     }
   },
-  "lead": "Le tue assunzioni in breve."
+  "lead": "Le tue assunzioni in sintesi."
 }

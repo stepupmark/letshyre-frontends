@@ -39,10 +39,10 @@
     "keywords": {
       "dashboard": "home panoramica riepilogo",
       "postJob": "nuova crea assumi posizione",
-      "jobs": "offerte annunci candidati ruoli",
-      "candidatePool": "talenti corrispondenze candidati",
+      "jobs": "offerte annunci posizioni candidati ruoli",
+      "candidatePool": "talenti compatibili candidati",
       "findCandidates": "cerca talenti persone ruolo competenza",
-      "unlocked": "contatti selezione confronta",
+      "unlocked": "contatti preselezionati confronta",
       "invitations": "email invitare modelli inviare candidati colloquio",
       "companyProfile": "azienda verifica logo dati",
       "team": "membri colleghi invita",
@@ -62,7 +62,7 @@
     "label_other": "{{count}} crediti",
     "add": "Aggiungi crediti",
     "loading": "Caricamento crediti",
-    "low": "Quasi esauriti: {{balance}}"
+    "low": "In esaurimento: {{balance}}"
   },
   "user": {
     "menu": "Menu dell'account",
@@ -75,7 +75,7 @@
     "signingOut": "Disconnessione in corso…",
     "tips": "Mostra di nuovo i suggerimenti",
     "role": {
-      "employer": "Datore di lavoro",
+      "employer": "Azienda",
       "candidate": "Candidato"
     }
   },
@@ -89,11 +89,11 @@
   "tips": {
     "search": {
       "title": "Vai ovunque",
-      "body": "Trova qualsiasi pagina o azione senza lasciare quello che stai facendo."
+      "body": "Trova qualsiasi pagina o azione senza interrompere quello che stai facendo."
     },
     "credits": {
       "title": "Il tuo saldo crediti",
-      "body": "I crediti sbloccano i contatti di un candidato. Selezionalo per aggiungerne o vedere le fatture."
+      "body": "I crediti sbloccano i contatti di un candidato. Seleziona il saldo per aggiungerne altri o vedere le fatture."
     }
   },
   "closeMenu": "Chiudi menu",

@@ -30,7 +30,7 @@
     "selected_one": "{{count}} selezionato",
     "selected_many": "{{count}} selezionati",
     "selected_other": "{{count}} selezionati",
-    "clearSelection": "Annulla selezione",
+    "clearSelection": "Annulla la selezione",
     "columns": "Colonne",
     "compact": "Righe compatte",
     "sortBy": "Ordina per {{column}}",
@@ -55,7 +55,7 @@
     "offlineBody": "Non si è perso nulla. Controlla la connessione e riprova.",
     "retry": "Riprova",
     "loading": "Caricamento",
-    "refreshFailed": "L'elenco non si è aggiornato, potrebbe non essere attuale."
+    "refreshFailed": "L'elenco non si è aggiornato e potrebbe non essere attuale."
   },
   "empty": {
     "filteredTitle": "Nessun risultato",
@@ -73,7 +73,7 @@
     "wrongType": "Questo tipo di file non è accettato. Usa {{types}}.",
     "uploading": "Caricamento di {{name}}",
     "failed": "Caricamento non riuscito. Il file è ancora qui, quindi puoi riprovare.",
-    "failedNetwork": "Il caricamento ha perso la connessione. Il file è ancora qui, quindi puoi riprovare.",
+    "failedNetwork": "La connessione si è interrotta durante il caricamento. Il file è ancora qui, quindi puoi riprovare.",
     "failedTooLarge": "Questo file è troppo grande per il server. Prova con una copia più piccola.",
     "retry": "Riprova",
     "remove": "Rimuovi {{name}}",
@@ -132,7 +132,7 @@
     "failed": "I settori non sono stati caricati."
   },
   "imageCrop": {
-    "hint": "Trascina per spostarla. Pizzica o scorri per lo zoom.",
+    "hint": "Trascina l'immagine per spostarla. Pizzica o scorri per lo zoom.",
     "area": "Area di ritaglio. I tasti freccia spostano l'immagine.",
     "zoom": "Zoom",
     "zoomIn": "Ingrandisci",
@@ -147,7 +147,7 @@
     "region": "Notifiche"
   },
   "validation": {
-    "invalid": "Verifichi questo valore e riprovi.",
+    "invalid": "Controlla questo valore e riprova.",
     "required": "Questo campo è obbligatorio.",
     "unique": "Questo valore è già in uso."
   }

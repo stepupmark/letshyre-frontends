@@ -21,7 +21,7 @@
     "addressLine": "Indirizzo",
     "city": "Città",
     "state": "Stato",
-    "pin": "Codice PIN",
+    "pin": "Codice postale (PIN)",
     "logo": "Logo aziendale",
     "logoHint": "Meglio se quadrato"
   },
@@ -57,8 +57,8 @@
     "city": "Inserisci una città valida",
     "stateRequired": "Inserisci il tuo stato",
     "state": "Inserisci uno stato valido",
-    "pinRequired": "Inserisci il tuo codice PIN",
-    "pin": "Inserisci un codice PIN valido",
+    "pinRequired": "Inserisci il codice postale",
+    "pin": "Inserisci un codice postale valido",
     "logoRequired": "Aggiungi il logo della tua azienda",
     "fileInvalid": "Usa un file di un tipo accettato, fino a 5 MB"
   },
@@ -105,6 +105,6 @@
   "overview": {
     "lead": "Controlla i tuoi dati prima di inviarli.",
     "submit": "Invia per la verifica",
-    "missing": "Non aggiunto"
+    "missing": "Non inserito"
   }
 }

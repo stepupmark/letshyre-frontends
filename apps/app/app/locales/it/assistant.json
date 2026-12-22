@@ -11,7 +11,7 @@
     "candidate": "Chiedi qualsiasi cosa sulla tua ricerca di lavoro. Queste domande sono frequenti in questa pagina:"
   },
   "intro": {
-    "employer": "Chiedi con parole tue di annunci, candidati o crediti, oppure parti da una domanda qui sotto.",
+    "employer": "Chiedi con parole tue di offerte, candidati o crediti, oppure parti da una domanda qui sotto.",
     "candidate": "Chiedi con parole tue di candidature, colloquio o profilo, oppure parti da una domanda qui sotto."
   },
   "input": "Fai una domanda",
@@ -32,27 +32,27 @@
   "latest": "Nuova risposta",
   "askNext": "Chiedi ancora",
   "topics": {
-    "jobs": "Annunci",
+    "jobs": "Offerte",
     "candidates": "Candidati",
     "billing": "Crediti e fatturazione",
     "applying": "Candidarsi",
     "interview": "Il colloquio con l'IA",
-    "profile": "Profilo e scorecard"
+    "profile": "Profilo e scheda di valutazione"
   },
   "prompts": {
     "firstJob": "Come pubblico la mia prima offerta?",
     "readScorecard": "Come leggo la scheda di valutazione di un candidato?",
     "credits": "Come funzionano i crediti?",
-    "betterJob": "Come scrivo un'offerta che ottenga corrispondenze migliori?",
+    "betterJob": "Come scrivo un'offerta che attiri candidati più adatti?",
     "pauseJob": "Come metto in pausa o chiudo un'offerta?",
-    "matchScore": "Come viene calcolato il punteggio di corrispondenza?",
+    "matchScore": "Come viene calcolato il punteggio di compatibilità?",
     "unlockCost": "Quanto costa sbloccare un candidato?",
     "shareScorecard": "Come condivido una scheda di valutazione con il mio team?",
     "gstInvoice": "Posso avere una fattura con GST?",
     "findFit": "Come trovo offerte adatte a me?",
     "howInterview": "Come funziona il colloquio con l'IA?",
     "afterApply": "Cosa succede dopo la candidatura?",
-    "shortlist": "Come scelgono i datori di lavoro chi mettere in rosa?",
+    "shortlist": "Come scelgono le aziende chi preselezionare?",
     "ownScore": "Come viene calcolata la mia scheda di valutazione?",
     "retake": "Posso ripetere il colloquio?",
     "standOut": "Come faccio a far risaltare il mio profilo?",

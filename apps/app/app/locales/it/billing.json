@@ -1,6 +1,6 @@
 {
   "title": "Acquista crediti",
-  "intro": "I crediti sbloccano i colloqui IA dei candidati. Paghi una volta, senza abbonamento.",
+  "intro": "I crediti sbloccano i colloqui dei candidati con l'IA. Paghi una volta, senza abbonamento.",
   "balancePanel": {
     "label": "Il tuo saldo",
     "unit_one": "credito",
@@ -18,13 +18,13 @@
   "includes": {
     "title": "Ogni credito include",
     "contact": "Dati di contatto",
-    "scorecard": "Valutazione completa",
-    "recording": "Registrazione del colloquio e CV",
+    "scorecard": "Scheda di valutazione completa",
+    "recording": "Registrazione del colloquio e curriculum",
     "noExpiry": "Nessuna scadenza"
   },
   "plans": {
     "title": "Piani",
-    "lead": "Pagamento unico, non è un abbonamento. La GST si aggiunge al pagamento.",
+    "lead": "Pagamento unico, senza abbonamento. La GST si aggiunge al momento del pagamento.",
     "popular": "Il più scelto",
     "once": "+ GST, pagamento unico",
     "credits_one": "{{count}} credito",
@@ -39,14 +39,14 @@
   },
   "topUps": {
     "heading": "Ti serve un'altra quantità?",
-    "body": "Scegli un pacchetto. Si aggiunge al saldo appena paghi.",
+    "body": "Scegli un pacchetto. I crediti si aggiungono al saldo appena paghi.",
     "credits_one": "{{count}} credito",
     "credits_many": "{{count}} crediti",
     "credits_other": "{{count}} crediti",
     "buyLabel_one": "Acquista {{count}} credito",
     "buyLabel_many": "Acquista {{count}} crediti",
     "buyLabel_other": "Acquista {{count}} crediti",
-    "priceError": "I prezzi non si sono caricati, quindi l'acquisto è in pausa.",
+    "priceError": "I prezzi non si sono caricati, quindi per ora non è possibile acquistare.",
     "youPay": "Paghi",
     "after": "Saldo dopo"
   },
@@ -94,7 +94,7 @@
     "notice": {
       "cancelled": {
         "title": "Pagamento annullato",
-        "body": "Non è stato addebitato nulla. Paga di nuovo quando sei pronto."
+        "body": "Non è stato addebitato nulla. Puoi pagare di nuovo quando vuoi."
       },
       "failed": {
         "title": "Il pagamento non è andato a buon fine",
@@ -129,7 +129,7 @@
     },
     "unconfirmed": {
       "title": "Non abbiamo ancora potuto confermare il pagamento",
-      "body": "Se il denaro è uscito dal tuo conto, i crediti non sono persi. Riprova o contattaci con il riferimento di pagamento qui sotto.",
+      "body": "Se l'importo è già stato addebitato sul tuo conto, i crediti non sono persi. Riprova o contattaci con il riferimento di pagamento qui sotto.",
       "retry": "Riprova",
       "contact": "Contatta l'assistenza"
     },

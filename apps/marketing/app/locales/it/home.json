@@ -1,35 +1,35 @@
 {
   "meta": {
-    "title": "LetsHyre: Selezione con IA per professionisti esperti",
-    "description": "Assumi professionisti esperti sulle prove: analisi IA del CV, colloqui per ruolo e schede verificabili."
+    "title": "LetsHyre: selezione con l'IA per professionisti esperti",
+    "description": "Assumi professionisti esperti in base ai fatti. LetsHyre ordina i candidati con analisi IA del CV, colloqui per ruolo e schede di valutazione verificabili."
   },
   "hero": {
-    "eyebrow": "Selezione con IA per professionisti esperti",
-    "title": "Assumi sulle prove,",
-    "accent": "non sulle speranze.",
-    "description": "Ogni candidato porta un'analisi IA del CV, i punteggi di colloqui basati sul ruolo e la registrazione completa. Leggi prima le prove, poi sblocca le persone che meritano una chiamata.",
+    "eyebrow": "Selezione con l'IA per professionisti esperti",
+    "title": "Assumi in base ai fatti,",
+    "accent": "non alle speranze.",
+    "description": "Di ogni candidato hai un'analisi IA del CV, i punteggi dei colloqui basati sul ruolo e la registrazione completa. Guarda prima i fatti, poi sblocca le persone che meritano una chiamata.",
     "ctaHiring": "Sto assumendo",
-    "ctaCandidate": "Cerco un ruolo",
+    "ctaCandidate": "Cerco lavoro",
     "reassurance": "10 crediti gratuiti per le aziende. Sempre gratis per i professionisti.",
-    "photo": "Una recruiter illustrata esamina i CV con una lente d'ingrandimento.",
+    "photo": "Illustrazione di una recruiter che esamina i CV con una lente d'ingrandimento.",
     "skip": "Salta la presentazione",
     "resume": {
-      "label": "Il CV di Vyshnavi Rao, a titolo illustrativo: le stesse affermazioni di ogni CV.",
+      "label": "Il CV di Vyshnavi Rao, a titolo di esempio: contiene le stesse affermazioni di ogni altro CV.",
       "kicker": "Curriculum",
       "name": "Vyshnavi Rao",
-      "role": "Ingegnera frontend · 7 anni",
-      "summary": "Ingegnera frontend orientata ai risultati e ottima giocatrice di squadra, appassionata di prodotti scalabili e incentrati sull'utente.",
+      "role": "Sviluppatrice frontend · 7 anni",
+      "summary": "Sviluppatrice frontend orientata ai risultati e con un ottimo spirito di squadra, appassionata di prodotti scalabili e incentrati sull'utente.",
       "skills": "Competenze",
       "claims": [
         "Esperta di React",
-        "Ingegnera 10x",
+        "Programmatrice 10x",
         "Impara in fretta",
         "Ottima comunicatrice"
       ],
       "experience": "Esperienza",
       "jobs": [
         {
-          "title": "Ingegnera frontend · Nimbus Labs",
+          "title": "Sviluppatrice frontend · Nimbus Labs",
           "dates": "2021 – oggi"
         },
         {
@@ -37,77 +37,77 @@
           "dates": "2018 – 2021"
         }
       ],
-      "education": "Istruzione",
+      "education": "Formazione",
       "degree": "B.Tech, Informatica · 2018",
-      "note": "Ogni CV della pila dice la stessa cosa."
+      "note": "Tutti i CV della pila dicono la stessa cosa."
     }
   },
   "proof": {
     "eyebrow": "Perché LetsHyre",
     "title": "Un CV ti dice ciò che una persona",
     "claims": "dichiara.",
-    "shows": "Un colloquio",
-    "interview": "te lo mostra.",
+    "shows": "lo dimostra.",
+    "interview": "Un colloquio",
     "stages": [
       {
         "label": "Cosa arriva sulla tua scrivania",
         "body": "Centinaia di CV tutti uguali, scritti per fare colpo.",
-        "photo": "Una pila di CV illustrata sotto una lente d'ingrandimento."
+        "photo": "Illustrazione di una pila di CV sotto una lente d'ingrandimento."
       },
       {
         "label": "Cosa fa prima LetsHyre",
-        "body": "Ogni candidato sostiene un colloquio IA basato sul ruolo prima che tu lo veda.",
-        "photo": "Un candidato illustrato spiega le sue risposte in un colloquio IA sul suo portatile."
+        "body": "Ogni candidato fa un colloquio con l'IA basato sul ruolo prima che tu lo veda.",
+        "photo": "Illustrazione di un candidato che risponde a un colloquio con l'IA sul suo portatile."
       },
       {
         "label": "Cosa leggi prima della chiamata",
         "body": "Punteggi, una scheda di valutazione e la registrazione, per confrontare come ragionano le persone.",
-        "photo": "Un'intervistatrice e un candidato illustrati conversano a un tavolino."
+        "photo": "Illustrazione di un'intervistatrice e un candidato che conversano a un tavolino."
       }
     ]
   },
   "journey": {
     "eyebrow": "Come funziona",
     "title": "Dall'annuncio alla prima chiamata.",
-    "progress": "Passo {{n}} di {{total}}",
+    "progress": "Passaggio {{n}} di {{total}}",
     "steps": [
       {
-        "title": "Pubblica un annuncio",
-        "body": "Incolla la descrizione del lavoro. LetsHyre legge il ruolo, le competenze e l'esperienza che ti servono.",
-        "photo": "Una recruiter illustrata alla scrivania pubblica un annuncio dal suo tablet."
+        "title": "Pubblica un'offerta",
+        "body": "Incolla la descrizione del ruolo. LetsHyre individua il ruolo, le competenze e l'esperienza che ti servono.",
+        "photo": "Illustrazione di una recruiter alla scrivania che pubblica un'offerta dal suo tablet."
       },
       {
         "title": "Trova candidati nel tuo bacino",
-        "body": "Apri il Bacino di candidati, seleziona l’annuncio pubblicato e vai su «Candidati trovati dall’IA».",
-        "photo": "Una hiring manager illustrata guarda il tablet mentre i profili migliori in una folla di candidati vengono cerchiati."
+        "body": "Apri «Bacino di candidati», seleziona l'offerta pubblicata e vai su «Candidati trovati dall'IA».",
+        "photo": "Illustrazione di una responsabile delle assunzioni che guarda il tablet mentre i profili migliori in una folla di candidati vengono cerchiati."
       },
       {
-        "title": "Guarda le analisi dei candidati",
-        "body": "Confronta i candidati per corrispondenza IA, competenze, adeguatezza al ruolo, colloqui ed esperienza, poi sblocca per vedere tutti i dettagli.",
-        "photo": "Una candidata illustrata accanto ai suoi punteggi per ruolo, competenze, colloqui ed esperienza, con l'analisi completa bloccata."
+        "title": "Guarda l'analisi dei candidati",
+        "body": "Confronta i candidati per compatibilità IA, competenze, idoneità al ruolo, colloqui ed esperienza, poi sblocca per vedere tutti i dettagli.",
+        "photo": "Illustrazione di una candidata accanto ai suoi punteggi per ruolo, competenze, colloqui ed esperienza, con l'analisi completa bloccata."
       },
       {
         "title": "Contatta e assumi",
-        "body": "Accedi a CV, video del colloquio, scheda di valutazione e dettagli del candidato sbloccato, poi contattalo e prosegui con la tua selezione.",
-        "photo": "Una hiring manager illustrata stringe la mano a un candidato dopo il contatto su LetsHyre."
+        "body": "Guarda il CV, il video del colloquio, la scheda di valutazione e i dati del candidato sbloccato, poi contattalo e prosegui con la selezione.",
+        "photo": "Illustrazione di una responsabile delle assunzioni che stringe la mano a un candidato conosciuto su LetsHyre."
       }
     ],
     "cards": {
       "job": {
-        "label": "Una descrizione del lavoro per un'ingegnera frontend senior, con quattro requisiti trovati: React, TypeScript, 5+ anni e da remoto.",
-        "kicker": "Descrizione del lavoro",
-        "title": "Ingegnera frontend senior",
+        "label": "Una descrizione del ruolo per Frontend developer senior, con quattro requisiti trovati: React, TypeScript, 5+ anni e da remoto.",
+        "kicker": "Descrizione del ruolo",
+        "title": "Frontend developer senior",
         "found": "4 requisiti trovati",
         "chips": ["React", "TypeScript", "5+ anni", "Da remoto"]
       },
       "shortlist": {
-        "label": "Candidati trovati dall’IA per Ingegnera frontend senior, ordinati per corrispondenza IA: Vyshnavi Rao 86, Arjun Mehta 74 e Meera Shah 68.",
-        "title": "Candidati trovati dall’IA",
-        "match": "Corrispondenza IA",
+        "label": "Candidati trovati dall'IA per Frontend developer senior, ordinati per compatibilità IA: Vyshnavi Rao 86, Arjun Mehta 74 e Meera Shah 68.",
+        "title": "Candidati trovati dall'IA",
+        "match": "Compatibilità IA",
         "people": [
           {
             "name": "Vyshnavi Rao",
-            "role": "Ingegnera frontend · 7 anni",
+            "role": "Sviluppatrice frontend · 7 anni",
             "score": 86
           },
           {
@@ -117,13 +117,13 @@
           },
           {
             "name": "Meera Shah",
-            "role": "Ingegnera UI · 6 anni",
+            "role": "Sviluppatrice UI · 6 anni",
             "score": 68
           }
         ]
       },
       "insights": {
-        "label": "Analisi di Vyshnavi Rao: corrispondenza IA 86 su 100, competenze 88, adeguatezza al ruolo 84, colloqui 78 ed esperienza 90. Tutti i dettagli si sbloccano con un credito.",
+        "label": "Analisi di Vyshnavi Rao: compatibilità IA 86 su 100, competenze 88, idoneità al ruolo 84, colloqui 78 ed esperienza 90. Tutti i dettagli si sbloccano con un credito.",
         "kicker": "Analisi del candidato",
         "score": "86",
         "outOf": "/100",
@@ -133,7 +133,7 @@
             "score": 88
           },
           {
-            "label": "Adeguatezza al ruolo",
+            "label": "Idoneità al ruolo",
             "score": 84
           },
           {
@@ -150,25 +150,25 @@
       "unlock": {
         "label": "Il profilo di Vyshnavi Rao, sbloccato con un credito, con il suo numero di telefono visibile.",
         "name": "Vyshnavi Rao",
-        "role": "Ingegnera frontend · 7 anni",
+        "role": "Sviluppatrice frontend · 7 anni",
         "unlocked": "Sbloccato",
         "credit": "1 credito",
         "phone": "+91 98765 43210"
       }
     },
-    "hint": "Continua a scorrere per passare da un passo all'altro",
-    "jump": "Vai al passo {{n}}: {{title}}"
+    "hint": "Continua a scorrere per vedere i passaggi",
+    "jump": "Vai al passaggio {{n}}: {{title}}"
   },
   "professionals": {
     "eyebrow": "Per i professionisti",
     "title": "Un colloquio.",
     "accent": "Mesi di visibilità.",
-    "body": "Ha sostenuto un colloquio IA basato sul ruolo nell'app desktop, quando le faceva comodo. Per 90 giorni la sua scheda resta nel talent pool, dove la trovano le aziende che cercano il suo ruolo. Per i professionisti è gratis.",
-    "photo": "Un professionista illustrato sotto un riflettore, collegato alle aziende tutt'intorno.",
+    "body": "Ha fatto un colloquio con l'IA basato sul ruolo nell'app desktop, quando le era più comodo. Per 90 giorni la sua scheda di valutazione resta nel bacino di talenti, dove la trovano le aziende che assumono per il suo ruolo. Per i professionisti è gratis.",
+    "photo": "Illustrazione di un professionista sotto un riflettore, collegato alle aziende tutt'intorno.",
     "interviews": [
       {
         "label": "Colloquio 1",
-        "role": "Ingegnera frontend, il suo ruolo principale"
+        "role": "Sviluppatrice frontend, il suo ruolo principale"
       },
       {
         "label": "Colloquio 2",
@@ -176,20 +176,20 @@
       },
       {
         "label": "Colloquio 3",
-        "role": "Più prove per il suo profilo"
+        "role": "Altre conferme per il suo profilo"
       }
     ],
     "days": "90 giorni",
-    "daysLabel": "nel talent pool",
+    "daysLabel": "nel bacino di talenti",
     "cta": "Crea il tuo profilo",
     "download": "Scarica l'app"
   },
   "pricing": {
-    "eyebrow": "Paghi per sblocco",
-    "title": "Paghi solo le persone",
+    "eyebrow": "Pagamento per sblocco",
+    "title": "Paghi solo per le persone",
     "accent": "che vuoi incontrare.",
-    "photo": "Una fila di candidati su una piattaforma LetsHyre, e quello che sblocchi si illumina di blu.",
-    "body": "Confronta tutti gratis. Un credito sblocca un CV, i contatti e la registrazione, così puoi contattare a modo tuo.",
+    "photo": "Una fila di candidati su una piattaforma LetsHyre: quello che sblocchi si illumina di blu.",
+    "body": "Confronta tutti gratis. Un credito sblocca il CV, i contatti e la registrazione, così puoi contattare la persona come preferisci.",
     "points": [
       "Nessun abbonamento",
       "I crediti non scadono mai",
@@ -200,8 +200,8 @@
   },
   "faq": {
     "eyebrow": "Domande frequenti su LetsHyre",
-    "title": "Domande,",
-    "accent": "risposte.",
+    "title": "Domande",
+    "accent": "e risposte.",
     "description": "Risposte chiare su come funziona LetsHyre per aziende e professionisti.",
     "contact": {
       "title": "Hai ancora una domanda?",
@@ -212,27 +212,27 @@
     "items": [
       {
         "q": "Cos'è LetsHyre?",
-        "a": "LetsHyre è una piattaforma di selezione con IA per professionisti esperti. I candidati sono verificati con l'analisi IA del CV, colloqui IA basati sul ruolo e schede delle competenze, e le aziende li trovano con il matching IA."
+        "a": "LetsHyre è una piattaforma di selezione con l'IA per professionisti esperti. I candidati vengono verificati con l'analisi IA del CV, colloqui con l'IA basati sul ruolo e schede di valutazione delle competenze, e le aziende li trovano grazie all'abbinamento con l'IA."
       },
       {
         "q": "Per chi è LetsHyre?",
-        "a": "Per aziende e team HR che assumono persone esperte, e per professionisti esperti, anche in periodo di preavviso, che vogliono più di un CV a parlare per loro."
+        "a": "Per le aziende e i team HR che assumono persone esperte, e per i professionisti esperti, anche in periodo di preavviso, che non vogliono affidarsi solo al CV per farsi conoscere."
       },
       {
         "q": "Cosa ottiene un'azienda sbloccando un candidato?",
-        "a": "Il CV, i contatti, i documenti, la scheda delle competenze IA e la registrazione completa del colloquio IA. Poi contatti il candidato e prosegui la selezione fuori da LetsHyre."
+        "a": "Il CV, i contatti, i documenti, la scheda di valutazione delle competenze generata dall'IA e la registrazione completa del colloquio con l'IA. Poi contatti il candidato e prosegui la selezione fuori da LetsHyre."
       },
       {
         "q": "Come vengono valutati i candidati?",
-        "a": "Ogni candidato sostiene colloqui IA basati sul ruolo, e ogni colloquio produce una scheda delle competenze. LetsHyre la combina con l'analisi del CV per mostrare un punteggio LetsHyre, la corrispondenza al lavoro e alle competenze per ogni ruolo."
+        "a": "Ogni candidato fa colloqui con l'IA basati sul ruolo, e ogni colloquio produce una scheda di valutazione delle competenze. LetsHyre la combina con l'analisi del CV per mostrare un punteggio LetsHyre, la compatibilità con l'offerta e quella delle competenze per ogni ruolo."
       },
       {
-        "q": "Quanti colloqui può sostenere un candidato?",
-        "a": "Fino a tre, per tre ruoli diversi o più tentativi per lo stesso ruolo."
+        "q": "Quanti colloqui può fare un candidato?",
+        "a": "Fino a tre, per tre ruoli diversi o con più tentativi per lo stesso ruolo."
       },
       {
         "q": "Perché i profili durano 90 giorni?",
-        "a": "Così le aziende vedono persone che cercano attivamente. Un profilo resta nel talent pool per 90 giorni dalla sua creazione."
+        "a": "Così le aziende vedono persone che stanno davvero cercando lavoro. Un profilo resta nel bacino di talenti per 90 giorni dalla sua creazione."
       },
       {
         "q": "LetsHyre costa qualcosa ai professionisti?",
@@ -245,15 +245,15 @@
     ]
   },
   "final": {
-    "title": "Parti da candidati pertinenti,",
+    "title": "Parti da candidati adatti,",
     "accent": "non da una pila di CV.",
-    "description": "E se sei tu a essere assunto, vai oltre il tuo CV.",
-    "photo": "Cinque professionisti illustrati fianco a fianco, uniti da una rete di linee."
+    "description": "E se sei tu a cercare lavoro, vai oltre il tuo CV.",
+    "photo": "Illustrazione di cinque professionisti fianco a fianco, uniti da una rete di linee."
   },
   "chatbot": {
     "title": "Assistente LetsHyre",
     "subtitle": "Chiedici qualsiasi cosa",
-    "launcherAria": "Apri assistente chat",
+    "launcherAria": "Apri l'assistente chat",
     "greeting": "Domande sulle assunzioni? Chiedi a me.",
     "dismiss": "Chiudi",
     "close": "Chiudi chat"

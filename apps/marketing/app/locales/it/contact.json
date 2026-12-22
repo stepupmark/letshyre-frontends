@@ -1,19 +1,19 @@
 {
   "info": {
-    "title": "Mettiti in Contatto <hl>Con il Nostro Team</hl>",
-    "description": "Hai domande sui colloqui IA, sui report dei candidati, sui piani di assunzione, sui crediti o su problemi tecnici? I nostri specialisti dell'assistenza sono qui per aiutarti."
+    "title": "Parla con il <hl>team LetsHyre</hl>",
+    "description": "Hai domande su colloqui con l'IA, report dei candidati, piani di assunzione, crediti o problemi tecnici? I nostri specialisti dell'assistenza sono qui per aiutarti."
   },
   "form": {
-    "title": "Invia un Messaggio",
+    "title": "Scrivici",
     "fields": {
-      "name": "Nome Completo",
-      "email": "Indirizzo Email",
+      "name": "Nome e cognome",
+      "email": "Indirizzo email",
       "subject": "Oggetto",
       "message": "Messaggio"
     },
-    "privacy": "La tua privacy è importante per noi. Inviando le tue informazioni, accetti l'<pp>Informativa sulla Privacy</pp> di LetsHyre.",
-    "submit": "Invia Messaggio",
-    "sending": "Invio in corso...",
+    "privacy": "La tua privacy è importante per noi. Inviando le tue informazioni, accetti l'<pp>Informativa sulla privacy</pp> di LetsHyre.",
+    "submit": "Invia messaggio",
+    "sending": "Invio in corso…",
     "successTitle": "Messaggio inviato",
     "successBody": "Grazie per averci contattato. Il nostro team di assistenza ha ricevuto il tuo messaggio e ti risponderà a breve.",
     "validation": {
@@ -45,21 +45,21 @@
     "charCount": "{{used}} / {{max}} caratteri",
     "successNext": "Ti risponderemo a {{email}}.",
     "placeholders": {
-      "name": "Il tuo nome completo",
+      "name": "Il tuo nome e cognome",
       "email": "you@company.com",
-      "subject": "Un breve riepilogo",
+      "subject": "Un breve riassunto",
       "message": "Dicci in cosa possiamo aiutarti"
     },
     "next": {
       "received": "Abbiamo ricevuto il tuo messaggio",
-      "routed": "Arriva al team giusto",
+      "routed": "Lo inoltriamo al team giusto",
       "reply": "Ti rispondiamo via email"
     }
   },
   "channels": {
     "title": "Altri modi per contattarci",
     "email": {
-      "title": "Supporto via email",
+      "title": "Assistenza via email",
       "copy": "Copia indirizzo email",
       "copied": "Indirizzo email copiato"
     },
@@ -71,13 +71,13 @@
       "title": "Ti stai preparando a un colloquio?",
       "link": "Leggi la guida al colloquio"
     },
-    "replyTime": "Il nostro team risponde generalmente entro 2–4 ore."
+    "replyTime": "Il nostro team risponde di solito entro 2–4 ore."
   },
   "meta": {
-    "title": "Contatta vendite e assistenza di LetsHyre | letshyre.ai",
-    "description": "Domande su colloqui con IA, Scorecard, piani o crediti? Scrivi al team di LetsHyre e ti risponderemo.",
+    "title": "Contatti: vendite e assistenza LetsHyre | letshyre.ai",
+    "description": "Domande su colloqui con l'IA, schede di valutazione, piani o crediti? Scrivi al team di LetsHyre e ti risponderemo.",
     "name": "Contatta LetsHyre",
-    "schemaDescription": "Contatta l'assistenza e le vendite di LetsHyre.",
+    "schemaDescription": "Contatta l'assistenza e il team vendite di LetsHyre.",
     "crumb": "Contatti"
   },
   "next": {

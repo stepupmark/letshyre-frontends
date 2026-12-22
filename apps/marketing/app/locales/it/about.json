@@ -1,62 +1,62 @@
 {
   "hero": {
-    "title": "Ridefinire le Assunzioni con <hl>Colloqui Basati sull'IA</hl>",
-    "description": "LetsHyre è una piattaforma di assunzione basata sull'intelligenza artificiale, progettata per aiutare i datori di lavoro a scoprire, valutare e connettersi con professionisti esperti attivamente alla ricerca di nuove opportunità di carriera."
+    "title": "Un nuovo modo di assumere con i <hl>colloqui con l'IA</hl>",
+    "description": "LetsHyre è una piattaforma di selezione basata sull'IA, creata per aiutare le aziende a trovare, valutare e contattare professionisti esperti che cercano attivamente nuove opportunità di carriera."
   },
   "intro": {
-    "title": "La Sfida <hl>e la Nostra Soluzione</hl>",
-    "p1": "I processi di assunzione tradizionali richiedono spesso tempo ed impegno considerevoli per selezionare i curriculum, condurre colloqui e individuare i candidati giusti. LetsHyre semplifica questo processo attraverso una selezione intelligente dei candidati, colloqui basati sull'IA specifici per ruolo, scorecard dei colloqui e una valutazione trasparente dei candidati.",
-    "p2": "La nostra piattaforma consente ai datori di lavoro di sbloccare profili dei candidati, scorecard dei colloqui, registrazioni dei colloqui e informazioni di contatto attraverso un semplice modello Paga-per-Sblocco."
+    "title": "La sfida <hl>e la nostra soluzione</hl>",
+    "p1": "I processi di selezione tradizionali richiedono spesso molto tempo e impegno per esaminare i curriculum, condurre i colloqui e individuare i candidati giusti. LetsHyre semplifica questo processo con uno screening intelligente dei candidati, colloqui con l'IA specifici per ruolo, schede di valutazione dei colloqui e una valutazione trasparente dei candidati.",
+    "p2": "La nostra piattaforma consente alle aziende di sbloccare i profili dei candidati, le schede di valutazione, le registrazioni dei colloqui e i dati di contatto con un semplice modello di pagamento per sblocco."
   },
   "mission": {
-    "title": "La Nostra Missione",
-    "desc": "Semplificare le assunzioni combinando l'intelligenza artificiale con una valutazione trasparente dei candidati, aiutando i datori di lavoro a scoprire talenti qualificati in modo efficiente e offrendo ai professionisti esperti opportunità eque per dimostrare le proprie capacità."
+    "title": "La nostra missione",
+    "desc": "Semplificare le assunzioni unendo l'intelligenza artificiale a una valutazione trasparente dei candidati, aiutando le aziende a trovare talenti qualificati in modo efficiente e offrendo ai professionisti esperti pari opportunità di mostrare le proprie capacità."
   },
   "vision": {
-    "title": "La Nostra Visione",
-    "desc": "Diventare il marketplace di assunzioni basato sull'IA più affidabile per professionisti esperti, permettendo ai datori di lavoro di prendere decisioni di assunzione migliori e aiutando i candidati a trovare opportunità di carriera significative."
+    "title": "La nostra visione",
+    "desc": "Diventare il marketplace del lavoro basato sull'IA più affidabile per i professionisti esperti, permettendo alle aziende di prendere decisioni di assunzione migliori e aiutando i candidati a trovare opportunità di carriera significative."
   },
   "whatWeDo": {
     "title": "A chi si rivolge LetsHyre",
-    "employersHeading": "Per i Datori di Lavoro",
+    "employersHeading": "Per le aziende",
     "employersLink": "Inizia ad assumere",
     "employerPoints": [
-      "Accedi a professionisti esperti attivamente alla ricerca di opportunità",
-      "Conduci colloqui basati sull'IA specifici per ruolo",
-      "Consulta scorecard e insight dei colloqui",
+      "Accedi a professionisti esperti che cercano attivamente nuove opportunità",
+      "Conduci colloqui con l'IA specifici per ruolo",
+      "Consulta le schede di valutazione e le analisi dei colloqui",
       "Paga solo per i profili dei candidati che scegli di sbloccare"
     ],
-    "candidatesHeading": "Per i Candidati",
+    "candidatesHeading": "Per i candidati",
     "candidatesLink": "Crea il tuo profilo",
     "candidatePoints": [
       "Crea un profilo professionale",
-      "Partecipa a colloqui basati sull'IA specifici per ruolo",
-      "Aumenta le opportunità di essere scoperto dai datori di lavoro",
-      "Connettiti con aziende che assumono professionisti esperti"
+      "Partecipa a colloqui con l'IA specifici per ruolo",
+      "Aumenta le possibilità di farti trovare dalle aziende",
+      "Entra in contatto con aziende che assumono professionisti esperti"
     ]
   },
   "why": {
     "heading": "Perché LetsHyre?",
     "cards": {
       "aiPowered": {
-        "title": "Assunzioni Basate sull'IA",
-        "desc": "I colloqui IA specifici per ruolo aiutano i datori di lavoro a valutare i candidati in modo più efficiente."
+        "title": "Assunzioni con l'IA",
+        "desc": "I colloqui con l'IA specifici per ruolo aiutano le aziende a valutare i candidati in modo più efficiente."
       },
       "faster": {
-        "title": "Assunzioni più Rapide",
-        "desc": "Riduci l'impegno di selezione manuale e accelera le decisioni di assunzione."
+        "title": "Assunzioni più rapide",
+        "desc": "Riduci lo screening manuale e accelera le decisioni di assunzione."
       },
       "network": {
-        "title": "Rete di Talenti Esperti",
-        "desc": "Connettiti con candidati disponibili subito, in preavviso e professionisti esperti attivamente alla ricerca di opportunità."
+        "title": "Una rete di talenti esperti",
+        "desc": "Entra in contatto con candidati disponibili subito, professionisti in periodo di preavviso e candidati esperti che cercano attivamente nuove opportunità."
       },
       "payPerUnlock": {
         "title": "Pagamento per sblocco",
-        "desc": "Paga solo quando scegli di sbloccare le informazioni dei candidati pertinenti alle tue esigenze di assunzione."
+        "desc": "Paghi solo quando scegli di sbloccare le informazioni dei candidati adatti alle tue esigenze di assunzione."
       },
       "transparency": {
-        "title": "Trasparenza dei Colloqui",
-        "desc": "Scorecard strutturate e insight sui colloqui supportano decisioni di assunzione informate."
+        "title": "Trasparenza dei colloqui",
+        "desc": "Schede di valutazione e analisi strutturate dei colloqui aiutano a prendere decisioni di assunzione informate."
       }
     },
     "links": {
@@ -69,7 +69,7 @@
     "stages": {
       "live": {
         "when": "Giorno 1",
-        "body": "Per mantenere un bacino di talenti di alta qualità e attivamente disponibile, i profili dei candidati rimangono attivi sulla piattaforma per un massimo di <b>90 giorni</b> dalla data di creazione del profilo."
+        "body": "Per mantenere un bacino di talenti di alta qualità ed effettivamente disponibili, i profili dei candidati restano attivi sulla piattaforma fino a <b>90 giorni</b> dalla data di creazione del profilo."
       },
       "update": {
         "when": "Fino al giorno 90",
@@ -77,35 +77,35 @@
       },
       "removed": {
         "when": "Dopo il giorno 90",
-        "body": "Alla scadenza del periodo di 90 giorni, i profili dei candidati potrebbero essere rimossi definitivamente dal bacino di candidati attivi di LetsHyre."
+        "body": "Trascorsi i 90 giorni, i profili dei candidati potrebbero essere rimossi definitivamente dal bacino di candidati attivi di LetsHyre."
       },
       "again": {
         "when": "In qualsiasi momento dopo",
-        "body": "I candidati che desiderano continuare a utilizzare LetsHyre dopo la rimozione del profilo possono creare un nuovo profilo, soggetto alle policy e ai requisiti della piattaforma."
+        "body": "I candidati che desiderano continuare a utilizzare LetsHyre dopo la rimozione del profilo possono crearne uno nuovo, nel rispetto delle politiche e dei requisiti della piattaforma."
       }
     }
   },
   "facts": {
     "label": "LetsHyre in breve",
-    "aiInterviews": "Colloqui IA per ruolo",
+    "aiInterviews": "Colloqui con l'IA per ruolo",
     "payPerUnlock": "Paghi solo allo sblocco",
     "activeProfiles": "Profili attivi per 90 giorni",
     "languages": "Disponibile in {{total}} lingue"
   },
   "disclaimer": {
-    "title": "Disclaimer",
-    "body": "LetsHyre fornisce servizi di colloquio e selezione dei candidati assistiti dall'IA. Le scorecard e gli insight generati dall'IA hanno lo scopo di supportare le decisioni di assunzione e non devono essere considerati l'unica base per le decisioni di impiego. Le decisioni di assunzione finali rimangono di responsabilità dei datori di lavoro."
+    "title": "Avvertenza",
+    "body": "LetsHyre fornisce servizi di colloquio e screening dei candidati assistiti dall'IA. Le schede di valutazione e le analisi generate dall'IA servono a supportare le decisioni di assunzione e non devono essere considerate l'unica base per tali decisioni. Le decisioni finali di assunzione restano di responsabilità dei datori di lavoro."
   },
   "cta": {
-    "title": "Pronto ad Assumere o a Essere Assunto?",
-    "description": "Pubblica un ruolo e ricevi candidati valutati, oppure sostieni un colloquio e fatti notare dalle aziende che assumono ora.",
-    "startHiring": "Inizia ad Assumere"
+    "title": "Vuoi assumere o farti assumere?",
+    "description": "Pubblica un'offerta e ricevi candidati già valutati, oppure fai un colloquio e fatti notare dalle aziende che assumono ora.",
+    "startHiring": "Inizia ad assumere"
   },
   "meta": {
-    "title": "Chi è LetsHyre: colloqui con IA per assumere | letshyre.ai",
-    "description": "L'approccio di LetsHyre ai colloqui con IA: screening automatico, domande per ruolo e Scorecard verificate.",
+    "title": "Chi è LetsHyre: colloqui con l'IA per assumere | letshyre.ai",
+    "description": "L'approccio di LetsHyre ai colloqui con l'IA: screening automatico, domande per ruolo e schede di valutazione verificate per i team di selezione.",
     "name": "Chi è LetsHyre",
     "schemaDescription": "Come LetsHyre utilizza l'IA per automatizzare selezione, colloqui e verifica dei candidati.",
-    "crumb": "Chi Siamo"
+    "crumb": "Chi siamo"
   }
 }

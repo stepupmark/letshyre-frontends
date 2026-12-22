@@ -14,7 +14,7 @@
     "find": "Cerca in questa pagina",
     "noMatch": "Niente in questa pagina corrisponde a «{{q}}».",
     "clearFind": "Cancella ricerca",
-    "appliedOn": "Candidatura del {{date}}",
+    "appliedOn": "Candidatura inviata il {{date}}",
     "viewJob": "Vedi offerta",
     "count_one": "{{count}} candidatura",
     "count_many": "{{count}} candidature",
@@ -48,9 +48,9 @@
     "clearField": "Cancella {{field}}",
     "recent": "Ricerche recenti",
     "editSearch": "Modifica ricerca",
-    "fresher": "Neolaureato",
-    "experienceHintAny": "Trascina per trovare offerte adatte ai tuoi anni",
-    "experienceHint": "Offerte il cui intervallo include i tuoi anni",
+    "fresher": "Senza esperienza",
+    "experienceHintAny": "Trascina per trovare offerte in linea con i tuoi anni di esperienza",
+    "experienceHint": "Offerte adatte ai tuoi anni di esperienza",
     "reset": "Reimposta",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
@@ -64,7 +64,7 @@
   },
   "types": {
     "full_time": "Tempo pieno",
-    "part_time": "Part-time",
+    "part_time": "Tempo parziale",
     "internship": "Tirocinio",
     "contract": "A tempo determinato",
     "remote": "Da remoto"
@@ -75,7 +75,7 @@
     "hybrid": "Ibrido"
   },
   "facts": {
-    "fresher": "Aperto a neolaureati",
+    "fresher": "Anche senza esperienza",
     "years": "{{years}} anni",
     "salary": "₹{{amount}} LPA",
     "openings_one": "{{count}} posizione",
@@ -97,20 +97,20 @@
   "closesIn_other": "Scade tra {{count}} giorni",
   "empty": {
     "title": "Nessuna offerta aperta al momento",
-    "body": "Ogni settimana arrivano nuovi ruoli. Torna presto, oppure tieni aggiornata la tua scheda così i datori di lavoro ti trovano.",
+    "body": "Ogni settimana vengono pubblicate nuove offerte. Torna presto, oppure tieni aggiornata la tua scheda di valutazione per farti trovare dalle aziende.",
     "filteredTitle": "Nessuna offerta corrisponde a questi filtri",
-    "filteredBody": "Rimuovine uno, o cancellali tutti.",
+    "filteredBody": "Rimuovi un filtro o cancellali tutti.",
     "Applied": {
       "title": "Ancora nessuna candidatura",
       "body": "Le offerte a cui ti candidi compaiono qui, con lo stato di ciascuna."
     },
     "Shortlisted": {
-      "title": "Ancora in nessuna rosa",
-      "body": "Quando un datore di lavoro ti mette in rosa, l'offerta passa qui."
+      "title": "Ancora nessuna preselezione",
+      "body": "Quando un'azienda ti preseleziona, l'offerta passa qui."
     },
     "Selected": {
       "title": "Ancora nessuna proposta",
-      "body": "Qui compaiono le offerte per cui un datore di lavoro ti sceglie."
+      "body": "Qui compaiono le offerte per cui un'azienda ti ha selezionato."
     },
     "Rejected": {
       "title": "Niente qui",
@@ -121,24 +121,24 @@
   "untitled": "Ruolo senza titolo",
   "moreSkills": "+{{count}} altre",
   "status": {
-    "Applied": "Candidato",
-    "Shortlisted": "In rosa",
+    "Applied": "Candidatura inviata",
+    "Shortlisted": "Preselezionato",
     "Reserved": "In attesa",
-    "Selected": "Scelto",
+    "Selected": "Selezionato",
     "Hired": "Assunto",
-    "Rejected": "Non scelto"
+    "Rejected": "Non selezionato"
   },
   "detail": {
     "facts": "Dettagli dell'offerta",
     "experience": "Esperienza",
     "salary": "Stipendio",
-    "type": "Tipo di lavoro",
+    "type": "Tipo di contratto",
     "industry": "Settore",
     "openings": "Posizioni aperte",
     "deadline": "Candidati entro il",
     "skills": "Competenze richieste",
     "about": "Il ruolo",
-    "noDescription": "Il datore di lavoro non ha aggiunto una descrizione."
+    "noDescription": "L'azienda non ha aggiunto una descrizione."
   },
   "apply": {
     "button": "Candidati",
@@ -146,10 +146,10 @@
     "done": "Candidatura inviata",
     "track": "Vedi le mie candidature",
     "failed": "La candidatura non è andata a buon fine. Riprova tra poco.",
-    "needsInterviewTitle": "Prima fai il colloquio con IA",
-    "needsInterviewBody": "Puoi candidarti dopo aver completato un colloquio con IA.",
+    "needsInterviewTitle": "Prima fai il colloquio con l'IA",
+    "needsInterviewBody": "Puoi candidarti dopo aver completato un colloquio con l'IA.",
     "takeInterview": "Come fare il colloquio",
-    "alreadyTaken": "Già fatto? Candidati",
+    "alreadyTaken": "L'hai già fatto? Candidati",
     "notInterviewed": "Non hai ancora sostenuto un colloquio con l'IA."
   },
   "next": {
@@ -164,11 +164,11 @@
     "posted": "Pubblicata {{time}}",
     "application": "La tua candidatura",
     "closed": "Candidature chiuse",
-    "closedBody": "La scadenza per questa posizione è passata.",
-    "alreadyApplied": "Candidatura inviata per questa offerta",
+    "closedBody": "Il termine per candidarsi a questa posizione è scaduto.",
+    "alreadyApplied": "Hai già inviato la candidatura per questa offerta",
     "where": "Dove lavorerai",
     "notFoundTitle": "Questa offerta non è disponibile",
-    "notFoundBody": "Il datore di lavoro potrebbe averla coperta o rimossa.",
+    "notFoundBody": "L'azienda potrebbe averla coperta o rimossa.",
     "errorTitle": "Questa offerta non si è caricata"
   }
 }

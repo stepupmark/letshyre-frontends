@@ -1,11 +1,11 @@
 {
   "title": "Profilo aziendale",
   "unnamed": "La tua azienda",
-  "jobs_one": "{{open}} aperte su {{count}} offerta pubblicata",
-  "jobs_many": "{{open}} aperte su {{count}} offerte pubblicate",
-  "jobs_other": "{{open}} aperte su {{count}} offerte pubblicate",
+  "jobs_one": "Aperte: {{open}} su {{count}} offerta pubblicata",
+  "jobs_many": "Aperte: {{open}} su {{count}} offerte pubblicate",
+  "jobs_other": "Aperte: {{open}} su {{count}} offerte pubblicate",
   "missing_one": "Manca {{count}} dato",
-  "missing_many": "Mancano {{count}} di dati",
+  "missing_many": "Mancano {{count}} dati",
   "missing_other": "Mancano {{count}} dati",
   "kyc": {
     "verified": "Verificata",
@@ -40,7 +40,7 @@
   },
   "legal": {
     "title": "Registrazione",
-    "note": "Questi dati sono stati verificati con la tua azienda. Contattaci per modificarli.",
+    "note": "Questi dati sono stati controllati durante la verifica della tua azienda. Contattaci per modificarli.",
     "document": "Prova dell'attività",
     "types": {
       "gst": "Certificato GST",
@@ -61,20 +61,20 @@
     "address_proof": "Prova dell'indirizzo",
     "bank_proof": "Prova bancaria",
     "title": "Documenti",
-    "none": "Nessun documento registrato."
+    "none": "Nessun documento presente."
   },
   "errors": {
-    "email": "Inserisci un'email come hr@azienda.com.",
+    "email": "Inserisci un'email come hr@company.com.",
     "address": "Inserisci l'indirizzo completo.",
     "industry": "Scegli un settore.",
     "linkedin": "Inserisci un link linkedin.com, oppure lascia vuoto.",
     "linkedinAdmin": "Inserisci la pagina LinkedIn pubblica della tua azienda.",
-    "description": "Resta entro 1000 caratteri."
+    "description": "Scrivi al massimo 1000 caratteri."
   },
   "save": "Salva le modifiche",
   "saving": "Salvataggio…",
   "saved": "Dati aziendali salvati",
-  "saveFailed": "Non è stato salvato. Le modifiche sono ancora qui; riprova.",
+  "saveFailed": "Il salvataggio non è riuscito. Le modifiche sono ancora qui; riprova.",
   "editCompany": "Modifica azienda",
   "back": "Torna al profilo aziendale",
   "loadFailed": "Il profilo aziendale non si è caricato",
@@ -96,17 +96,17 @@
     "linkedin": "Aggiungi la tua pagina LinkedIn"
   },
   "verification": {
-    "verified": "I candidati vedono un badge verificato sui tuoi annunci.",
+    "verified": "I candidati vedono un badge di verifica nelle tue offerte.",
     "pending": "Stiamo controllando i tuoi dati. Di solito serve un giorno lavorativo.",
-    "rejected": "Qualcosa non corrispondeva. Contatta l'assistenza per correggere i dati."
+    "rejected": "Alcuni dati non corrispondono. Contatta l'assistenza per correggerli."
   },
   "edit": {
     "title": "Modifica azienda",
-    "lead": "Le modifiche compaiono subito sui tuoi annunci."
+    "lead": "Le modifiche compaiono subito nelle tue offerte."
   },
   "leave": {
     "title": "Uscire senza salvare?",
     "body": "Le modifiche ai dati aziendali andranno perse.",
-    "confirm": "Annulla modifiche"
+    "confirm": "Scarta le modifiche"
   }
 }

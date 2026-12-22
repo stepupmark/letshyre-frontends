@@ -8,7 +8,7 @@
     "phone": "Telefono",
     "location": "Località",
     "experience": "Esperienza",
-    "fresher": "Neolaureato",
+    "fresher": "Senza esperienza",
     "empty": "Il candidato non ha ancora aggiunto il suo percorso.",
     "skills": "Competenze",
     "work": "Esperienza lavorativa",
@@ -37,16 +37,16 @@
     "back": "Candidati sbloccati",
     "newTab": "(si apre in una nuova scheda)",
     "status": {
-      "applied": "Candidato",
+      "applied": "Candidatura inviata",
       "shortlisted": "Preselezionato",
-      "interviewed": "Colloquio fatto",
+      "interviewed": "Colloquio completato",
       "selected": "Selezionato",
       "hired": "Assunto",
       "rejected": "Rifiutato"
     },
     "background": "Percorso",
     "currentPay": "Retribuzione attuale",
-    "expectedPay": "Retribuzione attesa",
+    "expectedPay": "Retribuzione desiderata",
     "desiredPay": "Retribuzione ideale"
   },
   "scorecard": {
@@ -56,15 +56,15 @@
   "missing": {
     "title": "Non abbiamo trovato questo candidato",
     "body": "Il link potrebbe essere incompleto, oppure il candidato non è sbloccato su questo account.",
-    "scorecardTitle": "Ancora nessuna scheda",
+    "scorecardTitle": "Ancora nessuna scheda di valutazione",
     "scorecardBody": "Le schede sono pronte pochi minuti dopo la fine del colloquio. Se è passato più tempo, il link potrebbe essere incompleto.",
     "back": "Torna ai candidati sbloccati",
     "backOwn": "Torna alle tue schede"
   },
   "share": {
     "button": "Condividi",
-    "title": "Condividi la scheda di {{name}}",
-    "lead": "Chiunque abbia il link può vedere la scheda e il profilo, senza contatti, finché non scade o esaurisce le visualizzazioni.",
+    "title": "Condividi la scheda di valutazione di {{name}}",
+    "lead": "Chiunque abbia il link può vedere la scheda di valutazione e il profilo, senza i contatti, finché il link non scade o non esaurisce le visualizzazioni.",
     "job": "Per quale offerta (facoltativo)",
     "noJob": "Nessuna offerta specifica",
     "days": "Scade dopo (giorni)",
@@ -91,12 +91,12 @@
   },
   "links": {
     "title": "Link condivisi",
-    "lead": "Le schede che hai condiviso fuori dal tuo team. Revoca un link per bloccarlo subito.",
+    "lead": "Le schede di valutazione che hai condiviso fuori dal tuo team. Revoca un link per disattivarlo subito.",
     "columns": {
       "candidate": "Candidato",
       "job": "Offerta",
       "views": "Visualizzazioni",
-      "expires": "Scadenza",
+      "expires": "Scade il",
       "status": "Stato",
       "actions": "Azioni"
     },
@@ -105,7 +105,7 @@
       "active": "Attivo",
       "revoked": "Revocato",
       "expired": "Scaduto",
-      "used": "Limite raggiunto"
+      "used": "Limite di visualizzazioni raggiunto"
     },
     "actions": "Azioni per il link di {{name}}",
     "edit": "Cambia limiti",
@@ -117,7 +117,7 @@
     "saved": "Link aggiornato",
     "failed": "Non è andato a buon fine. Riprova.",
     "deleteTitle": "Eliminare questo link?",
-    "deleteBody": "Il link alla scheda di {{name}} smette di funzionare e lascia questo elenco. L'operazione è irreversibile.",
+    "deleteBody": "Il link alla scheda di {{name}} smetterà di funzionare e sparirà da questo elenco. L'operazione è irreversibile.",
     "editTitle": "Cambia i limiti per {{name}}",
     "editLead": "Dai al link più tempo o più visualizzazioni. Chi lo ha continua a usare lo stesso link.",
     "extend": "Aggiungi giorni",
@@ -136,7 +136,7 @@
   },
   "own": {
     "title": "Il tuo profilo",
-    "fromResume": "Dal tuo curriculum. I datori di lavoro lo vedono dopo aver sbloccato il tuo profilo.",
+    "fromResume": "Dal tuo curriculum. Le aziende lo vedono dopo aver sbloccato il tuo profilo.",
     "completion": "Profilo completato",
     "interviewsUsed": "{{used}} di {{max}} usati",
     "interviewsLeft_one": "(ne resta {{count}})",
@@ -158,29 +158,29 @@
     },
     "docs": {
       "resume": "Curriculum",
-      "experience_letter": "Lettera di esperienza",
+      "experience_letter": "Attestato di servizio",
       "resignation_letter": "Lettera di dimissioni",
       "notice_period_prof": "Prova del preavviso",
-      "present_offer": "Lettera di fine rapporto o lettera di offerta"
+      "present_offer": "Lettera di fine rapporto o proposta di assunzione"
     },
     "completionScore": "Profilo completo al {{score}}%",
-    "emptyBackground": "Ancora niente dal tuo curriculum."
+    "emptyBackground": "Ancora nessuna informazione dal tuo curriculum."
   },
   "list": {
     "title": "Le tue schede di valutazione",
-    "lead": "Rivedi le tue prestazioni nei colloqui e il feedback generato dall'IA.",
+    "lead": "Rivedi come sono andati i tuoi colloqui e leggi il feedback generato dall'IA.",
     "interview": "Colloquio",
     "open": "Apri la scheda",
     "more": "+{{count}} altre",
-    "emptyTitle": "Ancora nessuna scheda",
-    "emptyBody": "Fai un colloquio con IA nell'app desktop. La tua scheda è pronta pochi minuti dopo la fine.",
+    "emptyTitle": "Ancora nessuna scheda di valutazione",
+    "emptyBody": "Fai un colloquio con l'IA nell'app desktop. La tua scheda è pronta pochi minuti dopo la fine.",
     "download": "Scarica l'app",
     "guide": "Come funziona",
     "latest": "Ultimo colloquio",
     "earlier": "Colloqui precedenti",
     "noDate": "Data sconosciuta",
-    "errorTitle": "Le tue scorecard non si sono caricate.",
+    "errorTitle": "Le tue schede di valutazione non si sono caricate.",
     "errorBody": "Restano salvate nel tuo account. Controlla la connessione e riprova.",
-    "attempts": "{{used}} colloqui usati su {{max}}"
+    "attempts": "Colloqui usati: {{used}} su {{max}}"
   }
 }

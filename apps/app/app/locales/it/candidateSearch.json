@@ -1,13 +1,13 @@
 {
   "title": "Trova candidati",
-  "lead": "Cerca tra tutte le persone che hanno completato un colloquio con l’IA e sblocca quelle con cui vale la pena parlare.",
+  "lead": "Cerca tra tutte le persone che hanno completato un colloquio con l'IA e sblocca quelle con cui vale la pena parlare.",
   "searchLabel": "Cerca per ruolo o competenza",
   "searchPlaceholder": "Prova DevOps engineer, React o Data analyst",
   "clearSearch": "Cancella ricerca",
   "searching": "Ricerca in corso",
   "start": {
-    "title": "Cerca in tutti i colloqui con l’IA",
-    "body": "Scrivi sopra un ruolo o una competenza. I risultati compaiono in un elenco; apri chiunque per vederne il profilo e sbloccarlo."
+    "title": "Cerca in tutti i colloqui con l'IA",
+    "body": "Scrivi qui sopra un ruolo o una competenza. I risultati compaiono in un elenco: apri una persona per vederne il profilo e sbloccarla."
   },
   "count_one": "<n>{{count}}</n> candidato corrisponde a «{{search}}»",
   "count_many": "<n>{{count}}</n> candidati corrispondono a «{{search}}»",
@@ -15,7 +15,7 @@
   "emptyTitle": "Nessuno corrisponde a «{{search}}»",
   "emptyBody": "Prova un ruolo più ampio, o cerca una competenza.",
   "emptyFiltered": "Prova con meno filtri o un ruolo più ampio.",
-  "errorTitle": "La ricerca non è andata a buon fine.",
+  "errorTitle": "La ricerca non è riuscita.",
   "errorBody": "Controlla la connessione e riprova.",
   "card": {
     "unnamed": "Candidato senza nome",
@@ -24,12 +24,12 @@
     "interviews_other": "{{count}} colloqui",
     "lastInterview": "Colloquio {{when}}",
     "unlocked": "Sbloccato",
-    "viewed": "Visto",
+    "viewed": "Già visto",
     "moreSkills": "+{{n}}"
   },
   "preview": {
     "interviewedFor": "Colloquio per {{role}}",
-    "education": "Istruzione",
+    "education": "Formazione",
     "skills": "Competenze"
   },
   "filters": {
@@ -47,7 +47,7 @@
     "max": "Al massimo",
     "minOverMax": "Il minimo non può superare il massimo.",
     "apply": "Applica",
-    "education": "Istruzione",
+    "education": "Formazione",
     "educationLabel": "Titolo di studio",
     "educationPlaceholder": "es. B.Tech",
     "commonDegrees": "Titoli comuni",

@@ -22,16 +22,16 @@
     "addressLine": "Indirizzo",
     "city": "Città",
     "state": "Stato",
-    "pin": "Codice PIN"
+    "pin": "Codice postale (PIN)"
   },
   "photo": {
-    "lead": "Una foto chiara e recente del tuo viso. I datori di lavoro la vedono accanto alla tua scheda.",
+    "lead": "Una foto nitida e recente del tuo viso. Le aziende la vedono accanto alla tua scheda di valutazione.",
     "empty": "Ancora nessuna foto",
     "pick": "Scegli una foto o trascinala qui",
     "viewfinder": "Anteprima della fotocamera",
     "useCamera": "Usa la fotocamera",
     "take": "Scatta la foto",
-    "retake": "Riscatta",
+    "retake": "Scatta di nuovo",
     "adjust": "Regola",
     "adjustTitle": "Regola la tua foto",
     "cancel": "Annulla",
@@ -58,24 +58,24 @@
     "documents": "Documenti",
     "docs": {
       "resignation_letter": "Lettera di dimissioni",
-      "experience_letter": "Lettera di esperienza",
-      "present_offer": "Lettera di fine rapporto o lettera di offerta"
+      "experience_letter": "Attestato di servizio",
+      "present_offer": "Lettera di fine rapporto o proposta di assunzione"
     },
     "optional": "{{label}} (facoltativo)",
     "proofType": "Tipo di prova del preavviso",
     "noProofType": "Nessuno",
     "proofTypes": {
       "Relieving Letter": "Lettera di fine rapporto",
-      "Offer Letter": "Lettera di offerta"
+      "Offer Letter": "Proposta di assunzione"
     },
     "count": "{{added}} di {{total}} aggiunti",
     "addPlace": "Aggiungi {{place}}"
   },
   "resume": {
-    "lead": "La nostra IA legge il tuo curriculum, suggerisce i ruoli adatti e compila il tuo percorso. Controlli tutto prima di salvare.",
+    "lead": "La nostra IA legge il tuo curriculum, suggerisce i ruoli adatti a te e compila il tuo percorso. Prima del salvataggio controlli tutto tu.",
     "label": "Curriculum",
     "hint": "Il curriculum più recente funziona meglio.",
-    "uploadFailed": "Il caricamento non è finito",
+    "uploadFailed": "Il caricamento non è stato completato",
     "uploadFailedBody": "Controlla la connessione e scegli di nuovo il file.",
     "stages": {
       "upload": "Caricamento",
@@ -89,14 +89,14 @@
     "missing_one": "Nel tuo curriculum manca {{fields}}. Aggiungilo e carica di nuovo il file.",
     "missing_many": "Nel tuo curriculum mancano {{fields}}. Aggiungili e carica di nuovo il file.",
     "missing_other": "Nel tuo curriculum mancano {{fields}}. Aggiungili e carica di nuovo il file.",
-    "slowTitle": "Ci sta mettendo più del solito",
+    "slowTitle": "Ci vuole più tempo del solito",
     "slowBody": "Riprova il caricamento o torna tra qualche minuto; le altre risposte sono salvate.",
     "tryAnother": "Carica di nuovo",
     "found": "Ecco cosa abbiamo letto da {{name}}. Se qualcosa non va, carica un file corretto.",
     "yourResume": "il tuo curriculum",
     "replace": "Usa un altro file",
     "roleTitle": "Il ruolo che vuoi",
-    "roleLead": "Suggerito dal tuo curriculum. Il colloquio con IA è per questo ruolo.",
+    "roleLead": "Suggerito in base al tuo curriculum. Il colloquio con l'IA riguarda questo ruolo.",
     "bestMatch": "Più adatto",
     "noRoles": "Non siamo riusciti a suggerire un ruolo dal tuo curriculum. Dicci quale vuoi.",
     "otherRole": "Ruolo personalizzato",
@@ -105,12 +105,12 @@
     "reason": "Perché questo ruolo?",
     "reasonPlaceholder": "Una o due righe sulla tua esperienza.",
     "clarify": "È piuttosto ampio. Quale di questi si avvicina di più?",
-    "roleSkills": "Il colloquio per {{role}} copre:",
+    "roleSkills": "Il colloquio per {{role}} riguarda:",
     "skills": "Competenze",
     "experience": "Esperienza",
     "noExperience": "Nessuna esperienza trovata nel tuo curriculum.",
     "education": "Formazione",
-    "noEducation": "Nessun risultato.",
+    "noEducation": "Nessun titolo di studio trovato.",
     "fields": {
       "email": "Email",
       "phone": "Numero di cellulare",
@@ -120,11 +120,11 @@
   "review": {
     "lead": "Un ultimo sguardo. Controlla tutto prima di salvare il tuo profilo.",
     "photoReady": "Foto aggiunta",
-    "missing": "Non ancora fatto",
+    "missing": "Da completare",
     "pay_one": "₹{{now}} → ₹{{next}} LPA",
     "pay_many": "₹{{now}} → ₹{{next}} LPA",
     "pay_other": "₹{{now}} → ₹{{next}} LPA",
-    "desired": "Ideale ₹{{value}} LPA",
+    "desired": "Ideale: ₹{{value}} LPA",
     "role_one": "{{role}}, {{count}} competenza",
     "role_many": "{{role}}, {{count}} competenze",
     "role_other": "{{role}}, {{count}} competenze",
@@ -146,15 +146,15 @@
     "city": "Inserisci una città valida",
     "stateRequired": "Inserisci il tuo stato",
     "state": "Inserisci uno stato valido",
-    "pinRequired": "Inserisci il tuo codice PIN",
-    "pin": "Inserisci un codice PIN valido",
+    "pinRequired": "Inserisci il codice postale",
+    "pin": "Inserisci un codice postale valido",
     "photo": "Aggiungi la tua foto",
     "company": "Inserisci il nome dell'azienda",
     "lastDayRange": "Scegli un giorno negli ultimi 5 anni o nei prossimi 6 mesi",
     "ctcRequired": "Inserisci un importo",
     "ctc": "Inserisci un importo valido",
     "expectedLow": "La retribuzione desiderata non può essere inferiore a quella attuale",
-    "desiredLow": "La retribuzione desiderata deve essere superiore a quella prevista",
+    "desiredLow": "La retribuzione ideale deve essere superiore a quella desiderata",
     "industry": "Scegli un settore",
     "locations": "Aggiungi almeno una città",
     "file": "Carica questo documento",
@@ -168,7 +168,7 @@
     "building": "Stiamo creando il tuo profilo",
     "stay": "Tieni aperta questa pagina fino alla fine."
   },
-  "submitFailed": "Il profilo non è stato salvato. Le risposte sono ancora qui; riprova.",
+  "submitFailed": "Il profilo non è stato salvato. Le tue risposte sono ancora qui; riprova.",
   "preview": {
     "caption": "Come ti vedono le aziende",
     "you": "Il tuo nome",
@@ -203,9 +203,9 @@
     "stages": {
       "reading": "Lettura della lettera",
       "details": "Controllo di intestazione e firma",
-      "slow": "Ci vuole più del solito"
+      "slow": "Ci vuole più tempo del solito"
     },
-    "verified": "Verificata",
+    "verified": "Verifica superata",
     "needsAttention": "Da rivedere",
     "unchecked": "Impossibile controllare questa lettera. Controllala di nuovo o rimuovila.",
     "retry": "Controlla di nuovo",
@@ -220,11 +220,11 @@
     "attention_other": "{{count}} da rivedere",
     "types": {
       "RESIGNATION_LETTER": "Lettera di dimissioni",
-      "EXPERIENCE_LETTER": "Lettera di esperienza",
-      "PRESENT_OFFER_LETTER": "Lettera di offerta attuale",
-      "RELIEVING_LETTER": "Lettera di sollevamento dall'incarico",
-      "OFFER_LETTER": "Lettera di offerta",
-      "NOTICE_PERIOD_PROOF": "Prova del periodo di preavviso"
+      "EXPERIENCE_LETTER": "Attestato di servizio",
+      "PRESENT_OFFER_LETTER": "Proposta di assunzione attuale",
+      "RELIEVING_LETTER": "Lettera di fine rapporto",
+      "OFFER_LETTER": "Proposta di assunzione",
+      "NOTICE_PERIOD_PROOF": "Prova del preavviso"
     }
   }
 }

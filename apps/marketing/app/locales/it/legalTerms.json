@@ -2,40 +2,40 @@
   "terms": {
     "title": "Termini e condizioni",
     "intro": [
-      "Accedendo a LetsHyre o utilizzando LetsHyre (\"LetsHyre\", \"noi\", \"nostro\" o \"ci\"), accetti di essere vincolato dai presenti Termini e Condizioni. Se non accetti questi Termini, ti preghiamo di non utilizzare la piattaforma."
+      "Accedendo a LetsHyre («LetsHyre», «noi», «nostro» o «ci») o utilizzandola, accetti di essere vincolato dai presenti Termini e condizioni. Se non accetti questi Termini, ti preghiamo di non utilizzare la piattaforma."
     ],
     "sections": [
       {
         "id": "platform-overview",
-        "title": "1. Panoramica della Piattaforma",
+        "title": "1. Panoramica della piattaforma",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre è una piattaforma di selezione del personale basata sull'intelligenza artificiale che aiuta i datori di lavoro a scoprire professionisti esperti attraverso:"
+            "text": "LetsHyre è una piattaforma di selezione del personale basata sull'intelligenza artificiale che aiuta i datori di lavoro a trovare professionisti esperti attraverso:"
           },
           {
             "type": "ul",
             "items": [
               "Screening dei curriculum",
-              "Colloqui AI basati sul ruolo",
-              "Scorecard del colloquio",
-              "Trasparenza del colloquio",
+              "Colloqui con l'IA basati sul ruolo",
+              "Schede di valutazione dei colloqui",
+              "Trasparenza dei colloqui",
               "Screening dei candidati"
             ]
           },
           {
             "type": "p",
-            "text": "LetsHyre è progettata per semplificare il processo di selezione del personale, consentendo ai datori di lavoro di valutare i candidati attraverso colloqui assistiti dall'intelligenza artificiale e informazioni strutturate sui colloqui."
+            "text": "LetsHyre è progettata per semplificare il processo di assunzione, consentendo ai datori di lavoro di valutare i candidati attraverso colloqui assistiti dall'intelligenza artificiale e analisi strutturate dei colloqui."
           }
         ]
       },
       {
         "id": "eligibility",
-        "title": "2. Requisiti di Ammissibilità",
+        "title": "2. Requisiti di accesso",
         "blocks": [
           {
             "type": "subheading",
-            "text": "2.1 Ammissibilità dei Candidati"
+            "text": "2.1 Requisiti per i candidati"
           },
           {
             "type": "p",
@@ -45,22 +45,22 @@
             "type": "ul",
             "items": [
               "Avere una precedente esperienza lavorativa professionale.",
-              "Essere attivamente alla ricerca di opportunità di lavoro.",
-              "Essere disponibile per un inserimento immediato o essere un candidato attualmente in periodo di preavviso.",
+              "Cercare attivamente opportunità di lavoro.",
+              "Essere disponibile a iniziare subito oppure essere attualmente in periodo di preavviso.",
               "Fornire informazioni professionali accurate, complete e veritiere."
             ]
           },
           {
             "type": "p",
-            "text": "I neolaureati, gli studenti, i tirocinanti e i candidati privi di precedente esperienza lavorativa professionale potrebbero non essere idonei a utilizzare alcuni servizi per candidati disponibili sulla piattaforma."
+            "text": "Le persone alla prima esperienza, gli studenti, i tirocinanti e i candidati privi di precedente esperienza lavorativa professionale potrebbero non avere i requisiti per utilizzare alcuni servizi per candidati disponibili sulla piattaforma."
           },
           {
             "type": "p",
-            "text": "LetsHyre si riserva il diritto di esaminare, limitare, sospendere o rimuovere i profili dei candidati che non sono in linea con la finalità prevista della piattaforma."
+            "text": "LetsHyre si riserva il diritto di esaminare, limitare, sospendere o rimuovere i profili dei candidati non in linea con la finalità prevista della piattaforma."
           },
           {
             "type": "subheading",
-            "text": "2.2 Ammissibilità dei Datori di Lavoro:"
+            "text": "2.2 Requisiti per i datori di lavoro:"
           },
           {
             "type": "p",
@@ -74,20 +74,20 @@
       },
       {
         "id": "candidate-responsibilities",
-        "title": "3. Responsabilità del Candidato",
+        "title": "3. Responsabilità del candidato",
         "blocks": [
           {
             "type": "p",
-            "text": "I candidati accettano che:"
+            "text": "I candidati accettano quanto segue:"
           },
           {
             "type": "ul",
             "items": [
-              "Tutte le informazioni fornite siano accurate e veritiere.",
-              "I curriculum, la storia lavorativa, le qualifiche e i dettagli sull'esperienza siano autentici.",
-              "I colloqui con l'intelligenza artificiale siano completati onestamente e senza impersonare altre persone.",
-              "Le informazioni fornite durante i colloqui riflettano la loro effettiva esperienza e competenze professionali.",
-              "Non creeranno più profili fuorvianti né si impegneranno in attività fraudolente."
+              "Tutte le informazioni fornite sono accurate e veritiere.",
+              "I curriculum, le esperienze lavorative, le qualifiche e i dettagli sull'esperienza sono autentici.",
+              "I colloqui con l'intelligenza artificiale vengono svolti onestamente e senza sostituzione di persona.",
+              "Le informazioni fornite durante i colloqui riflettono la loro effettiva esperienza professionale e le loro reali competenze.",
+              "Non creeranno più profili fuorvianti né svolgeranno attività fraudolente."
             ]
           },
           {
@@ -98,15 +98,15 @@
       },
       {
         "id": "profile-availability",
-        "title": "4. Disponibilità del Profilo",
+        "title": "4. Disponibilità del profilo",
         "blocks": [
           {
             "type": "p",
-            "text": "Per mantenere un bacino di talenti di alta qualità e attivamente disponibile, i profili dei candidati rimangono attivi sulla piattaforma per un massimo di 90 giorni dalla data di creazione del profilo."
+            "text": "Per mantenere un bacino di talenti di alta qualità ed effettivamente disponibili, i profili dei candidati restano attivi sulla piattaforma fino a 90 giorni dalla data di creazione del profilo."
           },
           {
             "type": "p",
-            "text": "Durante questo periodo, i candidati possono aggiornare le informazioni del proprio profilo e partecipare a ulteriori colloqui con l'intelligenza artificiale, inclusi tentativi ripetuti per lo stesso ruolo o colloqui per ruoli diversi, in conformità con le politiche della piattaforma."
+            "text": "Durante questo periodo, i candidati possono aggiornare le informazioni del proprio profilo e partecipare a ulteriori colloqui con l'intelligenza artificiale, compresi nuovi tentativi per lo stesso ruolo o colloqui per ruoli diversi, in conformità con le politiche della piattaforma."
           },
           {
             "type": "p",
@@ -114,26 +114,26 @@
           },
           {
             "type": "p",
-            "text": "Al termine del periodo di 90 giorni, i profili dei candidati potrebbero essere rimossi in modo permanente dal bacino attivo di candidati LetsHyre."
+            "text": "Trascorsi i 90 giorni, i profili dei candidati potrebbero essere rimossi definitivamente dal bacino di candidati attivi di LetsHyre."
           },
           {
             "type": "p",
-            "text": "I candidati che desiderano continuare a utilizzare LetsHyre dopo la rimozione del profilo possono creare un nuovo profilo, in conformità con le politiche e i requisiti della piattaforma."
+            "text": "I candidati che desiderano continuare a utilizzare LetsHyre dopo la rimozione del profilo possono crearne uno nuovo, nel rispetto delle politiche e dei requisiti della piattaforma."
           }
         ]
       },
       {
         "id": "employer-responsibilities",
-        "title": "5. Responsabilità del Datore di Lavoro",
+        "title": "5. Responsabilità del datore di lavoro",
         "blocks": [
           {
             "type": "p",
-            "text": "I datori di lavoro accettano che:"
+            "text": "I datori di lavoro accettano quanto segue:"
           },
           {
             "type": "ul",
             "items": [
-              "Le opportunità di lavoro pubblicate sulla piattaforma siano autentiche.",
+              "Le opportunità di lavoro pubblicate sulla piattaforma sono autentiche.",
               "Le informazioni dei candidati saranno utilizzate esclusivamente per finalità di reclutamento e assunzione.",
               "Le informazioni dei candidati non saranno vendute, condivise, distribuite o utilizzate impropriamente.",
               "Le attività di assunzione rispetteranno tutte le leggi e i regolamenti applicabili in materia di lavoro.",
@@ -144,11 +144,11 @@
       },
       {
         "id": "ai-interview-disclaimer",
-        "title": "6. Dichiarazione di non Responsabilità sui Colloqui con Intelligenza Artificiale",
+        "title": "6. Esclusione di responsabilità sui colloqui con l'IA",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre utilizza tecnologie di intelligenza artificiale per condurre colloqui basati sul ruolo e generare report e informazioni sui colloqui."
+            "text": "LetsHyre utilizza tecnologie di intelligenza artificiale per condurre colloqui basati sul ruolo e generare report e analisi dei colloqui."
           },
           {
             "type": "p",
@@ -158,29 +158,29 @@
             "type": "ul",
             "items": [
               [
-                "I report e le informazioni generati dall'intelligenza artificiale sono ",
+                "I report e le analisi dei colloqui generati dall'intelligenza artificiale sono ",
                 {
-                  "tip": "pensati per assistere",
-                  "tooltip": "Fungere da indicazione o suggerimento piuttosto che da garanzia definitiva."
+                  "tip": "pensati per supportare",
+                  "tooltip": "Servono come indicazione o suggerimento, non come garanzia definitiva."
                 },
                 " le decisioni di assunzione."
               ],
-              "Le informazioni sui colloqui potrebbero non essere sempre pienamente accurate o complete.",
+              "Le analisi dei colloqui potrebbero non essere sempre del tutto accurate o complete.",
               "I report generati dall'intelligenza artificiale non devono essere considerati l'unica base per le decisioni di assunzione.",
               "Le decisioni finali di assunzione restano di esclusiva responsabilità dei datori di lavoro.",
               "LetsHyre fornisce servizi di colloquio e screening dei candidati assistiti dall'intelligenza artificiale.",
-              "LetsHyre non garantisce opportunità di lavoro, offerte di lavoro, selezione dei candidati, esiti di assunzione positivi o risultati di reclutamento."
+              "LetsHyre non garantisce opportunità di lavoro, proposte di assunzione, selezione dei candidati, assunzioni riuscite o risultati di reclutamento."
             ]
           }
         ]
       },
       {
         "id": "payment-and-candidate-unlocks",
-        "title": "7. Pagamenti e Sblocco dei Candidati",
+        "title": "7. Pagamenti e sblocchi dei candidati",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre opera secondo un modello di assunzione a Pagamento per Sblocco."
+            "text": "LetsHyre opera secondo un modello di assunzione con pagamento per sblocco."
           },
           {
             "type": "p",
@@ -190,18 +190,18 @@
             "type": "ul",
             "items": [
               "Profili dei candidati",
-              "Scorecard del colloquio",
-              "Registrazioni del colloquio",
-              "Informazioni di contatto dei candidati"
+              "Schede di valutazione dei colloqui",
+              "Registrazioni dei colloqui",
+              "Dati di contatto dei candidati"
             ]
           },
           {
             "type": "p",
-            "text": "Una volta che le informazioni del candidato sono state sbloccate con successo e rese disponibili al datore di lavoro, la transazione è considerata completata."
+            "text": "Una volta che le informazioni del candidato sono state sbloccate correttamente e rese disponibili al datore di lavoro, la transazione è considerata conclusa."
           },
           {
             "type": "p",
-            "text": "Tutti i pagamenti sono soggetti alla Politica di Rimborso di LetsHyre."
+            "text": "Tutti i pagamenti sono soggetti alla Politica di rimborso di LetsHyre."
           },
           {
             "type": "p",
@@ -211,12 +211,12 @@
       },
       {
         "id": "intellectual-property",
-        "title": "8. Proprietà Intellettuale",
+        "title": "8. Proprietà intellettuale",
         "blocks": [
           {
             "type": "p",
             "text": [
-              "Tutti i contenuti della piattaforma, il software, il marchio, i loghi, i framework per i colloqui, i report, la tecnologia, i design e i materiali correlati sono ",
+              "Tutti i contenuti della piattaforma, il software, il marchio, i loghi, i modelli di colloquio, i report, la tecnologia, i design e i materiali correlati sono ",
               {
                 "tip": "proprietà esclusiva di LetsHyre",
                 "tooltip": "Creazioni dell'ingegno, come software, marchi e algoritmi proprietari."
@@ -234,10 +234,10 @@
               "Copiare i contenuti della piattaforma",
               [
                 {
-                  "tip": "Decompilare",
-                  "tooltip": "Decostruire un software per estrarne il codice sorgente o la logica proprietaria."
+                  "tip": "Effettuare il reverse engineering",
+                  "tooltip": "Scomporre un software per estrarne il codice sorgente o la logica proprietaria."
                 },
-                " le funzionalità della piattaforma"
+                " delle funzionalità della piattaforma"
               ],
               "Riprodurre materiali proprietari",
               "Distribuire i contenuti della piattaforma senza autorizzazione",
@@ -248,7 +248,7 @@
       },
       {
         "id": "prohibited-activities",
-        "title": "9. Attività Vietate",
+        "title": "9. Attività vietate",
         "blocks": [
           {
             "type": "p",
@@ -258,10 +258,10 @@
             "type": "ul",
             "items": [
               "Fornire informazioni false o fuorvianti.",
-              "Impersonare un altro individuo o organizzazione.",
+              "Spacciarsi per un'altra persona o organizzazione.",
               "Tentare l'accesso non autorizzato alla piattaforma.",
               "Caricare software dannoso, malware o codice pericoloso.",
-              "Interferire con la funzionalità o la sicurezza della piattaforma.",
+              "Interferire con il funzionamento o la sicurezza della piattaforma.",
               "Utilizzare in modo improprio le informazioni dei candidati o dei datori di lavoro.",
               "Violare leggi o regolamenti applicabili."
             ]
@@ -270,7 +270,7 @@
       },
       {
         "id": "account-suspension",
-        "title": "10. Sospensione o Chiusura dell'Account",
+        "title": "10. Sospensione o chiusura dell'account",
         "blocks": [
           {
             "type": "p",
@@ -285,22 +285,22 @@
           {
             "type": "ul",
             "items": [
-              "Violino i presenti Termini e Condizioni.",
-              "Si impegnino in attività fraudolente.",
-              "Utilizzino impropriamente le risorse della piattaforma.",
+              "Violino i presenti Termini e condizioni.",
+              "Svolgano attività fraudolente.",
+              "Utilizzino in modo improprio le risorse della piattaforma.",
               "Forniscano informazioni false o fuorvianti.",
               "Tentino di compromettere la sicurezza della piattaforma."
             ]
           },
           {
             "type": "p",
-            "text": "Tali azioni possono essere intraprese senza preavviso qualora necessario per proteggere la piattaforma, i suoi utenti o per adempiere a obblighi di legge."
+            "text": "Tali misure possono essere adottate senza preavviso qualora necessario per proteggere la piattaforma, i suoi utenti o per adempiere a obblighi di legge."
           }
         ]
       },
       {
         "id": "limitation-of-liability",
-        "title": "11. Limitazione di Responsabilità",
+        "title": "11. Limitazione di responsabilità",
         "blocks": [
           {
             "type": "p",
@@ -341,17 +341,17 @@
         "blocks": [
           {
             "type": "p",
-            "text": "L'utilizzo di LetsHyre è inoltre disciplinato dalla nostra Informativa sulla Privacy, che spiega come le informazioni personali vengono raccolte, elaborate, conservate e protette."
+            "text": "L'utilizzo di LetsHyre è inoltre disciplinato dalla nostra Informativa sulla privacy, che spiega come le informazioni personali vengono raccolte, trattate, conservate e protette."
           }
         ]
       },
       {
         "id": "governing-law",
-        "title": "13. Legge Applicabile",
+        "title": "13. Legge applicabile",
         "blocks": [
           {
             "type": "p",
-            "text": "I presenti Termini e Condizioni sono disciplinati dalle leggi dell'India."
+            "text": "I presenti Termini e condizioni sono disciplinati dalle leggi dell'India."
           },
           {
             "type": "p",
@@ -359,21 +359,21 @@
           },
           {
             "type": "p",
-            "text": "I presenti Termini e Condizioni sono redatti in lingua inglese. Le traduzioni sono fornite esclusivamente per comodità. In caso di conflitto o discrepanza tra la versione inglese e una versione tradotta, prevarrà la versione inglese."
+            "text": "I presenti Termini e condizioni sono redatti in lingua inglese. Le traduzioni sono fornite esclusivamente per comodità. In caso di conflitto o discrepanza tra la versione inglese e una versione tradotta, prevarrà la versione inglese."
           }
         ]
       },
       {
         "id": "changes-to-terms",
-        "title": "14. Modifiche ai Termini",
+        "title": "14. Modifiche ai termini",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre si riserva il diritto di modificare in qualsiasi momento i presenti Termini e Condizioni."
+            "text": "LetsHyre si riserva il diritto di modificare in qualsiasi momento i presenti Termini e condizioni."
           },
           {
             "type": "p",
-            "text": "Le versioni aggiornate saranno pubblicate sulla piattaforma e l'uso continuato di LetsHyre dopo tali aggiornamenti costituisce accettazione dei Termini rivisti."
+            "text": "Le versioni aggiornate saranno pubblicate sulla piattaforma e l'uso continuato di LetsHyre dopo tali aggiornamenti costituisce accettazione dei Termini aggiornati."
           }
         ]
       },
@@ -383,9 +383,9 @@
         "blocks": [
           {
             "type": "contact",
-            "intro": "Per domande relative ai presenti Termini e Condizioni, contattaci a:",
+            "intro": "Per domande relative ai presenti Termini e condizioni, contatta:",
             "emailLabel": "Email:",
-            "team": "Team di Supporto LetsHyre"
+            "team": "Team di assistenza LetsHyre"
           }
         ]
       }

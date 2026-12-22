@@ -7,9 +7,9 @@
     "camera": "Una fotocamera funzionante",
     "mic": "Un microfono",
     "screen": "Condivisione schermo",
-    "room": "Una stanza tranquilla e luminosa"
+    "room": "Una stanza tranquilla e ben illuminata"
   },
-  "mobileNote": "I colloqui si svolgono su un computer. Apri questa pagina lì per scaricare l'app.",
+  "mobileNote": "I colloqui si svolgono su un computer. Apri questa pagina dal computer per scaricare l'app.",
   "phases": {
     "setup": "Preparazione",
     "security": "Controlli di sicurezza",
@@ -22,11 +22,11 @@
     },
     "signIn": {
       "title": "Accedi all'app",
-      "body": "Usa la stessa email e la stessa password di qui. La foto profilo e i risultati ti seguono."
+      "body": "Usa la stessa email e la stessa password che usi qui. Ritroverai anche la foto profilo e i risultati."
     },
     "dashboard": {
       "title": "Parti dalla dashboard",
-      "body": "Seleziona Fai il colloquio. L'app controlla il computer prima di aprire altro."
+      "body": "Fai clic su «Take Interview». L'app controlla il computer prima di aprire qualsiasi altra cosa."
     },
     "clearEnv": {
       "title": "Chiudi le altre app",
@@ -35,7 +35,7 @@
     },
     "permissions": {
       "title": "Consenti fotocamera, microfono e schermo",
-      "body": "Servono tutti e tre per la sorveglianza. Consenti ciascuno quando il computer lo chiede."
+      "body": "Servono tutti e tre per monitorare il colloquio. Consenti ciascun accesso quando il computer lo chiede."
     },
     "verifyId": {
       "title": "Conferma la tua identità",
@@ -44,22 +44,22 @@
     },
     "chooseRole": {
       "title": "Scegli il ruolo",
-      "body": "Scegli il ruolo per cui fai il colloquio. Parte da quello del tuo profilo."
+      "body": "Scegli il ruolo per cui fai il colloquio. All'inizio è selezionato quello del tuo profilo."
     },
     "begin": {
       "title": "Inizia",
-      "body": "Il colloquio si apre a schermo intero con la registrazione attiva. Rispondi a ogni domanda nel suo tempo; puoi spostarti tra le domande finché il timer non scade."
+      "body": "Il colloquio si apre a schermo intero con la registrazione attiva. Rispondi a ogni domanda entro il tempo previsto; puoi spostarti tra le domande finché il timer non scade."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Accedi",
-    "takeInterview": "Fai il colloquio",
+    "takeInterview": "Take Interview",
     "clear": "Tutto pronto",
     "camera": "Fotocamera",
     "mic": "Microfono",
     "screen": "Schermo",
-    "matched": "Verificato",
+    "matched": "Corrisponde",
     "roles": {
       "a": "Sviluppatore frontend",
       "b": "Analista dati",
@@ -74,6 +74,6 @@
   "cta": {
     "button": "Scarica l'app",
     "forOs": "Scarica per {{os}}",
-    "body": "Apre il sito LetsHyre"
+    "body": "Apre il sito di LetsHyre"
   }
 }

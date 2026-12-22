@@ -28,9 +28,9 @@
     "prompts": {
       "what": "Cos'è LetsHyre?",
       "free": "È gratuito iniziare?",
-      "employersHow": "Come funziona per i datori di lavoro?",
+      "employersHow": "Come funziona per le aziende?",
       "employersCost": "Quanto costa assumere?",
-      "employersInterview": "Come funzionano i colloqui con l’IA?",
+      "employersInterview": "Come funzionano i colloqui con l'IA?",
       "seekersHow": "Come funziona per chi cerca lavoro?",
       "seekersInterview": "Come mi preparo al colloquio?",
       "seekersProfile": "Cosa dovrebbe includere il mio profilo?"
@@ -38,8 +38,8 @@
     "askNext": "Chiedi anche",
     "signUp": {
       "employers": {
-        "title": "Pronto ad assumere?",
-        "body": "Crea un account datore di lavoro per pubblicare il tuo primo annuncio.",
+        "title": "Vuoi iniziare ad assumere?",
+        "body": "Crea un account aziendale per pubblicare la tua prima offerta.",
         "cta": "Crea account aziendale"
       },
       "seekers": {
@@ -48,7 +48,7 @@
         "cta": "Crea profilo candidato"
       }
     },
-    "notice": "Le risposte dell’IA possono essere sbagliate. Non condividere dati personali. <0>Informativa sulla privacy</0>",
+    "notice": "Le risposte dell'IA possono essere sbagliate. Non condividere dati personali. <0>Informativa sulla privacy</0>",
     "stop": "Interrompi la risposta",
     "stopped": "Hai interrotto questa risposta."
   }

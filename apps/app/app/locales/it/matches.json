@@ -1,16 +1,16 @@
 {
   "bands": {
-    "all": "Tutte",
-    "label": "Filtra per corrispondenza"
+    "all": "Tutti",
+    "label": "Filtra per compatibilità"
   },
   "range": {
     "strong": "70%+",
     "partial": "40%–69%",
-    "low": "Sotto 40%"
+    "low": "Sotto il 40%"
   },
   "columns": {
     "candidate": "Candidato",
-    "match": "Corrispondenza",
+    "match": "Compatibilità",
     "unlock": "Sblocca",
     "experience": "Esperienza"
   },
@@ -21,15 +21,15 @@
   "unlockFor": "Sblocca {{name}}",
   "unlocked": "Sbloccato",
   "partlyUnlocked": "{{unlocked}} su {{total}} sbloccati",
-  "noInterview": "Nessun colloquio ancora",
-  "sortedNote": "Prima le corrispondenze migliori",
+  "noInterview": "Ancora nessun colloquio",
+  "sortedNote": "Prima i più compatibili",
   "peek": {
-    "why": "Perché corrisponde",
-    "whyNote": "Dal colloquio con IA e dal curriculum. Controlla la scheda prima di decidere.",
-    "noReason": "L'IA non ha indicato un motivo per questa.",
-    "has": "Ha",
-    "missing": "Mancano",
-    "noneMissing": "Niente dall'elenco dell'offerta.",
+    "why": "Perché è compatibile",
+    "whyNote": "In base al colloquio con l'IA e al curriculum. Controlla la scheda di valutazione prima di decidere.",
+    "noReason": "L'IA non ha indicato un motivo.",
+    "has": "Presenti",
+    "missing": "Mancanti",
+    "noneMissing": "Nessuna di quelle richieste dall'offerta.",
     "experience_one": "{{count}} anno di esperienza",
     "experience_many": "{{count}} anni di esperienza",
     "experience_other": "{{count}} anni di esperienza",
@@ -40,17 +40,17 @@
   "errorSlow": "La ricerca dei candidati sta richiedendo più tempo del solito. Riprova tra qualche minuto.",
   "errorServer": "Qualcosa è andato storto da parte nostra. Riprova.",
   "overview": {
-    "matched": "Candidati trovati dall’IA",
+    "matched": "Candidati trovati dall'IA",
     "ofTotal": "su {{total}} nel bacino",
-    "top": "Punteggio di 70 o più: <n>{{count}}</n>",
+    "top": "Con punteggio di 70 o più: <n>{{count}}</n>",
     "showing": "{{shown}} di {{matched}} mostrati",
-    "summary": "{{matched}} candidati su {{total}} corrispondono",
+    "summary": "{{matched}} candidati compatibili su {{total}}",
     "slow": "Ricerca dei candidati migliori in corso. Potrebbe richiedere qualche minuto."
   },
   "scores": {
-    "ai": "Match IA",
+    "ai": "Compatibilità IA",
     "role": "Ruolo",
-    "skills": "Competenze",
+    "skills": "Abilità",
     "interview": "Colloquio"
   },
   "tableLabel": "Candidati compatibili"

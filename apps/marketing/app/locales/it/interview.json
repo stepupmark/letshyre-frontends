@@ -1,6 +1,6 @@
 {
-  "title": "Tutto quello che accade prima della tua <hl>prima domanda</hl>",
-  "intro": "Otto passaggi ti separano dal colloquio. Ecco esattamente cosa comporta ciascuno, così non ci saranno sorprese il giorno stesso.",
+  "title": "Tutto quello che succede prima della tua <hl>prima domanda</hl>",
+  "intro": "Otto passaggi ti separano dal colloquio. Ecco esattamente cosa comporta ciascuno, così non avrai sorprese il giorno stesso.",
   "phases": {
     "setup": "Preparati",
     "checks": "Supera i controlli",
@@ -13,36 +13,36 @@
     },
     "signIn": {
       "title": "Accedi",
-      "desc": "Apri l'app e accedi con il tuo account candidato. Nuovo su LetsHyre? <reg>Crea prima un account</reg>. Contiene i tuoi slot di colloquio, la foto profilo e i risultati."
+      "desc": "Apri l'app e accedi con il tuo account candidato. È la tua prima volta su LetsHyre? <reg>Crea prima un account</reg>: lì trovi i colloqui a tua disposizione, la foto profilo e i risultati."
     },
     "dashboard": {
       "title": "Apri la tua dashboard",
-      "desc": "La dashboard mostra il tuo profilo e gli slot di colloquio disponibili per te. Quando clicchi su Inizia Colloquio, l'app esegue un rapido controllo di sicurezza prima di aprire qualsiasi altra cosa."
+      "desc": "La dashboard mostra il tuo profilo e i colloqui a tua disposizione. Quando fai clic su «Take Interview», l'app esegue un rapido controllo di sicurezza prima di aprire qualsiasi altra cosa."
     },
     "clearEnv": {
       "title": "Chiudi le altre app",
-      "desc": "Il controllo di sicurezza cerca le app che potrebbero compromettere un colloquio equo, come browser web, registratori dello schermo, assistenti IA e strumenti per videochiamate. Chiudi tutto ciò che segnala per continuare.",
-      "tip": "Chiudi tutte le altre app prima di cliccare su Inizia Colloquio."
+      "desc": "Il controllo di sicurezza cerca le app che potrebbero compromettere la correttezza del colloquio, come browser web, registratori dello schermo, assistenti IA e strumenti per videochiamate. Chiudi tutto ciò che segnala per continuare.",
+      "tip": "Chiudi tutte le altre app prima di fare clic su «Take Interview»."
     },
     "permissions": {
-      "title": "Consenti accesso a fotocamera, microfono e schermo",
-      "desc": "L'app chiede l'accesso a microfono, fotocamera e schermo. Servono tutti e tre per supervisionare il colloquio, quindi consenti ciascuno quando il computer lo chiede."
+      "title": "Consenti l'accesso a fotocamera, microfono e schermo",
+      "desc": "L'app chiede l'accesso a microfono, fotocamera e schermo. Servono tutti e tre per monitorare il colloquio, quindi consenti ciascuno quando il computer lo chiede."
     },
     "verifyId": {
       "title": "Verifica la tua identità",
-      "desc": "Leggi ad alta voce una breve frase per registrare la tua voce, poi lascia che la fotocamera scatti una foto dal vivo. La confrontiamo con la foto profilo del tuo account.",
-      "tip": "Guarda dritto nella fotocamera in una stanza ben illuminata."
+      "desc": "Leggi ad alta voce una breve frase per registrare la tua voce, poi lascia che la fotocamera scatti una foto sul momento. La confrontiamo con la foto profilo del tuo account.",
+      "tip": "Guarda la fotocamera in una stanza ben illuminata."
     },
     "chooseRole": {
       "title": "Scegli il ruolo",
-      "desc": "Seleziona la posizione per cui stai facendo il colloquio. Puoi mantenere quella assegnata durante l'onboarding o sceglierne un'altra se hai più slot disponibili."
+      "desc": "Scegli la posizione per cui fai il colloquio. Puoi mantenere il ruolo indicato durante la registrazione o scegliere un altro colloquio, se ne hai più di uno a disposizione."
     },
     "begin": {
       "title": "Inizia il colloquio",
       "desc": "Il colloquio si apre a schermo intero con la registrazione dello schermo attiva. Rispondi a ogni domanda entro il tempo previsto. Puoi spostarti tra le domande finché il timer della sessione non scade."
     }
   },
-  "tip": "Suggerimento",
+  "tip": "Consiglio",
   "toc": {
     "label": "In questa pagina"
   },
@@ -60,7 +60,7 @@
       },
       "microphone": {
         "title": "Un microfono",
-        "desc": "Serve per la registrazione vocale e per le tue risposte a voce."
+        "desc": "Serve per registrare la tua voce e le tue risposte orali."
       },
       "internet": {
         "title": "Una connessione internet stabile",
@@ -68,25 +68,25 @@
       },
       "room": {
         "title": "Una stanza tranquilla e ben illuminata",
-        "desc": "Mettiti di fronte alla luce perché la fotocamera ti veda bene e riduci il rumore di fondo."
+        "desc": "Mettiti di fronte alla luce, così la fotocamera ti vede bene, e riduci al minimo i rumori di fondo."
       }
     }
   },
   "privacy": {
     "title": "Cosa registriamo e perché",
-    "body": "Durante il colloquio registriamo fotocamera, microfono e schermo. Le aziende che sbloccano il tuo profilo possono guardare la registrazione insieme alla tua valutazione IA. La tua foto dal vivo viene confrontata con la foto profilo per confermare che sei tu. Leggi l'<pp>informativa sulla privacy</pp> per i dettagli."
+    "body": "Durante il colloquio registriamo fotocamera, microfono e schermo. Le aziende che sbloccano il tuo profilo possono guardare la registrazione insieme alla scheda di valutazione dell'IA. La foto scattata sul momento viene confrontata con la foto profilo per confermare la tua identità. Trovi i dettagli nell'<pp>informativa sulla privacy</pp>."
   },
   "cta": {
-    "title": "Quando sei pronto",
-    "desc": "Scarica l'app desktop, accedi e clicca su Inizia Colloquio quando sei pronto.",
-    "button": "Scarica l’app",
+    "title": "Inizia quando vuoi",
+    "desc": "Scarica l'app desktop, accedi e fai clic su «Take Interview» quando vuoi iniziare.",
+    "button": "Scarica l'app",
     "secondary": "Crea un account"
   },
   "meta": {
-    "title": "Guida al colloquio IA per i candidati | letshyre.ai",
-    "description": "Come funziona il colloquio IA di LetsHyre: cosa ti serve, come configurare l'app desktop, la verifica dell'identità e cosa succede all'inizio.",
-    "name": "Guida al colloquio IA per i candidati",
-    "schemaDescription": "Guida passo passo al processo di colloquio dei candidati LetsHyre.",
+    "title": "Guida al colloquio con l'IA per i candidati | letshyre.ai",
+    "description": "Come funziona il colloquio con l'IA di LetsHyre: cosa ti serve, come configurare l'app desktop, i controlli dell'identità e cosa succede all'inizio.",
+    "name": "Guida al colloquio con l'IA per i candidati",
+    "schemaDescription": "Guida passo passo al colloquio dei candidati su LetsHyre.",
     "crumb": "Guida al colloquio",
     "audience": "Candidati"
   }

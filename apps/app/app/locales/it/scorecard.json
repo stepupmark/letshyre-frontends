@@ -6,8 +6,8 @@
   },
   "header": {
     "unnamed": "Candidato",
-    "fresher": "Neolaureato",
-    "matchedTo": "Abbinato a {{job}}",
+    "fresher": "Senza esperienza",
+    "matchedTo": "Compatibile con {{job}}",
     "yours": "La tua scheda di valutazione del colloquio",
     "taken": "Colloquio del {{date}}"
   },
@@ -18,9 +18,9 @@
     "basedOn_one": "Basata su {{count}} domanda con risposta",
     "basedOn_many": "Basata su {{count}} domande con risposta",
     "basedOn_other": "Basata su {{count}} domande con risposta",
-    "howScored": "Come viene valutato?",
-    "howScoredBody": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. Usa il punteggio come punto di partenza per la tua decisione, non come sostituto.",
-    "howScoredYours": "L'intervistatore IA valuta ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. I datori di lavoro che sbloccano il tuo profilo vedono gli stessi punteggi, quindi le aree da migliorare sono un buon punto di partenza."
+    "howScored": "Come viene calcolato il punteggio?",
+    "howScoredBody": "L'intervistatore IA assegna un punteggio a ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. Usa il punteggio come punto di partenza per la tua decisione, non per sostituirla.",
+    "howScoredYours": "L'intervistatore IA assegna un punteggio a ogni risposta in base al ruolo, poi ne controlla chiarezza, pertinenza e profondità. Le aziende che sbloccano il tuo profilo vedono gli stessi punteggi, quindi le aree da migliorare sono un buon punto di partenza."
   },
   "ring": {
     "score": "Punteggio complessivo {{score}} su 100"
@@ -29,13 +29,13 @@
     "heading": "In sintesi",
     "strength": "Punto di forza principale",
     "probe": "Da approfondire",
-    "improve": "Su cui lavorare",
-    "match": "Corrispondenza con il ruolo",
+    "improve": "Da migliorare",
+    "match": "Compatibilità con l'offerta",
     "seeWrong": "Vedi le risposte errate",
-    "viewFit": "Vedi idoneità"
+    "viewFit": "Vedi l'idoneità"
   },
   "chapters": {
-    "match": "Quanto profilo e risposte corrispondono a questo ruolo.",
+    "match": "Quanto il profilo e le risposte sono in linea con questo ruolo.",
     "communication": "Con quanta chiarezza e sicurezza ha spiegato il proprio ragionamento.",
     "types": "I punteggi per ogni tipo di domanda.",
     "insights": "Cosa è emerso e dove conviene approfondire.",
@@ -46,16 +46,16 @@
   "footer": {
     "sharedBy": "{{company}} ha condiviso con te questa scheda di valutazione",
     "shared": "Questa scheda di valutazione è stata condivisa con te",
-    "body": "Ogni candidato affronta lo stesso colloquio strutturato con l’IA, quindi i punteggi sono confrontabili.",
-    "about": "Che cos’è {{app}}?"
+    "body": "Ogni candidato affronta lo stesso colloquio strutturato con l'IA, quindi i punteggi sono confrontabili.",
+    "about": "Che cos'è {{app}}?"
   },
   "match": {
-    "heading": "Adeguatezza all'offerta",
-    "headingFor": "Adeguatezza a {{job}}",
+    "heading": "Idoneità per l'offerta",
+    "headingFor": "Idoneità per {{job}}",
     "overall": "Complessiva",
     "role": "Ruolo",
     "skills": "Competenze",
-    "why": "Perché corrisponde"
+    "why": "Perché è compatibile"
   },
   "metrics": {
     "heading": "Comunicazione",
@@ -78,7 +78,7 @@
   },
   "insights": {
     "heading": "Osservazioni",
-    "strengths": "Punti di Forza",
+    "strengths": "Punti di forza",
     "improve": "Aree da migliorare",
     "recommendations": "Raccomandazioni"
   },
@@ -96,7 +96,7 @@
     "empty": "Il candidato non ha ancora aggiunto dati al profilo.",
     "skills": "Competenze",
     "experience": "Esperienza",
-    "education": "Istruzione",
+    "education": "Formazione",
     "projects": "Progetti",
     "awards": "Certificazioni e risultati",
     "links": "Curriculum e link",
@@ -145,7 +145,7 @@
     "summary": "Sintesi",
     "communication": "Comunicazione",
     "types": "Per tipo di domanda",
-    "insights": "Approfondimenti",
+    "insights": "Osservazioni",
     "recording": "Registrazione",
     "profile": "Profilo",
     "answers": "Risposte"
@@ -153,11 +153,11 @@
   "unavailable": {
     "invalid": {
       "title": "Questo link non funziona",
-      "body": "Potrebbe essere scritto male o rimosso. Chiedi un nuovo link a chi l'ha condiviso."
+      "body": "Potrebbe contenere un errore o essere stato rimosso. Chiedi un nuovo link a chi l'ha condiviso."
     },
     "expired": {
       "title": "Questo link è scaduto",
-      "body": "Le schede condivise sono disponibili solo per un tempo limitato. Chiedi un nuovo link a chi l'ha condivisa."
+      "body": "Le schede di valutazione condivise sono disponibili solo per un tempo limitato. Chiedi un nuovo link a chi l'ha condiviso."
     },
     "limit": {
       "title": "Questo link ha raggiunto il limite di visualizzazioni",
@@ -172,13 +172,13 @@
   "breakdown": {
     "title": "Da cosa è composto questo punteggio",
     "share": "Domande: {{count}} su {{total}}",
-    "note": "Il peso di ogni parte dipende dal ruolo, quindi questi punteggi non si sommano da soli nel punteggio complessivo."
+    "note": "Il peso di ogni parte dipende dal ruolo, quindi la somma di questi punteggi non corrisponde al punteggio complessivo."
   },
   "compare": {
     "title": "Confronta candidati",
     "lead": "I punteggi del colloquio affiancati. Il più alto di ogni riga è evidenziato.",
-    "criteria": "Criterio",
-    "summary": "Riepilogo",
+    "criteria": "Criteri",
+    "summary": "Sintesi",
     "overall": "Punteggio complessivo",
     "highest": "Il più alto",
     "tooFewTitle": "Scegli almeno due candidati",
@@ -186,8 +186,8 @@
     "back": "Torna ai candidati sbloccati",
     "interviewedFor": "Colloquio per {{role}}",
     "remove": "Rimuovi {{name}} dal confronto",
-    "failed": "Questa scorecard non si è caricata.",
-    "errorTitle": "Queste scorecard non si sono caricate.",
+    "failed": "Questa scheda di valutazione non si è caricata.",
+    "errorTitle": "Queste schede di valutazione non si sono caricate.",
     "errorBody": "Controlla la connessione e riprova."
   }
 }

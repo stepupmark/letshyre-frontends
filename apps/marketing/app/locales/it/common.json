@@ -6,31 +6,31 @@
     "employerGuide": "Guida per le aziende",
     "candidateGuide": "Guida per i candidati",
     "interviewGuideDesc": "Come affrontare il colloquio con l'IA, passo dopo passo",
-    "employerGuideDesc": "Come si assume su LetsHyre, dalla registrazione alla shortlist",
+    "employerGuideDesc": "Come si assume su LetsHyre, dalla registrazione alla preselezione",
     "candidateGuideDesc": "Come funziona LetsHyre per te, dalla registrazione al giorno del colloquio",
     "pricing": "Prezzi",
-    "about": "Chi Siamo",
+    "about": "Chi siamo",
     "contact": "Contatti",
     "blog": "Blog",
     "guides": "Guide",
-    "getStarted": "Inizia Ora",
+    "getStarted": "Inizia ora",
     "language": "Cambia lingua",
     "searchLanguage": "Cerca una lingua",
     "noLanguage": "Nessuna lingua trovata",
     "logoAlt": "Home di LetsHyre",
-    "toggle": "Attiva/disattiva navigazione",
+    "toggle": "Apri o chiudi la navigazione",
     "close": "Chiudi menu",
     "siteNavigation": "Navigazione del sito",
     "primaryAria": "Navigazione principale",
     "mobileAria": "Navigazione mobile"
   },
   "footer": {
-    "tagline": "Assumi le persone giuste con colloqui con IA che valutano i candidati in base al loro curriculum.",
+    "tagline": "Assumi le persone giuste con colloqui con l'IA che valutano i candidati in base al loro curriculum.",
     "product": "Prodotto",
     "candidates": "Candidati",
     "company": "Azienda",
     "legal": "Note legali",
-    "stayUpdated": "Resta aggiornato",
+    "stayUpdated": "Ricevi le novità",
     "newsletterDesc": "Novità sul prodotto e consigli per le assunzioni, circa una volta al mese.",
     "social": "LetsHyre sui social",
     "socialLinks": {
@@ -43,7 +43,7 @@
       "interviewGuide": "Guida al colloquio",
       "employerGuide": "Guida per le aziende",
       "candidateGuide": "Guida per i candidati",
-      "downloadApp": "Scarica l’app",
+      "downloadApp": "Scarica l'app",
       "pricing": "Prezzi",
       "about": "Chi siamo",
       "blog": "Blog",
@@ -63,10 +63,10 @@
     "emailLabel": "Indirizzo email",
     "subscribe": "Iscriviti",
     "subscribing": "Iscrizione in corso…",
-    "subscribed": "Iscrizione salvata con successo.",
-    "subscribeFailed": "Impossibile completare l'iscrizione. Riprova.",
+    "subscribed": "Iscrizione completata.",
+    "subscribeFailed": "L'iscrizione non è riuscita. Riprova.",
     "emailRequired": "Inserisci il tuo indirizzo email.",
-    "emailInvalid": "Inserisci un indirizzo email valido, ad esempio nome@azienda.com.",
+    "emailInvalid": "Inserisci un indirizzo email valido, ad esempio name@company.com.",
     "privacy": "Puoi annullare l'iscrizione quando vuoi. Leggi la nostra <pp>informativa sulla privacy</pp>."
   },
   "pageState": {
@@ -80,7 +80,7 @@
     "goBack": "Torna indietro",
     "inEnglish": "Leggi in inglese",
     "moved": "Vai alla nuova pagina",
-    "report": "Pensi che questo link dovrebbe funzionare? <report>Segnalacelo</report>.",
+    "report": "Pensi che questo link dovrebbe funzionare? <report>Faccelo sapere</report>.",
     "reportSubject": "Link non funzionante su letshyre.ai"
   },
   "error": {
@@ -109,11 +109,11 @@
   },
   "support": {
     "title": "Hai altre domande?",
-    "body": "Scrivici e il nostro team di supporto ti aiuterà.",
+    "body": "Scrivici e il nostro team di assistenza ti aiuterà.",
     "contact": "Contattaci"
   },
   "theme": {
-    "toggle": "Passa dal tema chiaro a quello scuro"
+    "toggle": "Alterna tema chiaro e scuro"
   },
   "furtherReading": "Letture consigliate"
 }

@@ -18,15 +18,15 @@
       "salary": "Stipendio"
     },
     "emptyTitle": "Ancora nessuna offerta",
-    "emptyBody": "Carica una descrizione del ruolo e compiliamo noi il modulo. I candidati adatti compaiono appena la pubblichi.",
+    "emptyBody": "Carica una descrizione del ruolo e compileremo noi il modulo. I candidati adatti compaiono appena pubblichi l'offerta.",
     "bulk": {
       "open": "Riapri",
       "pause": "Metti in pausa",
       "close": "Chiudi"
     },
-    "changed_one": "{{count}} offerta ora è {{status}}",
-    "changed_many": "{{count}} offerte ora sono {{status}}",
-    "changed_other": "{{count}} offerte ora sono {{status}}",
+    "changed_one": "Nuovo stato di {{count}} offerta: {{status}}",
+    "changed_many": "Nuovo stato di {{count}} offerte: {{status}}",
+    "changed_other": "Nuovo stato di {{count}} offerte: {{status}}",
     "changeFailed_one": "Non è stato possibile modificare {{count}} offerta. Riprova.",
     "changeFailed_many": "Non è stato possibile modificare {{count}} offerte. Riprova.",
     "changeFailed_other": "Non è stato possibile modificare {{count}} offerte. Riprova.",
@@ -59,7 +59,7 @@
   },
   "employment": {
     "full_time": "Tempo pieno",
-    "part_time": "Part-time",
+    "part_time": "Tempo parziale",
     "contract": "A tempo determinato",
     "internship": "Tirocinio"
   },
@@ -67,22 +67,22 @@
   "yearsExact_one": "{{count}} anno",
   "yearsExact_many": "{{count}} anni",
   "yearsExact_other": "{{count}} anni",
-  "fresher": "Neolaureato",
+  "fresher": "Senza esperienza",
   "notDisclosed": "Non indicato",
   "notGiven": "Non indicato",
   "posted": "Pubblicata il {{date}}",
   "post": {
     "title": "Pubblica un'offerta",
-    "lead": "Carica la descrizione del ruolo e compiliamo noi il modulo. Tu controlli, poi pubblichi.",
+    "lead": "Carica la descrizione del ruolo e compileremo noi il modulo. Tu controlli e poi pubblichi.",
     "steps": {
-      "label": "Pubblicare un annuncio",
+      "label": "Pubblicazione di un'offerta",
       "upload": "Carica descrizione",
       "read": "L'IA la legge",
       "review": "Controlla e pubblica"
     },
     "upload": {
       "title": "Parti dalla descrizione del ruolo",
-      "body": "Carica la tua descrizione del lavoro. Compiliamo tutti i campi possibili e nulla viene pubblicato finché non lo controlli."
+      "body": "Carica la descrizione del ruolo. Compiliamo tutti i campi possibili e nulla viene pubblicato finché non lo controlli."
     },
     "how": {
       "title": "Come funziona",
@@ -91,7 +91,7 @@
       "check": "Controlla ogni campo, modifica ciò che vuoi, poi pubblica"
     },
     "jdLabel": "Descrizione del ruolo",
-    "titleLabel": "Titolo del ruolo",
+    "titleLabel": "Titolo della posizione",
     "titleHint": "Ci aiuta a leggere il ruolo giusto se il file ne contiene più di uno.",
     "read": "Compila il modulo dalla mia descrizione",
     "reading": "Lettura della descrizione…",
@@ -109,15 +109,15 @@
     },
     "cancel": "Annulla",
     "needFile": "Scegli prima il file della descrizione",
-    "needTitle": "Inserisci il titolo del ruolo",
-    "needFileToPost": "Allega la descrizione per pubblicare questo annuncio",
+    "needTitle": "Inserisci il titolo della posizione",
+    "needFileToPost": "Allega la descrizione per pubblicare questa offerta",
     "readFailed": "Non siamo riusciti a leggere il file. Prova con un altro PDF o file Word.",
     "reattach": {
       "title": "Allega di nuovo la descrizione",
-      "body": "La bozza c'è, ma il file non è stato salvato su questo dispositivo. La descrizione viene pubblicata con l'annuncio."
+      "body": "La bozza è qui, ma il file non è stato salvato su questo dispositivo. La descrizione viene pubblicata insieme all'offerta."
     },
     "startOver": "Ricomincia",
-    "startedOver": "Ricominciato da capo",
+    "startedOver": "Hai ricominciato da capo",
     "undo": "Annulla",
     "needsAttention_one": "{{count}} campo da controllare",
     "needsAttention_many": "{{count}} campi da controllare",
@@ -142,7 +142,7 @@
       "pay": "Stipendio e luogo di lavoro",
       "description": "Di cosa si tratta e cosa farà la persona"
     },
-    "title": "Titolo del ruolo",
+    "title": "Titolo della posizione",
     "workMode": "Modalità di lavoro",
     "employmentType": "Tipo di contratto",
     "choose": "Scegli",
@@ -161,7 +161,7 @@
     "state": "Stato",
     "city": "Città",
     "location": "Zona o ufficio",
-    "deadline": "Candidature entro",
+    "deadline": "Candidature entro il",
     "deadlineCloses": "Le candidature chiudono il {{date}}, {{relative}}",
     "deadlinePicks": "Scelte rapide",
     "overview": "Il ruolo",
@@ -171,24 +171,24 @@
     "removeResponsibility": "Rimuovi responsabilità {{n}}"
   },
   "validation": {
-    "title": "Inserisci il titolo del ruolo",
+    "title": "Inserisci il titolo della posizione",
     "workMode": "Scegli una modalità di lavoro",
     "employmentType": "Scegli un tipo di contratto",
     "industry": "Scegli un settore",
     "skills": "Aggiungi almeno una competenza",
     "openings": "Inserisci un numero intero, 1 o più",
     "salary": "Inserisci un importo da 0 a 500",
-    "salaryOrder": "Il massimo deve essere maggiore del minimo",
+    "salaryOrder": "Il massimo deve essere superiore al minimo",
     "salaryMin": "Inserisci lo stipendio minimo",
     "salaryMax": "Inserisci lo stipendio massimo",
     "experience": "Inserisci anni interi da 0 a 50",
-    "experienceOrder": "Il massimo deve essere maggiore del minimo",
-    "experienceMin": "Inserisci l’esperienza minima",
-    "experienceMax": "Inserisci l’esperienza massima",
+    "experienceOrder": "Il massimo deve essere superiore al minimo",
+    "experienceMin": "Inserisci l'esperienza minima",
+    "experienceMax": "Inserisci l'esperienza massima",
     "country": "Inserisci un paese",
     "state": "Inserisci uno stato",
     "city": "Inserisci una città",
-    "location": "Inserisci la zona o l’ufficio",
+    "location": "Inserisci la zona o l'ufficio",
     "education": "Inserisci il titolo di studio minimo",
     "specialization": "Inserisci la specializzazione",
     "deadline": "Scegli una data",
@@ -197,7 +197,7 @@
     "responsibilities": "Aggiungi almeno una responsabilità"
   },
   "preview": {
-    "title": "Come lo vedono i candidati",
+    "title": "Come la vedono i candidati",
     "lead": "Un'anteprima della pagina dell'offerta. Non è ancora pubblicato nulla.",
     "about": "Il ruolo",
     "responsibilities": "Cosa farai",
@@ -210,8 +210,8 @@
     "edit": "Modifica",
     "delete": "Elimina",
     "statusLabel": "Stato dell'offerta",
-    "manage": "Gestisci questo annuncio",
-    "aiJd": "Compilato dalla descrizione",
+    "manage": "Gestisci questa offerta",
+    "aiJd": "Compilata dalla descrizione",
     "overview": "Panoramica",
     "facts": {
       "experience": "Esperienza",
@@ -222,17 +222,17 @@
       "industry": "Settore",
       "education": "Titolo di studio",
       "openings": "Posizioni aperte",
-      "applyBy": "Candidature entro"
+      "applyBy": "Candidature entro il"
     },
     "about": "Il ruolo",
     "responsibilities": "Responsabilità",
     "skills": "Competenze indispensabili",
-    "none": "Ancora niente.",
+    "none": "Ancora nulla.",
     "jdFile": "Descrizione originale",
     "statusChanged": "L'offerta ora è {{status}}",
     "statusFailed": "Lo stato non è cambiato. Riprova.",
     "deleteTitle": "Eliminare questa offerta?",
-    "deleteBody": "Candidati e corrispondenze vengono eliminati con essa. L'operazione è irreversibile.",
+    "deleteBody": "Verranno eliminati anche i candidati e gli abbinamenti collegati. L'operazione è irreversibile.",
     "deleteConfirm": "Elimina offerta",
     "deleted": "Offerta eliminata",
     "deleteFailed": "L'offerta non è stata eliminata. Riprova.",
@@ -245,7 +245,7 @@
     "saved": "Modifiche salvate",
     "saveFailed": "Non siamo riusciti a salvare le modifiche. Sono ancora qui, quindi riprova.",
     "discardTitle": "Scartare le modifiche?",
-    "discardBody": "Hai modificato questa offerta. Se esci ora perdi queste modifiche.",
+    "discardBody": "Hai modificato questa offerta. Se esci ora, perdi le modifiche.",
     "discard": "Scarta",
     "errorTitle": "Questa offerta non si è caricata.",
     "errorBody": "Non è cambiato nulla. Controlla la connessione e riprova."
@@ -263,14 +263,14 @@
     "emptyTitle": "Ancora nessun candidato",
     "emptyBody": "Chi si candida a questa offerta compare qui. Puoi anche cercare persone nel bacino di candidati.",
     "pool": "Apri il bacino di candidati",
-    "appliedOn": "Candidatura {{when}}",
+    "appliedOn": "Candidatura inviata {{when}}",
     "unnamed": "Candidato senza nome",
     "status": {
-      "applied": "Candidato",
-      "shortlisted": "In shortlist",
+      "applied": "Candidatura inviata",
+      "shortlisted": "Preselezionato",
       "selected": "Selezionato",
       "hired": "Assunto",
-      "rejected": "Scartato"
+      "rejected": "Rifiutato"
     }
   }
 }

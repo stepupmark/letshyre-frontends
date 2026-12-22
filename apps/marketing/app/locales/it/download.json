@@ -1,13 +1,13 @@
 {
   "title": "Scarica l'app per i colloqui di LetsHyre",
-  "subtitle": "Ottieni l'app desktop sicura per iniziare una sessione di colloquio stabile e senza distrazioni.",
+  "subtitle": "Scarica l'app desktop sicura per fare il colloquio in un ambiente stabile e senza distrazioni.",
   "platforms": {
     "title": "Scegli la tua piattaforma"
   },
   "features": {
     "distractionFree": "Esegue il colloquio a schermo intero",
-    "stable": "Controlla le app bloccate prima di iniziare",
-    "secure": "Supervisionato con fotocamera, microfono e schermo"
+    "stable": "Controlla che non ci siano app non consentite",
+    "secure": "Monitorato con fotocamera, microfono e schermo"
   },
   "loading": "Verifica dell'ultima versione…",
   "comingSoon": "Prossimamente",
@@ -17,7 +17,7 @@
   "next": {
     "body": "Il download è iniziato. Ora apri il programma di installazione dai tuoi download.",
     "link": "Vedi i passaggi",
-    "badge": "Prossimo passo"
+    "badge": "Prossimo passaggio"
   },
   "downloadFor": "Scarica per {{os}}",
   "steps": {
@@ -34,41 +34,41 @@
     "version": "Versione {{version}}",
     "notYet": "Non ancora disponibile",
     "error": "Non siamo riusciti a verificare l'ultima versione.",
-    "unsupported": "L'app per i colloqui funziona su un computer Windows. Apri questa pagina lì per scaricarla.",
+    "unsupported": "L'app per i colloqui funziona su un computer Windows. Apri questa pagina dal computer per scaricarla.",
     "installer": "Programma di installazione {{type}}"
   },
   "install": {
     "title": "Dal download al colloquio",
     "download": "Salva il programma di installazione da questa pagina. È un unico file.",
     "install": "Apri il file e segui le istruzioni. Windows potrebbe chiederti una conferma prima di avviarlo.",
-    "interview": "Apri LetsHyre, <signIn>accedi</signIn> con il tuo account candidato e fai clic su Inizia colloquio."
+    "interview": "Apri LetsHyre, <signIn>accedi</signIn> con il tuo account candidato e fai clic su «Take Interview»."
   },
   "faq": {
     "title": "Domande frequenti",
     "items": [
       {
         "q": "Quali computer sono supportati?",
-        "a": "I computer Windows. La versione per macOS è in arrivo e questa pagina la offrirà appena sarà pronta."
+        "a": "I computer Windows. La versione per macOS è in arrivo e sarà disponibile in questa pagina appena sarà pronta."
       },
       {
         "q": "Cosa usa l'app durante il colloquio?",
-        "a": "La fotocamera, il microfono e lo schermo, così il colloquio può essere supervisionato. Prima di iniziare, controlla anche che non ci siano app bloccate in esecuzione."
+        "a": "La fotocamera, il microfono e lo schermo, così il colloquio può essere monitorato. Prima dell'inizio, controlla anche che non siano aperte app non consentite."
       },
       {
         "q": "Mi serve un account?",
-        "a": "Sì. Accedi con l’account candidato con cui ti sei candidato, poi fai clic su Take Interview."
+        "a": "Sì. Accedi con l'account candidato che hai usato per candidarti, poi fai clic su «Take Interview»."
       },
       {
-        "q": "Come disinstallo l’app?",
-        "a": "Apri Impostazioni, vai su App, trova LetsHyre nell’elenco e scegli Disinstalla."
+        "q": "Come disinstallo l'app?",
+        "a": "Apri Impostazioni, vai su App, trova LetsHyre nell'elenco e scegli Disinstalla."
       }
     ]
   },
   "meta": {
     "title": "Scarica l'app desktop | letshyre.ai",
-    "description": "Scarica l'app desktop LetsHyre per Windows e sostieni il colloquio in un ambiente stabile, senza distrazioni e supervisionato.",
-    "name": "Scarica l'App Desktop LetsHyre",
-    "schemaDescription": "Ottieni l'app desktop LetsHyre per Windows.",
+    "description": "Scarica l'app desktop LetsHyre per Windows e fai il colloquio in un ambiente stabile, monitorato e senza distrazioni.",
+    "name": "Scarica l'app desktop di LetsHyre",
+    "schemaDescription": "Scarica l'app desktop di LetsHyre per Windows.",
     "crumb": "Download"
   }
 }
