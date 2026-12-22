@@ -2,9 +2,9 @@
   "homeCrumb": "Início",
   "notFound": {
     "title": "Página não encontrada | letshyre.ai",
-    "description": "A página que procura não existe ou foi movida."
+    "description": "A página que você procura não existe ou mudou de lugar."
   },
   "product": {
-    "description": "Plataforma de contratação com IA que conecta empresas a profissionais experientes, verificados por análise de currículo, entrevistas com IA por função e scorecards de habilidades."
+    "description": "Plataforma de contratação com IA que conecta empresas a profissionais experientes, verificados por análise de currículo, entrevistas com IA por função e avaliações de habilidades."
   }
 }

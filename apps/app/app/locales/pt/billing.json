@@ -20,7 +20,7 @@
     "contact": "Dados de contato",
     "scorecard": "Avaliação completa",
     "recording": "Gravação da entrevista e currículo",
-    "noExpiry": "Não expiram"
+    "noExpiry": "Sem prazo de validade"
   },
   "plans": {
     "title": "Planos",
@@ -46,13 +46,13 @@
     "buyLabel_one": "Comprar {{count}} crédito",
     "buyLabel_many": "Comprar {{count}} créditos",
     "buyLabel_other": "Comprar {{count}} créditos",
-    "priceError": "Os preços não carregaram, então a compra está pausada.",
+    "priceError": "Os preços não carregaram, por isso a compra está pausada.",
     "youPay": "Você paga",
     "after": "Saldo depois"
   },
   "unavailable": {
     "title": "Este plano não está disponível",
-    "body": "Os planos podem ter mudado desde que o link foi criado. Feche isto e escolha um abaixo.",
+    "body": "Os planos podem ter mudado desde que o link foi criado. Feche esta janela e escolha um abaixo.",
     "failedTitle": "Não conseguimos carregar este plano",
     "failedBody": "Verifique sua conexão e tente de novo. Nada foi cobrado.",
     "close": "Fechar"
@@ -87,7 +87,7 @@
     "pay": "Pagar {{amount}}",
     "payPending": "Pagar",
     "paying": "Iniciando o pagamento…",
-    "secure": "Os pagamentos são feitos pela Razorpay. Ao pagar, você concorda com nossos <terms>termos</terms> e a <refund>política de reembolso</refund>.",
+    "secure": "Os pagamentos são processados pela Razorpay. Ao pagar, você concorda com nossos <terms>termos</terms> e nossa <refund>política de reembolso</refund>.",
     "razorpay_one": "{{count}} crédito LetsHyre",
     "razorpay_many": "{{count}} créditos LetsHyre",
     "razorpay_other": "{{count}} créditos LetsHyre",
@@ -102,7 +102,7 @@
       },
       "priceChanged": {
         "title": "Seu total mudou",
-        "body": "O preço foi atualizado depois que você abriu isto, e nada foi cobrado. Confira o novo total antes de pagar."
+        "body": "O preço foi atualizado depois que você abriu esta janela, e nada foi cobrado. Confira o novo total antes de pagar."
       },
       "blocked": {
         "title": "A janela de pagamento não carregou",
@@ -129,7 +129,7 @@
     },
     "unconfirmed": {
       "title": "Ainda não conseguimos confirmar seu pagamento",
-      "body": "Se o dinheiro saiu da sua conta, seus créditos não se perdem. Tente de novo ou fale conosco com a referência de pagamento abaixo.",
+      "body": "Se o valor saiu da sua conta, seus créditos não estão perdidos. Tente de novo ou fale conosco com a referência de pagamento abaixo.",
       "retry": "Tentar de novo",
       "contact": "Falar com o suporte"
     },
@@ -151,7 +151,7 @@
     "emptyTitle": "Ainda não há notas fiscais",
     "emptyBody": "Sua primeira compra vai aparecer aqui com o recibo.",
     "spent": "{{amount}} gastos",
-    "errorTitle": "Suas faturas não carregaram.",
+    "errorTitle": "Suas notas fiscais não carregaram.",
     "errorBody": "Suas compras e créditos estão seguros. Verifique a conexão e tente de novo.",
     "creditsBought_one": "{{count}} crédito comprado",
     "creditsBought_many": "{{count}} créditos comprados",

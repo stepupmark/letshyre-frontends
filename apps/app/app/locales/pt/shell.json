@@ -20,7 +20,7 @@
     "companyProfile": "Perfil da empresa",
     "team": "Equipe",
     "sharedLinks": "Links compartilhados",
-    "billing": "Cobrança",
+    "billing": "Pagamentos",
     "findJobs": "Encontrar vagas",
     "applications": "Minhas candidaturas",
     "scorecards": "Avaliações",
@@ -29,7 +29,7 @@
     "assistant": "Assistente"
   },
   "search": {
-    "button": "Pesquisar páginas e ações…",
+    "button": "Buscar páginas e ações…",
     "shortcut": "Ctrl K",
     "title": "Busca",
     "description": "Ir para uma página ou executar uma ação",
@@ -40,14 +40,14 @@
       "dashboard": "início visão resumo",
       "postJob": "nova criar contratar vaga",
       "jobs": "vagas anúncios candidatos cargos",
-      "candidatePool": "talentos correspondências candidatos",
+      "candidatePool": "talentos compatíveis candidatos",
       "findCandidates": "pesquisar talentos pessoas cargo habilidade",
-      "unlocked": "contatos seleção comparar",
+      "unlocked": "contatos pré-seleção comparar",
       "invitations": "e-mail convidar modelos enviar candidatos entrevista",
       "companyProfile": "empresa verificação logo dados",
       "team": "membros colegas convidar",
       "sharedLinks": "compartilhar avaliações links",
-      "billing": "faturas créditos pagamentos recibos",
+      "billing": "notas fiscais faturas créditos pagamentos recibos",
       "findJobs": "buscar cargos vagas trabalho",
       "applications": "candidatura status progresso",
       "scorecards": "resultados entrevistas pontuações",
@@ -75,7 +75,7 @@
     "signingOut": "Saindo…",
     "tips": "Mostrar dicas de novo",
     "role": {
-      "employer": "Empregador",
+      "employer": "Empresa",
       "candidate": "Candidato"
     }
   },
@@ -93,7 +93,7 @@
     },
     "credits": {
       "title": "Seu saldo de créditos",
-      "body": "Os créditos desbloqueiam os contatos de um candidato. Selecione aqui para adicionar mais ou ver notas fiscais."
+      "body": "Os créditos desbloqueiam os dados de contato de um candidato. Selecione aqui para adicionar mais ou ver notas fiscais."
     }
   },
   "closeMenu": "Fechar menu",

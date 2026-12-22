@@ -3,12 +3,12 @@
     "inputPlaceholder": "Faça uma pergunta…",
     "send": "Enviar",
     "sendAria": "Enviar mensagem",
-    "thinking": "A pensar…",
+    "thinking": "Pensando…",
     "slow": "Ainda estou trabalhando nisso…",
     "you": "Você",
     "assistant": "Assistente",
-    "retry": "Tentar novamente",
-    "errorMessage": "Ocorreu um erro. Tente novamente.",
+    "retry": "Tentar de novo",
+    "errorMessage": "Algo deu errado. Tente de novo.",
     "newChat": "Nova conversa",
     "cleared": "Conversa apagada.",
     "undo": "Desfazer",
@@ -31,7 +31,7 @@
       "employersHow": "Como funciona para as empresas?",
       "employersCost": "Quanto custa contratar?",
       "employersInterview": "Como funcionam as entrevistas com IA?",
-      "seekersHow": "Como funciona para candidatos a emprego?",
+      "seekersHow": "Como funciona para quem busca emprego?",
       "seekersInterview": "Como me preparo para a entrevista?",
       "seekersProfile": "O que meu perfil deve incluir?"
     },
@@ -39,7 +39,7 @@
     "signUp": {
       "employers": {
         "title": "Pronto para contratar?",
-        "body": "Crie uma conta de empregador para publicar sua primeira vaga.",
+        "body": "Crie uma conta de empresa para publicar sua primeira vaga.",
         "cta": "Criar conta de empresa"
       },
       "seekers": {
@@ -49,7 +49,7 @@
       }
     },
     "notice": "As respostas da IA podem estar erradas. Não compartilhe dados pessoais. <0>Política de privacidade</0>",
-    "stop": "Parar a resposta",
-    "stopped": "Você parou esta resposta."
+    "stop": "Interromper a resposta",
+    "stopped": "Você interrompeu esta resposta."
   }
 }

@@ -1,7 +1,7 @@
 {
   "bands": {
-    "all": "Todas",
-    "label": "Filtrar por correspondência"
+    "all": "Todos",
+    "label": "Filtrar por compatibilidade"
   },
   "range": {
     "strong": "70%+",
@@ -10,7 +10,7 @@
   },
   "columns": {
     "candidate": "Candidato",
-    "match": "Correspondência",
+    "match": "Compatibilidade",
     "unlock": "Desbloquear",
     "experience": "Experiência"
   },
@@ -22,11 +22,11 @@
   "unlocked": "Desbloqueado",
   "partlyUnlocked": "{{unlocked}} de {{total}} desbloqueadas",
   "noInterview": "Ainda sem entrevista",
-  "sortedNote": "Melhor correspondência primeiro",
+  "sortedNote": "Maior compatibilidade primeiro",
   "peek": {
-    "why": "Por que combina",
+    "why": "Por que é compatível",
     "whyNote": "Com base na entrevista com IA e no currículo. Confira a avaliação antes de decidir.",
-    "noReason": "A IA não deu um motivo para esta.",
+    "noReason": "A IA não informou o motivo neste caso.",
     "has": "Tem",
     "missing": "Falta",
     "noneMissing": "Nada da lista da vaga.",
@@ -42,15 +42,15 @@
   "overview": {
     "matched": "Candidatos encontrados pela IA",
     "ofTotal": "de {{total}} no banco",
-    "top": "Com 70 ou mais: <n>{{count}}</n>",
+    "top": "Com pontuação de 70 ou mais: <n>{{count}}</n>",
     "showing": "Mostrando {{shown}} de {{matched}}",
-    "summary": "{{matched}} de {{total}} candidatos combinam",
+    "summary": "{{matched}} de {{total}} candidatos são compatíveis",
     "slow": "Procurando os melhores candidatos. Isso pode levar alguns minutos."
   },
   "scores": {
-    "ai": "Compatibilidade IA",
+    "ai": "Compatível (IA)",
     "role": "Cargo",
-    "skills": "Habilidades",
+    "skills": "Aptidões",
     "interview": "Entrevista"
   },
   "tableLabel": "Candidatos compatíveis"

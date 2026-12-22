@@ -1,11 +1,11 @@
 {
   "title": "Perfil da empresa",
   "unnamed": "Sua empresa",
-  "jobs_one": "{{open}} abertas de {{count}} vaga publicada",
-  "jobs_many": "{{open}} abertas de {{count}} vagas publicadas",
-  "jobs_other": "{{open}} abertas de {{count}} vagas publicadas",
+  "jobs_one": "Abertas: {{open}} de {{count}} vaga publicada",
+  "jobs_many": "Abertas: {{open}} de {{count}} vagas publicadas",
+  "jobs_other": "Abertas: {{open}} de {{count}} vagas publicadas",
   "missing_one": "Falta {{count}} informação",
-  "missing_many": "Faltam {{count}} de informações",
+  "missing_many": "Faltam {{count}} informações",
   "missing_other": "Faltam {{count}} informações",
   "kyc": {
     "verified": "Verificada",
@@ -28,7 +28,7 @@
     "label": "Logotipo",
     "upload": "Enviar logotipo",
     "replace": "Trocar logotipo",
-    "hint": "Um PNG, JPG ou WebP de até 5 MB. É exibido inteiro, então um logo quadrado fica melhor.",
+    "hint": "Um PNG, JPG ou WebP de até 5 MB. Ele aparece inteiro, por isso um logotipo quadrado fica melhor.",
     "tooLarge": "O logotipo passa de 5 MB. Escolha uma imagem menor.",
     "wrongType": "Use uma imagem PNG, JPG ou WebP."
   },
@@ -64,17 +64,17 @@
     "none": "Nenhum documento registrado."
   },
   "errors": {
-    "email": "Digite um e-mail como rh@empresa.com.",
+    "email": "Digite um e-mail como hr@company.com.",
     "address": "Digite o endereço completo.",
     "industry": "Escolha um setor.",
     "linkedin": "Digite um link do linkedin.com, ou deixe em branco.",
-    "linkedinAdmin": "Insira a página pública da sua empresa no LinkedIn.",
+    "linkedinAdmin": "Digite a página pública da sua empresa no LinkedIn.",
     "description": "Use até 1000 caracteres."
   },
   "save": "Salvar alterações",
   "saving": "Salvando…",
   "saved": "Dados da empresa salvos",
-  "saveFailed": "Não foi salvo. Suas alterações continuam aqui; tente de novo.",
+  "saveFailed": "Não foi possível salvar. Suas alterações continuam aqui. Tente de novo.",
   "editCompany": "Editar empresa",
   "back": "Voltar ao perfil da empresa",
   "loadFailed": "O perfil da empresa não carregou",
@@ -96,9 +96,9 @@
     "linkedin": "Adicionar sua página do LinkedIn"
   },
   "verification": {
-    "verified": "Os candidatos veem um selo de verificação nas suas vagas.",
+    "verified": "Os candidatos veem um selo de empresa verificada nas suas vagas.",
     "pending": "Estamos conferindo seus dados. Costuma levar um dia útil.",
-    "rejected": "Algo não bateu. Fale com o suporte para corrigir seus dados."
+    "rejected": "Alguma informação não confere. Fale com o suporte para corrigir seus dados."
   },
   "edit": {
     "title": "Editar empresa",

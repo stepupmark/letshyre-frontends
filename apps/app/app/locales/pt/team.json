@@ -13,10 +13,10 @@
   "emptyTitle": "Por enquanto é só você",
   "emptyBody": "Adicione recrutadores para que publiquem vagas e avaliem candidatos nesta conta.",
   "confirmTitle": "Remover {{name}}?",
-  "confirmBody": "O acesso termina na hora. As vagas publicadas ficam com sua empresa. Não é possível desfazer.",
+  "confirmBody": "A pessoa perde o acesso na hora. As vagas que ela publicou continuam na sua empresa. Não é possível desfazer.",
   "dialog": {
     "addTitle": "Adicionar membro da equipe",
-    "addLead": "A pessoa entra como recrutador. Defina uma senha e compartilhe; ela entra com o próprio e-mail.",
+    "addLead": "A pessoa entra na equipe como recrutadora. Defina uma senha e compartilhe com ela, que vai entrar com o próprio e-mail.",
     "editTitle": "Editar membro da equipe",
     "editLead": "As alterações valem no próximo acesso.",
     "name": "Nome completo",
@@ -44,7 +44,7 @@
     "removed": "{{name}} removido",
     "statusFailed": "O status não mudou. Tente de novo.",
     "removeFailed": "A pessoa não foi removida. Tente de novo.",
-    "saveFailed": "Não foi salvo. Tente de novo."
+    "saveFailed": "Não foi possível salvar. Tente de novo."
   },
   "unnamed": "Membro sem nome",
   "errorTitle": "Sua equipe não carregou.",
@@ -52,7 +52,7 @@
   "summary_one": "{{count}} membro",
   "summary_many": "{{count}} membros",
   "summary_other": "{{count}} membros",
-  "onHoldCount_one": "{{count}} em espera",
-  "onHoldCount_many": "{{count}} em espera",
-  "onHoldCount_other": "{{count}} em espera"
+  "onHoldCount_one": "{{count}} pausado",
+  "onHoldCount_many": "{{count}} pausados",
+  "onHoldCount_other": "{{count}} pausados"
 }

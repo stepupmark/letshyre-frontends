@@ -1,59 +1,59 @@
 {
   "info": {
-    "title": "Entre em Contacto <hl>com a Nossa Equipa</hl>",
-    "description": "Tem questões sobre entrevistas com IA, relatórios de candidatos, planos de contratação, créditos ou problemas técnicos? Os nossos especialistas de suporte estão aqui para ajudar."
+    "title": "Fale com a <hl>equipe da LetsHyre</hl>",
+    "description": "Tem dúvidas sobre entrevistas com IA, relatórios de candidatos, planos de contratação, créditos ou problemas técnicos? Nossos especialistas de suporte estão aqui para ajudar."
   },
   "form": {
-    "title": "Enviar uma Mensagem",
+    "title": "Envie uma mensagem",
     "fields": {
-      "name": "Nome Completo",
-      "email": "Endereço de Email",
+      "name": "Nome completo",
+      "email": "Endereço de e-mail",
       "subject": "Assunto",
       "message": "Mensagem"
     },
-    "privacy": "Valorizamos a sua privacidade. Ao submeter as suas informações, concorda com a <pp>Política de Privacidade</pp> da LetsHyre.",
-    "submit": "Enviar Mensagem",
-    "sending": "A enviar...",
+    "privacy": "Valorizamos sua privacidade. Ao enviar suas informações, você concorda com a <pp>Política de Privacidade</pp> da LetsHyre.",
+    "submit": "Enviar mensagem",
+    "sending": "Enviando…",
     "successTitle": "Mensagem enviada",
-    "successBody": "Obrigado pelo seu contacto. A nossa equipa de suporte recebeu a sua mensagem e responderá em breve.",
+    "successBody": "Agradecemos o contato. Nossa equipe de suporte recebeu sua mensagem e responderá em breve.",
     "validation": {
-      "nameRequired": "Introduza o seu nome",
-      "emailRequired": "Introduza o seu email",
+      "nameRequired": "Digite seu nome",
+      "emailRequired": "Digite seu endereço de e-mail",
       "subjectRequired": "Adicione um assunto",
       "messageRequired": "Escreva uma mensagem",
       "nameMin": "O nome deve ter pelo menos 2 caracteres",
       "nameMax": "O nome deve ter no máximo 100 caracteres",
-      "emailInvalid": "Introduza um endereço de email válido",
-      "subjectMin": "O assunto deve ter pelo menos 3 carateres",
+      "emailInvalid": "Digite um endereço de e-mail válido",
+      "subjectMin": "O assunto deve ter pelo menos 3 caracteres",
       "subjectMax": "O assunto deve ter no máximo 200 caracteres",
-      "messageMin": "A mensagem deve ter pelo menos 10 carateres",
+      "messageMin": "A mensagem deve ter pelo menos 10 caracteres",
       "messageMax": "A mensagem deve ter no máximo 1000 caracteres",
-      "nameInvalid": "Insira um nome válido",
-      "subjectInvalid": "Insira um assunto válido",
-      "messageInvalid": "Insira uma mensagem válida"
+      "nameInvalid": "Digite um nome válido",
+      "subjectInvalid": "Digite um assunto válido",
+      "messageInvalid": "Digite uma mensagem válida"
     },
     "sendAnother": "Enviar outra mensagem",
     "topics": {
-      "sales": "Consulta sobre plano personalizado"
+      "sales": "Pedido de plano personalizado"
     },
     "errors": {
-      "generic": "Não conseguimos enviar sua mensagem. Tente novamente em instantes.",
-      "network": "Não conseguimos acessar nosso servidor. Verifique sua conexão e tente novamente.",
-      "rateLimited": "Você enviou várias mensagens em pouco tempo. Aguarde um minuto e tente novamente.",
-      "invalid": "Verifique os campos destacados e tente novamente."
+      "generic": "Não conseguimos enviar sua mensagem. Tente de novo em instantes.",
+      "network": "Não conseguimos acessar nosso servidor. Verifique sua conexão e tente de novo.",
+      "rateLimited": "Você enviou várias mensagens em pouco tempo. Aguarde um minuto e tente de novo.",
+      "invalid": "Verifique os campos destacados e tente de novo."
     },
     "charCount": "{{used}} / {{max}} caracteres",
-    "successNext": "Responderemos para {{email}}.",
+    "successNext": "Vamos responder para {{email}}.",
     "placeholders": {
-      "name": "O seu nome completo",
+      "name": "Seu nome completo",
       "email": "you@company.com",
       "subject": "Um breve resumo",
-      "message": "Diga-nos em que precisa de ajuda"
+      "message": "Conte em que você precisa de ajuda"
     },
     "next": {
-      "received": "Recebemos a sua mensagem",
-      "routed": "Segue para a equipa certa",
-      "reply": "Respondemos para o seu email"
+      "received": "Recebemos sua mensagem",
+      "routed": "Ela vai para a equipe certa",
+      "reply": "Respondemos no seu e-mail"
     }
   },
   "channels": {
@@ -71,16 +71,16 @@
       "title": "Preparando-se para uma entrevista?",
       "link": "Ler o guia da entrevista"
     },
-    "replyTime": "A nossa equipa responde normalmente dentro de 2 a 4 horas."
+    "replyTime": "Nossa equipe costuma responder em 2 a 4 horas."
   },
   "meta": {
     "title": "Fale com vendas e suporte da LetsHyre | letshyre.ai",
-    "description": "Dúvidas sobre entrevistas com IA, relatórios, planos ou créditos? Fale com a equipa da LetsHyre e responderemos.",
-    "name": "Contactar a LetsHyre",
-    "schemaDescription": "Contacte o suporte e as vendas da LetsHyre.",
-    "crumb": "Contacto"
+    "description": "Dúvidas sobre entrevistas com IA, avaliações, planos ou créditos? Fale com a equipe da LetsHyre e vamos responder.",
+    "name": "Fale com a LetsHyre",
+    "schemaDescription": "Fale com o suporte e a equipe de vendas da LetsHyre.",
+    "crumb": "Contato"
   },
   "next": {
-    "title": "O que acontece a seguir"
+    "title": "O que acontece agora"
   }
 }

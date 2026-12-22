@@ -5,24 +5,24 @@
   },
   "notFound": {
     "title": "Não encontramos esta página",
-    "body": "O link pode ser antigo, ou a página mudou de lugar.",
+    "body": "O link pode ser antigo ou a página mudou de lugar.",
     "goHome": "Ir para o painel",
     "back": "Voltar",
     "address": "Endereço que você abriu"
   },
   "error": {
     "title": "Esta página não carregou",
-    "body": "Algo deu errado do nosso lado. Recarregue para tentar de novo, ou fale conosco se continuar.",
-    "retry": "Tentar novamente",
+    "body": "Algo deu errado do nosso lado. Recarregue a página para tentar de novo ou fale conosco se o problema continuar.",
+    "retry": "Tentar de novo",
     "goHome": "Ir para o painel"
   },
   "accountError": {
     "title": "Não foi possível carregar sua conta",
-    "body": "O LetsHyre não está respondendo no momento. Nada se perdeu. Tente de novo em alguns minutos, ou entre novamente se continuar.",
+    "body": "A LetsHyre não está respondendo no momento. Nada se perdeu. Tente de novo em alguns minutos ou entre novamente se o problema continuar.",
     "signIn": "Entrar novamente",
     "device": "Seu dispositivo",
-    "offlineTitle": "Você está offline",
-    "offlineBody": "Nada se perdeu. A página carrega sozinha quando a conexão voltar."
+    "offlineTitle": "Você está sem conexão",
+    "offlineBody": "Nada se perdeu. Esta página carrega sozinha quando a conexão voltar."
   },
   "table": {
     "selectAll": "Selecionar todas as linhas",
@@ -50,12 +50,12 @@
     "firstPage": "Ir para a página 1"
   },
   "state": {
-    "error": "Isto não carregou.",
+    "error": "Não foi possível carregar.",
     "errorBody": "Nada se perdeu. Tente de novo daqui a pouco.",
     "offlineBody": "Nada se perdeu. Verifique sua conexão e tente de novo.",
     "retry": "Tentar de novo",
     "loading": "Carregando",
-    "refreshFailed": "Esta lista não foi atualizada, então pode estar desatualizada."
+    "refreshFailed": "Não foi possível atualizar esta lista, então ela pode estar desatualizada."
   },
   "empty": {
     "filteredTitle": "Nenhum resultado",
@@ -72,8 +72,8 @@
     "tooLarge": "Esse arquivo tem {{size}}. O limite é {{max}}.",
     "wrongType": "Esse tipo de arquivo não é aceito. Use {{types}}.",
     "uploading": "Enviando {{name}}",
-    "failed": "O envio falhou. Seu arquivo continua aqui, então dá para tentar de novo.",
-    "failedNetwork": "O envio perdeu a conexão. Seu arquivo continua aqui, então você pode tentar de novo.",
+    "failed": "O envio falhou. Seu arquivo continua aqui, então você pode tentar de novo.",
+    "failedNetwork": "A conexão caiu durante o envio. Seu arquivo continua aqui, então você pode tentar de novo.",
     "failedTooLarge": "Este arquivo é grande demais para o servidor. Tente uma cópia menor.",
     "retry": "Tentar de novo",
     "remove": "Remover {{name}}",
@@ -102,9 +102,9 @@
     "position": "{{current}} de {{total}}"
   },
   "password": {
-    "show": "Mostrar palavra-passe",
-    "hide": "Ocultar palavra-passe",
-    "capsLock": "Caps Lock está ativado"
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha",
+    "capsLock": "O Caps Lock está ativado"
   },
   "tip": {
     "gotIt": "Entendi"
@@ -132,7 +132,7 @@
     "failed": "Os setores não carregaram."
   },
   "imageCrop": {
-    "hint": "Arraste para mover. Faça pinça ou role para ampliar.",
+    "hint": "Arraste para mover. Use a pinça ou role para ampliar.",
     "area": "Área de corte. As setas movem a imagem.",
     "zoom": "Zoom",
     "zoomIn": "Ampliar",
@@ -147,8 +147,8 @@
     "region": "Notificações"
   },
   "validation": {
-    "invalid": "Verifique este valor e tente novamente.",
+    "invalid": "Verifique este valor e tente de novo.",
     "required": "Este campo é obrigatório.",
-    "unique": "Este valor já está a ser utilizado."
+    "unique": "Este valor já está em uso."
   }
 }

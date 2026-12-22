@@ -8,9 +8,9 @@
   },
   "applications": {
     "title": "Minhas candidaturas",
-    "lead": "Em que pé está cada candidatura e o que vem depois.",
+    "lead": "Em que etapa está cada candidatura e o que vem depois.",
     "stages": "Etapas da candidatura",
-    "countFailed": "Número não carregou",
+    "countFailed": "A contagem não carregou",
     "find": "Buscar nesta página",
     "noMatch": "Nada nesta página corresponde a “{{q}}”.",
     "clearFind": "Limpar busca",
@@ -49,8 +49,8 @@
     "recent": "Buscas recentes",
     "editSearch": "Editar busca",
     "fresher": "Sem experiência",
-    "experienceHintAny": "Arraste para combinar com seus anos",
-    "experienceHint": "Vagas cuja faixa inclui seus anos",
+    "experienceHintAny": "Arraste para ver vagas para seu tempo de experiência",
+    "experienceHint": "Vagas cuja faixa inclui seu tempo de experiência",
     "reset": "Redefinir",
     "salaryUnit": "LPA",
     "salaryChip": "{{amount}}+",
@@ -75,7 +75,7 @@
     "hybrid": "Híbrido"
   },
   "facts": {
-    "fresher": "Aceita sem experiência",
+    "fresher": "Aceita iniciantes",
     "years": "{{years}} anos",
     "salary": "₹{{amount}} LPA",
     "openings_one": "{{count}} vaga aberta",
@@ -97,7 +97,7 @@
   "closesIn_other": "Encerra em {{count}} dias",
   "empty": {
     "title": "Nenhuma vaga aberta agora",
-    "body": "Novas vagas são publicadas toda semana. Volte em breve, ou mantenha sua avaliação atualizada para os empregadores encontrarem você.",
+    "body": "Novas vagas são publicadas toda semana. Volte em breve ou mantenha sua avaliação atualizada para as empresas encontrarem você.",
     "filteredTitle": "Nenhuma vaga corresponde a estes filtros",
     "filteredBody": "Remova um deles, ou limpe todos.",
     "Applied": {
@@ -106,11 +106,11 @@
     },
     "Shortlisted": {
       "title": "Ainda não há pré-seleções",
-      "body": "Quando um empregador pré-selecionar você, a vaga vem para cá."
+      "body": "Quando uma empresa pré-selecionar você, a vaga vem para cá."
     },
     "Selected": {
       "title": "Ainda não há propostas",
-      "body": "As vagas em que um empregador escolhe você aparecem aqui."
+      "body": "As vagas em que uma empresa seleciona você aparecem aqui."
     },
     "Rejected": {
       "title": "Nada aqui",
@@ -121,7 +121,7 @@
   "untitled": "Vaga sem título",
   "moreSkills": "+{{count}} mais",
   "status": {
-    "Applied": "Candidatado",
+    "Applied": "Candidatura enviada",
     "Shortlisted": "Pré-selecionado",
     "Reserved": "Em espera",
     "Selected": "Selecionado",
@@ -138,7 +138,7 @@
     "deadline": "Candidate-se até",
     "skills": "Habilidades procuradas",
     "about": "Sobre a vaga",
-    "noDescription": "O empregador não adicionou uma descrição."
+    "noDescription": "A empresa não adicionou uma descrição."
   },
   "apply": {
     "button": "Candidatar-se",
@@ -149,7 +149,7 @@
     "needsInterviewTitle": "Faça primeiro sua entrevista com IA",
     "needsInterviewBody": "Você pode se candidatar depois de concluir uma entrevista com IA.",
     "takeInterview": "Como fazer a entrevista",
-    "alreadyTaken": "Já fez? Candidatar-se",
+    "alreadyTaken": "Já fez a entrevista? Candidatar-se",
     "notInterviewed": "Você ainda não fez nenhuma entrevista com IA."
   },
   "next": {
@@ -164,7 +164,7 @@
     "posted": "Publicada {{time}}",
     "application": "Sua candidatura",
     "closed": "Candidaturas encerradas",
-    "closedBody": "O prazo para esta vaga já passou.",
+    "closedBody": "O prazo desta vaga já passou.",
     "alreadyApplied": "Você já se candidatou a esta vaga",
     "where": "Onde você vai trabalhar",
     "notFoundTitle": "Esta vaga não está disponível",

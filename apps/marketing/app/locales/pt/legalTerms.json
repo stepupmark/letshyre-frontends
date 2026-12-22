@@ -2,30 +2,30 @@
   "terms": {
     "title": "Termos e condições",
     "intro": [
-      "Ao aceder ou utilizar a LetsHyre (“LetsHyre”, “nós”, “nosso” ou “nossa”), o utilizador concorda em ficar vinculado a estes Termos e Condições. Se não concordar com estes Termos, não utilize a plataforma."
+      "Ao acessar ou utilizar a LetsHyre (“LetsHyre”, “nós”, “nosso” ou “nossa”), você concorda em cumprir estes Termos e Condições. Se não concordar com estes Termos, não utilize a plataforma."
     ],
     "sections": [
       {
         "id": "platform-overview",
-        "title": "1. Visão Geral da Plataforma",
+        "title": "1. Visão geral da plataforma",
         "blocks": [
           {
             "type": "p",
-            "text": "A LetsHyre é uma plataforma de recrutamento com inteligência artificial que ajuda os empregadores a descobrir profissionais experientes através de:"
+            "text": "A LetsHyre é uma plataforma de contratação com IA que ajuda os empregadores a encontrar profissionais experientes por meio de:"
           },
           {
             "type": "ul",
             "items": [
-              "Triagem de Currículos",
-              "Entrevistas com IA Baseadas na Função",
-              "Fichas de Avaliação de Entrevistas",
-              "Transparência das Entrevistas",
-              "Triagem de Candidatos"
+              "Triagem de currículos",
+              "Entrevistas com IA por função",
+              "Avaliações de entrevistas",
+              "Transparência das entrevistas",
+              "Triagem de candidatos"
             ]
           },
           {
             "type": "p",
-            "text": "A LetsHyre foi concebida para simplificar o processo de contratação, permitindo que os empregadores avaliem os candidatos através de entrevistas assistidas por IA e de informações estruturadas sobre as entrevistas."
+            "text": "A LetsHyre foi criada para simplificar o processo de contratação, permitindo que os empregadores avaliem os candidatos por meio de entrevistas assistidas por IA e de análises estruturadas das entrevistas."
           }
         ]
       },
@@ -35,46 +35,46 @@
         "blocks": [
           {
             "type": "subheading",
-            "text": "2.1 Elegibilidade dos Candidatos"
+            "text": "2.1 Elegibilidade dos candidatos"
           },
           {
             "type": "p",
-            "text": "A LetsHyre foi concebida exclusivamente para profissionais experientes em busca de oportunidades de emprego. Para utilizar a LetsHyre como candidato, deve:"
+            "text": "A LetsHyre foi criada exclusivamente para profissionais experientes em busca de oportunidades de emprego. Para utilizar a LetsHyre como candidato, você deve:"
           },
           {
             "type": "ul",
             "items": [
               "Ter experiência profissional anterior.",
-              "Estar ativamente à procura de oportunidades de emprego.",
-              "Estar disponível de imediato ou a cumprir um período de aviso prévio.",
-              "Fornecer informações profissionais exatas, completas e verdadeiras."
+              "Estar buscando ativamente oportunidades de emprego.",
+              "Estar disponível de imediato ou cumprindo aviso prévio.",
+              "Fornecer informações profissionais corretas, completas e verdadeiras."
             ]
           },
           {
             "type": "p",
-            "text": "Recém-formados, estudantes, estagiários e candidatos sem experiência profissional anterior poderão não ser elegíveis para determinados serviços destinados a candidatos disponíveis na plataforma."
+            "text": "Recém-formados, estudantes, estagiários e candidatos sem experiência profissional anterior podem não ser elegíveis para determinados serviços para candidatos disponíveis na plataforma."
           },
           {
             "type": "p",
-            "text": "A LetsHyre reserva-se o direito de rever, restringir, suspender ou remover perfis de candidatos que não estejam em conformidade com a finalidade prevista da plataforma."
+            "text": "A LetsHyre reserva-se o direito de revisar, restringir, suspender ou remover perfis de candidatos que não estejam de acordo com a finalidade da plataforma."
           },
           {
             "type": "subheading",
-            "text": "2.2 Elegibilidade dos Empregadores:"
+            "text": "2.2 Elegibilidade dos empregadores:"
           },
           {
             "type": "p",
-            "text": "Empregadores, recrutadores, responsáveis de contratação e representantes autorizados de organizações podem utilizar a plataforma para fins legítimos de recrutamento e contratação."
+            "text": "Empregadores, recrutadores, gestores de contratação e representantes autorizados de organizações podem utilizar a plataforma para fins legítimos de recrutamento e contratação."
           },
           {
             "type": "p",
-            "text": "Os empregadores devem fornecer informações exatas sobre a empresa e cumprir todas as leis aplicáveis em matéria de emprego e recrutamento."
+            "text": "Os empregadores devem fornecer informações corretas sobre a empresa e cumprir todas as leis trabalhistas e de recrutamento aplicáveis."
           }
         ]
       },
       {
         "id": "candidate-responsibilities",
-        "title": "3. Responsabilidades do Candidato",
+        "title": "3. Responsabilidades do candidato",
         "blocks": [
           {
             "type": "p",
@@ -83,11 +83,11 @@
           {
             "type": "ul",
             "items": [
-              "Todas as informações fornecidas são exatas e verdadeiras.",
+              "Todas as informações fornecidas são corretas e verdadeiras.",
               "Os currículos, o histórico profissional, as qualificações e os detalhes de experiência são genuínos.",
-              "As entrevistas com IA são realizadas com honestidade e sem qualquer forma de personificação.",
-              "Qualquer informação fornecida durante as entrevistas reflete a sua experiência e competências profissionais reais.",
-              "Não criarão vários perfis enganosos nem participarão em atividades fraudulentas."
+              "As entrevistas com IA são realizadas com honestidade e sem que alguém se passe por outra pessoa.",
+              "Qualquer informação fornecida durante as entrevistas reflete sua experiência e habilidades profissionais reais.",
+              "Não criarão vários perfis enganosos nem participarão de atividades fraudulentas."
             ]
           },
           {
@@ -98,33 +98,33 @@
       },
       {
         "id": "profile-availability",
-        "title": "4. Disponibilidade do Perfil",
+        "title": "4. Disponibilidade do perfil",
         "blocks": [
           {
             "type": "p",
-            "text": "Para manter um conjunto de talentos de elevada qualidade e ativamente disponível, os perfis dos candidatos permanecem ativos na plataforma durante um período máximo de 90 dias a contar da data de criação do perfil."
+            "text": "Para manter um banco de talentos de alta qualidade e com profissionais disponíveis, os perfis dos candidatos permanecem ativos na plataforma por até 90 dias a partir da data de criação do perfil."
           },
           {
             "type": "p",
-            "text": "Durante este período, os candidatos podem atualizar as informações do seu perfil e participar em entrevistas com IA adicionais, incluindo repetições para a mesma função ou entrevistas para funções diferentes, de acordo com as políticas da plataforma."
+            "text": "Durante esse período, os candidatos podem atualizar as informações do perfil e participar de entrevistas com IA adicionais, incluindo novas tentativas para a mesma função ou entrevistas para funções diferentes, de acordo com as políticas da plataforma."
           },
           {
             "type": "p",
-            "text": "A LetsHyre poderá permitir que os candidatos realizem até três tentativas de entrevista para melhorar as suas fichas de avaliação, a solidez do seu perfil e a sua visibilidade junto dos empregadores."
+            "text": "A LetsHyre pode permitir que os candidatos realizem até três tentativas de entrevista para melhorar suas avaliações, a força do seu perfil e sua visibilidade para os empregadores."
           },
           {
             "type": "p",
-            "text": "Após o termo do período de 90 dias, os perfis dos candidatos poderão ser permanentemente removidos do conjunto de candidatos ativos da LetsHyre."
+            "text": "Após o término do período de 90 dias, os perfis dos candidatos podem ser removidos permanentemente do banco de candidatos ativos da LetsHyre."
           },
           {
             "type": "p",
-            "text": "Os candidatos que pretendam continuar a utilizar a LetsHyre após a remoção do perfil poderão criar um novo perfil, sujeito às políticas e requisitos da plataforma."
+            "text": "Os candidatos que quiserem continuar a utilizar a LetsHyre após a remoção do perfil podem criar um novo perfil, sujeito às políticas e aos requisitos da plataforma."
           }
         ]
       },
       {
         "id": "employer-responsibilities",
-        "title": "5. Responsabilidades do Empregador",
+        "title": "5. Responsabilidades do empregador",
         "blocks": [
           {
             "type": "p",
@@ -135,69 +135,69 @@
             "items": [
               "As oportunidades de emprego publicadas na plataforma são genuínas.",
               "As informações dos candidatos serão utilizadas exclusivamente para fins de recrutamento e contratação.",
-              "As informações dos candidatos não serão vendidas, partilhadas, distribuídas ou utilizadas de forma indevida.",
-              "As atividades de contratação cumprirão todas as leis e regulamentos aplicáveis em matéria de emprego.",
-              "Os empregadores não utilizarão os dados dos candidatos para fins de marketing, angariação ou outras atividades comerciais não relacionadas."
+              "As informações dos candidatos não serão vendidas, compartilhadas, distribuídas ou utilizadas de forma indevida.",
+              "As atividades de contratação cumprirão todas as leis e normas trabalhistas aplicáveis.",
+              "Os empregadores não utilizarão os dados dos candidatos para marketing, ofertas comerciais ou atividades de negócios não relacionadas."
             ]
           }
         ]
       },
       {
         "id": "ai-interview-disclaimer",
-        "title": "6. Declaração de Isenção de Responsabilidade sobre Entrevistas com IA",
+        "title": "6. Aviso sobre as entrevistas com IA",
         "blocks": [
           {
             "type": "p",
-            "text": "A LetsHyre utiliza tecnologias de inteligência artificial para realizar entrevistas baseadas na função e gerar relatórios e análises de entrevistas."
+            "text": "A LetsHyre utiliza tecnologias de inteligência artificial para realizar entrevistas por função e gerar relatórios e análises das entrevistas."
           },
           {
             "type": "p",
-            "text": "Os utilizadores reconhecem que:"
+            "text": "Os usuários reconhecem que:"
           },
           {
             "type": "ul",
             "items": [
               [
-                "Os relatórios e análises de entrevistas gerados por IA ",
+                "Os relatórios e as análises de entrevistas gerados por IA ",
                 {
                   "tip": "destinam-se a apoiar",
                   "tooltip": "Servem como indicação ou sugestão, e não como garantia definitiva."
                 },
                 " as decisões de contratação."
               ],
-              "As análises das entrevistas poderão nem sempre ser totalmente exatas ou completas.",
-              "Os relatórios gerados por IA não devem ser considerados a base exclusiva para decisões de emprego.",
-              "As decisões finais de contratação continuam a ser da exclusiva responsabilidade dos empregadores.",
-              "A LetsHyre presta serviços de entrevista assistida por IA e de triagem de candidatos.",
-              "A LetsHyre não garante oportunidades de emprego, ofertas de trabalho, seleção de candidatos, resultados de contratação bem-sucedidos ou resultados de recrutamento."
+              "As análises das entrevistas podem nem sempre ser totalmente precisas ou completas.",
+              "Os relatórios gerados por IA não devem ser considerados a única base para decisões de emprego.",
+              "As decisões finais de contratação continuam sendo responsabilidade exclusiva dos empregadores.",
+              "A LetsHyre presta serviços de entrevista e triagem de candidatos com apoio de IA.",
+              "A LetsHyre não garante oportunidades de emprego, propostas de trabalho, seleção de candidatos, contratações bem-sucedidas nem resultados de recrutamento."
             ]
           }
         ]
       },
       {
         "id": "payment-and-candidate-unlocks",
-        "title": "7. Pagamento e Desbloqueio de Candidatos",
+        "title": "7. Pagamento e desbloqueio de candidatos",
         "blocks": [
           {
             "type": "p",
-            "text": "A LetsHyre funciona segundo um modelo de contratação de Pagamento por Desbloqueio."
+            "text": "A LetsHyre funciona em um modelo de contratação com pagamento por desbloqueio."
           },
           {
             "type": "p",
-            "text": "Os empregadores podem efetuar pagamentos únicos para desbloquear:"
+            "text": "Os empregadores podem fazer pagamentos únicos para desbloquear:"
           },
           {
             "type": "ul",
             "items": [
               "Perfis de candidatos",
-              "Fichas de Avaliação de Entrevistas",
-              "Gravações de Entrevistas",
-              "Informações de contacto dos candidatos"
+              "Avaliações de entrevistas",
+              "Gravações de entrevistas",
+              "Informações de contato dos candidatos"
             ]
           },
           {
             "type": "p",
-            "text": "Uma vez que as informações do candidato tenham sido desbloqueadas e disponibilizadas com sucesso ao empregador, a transação é considerada concluída."
+            "text": "Depois que as informações do candidato são desbloqueadas com sucesso e disponibilizadas ao empregador, a transação é considerada concluída."
           },
           {
             "type": "p",
@@ -205,28 +205,28 @@
           },
           {
             "type": "p",
-            "text": "A LetsHyre reserva-se o direito de alterar, a qualquer momento, os preços, as taxas de desbloqueio e as estruturas de pagamento. Quaisquer alterações de preços aplicar-se-ão apenas a transações futuras."
+            "text": "A LetsHyre reserva-se o direito de modificar, a qualquer momento, os preços, as taxas de desbloqueio e as estruturas de pagamento. As alterações de preço se aplicarão apenas a transações futuras."
           }
         ]
       },
       {
         "id": "intellectual-property",
-        "title": "8. Propriedade Intelectual",
+        "title": "8. Propriedade intelectual",
         "blocks": [
           {
             "type": "p",
             "text": [
-              "Todo o conteúdo da plataforma, software, identidade de marca, logótipos, modelos de entrevista, relatórios, tecnologia, designs e materiais relacionados são ",
+              "Todo o conteúdo da plataforma, bem como software, identidade de marca, logotipos, modelos de entrevista, relatórios, tecnologia, designs e materiais relacionados, são ",
               {
                 "tip": "propriedade exclusiva da LetsHyre",
-                "tooltip": "Criações do intelecto, tais como software, marca e algoritmos proprietários."
+                "tooltip": "Criações do intelecto, como software, marca e algoritmos proprietários."
               },
               "."
             ]
           },
           {
             "type": "p",
-            "text": "Os utilizadores não podem:"
+            "text": "Os usuários não podem:"
           },
           {
             "type": "ul",
@@ -234,10 +234,10 @@
               "Copiar o conteúdo da plataforma",
               [
                 {
-                  "tip": "Efetuar engenharia inversa",
-                  "tooltip": "Desconstruir software para extrair o seu código-fonte ou a sua lógica proprietária."
+                  "tip": "Fazer engenharia reversa",
+                  "tooltip": "Desmontar um software para extrair seu código-fonte ou sua lógica proprietária."
                 },
-                " sobre a funcionalidade da plataforma"
+                " das funcionalidades da plataforma"
               ],
               "Reproduzir materiais proprietários",
               "Distribuir o conteúdo da plataforma sem autorização",
@@ -248,21 +248,21 @@
       },
       {
         "id": "prohibited-activities",
-        "title": "9. Atividades Proibidas",
+        "title": "9. Atividades proibidas",
         "blocks": [
           {
             "type": "p",
-            "text": "Os utilizadores não devem:"
+            "text": "Os usuários não devem:"
           },
           {
             "type": "ul",
             "items": [
-              "Submeter informações falsas ou enganosas.",
+              "Enviar informações falsas ou enganosas.",
               "Fazer-se passar por outra pessoa ou organização.",
-              "Tentar aceder à plataforma sem autorização.",
-              "Carregar software malicioso, malware ou código nocivo.",
-              "Interferir com a funcionalidade ou a segurança da plataforma.",
-              "Utilizar de forma indevida as informações de candidatos ou empregadores.",
+              "Tentar acessar a plataforma sem autorização.",
+              "Enviar software malicioso, malware ou código nocivo.",
+              "Interferir no funcionamento ou na segurança da plataforma.",
+              "Usar indevidamente informações de candidatos ou empregadores.",
               "Violar quaisquer leis ou regulamentos aplicáveis."
             ]
           }
@@ -270,7 +270,7 @@
       },
       {
         "id": "account-suspension",
-        "title": "10. Suspensão ou Encerramento de Conta",
+        "title": "10. Suspensão ou encerramento da conta",
         "blocks": [
           {
             "type": "p",
@@ -286,7 +286,7 @@
             "type": "ul",
             "items": [
               "Violem estes Termos e Condições.",
-              "Participem em atividades fraudulentas.",
+              "Participem de atividades fraudulentas.",
               "Façam uso indevido dos recursos da plataforma.",
               "Forneçam informações falsas ou enganosas.",
               "Tentem comprometer a segurança da plataforma."
@@ -294,13 +294,13 @@
           },
           {
             "type": "p",
-            "text": "Tais medidas poderão ser tomadas sem aviso prévio, sempre que necessário para proteger a plataforma, os seus utilizadores ou o cumprimento de obrigações legais."
+            "text": "Essas medidas podem ser tomadas sem aviso prévio quando necessário para proteger a plataforma, seus usuários ou o cumprimento de obrigações legais."
           }
         ]
       },
       {
         "id": "limitation-of-liability",
-        "title": "11. Limitação de Responsabilidade",
+        "title": "11. Limitação de responsabilidade",
         "blocks": [
           {
             "type": "p",
@@ -316,22 +316,22 @@
             "type": "ul",
             "items": [
               "Decisões de contratação tomadas pelos empregadores.",
-              "Litígios laborais entre empregadores e candidatos.",
+              "Disputas trabalhistas entre empregadores e candidatos.",
               "Comunicações ou acordos entre candidatos e empregadores.",
               "Perdas comerciais ou resultados de recrutamento.",
               [
                 "Danos indiretos, incidentais, especiais ou ",
                 {
-                  "tip": "consequenciais",
+                  "tip": "consequentes",
                   "tooltip": "Danos que não resultam diretamente de um ato, mas de algumas das suas consequências."
                 },
-                " decorrentes da utilização da plataforma."
+                " decorrentes do uso da plataforma."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "Os utilizadores reconhecem que utilizam a plataforma por sua própria conta e risco."
+            "text": "Os usuários reconhecem que utilizam a plataforma por sua própria conta e risco."
           }
         ]
       },
@@ -341,51 +341,51 @@
         "blocks": [
           {
             "type": "p",
-            "text": "A utilização da LetsHyre é igualmente regida pela nossa Política de Privacidade, que explica de que forma as informações pessoais são recolhidas, tratadas, armazenadas e protegidas."
+            "text": "O uso da LetsHyre também é regido pela nossa Política de Privacidade, que explica como as informações pessoais são coletadas, tratadas, armazenadas e protegidas."
           }
         ]
       },
       {
         "id": "governing-law",
-        "title": "13. Lei Aplicável",
+        "title": "13. Lei aplicável",
         "blocks": [
           {
             "type": "p",
-            "text": "Estes Termos e Condições regem-se pelas leis da Índia."
+            "text": "Estes Termos e Condições são regidos pelas leis da Índia."
           },
           {
             "type": "p",
-            "text": "Quaisquer litígios decorrentes da utilização da LetsHyre estarão sujeitos à jurisdição dos tribunais de Hyderabad, Telangana."
+            "text": "Quaisquer disputas decorrentes do uso da LetsHyre estarão sujeitas à jurisdição dos tribunais de Hyderabad, Telangana."
           },
           {
             "type": "p",
-            "text": "Os presentes Termos e Condições foram redigidos em inglês. As traduções são disponibilizadas apenas por conveniência. Em caso de conflito ou divergência entre a versão em inglês e uma versão traduzida, prevalecerá a versão em inglês."
+            "text": "Estes Termos e Condições foram redigidos em inglês. As traduções são oferecidas apenas por conveniência. Em caso de conflito ou divergência entre a versão em inglês e uma versão traduzida, prevalecerá a versão em inglês."
           }
         ]
       },
       {
         "id": "changes-to-terms",
-        "title": "14. Alterações aos Termos",
+        "title": "14. Alterações nos termos",
         "blocks": [
           {
             "type": "p",
-            "text": "A LetsHyre reserva-se o direito de alterar estes Termos e Condições a qualquer momento."
+            "text": "A LetsHyre reserva-se o direito de modificar estes Termos e Condições a qualquer momento."
           },
           {
             "type": "p",
-            "text": "As versões atualizadas serão publicadas na plataforma, e a utilização continuada da LetsHyre após essas atualizações constitui aceitação dos Termos revistos."
+            "text": "As versões atualizadas serão publicadas na plataforma, e o uso contínuo da LetsHyre após essas atualizações constitui aceitação dos Termos revisados."
           }
         ]
       },
       {
         "id": "contact-us",
-        "title": "15. Contacte-nos",
+        "title": "15. Fale conosco",
         "blocks": [
           {
             "type": "contact",
-            "intro": "Para questões relativas a estes Termos e Condições, contacte-nos através de:",
-            "emailLabel": "Email:",
-            "team": "Equipa de Suporte da LetsHyre"
+            "intro": "Para dúvidas sobre estes Termos e Condições, entre em contato:",
+            "emailLabel": "E-mail:",
+            "team": "Equipe de Suporte da LetsHyre"
           }
         ]
       }
@@ -395,14 +395,14 @@
     "contents": "Índice",
     "readTime": "~{{count}} min de leitura",
     "backToTop": "Voltar ao topo",
-    "translationNotice": "Esta é uma tradução disponibilizada por conveniência. O texto oficial é a <en>versão em inglês</en>.",
+    "translationNotice": "Esta é uma tradução oferecida por conveniência. O texto oficial é a <en>versão em inglês</en>.",
     "lastUpdated": "Última atualização: {{date}}"
   },
   "meta": {
     "title": "Termos e condições | letshyre.ai",
-    "description": "Os termos que regem a sua utilização da LetsHyre: contas, entrevistas, pagamentos e utilização aceitável.",
+    "description": "Os termos que regem seu uso da LetsHyre: contas, entrevistas, pagamentos e uso aceitável.",
     "name": "Termos e condições",
-    "schemaDescription": "Termos que regem a utilização da plataforma LetsHyre.",
+    "schemaDescription": "Termos que regem o uso da plataforma LetsHyre.",
     "crumb": "Termos e condições"
   }
 }

@@ -8,7 +8,7 @@
     "invite_link": "Link do convite"
   },
   "library": {
-    "starter": "Inicial",
+    "starter": "Padrão",
     "subject": "Assunto:",
     "copy": "Fazer uma cópia",
     "edit": "Editar",
@@ -41,7 +41,7 @@
   "delete": {
     "title": "Excluir “{{name}}”?",
     "confirm": "Excluir modelo",
-    "note": "Removido para toda a equipe. Convites enviados não são afetados."
+    "note": "O modelo será removido para toda a equipe. Os convites já enviados não são afetados."
   },
   "toast": {
     "copied": "“{{name}}” está pronto para editar",
@@ -72,7 +72,7 @@
     "subject": "Escreva um assunto de até 200 caracteres.",
     "body": "Escreva a mensagem que os candidatos vão ler.",
     "inviteLink": "Adicione o link do convite para que os candidatos possam começar a entrevista.",
-    "unknown": "Remova os campos que a LetsHyre não preenche; eles aparecem em vermelho."
+    "unknown": "Remova os campos que a LetsHyre não preenche. Eles aparecem em vermelho."
   },
   "toolbar": {
     "label": "Formatação",
@@ -104,7 +104,7 @@
     "addTitle": "Adicionar link",
     "editTitle": "Editar link",
     "lead": "Escolha para onde o link leva o candidato.",
-    "target": "O link leva a",
+    "target": "Destino do link",
     "invite": "Link do convite",
     "web": "Endereço web",
     "inviteHint": "Cada candidato recebe o próprio link para se cadastrar e começar a entrevista.",
@@ -129,7 +129,7 @@
     "insert": "Adicionar botão",
     "apply": "Salvar botão",
     "remove": "Remover botão",
-    "linksTo": "Leva a"
+    "linksTo": "Destino"
   },
   "preview": {
     "title": "Prévia",
@@ -146,7 +146,7 @@
     "sampleRole": "Backend Engineer",
     "sampleCompany": "Sua empresa",
     "sampleSender": "Você",
-    "sheetLead": "O e-mail que um candidato recebe, com suas alterações não salvas. Mude o exemplo para ver como outra pessoa."
+    "sheetLead": "O e-mail que o candidato recebe, com suas alterações não salvas. Mude o exemplo para ver como fica para outra pessoa."
   },
   "ready": {
     "unknown": "Campos desconhecidos: {{fields}}",
@@ -207,13 +207,13 @@
     "errors": {
       "template": "Escolha um modelo para enviar.",
       "none": "Adicione pelo menos um candidato.",
-      "names": "Dê um nome a cada candidato; ele é usado na saudação.",
+      "names": "Dê um nome a cada candidato. Ele é usado na saudação.",
       "role": "Informe o cargo da entrevista."
     },
     "listNone": "Nenhum candidato ainda.",
     "sampleNote": "A prévia usa dados de empresa de exemplo.",
     "highlightFields": "Destacar campos",
-    "notReady": "Não está pronto",
+    "notReady": "Ainda não está pronto",
     "fix": "Corrigir",
     "reportRepeat_one": "{{count}} duplicado",
     "reportRepeat_many": "{{count}} duplicados",
@@ -237,7 +237,7 @@
     "importedSome_many": "{{count}} de {{total}} importados de {{name}}",
     "importedSome_other": "{{count}} de {{total}} importados de {{name}}",
     "importedNone": "Todos em {{name}} já estão na lista",
-    "importFull": "A lista está cheia; ninguém de {{name}} foi adicionado",
+    "importFull": "A lista está cheia, e ninguém de {{name}} foi adicionado",
     "importing": "Importando…",
     "oneFileOnly": "Só o primeiro arquivo foi importado",
     "fileEmpty": "{{name}} está vazio."
@@ -251,9 +251,9 @@
     "missedTitle_many": "{{count}} não foram enviados",
     "missedTitle_other": "{{count}} não foram enviados",
     "queuedTitle": "Enviado para",
-    "again": "Enviar outro grupo",
+    "again": "Enviar outro lote",
     "done": "Voltar aos convites",
-    "missedNote": "Já convidado ou não pode receber e-mails.",
+    "missedNote": "Já receberam um convite ou não podem receber e-mails.",
     "tryAgain": "Tentar de novo",
     "log": "Ver registros de entrega"
   },

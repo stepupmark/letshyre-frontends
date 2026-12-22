@@ -1,24 +1,24 @@
 {
   "meta": {
-    "title": "LetsHyre: Contratação com IA de profissionais",
-    "description": "Contrate profissionais experientes com evidências: análise de currículo por IA, entrevistas e scorecards."
+    "title": "LetsHyre: contratação de profissionais com IA",
+    "description": "Contrate profissionais experientes com evidências: análise de currículo por IA, entrevistas por função e avaliações que você pode conferir."
   },
   "hero": {
     "eyebrow": "Contratação com IA para profissionais experientes",
     "title": "Contrate com evidências,",
-    "accent": "não com esperança.",
-    "description": "Cada candidato traz uma análise de currículo por IA, notas de entrevistas por função e a gravação completa. Leia as evidências primeiro e desbloqueie as pessoas que valem uma ligação.",
+    "accent": "não com palpites.",
+    "description": "Cada candidato traz uma análise de currículo por IA, notas de entrevistas por função e a gravação completa. Veja as evidências primeiro e depois desbloqueie quem vale uma ligação.",
     "ctaHiring": "Estou contratando",
     "ctaCandidate": "Procuro uma vaga",
     "reassurance": "10 créditos grátis para empresas. Sempre grátis para profissionais.",
     "photo": "Uma recrutadora ilustrada analisa currículos com uma lupa.",
     "skip": "Pular a apresentação",
     "resume": {
-      "label": "O currículo de Vyshnavi Rao, como ilustração: as mesmas alegações de todo currículo.",
+      "label": "O currículo de Vyshnavi Rao, como ilustração: ele afirma o mesmo que todo currículo.",
       "kicker": "Currículo",
       "name": "Vyshnavi Rao",
       "role": "Engenheira frontend · 7 anos",
-      "summary": "Engenheira frontend focada em resultados e ótima colega de equipe, apaixonada por criar produtos escaláveis e centrados no usuário.",
+      "summary": "Engenheira frontend focada em resultados e ótima no trabalho em equipe, apaixonada por criar produtos escaláveis e centrados no usuário.",
       "skills": "Habilidades",
       "claims": [
         "Especialista em React",
@@ -45,9 +45,9 @@
   "proof": {
     "eyebrow": "Por que a LetsHyre",
     "title": "Um currículo diz o que alguém",
-    "claims": "alega.",
-    "shows": "Uma entrevista",
-    "interview": "mostra.",
+    "claims": "afirma ser.",
+    "shows": "mostra na prática.",
+    "interview": "Uma entrevista",
     "stages": [
       {
         "label": "O que chega à sua mesa",
@@ -56,12 +56,12 @@
       },
       {
         "label": "O que a LetsHyre faz primeiro",
-        "body": "Cada candidato faz uma entrevista com IA por função antes de você vê-lo.",
+        "body": "Cada candidato faz uma entrevista com IA por função antes de chegar até você.",
         "photo": "Um candidato ilustrado explica suas respostas em uma entrevista com IA no notebook."
       },
       {
         "label": "O que você lê antes da ligação",
-        "body": "Notas, um scorecard e a gravação, para comparar como as pessoas pensam.",
+        "body": "Notas, uma avaliação e a gravação, para você comparar como as pessoas pensam.",
         "photo": "Uma entrevistadora e um candidato ilustrados conversam em uma mesa pequena."
       }
     ]
@@ -83,12 +83,12 @@
       },
       {
         "title": "Veja os insights dos candidatos",
-        "body": "Compare candidatos por aderência IA, habilidades, encaixe na função, entrevistas e experiência e desbloqueie para ver todos os detalhes.",
-        "photo": "Uma candidata ilustrada ao lado de suas notas de aderência por função, habilidades, entrevistas e experiência, com a análise completa bloqueada."
+        "body": "Compare a compatibilidade por IA, as habilidades, a adequação à função, as entrevistas e a experiência dos candidatos. Depois, desbloqueie para ver todos os detalhes.",
+        "photo": "Uma candidata ilustrada ao lado de suas notas de compatibilidade por função, habilidades, entrevistas e experiência, com a análise completa bloqueada."
       },
       {
-        "title": "Conecte-se e contrate",
-        "body": "Acesse o currículo, o vídeo da entrevista, o scorecard e os dados do candidato desbloqueado, depois entre em contato e siga com sua contratação.",
+        "title": "Entre em contato e contrate",
+        "body": "Acesse o currículo, o vídeo da entrevista, a avaliação e os dados do candidato desbloqueado. Depois, entre em contato e siga com seu processo de contratação.",
         "photo": "Uma gestora de contratação ilustrada aperta a mão de um candidato após se conectarem na LetsHyre."
       }
     ],
@@ -101,9 +101,9 @@
         "chips": ["React", "TypeScript", "5+ anos", "Remoto"]
       },
       "shortlist": {
-        "label": "Candidatos encontrados pela IA para Engenheira frontend sênior, ordenados por aderência IA: Vyshnavi Rao 86, Arjun Mehta 74 e Meera Shah 68.",
+        "label": "Candidatos encontrados pela IA para engenheira frontend sênior, em ordem de compatibilidade por IA: Vyshnavi Rao 86, Arjun Mehta 74 e Meera Shah 68.",
         "title": "Candidatos encontrados pela IA",
-        "match": "Aderência IA",
+        "match": "Compatibilidade por IA",
         "people": [
           {
             "name": "Vyshnavi Rao",
@@ -123,7 +123,7 @@
         ]
       },
       "insights": {
-        "label": "Insights de Vyshnavi Rao: aderência IA de 86 em 100, habilidades 88, encaixe na função 84, entrevistas 78 e experiência 90. Todos os detalhes são desbloqueados com um crédito.",
+        "label": "Insights de Vyshnavi Rao: compatibilidade por IA de 86 em 100, habilidades 88, adequação à função 84, entrevistas 78 e experiência 90. Um crédito desbloqueia todos os detalhes.",
         "kicker": "Insights do candidato",
         "score": "86",
         "outOf": "/100",
@@ -133,7 +133,7 @@
             "score": 88
           },
           {
-            "label": "Encaixe na função",
+            "label": "Adequação à função",
             "score": 84
           },
           {
@@ -162,13 +162,13 @@
   "professionals": {
     "eyebrow": "Para profissionais",
     "title": "Uma entrevista.",
-    "accent": "Meses sendo encontrada.",
-    "body": "Ela fez uma entrevista com IA por função no app para desktop, na hora que lhe convinha. Por 90 dias o scorecard dela fica no banco de talentos, onde empresas que contratam para a função dela a encontram. É grátis para profissionais.",
+    "accent": "Meses de visibilidade.",
+    "body": "Ela fez uma entrevista com IA por função no aplicativo para computador, no horário que preferiu. Por 90 dias, sua avaliação fica no banco de talentos, onde as empresas que contratam para sua função a encontram. É grátis para profissionais.",
     "photo": "Um profissional ilustrado sob um holofote, conectado às empresas ao redor.",
     "interviews": [
       {
         "label": "Entrevista 1",
-        "role": "Engenheira frontend, a função principal dela"
+        "role": "Engenheira frontend, sua função principal"
       },
       {
         "label": "Entrevista 2",
@@ -176,20 +176,20 @@
       },
       {
         "label": "Entrevista 3",
-        "role": "Mais evidências para o perfil dela"
+        "role": "Mais evidências para seu perfil"
       }
     ],
     "days": "90 dias",
     "daysLabel": "no banco de talentos",
     "cta": "Crie seu perfil",
-    "download": "Baixe o app"
+    "download": "Baixar o aplicativo"
   },
   "pricing": {
-    "eyebrow": "Pague por desbloqueio",
-    "title": "Pague só pelas pessoas",
-    "accent": "que você quer conhecer.",
+    "eyebrow": "Pagamento por desbloqueio",
+    "title": "Pague só por quem",
+    "accent": "você quer conhecer.",
     "photo": "Uma fileira de candidatos sobre uma plataforma da LetsHyre, e quem você desbloqueia se acende em azul.",
-    "body": "Compare todos de graça. Um crédito desbloqueia um currículo, os contatos e a gravação, para você entrar em contato do seu jeito.",
+    "body": "Compare todos de graça. Um crédito desbloqueia o currículo, os dados de contato e a gravação, para você entrar em contato do seu jeito.",
     "points": [
       "Sem assinatura",
       "Os créditos nunca expiram",
@@ -200,11 +200,11 @@
   },
   "faq": {
     "eyebrow": "Perguntas frequentes sobre a LetsHyre",
-    "title": "Perguntas,",
+    "title": "Suas dúvidas,",
     "accent": "respondidas.",
     "description": "Respostas diretas sobre como a LetsHyre funciona para empresas e profissionais.",
     "contact": {
-      "title": "Ainda tem uma pergunta?",
+      "title": "Ainda tem alguma dúvida?",
       "body": "Envie para nós e a equipe vai responder.",
       "cta": "Fale conosco",
       "note": "lemos todas"
@@ -212,19 +212,19 @@
     "items": [
       {
         "q": "O que é a LetsHyre?",
-        "a": "A LetsHyre é uma plataforma de contratação com IA para profissionais experientes. Os candidatos são verificados por análise de currículo por IA, entrevistas com IA por função e scorecards de habilidades, e as empresas os encontram por matching com IA."
+        "a": "A LetsHyre é uma plataforma de contratação com IA para profissionais experientes. Os candidatos são verificados por análise de currículo por IA, entrevistas com IA por função e avaliações de habilidades, e as empresas os encontram pela compatibilidade calculada por IA."
       },
       {
         "q": "Para quem é a LetsHyre?",
-        "a": "Para empresas e equipes de RH que contratam pessoas experientes, e para profissionais experientes, inclusive em aviso prévio, que querem mais do que um currículo falando por eles."
+        "a": "Para empresas e equipes de RH que contratam pessoas experientes, e para profissionais experientes, inclusive em aviso prévio, que querem que mais do que um currículo fale por eles."
       },
       {
         "q": "O que a empresa recebe ao desbloquear um candidato?",
-        "a": "O currículo, os contatos, documentos, o scorecard de habilidades por IA e a gravação completa da entrevista com IA. Depois você entra em contato com o candidato e segue a contratação fora da LetsHyre."
+        "a": "O currículo, os dados de contato, os documentos, a avaliação de habilidades por IA e a gravação completa da entrevista com IA. Depois, você entra em contato com o candidato e continua a contratação fora da LetsHyre."
       },
       {
         "q": "Como os candidatos são avaliados?",
-        "a": "Cada candidato faz entrevistas com IA por função, e cada entrevista gera um scorecard de habilidades. A LetsHyre combina isso com a análise do currículo para mostrar uma nota LetsHyre, a aderência à vaga e às habilidades para cada função."
+        "a": "Cada candidato faz entrevistas com IA por função, e cada entrevista gera uma avaliação de habilidades. A LetsHyre combina essa avaliação com a análise do currículo para mostrar uma nota LetsHyre e a compatibilidade com a vaga e com as habilidades para cada função."
       },
       {
         "q": "Quantas entrevistas um candidato pode fazer?",
@@ -240,21 +240,21 @@
       },
       {
         "q": "Todos os recursos já estão disponíveis?",
-        "a": "A LetsHyre está em acesso antecipado e novos recursos estão chegando. Se faltar algo de que você precisa, fale conosco e conte o que precisa."
+        "a": "A LetsHyre está em acesso antecipado, e novos recursos estão sendo adicionados. Se faltar algo, fale conosco e conte do que você precisa."
       }
     ]
   },
   "final": {
     "title": "Comece com candidatos relevantes,",
     "accent": "não com uma pilha de currículos.",
-    "description": "E se é você quem está sendo contratado, vá além do seu currículo.",
+    "description": "E, se é você quem busca uma vaga, vá além do seu currículo.",
     "photo": "Cinco profissionais ilustrados lado a lado, ligados por uma rede de linhas."
   },
   "chatbot": {
-    "title": "Assistente LetsHyre",
-    "subtitle": "Pergunte-nos o que quiser",
+    "title": "Assistente da LetsHyre",
+    "subtitle": "Pergunte o que quiser",
     "launcherAria": "Abrir assistente de chat",
-    "greeting": "Dúvidas sobre contratação? Pergunte-me.",
+    "greeting": "Dúvidas sobre contratação? Pergunte aqui.",
     "dismiss": "Fechar",
     "close": "Fechar chat"
   }

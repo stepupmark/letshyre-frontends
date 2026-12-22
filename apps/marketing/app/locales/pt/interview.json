@@ -1,45 +1,45 @@
 {
   "title": "Tudo o que acontece antes da sua <hl>primeira pergunta</hl>",
-  "intro": "Oito passos separam-no da entrevista. Aqui está exatamente o que cada um envolve, para que não haja surpresas no dia.",
+  "intro": "São oito etapas até a entrevista. Veja exatamente o que cada uma envolve, para não haver surpresas no dia.",
   "phases": {
     "setup": "Prepare-se",
-    "checks": "Passe nas verificações",
+    "checks": "Passe pelas verificações",
     "start": "Comece a entrevista"
   },
   "steps": {
     "download": {
-      "title": "Transfira a aplicação de ambiente de trabalho",
-      "desc": "As entrevistas decorrem na aplicação de ambiente de trabalho da LetsHyre, que mantém a sessão segura. <dl>Transfira a aplicação</dl> e instale-a no seu computador Windows."
+      "title": "Baixe o aplicativo para computador",
+      "desc": "As entrevistas acontecem no aplicativo da LetsHyre para computador, que mantém a sessão segura. <dl>Baixe o aplicativo</dl> e instale no seu computador Windows."
     },
     "signIn": {
-      "title": "Inicie sessão",
-      "desc": "Abra a aplicação e inicie sessão com a sua conta de candidato. É novo na LetsHyre? <reg>Crie primeiro uma conta</reg>. Nela ficam os seus horários de entrevista, a foto de perfil e os resultados."
+      "title": "Entre na sua conta",
+      "desc": "Abra o aplicativo e entre com sua conta de candidato. É sua primeira vez na LetsHyre? <reg>Crie uma conta</reg> antes. Nela ficam suas entrevistas disponíveis, sua foto de perfil e seus resultados."
     },
     "dashboard": {
-      "title": "Abra o seu painel",
-      "desc": "O seu painel mostra o seu perfil e os horários de entrevista disponíveis para si. Quando clica em Iniciar Entrevista, a aplicação faz uma verificação de segurança rápida antes de abrir qualquer outra coisa."
+      "title": "Abra seu painel",
+      "desc": "Seu painel mostra seu perfil e as entrevistas disponíveis para você. Quando você clica em “Take Interview”, o aplicativo faz uma verificação de segurança rápida antes de abrir qualquer outra coisa."
     },
     "clearEnv": {
-      "title": "Feche as outras aplicações",
-      "desc": "A verificação de segurança procura aplicações que possam prejudicar uma entrevista justa, como navegadores, gravadores de ecrã, assistentes de IA e ferramentas de videochamada. Feche tudo o que for assinalado para continuar.",
-      "tip": "Feche todas as outras aplicações antes de clicar em Iniciar Entrevista."
+      "title": "Feche os outros aplicativos",
+      "desc": "A verificação de segurança procura aplicativos que possam prejudicar uma entrevista justa, como navegadores, gravadores de tela, assistentes de IA e ferramentas de videochamada. Feche tudo o que ela apontar para continuar.",
+      "tip": "Feche todos os outros aplicativos antes de clicar em “Take Interview”."
     },
     "permissions": {
-      "title": "Permita o acesso à câmara, ao microfone e ao ecrã",
-      "desc": "A aplicação pede acesso ao microfone, à câmara e ao ecrã. Precisa dos três para supervisionar a entrevista, por isso permita cada um quando o computador pedir."
+      "title": "Permita o acesso à câmera, ao microfone e à tela",
+      "desc": "O aplicativo pede acesso ao microfone, à câmera e à tela. Ele precisa dos três para supervisionar a entrevista, por isso permita cada um quando o computador pedir."
     },
     "verifyId": {
-      "title": "Confirme a sua identidade",
-      "desc": "Leia em voz alta uma frase curta para registar a sua voz e deixe a câmara tirar uma foto ao vivo. Comparamo-la com a foto de perfil da sua conta.",
-      "tip": "Fique de frente para a câmara numa sala bem iluminada."
+      "title": "Confirme sua identidade",
+      "desc": "Leia uma frase curta em voz alta para registrar sua voz e deixe a câmera tirar uma foto ao vivo. Nós a comparamos com a foto de perfil da sua conta.",
+      "tip": "Olhe para a câmera em um ambiente bem iluminado."
     },
     "chooseRole": {
-      "title": "Escolha a sua função",
-      "desc": "Selecione a função para a qual está a fazer a entrevista. Pode manter a função do registo inicial ou escolher outro horário, se tiver mais do que um disponível."
+      "title": "Escolha seu cargo",
+      "desc": "Selecione o cargo da entrevista. Você pode manter o que escolheu no cadastro ou selecionar outra entrevista, se houver mais de uma disponível."
     },
     "begin": {
-      "title": "Comece a sua entrevista",
-      "desc": "A entrevista abre em ecrã inteiro com a gravação do ecrã ativa. Responda a cada pergunta dentro do tempo previsto. Pode navegar entre perguntas até o temporizador da sessão terminar."
+      "title": "Comece sua entrevista",
+      "desc": "A entrevista abre em tela cheia com a gravação da tela ligada. Responda a cada pergunta dentro do tempo. Você pode alternar entre as perguntas até o cronômetro da sessão acabar."
     }
   },
   "tip": "Dica",
@@ -52,7 +52,7 @@
     "items": {
       "computer": {
         "title": "Um computador Windows",
-        "desc": "A entrevista acontece no aplicativo para computador do LetsHyre. Não é possível fazê-la no celular ou tablet."
+        "desc": "A entrevista acontece no aplicativo da LetsHyre para computador. Não é possível fazê-la no celular ou no tablet."
       },
       "camera": {
         "title": "Uma câmera funcionando",
@@ -73,18 +73,18 @@
     }
   },
   "privacy": {
-    "title": "O que gravamos e porquê",
-    "body": "Durante a entrevista, gravamos a sua câmara, o microfone e o ecrã. As empresas que desbloqueiam o seu perfil podem ver a gravação com a sua avaliação de IA. A sua foto ao vivo é comparada com a foto de perfil para confirmar que é mesmo você. Leia a <pp>política de privacidade</pp> para mais detalhes."
+    "title": "O que gravamos e por quê",
+    "body": "Durante a entrevista, gravamos sua câmera, seu microfone e sua tela. As empresas que desbloqueiam seu perfil podem assistir à gravação junto com sua avaliação de IA. Sua foto ao vivo é comparada com a foto de perfil para confirmar que é você. A <pp>política de privacidade</pp> traz os detalhes."
   },
   "cta": {
-    "title": "Quando estiver pronto",
-    "desc": "Transfira a aplicação de ambiente de trabalho, inicie sessão e clique em Iniciar Entrevista quando estiver preparado.",
-    "button": "Transferir a aplicação",
+    "title": "Quando você quiser",
+    "desc": "Baixe o aplicativo para computador, entre na sua conta e clique em “Take Interview” quando estiver tudo pronto.",
+    "button": "Baixar o aplicativo",
     "secondary": "Criar conta"
   },
   "meta": {
     "title": "Guia da entrevista com IA para candidatos | letshyre.ai",
-    "description": "Como funciona a entrevista com IA da LetsHyre: o que precisa, como preparar a aplicação, a verificação de identidade e o que acontece ao começar.",
+    "description": "Como funciona a entrevista com IA da LetsHyre: do que você precisa, como preparar o aplicativo, as verificações de identidade e o que acontece ao começar.",
     "name": "Guia da entrevista com IA para candidatos",
     "schemaDescription": "Guia passo a passo do processo de entrevista de candidatos da LetsHyre.",
     "crumb": "Guia da entrevista",

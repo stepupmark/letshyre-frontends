@@ -8,13 +8,13 @@
     "postJob": "Publicar uma vaga",
     "creditsOut": {
       "title": "Seus créditos acabaram",
-      "body": "Adicione créditos para desbloquear os contatos dos candidatos."
+      "body": "Adicione créditos para desbloquear os dados de contato dos candidatos."
     },
     "creditsLow": {
       "title": "Seus créditos estão acabando",
-      "body_one": "Você tem {{count}} crédito. Cada desbloqueio usa um.",
-      "body_many": "Você tem {{count}} créditos. Cada desbloqueio usa um.",
-      "body_other": "Você tem {{count}} créditos. Cada desbloqueio usa um."
+      "body_one": "Resta {{count}} crédito. Cada desbloqueio usa um.",
+      "body_many": "Restam {{count}} créditos. Cada desbloqueio usa um.",
+      "body_other": "Restam {{count}} créditos. Cada desbloqueio usa um."
     },
     "noOpenJobs": {
       "title": "Nenhuma vaga está aberta",
@@ -24,11 +24,11 @@
     },
     "noJobs": {
       "title": "Publique sua primeira vaga",
-      "body": "Os candidatos que combinam com ela são entrevistados pela nossa IA antes de você vê-los."
+      "body": "Nossa IA entrevista os candidatos compatíveis antes de você vê-los."
     },
     "clear": {
       "title": "Está tudo em dia.",
-      "body": "Nada precisa de você agora."
+      "body": "Nada precisa da sua atenção agora."
     }
   },
   "stats": {
@@ -42,7 +42,7 @@
   "credits": {
     "heading": "Créditos",
     "low": "Baixo",
-    "explain": "Um crédito desbloqueia os contatos, a gravação e o currículo de um candidato.",
+    "explain": "Um crédito desbloqueia os dados de contato, a gravação e o currículo de um candidato.",
     "used": "{{percent}}% dos seus créditos usados",
     "add": "Adicionar créditos",
     "invoices": "Notas fiscais",
@@ -51,22 +51,22 @@
   },
   "setup": {
     "title": "Termine a configuração",
-    "progress": "{{done}} de {{total}} feitos",
+    "progress": "{{done}} de {{total}} concluídos",
     "hide": "Ocultar",
     "account": {
       "title": "Crie sua conta",
-      "done": "Feito"
+      "done": "Concluído"
     },
     "job": {
       "title": "Publique sua primeira vaga",
-      "done": "Feito",
+      "done": "Concluído",
       "todo": "Envie a descrição da vaga e nós preenchemos o formulário.",
       "action": "Publicar uma vaga"
     },
     "is": {
-      "done": "(feito)",
-      "todo": "(a fazer)"
+      "done": "(concluído)",
+      "todo": "(pendente)"
     }
   },
-  "lead": "Suas contratações em resumo."
+  "lead": "Um resumo das suas contratações."
 }

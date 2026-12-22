@@ -2,14 +2,14 @@
   "title": "Guia da entrevista",
   "lead": "Do download à sua primeira pergunta: veja o que acontece, passo a passo.",
   "tip": "Dica:",
-  "needTitle": "O que você vai precisar",
+  "needTitle": "Do que você vai precisar",
   "needs": {
     "camera": "Uma câmera funcionando",
     "mic": "Um microfone",
     "screen": "Compartilhamento de tela",
     "room": "Um lugar silencioso e bem iluminado"
   },
-  "mobileNote": "As entrevistas acontecem em um computador. Abra esta página nele para baixar o app.",
+  "mobileNote": "As entrevistas acontecem em um computador. Abra esta página nele para baixar o aplicativo.",
   "phases": {
     "setup": "Preparação",
     "security": "Verificações de segurança",
@@ -22,11 +22,11 @@
     },
     "signIn": {
       "title": "Entre no aplicativo",
-      "body": "Use o mesmo e-mail e senha daqui. Sua foto de perfil e resultados vão junto."
+      "body": "Use o mesmo e-mail e a mesma senha daqui. Sua foto de perfil e seus resultados aparecem lá também."
     },
     "dashboard": {
       "title": "Comece pelo seu painel",
-      "body": "Selecione Fazer entrevista. O aplicativo verifica seu computador antes de abrir qualquer outra coisa."
+      "body": "Clique em “Take Interview”. O aplicativo verifica seu computador antes de abrir qualquer outra coisa."
     },
     "clearEnv": {
       "title": "Feche os outros aplicativos",
@@ -35,35 +35,35 @@
     },
     "permissions": {
       "title": "Permita câmera, microfone e tela",
-      "body": "Os três são necessários para a supervisão. Permita cada um quando o computador pedir."
+      "body": "Os três são necessários para a supervisão da entrevista. Permita cada um quando o computador pedir."
     },
     "verifyId": {
       "title": "Confirme que é você",
-      "body": "Leia uma frase curta em voz alta, e a câmera tira uma foto para comparar com sua foto de perfil.",
-      "tip": "Olhe para a câmera num ambiente bem iluminado."
+      "body": "Leia uma frase curta em voz alta. Depois, a câmera tira uma foto para comparar com sua foto de perfil.",
+      "tip": "Olhe para a câmera em um ambiente bem iluminado."
     },
     "chooseRole": {
-      "title": "Escolha a vaga",
-      "body": "Escolha a vaga para a qual está fazendo a entrevista. Começa pela do seu perfil."
+      "title": "Escolha o cargo",
+      "body": "Escolha o cargo da entrevista. O do seu perfil já vem selecionado."
     },
     "begin": {
       "title": "Comece",
-      "body": "A entrevista abre em tela cheia com a gravação ligada. Responda cada pergunta no tempo dela; você pode navegar entre as perguntas até o cronômetro acabar."
+      "body": "A entrevista abre em tela cheia com a gravação ligada. Responda a cada pergunta dentro do tempo. Você pode alternar entre as perguntas até o cronômetro acabar."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Entrar",
-    "takeInterview": "Fazer entrevista",
+    "takeInterview": "Take Interview",
     "clear": "Tudo certo",
     "camera": "Câmera",
     "mic": "Microfone",
     "screen": "Tela",
     "matched": "Confirmado",
     "roles": {
-      "a": "Desenvolvedor frontend",
-      "b": "Analista de dados",
-      "c": "Designer de produto"
+      "a": "Desenvolvimento frontend",
+      "b": "Análise de dados",
+      "c": "Design de produto"
     },
     "fromProfile": "Perfil",
     "recording": "Gravando",

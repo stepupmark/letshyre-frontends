@@ -3,7 +3,7 @@
     "title": "Perfil do candidato",
     "unnamed": "Candidato",
     "verified": "Verificado",
-    "contact": "Contatos",
+    "contact": "Dados de contato",
     "email": "E-mail",
     "phone": "Telefone",
     "location": "Localização",
@@ -18,16 +18,16 @@
     "awards": "Certificações",
     "pay": "Salário",
     "current": "Atual",
-    "expected": "Pretendido",
+    "expected": "Esperado",
     "lpa": "₹{{value}} LPA",
     "availability": "Disponibilidade",
     "notSaid": "Aviso prévio não informado",
-    "immediate": "Disponível agora",
+    "immediate": "Disponível imediatamente",
     "notice_one": "{{formatted}} dia de aviso prévio",
     "notice_many": "{{formatted}} dias de aviso prévio",
     "notice_other": "{{formatted}} dias de aviso prévio",
-    "openTo": "Aberto a {{places}}",
-    "industry": "Prefere {{industry}}",
+    "openTo": "Aceita trabalhar em {{places}}",
+    "industry": "Prefere o setor {{industry}}",
     "applied": "Candidatou-se às suas vagas",
     "documents": "Documentos",
     "resume": "Currículo",
@@ -35,9 +35,9 @@
     "address": "Endereço",
     "scorecard": "Avaliação",
     "back": "Candidatos desbloqueados",
-    "newTab": "(abre numa nova aba)",
+    "newTab": "(abre em uma nova aba)",
     "status": {
-      "applied": "Candidatado",
+      "applied": "Candidatou-se",
       "shortlisted": "Pré-selecionado",
       "interviewed": "Entrevistado",
       "selected": "Selecionado",
@@ -64,7 +64,7 @@
   "share": {
     "button": "Compartilhar",
     "title": "Compartilhar a avaliação de {{name}}",
-    "lead": "Quem tiver o link pode ver a avaliação e o perfil, sem contatos, até expirar ou acabarem as visualizações.",
+    "lead": "Quem tiver o link pode ver a avaliação e o perfil, sem os dados de contato, até o link expirar ou as visualizações acabarem.",
     "job": "Para qual vaga (opcional)",
     "noJob": "Nenhuma vaga específica",
     "days": "Expira em (dias)",
@@ -85,7 +85,7 @@
     "viewLimit_one": "{{count}} visualização",
     "viewLimit_many": "{{count}} visualizações",
     "viewLimit_other": "{{count}} visualizações",
-    "noLink": "O link foi criado, mas voltou num formato que não conseguimos mostrar. Ele está em Links compartilhados.",
+    "noLink": "O link foi criado, mas voltou em um formato que não conseguimos mostrar. Ele está em Links compartilhados.",
     "done": "Pronto",
     "summary": "Deixa de funcionar em {{date}}, ou antes se as visualizações acabarem."
   },
@@ -115,7 +115,7 @@
     "revoked": "Link para a avaliação de {{name}} revogado",
     "deleted": "Link excluído",
     "saved": "Link atualizado",
-    "failed": "Não deu certo. Tente de novo.",
+    "failed": "Não foi possível concluir. Tente de novo.",
     "deleteTitle": "Excluir este link?",
     "deleteBody": "O link para a avaliação de {{name}} para de funcionar e sai desta lista. Não é possível desfazer.",
     "editTitle": "Alterar limites para {{name}}",
@@ -136,7 +136,7 @@
   },
   "own": {
     "title": "Seu perfil",
-    "fromResume": "Do seu currículo. Os empregadores veem isto quando desbloqueiam seu perfil.",
+    "fromResume": "Do seu currículo. As empresas veem isto quando desbloqueiam seu perfil.",
     "completion": "Perfil completo",
     "interviewsUsed": "{{used}} de {{max}} usadas",
     "interviewsLeft_one": "(resta {{count}})",
@@ -144,7 +144,7 @@
     "interviewsLeft_other": "(restam {{count}})",
     "contact": {
       "title": "Contato",
-      "city": "Cidade onde mora"
+      "city": "Cidade onde você mora"
     },
     "work": {
       "title": "Trabalho",
@@ -164,23 +164,23 @@
       "present_offer": "Carta de desligamento ou carta de proposta"
     },
     "completionScore": "Perfil {{score}}% completo",
-    "emptyBackground": "Ainda nada do seu currículo."
+    "emptyBackground": "Ainda não há nada do seu currículo."
   },
   "list": {
     "title": "Suas avaliações",
-    "lead": "Revise seu desempenho nas entrevistas e o feedback gerado por IA.",
+    "lead": "Veja seu desempenho nas entrevistas e o feedback gerado por IA.",
     "interview": "Entrevista",
     "open": "Abrir avaliação",
     "more": "+{{count}} mais",
     "emptyTitle": "Ainda não há avaliações",
-    "emptyBody": "Faça uma entrevista com IA no aplicativo para computador. Sua avaliação fica pronta alguns minutos depois.",
+    "emptyBody": "Faça uma entrevista com IA no aplicativo para computador. Sua avaliação fica pronta alguns minutos depois do fim.",
     "download": "Baixar o aplicativo",
     "guide": "Como funciona",
     "latest": "Última entrevista",
     "earlier": "Entrevistas anteriores",
     "noDate": "Data desconhecida",
-    "errorTitle": "Seus scorecards não carregaram.",
-    "errorBody": "Eles continuam salvos na sua conta. Verifique a conexão e tente de novo.",
+    "errorTitle": "Suas avaliações não carregaram.",
+    "errorBody": "Elas continuam salvas na sua conta. Verifique a conexão e tente de novo.",
     "attempts": "{{used}} de {{max}} entrevistas usadas"
   }
 }

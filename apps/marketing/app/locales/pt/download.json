@@ -1,17 +1,17 @@
 {
-  "title": "Baixe o app de entrevistas da LetsHyre",
-  "subtitle": "Obtenha a aplicação de ambiente de trabalho segura para iniciar a sua sessão de entrevista estável e sem distrações.",
+  "title": "Baixe o aplicativo de entrevistas da LetsHyre",
+  "subtitle": "Baixe o aplicativo seguro para computador e faça sua entrevista em um ambiente estável e sem distrações.",
   "platforms": {
     "title": "Escolha sua plataforma"
   },
   "features": {
-    "distractionFree": "Executa a entrevista em tela cheia",
-    "stable": "Verifica aplicativos bloqueados antes de começar",
+    "distractionFree": "Abre a entrevista em tela cheia",
+    "stable": "Verifica se há aplicativos bloqueados antes de começar",
     "secure": "Supervisionada por câmera, microfone e tela"
   },
   "loading": "Verificando a versão mais recente…",
-  "comingSoon": "Brevemente",
-  "retry": "Tentar novamente",
+  "comingSoon": "Em breve",
+  "retry": "Tentar de novo",
   "copyLink": "Copiar o link desta página",
   "copied": "Link copiado",
   "next": {
@@ -19,9 +19,9 @@
     "link": "Ver as etapas",
     "badge": "Próximo passo"
   },
-  "downloadFor": "Transferir para {{os}}",
+  "downloadFor": "Baixar para {{os}}",
   "steps": {
-    "download": "Transferir",
+    "download": "Baixar",
     "install": "Instalar",
     "interview": "Entrevista"
   },
@@ -32,7 +32,7 @@
   "release": {
     "detected": "Seu computador",
     "version": "Versão {{version}}",
-    "notYet": "Ainda não disponível",
+    "notYet": "Ainda não está disponível",
     "error": "Não conseguimos verificar a versão mais recente.",
     "unsupported": "O aplicativo de entrevista funciona em um computador Windows. Abra esta página nele para baixá-lo.",
     "installer": "Instalador {{type}}"
@@ -41,7 +41,7 @@
     "title": "Do download à entrevista",
     "download": "Salve o instalador nesta página. É um único arquivo.",
     "install": "Abra o arquivo e siga as instruções. O Windows pode pedir confirmação antes de executá-lo.",
-    "interview": "Abra o LetsHyre, <signIn>entre</signIn> com sua conta de candidato e clique em Fazer entrevista."
+    "interview": "Abra o aplicativo da LetsHyre, <signIn>entre</signIn> com sua conta de candidato e clique em “Take Interview”."
   },
   "faq": {
     "title": "Perguntas frequentes",
@@ -51,24 +51,24 @@
         "a": "Computadores com Windows. A versão para macOS está a caminho, e esta página vai oferecê-la assim que estiver pronta."
       },
       {
-        "q": "O que o app usa durante a entrevista?",
-        "a": "Sua câmera, seu microfone e sua tela, para que a entrevista possa ser supervisionada. Antes de começar, ele também verifica se não há apps bloqueados abertos."
+        "q": "O que o aplicativo usa durante a entrevista?",
+        "a": "Sua câmera, seu microfone e sua tela, para que a entrevista possa ser supervisionada. Antes de começar, ele também verifica se não há aplicativos bloqueados abertos."
       },
       {
         "q": "Preciso de uma conta?",
-        "a": "Sim. Entre com a conta de candidato usada na candidatura e clique em Take Interview."
+        "a": "Sim. Entre com a conta de candidato que você usou na candidatura e clique em “Take Interview”."
       },
       {
-        "q": "Como desinstalo o app?",
-        "a": "Abra Configurações, vá em Aplicativos, encontre o LetsHyre na lista e escolha Desinstalar."
+        "q": "Como desinstalo o aplicativo?",
+        "a": "Abra as Configurações, vá em Aplicativos, encontre LetsHyre na lista e escolha Desinstalar."
       }
     ]
   },
   "meta": {
-    "title": "Descarregar a aplicação | letshyre.ai",
-    "description": "Obtenha a aplicação LetsHyre para Windows e faça a sua entrevista num ambiente estável, sem distrações e supervisionado.",
-    "name": "Transferir a Aplicação de Ambiente de Trabalho LetsHyre",
-    "schemaDescription": "Obtenha a aplicação de ambiente de trabalho LetsHyre para Windows.",
-    "crumb": "Transferir"
+    "title": "Baixe o aplicativo para computador | letshyre.ai",
+    "description": "Baixe o aplicativo da LetsHyre para Windows e faça sua entrevista em um ambiente estável, sem distrações e supervisionado.",
+    "name": "Baixe o aplicativo da LetsHyre para computador",
+    "schemaDescription": "Baixe o aplicativo da LetsHyre para Windows.",
+    "crumb": "Baixar"
   }
 }

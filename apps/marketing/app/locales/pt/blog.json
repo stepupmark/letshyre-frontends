@@ -14,7 +14,7 @@
     "title": "Contratação, carreira e novidades da LetsHyre",
     "description": "Conselhos para empresas e profissionais, o que está mudando na contratação e o que estamos construindo na LetsHyre.",
     "pageTitle": "Artigos do blog, página {{page}}",
-    "more": "Mais publicações",
+    "more": "Mais artigos",
     "feed": "Assinar via RSS",
     "search": "Pesquisar artigos",
     "clear": "Limpar pesquisa",
@@ -30,8 +30,8 @@
     "topics": "Temas",
     "resultsTitle": "Resultados da pesquisa",
     "searching": "Pesquisando artigos…",
-    "searchFailed": "Não foi possível carregar a pesquisa. Verifique sua conexão e tente novamente.",
-    "retry": "Tentar novamente",
+    "searchFailed": "Não foi possível carregar a pesquisa. Verifique sua conexão e tente de novo.",
+    "retry": "Tentar de novo",
     "browse": "Explorar o blog",
     "glossary": "Glossário",
     "saved": "Artigos salvos",
@@ -52,7 +52,7 @@
     "reviewedBy": "Revisado por {{name}}, {{role}}",
     "draft": "Rascunho",
     "scheduled": "Agendado",
-    "share": "Compartilhar esta publicação",
+    "share": "Compartilhar este artigo",
     "shareOn": "Compartilhar no {{network}}",
     "shareEmail": "Compartilhar por e-mail",
     "copyLink": "Copiar link",
@@ -60,13 +60,13 @@
     "related": "Continue lendo",
     "note": {
       "title": "Observação",
-      "body": "Este artigo traz informações gerais, reunidas de fontes online e de outros tipos e da nossa própria experiência. Os detalhes podem mudar ou não se aplicar à sua situação, por isso confira tudo o que for importante antes de agir."
+      "body": "Este artigo traz informações gerais, reunidas de fontes online, de outras fontes e da nossa própria experiência. Os detalhes podem mudar ou não se aplicar à sua situação, por isso confira tudo o que for importante antes de agir."
     },
     "sources": "Fontes",
     "sourceQuote": "“{{text}}”",
     "neighbours": "Mais sobre este tema",
     "older": "Artigo anterior",
-    "newer": "Artigo seguinte",
+    "newer": "Próximo artigo",
     "sourceMark": "Fonte {{n}}",
     "tags": "Tags",
     "listen": "Ouvir",
@@ -89,7 +89,7 @@
     "continueAction": "Continuar lendo",
     "quoteActions": "Compartilhar esta citação",
     "copyQuote": "Copiar citação",
-    "quoteCopied": "Citação copiada com um link",
+    "quoteCopied": "Citação copiada com um link para o artigo",
     "quoteOn": "Compartilhar a citação no {{network}}",
     "footnote": "Nota {{n}}",
     "footnotes": "Notas",
@@ -105,20 +105,20 @@
   },
   "cta": {
     "employers": {
-      "title": "Entrevistas e scorecards prontos antes de conhecer qualquer pessoa",
-      "description": "A LetsHyre faz uma entrevista com IA baseada na vaga com cada candidato e entrega à sua equipe um scorecard para comparar.",
+      "title": "Entrevistas e avaliações prontas antes de você conhecer alguém",
+      "description": "A LetsHyre faz uma entrevista com IA por função com cada candidato e entrega à sua equipe uma avaliação para comparar.",
       "primary": "Comece com 10 créditos grátis",
       "secondary": "Ver preços"
     },
     "candidates": {
       "title": "Seu currículo mostra o que você fez. Sua entrevista mostra como você trabalha.",
-      "description": "Crie seu perfil, faça sua primeira entrevista com IA e deixe que empresas contratando para sua função encontrem você.",
-      "primary": "Criar seu perfil",
+      "description": "Crie seu perfil, faça sua primeira entrevista com IA e deixe que as empresas que contratam para sua função encontrem você.",
+      "primary": "Crie seu perfil",
       "secondary": "Como funciona para profissionais"
     },
     "everyone": {
       "title": "Está contratando ou buscando sua próxima vaga?",
-      "description": "Empresas recebem uma entrevista com IA e um scorecard de cada candidato. Profissionais têm um perfil que as empresas contratando para sua função podem encontrar.",
+      "description": "As empresas recebem uma entrevista com IA e uma avaliação de cada candidato. Os profissionais têm um único perfil, que as empresas que contratam para sua função podem encontrar.",
       "primary": "Estou contratando",
       "secondary": "Estou procurando trabalho"
     }
@@ -133,11 +133,11 @@
     "feature": {
       "employers": {
         "title": "Entreviste cada candidato antes de conhecê-lo",
-        "description": "A LetsHyre faz uma entrevista com IA baseada na função com cada candidato e dá à sua equipe uma avaliação para comparar."
+        "description": "A LetsHyre faz uma entrevista com IA por função com cada candidato e entrega à sua equipe uma avaliação para comparar."
       },
       "candidates": {
         "title": "Mostre às empresas como você trabalha, não só o que fez",
-        "description": "Faça uma entrevista com IA baseada na função e deixe as empresas que contratam para sua função verem sua avaliação e a gravação."
+        "description": "Faça uma entrevista com IA por função e deixe que as empresas que contratam para sua função vejam sua avaliação e sua gravação."
       }
     },
     "callout": {
@@ -147,22 +147,22 @@
     },
     "download": "Arquivo {{type}} para baixar",
     "checklist": {
-      "progress": "{{done}} de {{count}} feitos",
+      "progress": "{{done}} de {{count}} concluídos",
       "download": "Baixar como texto",
       "reset": "Desmarcar tudo"
     }
   },
   "topicPage": {
-    "metaTitle": "{{topic}}, Blog da LetsHyre | letshyre.ai",
+    "metaTitle": "{{topic}}, blog da LetsHyre | letshyre.ai",
     "for": {
       "employers": "Para empresas",
       "candidates": "Para profissionais",
       "both": "Para empresas e profissionais"
     },
     "description": {
-      "interviewing": "Como planejar, conduzir e pontuar entrevistas que comparam candidatos com evidências, para quem contrata.",
+      "interviewing": "Como planejar, conduzir e pontuar entrevistas que comparam candidatos com base em evidências, para quem contrata.",
       "hiring": "Como descrever vagas, encontrar pessoas e decidir quem contratar, do primeiro briefing à proposta.",
-      "careers": "Conselhos para profissionais experientes sobre busca de emprego, entrevistas e a mudança para a próxima função.",
+      "careers": "Conselhos para profissionais experientes sobre busca de emprego, entrevistas e a mudança para o próximo cargo.",
       "trends": "O que está mudando na contratação: os dados, as regras e as ferramentas que empresas e profissionais devem conhecer.",
       "news": "Novidades de produto, lançamentos e outras notícias da equipe LetsHyre."
     },
@@ -191,16 +191,16 @@
   },
   "saved": {
     "empty": "Nada salvo ainda",
-    "emptyHint": "Escolha \"Salvar para depois\" em qualquer artigo e ele aparece aqui.",
+    "emptyHint": "Escolha “Salvar para depois” em qualquer artigo e ele aparece aqui.",
     "browse": "Ver artigos"
   },
   "glossary": {
     "title": "Glossário de contratação",
-    "description": "Definições simples das palavras que aparecem quando você contrata ou procura emprego, do CTC à compra do aviso prévio.",
+    "description": "Definições simples dos termos que aparecem quando você contrata ou procura emprego, do CTC à compra do aviso prévio.",
     "aka": "Também chamado de {{names}}",
     "mentionedIn": "Artigos que usam o termo",
     "readMore": "Ler a definição completa",
     "all": "Todos os termos",
-    "note": "Esta entrada é informação geral, não aconselhamento jurídico ou fiscal. Leis, limites e datas mudam, por isso confira o que for importante antes de agir."
+    "note": "Este verbete traz informações gerais, não aconselhamento jurídico ou tributário. Leis, limites e datas mudam, por isso confira o que for importante antes de agir."
   }
 }

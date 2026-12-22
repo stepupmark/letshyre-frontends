@@ -1,16 +1,16 @@
 {
-  "skipToContent": "Saltar para o conteúdo principal",
+  "skipToContent": "Pular para o conteúdo principal",
   "copyright": "© {{year}} LetsHyre. Todos os direitos reservados.",
   "nav": {
     "interviewGuide": "Guia da entrevista",
-    "employerGuide": "Guia para empregadores",
+    "employerGuide": "Guia para empresas",
     "candidateGuide": "Guia para candidatos",
-    "interviewGuideDesc": "Como fazer a sua entrevista com IA, passo a passo",
-    "employerGuideDesc": "Como contratar no LetsHyre, do cadastro à pré-seleção",
-    "candidateGuideDesc": "Como o LetsHyre funciona para você, do cadastro ao dia da entrevista",
+    "interviewGuideDesc": "Como fazer sua entrevista com IA, passo a passo",
+    "employerGuideDesc": "Como contratar com a LetsHyre, do cadastro à pré-seleção",
+    "candidateGuideDesc": "Como a LetsHyre funciona para você, do cadastro ao dia da entrevista",
     "pricing": "Preços",
     "about": "Sobre",
-    "contact": "Contacto",
+    "contact": "Contato",
     "blog": "Blog",
     "guides": "Guias",
     "getStarted": "Começar",
@@ -18,11 +18,11 @@
     "searchLanguage": "Pesquisar idioma",
     "noLanguage": "Nenhum idioma encontrado",
     "logoAlt": "Página inicial da LetsHyre",
-    "toggle": "Alternar navegação",
+    "toggle": "Abrir ou fechar a navegação",
     "close": "Fechar menu",
     "siteNavigation": "Navegação do site",
     "primaryAria": "Navegação principal",
-    "mobileAria": "Navegação móvel"
+    "mobileAria": "Navegação no celular"
   },
   "footer": {
     "tagline": "Contrate as pessoas certas com entrevistas com IA que avaliam os candidatos com base no currículo.",
@@ -30,8 +30,8 @@
     "candidates": "Candidatos",
     "company": "Empresa",
     "legal": "Jurídico",
-    "stayUpdated": "Mantenha-se atualizado",
-    "newsletterDesc": "Novidades do produto e dicas de recrutamento, cerca de uma vez por mês.",
+    "stayUpdated": "Fique por dentro",
+    "newsletterDesc": "Novidades do produto e dicas de contratação, cerca de uma vez por mês.",
     "social": "LetsHyre nas redes sociais",
     "socialLinks": {
       "linkedin": "LetsHyre no LinkedIn",
@@ -41,55 +41,55 @@
     },
     "links": {
       "interviewGuide": "Guia da entrevista",
-      "employerGuide": "Guia para empregadores",
+      "employerGuide": "Guia para empresas",
       "candidateGuide": "Guia para candidatos",
-      "downloadApp": "Transferir a aplicação",
+      "downloadApp": "Baixar o aplicativo",
       "pricing": "Preços",
       "about": "Sobre nós",
       "blog": "Blog",
       "terms": "Termos e condições",
       "privacy": "Política de privacidade",
       "refund": "Política de reembolso",
-      "contact": "Contacto",
+      "contact": "Contato",
       "employerRegister": "Criar conta de empresa",
       "candidateRegister": "Criar perfil de candidato"
     },
     "nav": "Rodapé",
-    "opensApp": "(abre a aplicação LetsHyre)",
+    "opensApp": "(abre o aplicativo da LetsHyre)",
     "cookieSettings": "Configurações de cookies"
   },
   "newsletter": {
     "emailPlaceholder": "name@company.com",
-    "emailLabel": "Endereço de email",
-    "subscribe": "Subscrever",
-    "subscribing": "Inscrevendo…",
-    "subscribed": "Subscrição guardada com sucesso.",
-    "subscribeFailed": "Falha ao subscrever. Tente novamente.",
+    "emailLabel": "Endereço de e-mail",
+    "subscribe": "Assinar",
+    "subscribing": "Assinando…",
+    "subscribed": "Assinatura confirmada.",
+    "subscribeFailed": "Não foi possível assinar. Tente de novo.",
     "emailRequired": "Digite seu endereço de e-mail.",
-    "emailInvalid": "Digite um e-mail válido, como nome@empresa.com.",
-    "privacy": "Cancele a subscrição quando quiser. Leia a nossa <pp>política de privacidade</pp>."
+    "emailInvalid": "Digite um e-mail válido, como name@company.com.",
+    "privacy": "Cancele quando quiser. Leia nossa <pp>política de privacidade</pp>."
   },
   "pageState": {
-    "loading": "A carregar a página"
+    "loading": "Carregando a página"
   },
   "notFound": {
     "label": "Erro 404",
     "title": "Esta página não existe",
-    "body": "A ligação pode estar quebrada ou a página pode ter mudado de sítio. Verifique o endereço e tente novamente.",
+    "body": "O link pode estar quebrado ou a página pode ter mudado de lugar. Verifique o endereço e tente de novo.",
     "goHome": "Ir para o início",
     "goBack": "Voltar",
     "inEnglish": "Ler em inglês",
     "moved": "Ir para a nova página",
-    "report": "Acha que esta ligação devia funcionar? <report>Diga-nos</report>.",
-    "reportSubject": "Ligação quebrada em letshyre.ai"
+    "report": "Acha que este link deveria funcionar? <report>Avise a gente</report>.",
+    "reportSubject": "Link quebrado em letshyre.ai"
   },
   "error": {
     "label": "Erro",
     "title": "Esta página não carregou",
-    "body": "Algo correu mal do nosso lado. Recarregue a página para tentar novamente ou contacte-nos se o problema persistir.",
-    "retry": "Tentar novamente",
+    "body": "Algo deu errado do nosso lado. Recarregue a página para tentar de novo ou fale conosco se o problema continuar.",
+    "retry": "Tentar de novo",
     "goHome": "Ir para o início",
-    "report": "Ainda não funciona? <report>Avise-nos</report>.",
+    "report": "Ainda não funciona? <report>Avise a gente</report>.",
     "reportSubject": "Erro de página em letshyre.ai",
     "reference": "ID do erro {{id}}",
     "details": "Detalhes técnicos"
@@ -103,8 +103,8 @@
   "legal": {
     "related": "Documentos relacionados",
     "manageCookies": "Gerenciar preferências de cookies",
-    "copyLink": "Copiar ligação para {{title}}",
-    "linkCopied": "Ligação copiada",
+    "copyLink": "Copiar link para {{title}}",
+    "linkCopied": "Link copiado",
     "progress": "{{current}} / {{total}}"
   },
   "support": {

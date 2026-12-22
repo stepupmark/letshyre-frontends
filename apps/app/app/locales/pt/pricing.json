@@ -4,8 +4,8 @@
   },
   "hero": {
     "eyebrow": "Preços",
-    "title": "Pague só pelos <hl>candidatos que você desbloqueia</hl>.",
-    "body": "Os créditos desbloqueiam candidatos que já concluíram uma entrevista com IA do LetsHyre. Você os compra uma vez, não há mensalidade e eles não expiram.",
+    "title": "Pague só pelos <hl>candidatos que desbloquear</hl>.",
+    "body": "Os créditos desbloqueiam candidatos que já concluíram uma entrevista com IA da LetsHyre. Você compra uma vez, não há mensalidade e eles não expiram.",
     "includes": "Cada desbloqueio inclui",
     "items": [
       "Perfil e currículo do candidato",
@@ -15,7 +15,7 @@
   },
   "plans": {
     "heading": "Planos",
-    "note": "Os preços estão em rúpias indianas e não incluem o GST, adicionado no checkout.",
+    "note": "Os preços estão em rúpias indianas e não incluem o GST, que é somado no pagamento.",
     "credits_one": "{{count}} crédito",
     "credits_many": "{{count}} de créditos",
     "credits_other": "{{count}} créditos",
@@ -46,7 +46,7 @@
     },
     "custom": {
       "name": "Personalizado",
-      "audience": "Para alto volume e agências de recrutamento",
+      "audience": "Para grandes volumes e agências de recrutamento",
       "price": "Vamos conversar",
       "priceNote": "Preço por volume",
       "cta": "Falar com vendas",
@@ -56,7 +56,7 @@
       ]
     },
     "trust": {
-      "label": "Porque comprar é simples",
+      "label": "Por que comprar é simples",
       "oneTime": "Pagamento único",
       "noRenewal": "Nada é renovado automaticamente",
       "noExpiry": "Os créditos nunca expiram",
@@ -68,7 +68,7 @@
     "body": "Todos os planos desbloqueiam as mesmas informações do candidato. O que muda é quantos créditos você recebe e se pode recarregar.",
     "caption": "O que cada plano inclui",
     "feature": "Recurso",
-    "picker": "Plano para comparar",
+    "picker": "Plano a comparar",
     "rows": {
       "credits": "Créditos incluídos",
       "profiles": "Perfil e currículo do candidato",
@@ -106,24 +106,24 @@
     "contact": "Fale conosco",
     "items": [
       {
-        "q": "O que um crédito me dá?",
-        "a": "Os créditos desbloqueiam candidatos que concluíram uma entrevista com IA do LetsHyre. Um candidato desbloqueado mostra o perfil completo, o currículo, a avaliação de IA e a gravação da entrevista. Você vê quantos créditos o desbloqueio exige antes de confirmar."
+        "q": "O que recebo com um crédito?",
+        "a": "Os créditos desbloqueiam candidatos que concluíram uma entrevista com IA da LetsHyre. Ao desbloquear um candidato, você vê o perfil completo, o currículo, a avaliação de IA e a gravação da entrevista. Antes de confirmar, você vê quantos créditos o desbloqueio exige."
       },
       {
         "q": "Os créditos expiram?",
         "a": "Não. Os créditos ficam na sua conta até você usá-los, venham do seu plano ou de uma recarga."
       },
       {
-        "q": "Isso é uma assinatura?",
-        "a": "Não. Cada compra é um pagamento único. Nada é renovado e você nunca é cobrado automaticamente."
+        "q": "É uma assinatura?",
+        "a": "Não. Cada compra é um pagamento único. Nada é renovado e nunca há cobrança automática."
       },
       {
         "q": "Como pago?",
-        "a": "Os pagamentos são feitos pela Razorpay, então você pode usar UPI, cartão ou internet banking. Os preços estão em rúpias indianas e os impostos aplicáveis aparecem no checkout antes de pagar."
+        "a": "Os pagamentos são feitos pela Razorpay, então você pode usar UPI, cartão ou internet banking. Os preços estão em rúpias indianas, e os impostos aplicáveis aparecem antes de você pagar."
       },
       {
         "q": "Posso pedir reembolso?",
-        "a": "Analisamos pedidos de reembolso feitos em até 7 dias por pagamentos duplicados, erros de cobrança ou um problema da plataforma que impediu você de receber o que pagou. Perfis já desbloqueados não são reembolsados. A <refund>política de reembolso</refund> traz todos os detalhes."
+        "a": "Analisamos pedidos de reembolso feitos em até 7 dias por pagamentos duplicados, erros de cobrança ou um problema da plataforma que tenha impedido você de receber o que pagou. Perfis já desbloqueados não podem ser reembolsados. A <refund>política de reembolso</refund> traz todos os detalhes."
       }
     ]
   },
@@ -136,15 +136,15 @@
   "prices": {
     "loading": "Carregando preços atuais",
     "slow": "Ainda buscando os preços de hoje. Está demorando mais que o normal.",
-    "retry": "Tentar novamente",
+    "retry": "Tentar de novo",
     "retrying": "Tentando novamente",
     "error": {
       "title": "Não conseguimos carregar os preços de hoje",
-      "body": "Planos e recursos estão todos aqui. Tente de novo para ver quanto custam agora."
+      "body": "Os planos e recursos continuam todos aqui. Tente de novo para ver quanto custam agora."
     },
     "offline": {
-      "title": "Você está offline",
-      "body": "Os preços vão carregar assim que você voltar a ficar online."
+      "title": "Você está sem conexão",
+      "body": "Os preços vão carregar assim que sua conexão voltar."
     }
   }
 }
