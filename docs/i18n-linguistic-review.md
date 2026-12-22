@@ -12,32 +12,32 @@ To choose a language out of order, add “Review Urdu (`ur`) only” or substitu
 
 ## Progress tracker
 
-**7 of 18 completed · 11 pending · 0 in progress.** Completed reviews cover **23,877 entries**, with **6,794 corrected**. Pending languages have **38,032 entries** at the current baseline.
+**8 of 18 completed · 10 pending · 0 in progress.** Completed reviews cover **27,580 entries**, with **7,806 corrected**. Pending languages have **34,329 entries** at the current baseline.
 
 **Every Completed row is permanently locked.** Never review, edit, regenerate, reformat or stage that language again. This applies to future completions too. Report serious incidental findings separately. English (`en`) is the read-only source. Catalog validators may read all languages.
 
 The two entry columns show the current baseline for open reviews and verified coverage for completed reviews. Fixes count changed translation values, not changed lines. A dash means unreported. Completion records linguistic review only. Native sign-off is tracked separately.
 
-| Language   | Code | Status    | App entries | Marketing entries | App fixes | Marketing fixes | Total fixes | Review reference                                                            |
-| ---------- | ---- | --------- | ----------: | ----------------: | --------: | --------------: | ----------: | --------------------------------------------------------------------------- |
-| Hindi      | hi   | Completed |       2,141 |             1,270 |       425 |             496 |         921 | `a61f265b`                                                                  |
-| Telugu     | te   | Completed |       2,141 |             1,270 |       567 |             348 |         915 | `f9c0f395`                                                                  |
-| Tamil      | ta   | Completed |       2,141 |             1,270 |       401 |             408 |         809 | `d4c479f4`                                                                  |
-| Kannada    | kn   | Completed |       2,141 |             1,270 |       499 |             423 |         922 | `a71cfe75`                                                                  |
-| Malayalam  | ml   | Completed |       2,141 |             1,270 |       535 |             401 |         936 | `795917e9`                                                                  |
-| Bengali    | bn   | Completed |       2,141 |             1,270 |       573 |             485 |       1,058 | `fix(i18n): improve Bengali translations across the app and marketing site` |
-| Urdu       | ur   | Completed |       2,141 |             1,270 |       744 |             489 |       1,233 | `fix(i18n): improve Urdu translations across the app and marketing site`    |
-| Arabic     | ar   | Pending   |       2,413 |             1,290 |         — |               — |           — | —                                                                           |
-| French     | fr   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                                                                           |
-| Spanish    | es   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                                                                           |
-| German     | de   | Pending   |       2,141 |             1,270 |         — |               — |           — | —                                                                           |
-| Portuguese | pt   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                                                                           |
-| Italian    | it   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                                                                           |
-| Dutch      | nl   | Pending   |       2,141 |             1,270 |         — |               — |           — | —                                                                           |
-| Russian    | ru   | Pending   |       2,277 |             1,280 |         — |               — |           — | —                                                                           |
-| Japanese   | ja   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                                                                           |
-| Korean     | ko   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                                                                           |
-| Indonesian | id   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                                                                           |
+| Language   | Code | Status    | App entries | Marketing entries | App fixes | Marketing fixes | Total fixes | Review reference |
+| ---------- | ---- | --------- | ----------: | ----------------: | --------: | --------------: | ----------: | ---------------- |
+| Hindi      | hi   | Completed |       2,141 |             1,270 |       425 |             496 |         921 | `a61f265b`       |
+| Telugu     | te   | Completed |       2,141 |             1,270 |       567 |             348 |         915 | `f9c0f395`       |
+| Tamil      | ta   | Completed |       2,141 |             1,270 |       401 |             408 |         809 | `d4c479f4`       |
+| Kannada    | kn   | Completed |       2,141 |             1,270 |       499 |             423 |         922 | `a71cfe75`       |
+| Malayalam  | ml   | Completed |       2,141 |             1,270 |       535 |             401 |         936 | `795917e9`       |
+| Bengali    | bn   | Completed |       2,141 |             1,270 |       573 |             485 |       1,058 | `f5e527b1`       |
+| Urdu       | ur   | Completed |       2,141 |             1,270 |       744 |             489 |       1,233 | `73eae161`       |
+| Arabic     | ar   | Completed |       2,413 |             1,290 |       584 |             428 |       1,012 | `f3b38577`       |
+| French     | fr   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                |
+| Spanish    | es   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                |
+| German     | de   | Pending   |       2,141 |             1,270 |         — |               — |           — | —                |
+| Portuguese | pt   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                |
+| Italian    | it   | Pending   |       2,209 |             1,275 |         — |               — |           — | —                |
+| Dutch      | nl   | Pending   |       2,141 |             1,270 |         — |               — |           — | —                |
+| Russian    | ru   | Pending   |       2,277 |             1,280 |         — |               — |           — | —                |
+| Japanese   | ja   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                |
+| Korean     | ko   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                |
+| Indonesian | id   | Pending   |       2,073 |             1,265 |         — |               — |           — | —                |
 
 ### Active review
 
@@ -111,15 +111,16 @@ Never invent reviewers, dates, approvals or revision hashes. Leave production av
 
 Create a standalone searchable HTML file outside the repository named `<Language>-review-revised.html`. Use the original baseline commit and final files. Include separate project sections, namespace, key, English source, final translation, expandable previous wording, highlighted corrections, a changed-only filter, critical sections, counts, source and translation revision hashes where available, and native review status. Escape HTML and preserve RTL and whitespace. Verify search, row counts and filtered counts against the catalog comparison. Do not commit this packet.
 
-## 6. Update this tracker and commit once
+## 6. Commit, then update this tracker
 
 1. Compare final values with the starting commit by project, namespace and key. Count changed keys once, regardless of formatting. Confirm every entry was reviewed, the packet agrees with the counts and required checks passed. If blocked, leave the row **In progress**, document the blocker and stop short of a completion commit.
-2. In the same commit as the translations, change only the active row to **Completed**. Enter actual coverage and fixes for each project and their combined fixes. In Review reference enter the exact commit subject below, substituting the language. A commit cannot contain its own final hash. Report the resulting hash in chat. Keep all earlier Completed rows unchanged.
+2. Commit the translations first, using the exact subject below. A commit cannot contain its own hash, so update this tracker in a second commit. Change only the active row to **Completed**. Enter actual coverage and fixes for each project and their combined fixes. In Review reference enter the 8-character hash of the translation commit, never its subject. Keep all earlier Completed rows unchanged.
 3. Recalculate the summary from the rows, including counts by status, completed coverage, corrections and pending entries. Clear the Active review section back to “None”. The newly completed language is now locked. The next session starts with the first Pending row.
-4. Review `git diff` and the staged file list. Stage only intended files for the selected locale and this tracker. Preserve any unrelated staged work. Run `git diff --cached --check`. Use one commit per language, even when only the tracker changed. Do not include assistant names, generated-by text or AI co-author trailers.
+4. Review `git diff` and the staged file list. Stage only the selected locale's files in the first commit and only this tracker in the second. Preserve any unrelated staged work. Run `git diff --cached --check`. Do not include assistant names, generated-by text or AI co-author trailers.
 
 ```text
 fix(i18n): improve <Language> translations across the app and marketing site
+docs(i18n): record the <Language> review in the tracker
 ```
 
 5. Confirm `git log -1 --oneline` and `git status -sb`. Check the committed paths. Report the branch, hash, file count, working tree status, counts by project, significant corrections with examples, targeted checks, layout findings, remaining warnings, native approval status, packet path and updated completed and remaining languages. Stop after one review.
