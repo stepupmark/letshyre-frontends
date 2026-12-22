@@ -1,6 +1,6 @@
 {
   "title": "Descarga la app de entrevistas de LetsHyre",
-  "subtitle": "Obtén la aplicación de escritorio segura para iniciar tu sesión de entrevista estable y sin distracciones.",
+  "subtitle": "Consigue la aplicación de escritorio segura para hacer tu entrevista de forma estable y sin distracciones.",
   "platforms": {
     "title": "Elige tu plataforma"
   },
@@ -21,9 +21,9 @@
   },
   "downloadFor": "Descargar para {{os}}",
   "steps": {
-    "download": "Descargar",
-    "install": "Instalar",
-    "interview": "Entrevistar"
+    "download": "Descarga",
+    "install": "Instalación",
+    "interview": "Entrevista"
   },
   "os": {
     "windows": "Windows",
@@ -41,7 +41,7 @@
     "title": "De la descarga a la entrevista",
     "download": "Guarda el instalador desde esta página. Es un solo archivo.",
     "install": "Abre el archivo y sigue las indicaciones. Windows puede pedirte que confirmes antes de ejecutarlo.",
-    "interview": "Abre LetsHyre, <signIn>inicia sesión</signIn> con tu cuenta de candidato y haz clic en Hacer entrevista."
+    "interview": "Abre LetsHyre, <signIn>inicia sesión</signIn> con tu cuenta de candidato y haz clic en «Take Interview»."
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -56,7 +56,7 @@
       },
       {
         "q": "¿Necesito una cuenta?",
-        "a": "Sí. Inicia sesión con la cuenta de candidato con la que te postulaste y haz clic en Take Interview."
+        "a": "Sí. Inicia sesión con la cuenta de candidato con la que te postulaste y haz clic en «Take Interview»."
       },
       {
         "q": "¿Cómo desinstalo la aplicación?",
@@ -66,9 +66,9 @@
   },
   "meta": {
     "title": "Descargar la aplicación de escritorio | letshyre.ai",
-    "description": "Consigue la aplicación de escritorio de LetsHyre para Windows y haz tu entrevista en un entorno estable y supervisado.",
-    "name": "Descargar la aplicación de escritorio LetsHyre",
-    "schemaDescription": "Obtén la aplicación de escritorio LetsHyre para Windows.",
-    "crumb": "Descargar"
+    "description": "Consigue la aplicación de escritorio de LetsHyre para Windows y haz tu entrevista en un entorno estable, supervisado y sin distracciones.",
+    "name": "Descargar la aplicación de escritorio de LetsHyre",
+    "schemaDescription": "Consigue la aplicación de escritorio de LetsHyre para Windows.",
+    "crumb": "Descarga"
   }
 }

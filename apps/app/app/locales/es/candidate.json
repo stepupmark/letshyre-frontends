@@ -28,7 +28,7 @@
     "notice_other": "{{formatted}} días de preaviso",
     "openTo": "Abierto a {{places}}",
     "industry": "Prefiere {{industry}}",
-    "applied": "Se ha postulado a sus ofertas",
+    "applied": "Ha enviado candidatura a tus ofertas",
     "documents": "Documentos",
     "resume": "Currículum",
     "noticeProof": "Justificante de preaviso",
@@ -37,7 +37,7 @@
     "back": "Candidatos desbloqueados",
     "newTab": "(se abre en una pestaña nueva)",
     "status": {
-      "applied": "Postulado",
+      "applied": "Candidatura recibida",
       "shortlisted": "Preseleccionado",
       "interviewed": "Entrevistado",
       "selected": "Seleccionado",
@@ -57,14 +57,14 @@
     "title": "No hemos encontrado a este candidato",
     "body": "Puede que el enlace esté incompleto o que el candidato no esté desbloqueado en esta cuenta.",
     "scorecardTitle": "Aún no hay ficha de evaluación",
-    "scorecardBody": "Las fichas están listas unos minutos después de terminar la entrevista. Si ha pasado más tiempo, puede que el enlace esté incompleto.",
+    "scorecardBody": "Las fichas de evaluación están listas unos minutos después de terminar la entrevista. Si ha pasado más tiempo, puede que el enlace esté incompleto.",
     "back": "Volver a candidatos desbloqueados",
-    "backOwn": "Volver a sus fichas de evaluación"
+    "backOwn": "Volver a tus fichas de evaluación"
   },
   "share": {
     "button": "Compartir",
-    "title": "Compartir la ficha de {{name}}",
-    "lead": "Cualquiera con el enlace puede ver la ficha y el perfil, sin datos de contacto, hasta que caduque o se agoten las visitas.",
+    "title": "Compartir la ficha de evaluación de {{name}}",
+    "lead": "Cualquiera que tenga el enlace puede ver la ficha de evaluación y el perfil, sin datos de contacto, hasta que caduque o se agoten las visitas.",
     "job": "Para qué oferta (opcional)",
     "noJob": "Ninguna oferta en particular",
     "days": "Caduca a los (días)",
@@ -73,25 +73,25 @@
     "viewsHint": "Cada apertura cuenta como una visita.",
     "create": "Crear enlace",
     "creating": "Creando…",
-    "failed": "No se ha creado el enlace. Inténtelo de nuevo en un momento.",
+    "failed": "No se ha creado el enlace. Inténtalo de nuevo en un momento.",
     "errors": {
-      "days": "Introduzca un número entero de 1 a {{max}}.",
-      "views": "Introduzca un número entero de 1 o más."
+      "days": "Introduce un número entero de 1 a {{max}}.",
+      "views": "Introduce un número entero de 1 o más."
     },
     "readyTitle": "Enlace listo",
-    "readyLead": "Envíelo a las personas que deban ver la ficha de {{name}}.",
+    "readyLead": "Envíalo a las personas que deban ver la ficha de {{name}}.",
     "copy": "Copiar enlace",
     "expires": "Caduca el {{date}}",
     "viewLimit_one": "{{count}} visita",
     "viewLimit_many": "{{count}} visitas",
     "viewLimit_other": "{{count}} visitas",
-    "noLink": "El enlace se creó, pero volvió en un formato que no podemos mostrar. Búsquelo en Enlaces compartidos.",
+    "noLink": "El enlace se ha creado, pero en un formato que no podemos mostrar. Búscalo en Enlaces compartidos.",
     "done": "Listo",
-    "summary": "Deja de funcionar el {{date}}, o antes si se agotan las vistas."
+    "summary": "Dejará de funcionar el {{date}}, o antes si se agotan las visitas."
   },
   "links": {
     "title": "Enlaces compartidos",
-    "lead": "Fichas que ha compartido fuera de su equipo. Revoque un enlace para que deje de funcionar al instante.",
+    "lead": "Las fichas de evaluación que has compartido fuera de tu equipo. Revoca un enlace para que deje de funcionar al instante.",
     "columns": {
       "candidate": "Candidato",
       "job": "Oferta",
@@ -112,14 +112,14 @@
     "revoke": "Revocar",
     "restore": "Volver a activar",
     "delete": "Eliminar",
-    "revoked": "Enlace a la ficha de {{name}} revocado",
+    "revoked": "Se ha revocado el enlace a la ficha de {{name}}",
     "deleted": "Enlace eliminado",
     "saved": "Enlace actualizado",
-    "failed": "No se ha podido hacer. Inténtelo de nuevo.",
+    "failed": "No se ha podido hacer. Inténtalo de nuevo.",
     "deleteTitle": "¿Eliminar este enlace?",
-    "deleteBody": "El enlace a la ficha de {{name}} deja de funcionar y sale de esta lista. No se puede deshacer.",
+    "deleteBody": "El enlace a la ficha de {{name}} dejará de funcionar y desaparecerá de esta lista. No se puede deshacer.",
     "editTitle": "Cambiar límites para {{name}}",
-    "editLead": "Dé al enlace más tiempo o más visitas. Quien lo tenga sigue usando el mismo enlace.",
+    "editLead": "Da más tiempo o más visitas al enlace. Quien lo tenga seguirá usando el mismo.",
     "extend": "Añadir días",
     "extendHint": "0 mantiene la fecha actual. Hasta {{max}}.",
     "viewsHint_one": "Usado {{count}} vez hasta ahora.",
@@ -127,60 +127,60 @@
     "viewsHint_other": "Usado {{count}} veces hasta ahora.",
     "save": "Guardar",
     "errors": {
-      "days": "Introduzca un número entero de 0 a {{max}}.",
-      "views": "Introduzca un número entero de al menos {{min}}."
+      "days": "Introduce un número entero de 0 a {{max}}.",
+      "views": "Introduce un número entero de al menos {{min}}."
     },
     "emptyTitle": "Aún no hay enlaces compartidos",
-    "emptyBody": "Comparta una ficha desde un candidato desbloqueado y el enlace aparecerá aquí.",
+    "emptyBody": "Comparte una ficha de evaluación desde un candidato desbloqueado y el enlace aparecerá aquí.",
     "toUnlocked": "Abrir candidatos desbloqueados"
   },
   "own": {
-    "title": "Su perfil",
-    "fromResume": "De su currículum. Los empleadores lo ven cuando desbloquean su perfil.",
-    "completion": "Perfil completado",
-    "interviewsUsed": "{{used}} de {{max}} usadas",
-    "interviewsLeft_one": "(queda {{count}})",
-    "interviewsLeft_many": "(quedan {{count}})",
-    "interviewsLeft_other": "(quedan {{count}})",
+    "title": "Tu perfil",
+    "fromResume": "De tu currículum. Las empresas lo ven cuando desbloquean tu perfil.",
+    "completion": "Perfil completo",
+    "interviewsUsed": "{{used}} de {{max}} realizadas",
+    "interviewsLeft_one": "({{count}} disponible)",
+    "interviewsLeft_many": "({{count}} disponibles)",
+    "interviewsLeft_other": "({{count}} disponibles)",
     "contact": {
       "title": "Contacto",
-      "city": "Ciudad donde vive"
+      "city": "Ciudad donde vives"
     },
     "work": {
       "title": "Trabajo",
-      "company": "Empresa actual o última",
+      "company": "Empresa actual o última empresa",
       "lastDay": "Último día de trabajo"
     },
     "preferences": {
       "title": "Preferencias de empleo",
       "industry": "Sector",
-      "places": "Dónde le gustaría trabajar"
+      "places": "Dónde te gustaría trabajar"
     },
     "docs": {
       "resume": "Currículum",
       "experience_letter": "Carta de experiencia",
       "resignation_letter": "Carta de renuncia",
       "notice_period_prof": "Justificante de preaviso",
-      "present_offer": "Carta de baja o carta de oferta"
+      "present_offer": "Carta de cese o carta de oferta"
     },
-    "completionScore": "Perfil completo al {{score}} %",
-    "emptyBackground": "Aún no hay nada de su currículum."
+    "completionScore": "Perfil completo al {{score}} %",
+    "emptyBackground": "Aún no hay nada de tu currículum."
   },
   "list": {
-    "title": "Sus fichas de evaluación",
-    "lead": "Revise su desempeño en las entrevistas y los comentarios generados por IA.",
+    "title": "Tus fichas de evaluación",
+    "lead": "Revisa tu desempeño en las entrevistas y los comentarios generados por IA.",
     "interview": "Entrevista",
-    "open": "Abrir ficha",
+    "open": "Abrir ficha de evaluación",
     "more": "+{{count}} más",
     "emptyTitle": "Aún no hay fichas de evaluación",
-    "emptyBody": "Haga una entrevista con IA en la aplicación de escritorio. Su ficha estará lista unos minutos después de terminar.",
+    "emptyBody": "Haz una entrevista con IA en la aplicación de escritorio. Tu ficha de evaluación estará lista unos minutos después.",
     "download": "Descargar la aplicación",
     "guide": "Cómo funciona",
     "latest": "Última entrevista",
     "earlier": "Entrevistas anteriores",
     "noDate": "Fecha desconocida",
-    "errorTitle": "Tus scorecards no se cargaron.",
+    "errorTitle": "Tus fichas de evaluación no se cargaron.",
     "errorBody": "Siguen guardadas en tu cuenta. Revisa tu conexión e inténtalo de nuevo.",
-    "attempts": "{{used}} de {{max}} entrevistas usadas"
+    "attempts": "Entrevistas realizadas: {{used}} de {{max}}"
   }
 }

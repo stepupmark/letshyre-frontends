@@ -8,7 +8,7 @@
     "invite_link": "Enlace de invitación"
   },
   "library": {
-    "starter": "Inicial",
+    "starter": "Plantilla base",
     "subject": "Asunto:",
     "copy": "Hacer una copia",
     "edit": "Editar",
@@ -26,9 +26,9 @@
     "editedOn": "Editada el {{date}}",
     "sendOne": "Enviar",
     "emptyAction": "Ver plantillas de LetsHyre",
-    "emptyHint": "Copia una plantilla para crear la tuya.",
+    "emptyHint": "Copia una plantilla base para crear la tuya.",
     "errorRetry": "Revisa tu conexión e inténtalo de nuevo.",
-    "log": "Registros de entrega"
+    "log": "Registro de envíos"
   },
   "copy": {
     "title": "Hacer una copia",
@@ -39,13 +39,13 @@
     "copying": "Copiando…"
   },
   "delete": {
-    "title": "¿Eliminar “{{name}}”?",
+    "title": "¿Eliminar «{{name}}»?",
     "confirm": "Eliminar plantilla",
     "note": "Se elimina para todo tu equipo. Las invitaciones enviadas no cambian."
   },
   "toast": {
-    "copied": "“{{name}}” está lista para editar",
-    "deleted": "“{{name}}” eliminada",
+    "copied": "«{{name}}» está lista para editar",
+    "deleted": "«{{name}}» eliminada",
     "saved": "Plantilla guardada"
   },
   "editor": {
@@ -59,20 +59,20 @@
     "saving": "Guardando…",
     "copyToEdit": "Hacer una copia para editar",
     "fidelityConvert": "Convertir y editar",
-    "missingTitle": "Esta plantilla ya no está",
+    "missingTitle": "Esta plantilla ya no existe",
     "missingBody": "Puede que alguien de tu equipo la haya eliminado.",
     "backToLibrary": "Volver a las plantillas",
     "unsaved": "Cambios sin guardar",
     "saved": "Todos los cambios guardados",
     "preview": "Vista previa",
-    "fidelityNote": "Este diseño no se puede editar aquí. Al convertirlo se mantiene el texto pero se simplifica."
+    "fidelityNote": "Este diseño no se puede editar aquí. Al convertirlo, se mantiene el texto pero se simplifica el diseño."
   },
   "errors": {
     "name": "Ponle un nombre de hasta 120 caracteres.",
     "subject": "Escribe un asunto de hasta 200 caracteres.",
     "body": "Escribe el mensaje que leerán los candidatos.",
     "inviteLink": "Añade el enlace de invitación para que los candidatos puedan empezar su entrevista.",
-    "unknown": "Quita los campos que LetsHyre no completa; aparecen en rojo."
+    "unknown": "Quita los campos que LetsHyre no rellena; aparecen en rojo."
   },
   "toolbar": {
     "label": "Formato",
@@ -83,7 +83,7 @@
     "link": "Enlace",
     "insertField": "Campo",
     "insertFieldHint": "O escribe",
-    "fields": "Campos que se completan para cada candidato",
+    "fields": "Campos que se rellenan para cada candidato",
     "noFields": "Ningún campo coincide",
     "button": "Botón",
     "callout": "Recuadro de ayuda",
@@ -103,7 +103,7 @@
   "link": {
     "addTitle": "Añadir enlace",
     "editTitle": "Editar enlace",
-    "lead": "Elige a dónde lleva el enlace al candidato.",
+    "lead": "Elige adónde lleva el enlace al candidato.",
     "target": "El enlace va a",
     "invite": "Enlace de invitación",
     "web": "Dirección web",
@@ -207,7 +207,7 @@
     "errors": {
       "template": "Elige una plantilla para enviar.",
       "none": "Añade al menos un candidato.",
-      "names": "Pon nombre a cada candidato; se usa para saludarle.",
+      "names": "Pon el nombre de cada candidato; se usa en el saludo.",
       "role": "Escribe el puesto de la entrevista."
     },
     "listNone": "Aún no hay candidatos.",
@@ -230,7 +230,7 @@
     "leftoverKeep": "Conservarlos",
     "leftoverClear": "Empezar de cero",
     "removed": "Se quitó {{email}}",
-    "imported_one": "Se importó {{count}} candidato de {{name}}",
+    "imported_one": "Se ha importado {{count}} candidato de {{name}}",
     "imported_many": "Se importaron {{count}} candidatos de {{name}}",
     "imported_other": "Se importaron {{count}} candidatos de {{name}}",
     "importedSome_one": "Se importaron {{count}} de {{total}} de {{name}}",
@@ -253,9 +253,9 @@
     "queuedTitle": "Enviado a",
     "again": "Enviar otro grupo",
     "done": "Volver a invitaciones",
-    "missedNote": "Ya invitado o no puede recibir correos.",
+    "missedNote": "Ya tienen invitación o no pueden recibir correos.",
     "tryAgain": "Reintentar",
-    "log": "Ver registros de entrega"
+    "log": "Ver el registro de envíos"
   },
   "failed": {
     "copy": "No se hizo la copia",
@@ -266,11 +266,11 @@
   "failure": {
     "network": "Revisa tu conexión e inténtalo de nuevo.",
     "busy": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
-    "server": "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento.",
+    "server": "Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento.",
     "refused": "Revisa los datos e inténtalo de nuevo."
   },
   "log": {
-    "title": "Registros de entrega",
+    "title": "Registro de envíos",
     "lead": "Todos los correos de invitación que has enviado, los más recientes primero.",
     "back": "Plantillas",
     "columns": {
@@ -287,7 +287,7 @@
     "deletedTemplate": "Plantilla eliminada",
     "emptyTitle": "Aún no has enviado invitaciones",
     "emptyBody": "Los correos que envíes a candidatos aparecerán aquí con su estado de entrega.",
-    "errorTitle": "Tus registros de entrega no se cargaron.",
+    "errorTitle": "Tu registro de envíos no se cargó.",
     "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
     "detail": {
       "description": "Correo de invitación",

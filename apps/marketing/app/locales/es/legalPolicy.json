@@ -2,17 +2,17 @@
   "policy": {
     "title": "Política de privacidad",
     "intro": [
-      "Bienvenido a LetsHyre (\"LetsHyre\", \"nosotros\", \"nuestro\" o \"nos\"). Estamos comprometidos con la protección de su privacidad y la seguridad de su información personal.",
+      "Le damos la bienvenida a LetsHyre («LetsHyre», «nosotros», «nuestro» o «nos»). Nos comprometemos a proteger su privacidad y a garantizar la seguridad de su información personal.",
       "Al utilizar la plataforma LetsHyre, usted otorga su consentimiento para la recopilación, el uso, el almacenamiento y el procesamiento de su información tal como se describe en esta Política de Privacidad."
     ],
     "sections": [
       {
         "id": "information-we-collect",
-        "title": "1. Información que Recopilamos",
+        "title": "1. Información que recopilamos",
         "blocks": [
           {
             "type": "subheading",
-            "text": "Información del Candidato:"
+            "text": "Información del candidato:"
           },
           {
             "type": "p",
@@ -26,16 +26,16 @@
               "Número de teléfono",
               "Currículum/CV",
               "Historial laboral",
-              "Calificaciones académicas",
-              "Habilidades y experiencia profesional",
-              "Respuestas de las entrevistas de IA",
-              "Tarjetas de puntuación de entrevistas",
+              "Titulaciones académicas",
+              "Habilidades y experiencia profesionales",
+              "Respuestas de las entrevistas con IA",
+              "Fichas de evaluación",
               "Información de perfil enviada por los candidatos"
             ]
           },
           {
             "type": "subheading",
-            "text": "Información del Empleador:"
+            "text": "Información del empleador:"
           },
           {
             "type": "p",
@@ -47,7 +47,7 @@
               "Nombre de la empresa",
               "Nombre del reclutador",
               "Dirección de correo electrónico empresarial",
-              "Información de contacto",
+              "Datos de contacto",
               "Requisitos de contratación",
               "Descripciones de puestos",
               "Información de perfil enviada por los empleadores"
@@ -55,7 +55,7 @@
           },
           {
             "type": "subheading",
-            "text": "Información Técnica:"
+            "text": "Información técnica:"
           },
           {
             "type": "p",
@@ -76,7 +76,7 @@
       },
       {
         "id": "how-we-use-information",
-        "title": "2. Cómo Utilizamos la Información",
+        "title": "2. Cómo utilizamos la información",
         "blocks": [
           {
             "type": "p",
@@ -85,10 +85,10 @@
           {
             "type": "ul",
             "items": [
-              "Crear y administrar cuentas de usuario",
-              "Vincular a los candidatos con oportunidades de empleo relevantes",
-              "Realizar entrevistas basadas en el puesto impulsadas por IA",
-              "Generar tarjetas de puntuación de entrevistas e información sobre los candidatos",
+              "Crear y gestionar cuentas de usuario",
+              "Relacionar a los candidatos con oportunidades de empleo relevantes",
+              "Realizar entrevistas con IA basadas en el puesto",
+              "Generar fichas de evaluación de las entrevistas y análisis de los candidatos",
               "Facilitar los procesos de reclutamiento y contratación",
               "Mejorar el rendimiento de la plataforma y la experiencia del usuario",
               "Comunicar actualizaciones y notificaciones de la plataforma",
@@ -99,23 +99,23 @@
       },
       {
         "id": "ai-interview-processing-and-consent",
-        "title": "3. Procesamiento de Entrevistas de IA y Consentimiento",
+        "title": "3. Procesamiento de entrevistas con IA y consentimiento",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre utiliza tecnologías de inteligencia artificial para realizar entrevistas basadas en el puesto y generar tarjetas de puntuación e información sobre las entrevistas."
+            "text": "LetsHyre utiliza tecnologías de inteligencia artificial para realizar entrevistas basadas en el puesto y generar fichas de evaluación y análisis de las entrevistas."
           },
           {
             "type": "p",
-            "text": "Al participar en las entrevistas de IA, los candidatos reconocen y consienten:"
+            "text": "Al participar en las entrevistas con IA, los candidatos reconocen y consienten lo siguiente:"
           },
           {
             "type": "ul",
             "items": [
               "El procesamiento basado en IA de las respuestas de las entrevistas",
-              "La generación de tarjetas de puntuación e información de entrevistas impulsadas por IA",
+              "La generación mediante IA de fichas de evaluación y análisis de las entrevistas",
               "La evaluación de las respuestas con fines de reclutamiento",
-              "El intercambio de tarjetas de puntuación e información de entrevistas con los empleadores a través de la plataforma LetsHyre"
+              "La comunicación de las fichas de evaluación y los análisis de las entrevistas a los empleadores a través de la plataforma LetsHyre"
             ]
           },
           {
@@ -127,18 +127,18 @@
             "items": [
               "Respuestas de las entrevistas",
               "Grabaciones de las entrevistas",
-              "Tarjetas de puntuación de entrevistas generadas por IA"
+              "Fichas de evaluación generadas por IA"
             ]
           },
           {
             "type": "p",
-            "text": "Las tarjetas de puntuación e información generadas por IA tienen como objetivo ayudar a los empleadores a evaluar a los candidatos y no garantizan resultados de contratación."
+            "text": "Las fichas de evaluación y los análisis generados por IA tienen como objetivo ayudar a los empleadores a evaluar a los candidatos y no garantizan resultados de contratación."
           }
         ]
       },
       {
         "id": "sharing-of-information",
-        "title": "4. Cómo Compartimos la Información",
+        "title": "4. Cómo compartimos la información",
         "blocks": [
           {
             "type": "p",
@@ -155,11 +155,11 @@
           },
           {
             "type": "p",
-            "text": "Los perfiles de los candidatos pueden ser vinculados y presentados a los empleadores en función de los requisitos del puesto, la relevancia del rol, las habilidades, la experiencia y otros criterios de coincidencia."
+            "text": "Los perfiles de los candidatos pueden relacionarse con ofertas y presentarse a los empleadores en función de los requisitos del puesto, la relevancia para el puesto, las habilidades, la experiencia y otros criterios de coincidencia."
           },
           {
             "type": "p",
-            "text": "La información detallada del candidato, las tarjetas de puntuación de entrevistas, las grabaciones de entrevistas y la información de contacto del candidato pueden ponerse a disposición de los empleadores cuando estos opten por desbloquear la información del candidato a través de la plataforma LetsHyre."
+            "text": "La información detallada del candidato, las fichas de evaluación, las grabaciones de las entrevistas y los datos de contacto del candidato pueden ponerse a disposición de los empleadores cuando estos opten por desbloquear la información del candidato a través de la plataforma LetsHyre."
           },
           {
             "type": "p",
@@ -173,23 +173,23 @@
       },
       {
         "id": "profile-activity-and-data-retention",
-        "title": "5. Actividad del Perfil y Retención de Datos",
+        "title": "5. Actividad del perfil y retención de datos",
         "blocks": [
           {
             "type": "p",
-            "text": "Para mantener un grupo de talento de alta calidad y activamente disponible, los perfiles de los candidatos permanecen activos en la plataforma durante un máximo de 90 días a partir de la fecha de creación del perfil."
+            "text": "Para mantener un banco de talento de calidad y realmente disponible, los perfiles de los candidatos permanecen activos en la plataforma durante un máximo de 90 días a partir de la fecha de creación del perfil."
           },
           {
             "type": "p",
-            "text": "Los candidatos pueden actualizar la información de su perfil durante este período y participar en entrevistas de IA adicionales, incluidas repeticiones para el mismo puesto o entrevistas para puestos diferentes, de acuerdo con las políticas de la plataforma."
+            "text": "Los candidatos pueden actualizar la información de su perfil durante este periodo y participar en entrevistas con IA adicionales, incluidas repeticiones para el mismo puesto o entrevistas para puestos diferentes, de acuerdo con las políticas de la plataforma."
           },
           {
             "type": "p",
-            "text": "LetsHyre puede permitir a los candidatos completar hasta tres intentos de entrevista para mejorar sus tarjetas de puntuación, la solidez de su perfil y su visibilidad ante los empleadores."
+            "text": "LetsHyre puede permitir a los candidatos completar hasta tres intentos de entrevista para mejorar sus fichas de evaluación, la solidez de su perfil y su visibilidad ante los empleadores."
           },
           {
             "type": "p",
-            "text": "Una vez transcurrido el período de 90 días, los perfiles de los candidatos podrán ser eliminados permanentemente del grupo activo de candidatos de LetsHyre."
+            "text": "Una vez transcurrido el periodo de 90 días, los perfiles de los candidatos podrán eliminarse definitivamente de la reserva activa de candidatos de LetsHyre."
           },
           {
             "type": "p",
@@ -199,7 +199,7 @@
       },
       {
         "id": "user-rights",
-        "title": "6. Derechos del Usuario",
+        "title": "6. Derechos del usuario",
         "blocks": [
           {
             "type": "p",
@@ -211,7 +211,7 @@
               "Acceder a su información personal",
               "Solicitar la corrección de información inexacta",
               "Solicitar la eliminación de su cuenta",
-              "Solicitar la eliminación de información personal cuando sea legalmente aplicable"
+              "Solicitar la supresión de información personal cuando la ley aplicable lo permita"
             ]
           },
           {
@@ -222,15 +222,15 @@
       },
       {
         "id": "data-security",
-        "title": "7. Seguridad de los Datos",
+        "title": "7. Seguridad de los datos",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre implementa medidas de seguridad técnicas y organizativas razonables para proteger la información personal contra el acceso no autorizado, la divulgación, la alteración, el uso indebido o la destrucción."
+            "text": "LetsHyre aplica medidas de seguridad técnicas y organizativas razonables para proteger la información personal contra el acceso no autorizado, la divulgación, la alteración, el uso indebido o la destrucción."
           },
           {
             "type": "p",
-            "text": "Si bien tomamos medidas adecuadas para proteger la información, ningún método de almacenamiento o transmisión electrónica a través de internet puede garantizarse como completamente seguro."
+            "text": "Aunque tomamos medidas adecuadas para proteger la información, no se puede garantizar que ningún método de almacenamiento electrónico o de transmisión por internet sea completamente seguro."
           }
         ]
       },
@@ -263,19 +263,19 @@
                 {
                   "highlight": "Idioma:"
                 },
-                " lh_locale recuerda el idioma que eligió durante 1 año."
+                " lh_locale recuerda su idioma. Dura 1 año."
               ],
               [
                 {
                   "highlight": "Elección de cookies:"
                 },
-                " lh_consent recuerda si aceptó o rechazó las cookies de analítica durante unos 6 meses."
+                " lh_consent recuerda si aceptó o rechazó las cookies de analítica. Dura unos 6 meses."
               ],
               [
                 {
                   "highlight": "Barra lateral:"
                 },
-                " sidebar_state recuerda si la barra lateral de su panel está abierta o cerrada durante 7 días."
+                " sidebar_state recuerda si la barra lateral de su panel está abierta o cerrada. Dura 7 días."
               ]
             ]
           },
@@ -297,7 +297,7 @@
           },
           {
             "type": "p",
-            "text": "El proceso de pago y los videos que decida reproducir en nuestro sitio los ofrecen otras empresas. Estas pueden instalar sus propias cookies, que se rigen por sus propias políticas de privacidad."
+            "text": "El proceso de pago y los vídeos que decida reproducir en nuestro sitio los ofrecen otras empresas. Estas pueden instalar sus propias cookies, que se rigen por sus propias políticas de privacidad."
           },
           {
             "type": "subheading",
@@ -305,17 +305,17 @@
           },
           {
             "type": "p",
-            "text": "Puede cambiar su respuesta en cualquier momento desde «Configuración de cookies», al final de nuestro sitio web. También puede bloquear o eliminar las cookies en la configuración de su navegador, pero es posible que se cierre su sesión y que algunas funciones no funcionen correctamente."
+            "text": "Puede cambiar su respuesta en cualquier momento desde «Configuración de cookies», al final de nuestro sitio web. También puede bloquear o eliminar las cookies en la configuración de su navegador, pero es posible que se cierre su sesión y que algunas opciones no funcionen correctamente."
           }
         ]
       },
       {
         "id": "third-party-services",
-        "title": "9. Servicios de Terceros",
+        "title": "9. Servicios de terceros",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre puede utilizar proveedores de servicios de terceros de confianza para respaldar las operaciones de la plataforma, incluidos servicios de alojamiento, análisis, comunicación, procesamiento de pagos y servicios relacionados con la IA."
+            "text": "LetsHyre puede recurrir a proveedores externos de confianza para respaldar las operaciones de la plataforma, incluidos servicios de alojamiento, análisis, comunicación, procesamiento de pagos y servicios relacionados con la IA."
           },
           {
             "type": "p",
@@ -329,11 +329,11 @@
       },
       {
         "id": "changes-to-this-policy",
-        "title": "10. Cambios a esta Política",
+        "title": "10. Cambios en esta política",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre puede actualizar esta Política de Privacidad de vez en cuando."
+            "text": "LetsHyre puede actualizar esta Política de Privacidad periódicamente."
           },
           {
             "type": "p",
@@ -343,13 +343,13 @@
       },
       {
         "id": "contact-us",
-        "title": "11. Contáctenos",
+        "title": "11. Contacto",
         "blocks": [
           {
             "type": "contact",
-            "intro": "Para preguntas, solicitudes o inquietudes relacionadas con la privacidad, por favor contacte a:",
+            "intro": "Para preguntas, solicitudes o inquietudes relacionadas con la privacidad, póngase en contacto con:",
             "emailLabel": "Correo electrónico:",
-            "team": "Equipo de Soporte de LetsHyre"
+            "team": "Equipo de soporte de LetsHyre"
           }
         ]
       }
@@ -366,7 +366,7 @@
     "title": "Política de privacidad | letshyre.ai",
     "description": "Cómo LetsHyre recopila, usa, almacena y protege los datos de candidatos y empresas en la plataforma.",
     "name": "Política de privacidad",
-    "schemaDescription": "Cómo LetsHyre maneja y protege tus datos.",
+    "schemaDescription": "Cómo gestiona y protege LetsHyre tus datos.",
     "crumb": "Política de privacidad"
   }
 }

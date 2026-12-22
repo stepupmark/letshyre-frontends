@@ -2,14 +2,14 @@
   "title": "Guía de la entrevista",
   "lead": "De la descarga a tu primera pregunta: esto es lo que pasa, paso a paso.",
   "tip": "Consejo:",
-  "needTitle": "Lo que necesitas",
+  "needTitle": "Lo que necesitarás",
   "needs": {
     "camera": "Una cámara que funcione",
     "mic": "Un micrófono",
     "screen": "Compartir pantalla",
-    "room": "Un lugar tranquilo y bien iluminado"
+    "room": "Una habitación tranquila y bien iluminada"
   },
-  "mobileNote": "Las entrevistas se hacen en un ordenador. Abre esta página allí para descargar la app.",
+  "mobileNote": "Las entrevistas se hacen en un ordenador. Abre esta página en uno para descargar la aplicación de escritorio.",
   "phases": {
     "setup": "Preparación",
     "security": "Controles de seguridad",
@@ -17,44 +17,44 @@
   },
   "steps": {
     "download": {
-      "title": "Instale la aplicación de escritorio",
+      "title": "Instala la aplicación de escritorio",
       "body": "Las entrevistas solo se hacen en la aplicación de escritorio de LetsHyre, para que la sesión sea segura."
     },
     "signIn": {
-      "title": "Inicie sesión en la aplicación",
-      "body": "Use el mismo correo y contraseña que aquí. Su foto de perfil y sus resultados le acompañan."
+      "title": "Inicia sesión en la aplicación",
+      "body": "Usa el mismo correo y contraseña que aquí. Tu foto de perfil y tus resultados estarán también allí."
     },
     "dashboard": {
-      "title": "Empiece desde su panel",
-      "body": "Seleccione Hacer la entrevista. La aplicación revisa su ordenador antes de abrir nada más."
+      "title": "Empieza desde tu panel",
+      "body": "Selecciona «Take Interview». La aplicación revisa tu ordenador antes de abrir nada más."
     },
     "clearEnv": {
-      "title": "Cierre las demás aplicaciones",
-      "body": "Navegadores, grabadores de pantalla, asistentes de IA y aplicaciones de videollamada deben estar cerrados para continuar.",
+      "title": "Cierra las demás aplicaciones",
+      "body": "Los navegadores, grabadores de pantalla, asistentes de IA y aplicaciones de videollamada deben estar cerrados para poder continuar.",
       "tip": "Ciérralas también desde la barra de menús o la bandeja del sistema, no solo sus ventanas."
     },
     "permissions": {
-      "title": "Permita cámara, micrófono y pantalla",
-      "body": "Los tres son necesarios para la supervisión. Permita cada uno cuando su ordenador lo pida."
+      "title": "Permite el acceso a la cámara, el micrófono y la pantalla",
+      "body": "Los tres son necesarios para supervisar la entrevista. Permite cada uno cuando tu ordenador lo pida."
     },
     "verifyId": {
-      "title": "Confirme que es usted",
-      "body": "Lea una frase corta en voz alta y la cámara tomará una foto para compararla con su foto de perfil.",
-      "tip": "Mire a la cámara en una habitación bien iluminada."
+      "title": "Confirma que eres tú",
+      "body": "Lee una frase corta en voz alta; después, la cámara tomará una foto para compararla con la de tu perfil.",
+      "tip": "Mira a la cámara en una habitación bien iluminada."
     },
     "chooseRole": {
-      "title": "Elija el puesto",
-      "body": "Elija el puesto para el que hace la entrevista. Empieza con el de su perfil."
+      "title": "Elige el puesto",
+      "body": "Elige el puesto para el que haces la entrevista. Por defecto aparece el de tu perfil."
     },
     "begin": {
-      "title": "Empiece",
-      "body": "La entrevista se abre a pantalla completa con la grabación activa. Responda cada pregunta en su tiempo; puede moverse entre preguntas hasta que acabe el temporizador."
+      "title": "Empieza",
+      "body": "La entrevista se abre a pantalla completa con la grabación activa. Responde cada pregunta dentro de su tiempo; puedes moverte entre preguntas hasta que acabe el temporizador."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Iniciar sesión",
-    "takeInterview": "Hacer entrevista",
+    "takeInterview": "Take Interview",
     "clear": "Todo listo",
     "camera": "Cámara",
     "mic": "Micrófono",

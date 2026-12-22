@@ -2,29 +2,29 @@
   "title": "Panel",
   "postJob": "Publicar una oferta",
   "attention": {
-    "heading": "Requiere su atención",
+    "heading": "Requiere tu atención",
     "addCredits": "Añadir créditos",
     "viewJobs": "Ver ofertas",
     "postJob": "Publicar una oferta",
     "creditsOut": {
-      "title": "Se ha quedado sin créditos",
-      "body": "Añada créditos para desbloquear los datos de contacto de los candidatos."
+      "title": "Te has quedado sin créditos",
+      "body": "Añade créditos para desbloquear los datos de contacto de los candidatos."
     },
     "creditsLow": {
-      "title": "Le quedan pocos créditos",
-      "body_one": "Le queda {{count}} crédito. Cada desbloqueo usa uno.",
-      "body_many": "Le quedan {{count}} créditos. Cada desbloqueo usa uno.",
-      "body_other": "Le quedan {{count}} créditos. Cada desbloqueo usa uno."
+      "title": "Te quedan pocos créditos",
+      "body_one": "Te queda {{count}} crédito. Cada desbloqueo usa uno.",
+      "body_many": "Te quedan {{count}} créditos. Cada desbloqueo usa uno.",
+      "body_other": "Te quedan {{count}} créditos. Cada desbloqueo usa uno."
     },
     "noOpenJobs": {
       "title": "No hay ofertas abiertas",
-      "body_one": "{{count}} oferta está cerrada o en borrador. Vuelva a abrirla para seguir recibiendo candidatos.",
-      "body_many": "{{count}} ofertas están cerradas o en borrador. Vuelva a abrir una para seguir recibiendo candidatos.",
-      "body_other": "{{count}} ofertas están cerradas o en borrador. Vuelva a abrir una para seguir recibiendo candidatos."
+      "body_one": "{{count}} oferta está cerrada o en borrador. Vuelve a abrirla para seguir recibiendo candidaturas.",
+      "body_many": "{{count}} ofertas están cerradas o en borrador. Vuelve a abrir una para seguir recibiendo candidaturas.",
+      "body_other": "{{count}} ofertas están cerradas o en borrador. Vuelve a abrir una para seguir recibiendo candidaturas."
     },
     "noJobs": {
-      "title": "Publique su primera oferta",
-      "body": "Los candidatos que encajan hacen la entrevista con nuestra IA antes de que usted los vea."
+      "title": "Publica tu primera oferta",
+      "body": "Los candidatos que encajan hacen la entrevista con nuestra IA antes de que tú los veas."
     },
     "clear": {
       "title": "Está todo al día.",
@@ -43,24 +43,24 @@
     "heading": "Créditos",
     "low": "Bajo",
     "explain": "Un crédito desbloquea los datos de contacto, la grabación y el currículum de un candidato.",
-    "used": "{{percent}} % de sus créditos usados",
+    "used": "{{percent}} % de tus créditos usados",
     "add": "Añadir créditos",
     "invoices": "Facturas",
     "usedLabel": "Usado hasta ahora",
     "error": "Tu saldo no se cargó."
   },
   "setup": {
-    "title": "Termine la configuración",
-    "progress": "{{done}} de {{total}} hechos",
+    "title": "Termina la configuración",
+    "progress": "{{done}} de {{total}} completados",
     "hide": "Ocultar",
     "account": {
-      "title": "Cree su cuenta",
+      "title": "Crea tu cuenta",
       "done": "Hecho"
     },
     "job": {
-      "title": "Publique su primera oferta",
+      "title": "Publica tu primera oferta",
       "done": "Hecho",
-      "todo": "Suba una descripción del puesto y rellenaremos el formulario.",
+      "todo": "Sube una descripción del puesto y rellenaremos el formulario.",
       "action": "Publicar una oferta"
     },
     "is": {

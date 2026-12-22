@@ -6,22 +6,22 @@
   "notFound": {
     "title": "No encontramos esta página",
     "body": "Puede que el enlace sea antiguo o que la página se haya movido.",
-    "goHome": "Ir a su panel",
+    "goHome": "Ir a tu panel",
     "back": "Volver",
-    "address": "Dirección que abriste"
+    "address": "Dirección que has abierto"
   },
   "error": {
     "title": "Esta página no se ha cargado",
-    "body": "Algo ha fallado por nuestra parte. Recargue para intentarlo de nuevo, o contáctenos si sigue pasando.",
+    "body": "Algo ha fallado por nuestra parte. Recarga para intentarlo de nuevo, o contáctanos si sigue pasando.",
     "retry": "Reintentar",
-    "goHome": "Ir a su panel"
+    "goHome": "Ir a tu panel"
   },
   "accountError": {
-    "title": "No pudimos cargar su cuenta",
-    "body": "LetsHyre no responde en este momento. No se ha perdido nada. Inténtelo de nuevo en unos minutos, o vuelva a iniciar sesión si sigue pasando.",
+    "title": "No pudimos cargar tu cuenta",
+    "body": "LetsHyre no responde en este momento. No se ha perdido nada. Inténtalo de nuevo en unos minutos, o vuelve a iniciar sesión si sigue pasando.",
     "signIn": "Iniciar sesión de nuevo",
-    "device": "Su dispositivo",
-    "offlineTitle": "No tiene conexión",
+    "device": "Tu dispositivo",
+    "offlineTitle": "No tienes conexión",
     "offlineBody": "No se ha perdido nada. La página se cargará sola cuando vuelva la conexión."
   },
   "table": {
@@ -42,7 +42,7 @@
     "results_other": "{{count}} resultados",
     "rowActions": "Acciones para {{name}}",
     "bulkActions": "Acciones en bloque",
-    "navigateHint": "para moverse,",
+    "navigateHint": "para moverte,",
     "openHint": "para abrir",
     "enterKey": "Intro",
     "pages": "Páginas",
@@ -51,33 +51,33 @@
   },
   "state": {
     "error": "No se ha cargado.",
-    "errorBody": "No se ha perdido nada. Inténtelo de nuevo en un momento.",
-    "offlineBody": "No se ha perdido nada. Revise su conexión e inténtelo de nuevo.",
+    "errorBody": "No se ha perdido nada. Inténtalo de nuevo en un momento.",
+    "offlineBody": "No se ha perdido nada. Revisa tu conexión e inténtalo de nuevo.",
     "retry": "Reintentar",
     "loading": "Cargando",
     "refreshFailed": "Esta lista no se actualizó, así que puede estar desactualizada."
   },
   "empty": {
     "filteredTitle": "Sin resultados",
-    "filteredBody": "Pruebe otra búsqueda o quite los filtros.",
+    "filteredBody": "Prueba otra búsqueda o quita los filtros.",
     "clearFilters": "Quitar filtros",
     "guide": "Cómo funciona",
     "newTab": "(se abre en una pestaña nueva)"
   },
   "upload": {
-    "drop": "Arrastre un archivo aquí o",
-    "browse": "elija uno",
+    "drop": "Arrastra un archivo aquí o",
+    "browse": "elige uno",
     "choose": "Elegir archivo",
     "hint": "{{types}}, hasta {{size}}",
     "tooLarge": "Ese archivo pesa {{size}}. El límite es {{max}}.",
-    "wrongType": "Ese tipo de archivo no se acepta. Use {{types}}.",
+    "wrongType": "Ese tipo de archivo no se acepta. Usa {{types}}.",
     "uploading": "Subiendo {{name}}",
-    "failed": "La subida ha fallado. Su archivo sigue aquí, así que puede volver a intentarlo.",
-    "failedNetwork": "La subida perdió la conexión. Tu archivo sigue aquí, así que puedes volver a intentarlo.",
+    "failed": "La subida ha fallado. Tu archivo sigue aquí, así que puedes volver a intentarlo.",
+    "failedNetwork": "Se ha perdido la conexión durante la subida. Tu archivo sigue aquí, así que puedes volver a intentarlo.",
     "failedTooLarge": "Este archivo es demasiado grande para el servidor. Prueba con una copia más pequeña.",
     "retry": "Reintentar",
     "remove": "Quitar {{name}}",
-    "done": "Subido"
+    "done": "Archivo subido"
   },
   "wizard": {
     "progress": "Progreso",
@@ -132,14 +132,14 @@
     "failed": "No se cargaron los sectores."
   },
   "imageCrop": {
-    "hint": "Arrastre para moverla. Pellizque o desplácese para hacer zoom.",
+    "hint": "Arrastra para moverla. Pellizca o desplázate para hacer zoom.",
     "area": "Área de recorte. Las flechas mueven la imagen.",
     "zoom": "Zoom",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "reset": "Restablecer",
     "save": "Guardar",
-    "failed": "No pudimos abrir esta imagen. Pruebe con otra.",
+    "failed": "No pudimos abrir esta imagen. Prueba con otra.",
     "cancel": "Cancelar"
   },
   "toast": {
@@ -147,7 +147,7 @@
     "region": "Notificaciones"
   },
   "validation": {
-    "invalid": "Revise este valor e inténtelo de nuevo.",
+    "invalid": "Revisa este valor e inténtalo de nuevo.",
     "required": "Este campo es obligatorio.",
     "unique": "Este valor ya está en uso."
   }

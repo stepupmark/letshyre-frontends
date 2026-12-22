@@ -1,22 +1,22 @@
 {
   "title": "Buscar candidatos",
-  "lead": "Busque entre todas las personas que completaron una entrevista con IA y desbloquee a las que merecen una conversación.",
+  "lead": "Busca entre todas las personas que han terminado una entrevista con IA y desbloquea a las que merecen una conversación.",
   "searchLabel": "Buscar por puesto o habilidad",
-  "searchPlaceholder": "Pruebe con DevOps engineer, React o Data analyst",
+  "searchPlaceholder": "Prueba con DevOps engineer, React o Data analyst",
   "clearSearch": "Borrar búsqueda",
   "searching": "Buscando",
   "start": {
-    "title": "Busque en todas las entrevistas con IA",
-    "body": "Escriba arriba un puesto o una habilidad. Los resultados aparecen en una lista; abra a cualquiera para ver su perfil y desbloquearlo."
+    "title": "Busca en todas las entrevistas con IA",
+    "body": "Escribe arriba un puesto o una habilidad. Los resultados aparecen en una lista; abre cualquiera para ver el perfil y desbloquearlo."
   },
   "count_one": "<n>{{count}}</n> candidato coincide con «{{search}}»",
   "count_many": "<n>{{count}}</n> candidatos coinciden con «{{search}}»",
   "count_other": "<n>{{count}}</n> candidatos coinciden con «{{search}}»",
   "emptyTitle": "Nadie coincide con «{{search}}»",
-  "emptyBody": "Pruebe con un puesto más amplio o busque una habilidad.",
-  "emptyFiltered": "Pruebe con menos filtros o un puesto más amplio.",
+  "emptyBody": "Prueba con un puesto más amplio o busca una habilidad.",
+  "emptyFiltered": "Prueba con menos filtros o un puesto más amplio.",
   "errorTitle": "La búsqueda no se completó.",
-  "errorBody": "Revise su conexión e inténtelo de nuevo.",
+  "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
   "card": {
     "unnamed": "Candidato sin nombre",
     "interviews_one": "{{count}} entrevista",

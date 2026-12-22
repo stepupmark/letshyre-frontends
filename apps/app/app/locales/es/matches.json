@@ -1,16 +1,16 @@
 {
   "bands": {
-    "all": "Todas",
-    "label": "Filtrar por coincidencia"
+    "all": "Todos",
+    "label": "Filtrar por encaje"
   },
   "range": {
-    "strong": "70%+",
-    "partial": "40%–69%",
-    "low": "Menos de 40%"
+    "strong": "70 % o más",
+    "partial": "40 % – 69 %",
+    "low": "Menos del 40 %"
   },
   "columns": {
     "candidate": "Candidato",
-    "match": "Coincidencia",
+    "match": "Encaje",
     "unlock": "Desbloquear",
     "experience": "Experiencia"
   },
@@ -22,14 +22,14 @@
   "unlocked": "Desbloqueado",
   "partlyUnlocked": "{{unlocked}} de {{total}} desbloqueadas",
   "noInterview": "Aún sin entrevista",
-  "sortedNote": "Mejor coincidencia primero",
+  "sortedNote": "Primero, quienes mejor encajan",
   "peek": {
-    "why": "Por qué coincide",
-    "whyNote": "Según la entrevista con IA y el currículum. Revise la ficha antes de decidir.",
-    "noReason": "La IA no dio un motivo para esta.",
-    "has": "Tiene",
-    "missing": "Le falta",
-    "noneMissing": "Nada de la lista de la oferta.",
+    "why": "Por qué encaja",
+    "whyNote": "Según la entrevista con IA y el currículum. Revisa la ficha de evaluación antes de decidir.",
+    "noReason": "La IA no ha indicado el motivo en este caso.",
+    "has": "Habilidades que tiene",
+    "missing": "Habilidades que faltan",
+    "noneMissing": "Ninguna de las que pide la oferta.",
     "experience_one": "{{count}} año de experiencia",
     "experience_many": "{{count}} años de experiencia",
     "experience_other": "{{count}} años de experiencia",
@@ -38,20 +38,20 @@
   "errorTitle": "Los candidatos no se cargaron.",
   "errorBody": "Revisa tu conexión e inténtalo de nuevo.",
   "errorSlow": "La búsqueda de coincidencias está tardando más de lo normal. Inténtalo de nuevo en unos minutos.",
-  "errorServer": "Algo salió mal por nuestra parte. Inténtalo de nuevo.",
+  "errorServer": "Algo ha fallado por nuestra parte. Inténtalo de nuevo.",
   "overview": {
     "matched": "Candidatos encontrados por la IA",
-    "ofTotal": "de {{total}} en el grupo",
-    "top": "Con 70 o más: <n>{{count}}</n>",
+    "ofTotal": "de {{total}} en la reserva",
+    "top": "Con 70 puntos o más: <n>{{count}}</n>",
     "showing": "Mostrando {{shown}} de {{matched}}",
-    "summary": "{{matched}} de {{total}} candidatos coinciden",
+    "summary": "Encajan {{matched}} de {{total}} candidatos",
     "slow": "Buscando a los mejores candidatos. Puede tardar unos minutos."
   },
   "scores": {
-    "ai": "Coincidencia IA",
+    "ai": "Encaje IA",
     "role": "Puesto",
     "skills": "Habilidades",
     "interview": "Entrevista"
   },
-  "tableLabel": "Candidatos compatibles"
+  "tableLabel": "Candidatos que encajan"
 }

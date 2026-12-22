@@ -1,30 +1,30 @@
 {
   "refund": {
-    "title": "Política de reembolsos",
+    "title": "Política de reembolso",
     "intro": [
-      "Bienvenido a LetsHyre. Esta Política de Reembolsos explica las condiciones bajo las cuales se pueden otorgar reembolsos por los pagos realizados en la plataforma LetsHyre."
+      "Le damos la bienvenida a LetsHyre. Esta Política de Reembolso explica las condiciones en las que se pueden conceder reembolsos por los pagos realizados en la plataforma LetsHyre."
     ],
     "sections": [
       {
         "id": "service-model",
-        "title": "1. Modelo de Servicio",
+        "title": "1. Modelo de servicio",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre opera bajo un modelo de contratación de Pago por Desbloqueo. Los empleadores pueden realizar pagos únicos para desbloquear:"
+            "text": "LetsHyre funciona con un modelo de contratación de pago por desbloqueo. Los empleadores pueden realizar pagos únicos para desbloquear:"
           },
           {
             "type": "ul",
             "items": [
               "Perfiles de candidatos",
-              "Tarjetas de puntuación de entrevistas",
+              "Fichas de evaluación",
               "Grabaciones de entrevistas",
-              "Información de contacto de los candidatos"
+              "Datos de contacto de los candidatos"
             ]
           },
           {
             "type": "p",
-            "text": "Cada compra de desbloqueo otorga acceso a la información del perfil, las tarjetas de puntuación de entrevistas, las grabaciones de entrevistas y los datos de contacto del candidato seleccionado, sujeto a la disponibilidad de la plataforma."
+            "text": "Cada compra de desbloqueo da acceso a la información del perfil, las fichas de evaluación, las grabaciones de las entrevistas y los datos de contacto del candidato seleccionado, sujeto a la disponibilidad de la plataforma."
           },
           {
             "type": "p",
@@ -34,7 +34,7 @@
       },
       {
         "id": "refund-eligibility",
-        "title": "2. Elegibilidad para Reembolso",
+        "title": "2. Requisitos para el reembolso",
         "blocks": [
           {
             "type": "p",
@@ -45,8 +45,8 @@
             "items": [
               "Pagos duplicados por el desbloqueo del mismo candidato.",
               "Facturación incorrecta causada por un error técnico en la plataforma LetsHyre.",
-              "Pago exitoso en el que no se proporcionó acceso a la información del candidato adquirida debido a un problema de la plataforma.",
-              "Transacciones no autorizadas verificadas mediante investigación."
+              "Pago realizado correctamente sin que se haya facilitado acceso a la información del candidato adquirida debido a un problema de la plataforma.",
+              "Transacciones no autorizadas confirmadas mediante una investigación."
             ]
           },
           {
@@ -57,66 +57,66 @@
       },
       {
         "id": "non-refundable-purchases",
-        "title": "3. Compras No Reembolsables",
+        "title": "3. Compras no reembolsables",
         "blocks": [
           {
             "type": "p",
-            "text": "Por lo general, no se otorgarán reembolsos en las siguientes situaciones:"
+            "text": "Por lo general, no se concederán reembolsos en las siguientes situaciones:"
           },
           {
             "type": "ul",
             "items": [
-              "Perfiles de candidatos que hayan sido desbloqueados con éxito.",
-              "Tarjetas de puntuación de entrevistas o grabaciones de entrevistas a las que se haya accedido con éxito.",
-              "Información de contacto del candidato que haya sido revelada con éxito.",
-              "Insatisfacción del empleador con las calificaciones, habilidades, experiencia, capacidades de comunicación o idoneidad de un candidato para un puesto.",
-              "No haber logrado contactar o contratar a un candidato después de desbloquear su perfil.",
+              "Perfiles de candidatos que se hayan desbloqueado correctamente.",
+              "Fichas de evaluación o grabaciones de entrevistas a las que se haya accedido correctamente.",
+              "Datos de contacto de candidatos que se hayan mostrado correctamente.",
+              "Insatisfacción del empleador con la cualificación, las habilidades, la experiencia o la capacidad de comunicación de un candidato, o con su idoneidad para un puesto.",
+              "No contactar con un candidato o no contratarlo después de desbloquear su perfil.",
               "Falta de respuesta del candidato después del desbloqueo del perfil.",
               "Cambios en los requisitos de contratación después de que un candidato haya sido desbloqueado.",
-              "Resultados de contratación o resultados de reclutamiento."
+              "Resultados de la contratación o del proceso de selección."
             ]
           },
           {
             "type": "p",
-            "text": "Una vez que la información del candidato se ha desbloqueado con éxito y se ha puesto a disposición del empleador, la transacción se considera completada."
+            "text": "Una vez que la información del candidato se ha desbloqueado correctamente y se ha puesto a disposición del empleador, la transacción se considera completada."
           }
         ]
       },
       {
         "id": "refund-review-process",
-        "title": "4. Proceso de Revisión de Reembolsos",
+        "title": "4. Proceso de revisión de reembolsos",
         "blocks": [
           {
             "type": "p",
-            "text": "Las solicitudes de reembolso elegibles serán revisadas por LetsHyre en un plazo de 7 a 14 días hábiles."
+            "text": "LetsHyre revisará las solicitudes de reembolso que cumplan los requisitos en un plazo de 7 a 14 días hábiles."
           },
           {
             "type": "p",
-            "text": "Se podrá solicitar información adicional para verificar la elegibilidad del reembolso."
+            "text": "Se podrá solicitar información adicional para comprobar si procede el reembolso."
           },
           {
             "type": "p",
-            "text": "Los reembolsos aprobados se procesarán a través del método de pago original utilizado para la transacción. Los tiempos de procesamiento pueden variar según el proveedor de pagos o la institución financiera."
+            "text": "Los reembolsos aprobados se tramitarán a través del método de pago original utilizado en la transacción. Los plazos de tramitación pueden variar según el proveedor de pagos o la entidad financiera."
           }
         ]
       },
       {
         "id": "fraud-prevention",
-        "title": "5. Prevención de Fraude",
+        "title": "5. Prevención del fraude",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre se reserva el derecho de denegar solicitudes de reembolso cuando se sospeche actividad fraudulenta, uso indebido de la plataforma, infracción de los Términos y Condiciones o abuso del proceso de reembolso."
+            "text": "LetsHyre se reserva el derecho de denegar solicitudes de reembolso cuando se sospeche que existe actividad fraudulenta, uso indebido de la plataforma, infracción de los Términos y Condiciones o abuso del proceso de reembolso."
           },
           {
             "type": "p",
-            "text": "Las cuentas involucradas en actividades de pago fraudulentas podrán ser suspendidas o canceladas de forma permanente."
+            "text": "Las cuentas implicadas en actividades de pago fraudulentas podrán suspenderse o cancelarse de forma permanente."
           }
         ]
       },
       {
         "id": "chargebacks-and-payment-disputes",
-        "title": "6. Contracargos y Disputas de Pago",
+        "title": "6. Contracargos y disputas de pago",
         "blocks": [
           {
             "type": "p",
@@ -130,23 +130,23 @@
       },
       {
         "id": "changes-to-refund-policy",
-        "title": "7. Cambios a esta Política de Reembolsos",
+        "title": "7. Cambios en esta política de reembolso",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre se reserva el derecho de modificar o actualizar esta Política de Reembolsos en cualquier momento. Las versiones actualizadas se publicarán en el sitio web y entrarán en vigencia a partir de su publicación."
+            "text": "LetsHyre se reserva el derecho de modificar o actualizar esta Política de Reembolso en cualquier momento. Las versiones actualizadas se publicarán en el sitio web y entrarán en vigor en el momento de su publicación."
           }
         ]
       },
       {
         "id": "contact-us",
-        "title": "8. Contáctenos",
+        "title": "8. Contacto",
         "blocks": [
           {
             "type": "contact",
-            "intro": "Para consultas relacionadas con facturación, pagos o reembolsos, por favor contacte a:",
+            "intro": "Para consultas relacionadas con facturación, pagos o reembolsos, póngase en contacto con:",
             "emailLabel": "Correo electrónico:",
-            "team": "Equipo de Soporte de LetsHyre"
+            "team": "Equipo de soporte de LetsHyre"
           }
         ]
       }
@@ -160,10 +160,10 @@
     "lastUpdated": "Última actualización: {{date}}"
   },
   "meta": {
-    "title": "Política de reembolsos | letshyre.ai",
+    "title": "Política de reembolso | letshyre.ai",
     "description": "Cuándo los créditos y suscripciones de LetsHyre dan derecho a reembolso, los plazos y cómo solicitarlo.",
     "name": "Política de reembolso",
-    "schemaDescription": "Elegibilidad y proceso de reembolso para compras en LetsHyre.",
+    "schemaDescription": "Requisitos y proceso de reembolso para compras en LetsHyre.",
     "crumb": "Política de reembolso"
   }
 }

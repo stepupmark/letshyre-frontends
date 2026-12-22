@@ -8,17 +8,17 @@
     "unit_other": "créditos",
     "body": "Cada candidato que desbloqueas usa un crédito.",
     "low": "Te quedan pocos créditos. Recarga antes del próximo desbloqueo.",
-    "error": "No se pudo cargar tu saldo. Sigue a salvo."
+    "error": "No se pudo cargar tu saldo. Tus créditos siguen a salvo."
   },
   "invoices": "Facturas",
   "buyCredits": "Comprar créditos",
   "plusGst": "{{price}} + GST",
-  "nextNote": "Cuando haya pagado, le llevaremos de vuelta al candidato que estaba viendo.",
+  "nextNote": "Cuando hayas pagado, te llevaremos de vuelta al candidato que estabas viendo.",
   "nextBack": "Volver al candidato",
   "includes": {
     "title": "Cada crédito incluye",
     "contact": "Datos de contacto",
-    "scorecard": "Evaluación completa",
+    "scorecard": "Ficha de evaluación completa",
     "recording": "Grabación de la entrevista y currículum",
     "noExpiry": "No caducan"
   },
@@ -35,7 +35,7 @@
     "errorTitle": "Los planes no se cargaron.",
     "errorBody": "Las recargas de abajo siguen funcionando. Revisa tu conexión e inténtalo de nuevo.",
     "loading": "Cargando planes",
-    "save": "ahorra un {{percent}} % frente a recargas"
+    "save": "ahorra un {{percent}} % frente a las recargas"
   },
   "topUps": {
     "heading": "¿Necesitas otra cantidad?",
@@ -52,9 +52,9 @@
   },
   "unavailable": {
     "title": "Este plan no está disponible",
-    "body": "Puede que los planes hayan cambiado desde que se creó el enlace. Cierre esto y elija uno abajo.",
+    "body": "Puede que los planes hayan cambiado desde que se creó el enlace. Cierra esto y elige uno abajo.",
     "failedTitle": "No hemos podido cargar este plan",
-    "failedBody": "Revise su conexión e inténtelo de nuevo. No se ha cobrado nada.",
+    "failedBody": "Revisa tu conexión e inténtalo de nuevo. No se ha cobrado nada.",
     "close": "Cerrar"
   },
   "checkout": {
@@ -70,66 +70,66 @@
     "credits_other": "{{count}} créditos × {{rate}}",
     "couponLine": "Cupón {{code}}",
     "discount": "Descuento",
-    "gst": "GST ({{percent}} %)",
+    "gst": "GST ({{percent}} %)",
     "total": "Total",
-    "quoteError": "No hemos podido calcular su total. No se ha cobrado nada.",
+    "quoteError": "No hemos podido calcular tu total. No se ha cobrado nada.",
     "retry": "Reintentar",
     "coupon": {
-      "toggle": "¿Tiene un código de cupón?",
+      "toggle": "¿Tienes un código de cupón?",
       "label": "Código de cupón",
       "apply": "Aplicar",
       "applied": "{{code}} aplicado",
       "remove": "Quitar el cupón {{code}}",
-      "required": "Introduzca un código de cupón.",
+      "required": "Introduce un código de cupón.",
       "invalid": "Los códigos de cupón solo llevan letras, números, guiones y guiones bajos.",
       "rejected": "Este código no se puede usar en esta compra."
     },
     "pay": "Pagar {{amount}}",
     "payPending": "Pagar",
     "paying": "Iniciando el pago…",
-    "secure": "Los pagos los gestiona Razorpay. Al pagar, acepta nuestros <terms>términos</terms> y la <refund>política de reembolsos</refund>.",
+    "secure": "Los pagos los gestiona Razorpay. Al pagar, aceptas nuestros <terms>términos</terms> y la <refund>política de reembolso</refund>.",
     "razorpay_one": "{{count}} crédito de LetsHyre",
     "razorpay_many": "{{count}} créditos de LetsHyre",
     "razorpay_other": "{{count}} créditos de LetsHyre",
     "notice": {
       "cancelled": {
         "title": "Pago cancelado",
-        "body": "No se ha cobrado nada. Pague de nuevo cuando quiera."
+        "body": "No se ha cobrado nada. Puedes volver a pagar cuando quieras."
       },
       "failed": {
         "title": "El pago no se ha completado",
-        "body": "No se ha cobrado nada. Inténtelo de nuevo o use otro método de pago."
+        "body": "No se ha cobrado nada. Inténtalo de nuevo o usa otro método de pago."
       },
       "priceChanged": {
-        "title": "Su total ha cambiado",
-        "body": "El precio se actualizó después de que abriera esto, y no se ha cobrado nada. Revise el nuevo total antes de pagar."
+        "title": "Tu total ha cambiado",
+        "body": "El precio se actualizó después de que abrieras esta ventana, y no se ha cobrado nada. Revisa el nuevo total antes de pagar."
       },
       "blocked": {
         "title": "La ventana de pago no se ha cargado",
-        "body": "No se ha cobrado nada. Revise su conexión; si usa un bloqueador de anuncios, permita checkout.razorpay.com."
+        "body": "No se ha cobrado nada. Revisa tu conexión; si usas un bloqueador de anuncios, permite checkout.razorpay.com."
       },
       "error": {
         "title": "No hemos podido iniciar el pago",
-        "body": "No se ha cobrado nada. Inténtelo de nuevo en un momento."
+        "body": "No se ha cobrado nada. Inténtalo de nuevo en un momento."
       }
     },
     "verifying": {
-      "title": "Confirmando su pago",
-      "body": "Tarda unos segundos. Mantenga esta ventana abierta."
+      "title": "Confirmando tu pago",
+      "body": "Tarda unos segundos. Mantén esta ventana abierta."
     },
     "paid": {
       "title_one": "{{count}} crédito añadido",
       "title_many": "{{count}} créditos añadidos",
       "title_other": "{{count}} créditos añadidos",
-      "body": "Hemos recibido {{amount}}. Su factura está en la página de facturas.",
-      "balance": "Su saldo ahora es",
+      "body": "Hemos recibido {{amount}}. Tu factura está en la página de facturas.",
+      "balance": "Tu saldo ahora es",
       "primary": "Buscar candidatos",
       "back": "Volver al candidato",
       "invoices": "Ver facturas"
     },
     "unconfirmed": {
-      "title": "Aún no hemos podido confirmar su pago",
-      "body": "Si se le ha cobrado, sus créditos no se pierden. Inténtelo de nuevo o contáctenos con la referencia de pago de abajo.",
+      "title": "Aún no hemos podido confirmar tu pago",
+      "body": "Si se ha hecho el cargo en tu cuenta, no has perdido los créditos. Inténtalo de nuevo o contáctanos con la referencia de pago de abajo.",
       "retry": "Reintentar",
       "contact": "Contactar con soporte"
     },
@@ -149,10 +149,10 @@
     "topUp": "Recarga",
     "preparing": "En preparación",
     "emptyTitle": "Aún no hay facturas",
-    "emptyBody": "Su primera compra aparecerá aquí con su recibo.",
+    "emptyBody": "Tu primera compra aparecerá aquí con su recibo.",
     "spent": "{{amount}} gastados",
     "errorTitle": "Tus facturas no se cargaron.",
-    "errorBody": "Tus compras y créditos están a salvo. Revisa tu conexión e inténtalo de nuevo.",
+    "errorBody": "Tus compras y tus créditos están a salvo. Revisa tu conexión e inténtalo de nuevo.",
     "creditsBought_one": "{{count}} crédito comprado",
     "creditsBought_many": "{{count}} créditos comprados",
     "creditsBought_other": "{{count}} créditos comprados"
@@ -164,6 +164,6 @@
     "paidOn": "Pagado el",
     "pdf": "PDF",
     "print": "Imprimir",
-    "noPdf": "La factura en PDF aún se está preparando. Vuelva en unos minutos."
+    "noPdf": "La factura en PDF aún se está preparando. Vuelve en unos minutos."
   }
 }

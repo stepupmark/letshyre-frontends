@@ -6,7 +6,7 @@
   "groups": {
     "hiring": "Contratación",
     "company": "Empresa",
-    "you": "Usted",
+    "you": "Tú",
     "help": "Ayuda"
   },
   "nav": {
@@ -32,7 +32,7 @@
     "button": "Buscar páginas y acciones…",
     "shortcut": "Ctrl K",
     "title": "Buscar",
-    "description": "Ir a una página o ejecutar una acción",
+    "description": "Ve a una página o ejecuta una acción",
     "empty": "Sin resultados.",
     "actions": "Acciones",
     "buyCredits": "Comprar créditos",
@@ -46,11 +46,11 @@
       "invitations": "correo invitar plantillas enviar candidatos entrevista",
       "companyProfile": "empresa verificación logo datos",
       "team": "miembros compañeros invitar",
-      "sharedLinks": "compartir evaluaciones enlaces",
+      "sharedLinks": "compartir fichas evaluaciones enlaces",
       "billing": "facturas créditos pagos recibos",
       "findJobs": "buscar puestos vacantes trabajo",
-      "applications": "postulado estado progreso",
-      "scorecards": "resultados entrevistas puntuaciones",
+      "applications": "postulación estado progreso",
+      "scorecards": "resultados entrevistas evaluaciones puntuaciones",
       "profile": "currículum datos cuenta",
       "interviewGuide": "práctica consejos preparación",
       "assistant": "ayuda chat preguntas"
@@ -75,7 +75,7 @@
     "signingOut": "Cerrando sesión…",
     "tips": "Volver a mostrar consejos",
     "role": {
-      "employer": "Empleador",
+      "employer": "Empresa",
       "candidate": "Candidato"
     }
   },
@@ -88,12 +88,12 @@
   },
   "tips": {
     "search": {
-      "title": "Vaya a cualquier sitio",
+      "title": "Ve adonde quieras",
       "body": "Encuentra cualquier página o acción sin dejar lo que estás haciendo."
     },
     "credits": {
-      "title": "Su saldo de créditos",
-      "body": "Los créditos desbloquean los datos de contacto de un candidato. Selecciónelo para añadir más o ver facturas."
+      "title": "Tu saldo de créditos",
+      "body": "Los créditos desbloquean los datos de contacto de un candidato. Selecciónalo para añadir más o ver facturas."
     }
   },
   "closeMenu": "Cerrar menú",

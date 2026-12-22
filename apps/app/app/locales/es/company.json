@@ -1,9 +1,9 @@
 {
   "title": "Perfil de la empresa",
-  "unnamed": "Su empresa",
-  "jobs_one": "{{open}} abiertas de {{count}} oferta publicada",
-  "jobs_many": "{{open}} abiertas de {{count}} ofertas publicadas",
-  "jobs_other": "{{open}} abiertas de {{count}} ofertas publicadas",
+  "unnamed": "Tu empresa",
+  "jobs_one": "Abiertas: {{open}} de {{count}} oferta publicada",
+  "jobs_many": "Abiertas: {{open}} de {{count}} ofertas publicadas",
+  "jobs_other": "Abiertas: {{open}} de {{count}} ofertas publicadas",
   "missing_one": "Falta {{count}} dato",
   "missing_many": "Faltan {{count}} datos",
   "missing_other": "Faltan {{count}} datos",
@@ -15,11 +15,11 @@
   "details": {
     "email": "Correo oficial",
     "industry": "Sector",
-    "chooseIndustry": "Elija un sector",
+    "chooseIndustry": "Elige un sector",
     "linkedin": "Página de LinkedIn",
     "address": "Dirección",
     "description": "Sobre la empresa",
-    "descriptionHint": "Los candidatos lo leen en sus ofertas. Hasta 1000 caracteres.",
+    "descriptionHint": "Los candidatos lo leen en tus ofertas. Hasta 1000 caracteres.",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -29,19 +29,19 @@
     "upload": "Subir logotipo",
     "replace": "Cambiar logotipo",
     "hint": "Un PNG, JPG o WebP de hasta 5 MB. Se muestra completo, así que un logo cuadrado queda mejor.",
-    "tooLarge": "El logotipo supera los 5 MB. Elija una imagen más pequeña.",
-    "wrongType": "Use una imagen PNG, JPG o WebP."
+    "tooLarge": "El logotipo supera los 5 MB. Elige una imagen más pequeña.",
+    "wrongType": "Usa una imagen PNG, JPG o WebP."
   },
   "account": {
-    "title": "Su cuenta",
+    "title": "Tu cuenta",
     "name": "Nombre",
     "email": "Correo de acceso",
     "phone": "Teléfono"
   },
   "legal": {
     "title": "Registro",
-    "note": "Se comprobaron al verificar su empresa. Contáctenos para cambiarlos.",
-    "document": "Comprobante del negocio",
+    "note": "Se comprobaron al verificar tu empresa. Contáctanos para cambiarlos.",
+    "document": "Justificante de la empresa",
     "types": {
       "gst": "Certificado de GST",
       "incorporation": "Certificado de constitución",
@@ -64,17 +64,17 @@
     "none": "No hay documentos registrados."
   },
   "errors": {
-    "email": "Introduzca un correo como rrhh@empresa.com.",
-    "address": "Introduzca la dirección completa.",
-    "industry": "Elija un sector.",
-    "linkedin": "Introduzca un enlace de linkedin.com o déjelo vacío.",
-    "linkedinAdmin": "Introduzca la página pública de LinkedIn de su empresa.",
-    "description": "Manténgalo en 1000 caracteres."
+    "email": "Introduce un correo como hr@company.com.",
+    "address": "Introduce la dirección completa.",
+    "industry": "Elige un sector.",
+    "linkedin": "Introduce un enlace de linkedin.com o déjalo vacío.",
+    "linkedinAdmin": "Introduce la página pública de LinkedIn de tu empresa.",
+    "description": "Usa 1000 caracteres como máximo."
   },
   "save": "Guardar cambios",
   "saving": "Guardando…",
   "saved": "Datos de la empresa guardados",
-  "saveFailed": "No se ha guardado. Sus cambios siguen aquí; inténtelo de nuevo.",
+  "saveFailed": "No se ha guardado. Tus cambios siguen aquí; inténtalo de nuevo.",
   "editCompany": "Editar empresa",
   "back": "Volver al perfil de la empresa",
   "loadFailed": "No se cargó el perfil de la empresa",
@@ -98,7 +98,7 @@
   "verification": {
     "verified": "Los candidatos ven una insignia de verificación en tus ofertas.",
     "pending": "Estamos revisando tus datos. Suele tardar un día hábil.",
-    "rejected": "Algo no coincidía. Contacta con soporte para corregir tus datos."
+    "rejected": "Hay datos que no coinciden. Contacta con soporte para corregirlos."
   },
   "edit": {
     "title": "Editar empresa",

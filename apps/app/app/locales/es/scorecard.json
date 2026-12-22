@@ -1,26 +1,26 @@
 {
   "title": "Ficha de evaluación de la entrevista",
   "provenance": {
-    "sharedBy": "Compartida en privado por {{company}}. El enlace tiene un límite de visitas y una fecha de caducidad, así que no lo reenvíe.",
-    "private": "Compartida en privado. El enlace tiene un límite de visitas y una fecha de caducidad, así que no lo reenvíe."
+    "sharedBy": "Compartida en privado por {{company}}. El enlace tiene un límite de visitas y una fecha de caducidad, así que no lo reenvíes.",
+    "private": "Compartida en privado. El enlace tiene un límite de visitas y una fecha de caducidad, así que no lo reenvíes."
   },
   "header": {
     "unnamed": "Candidato",
-    "fresher": "Recién egresado",
-    "matchedTo": "Coincide con {{job}}",
-    "yours": "Su ficha de evaluación de la entrevista",
+    "fresher": "Sin experiencia",
+    "matchedTo": "Encaja con {{job}}",
+    "yours": "Tu ficha de evaluación de la entrevista",
     "taken": "Entrevista del {{date}}"
   },
   "summary": {
     "heading": "Resumen",
     "outOf": "/ 100",
     "notScored": "Sin puntuar",
-    "basedOn_one": "Basado en {{count}} pregunta respondida",
-    "basedOn_many": "Basado en {{count}} preguntas respondidas",
-    "basedOn_other": "Basado en {{count}} preguntas respondidas",
+    "basedOn_one": "Basado en {{count}} respuesta",
+    "basedOn_many": "Basado en {{count}} respuestas",
+    "basedOn_other": "Basado en {{count}} respuestas",
     "howScored": "¿Cómo se puntúa?",
-    "howScoredBody": "El entrevistador de IA puntúa cada respuesta según el puesto y luego comprueba su claridad, relevancia y profundidad. Use la puntuación como punto de partida para su decisión, no como sustituto.",
-    "howScoredYours": "El entrevistador de IA puntúa cada respuesta según el puesto y luego comprueba su claridad, relevancia y profundidad. Los empleadores que desbloquean su perfil ven las mismas puntuaciones, así que las áreas de mejora son un buen punto de partida."
+    "howScoredBody": "El entrevistador de IA puntúa cada respuesta según el puesto y luego valora su claridad, relevancia y profundidad. Usa la puntuación como punto de partida para tu decisión, no como sustituto.",
+    "howScoredYours": "El entrevistador de IA puntúa cada respuesta según el puesto y luego valora su claridad, relevancia y profundidad. Las empresas que desbloquean tu perfil ven las mismas puntuaciones, así que las áreas de mejora son un buen punto de partida."
   },
   "ring": {
     "score": "Puntuación general {{score}} de 100"
@@ -29,7 +29,7 @@
     "heading": "De un vistazo",
     "strength": "Mayor fortaleza",
     "probe": "Vale la pena indagar",
-    "improve": "Para mejorar",
+    "improve": "Por mejorar",
     "match": "Encaje con el puesto",
     "seeWrong": "Ver respuestas incorrectas",
     "viewFit": "Ver encaje"
@@ -44,24 +44,24 @@
     "answers": "Cada pregunta, su respuesta y cómo se evaluó."
   },
   "footer": {
-    "sharedBy": "{{company}} compartió esta evaluación contigo",
-    "shared": "Se compartió esta evaluación contigo",
+    "sharedBy": "{{company}} ha compartido esta ficha de evaluación contigo",
+    "shared": "Se ha compartido esta ficha de evaluación contigo",
     "body": "Todos los candidatos hacen la misma entrevista estructurada con IA, así que las puntuaciones son comparables.",
     "about": "¿Qué es {{app}}?"
   },
   "match": {
-    "heading": "Encaje con la oferta",
+    "heading": "Encaje con el puesto",
     "headingFor": "Encaje con {{job}}",
     "overall": "Global",
     "role": "Puesto",
     "skills": "Habilidades",
-    "why": "Por qué coincide"
+    "why": "Por qué encaja"
   },
   "metrics": {
     "heading": "Comunicación",
     "clarity": "Claridad",
     "relevance": "Relevancia",
-    "confidence": "Confianza",
+    "confidence": "Seguridad",
     "depth": "Profundidad de razonamiento",
     "keyConcept": "Conceptos clave tratados"
   },
@@ -72,7 +72,7 @@
     "correct_other": "{{correct}} de {{count}} correctas",
     "mcq": "Opción múltiple",
     "pseudocode_mcq": "Pseudocódigo",
-    "coding": "Codificación",
+    "coding": "Programación",
     "typing": "Escrita",
     "audio": "Oral"
   },
@@ -84,7 +84,7 @@
   },
   "recording": {
     "heading": "Grabación",
-    "unsupported": "Su navegador no puede reproducir esta grabación.",
+    "unsupported": "Tu navegador no puede reproducir esta grabación.",
     "failed": "La grabación no se ha cargado. Puede que el enlace haya caducado.",
     "retry": "Reintentar",
     "length": "Duración {{time}}",
@@ -96,7 +96,7 @@
     "empty": "El candidato aún no ha añadido datos de perfil.",
     "skills": "Habilidades",
     "experience": "Experiencia",
-    "education": "Educación",
+    "education": "Formación",
     "projects": "Proyectos",
     "awards": "Certificaciones y logros",
     "links": "Currículum y enlaces",
@@ -108,7 +108,7 @@
   },
   "answers": {
     "heading": "Respuestas",
-    "none": "Esta entrevista no tiene preguntas respondidas.",
+    "none": "En esta entrevista no se respondió ninguna pregunta.",
     "expandAll": "Expandir todo",
     "collapseAll": "Contraer todo",
     "number": "Pregunta {{number}}",
@@ -122,17 +122,17 @@
     "noAnswer": "No respondió.",
     "noCode": "No envió código.",
     "noAudio": "No se grabó audio.",
-    "audioUnsupported": "Su navegador no puede reproducir este audio.",
+    "audioUnsupported": "Tu navegador no puede reproducir este audio.",
     "types": {
       "mcq": "Opción múltiple",
       "mcq_pseudocode": "Pseudocódigo",
       "pseudocode_mcq": "Pseudocódigo",
-      "coding": "Codificación",
+      "coding": "Programación",
       "typing": "Escrita",
       "audio": "Oral",
       "other": "Pregunta"
     },
-    "yours": "Su respuesta",
+    "yours": "Tu respuesta",
     "filter": {
       "label": "Filtrar respuestas",
       "all": "Todas",
@@ -145,7 +145,7 @@
     "summary": "Resumen",
     "communication": "Comunicación",
     "types": "Por tipo de pregunta",
-    "insights": "Perspectivas",
+    "insights": "Observaciones",
     "recording": "Grabación",
     "profile": "Perfil",
     "answers": "Respuestas"
@@ -153,41 +153,41 @@
   "unavailable": {
     "invalid": {
       "title": "Este enlace no funciona",
-      "body": "Puede estar mal escrito o haberse eliminado. Pida un enlace nuevo a quien lo compartió."
+      "body": "Puede estar mal escrito o haberse eliminado. Pide un enlace nuevo a quien lo compartió."
     },
     "expired": {
       "title": "Este enlace ha caducado",
-      "body": "Las fichas compartidas solo están disponibles durante un tiempo. Pida un enlace nuevo a quien la compartió."
+      "body": "Las fichas compartidas solo están disponibles durante un tiempo limitado. Pide un enlace nuevo a quien la compartió."
     },
     "limit": {
       "title": "Este enlace ha alcanzado su límite de visitas",
-      "body": "Pida un enlace nuevo a quien lo compartió."
+      "body": "Pide un enlace nuevo a quien lo compartió."
     },
     "unavailable": {
       "title": "Esta ficha no se ha cargado",
-      "body": "Algo ha fallado por nuestra parte. Inténtelo de nuevo en un momento."
+      "body": "Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento."
     },
     "retry": "Reintentar"
   },
   "breakdown": {
     "title": "Qué compone esta puntuación",
     "share": "Preguntas: {{count}} de {{total}}",
-    "note": "El peso de cada parte depende del puesto, así que estas puntuaciones no suman por sí solas la puntuación general."
+    "note": "El peso de cada parte depende del puesto, así que la puntuación general no es la simple suma de estas puntuaciones."
   },
   "compare": {
     "title": "Comparar candidatos",
-    "lead": "Puntuaciones de la entrevista lado a lado. La más alta de cada fila aparece resaltada.",
-    "criteria": "Criterio",
+    "lead": "Puntuaciones de la entrevista, lado a lado. La más alta de cada fila aparece resaltada.",
+    "criteria": "Criterios",
     "summary": "Resumen",
     "overall": "Puntuación general",
     "highest": "Más alta",
     "tooFewTitle": "Elige al menos dos candidatos",
-    "tooFewBody": "Selecciona dos o tres candidatos desbloqueados para comparar sus evaluaciones lado a lado.",
+    "tooFewBody": "Selecciona dos o tres candidatos desbloqueados para comparar sus fichas de evaluación lado a lado.",
     "back": "Volver a candidatos desbloqueados",
     "interviewedFor": "Entrevista para {{role}}",
     "remove": "Quitar a {{name}} de la comparación",
-    "failed": "Esta scorecard no se cargó.",
-    "errorTitle": "Estas scorecards no se cargaron.",
+    "failed": "Esta ficha de evaluación no se cargó.",
+    "errorTitle": "Estas fichas de evaluación no se cargaron.",
     "errorBody": "Revisa tu conexión e inténtalo de nuevo."
   }
 }

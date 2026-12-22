@@ -14,7 +14,7 @@
     "title": "Contratación, carrera profesional y novedades de LetsHyre",
     "description": "Consejos para empresas y profesionales, lo que está cambiando en la contratación y lo que construimos en LetsHyre.",
     "pageTitle": "Artículos del blog, página {{page}}",
-    "more": "Más publicaciones",
+    "more": "Más artículos",
     "feed": "Suscribirse por RSS",
     "search": "Buscar artículos",
     "clear": "Borrar búsqueda",
@@ -26,7 +26,7 @@
     "page": "Página {{page}}",
     "newer": "Artículos más recientes",
     "older": "Artículos anteriores",
-    "all": "Todo",
+    "all": "Todos",
     "topics": "Temas",
     "resultsTitle": "Resultados de búsqueda",
     "searching": "Buscando artículos…",
@@ -52,7 +52,7 @@
     "reviewedBy": "Revisado por {{name}}, {{role}}",
     "draft": "Borrador",
     "scheduled": "Programado",
-    "share": "Compartir esta publicación",
+    "share": "Compartir este artículo",
     "shareOn": "Compartir en {{network}}",
     "shareEmail": "Compartir por correo",
     "copyLink": "Copiar enlace",
@@ -89,7 +89,7 @@
     "continueAction": "Seguir leyendo",
     "quoteActions": "Compartir esta cita",
     "copyQuote": "Copiar cita",
-    "quoteCopied": "Cita copiada con un enlace",
+    "quoteCopied": "Cita copiada con un enlace al artículo",
     "quoteOn": "Compartir la cita en {{network}}",
     "footnote": "Nota {{n}}",
     "footnotes": "Notas",
@@ -133,11 +133,11 @@
     "feature": {
       "employers": {
         "title": "Entrevista a cada candidato antes de conocerlo",
-        "description": "LetsHyre hace una entrevista con IA basada en el puesto a cada candidato y da a tu equipo una evaluación para comparar."
+        "description": "LetsHyre hace una entrevista con IA basada en el puesto a cada candidato y da a tu equipo una ficha de evaluación para comparar."
       },
       "candidates": {
         "title": "Muestra a las empresas cómo trabajas, no solo lo que has hecho",
-        "description": "Haz una entrevista con IA basada en el puesto y deja que las empresas que contratan para tu puesto vean tu evaluación y la grabación."
+        "description": "Haz una entrevista con IA basada en el puesto y deja que las empresas que contratan para tu puesto vean tu ficha de evaluación y la grabación."
       }
     },
     "callout": {
@@ -147,21 +147,21 @@
     },
     "download": "Archivo {{type}} para descargar",
     "checklist": {
-      "progress": "{{done}} de {{count}} hechos",
+      "progress": "{{done}} de {{count}} completados",
       "download": "Descargar como texto",
       "reset": "Desmarcar todo"
     }
   },
   "topicPage": {
-    "metaTitle": "{{topic}}, Blog de LetsHyre | letshyre.ai",
+    "metaTitle": "{{topic}}, blog de LetsHyre | letshyre.ai",
     "for": {
       "employers": "Para empresas",
       "candidates": "Para profesionales",
       "both": "Para empresas y profesionales"
     },
     "description": {
-      "interviewing": "Cómo planificar, hacer y puntuar entrevistas que comparan a los candidatos con evidencias, para quienes contratan.",
-      "hiring": "Cómo describir puestos, encontrar personas y decidir a quién contratar, desde el primer encargo hasta la oferta.",
+      "interviewing": "Cómo planificar, hacer y puntuar entrevistas que comparan a los candidatos a partir de pruebas, para quienes contratan.",
+      "hiring": "Cómo describir puestos, encontrar personas y decidir a quién contratar, desde la primera definición del puesto hasta la oferta.",
       "careers": "Consejos para profesionales con experiencia sobre búsqueda de empleo, entrevistas y el paso al siguiente puesto.",
       "trends": "Lo que cambia en la contratación: los datos, las normas y las herramientas que empresas y profesionales deben conocer.",
       "news": "Novedades de producto, lanzamientos y otras noticias del equipo de LetsHyre."

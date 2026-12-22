@@ -1,6 +1,6 @@
 {
   "title": "Todo lo que sucede antes de tu <hl>primera pregunta</hl>",
-  "intro": "Ocho pasos te separan de la entrevista. Aquí está exactamente lo que implica cada uno para que no haya sorpresas el día.",
+  "intro": "Ocho pasos te separan de la entrevista. Aquí tienes exactamente qué implica cada uno, para que no haya sorpresas ese día.",
   "phases": {
     "setup": "Prepárate",
     "checks": "Supera las comprobaciones",
@@ -13,20 +13,20 @@
     },
     "signIn": {
       "title": "Inicia sesión",
-      "desc": "Abre la aplicación e inicia sesión con tu cuenta de candidato. ¿Nuevo en LetsHyre? <reg>Crea una cuenta</reg> primero. En ella están tus horarios de entrevista, tu foto de perfil y tus resultados."
+      "desc": "Abre la aplicación e inicia sesión con tu cuenta de candidato. ¿Aún no usas LetsHyre? <reg>Crea una cuenta</reg> primero. En ella están tus entrevistas disponibles, tu foto de perfil y tus resultados."
     },
     "dashboard": {
       "title": "Abre tu panel",
-      "desc": "Tu panel muestra tu perfil y los horarios de entrevista disponibles para ti. Al hacer clic en Tomar Entrevista, la aplicación hace una comprobación de seguridad rápida antes de abrir nada más."
+      "desc": "Tu panel muestra tu perfil y las entrevistas que tienes disponibles. Al hacer clic en «Take Interview», la aplicación hace una comprobación de seguridad rápida antes de abrir nada más."
     },
     "clearEnv": {
       "title": "Cierra las demás aplicaciones",
-      "desc": "La comprobación de seguridad busca aplicaciones que puedan afectar a una entrevista justa, como navegadores web, grabadores de pantalla, asistentes de IA y herramientas de videollamada. Cierra todo lo que marque para continuar.",
-      "tip": "Cierra todas las demás aplicaciones antes de hacer clic en Tomar Entrevista."
+      "desc": "La comprobación de seguridad busca aplicaciones que puedan impedir una entrevista justa, como navegadores web, grabadores de pantalla, asistentes de IA y herramientas de videollamada. Cierra todo lo que señale para continuar.",
+      "tip": "Cierra todas las demás aplicaciones antes de hacer clic en «Take Interview»."
     },
     "permissions": {
-      "title": "Permite el acceso a cámara, micrófono y pantalla",
-      "desc": "La aplicación pide acceso a tu micrófono, cámara y pantalla. Necesita los tres para supervisar la entrevista, así que permite cada uno cuando tu ordenador lo pida."
+      "title": "Permite el acceso a la cámara, el micrófono y la pantalla",
+      "desc": "La aplicación pide acceso a tu micrófono, tu cámara y tu pantalla. Necesita los tres para supervisar la entrevista, así que permite cada uno cuando tu ordenador lo pida."
     },
     "verifyId": {
       "title": "Verifica tu identidad",
@@ -35,7 +35,7 @@
     },
     "chooseRole": {
       "title": "Elige tu puesto",
-      "desc": "Selecciona el puesto para el que te entrevistas. Puedes mantener el del proceso de registro o elegir otro horario si tienes más de uno disponible."
+      "desc": "Selecciona el puesto para el que haces la entrevista. Puedes mantener el que elegiste al registrarte o escoger otra entrevista si tienes más de una disponible."
     },
     "begin": {
       "title": "Empieza tu entrevista",
@@ -60,25 +60,25 @@
       },
       "microphone": {
         "title": "Un micrófono",
-        "desc": "Se usa para el registro de voz y tus respuestas habladas."
+        "desc": "Se usa para registrar tu voz y para tus respuestas orales."
       },
       "internet": {
         "title": "Una conexión a internet estable",
         "desc": "Tus respuestas y la grabación de pantalla se suben durante la sesión."
       },
       "room": {
-        "title": "Una sala tranquila y bien iluminada",
+        "title": "Una habitación tranquila y bien iluminada",
         "desc": "Ponte de cara a la luz para que la cámara te vea bien y reduce el ruido de fondo."
       }
     }
   },
   "privacy": {
     "title": "Qué grabamos y por qué",
-    "body": "Durante la entrevista grabamos tu cámara, tu micrófono y tu pantalla. Las empresas que desbloquean tu perfil pueden ver la grabación junto con tu evaluación de IA. Tu foto en directo se compara con tu foto de perfil para confirmar que eres tú. Consulta la <pp>política de privacidad</pp> para más detalles."
+    "body": "Durante la entrevista grabamos tu cámara, tu micrófono y tu pantalla. Las empresas que desbloquean tu perfil pueden ver la grabación junto con tu ficha de evaluación de IA. Tu foto en directo se compara con tu foto de perfil para confirmar que eres tú. Consulta la <pp>política de privacidad</pp> para más detalles."
   },
   "cta": {
-    "title": "Cuando estés listo",
-    "desc": "Descarga la aplicación de escritorio, inicia sesión y haz clic en Tomar Entrevista cuando estés preparado.",
+    "title": "Cuando quieras empezar",
+    "desc": "Descarga la aplicación de escritorio, inicia sesión y haz clic en «Take Interview» cuando quieras.",
     "button": "Descargar la aplicación",
     "secondary": "Crear cuenta"
   },

@@ -1,28 +1,28 @@
 {
   "title": "Equipo",
-  "lead": "Personas que pueden publicar ofertas y revisar candidatos con usted.",
+  "lead": "Personas que pueden publicar ofertas y revisar candidatos contigo.",
   "add": "Añadir miembro",
   "active": "Activo",
-  "onHold": "En pausa",
+  "onHold": "Suspendido",
   "actions": "Acciones para {{name}}",
   "edit": "Editar",
-  "hold": "Poner en pausa",
-  "activate": "Activar",
+  "hold": "Suspender",
+  "activate": "Reactivar",
   "remove": "Quitar",
-  "holdNote": "Los miembros en pausa no pueden iniciar sesión hasta que los vuelva a activar. Sus ofertas se quedan como están.",
-  "emptyTitle": "Por ahora solo está usted",
-  "emptyBody": "Añada reclutadores para que publiquen ofertas y revisen candidatos en esta cuenta.",
+  "holdNote": "Los miembros suspendidos no pueden iniciar sesión hasta que los reactives. Sus ofertas se quedan como están.",
+  "emptyTitle": "Por ahora solo estás tú",
+  "emptyBody": "Añade reclutadores para que publiquen ofertas y revisen candidatos en esta cuenta.",
   "confirmTitle": "¿Quitar a {{name}}?",
-  "confirmBody": "Pierde el acceso de inmediato. Las ofertas que publicó se quedan en su empresa. No se puede deshacer.",
+  "confirmBody": "Perderá el acceso de inmediato. Las ofertas que publicó se quedarán en tu empresa. No se puede deshacer.",
   "dialog": {
     "addTitle": "Añadir un miembro del equipo",
-    "addLead": "Se une como reclutador. Defina una contraseña y compártala; iniciará sesión con su correo.",
+    "addLead": "Se unirá como reclutador. Define una contraseña y compártela; iniciará sesión con su correo.",
     "editTitle": "Editar miembro del equipo",
-    "editLead": "Los cambios se aplican la próxima vez que inicie sesión.",
+    "editLead": "Los cambios se aplicarán la próxima vez que inicie sesión.",
     "name": "Nombre completo",
     "email": "Correo del trabajo",
     "password": "Contraseña",
-    "passwordHint": "Al menos 8 caracteres. Compártala en privado.",
+    "passwordHint": "Al menos 8 caracteres. Compártela en privado.",
     "generate": "Generar",
     "add": "Añadir miembro",
     "save": "Guardar cambios",
@@ -32,19 +32,19 @@
     "copy": "Copiar contraseña"
   },
   "errors": {
-    "name": "Introduzca su nombre completo (de 2 a 100 caracteres).",
-    "email": "Introduzca un correo válido.",
-    "password": "Use de 8 a 50 caracteres."
+    "name": "Introduce el nombre completo (de 2 a 100 caracteres).",
+    "email": "Introduce un correo válido.",
+    "password": "Usa de 8 a 50 caracteres."
   },
   "toast": {
     "added": "{{name}} añadido",
     "updated": "{{name}} actualizado",
-    "held": "{{name}} está en pausa",
-    "activated": "{{name}} está activo",
+    "held": "{{name}}: cuenta suspendida",
+    "activated": "{{name}}: cuenta activa",
     "removed": "{{name}} quitado",
-    "statusFailed": "El estado no ha cambiado. Inténtelo de nuevo.",
-    "removeFailed": "No se ha quitado. Inténtelo de nuevo.",
-    "saveFailed": "No se ha guardado. Inténtelo de nuevo."
+    "statusFailed": "El estado no ha cambiado. Inténtalo de nuevo.",
+    "removeFailed": "No se ha quitado. Inténtalo de nuevo.",
+    "saveFailed": "No se ha guardado. Inténtalo de nuevo."
   },
   "unnamed": "Miembro sin nombre",
   "errorTitle": "Tu equipo no se cargó.",
@@ -52,7 +52,7 @@
   "summary_one": "{{count}} miembro",
   "summary_many": "{{count}} miembros",
   "summary_other": "{{count}} miembros",
-  "onHoldCount_one": "{{count}} en pausa",
-  "onHoldCount_many": "{{count}} en pausa",
-  "onHoldCount_other": "{{count}} en pausa"
+  "onHoldCount_one": "{{count}} suspendido",
+  "onHoldCount_many": "{{count}} suspendidos",
+  "onHoldCount_other": "{{count}} suspendidos"
 }

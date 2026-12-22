@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Precios: paga por candidato desbloqueado | letshyre.ai",
-    "description": "Empieza con 10 créditos gratis y compra más solo cuando los necesites, sin suscripción. Cada desbloqueo incluye perfil, evaluación y grabación.",
+    "description": "Empieza con 10 créditos gratis y compra más solo cuando los necesites, sin suscripción. Cada desbloqueo incluye perfil, ficha de evaluación y grabación.",
     "name": "Precios de LetsHyre",
     "schemaDescription": "Planes de créditos para desbloquear candidatos entrevistados con IA en LetsHyre, desde un plan gratuito hasta planes a medida para grandes equipos.",
     "crumb": "Precios"
@@ -9,17 +9,17 @@
   "hero": {
     "eyebrow": "Precios",
     "title": "Paga solo por los <hl>candidatos que desbloqueas</hl>.",
-    "body": "Los créditos desbloquean candidatos que ya han terminado una entrevista con IA de LetsHyre. Los compras una vez, no hay cuota mensual y no caducan.",
+    "body": "Los créditos desbloquean candidatos que ya han terminado una entrevista con IA de LetsHyre. Los compras una sola vez, no hay cuota mensual y no caducan.",
     "includes": "Cada desbloqueo incluye",
     "items": [
       "Perfil y currículum del candidato",
-      "Evaluación de la entrevista con IA",
+      "Ficha de evaluación de la entrevista con IA",
       "Grabación de la entrevista"
     ]
   },
   "plans": {
     "heading": "Planes",
-    "note": "Los precios están en rupias indias y no incluyen el GST, que se añade en el pago.",
+    "note": "Los precios están en rupias indias y no incluyen el GST, que se añade al pagar.",
     "credits_one": "{{count}} crédito",
     "credits_many": "{{count}} de créditos",
     "credits_other": "{{count}} créditos",
@@ -69,14 +69,14 @@
   },
   "compare": {
     "title": "Comparar planes",
-    "body": "Todos los planes desbloquean la misma información del candidato. Cambia cuántos créditos recibes y si puedes recargar.",
+    "body": "Todos los planes desbloquean la misma información del candidato. Lo que cambia es cuántos créditos recibes y si puedes recargar.",
     "caption": "Qué incluye cada plan",
     "feature": "Función",
-    "picker": "Plan para comparar",
+    "picker": "Plan que quieres comparar",
     "rows": {
       "credits": "Créditos incluidos",
       "profiles": "Perfil y currículum del candidato",
-      "scorecards": "Evaluación de la entrevista con IA",
+      "scorecards": "Ficha de evaluación de la entrevista con IA",
       "recordings": "Grabación de la entrevista",
       "topUps": "Comprar créditos extra",
       "validity": "Caducidad de los créditos"
@@ -111,7 +111,7 @@
     "items": [
       {
         "q": "¿Qué obtengo con un crédito?",
-        "a": "Los créditos desbloquean candidatos que han terminado una entrevista con IA de LetsHyre. Un candidato desbloqueado te muestra su perfil completo, currículum, evaluación de IA y grabación de la entrevista. Verás cuántos créditos necesita un desbloqueo antes de confirmarlo."
+        "a": "Los créditos desbloquean candidatos que han terminado una entrevista con IA de LetsHyre. Al desbloquear a un candidato, ves su perfil completo, su currículum, su ficha de evaluación de IA y la grabación de la entrevista. Antes de confirmar, verás cuántos créditos necesita el desbloqueo."
       },
       {
         "q": "¿Caducan los créditos?",
@@ -123,17 +123,17 @@
       },
       {
         "q": "¿Cómo pago?",
-        "a": "Los pagos se hacen con Razorpay, así que puedes usar UPI, tarjeta o banca en línea. Los precios están en rupias indias y los impuestos aplicables se muestran en el pago antes de pagar."
+        "a": "Los pagos se hacen a través de Razorpay, así que puedes usar UPI, tarjeta o banca en línea. Los precios están en rupias indias y verás los impuestos aplicables antes de pagar."
       },
       {
         "q": "¿Puedo pedir un reembolso?",
-        "a": "Revisamos las solicitudes de reembolso hechas en un plazo de 7 días por pagos duplicados, errores de facturación o un problema de la plataforma que te impidió recibir lo que pagaste. Los perfiles ya desbloqueados no se reembolsan. La <refund>política de reembolso</refund> tiene todos los detalles."
+        "a": "Revisamos las solicitudes de reembolso hechas en un plazo de 7 días por pagos duplicados, errores de facturación o un problema de la plataforma que te haya impedido recibir lo que pagaste. Los perfiles que ya has desbloqueado no se pueden reembolsar. La <refund>política de reembolso</refund> tiene todos los detalles."
       }
     ]
   },
   "cta": {
     "title": "Empieza con créditos gratis.",
-    "body": "Crea una cuenta de empresa, publica un puesto y desbloquea tus primeros candidatos sin pagar nada.",
+    "body": "Crea una cuenta de empresa, publica una oferta y desbloquea a tus primeros candidatos sin pagar nada.",
     "primary": "Crear cuenta gratis",
     "secondary": "Hablar con ventas"
   },
@@ -144,11 +144,11 @@
     "retrying": "Reintentando",
     "error": {
       "title": "No pudimos cargar los precios de hoy",
-      "body": "Los planes y funciones están aquí. Vuelve a intentarlo para ver cuánto cuestan ahora."
+      "body": "Todos los planes y funciones están aquí. Vuelve a intentarlo para ver cuánto cuestan ahora."
     },
     "offline": {
-      "title": "Estás sin conexión",
-      "body": "Los precios se cargarán en cuanto vuelvas a estar en línea."
+      "title": "No tienes conexión",
+      "body": "Los precios se cargarán en cuanto recuperes la conexión."
     }
   }
 }

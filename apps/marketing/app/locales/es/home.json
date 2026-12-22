@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "LetsHyre: Contratación con IA de profesionales",
-    "description": "Contrata profesionales con experiencia con pruebas: análisis de CV por IA, entrevistas por puesto y evaluaciones."
+    "title": "LetsHyre: contratación con IA de perfiles con experiencia",
+    "description": "Contrata con pruebas. LetsHyre ordena a profesionales con experiencia con análisis de CV por IA, entrevistas por puesto y fichas que puedes comprobar."
   },
   "hero": {
     "eyebrow": "Contratación con IA para profesionales con experiencia",
     "title": "Contrata con pruebas,",
     "accent": "no con esperanzas.",
-    "description": "Cada candidato llega con un análisis de CV por IA, puntuaciones de entrevista según el puesto y la grabación completa. Lee primero las pruebas y desbloquea a quienes merecen una llamada.",
+    "description": "Cada candidato llega con un análisis de CV por IA, puntuaciones de entrevista según el puesto y la grabación completa. Mira primero las pruebas y desbloquea a quienes merezcan una llamada.",
     "ctaHiring": "Estoy contratando",
     "ctaCandidate": "Busco un puesto",
     "reassurance": "10 créditos gratis para empresas. Siempre gratis para profesionales.",
-    "photo": "Una reclutadora ilustrada revisa currículums con una lupa.",
+    "photo": "Ilustración: una reclutadora revisa currículums con una lupa.",
     "skip": "Saltar el recorrido",
     "resume": {
-      "label": "El CV de Vyshnavi Rao, como ilustración: las mismas afirmaciones de todos los CV.",
+      "label": "El currículum de Vyshnavi Rao, a modo de ejemplo: las mismas afirmaciones que en todos los currículums.",
       "kicker": "Currículum",
       "name": "Vyshnavi Rao",
       "role": "Ingeniera frontend · 7 años",
@@ -46,23 +46,23 @@
     "eyebrow": "Por qué LetsHyre",
     "title": "Un CV te dice lo que alguien",
     "claims": "afirma.",
-    "shows": "Una entrevista",
-    "interview": "te lo muestra.",
+    "shows": "te lo muestra.",
+    "interview": "Una entrevista",
     "stages": [
       {
         "label": "Lo que llega a tu mesa",
         "body": "Cientos de CV que se parecen, escritos para impresionar.",
-        "photo": "Un montón de currículums ilustrado bajo una lupa."
+        "photo": "Ilustración: un montón de currículums bajo una lupa."
       },
       {
         "label": "Lo que LetsHyre hace primero",
         "body": "Cada candidato hace una entrevista con IA según el puesto antes de que lo veas.",
-        "photo": "Un candidato ilustrado explica sus respuestas en una entrevista con IA en su portátil."
+        "photo": "Ilustración: un candidato explica sus respuestas en una entrevista con IA en su portátil."
       },
       {
         "label": "Lo que lees antes de la llamada",
-        "body": "Puntuaciones, una evaluación y la grabación, para comparar cómo piensan las personas.",
-        "photo": "Una entrevistadora y un candidato ilustrados conversan en una mesa pequeña."
+        "body": "Puntuaciones, una ficha de evaluación y la grabación, para comparar cómo piensan las personas.",
+        "photo": "Ilustración: una entrevistadora y un candidato conversan en una mesa pequeña."
       }
     ]
   },
@@ -73,35 +73,35 @@
     "steps": [
       {
         "title": "Publica una oferta",
-        "body": "Pega la descripción del puesto. LetsHyre entiende el rol, las habilidades y la experiencia que necesitas.",
-        "photo": "Una reclutadora ilustrada publica una oferta desde su tableta en su escritorio."
+        "body": "Pega la descripción del puesto. LetsHyre identifica el puesto, las habilidades y la experiencia que necesitas.",
+        "photo": "Ilustración: una reclutadora publica una oferta con su tableta en su escritorio."
       },
       {
         "title": "Encuentra candidatos en tu reserva",
-        "body": "Abre la Reserva de candidatos, selecciona la oferta que publicaste y ve a «Candidatos encontrados por la IA».",
-        "photo": "Una responsable de contratación ilustrada mira su tableta mientras se marcan los mejores perfiles entre una multitud de candidatos."
+        "body": "Abre «Reserva de candidatos», selecciona la oferta que publicaste y ve a «Candidatos encontrados por la IA».",
+        "photo": "Ilustración: una responsable de contratación mira su tableta mientras se marcan los mejores perfiles entre una multitud de candidatos."
       },
       {
         "title": "Mira el análisis de cada candidato",
         "body": "Compara candidatos por encaje IA, habilidades, encaje con el puesto, entrevistas y experiencia, y desbloquea para ver todos los detalles.",
-        "photo": "Una candidata ilustrada junto a sus puntuaciones de encaje por puesto, habilidades, entrevistas y experiencia, con el análisis completo bloqueado."
+        "photo": "Ilustración: una candidata junto a sus puntuaciones de encaje por puesto, habilidades, entrevistas y experiencia, con el análisis completo bloqueado."
       },
       {
         "title": "Contacta y contrata",
-        "body": "Accede al CV, el video de la entrevista, la evaluación y los datos del candidato desbloqueado, y luego contacta y sigue con tu proceso de contratación.",
-        "photo": "Una responsable de contratación ilustrada estrecha la mano de un candidato tras conectar en LetsHyre."
+        "body": "Accede al CV, el vídeo de la entrevista, la ficha de evaluación y los datos del candidato desbloqueado; después, contacta y sigue con tu proceso de contratación.",
+        "photo": "Ilustración: una responsable de contratación estrecha la mano de un candidato tras conectar en LetsHyre."
       }
     ],
     "cards": {
       "job": {
-        "label": "Una descripción de puesto de ingeniera frontend sénior con cuatro requisitos detectados: React, TypeScript, más de 5 años y remoto.",
+        "label": "Una descripción de un puesto de ingeniería frontend sénior con cuatro requisitos detectados: React, TypeScript, más de 5 años y remoto.",
         "kicker": "Descripción del puesto",
-        "title": "Ingeniera frontend sénior",
+        "title": "Ingeniero/a frontend sénior",
         "found": "4 requisitos detectados",
         "chips": ["React", "TypeScript", "5+ años", "Remoto"]
       },
       "shortlist": {
-        "label": "Candidatos encontrados por la IA para Ingeniera frontend sénior, ordenados por encaje IA: Vyshnavi Rao 86, Arjun Mehta 74 y Meera Shah 68.",
+        "label": "Candidatos encontrados por la IA para el puesto de ingeniería frontend sénior, ordenados por encaje IA: Vyshnavi Rao 86, Arjun Mehta 74 y Meera Shah 68.",
         "title": "Candidatos encontrados por la IA",
         "match": "Encaje IA",
         "people": [
@@ -161,10 +161,10 @@
   },
   "professionals": {
     "eyebrow": "Para profesionales",
-    "title": "Una entrevista.",
+    "title": "Una sola entrevista.",
     "accent": "Meses de visibilidad.",
-    "body": "Hizo una entrevista con IA según el puesto en la app de escritorio, cuando le vino bien. Durante 90 días su evaluación está en el banco de talento, donde la encuentran las empresas que buscan su perfil. Es gratis para profesionales.",
-    "photo": "Un profesional ilustrado bajo un foco, conectado con las empresas que lo rodean.",
+    "body": "Hizo una entrevista con IA según el puesto en la aplicación de escritorio, cuando le vino bien. Durante 90 días, su ficha de evaluación está en el banco de talento, donde la encuentran las empresas que contratan para su puesto. Es gratis para profesionales.",
+    "photo": "Ilustración: un profesional bajo un foco, conectado con las empresas que lo rodean.",
     "interviews": [
       {
         "label": "Entrevista 1",
@@ -185,11 +185,11 @@
     "download": "Descarga la app"
   },
   "pricing": {
-    "eyebrow": "Paga por desbloqueo",
+    "eyebrow": "Pago por desbloqueo",
     "title": "Paga solo por las personas",
-    "accent": "que quieres conocer.",
+    "accent": "que quieras conocer.",
     "photo": "Una fila de candidatos sobre una plataforma de LetsHyre, y el que desbloqueas se ilumina en azul.",
-    "body": "Compara a todos gratis. Un crédito desbloquea un CV, los datos de contacto y la grabación, para que contactes a tu manera.",
+    "body": "Compara a todos gratis. Un crédito desbloquea un CV, los datos de contacto y la grabación, para que contactes como prefieras.",
     "points": [
       "Sin suscripción",
       "Los créditos no caducan",
@@ -212,7 +212,7 @@
     "items": [
       {
         "q": "¿Qué es LetsHyre?",
-        "a": "LetsHyre es una plataforma de contratación con IA para profesionales con experiencia. Los candidatos se verifican con análisis de CV por IA, entrevistas con IA según el puesto y evaluaciones de habilidades, y las empresas los encuentran mediante emparejamiento con IA."
+        "a": "LetsHyre es una plataforma de contratación con IA para profesionales con experiencia. Los candidatos se verifican con análisis de CV por IA, entrevistas con IA según el puesto y fichas de evaluación de habilidades, y las empresas los encuentran mediante emparejamiento con IA."
       },
       {
         "q": "¿Para quién es LetsHyre?",
@@ -220,11 +220,11 @@
       },
       {
         "q": "¿Qué obtiene una empresa al desbloquear a un candidato?",
-        "a": "El CV, los datos de contacto, los documentos, la evaluación de habilidades por IA y la grabación completa de la entrevista. Después contactas al candidato y sigues el proceso fuera de LetsHyre."
+        "a": "El CV, los datos de contacto, los documentos, la ficha de evaluación de habilidades por IA y la grabación completa de la entrevista con IA. Después contactas con el candidato y sigues el proceso fuera de LetsHyre."
       },
       {
         "q": "¿Cómo se puntúa a los candidatos?",
-        "a": "Cada candidato hace entrevistas con IA según el puesto, y cada entrevista genera una evaluación de habilidades. LetsHyre la combina con el análisis del CV para mostrar una puntuación LetsHyre, el encaje con el puesto y el encaje de habilidades para cada rol."
+        "a": "Cada candidato hace entrevistas con IA según el puesto, y cada entrevista genera una ficha de evaluación de habilidades. LetsHyre la combina con el análisis del CV para mostrar una puntuación LetsHyre, el encaje con el puesto y el encaje de habilidades para cada puesto."
       },
       {
         "q": "¿Cuántas entrevistas puede hacer un candidato?",
@@ -248,13 +248,13 @@
     "title": "Empieza con candidatos relevantes,",
     "accent": "no con un montón de CV.",
     "description": "Y si eres tú a quien contratan, ve más allá de tu CV.",
-    "photo": "Cinco profesionales ilustrados de pie, uno al lado del otro, unidos por una red de líneas."
+    "photo": "Ilustración: cinco profesionales de pie, uno al lado del otro, unidos por una red de líneas."
   },
   "chatbot": {
     "title": "Asistente LetsHyre",
     "subtitle": "Pregúntanos lo que quieras",
     "launcherAria": "Abrir asistente de chat",
-    "greeting": "¿Preguntas sobre contratación? Pregúntame.",
+    "greeting": "¿Dudas sobre contratación? Pregúntame.",
     "dismiss": "Cerrar",
     "close": "Cerrar chat"
   }

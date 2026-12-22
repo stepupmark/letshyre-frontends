@@ -18,11 +18,11 @@
     "searchLanguage": "Buscar idioma",
     "noLanguage": "No se encontró ningún idioma",
     "logoAlt": "Inicio de LetsHyre",
-    "toggle": "Alternar navegación",
+    "toggle": "Mostrar u ocultar la navegación",
     "close": "Cerrar menú",
     "siteNavigation": "Navegación del sitio",
     "primaryAria": "Navegación principal",
-    "mobileAria": "Navegación móvil"
+    "mobileAria": "Navegación para móviles"
   },
   "footer": {
     "tagline": "Contrata a las personas adecuadas con entrevistas con IA que evalúan a los candidatos según su currículum.",
@@ -30,7 +30,7 @@
     "candidates": "Candidatos",
     "company": "Empresa",
     "legal": "Legal",
-    "stayUpdated": "Mantente actualizado",
+    "stayUpdated": "Mantente al día",
     "newsletterDesc": "Novedades del producto y consejos de contratación, más o menos una vez al mes.",
     "social": "LetsHyre en redes sociales",
     "socialLinks": {
@@ -63,10 +63,10 @@
     "emailLabel": "Dirección de correo electrónico",
     "subscribe": "Suscribirse",
     "subscribing": "Suscribiendo…",
-    "subscribed": "Suscripción guardada correctamente.",
-    "subscribeFailed": "Error al suscribirse. Por favor, inténtelo de nuevo.",
+    "subscribed": "Suscripción guardada.",
+    "subscribeFailed": "No se pudo completar la suscripción. Inténtalo de nuevo.",
     "emailRequired": "Introduce tu correo electrónico.",
-    "emailInvalid": "Introduce un correo válido, como nombre@empresa.com.",
+    "emailInvalid": "Introduce un correo válido, como name@company.com.",
     "privacy": "Puedes darte de baja cuando quieras. Lee nuestra <pp>política de privacidad</pp>."
   },
   "pageState": {
