@@ -8,13 +8,13 @@
     "invite_link": "رابط الدعوة"
   },
   "library": {
-    "starter": "جاهز",
+    "starter": "قالب جاهز",
     "subject": "الموضوع:",
     "copy": "إنشاء نسخة",
     "edit": "تعديل",
     "send": "إرسال الدعوات",
     "delete": "حذف",
-    "actions": "إجراءات لـ {{name}}",
+    "actions": "إجراءات {{name}}",
     "emptyTitle": "لا توجد قوالب خاصة بك بعد",
     "errorTitle": "لم يتم تحميل قوالبك.",
     "tabs": {
@@ -72,7 +72,7 @@
     "subject": "اكتب موضوعًا لا يتجاوز 200 حرف.",
     "body": "اكتب الرسالة التي سيقرؤها المرشحون.",
     "inviteLink": "أضف رابط الدعوة ليتمكن المرشحون من بدء مقابلتهم.",
-    "unknown": "احذف الحقول التي لا تملؤها LetsHyre؛ وهي معروضة باللون الأحمر."
+    "unknown": "احذف الحقول التي لا يملؤها LetsHyre؛ وهي معروضة باللون الأحمر."
   },
   "toolbar": {
     "label": "التنسيق",
@@ -103,8 +103,8 @@
   "link": {
     "addTitle": "إضافة رابط",
     "editTitle": "تعديل الرابط",
-    "lead": "اختر إلى أين يأخذ الرابط المرشح.",
-    "target": "يذهب الرابط إلى",
+    "lead": "اختر الصفحة التي يفتحها الرابط للمرشح.",
+    "target": "وجهة الرابط",
     "invite": "رابط الدعوة",
     "web": "عنوان ويب",
     "inviteHint": "يحصل كل مرشح على رابط خاص به للتسجيل وبدء المقابلة.",
@@ -117,7 +117,7 @@
   "button": {
     "addTitle": "إضافة زر",
     "editTitle": "تعديل الزر",
-    "lead": "الزر أوضح من الرابط. استخدمه للإجراء الرئيسي.",
+    "lead": "الزر أبرز من الرابط. استخدمه للإجراء الرئيسي.",
     "label": "نص الزر",
     "defaultLabel": "ابدأ مقابلتك",
     "labelError": "اكتب نص الزر.",
@@ -129,7 +129,7 @@
     "insert": "إضافة الزر",
     "apply": "حفظ الزر",
     "remove": "إزالة الزر",
-    "linksTo": "يؤدي إلى"
+    "linksTo": "وجهة الرابط"
   },
   "preview": {
     "title": "معاينة",
@@ -140,13 +140,13 @@
     "to": "إلى",
     "subject": "الموضوع",
     "noSubject": "لا يوجد موضوع بعد",
-    "frame": "معاينة البريد",
+    "frame": "معاينة رسالة البريد الإلكتروني",
     "sampleLegend": "معاينة باسم",
     "sampleName": "Alex Morgan",
     "sampleRole": "Backend Engineer",
     "sampleCompany": "شركتك",
     "sampleSender": "أنت",
-    "sheetLead": "البريد الذي يصل إلى المرشح مع تغييراتك غير المحفوظة. غيّر المثال لتراه لشخص آخر."
+    "sheetLead": "البريد الذي يصل إلى المرشح مع تغييراتك غير المحفوظة. غيّر بيانات المثال لترى كيف يبدو لمرشح آخر."
   },
   "ready": {
     "unknown": "حقول غير معروفة: {{fields}}",
@@ -160,7 +160,7 @@
   },
   "leave": {
     "title": "المغادرة دون حفظ؟",
-    "body": "ستفقد تغييراتك على هذا القالب.",
+    "body": "ستفقد التغييرات التي أجريتها على هذا القالب.",
     "confirm": "المغادرة دون حفظ"
   },
   "send": {
@@ -184,16 +184,16 @@
     "fileWrongType": "استخدم ملف .csv أو .txt أو .xlsx.",
     "fileUnreadable": "تعذّرت قراءة الملف. احفظه بصيغة CSV وحاول مرة أخرى.",
     "fileNoEmails": "لم يُعثر على عناوين بريد إلكتروني في {{name}}.",
-    "importHint": "شخص واحد في كل سطر، مع الاسم والبريد الإلكتروني. CSV أو TXT أو Excel، حتى 1 ميغابايت.",
+    "importHint": "شخص واحد في كل سطر، مع الاسم والبريد الإلكتروني. ملف CSV أو TXT أو Excel بحجم 1 ميغابايت كحد أقصى.",
     "sample": "تنزيل نموذج",
     "reportAdded_zero": "لم يُضف أحد",
-    "reportAdded_one": "أُضيف واحد",
-    "reportAdded_two": "أُضيف اثنان",
+    "reportAdded_one": "أُضيف مرشح واحد",
+    "reportAdded_two": "أُضيف مرشحان",
     "reportAdded_few": "أُضيف {{count}}",
     "reportAdded_many": "أُضيف {{count}}",
     "reportAdded_other": "أُضيف {{count}}",
     "clear": "مسح القائمة",
-    "cleared": "أُفرغت القائمة",
+    "cleared": "مُسحت القائمة",
     "overLimit": "أرسل إلى {{max}} مرشح كحد أقصى في كل مرة.",
     "nameFor": "اسم {{email}}",
     "namePlaceholder": "أضف اسمًا",
@@ -213,8 +213,8 @@
     "errors": {
       "template": "اختر قالبًا لإرساله.",
       "none": "أضف مرشحًا واحدًا على الأقل.",
-      "names": "أعطِ كل مرشح اسمًا؛ يُستخدم في التحية.",
-      "role": "أدخل المسمى الوظيفي للمقابلة."
+      "names": "أدخل اسم كل مرشح؛ نستخدمه في التحية.",
+      "role": "أدخل المسمى الوظيفي الذي ستُجرى المقابلة له."
     },
     "listNone": "لا يوجد مرشحون بعد.",
     "sampleNote": "تستخدم المعاينة بيانات شركة تجريبية.",
@@ -233,12 +233,12 @@
     "reportUnread_few": "غير صالح: {{count}}",
     "reportUnread_many": "غير صالح: {{count}}",
     "reportUnread_other": "غير صالح: {{count}}",
-    "reportOverflow_zero": "فوق الحد، بقيت في المربع: {{count}}",
-    "reportOverflow_one": "فوق الحد، بقيت في المربع: {{count}}",
-    "reportOverflow_two": "فوق الحد، بقيت في المربع: {{count}}",
-    "reportOverflow_few": "فوق الحد، بقيت في المربع: {{count}}",
-    "reportOverflow_many": "فوق الحد، بقيت في المربع: {{count}}",
-    "reportOverflow_other": "فوق الحد، بقيت في المربع: {{count}}",
+    "reportOverflow_zero": "تجاوز الحد وبقي في المربع: {{count}}",
+    "reportOverflow_one": "تجاوز الحد وبقي في المربع: {{count}}",
+    "reportOverflow_two": "تجاوز الحد وبقي في المربع: {{count}}",
+    "reportOverflow_few": "تجاوز الحد وبقي في المربع: {{count}}",
+    "reportOverflow_many": "تجاوز الحد وبقي في المربع: {{count}}",
+    "reportOverflow_other": "تجاوز الحد وبقي في المربع: {{count}}",
     "leftover_zero": "لا يوجد مرشحون من مسودتك الأخيرة في القائمة.",
     "leftover_one": "لا يزال مرشح واحد من مسودتك الأخيرة في القائمة.",
     "leftover_two": "لا يزال مرشحان من مسودتك الأخيرة في القائمة.",
@@ -254,12 +254,12 @@
     "imported_few": "تم استيراد المرشحين من {{name}}: {{count}}",
     "imported_many": "تم استيراد المرشحين من {{name}}: {{count}}",
     "imported_other": "تم استيراد المرشحين من {{name}}: {{count}}",
-    "importedSome_zero": "تم استيراد {{count}} من {{total}} من {{name}}",
-    "importedSome_one": "تم استيراد {{count}} من {{total}} من {{name}}",
-    "importedSome_two": "تم استيراد {{count}} من {{total}} من {{name}}",
-    "importedSome_few": "تم استيراد {{count}} من {{total}} من {{name}}",
-    "importedSome_many": "تم استيراد {{count}} من {{total}} من {{name}}",
-    "importedSome_other": "تم استيراد {{count}} من {{total}} من {{name}}",
+    "importedSome_zero": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
+    "importedSome_one": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
+    "importedSome_two": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
+    "importedSome_few": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
+    "importedSome_many": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
+    "importedSome_other": "تم استيراد {{count}} من أصل {{total}} من الملف {{name}}",
     "importedNone": "كل من في {{name}} موجود بالفعل في القائمة",
     "importFull": "القائمة ممتلئة، لذا لم تتم إضافة أحد من {{name}}",
     "importing": "جارٍ الاستيراد…",
@@ -274,16 +274,16 @@
     "titleSent_many": "دعوة في الطريق",
     "titleSent_other": "دعوة في الطريق",
     "titleNone": "لم تُرسَل أي دعوات",
-    "missedTitle_zero": "لم يفشل شيء",
-    "missedTitle_one": "لم تُرسَل دعوة واحدة",
-    "missedTitle_two": "لم تُرسَل دعوتان",
-    "missedTitle_few": "لم تُرسَل {{count}} دعوات",
-    "missedTitle_many": "لم تُرسَل {{count}} دعوة",
-    "missedTitle_other": "لم تُرسَل {{count}} دعوة",
+    "missedTitle_zero": "أُرسلت جميع الدعوات",
+    "missedTitle_one": "تعذّر إرسال دعوة واحدة",
+    "missedTitle_two": "تعذّر إرسال دعوتين",
+    "missedTitle_few": "تعذّر إرسال {{count}} دعوات",
+    "missedTitle_many": "تعذّر إرسال {{count}} دعوة",
+    "missedTitle_other": "تعذّر إرسال {{count}} دعوة",
     "queuedTitle": "أُرسلت إلى",
     "again": "إرسال دفعة أخرى",
     "done": "العودة إلى الدعوات",
-    "missedNote": "مدعو مسبقًا أو لا يمكنه استلام البريد.",
+    "missedNote": "تمت دعوتهم سابقًا أو يتعذّر عليهم استلام البريد الإلكتروني.",
     "tryAgain": "حاول مرة أخرى",
     "log": "عرض سجلات التسليم"
   },
@@ -296,12 +296,12 @@
   "failure": {
     "network": "تحقق من اتصالك وحاول مرة أخرى.",
     "busy": "طلبات كثيرة جدًا. انتظر دقيقة وحاول مرة أخرى.",
-    "server": "حدث خطأ من جهتنا. حاول مرة أخرى بعد قليل.",
+    "server": "حدث خطأ من جانبنا. حاول مرة أخرى بعد قليل.",
     "refused": "تحقق من البيانات وحاول مرة أخرى."
   },
   "log": {
     "title": "سجلات التسليم",
-    "lead": "كل رسائل الدعوة التي أرسلتها، الأحدث أولًا.",
+    "lead": "كل رسائل الدعوة التي أرسلتها، من الأحدث إلى الأقدم.",
     "back": "القوالب",
     "columns": {
       "recipient": "المستلم",
