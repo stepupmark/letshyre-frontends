@@ -4,11 +4,11 @@
     "candidate_name": "候補者名",
     "job_role": "職種",
     "employer_company_name": "会社名",
-    "sender_name": "あなたの名前",
+    "sender_name": "差出人名",
     "invite_link": "招待リンク"
   },
   "library": {
-    "starter": "スターター",
+    "starter": "基本テンプレート",
     "subject": "件名：",
     "copy": "コピーを作成",
     "edit": "編集",
@@ -19,16 +19,16 @@
     "errorTitle": "テンプレートを読み込めませんでした。",
     "tabs": {
       "label": "テンプレートの種類",
-      "yours": "自社のテンプレート",
-      "letshyre": "LetsHyreのテンプレート"
+      "yours": "自社用",
+      "letshyre": "LetsHyre提供"
     },
     "inactive": "無効",
     "editedOn": "{{date}}に編集",
     "sendOne": "送信",
     "emptyAction": "LetsHyreのテンプレートを見る",
-    "emptyHint": "スターターをコピーして自分用を作成できます。",
+    "emptyHint": "基本テンプレートをコピーして、自社用のテンプレートを作成できます。",
     "errorRetry": "接続を確認して、もう一度お試しください。",
-    "log": "配信ログ"
+    "log": "送信履歴"
   },
   "copy": {
     "title": "コピーを作成",
@@ -41,10 +41,10 @@
   "delete": {
     "title": "「{{name}}」を削除しますか？",
     "confirm": "テンプレートを削除",
-    "note": "チーム全員から削除されます。送信済みの招待には影響しません。"
+    "note": "チーム全員のテンプレートから削除されます。送信済みの招待には影響しません。"
   },
   "toast": {
-    "copied": "「{{name}}」を編集できます",
+    "copied": "「{{name}}」を編集できるようになりました",
     "deleted": "「{{name}}」を削除しました",
     "saved": "テンプレートを保存しました"
   },
@@ -53,11 +53,11 @@
     "subject": "件名",
     "subjectPlaceholder": "候補者の受信トレイに表示される件名",
     "body": "本文",
-    "bodyPlaceholder": "招待文を書きましょう。{{ と入力すると候補者名などのフィールドを挿入できます。",
+    "bodyPlaceholder": "招待文を入力してください。{{ と入力すると、候補者名などの項目を挿入できます。",
     "editButton": "ボタンを編集",
     "save": "変更を保存",
     "saving": "保存中…",
-    "copyToEdit": "コピーして編集",
+    "copyToEdit": "コピーを作成して編集",
     "fidelityConvert": "変換して編集",
     "missingTitle": "このテンプレートは見つかりません",
     "missingBody": "チームの誰かが削除した可能性があります。",
@@ -65,14 +65,14 @@
     "unsaved": "未保存の変更があります",
     "saved": "すべての変更を保存しました",
     "preview": "プレビュー",
-    "fidelityNote": "このレイアウトはここでは編集できません。変換すると文章は残り、レイアウトは簡略化されます。"
+    "fidelityNote": "このレイアウトはここでは編集できません。変換すると文章はそのまま残り、レイアウトは簡略化されます。"
   },
   "errors": {
     "name": "120文字以内で名前を付けてください。",
     "subject": "200文字以内で件名を入力してください。",
     "body": "候補者が読む本文を入力してください。",
-    "inviteLink": "候補者が面接を始められるよう招待リンクを入れてください。",
-    "unknown": "LetsHyreが差し込まないフィールドを削除してください（赤で表示）。"
+    "inviteLink": "候補者が面接を始められるよう、招待リンクを追加してください。",
+    "unknown": "LetsHyreが自動入力しない項目を削除してください（赤で表示されています）。"
   },
   "toolbar": {
     "label": "書式",
@@ -81,12 +81,12 @@
     "bullets": "箇条書き",
     "numbers": "番号付きリスト",
     "link": "リンク",
-    "insertField": "フィールド",
-    "insertFieldHint": "または入力",
-    "fields": "候補者ごとに差し込まれるフィールド",
-    "noFields": "一致するフィールドはありません",
+    "insertField": "差し込み項目",
+    "insertFieldHint": "または次を入力：",
+    "fields": "候補者ごとに自動入力される項目",
+    "noFields": "一致する項目はありません",
     "button": "ボタン",
-    "callout": "ヘルプ枠",
+    "callout": "ヘルプボックス",
     "undo": "元に戻す",
     "redo": "やり直す",
     "keys": {
@@ -103,11 +103,11 @@
   "link": {
     "addTitle": "リンクを追加",
     "editTitle": "リンクを編集",
-    "lead": "リンクの移動先を選んでください。",
+    "lead": "候補者がリンクを開いたときの移動先を選んでください。",
     "target": "リンク先",
     "invite": "招待リンク",
     "web": "Webアドレス",
-    "inviteHint": "候補者ごとに、登録して面接を始めるための専用リンクが届きます。",
+    "inviteHint": "候補者ごとに、登録して面接を始めるための専用リンクが発行されます。",
     "url": "Webアドレス",
     "urlPlaceholder": "https://",
     "urlError": "https:// で始まる完全なアドレスを入力してください",
@@ -117,13 +117,13 @@
   "button": {
     "addTitle": "ボタンを追加",
     "editTitle": "ボタンを編集",
-    "lead": "ボタンはリンクより目立ちます。主な操作に使いましょう。",
+    "lead": "ボタンはリンクより目立ちます。最も重要な操作に使いましょう。",
     "label": "ボタンの文言",
     "defaultLabel": "面接を始める",
     "labelError": "ボタンの文言を入力してください。",
     "style": "スタイル",
     "tones": {
-      "primary": "プライマリ",
+      "primary": "メイン",
       "dark": "ダーク"
     },
     "insert": "ボタンを追加",
@@ -134,22 +134,22 @@
   "preview": {
     "title": "プレビュー",
     "device": "プレビューのサイズ",
-    "desktop": "デスクトップ",
+    "desktop": "パソコン",
     "phone": "スマートフォン",
     "from": "差出人",
     "to": "宛先",
     "subject": "件名",
     "noSubject": "件名が未入力です",
     "frame": "メールのプレビュー",
-    "sampleLegend": "表示する内容",
+    "sampleLegend": "プレビューの宛先",
     "sampleName": "Alex Morgan",
-    "sampleRole": "Backend Engineer",
-    "sampleCompany": "あなたの会社",
-    "sampleSender": "あなた",
-    "sheetLead": "候補者に届くメールを未保存の変更込みで表示します。サンプルを変えると別の人として確認できます。"
+    "sampleRole": "バックエンドエンジニア",
+    "sampleCompany": "自社名",
+    "sampleSender": "差出人名",
+    "sheetLead": "候補者に届くメールを、未保存の変更も含めて表示しています。サンプルを変えると、別の候補者宛ての表示を確認できます。"
   },
   "ready": {
-    "unknown": "不明なフィールド: {{fields}}",
+    "unknown": "不明な項目：{{fields}}",
     "needSubject": "件名を追加してください",
     "needInvite": "招待リンクを追加してください"
   },
@@ -178,21 +178,21 @@
     "paste": "候補者を追加",
     "pastePlaceholder": "Jane Doe <jane@example.com>\njohn@example.com, John Smith",
     "add": "リストに追加",
-    "import": "ファイルを読み込む",
-    "dropHere": "ここにファイルをドロップして読み込む",
+    "import": "ファイルをインポート",
+    "dropHere": "ここにファイルをドロップしてインポート",
     "fileTooLarge": "ファイルが1 MBを超えています。分割してアップロードしてください。",
-    "fileWrongType": ".csv、.txt、または .xlsx ファイルを使ってください。",
-    "fileUnreadable": "ファイルを読み込めませんでした。CSV で保存してもう一度お試しください。",
-    "fileNoEmails": "{{name}} にメールアドレスが見つかりません。",
-    "importHint": "1行に1人、名前とメールアドレスを記入。CSV、TXT、Excel(1 MBまで)。",
+    "fileWrongType": ".csv、.txt、または .xlsxファイルを使ってください。",
+    "fileUnreadable": "ファイルを読み込めませんでした。CSVで保存してもう一度お試しください。",
+    "fileNoEmails": "{{name}}にメールアドレスが見つかりません。",
+    "importHint": "1行に1人ずつ、名前とメールアドレスを記入してください。CSV、TXT、Excel（1 MBまで）。",
     "sample": "サンプルをダウンロード",
     "reportAdded_other": "{{count}}件追加",
     "clear": "リストを空にする",
     "cleared": "リストを空にしました",
-    "overLimit": "一度に送れるのは{{max}}人までです。",
-    "nameFor": "{{email}} の名前",
+    "overLimit": "一度に送信できるのは{{max}}人までです。",
+    "nameFor": "{{email}}の名前",
     "namePlaceholder": "名前を追加",
-    "remove": "{{email}} を削除",
+    "remove": "{{email}}を削除",
     "summaryTemplate": "テンプレート",
     "summaryRole": "職種",
     "prevCandidate": "前の候補者",
@@ -203,54 +203,54 @@
     "errors": {
       "template": "送信するテンプレートを選んでください。",
       "none": "候補者を1人以上追加してください。",
-      "names": "全員に名前を入れてください。呼びかけに使います。",
-      "role": "面接の職種を入力してください。"
+      "names": "候補者全員の名前を入力してください。メールの宛名に使います。",
+      "role": "面接の対象となる職種を入力してください。"
     },
     "listNone": "候補者はまだいません。",
-    "sampleNote": "プレビューはサンプルの会社情報を使っています。",
-    "highlightFields": "差し込み項目を強調",
+    "sampleNote": "プレビューにはサンプルの会社情報を使用しています。",
+    "highlightFields": "差し込み項目を強調表示",
     "notReady": "未完成",
     "fix": "修正",
-    "reportRepeat_other": "重複 {{count}}件",
-    "reportUnread_other": "無効 {{count}}件",
-    "reportOverflow_other": "上限超過(入力欄に残しています):{{count}}",
-    "leftover_other": "前回の下書きの候補者 {{count}} 人がまだリストにいます。",
-    "leftoverKeep": "このまま使う",
-    "leftoverClear": "最初からやり直す",
-    "removed": "{{email}} を削除しました",
-    "imported_other": "{{name}} から候補者を {{count}} 人インポートしました",
-    "importedSome_other": "{{name}} から {{total}} 人中 {{count}} 人をインポートしました",
-    "importedNone": "{{name}} の全員がすでにリストにいます",
-    "importFull": "リストが上限に達しているため、{{name}} から誰も追加されませんでした",
+    "reportRepeat_other": "重複{{count}}件",
+    "reportUnread_other": "無効{{count}}件",
+    "reportOverflow_other": "上限超過{{count}}件（入力欄に残っています）",
+    "leftover_other": "前回の下書きの候補者{{count}}人がリストに残っています。",
+    "leftoverKeep": "そのまま残す",
+    "leftoverClear": "空にして始める",
+    "removed": "{{email}}を削除しました",
+    "imported_other": "{{name}}から候補者を{{count}}人インポートしました",
+    "importedSome_other": "{{name}}から{{total}}人中{{count}}人をインポートしました",
+    "importedNone": "{{name}}の全員がすでにリストにいます",
+    "importFull": "リストが上限に達しているため、{{name}}から誰も追加されませんでした",
     "importing": "インポート中…",
     "oneFileOnly": "最初のファイルだけをインポートしました",
-    "fileEmpty": "{{name}} は空です。"
+    "fileEmpty": "{{name}}は空です。"
   },
   "result": {
     "titleSent_other": "件の招待を送信しました",
     "titleNone": "招待は送信されませんでした",
     "missedTitle_other": "{{count}}件は送信されませんでした",
     "queuedTitle": "送信先",
-    "again": "別のグループに送信",
+    "again": "続けて別の招待を送信",
     "done": "招待一覧に戻る",
-    "missedNote": "招待済みか、メールを受信できません。",
+    "missedNote": "招待済みか、メールを受信できないアドレスです。",
     "tryAgain": "再試行",
-    "log": "配信ログを見る"
+    "log": "送信履歴を見る"
   },
   "failed": {
-    "copy": "コピーは作成されませんでした",
-    "delete": "テンプレートは削除されませんでした",
-    "save": "変更は保存されませんでした",
-    "send": "送信されていません"
+    "copy": "コピーを作成できませんでした",
+    "delete": "テンプレートを削除できませんでした",
+    "save": "変更を保存できませんでした",
+    "send": "送信できませんでした"
   },
   "failure": {
     "network": "接続を確認してもう一度お試しください。",
     "busy": "リクエストが多すぎます。1分ほど待ってからもう一度お試しください。",
-    "server": "こちらで問題が発生しました。しばらくしてからもう一度お試しください。",
+    "server": "システム側で問題が発生しました。しばらくしてからもう一度お試しください。",
     "refused": "内容を確認してもう一度お試しください。"
   },
   "log": {
-    "title": "配信ログ",
+    "title": "送信履歴",
     "lead": "送信した招待メールの一覧です。新しい順に表示します。",
     "back": "テンプレート",
     "columns": {
@@ -266,12 +266,12 @@
     },
     "deletedTemplate": "削除されたテンプレート",
     "emptyTitle": "まだ招待を送信していません",
-    "emptyBody": "候補者に送信したメールが、配信ステータスとともにここに表示されます。",
-    "errorTitle": "配信ログを読み込めませんでした。",
+    "emptyBody": "候補者に送信したメールが、送信状況とともにここに表示されます。",
+    "errorTitle": "送信履歴を読み込めませんでした。",
     "errorBody": "接続を確認して、もう一度お試しください。",
     "detail": {
       "description": "招待メール",
-      "failedTitle": "このメールは配信されませんでした",
+      "failedTitle": "このメールは届きませんでした",
       "noReason": "メールサービスから理由は返されませんでした。"
     }
   }

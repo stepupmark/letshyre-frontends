@@ -1,11 +1,11 @@
 {
-  "eyebrow": "会社の設定",
+  "eyebrow": "会社情報の設定",
   "title": "会社について教えてください",
   "lead": "3ステップで約5分です。",
   "steps": {
     "company": "会社情報",
     "kyc": "KYC",
-    "overview": "確認"
+    "overview": "内容の確認"
   },
   "fields": {
     "companyName": "会社名",
@@ -13,20 +13,20 @@
     "officialEmail": "公式メールアドレス",
     "industry": "業界",
     "industryPlaceholder": "業界を選択",
-    "linkedin": "会社の LinkedIn ページ",
-    "description": "どんな事業をしていますか？",
+    "linkedin": "会社のLinkedInページ",
+    "description": "事業内容",
     "descriptionHint": "150文字以上。",
     "descriptionCount": "{{count}} / {{limit}}",
     "address": "登記上の住所",
-    "addressLine": "番地",
+    "addressLine": "町名・番地",
     "city": "市区町村",
     "state": "州",
-    "pin": "PINコード",
+    "pin": "郵便番号（PINコード）",
     "logo": "会社ロゴ",
-    "logoHint": "正方形がおすすめです"
+    "logoHint": "正方形の画像がおすすめです"
   },
   "documents": {
-    "logoNotSquare": "このロゴは {{width}} × {{height}} です。正方形で表示するため、正方形のロゴがおすすめです。"
+    "logoNotSquare": "このロゴは{{width}} × {{height}}です。正方形で表示するため、正方形のロゴがおすすめです。"
   },
   "submitting": "書類をアップロード中… {{percent}}%",
   "submitFailed": "情報を送信できませんでした。入力内容は残っているので、もう一度お試しください。",
@@ -34,15 +34,15 @@
     "nameRequired": "会社名を入力してください",
     "nameMin": "有効な会社名を入力してください",
     "nameMax": "有効な会社名を入力してください",
-    "websiteRequired": "ウェブサイトを入力してください",
-    "website": "有効なウェブアドレスを入力してください",
+    "websiteRequired": "WebサイトのURLを入力してください",
+    "website": "有効なURLを入力してください",
     "emailRequired": "公式メールアドレスを入力してください",
     "email": "有効なメールアドレスを入力してください",
     "industry": "業界を選んでください",
-    "linkedinRequired": "会社の LinkedIn ページを入力してください",
-    "linkedin": "有効な LinkedIn ページのアドレスを入力してください",
-    "linkedinDomain": "会社の linkedin.com ページを使ってください",
-    "linkedinAdmin": "会社の公開 LinkedIn ページを入力してください",
+    "linkedinRequired": "会社のLinkedInページを入力してください",
+    "linkedin": "有効なLinkedInページのURLを入力してください",
+    "linkedinDomain": "会社のlinkedin.comページを使ってください",
+    "linkedinAdmin": "会社の公開LinkedInページを入力してください",
     "descriptionRequired": "会社の事業内容を入力してください",
     "description": "150文字以上で入力してください",
     "descriptionMax": "500文字以内で入力してください",
@@ -51,49 +51,49 @@
     "incorporationRequired": "設立証明書を追加してください",
     "udyamRequired": "Udyam登録番号を入力してください",
     "udyam": "有効なUdyam登録番号を入力してください",
-    "addressRequired": "番地を入力してください",
-    "address": "有効な番地を入力してください",
+    "addressRequired": "町名・番地を入力してください",
+    "address": "有効な町名・番地を入力してください",
     "cityRequired": "市区町村を入力してください",
     "city": "有効な市区町村を入力してください",
     "stateRequired": "州を入力してください",
     "state": "有効な州を入力してください",
-    "pinRequired": "PIN コードを入力してください",
-    "pin": "有効な PIN コードを入力してください",
+    "pinRequired": "郵便番号を入力してください",
+    "pin": "有効な郵便番号を入力してください",
     "logoRequired": "会社のロゴを追加してください",
-    "fileInvalid": "対応している形式で 5 MB までのファイルを使ってください"
+    "fileInvalid": "対応している形式で5 MBまでのファイルを使ってください"
   },
   "kyc": {
-    "document": "事業の証明",
+    "document": "事業証明書類",
     "documentPlaceholder": "書類を選択",
     "proof": "書類",
     "options": {
-      "gst": "GST 証明書",
+      "gst": "GST証明書",
       "incorporation": "設立証明書",
       "udyam": "Udyam登録番号"
     }
   },
   "done": {
-    "title": "ありがとうございます。情報を受け取りました",
+    "title": "ありがとうございます。情報を受け付けました",
     "lead": "書類の確認中も、アカウントはご利用いただけます。",
     "nextHeading": "このあとの流れ",
     "postJob": "最初の求人を掲載",
     "dashboard": "ダッシュボードへ",
     "timeline": {
       "submitted": {
-        "title": "情報を送信しました",
+        "title": "情報の送信完了",
         "body": "会社情報と書類を受け取りました。"
       },
       "review": {
         "title": "確認中",
-        "body": "チームが書類を確認します。不足があれば {{email}} にメールします。"
+        "body": "担当チームが書類を確認します。不足があれば{{email}}にメールでお知らせします。"
       },
       "verified": {
         "title": "確認済み",
-        "body": "完了したらメールでお知らせします。それまでの間も求人の掲載や候補者の閲覧ができます。"
+        "body": "確認が完了したらメールでお知らせします。それまでの間も、求人の掲載や候補者の閲覧ができます。"
       },
       "rejected": {
         "title": "修正が必要",
-        "body": "いくつかの情報を見直す必要があります。修正内容は {{email}} にメールでお知らせします。"
+        "body": "いくつかの情報を見直す必要があります。修正内容は{{email}}にメールでお知らせします。"
       }
     },
     "fixDetails": "会社情報を更新"
@@ -104,7 +104,7 @@
   },
   "overview": {
     "lead": "送信する前に内容を確認してください。",
-    "submit": "確認のために送信",
+    "submit": "送信して審査を依頼",
     "missing": "未入力"
   }
 }

@@ -1,10 +1,10 @@
 {
   "skipToContent": "メインコンテンツへスキップ",
-  "copyright": "© {{year}} LetsHyre. 無断転載を禁じます。",
+  "copyright": "© {{year}} LetsHyre. All rights reserved.",
   "nav": {
     "interviewGuide": "面接ガイド",
-    "employerGuide": "採用担当者ガイド",
-    "candidateGuide": "候補者ガイド",
+    "employerGuide": "企業向けガイド",
+    "candidateGuide": "候補者向けガイド",
     "interviewGuideDesc": "AI面接の受け方をステップごとに解説",
     "employerGuideDesc": "LetsHyreでの採用の流れを、登録から候補者の絞り込みまで解説",
     "candidateGuideDesc": "登録から面接当日まで、LetsHyreの使い方を解説",
@@ -17,32 +17,32 @@
     "language": "言語を変更",
     "searchLanguage": "言語を検索",
     "noLanguage": "該当する言語がありません",
-    "logoAlt": "LetsHyre ホーム",
-    "toggle": "ナビゲーションの切り替え",
+    "logoAlt": "LetsHyreホーム",
+    "toggle": "メニューを開閉",
     "close": "メニューを閉じる",
     "siteNavigation": "サイトナビゲーション",
     "primaryAria": "メインナビゲーション",
     "mobileAria": "モバイルナビゲーション"
   },
   "footer": {
-    "tagline": "履歴書に基づいて候補者を評価する AI 面接で、最適な人材を採用しましょう。",
+    "tagline": "履歴書に基づいて候補者を評価するAI面接で、最適な人材を採用しましょう。",
     "product": "製品",
     "candidates": "候補者",
     "company": "会社",
     "legal": "法的情報",
     "stayUpdated": "最新情報を受け取る",
     "newsletterDesc": "製品ニュースと採用のヒントを月1回ほどお届けします。",
-    "social": "LetsHyre のソーシャルメディア",
+    "social": "LetsHyreのソーシャルメディア",
     "socialLinks": {
-      "linkedin": "LinkedIn の LetsHyre",
-      "x": "X の LetsHyre",
-      "instagram": "Instagram の LetsHyre",
-      "youtube": "YouTube の LetsHyre"
+      "linkedin": "LetsHyreのLinkedIn",
+      "x": "LetsHyreのX",
+      "instagram": "LetsHyreのInstagram",
+      "youtube": "LetsHyreのYouTube"
     },
     "links": {
       "interviewGuide": "面接ガイド",
-      "employerGuide": "採用担当者ガイド",
-      "candidateGuide": "候補者ガイド",
+      "employerGuide": "企業向けガイド",
+      "candidateGuide": "候補者向けガイド",
       "downloadApp": "アプリをダウンロード",
       "pricing": "料金",
       "about": "会社概要",
@@ -56,7 +56,7 @@
     },
     "nav": "フッター",
     "opensApp": "（LetsHyreアプリが開きます）",
-    "cookieSettings": "Cookie の設定"
+    "cookieSettings": "Cookieの設定"
   },
   "newsletter": {
     "emailPlaceholder": "name@company.com",
@@ -64,45 +64,45 @@
     "subscribe": "登録する",
     "subscribing": "登録中…",
     "subscribed": "登録が完了しました。",
-    "subscribeFailed": "登録に失敗しました。もう一度お試しください。",
+    "subscribeFailed": "登録できませんでした。もう一度お試しください。",
     "emailRequired": "メールアドレスを入力してください。",
-    "emailInvalid": "name@company.com のような有効なメールアドレスを入力してください。",
-    "privacy": "配信はいつでも停止できます。<pp>プライバシーポリシー</pp>をご確認ください。"
+    "emailInvalid": "name@company.comのような有効なメールアドレスを入力してください。",
+    "privacy": "配信はいつでも停止できます。詳しくは<pp>プライバシーポリシー</pp>をご覧ください。"
   },
   "pageState": {
     "loading": "ページを読み込んでいます"
   },
   "notFound": {
-    "label": "エラー 404",
+    "label": "エラー404",
     "title": "このページは存在しません",
-    "body": "リンクが壊れているか、ページが移動した可能性があります。アドレスを確認して、もう一度お試しください。",
+    "body": "リンクが間違っているか、ページが移動した可能性があります。アドレスを確認して、もう一度お試しください。",
     "goHome": "ホームへ",
     "goBack": "戻る",
     "inEnglish": "英語で読む",
     "moved": "新しいページへ移動",
-    "report": "このリンクは動くはずだと思いますか？<report>お知らせください</report>。",
-    "reportSubject": "letshyre.ai のリンク切れ"
+    "report": "リンクに問題がある場合は<report>お知らせください</report>。",
+    "reportSubject": "letshyre.aiのリンク切れ"
   },
   "error": {
     "label": "エラー",
     "title": "ページを読み込めませんでした",
-    "body": "こちら側で問題が発生しました。再読み込みしてもう一度お試しください。問題が続く場合はお問い合わせください。",
+    "body": "システム側で問題が発生しました。再読み込みしてもう一度お試しください。問題が続く場合はお問い合わせください。",
     "retry": "再試行",
     "goHome": "ホームへ",
     "report": "まだ解決しない場合は<report>お知らせください</report>。",
-    "reportSubject": "letshyre.ai のページエラー",
-    "reference": "エラー ID {{id}}",
+    "reportSubject": "letshyre.aiのページエラー",
+    "reference": "エラーID {{id}}",
     "details": "技術的な詳細"
   },
   "consent": {
-    "label": "Cookie の設定",
-    "body": "サインイン状態の維持と、サイトの利用状況の把握のために Cookie を使用しています。分析用の Cookie は、同意された場合にのみ設定されます。<0>プライバシーポリシー</0>",
+    "label": "Cookieの設定",
+    "body": "ログイン状態の維持と、サイトの利用状況の把握のためにCookieを使用しています。分析用Cookieは、同意いただいた場合にのみ設定されます。<0>プライバシーポリシー</0>",
     "accept": "同意する",
     "reject": "拒否する"
   },
   "legal": {
     "related": "関連ドキュメント",
-    "manageCookies": "Cookie の設定を管理",
+    "manageCookies": "Cookieの設定を管理",
     "copyLink": "{{title}}へのリンクをコピー",
     "linkCopied": "リンクをコピーしました",
     "progress": "{{current}} / {{total}}"
@@ -113,7 +113,7 @@
     "contact": "お問い合わせ"
   },
   "theme": {
-    "toggle": "ライトテーマとダークテーマを切り替える"
+    "toggle": "ライトテーマとダークテーマを切り替え"
   },
   "furtherReading": "関連記事"
 }

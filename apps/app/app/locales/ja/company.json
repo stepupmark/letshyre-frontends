@@ -1,7 +1,7 @@
 {
   "title": "会社プロフィール",
-  "unnamed": "あなたの会社",
-  "jobs_other": "掲載 {{count}} 件中 {{open}} 件募集中",
+  "unnamed": "会社名未設定",
+  "jobs_other": "掲載{{count}}件中{{open}}件募集中",
   "missing_other": "未入力の項目が{{count}}件あります",
   "kyc": {
     "verified": "確認済み",
@@ -12,10 +12,10 @@
     "email": "公式メールアドレス",
     "industry": "業界",
     "chooseIndustry": "業界を選択",
-    "linkedin": "LinkedIn ページ",
+    "linkedin": "LinkedInページ",
     "address": "住所",
     "description": "会社について",
-    "descriptionHint": "求人ページで候補者が読みます。1000文字まで。",
+    "descriptionHint": "求人ページで候補者に表示されます。1000文字まで。",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -25,21 +25,21 @@
     "upload": "ロゴをアップロード",
     "replace": "ロゴを差し替える",
     "hint": "5 MBまでのPNG、JPG、WebP。全体が表示されるため、正方形のロゴが最適です。",
-    "tooLarge": "ロゴが 5 MB を超えています。小さい画像を選んでください。",
-    "wrongType": "PNG、JPG、WebP の画像を使ってください。"
+    "tooLarge": "ロゴが5 MBを超えています。小さい画像を選んでください。",
+    "wrongType": "PNG、JPG、WebPの画像を使ってください。"
   },
   "account": {
-    "title": "あなたのアカウント",
+    "title": "アカウント情報",
     "name": "名前",
     "email": "ログイン用メールアドレス",
     "phone": "電話"
   },
   "legal": {
     "title": "登録情報",
-    "note": "会社の確認時に照合済みです。変更する場合はお問い合わせください。",
-    "document": "事業の証明",
+    "note": "会社の審査時に確認済みの情報です。変更する場合はお問い合わせください。",
+    "document": "事業証明書類",
     "types": {
-      "gst": "GST 証明書",
+      "gst": "GST証明書",
       "incorporation": "設立証明書",
       "udyam": "Udyam登録番号"
     },
@@ -53,51 +53,51 @@
   },
   "documents": {
     "registration_certificate": "設立証明書",
-    "gst_certificate": "GST 証明書",
-    "address_proof": "住所証明",
-    "bank_proof": "銀行証明",
+    "gst_certificate": "GST証明書",
+    "address_proof": "住所証明書類",
+    "bank_proof": "銀行口座の証明書類",
     "title": "書類",
     "none": "登録された書類はありません。"
   },
   "errors": {
-    "email": "hr@company.com のようなメールアドレスを入力してください。",
+    "email": "hr@company.comのようなメールアドレスを入力してください。",
     "address": "住所をすべて入力してください。",
     "industry": "業界を選んでください。",
-    "linkedin": "linkedin.com のリンクを入力するか、空欄のままにしてください。",
-    "linkedinAdmin": "会社の公開 LinkedIn ページを入力してください。",
+    "linkedin": "linkedin.comのリンクを入力するか、空欄のままにしてください。",
+    "linkedinAdmin": "会社の公開LinkedInページを入力してください。",
     "description": "1000文字以内にしてください。"
   },
   "save": "変更を保存",
   "saving": "保存中…",
   "saved": "会社情報を保存しました",
   "saveFailed": "保存できませんでした。変更内容は残っています。もう一度お試しください。",
-  "editCompany": "会社を編集",
+  "editCompany": "会社情報を編集",
   "back": "会社プロフィールに戻る",
   "loadFailed": "会社プロフィールを読み込めませんでした",
-  "industriesFailed": "業種を読み込めませんでした。",
+  "industriesFailed": "業界を読み込めませんでした。",
   "unsaved": "未保存の変更があります",
   "noChanges": "まだ変更はありません",
   "about": {
     "title": "会社について",
-    "empty": "どんな会社かを候補者に伝えましょう。"
+    "empty": "会社の事業内容を候補者に伝えましょう。"
   },
   "contact": {
     "title": "連絡先"
   },
   "add": {
     "description": "説明を追加",
-    "industry": "業種を選択",
-    "email": "公式メールを追加",
+    "industry": "業界を選択",
+    "email": "公式メールアドレスを追加",
     "address": "住所を追加",
-    "linkedin": "LinkedIn ページを追加"
+    "linkedin": "LinkedInページを追加"
   },
   "verification": {
-    "verified": "候補者には求人に認証済みバッジが表示されます。",
-    "pending": "情報を確認しています。通常 1 営業日ほどかかります。",
+    "verified": "候補者には、求人に確認済みバッジが表示されます。",
+    "pending": "情報を確認しています。通常1営業日ほどかかります。",
     "rejected": "一致しない情報がありました。修正するにはサポートにご連絡ください。"
   },
   "edit": {
-    "title": "会社を編集",
+    "title": "会社情報を編集",
     "lead": "変更はすぐに求人に反映されます。"
   },
   "leave": {

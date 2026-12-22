@@ -22,7 +22,7 @@
     "sharedLinks": "共有リンク",
     "billing": "お支払い",
     "findJobs": "求人を探す",
-    "applications": "応募状況",
+    "applications": "応募した求人",
     "scorecards": "スコアカード",
     "profile": "プロフィール",
     "interviewGuide": "面接ガイド",
@@ -57,10 +57,10 @@
     }
   },
   "credits": {
-    "label_other": "{{count}} クレジット",
+    "label_other": "{{count}}クレジット",
     "add": "クレジットを追加",
     "loading": "クレジットを読み込み中",
-    "low": "残りわずか: {{balance}}"
+    "low": "残りわずか：{{balance}}"
   },
   "user": {
     "menu": "アカウントメニュー",
@@ -73,7 +73,7 @@
     "signingOut": "ログアウトしています…",
     "tips": "ヒントを再表示",
     "role": {
-      "employer": "採用担当者",
+      "employer": "企業",
       "candidate": "求職者"
     }
   },
@@ -86,12 +86,12 @@
   },
   "tips": {
     "search": {
-      "title": "どこへでも移動",
+      "title": "すばやく移動",
       "body": "作業を中断せずに、ページや操作をすぐに探せます。"
     },
     "credits": {
       "title": "クレジット残高",
-      "body": "クレジットで候補者の連絡先をアンロックします。選ぶと追加購入や請求書の確認ができます。"
+      "body": "クレジットで候補者の連絡先をアンロックできます。ここから追加購入や請求書の確認ができます。"
     }
   },
   "closeMenu": "メニューを閉じる",

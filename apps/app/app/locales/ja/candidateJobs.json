@@ -7,12 +7,12 @@
     "titleWhere": "{{location}}の求人"
   },
   "applications": {
-    "title": "応募状況",
-    "lead": "各応募の進み具合と次に起こること。",
+    "title": "応募した求人",
+    "lead": "各応募の選考状況と次のステップを確認できます。",
     "stages": "応募の段階",
     "countFailed": "件数を読み込めませんでした",
     "find": "このページ内を検索",
-    "noMatch": "このページに「{{q}}」に一致するものはありません。",
+    "noMatch": "このページに「{{q}}」と一致するものはありません。",
     "clearFind": "検索をクリア",
     "appliedOn": "{{date}}に応募",
     "viewJob": "求人を見る",
@@ -32,7 +32,7 @@
     "experienceAny": "指定なし",
     "salaryTitle": "最低年収",
     "salaryAny": "指定なし",
-    "salaryStep": "{{amount}}+ LPA",
+    "salaryStep": "{{amount}} LPA以上",
     "allIndustries": "すべて表示（{{total}}）",
     "fewerIndustries": "表示を減らす",
     "findIndustry": "業界を検索",
@@ -43,24 +43,24 @@
     "recent": "最近の検索",
     "editSearch": "検索を編集",
     "fresher": "未経験",
-    "experienceHintAny": "ドラッグして経験年数に合う求人を探す",
-    "experienceHint": "あなたの経験年数を含む求人",
+    "experienceHintAny": "ドラッグして、経験年数に合う求人を探せます",
+    "experienceHint": "経験年数が条件に合う求人",
     "reset": "リセット",
     "salaryUnit": "LPA",
-    "salaryChip": "{{amount}}+",
+    "salaryChip": "{{amount}}以上",
     "salaryHint": "この金額以上の求人"
   },
   "saved": {
     "title": "保存した検索",
     "save": "検索を保存",
     "saved": "保存済み",
-    "remove": "保存した検索 {{search}} を削除"
+    "remove": "保存した検索{{search}}を削除"
   },
   "types": {
-    "full_time": "正社員",
+    "full_time": "フルタイム",
     "part_time": "パートタイム",
     "internship": "インターン",
-    "contract": "契約",
+    "contract": "契約社員",
     "remote": "リモート"
   },
   "workModes": {
@@ -70,11 +70,11 @@
   },
   "facts": {
     "fresher": "未経験歓迎",
-    "years": "{{years}} 年",
+    "years": "経験{{years}}年",
     "salary": "₹{{amount}} LPA",
     "openings_other": "募集{{count}}名"
   },
-  "results_other": "<n>{{count}}</n> 件",
+  "results_other": "<n>{{count}}</n>件",
   "found_other": "{{count}}件の求人が見つかりました",
   "showing": "{{from}}–{{to}}件を表示",
   "searching": "検索中…",
@@ -83,7 +83,7 @@
   "closesIn_other": "あと{{count}}日で締め切り",
   "empty": {
     "title": "現在募集中の求人はありません",
-    "body": "新しい求人は毎週掲載されます。また後で確認するか、雇用主に見つけてもらえるようスコアカードを最新にしておきましょう。",
+    "body": "新しい求人は毎週掲載されます。また後で確認するか、企業に見つけてもらえるようスコアカードを最新の状態にしておきましょう。",
     "filteredTitle": "この条件に一致する求人はありません",
     "filteredBody": "条件を1つ外すか、すべて解除してください。",
     "Applied": {
@@ -91,26 +91,26 @@
       "body": "応募した求人が、それぞれの状況とともにここに表示されます。"
     },
     "Shortlisted": {
-      "title": "まだ選考通過はありません",
-      "body": "雇用主があなたを候補に残すと、その求人がここに移ります。"
+      "title": "選考を通過した応募はまだありません",
+      "body": "企業の選考を通過すると、その求人がここに表示されます。"
     },
     "Selected": {
-      "title": "まだ内定はありません",
-      "body": "雇用主があなたを選んだ求人がここに表示されます。"
+      "title": "内定はまだありません",
+      "body": "内定した求人がここに表示されます。"
     },
     "Rejected": {
-      "title": "ここには何もありません",
+      "title": "該当する応募はありません",
       "body": "見送りになった応募がここに表示されます。"
     }
   },
   "company": "会社",
   "untitled": "無題の求人",
-  "moreSkills": "ほか {{count}} 件",
+  "moreSkills": "ほか{{count}}件",
   "status": {
     "Applied": "応募済み",
-    "Shortlisted": "選考中",
+    "Shortlisted": "選考通過",
     "Reserved": "保留中",
-    "Selected": "採用",
+    "Selected": "内定",
     "Hired": "採用",
     "Rejected": "見送り"
   },
@@ -124,7 +124,7 @@
     "deadline": "応募締め切り",
     "skills": "求めるスキル",
     "about": "仕事内容",
-    "noDescription": "雇用主は説明を追加していません。"
+    "noDescription": "企業はまだ説明を追加していません。"
   },
   "apply": {
     "button": "応募する",
@@ -132,10 +132,10 @@
     "done": "応募しました",
     "track": "応募状況を見る",
     "failed": "応募できませんでした。少ししてからもう一度お試しください。",
-    "needsInterviewTitle": "まず AI 面接を受けましょう",
+    "needsInterviewTitle": "まずAI面接を受けましょう",
     "needsInterviewBody": "AI面接を終えると応募できます。",
     "takeInterview": "面接の受け方",
-    "alreadyTaken": "受験済みですか？応募する",
+    "alreadyTaken": "面接がお済みの方は応募へ",
     "notInterviewed": "まだAI面接を受けていません。"
   },
   "next": {
@@ -145,10 +145,10 @@
   "job": {
     "back": {
       "results": "検索結果に戻る",
-      "applications": "応募一覧に戻る"
+      "applications": "応募した求人に戻る"
     },
     "posted": "{{time}}に掲載",
-    "application": "あなたの応募",
+    "application": "応募状況",
     "closed": "応募受付終了",
     "closedBody": "この求人の応募期限は過ぎています。",
     "alreadyApplied": "この求人に応募済みです",

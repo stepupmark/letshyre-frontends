@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "求人",
-    "lead": "掲載したすべての求人です。",
+    "lead": "これまでに掲載した求人の一覧です。",
     "postJob": "求人を掲載",
     "tabs": {
       "all": "すべて",
@@ -15,25 +15,25 @@
       "place": "勤務地",
       "experience": "経験",
       "posted": "掲載日",
-      "salary": "給与"
+      "salary": "年収"
     },
     "emptyTitle": "求人はまだありません",
-    "emptyBody": "求人票をアップロードすれば、フォームを代わりに入力します。掲載するとすぐにマッチする候補者が表示されます。",
+    "emptyBody": "求人票をアップロードすると、フォームに自動で入力されます。掲載するとすぐに、マッチする候補者が表示されます。",
     "bulk": {
       "open": "再開",
       "pause": "一時停止",
       "close": "終了"
     },
-    "changed_other": "{{count}} 件の求人が{{status}}になりました",
-    "changeFailed_other": "{{count}} 件の求人を変更できませんでした。もう一度お試しください。",
+    "changed_other": "{{count}}件の求人が{{status}}になりました",
+    "changeFailed_other": "{{count}}件の求人を変更できませんでした。もう一度お試しください。",
     "undone": "変更を元に戻しました",
     "salary": "{{min}}〜{{max}} LPA",
     "salaryExact": "{{value}} LPA",
-    "salaryUpTo": "最大{{max}} LPA",
+    "salaryUpTo": "{{max}} LPAまで",
     "salaryFrom": "{{min}} LPA以上",
     "undoFailed": "元に戻せませんでした。もう一度お試しください。",
     "errorTitle": "求人を読み込めませんでした。",
-    "errorBody": "求人には何も変更はありません。接続を確認してもう一度お試しください。",
+    "errorBody": "求人の内容は変わっていません。接続を確認してもう一度お試しください。",
     "openings_other": "募集{{count}}名"
   },
   "status": {
@@ -52,20 +52,20 @@
     "remote": "リモート"
   },
   "employment": {
-    "full_time": "正社員",
+    "full_time": "フルタイム",
     "part_time": "パートタイム",
-    "contract": "契約",
+    "contract": "契約社員",
     "internship": "インターン"
   },
-  "years": "{{min}}〜{{max}} 年",
-  "yearsExact_other": "{{count}} 年",
+  "years": "{{min}}〜{{max}}年",
+  "yearsExact_other": "{{count}}年",
   "fresher": "未経験",
   "notDisclosed": "非公開",
   "notGiven": "未記入",
-  "posted": "{{date}} 掲載",
+  "posted": "{{date}}掲載",
   "post": {
     "title": "求人を掲載",
-    "lead": "求人票をアップロードすると、フォームを入力します。確認してから掲載してください。",
+    "lead": "求人票をアップロードすると、フォームに自動で入力されます。内容を確認してから掲載してください。",
     "steps": {
       "label": "求人の掲載",
       "upload": "求人票をアップロード",
@@ -74,17 +74,17 @@
     },
     "upload": {
       "title": "求人票から始めましょう",
-      "body": "求人票をアップロードしてください。入力できる項目はすべて埋めます。確認するまで何も掲載されません。"
+      "body": "求人票をアップロードしてください。読み取れた項目はすべて自動で入力します。確認が終わるまで掲載されません。"
     },
     "how": {
-      "title": "仕組み",
-      "upload": "手元の求人票をアップロード",
-      "read": "AIが職種、スキル、給与、勤務地を読み取ります",
-      "check": "各項目を確認し、必要に応じて直してから掲載"
+      "title": "ご利用の流れ",
+      "upload": "お手元の求人票をアップロード",
+      "read": "AIが職種、スキル、年収、勤務地を読み取り",
+      "check": "各項目を確認し、必要に応じて修正してから掲載"
     },
     "jdLabel": "求人票",
     "titleLabel": "職種名",
-    "titleHint": "ファイルに複数の職種がある場合、正しいものを読み取るのに役立ちます。",
+    "titleHint": "ファイルに複数の職種がある場合、対象の職種を正しく読み取るために使います。",
     "read": "求人票からフォームを入力",
     "reading": "求人票を読み込み中…",
     "readingHint": "通常1分以内に終わります。このタブは開いたままにしてください。",
@@ -96,7 +96,7 @@
     "found": {
       "role": "職種",
       "skills": "スキル",
-      "pay": "給与",
+      "pay": "年収",
       "place": "勤務地"
     },
     "cancel": "キャンセル",
@@ -111,7 +111,7 @@
     "startOver": "最初からやり直す",
     "startedOver": "最初からやり直しました",
     "undo": "元に戻す",
-    "needsAttention_other": "確認が必要な項目: {{count}}",
+    "needsAttention_other": "確認が必要な項目：{{count}}",
     "preview": "プレビュー",
     "submit": "求人を掲載",
     "submitting": "掲載中…",
@@ -119,18 +119,18 @@
     "posted": "求人を掲載しました"
   },
   "form": {
-    "fromJd": "求人票から",
+    "fromJd": "求人票から入力",
     "sections": {
-      "role": "職種",
+      "role": "募集する職種",
       "people": "求める人物",
-      "pay": "給与と勤務地",
-      "description": "説明"
+      "pay": "年収と勤務地",
+      "description": "仕事内容"
     },
     "sectionHints": {
       "role": "職種名、雇用形態、募集人数",
       "people": "スキル、経験、学歴",
-      "pay": "給与と勤務地",
-      "description": "仕事内容と担当業務"
+      "pay": "年収と働く場所",
+      "description": "仕事の概要と担当業務"
     },
     "title": "職種名",
     "workMode": "勤務形態",
@@ -139,26 +139,26 @@
     "industry": "業界",
     "openings": "募集人数",
     "skills": "必須スキル",
-    "skillsHint": "スキルごとに Enter かカンマを押してください。",
+    "skillsHint": "スキルごとにEnterかカンマを押してください。",
     "experience": "経験（年）",
-    "salary": "給与（年額・ラク）",
+    "salary": "年収（10万ルピー単位）",
     "min": "最小",
     "max": "最大",
-    "education": "最低学歴",
-    "educationPlaceholder": "例：B.Tech または大卒以上",
+    "education": "必要な学歴",
+    "educationPlaceholder": "例：B.Techまたは大卒以上",
     "specialization": "専攻",
     "country": "国",
     "state": "州",
     "city": "都市",
-    "location": "地域またはオフィス",
-    "deadline": "応募締切",
-    "deadlineCloses": "応募締切: {{date}}（{{relative}}）",
-    "deadlinePicks": "クイック選択",
-    "overview": "仕事について",
+    "location": "エリアまたはオフィス",
+    "deadline": "応募締め切り",
+    "deadlineCloses": "応募締め切り：{{date}}（{{relative}}）",
+    "deadlinePicks": "候補から選ぶ",
+    "overview": "仕事の概要",
     "responsibilities": "業務内容",
-    "responsibility": "業務内容 {{n}}",
+    "responsibility": "業務内容{{n}}",
     "addResponsibility": "業務内容を追加",
-    "removeResponsibility": "業務内容 {{n}} を削除"
+    "removeResponsibility": "業務内容{{n}}を削除"
   },
   "validation": {
     "title": "職種名を入力してください",
@@ -166,33 +166,33 @@
     "employmentType": "雇用形態を選んでください",
     "industry": "業界を選んでください",
     "skills": "スキルを1つ以上追加してください",
-    "openings": "1 以上の整数を入力してください",
-    "salary": "0〜500 の金額を入力してください",
+    "openings": "1以上の整数を入力してください",
+    "salary": "0〜500の金額を入力してください",
     "salaryOrder": "最大値は最小値より大きくしてください",
-    "salaryMin": "最低給与を入力してください",
-    "salaryMax": "最高給与を入力してください",
-    "experience": "0〜50 の整数で年数を入力してください",
+    "salaryMin": "最低年収を入力してください",
+    "salaryMax": "最高年収を入力してください",
+    "experience": "0〜50の整数で年数を入力してください",
     "experienceOrder": "最大値は最小値より大きくしてください",
-    "experienceMin": "最低経験年数を入力してください",
-    "experienceMax": "最高経験年数を入力してください",
+    "experienceMin": "経験年数の下限を入力してください",
+    "experienceMax": "経験年数の上限を入力してください",
     "country": "国を入力してください",
     "state": "州を入力してください",
     "city": "都市を入力してください",
-    "location": "地域またはオフィスを入力してください",
-    "education": "最低学歴を入力してください",
+    "location": "エリアまたはオフィスを入力してください",
+    "education": "必要な学歴を入力してください",
     "specialization": "専攻を入力してください",
     "deadline": "日付を選んでください",
     "deadlinePast": "今日以降の日付を選んでください",
-    "overview": "仕事について数行で説明してください",
+    "overview": "仕事の概要を数行で入力してください",
     "responsibilities": "業務内容を1つ以上追加してください"
   },
   "preview": {
-    "title": "候補者からの見え方",
+    "title": "候補者に表示される画面",
     "lead": "求人ページのプレビューです。まだ何も掲載されていません。",
-    "about": "仕事について",
+    "about": "仕事の概要",
     "responsibilities": "担当する業務",
     "skills": "必須スキル",
-    "applyBy": "{{date}} までに応募"
+    "applyBy": "応募締め切り：{{date}}"
   },
   "detail": {
     "back": "すべての求人",
@@ -205,16 +205,16 @@
     "overview": "概要",
     "facts": {
       "experience": "経験",
-      "salary": "給与",
+      "salary": "年収",
       "place": "勤務地",
       "workMode": "勤務形態",
       "employment": "雇用形態",
       "industry": "業界",
       "education": "学歴",
       "openings": "募集人数",
-      "applyBy": "応募締切"
+      "applyBy": "応募締め切り"
     },
-    "about": "仕事について",
+    "about": "仕事の概要",
     "responsibilities": "業務内容",
     "skills": "必須スキル",
     "none": "まだ何も追加されていません。",
@@ -222,7 +222,7 @@
     "statusChanged": "求人が{{status}}になりました",
     "statusFailed": "状態を変更できませんでした。もう一度お試しください。",
     "deleteTitle": "この求人を削除しますか？",
-    "deleteBody": "応募者とマッチも一緒に削除されます。元に戻せません。",
+    "deleteBody": "応募者とマッチした候補者の情報も削除されます。この操作は元に戻せません。",
     "deleteConfirm": "求人を削除",
     "deleted": "求人を削除しました",
     "deleteFailed": "求人を削除できませんでした。もう一度お試しください。",
@@ -235,10 +235,10 @@
     "saved": "変更を保存しました",
     "saveFailed": "変更を保存できませんでした。内容は残っているので、もう一度お試しください。",
     "discardTitle": "変更を破棄しますか？",
-    "discardBody": "この求人を編集しています。今離れると変更は失われます。",
+    "discardBody": "この求人には未保存の変更があります。このまま移動すると変更は失われます。",
     "discard": "破棄",
     "errorTitle": "この求人を読み込めませんでした。",
-    "errorBody": "求人には何も変更はありません。接続を確認してもう一度お試しください。"
+    "errorBody": "求人の内容は変わっていません。接続を確認してもう一度お試しください。"
   },
   "recent": {
     "heading": "最近の求人",
@@ -246,7 +246,7 @@
   },
   "applicants": {
     "title": "応募者",
-    "lead_other": "応募 {{count}} 件",
+    "lead_other": "応募{{count}}件",
     "leadEmpty": "まだ応募はありません。",
     "emptyTitle": "応募者はまだいません",
     "emptyBody": "この求人に応募した人がここに表示されます。候補者プールから探すこともできます。",
@@ -255,7 +255,7 @@
     "unnamed": "名前のない候補者",
     "status": {
       "applied": "応募済み",
-      "shortlisted": "選考中",
+      "shortlisted": "選考通過",
       "selected": "内定",
       "hired": "採用",
       "rejected": "不採用"

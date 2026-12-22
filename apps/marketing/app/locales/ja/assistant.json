@@ -17,39 +17,39 @@
     "latest": "新しい回答",
     "messagesLabel": "チャットメッセージ",
     "welcome": {
-      "title": "何を知りたいですか?",
+      "title": "何を知りたいですか？",
       "hint": "採用や仕事探しについて質問するか、下の質問を選んでください。"
     },
     "topics": {
       "about": "はじめに",
-      "employers": "採用担当者の方へ",
+      "employers": "企業の方へ",
       "seekers": "求職者の方へ"
     },
     "prompts": {
-      "what": "LetsHyre とは何ですか？",
+      "what": "LetsHyreとは何ですか？",
       "free": "無料で始められますか？",
-      "employersHow": "雇用主にはどのように役立ちますか？",
-      "employersCost": "採用にかかる費用は?",
-      "employersInterview": "AI 面接はどのように行われますか?",
-      "seekersHow": "求職者にはどのように役立ちますか？",
-      "seekersInterview": "面接の準備はどうすればいいですか?",
-      "seekersProfile": "プロフィールには何を書けばいいですか?"
+      "employersHow": "企業はどのように利用できますか？",
+      "employersCost": "採用にかかる費用は？",
+      "employersInterview": "AI面接はどのように行われますか？",
+      "seekersHow": "求職者はどのように利用できますか？",
+      "seekersInterview": "面接の準備はどうすればよいですか？",
+      "seekersProfile": "プロフィールには何を書けばよいですか？"
     },
     "askNext": "次に聞く",
     "signUp": {
       "employers": {
-        "title": "採用を始めますか?",
-        "body": "雇用主アカウントを作成して、最初の求人を掲載しましょう。",
+        "title": "採用を始めますか？",
+        "body": "企業アカウントを作成して、最初の求人を掲載しましょう。",
         "cta": "企業アカウントを作成"
       },
       "seekers": {
-        "title": "仕事をお探しですか?",
+        "title": "仕事をお探しですか？",
         "body": "プロフィールを作成して、求人への応募を始めましょう。",
         "cta": "候補者プロフィールを作成"
       }
     },
-    "notice": "AI の回答は誤っている場合があります。個人情報は入力しないでください。 <0>プライバシーポリシー</0>",
-    "stop": "回答を止める",
-    "stopped": "この回答を止めました。"
+    "notice": "AIの回答は誤っている場合があります。個人情報は入力しないでください。<0>プライバシーポリシー</0>",
+    "stop": "回答を停止",
+    "stopped": "回答を停止しました。"
   }
 }

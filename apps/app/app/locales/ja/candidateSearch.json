@@ -1,15 +1,15 @@
 {
   "title": "候補者を探す",
-  "lead": "AI 面接を終えた全員から検索し、話す価値のある人をアンロックしましょう。",
+  "lead": "AI面接を終えたすべての候補者から検索し、話してみたい人をアンロックしましょう。",
   "searchLabel": "職種またはスキルで検索",
-  "searchPlaceholder": "例: DevOps engineer、React、Data analyst",
+  "searchPlaceholder": "例：DevOpsエンジニア、React、データアナリスト",
   "clearSearch": "検索をクリア",
   "searching": "検索中",
   "start": {
-    "title": "すべての AI 面接から検索",
+    "title": "すべてのAI面接から検索",
     "body": "上の欄に職種かスキルを入力してください。結果は一覧で表示され、開くとプロフィールの確認とアンロックができます。"
   },
-  "count_other": "「{{search}}」に一致する候補者 <n>{{count}}</n> 人",
+  "count_other": "「{{search}}」に一致する候補者<n>{{count}}</n>人",
   "emptyTitle": "「{{search}}」に一致する人はいません",
   "emptyBody": "より広い職種で試すか、スキルで検索してください。",
   "emptyFiltered": "フィルターを減らすか、より広い職種で試してください。",
@@ -17,14 +17,14 @@
   "errorBody": "接続を確認して、もう一度お試しください。",
   "card": {
     "unnamed": "名前のない候補者",
-    "interviews_other": "面接 {{count}} 件",
-    "lastInterview": "面接 {{when}}",
+    "interviews_other": "面接{{count}}件",
+    "lastInterview": "{{when}}に面接",
     "unlocked": "アンロック済み",
     "viewed": "閲覧済み",
     "moreSkills": "+{{n}}"
   },
   "preview": {
-    "interviewedFor": "{{role}} の面接",
+    "interviewedFor": "{{role}}の面接を受験",
     "education": "学歴",
     "skills": "スキル"
   },
@@ -34,25 +34,25 @@
     "experienceLabel": "経験年数",
     "any": "すべて",
     "rangeShort": "{{min}}〜{{max}}",
-    "minShort": "{{min}}+",
-    "range": "{{min}}〜{{max}} 年",
-    "minYears": "{{min}} 年以上",
-    "upTo": "{{max}} 年まで",
+    "minShort": "{{min}}以上",
+    "range": "{{min}}〜{{max}}年",
+    "minYears": "{{min}}年以上",
+    "upTo": "{{max}}年まで",
     "custom": "範囲を指定",
     "min": "最小",
     "max": "最大",
-    "minOverMax": "最小は最大以下にしてください。",
+    "minOverMax": "最小値は最大値以下にしてください。",
     "apply": "適用",
     "education": "学歴",
     "educationLabel": "学位",
-    "educationPlaceholder": "例: B.Tech",
+    "educationPlaceholder": "例：B.Tech",
     "commonDegrees": "よくある学位",
-    "location": "勤務地",
+    "location": "居住地",
     "locationLabel": "都市",
-    "locationPlaceholder": "例: ハイデラバード",
+    "locationPlaceholder": "例：ハイデラバード",
     "clear": "絞り込みを解除",
     "done": "候補者を表示",
-    "doneCount_other": "{{count}} 人の候補者を表示",
-    "applied_other": "{{count}} 件の絞り込みを適用中"
+    "doneCount_other": "{{count}}人の候補者を表示",
+    "applied_other": "{{count}}件の絞り込みを適用中"
   }
 }
