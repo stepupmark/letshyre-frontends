@@ -582,7 +582,7 @@ CSP's `connect-src`.
 | `DISTRIBUTION_ID`   | its `E…` ID                   | its `E…` ID             | its `E…` ID               |
 | `CLOUDFRONT_DOMAIN` | its `dXXXX.cloudfront.net`    | same                    | same                      |
 | `SITE_HOST`         | `beta.letshyre.ai`            | `app.letshyre.ai`       | `adm.letshyre.ai`         |
-| `CSP_MODE`          | `report-only`                 | `report-only`           | `report-only`             |
+| `CSP_MODE`          | `enforce`                     | `report-only`           | `report-only`             |
 
 - `CLOUDFRONT_DOMAIN` is the bare host: no `https://`, no slash.
 - Never set `BUCKET`, `DISTRIBUTION_ID` or `SITE_HOST` as **repository** variables. An environment

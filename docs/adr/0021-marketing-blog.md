@@ -84,7 +84,8 @@ the marketing site is already prerendered on a static host with hash-based CSP (
 - **Photos become responsive at build time.** A PNG, JPEG or WebP imported by a post is turned into
   AVIF, WebP and JPEG at three widths by `vite-imagetools`; SVG stays as it is.
 - **Video is a facade.** `<VideoEmbed>` shows a local poster that links to YouTube and swaps in the
-  privacy-enhanced player on click. Only pages with one get `frame-src` for it.
+  privacy-enhanced player on click. Every page allows that player in `frame-src`,
+  since a reader who clicks through to a post keeps the first page's policy.
 - **IndexNow** is pinged after a production deploy with the pages whose `lastmod` changed
   (`scripts/indexnow.ts`). Google doesn't use it; the sitemap still serves Google.
 

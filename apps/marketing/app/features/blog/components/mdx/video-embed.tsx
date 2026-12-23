@@ -6,7 +6,7 @@ import { Image, type ImageSource } from "./image"
 
 /**
  * A poster that links to YouTube, swapped for the player on click, so nothing loads from
- * YouTube until the reader asks. postbuild allows the frame on pages marked data-video-embed.
+ * YouTube until the reader asks.
  */
 export function VideoEmbed({
   id,
@@ -22,7 +22,6 @@ export function VideoEmbed({
 
   return (
     <div
-      data-video-embed
       data-wide
       className="my-4 aspect-video overflow-hidden rounded-xl border bg-muted"
     >
