@@ -86,6 +86,7 @@ jobs:
       - run: pnpm typecheck:tooling
       - run: pnpm test:edge
       - run: pnpm test:deploy
+      - run: pnpm test:i18n
       - run: pnpm ui:drift
       - name: Report translation quality
         run: node tooling/i18n/quality.ts > i18n-quality.json

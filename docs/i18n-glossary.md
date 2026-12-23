@@ -1,6 +1,23 @@
 # Translation and review guide
 
-Use the same wording for the same action across marketing and the app. Use the formal form of address where appropriate, including **Sie**, **usted**, **u**, **vous**, **Lei** and **आप**. Prefer short verbs on buttons. Keep the product name **LetsHyre** and the spelling of Windows, macOS, LinkedIn, React and TypeScript. Preserve URLs, addresses, shortcuts, file extensions and identifiers such as GSTIN and PAN.
+Use the same wording for the same action across marketing and the app. Prefer short verbs on buttons. Keep the product name **LetsHyre** and the spelling of Windows, macOS, LinkedIn, React and TypeScript. Preserve URLs, addresses, shortcuts, file extensions and identifiers such as GSTIN and PAN.
+
+## Form of address and digits
+
+| Language                     | Product and marketing    | Legal pages                 |
+| ---------------------------- | ------------------------ | --------------------------- |
+| German, Dutch, French, Hindi | Formal: Sie, u, vous, आप | The same                    |
+| Spanish                      | Informal: tú             | Formal: usted               |
+| Italian                      | Informal: tu             | Formal: Lei, Suo, La        |
+| Korean                       | Polite: 해요체 (있어요)  | Formal: 합니다체 (있습니다) |
+
+Legal pages are the privacy policy, terms and refund policy, with their page titles and
+descriptions. In Korean, set phrases such as 감사합니다, the consent line 동의합니다 and quoted resume
+text keep their usual form.
+
+Write digits as 0–9 in every language, including Bengali.
+
+## Terms
 
 | English term                     | Meaning to preserve                                                                                  |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -30,9 +47,11 @@ Keep interpolation variables and their occurrence counts. Tags such as `<0>` and
 
 ## Recording native review
 
-After native review, update the project's existing list in `apps/app/app/locales/reviewed.json` or `apps/marketing/app/lib/pages.ts`. In the same change add a record under the project and language code in `tooling/i18n/reviews.json`. Copy the project's `source` and the locale's `translation` from the report. Include `reviewer` and `date` (YYYY-MM-DD).
+After native review, update the project's existing list in `apps/app/app/locales/reviewed.json` or `apps/marketing/app/lib/pages.ts`. In the same change add a record under the project and language code in `tooling/i18n/reviews.json`. Copy the locale's `revisions` from the report. Include `reviewer` and `date` (YYYY-MM-DD).
 
-The two revisions cover the namespaces listed in `critical`. CI and deployment require a fresh review when either revision changes for a listed non-English language. Run `node tooling/i18n/quality.ts --verify` to check the records. Never refresh a record solely to clear a failed check.
+The revisions cover every namespace except the two English-only guides. When the English or the translation of a namespace changes, CI's report shows the review as `expired` and deployment stops, naming the namespaces. Have a native speaker check those, then copy their new revisions and update the reviewer and date. The other revisions stay as they are.
+
+Run `node tooling/i18n/quality.ts --verify` to check the records. Never refresh a record solely to clear a failed check.
 
 ## Phase 3 copy review
 

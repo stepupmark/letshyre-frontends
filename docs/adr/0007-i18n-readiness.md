@@ -24,4 +24,7 @@ broken, and machine translation without review risks wrong or rude copy in front
 ## Consequences
 
 - New English copy is live immediately; translated locales lag until their batch and review land.
-- Unreviewed translations never reach production users or production assets.
+- Unreviewed translations never reach the app's production users or assets. Marketing does publish
+  them, with `noindex`.
+- Once a locale is reviewed, changing any of its text or the English behind it stops the deploy until
+  a native speaker checks the changed namespaces (`tooling/i18n/quality.ts --verify`).

@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 
@@ -10,21 +9,12 @@ import {
   checkAll,
   readCatalogs,
 } from "../../packages/i18n/src/node/readiness.ts"
+import { type Review, revisions, unreviewed } from "./review.ts"
 import { staleKeys } from "./stale.ts"
 
 const verifyOnly = process.argv.includes("--verify")
 const root = resolve(import.meta.dirname, "../..")
-const critical = {
-  app: ["auth", "billing", "pricing", "unlock"],
-  marketing: ["legalPolicy", "legalRefund", "legalTerms", "pricing"],
-}
-type Project = keyof typeof critical
-interface Review {
-  source: string
-  translation: string
-  reviewer?: string
-  date: string
-}
+type Project = "app" | "marketing"
 const reviews = JSON.parse(
   readFileSync(join(import.meta.dirname, "reviews.json"), "utf8")
 ) as Record<Project, Record<string, Review>>
@@ -63,26 +53,11 @@ function needsTranslation(key: string, text: string) {
   )
 }
 
-function revision(app: Project, catalogs: Map<string, Catalog>) {
-  const data = critical[app].map((ns) => [ns, catalogs.get(ns)])
-  return createHash("sha256").update(JSON.stringify(data)).digest("hex")
-}
-
-function validReviewDate(date: string) {
-  const parsed = new Date(date + "T00:00:00Z")
-  return (
-    Number.isFinite(parsed.getTime()) &&
-    parsed <= new Date() &&
-    parsed.toISOString().slice(0, 10) === date
-  )
-}
-
 function report(app: Project) {
   const dir = join(root, "apps", app, "app/locales")
   const catalogs = readCatalogs(dir)
   const english = catalogs.get("en")
   if (!english) throw new Error("Missing English catalogs for " + app)
-  const source = revision(app, english)
   const reviewed =
     app === "app"
       ? (JSON.parse(
@@ -95,30 +70,27 @@ function report(app: Project) {
     )
   const locales = LOCALES.map((locale) => {
     const target = catalogs.get(locale) ?? new Map<string, Catalog>()
-    const translation = revision(app, target)
-    const approval = reviews[app][locale]
+    const current = revisions(english, target)
     const approved = reviewed.includes(locale)
-    const needsReview =
-      locale !== "en" &&
-      approved &&
-      (approval?.source !== source ||
-        approval.translation !== translation ||
-        !approval.reviewer?.trim() ||
-        !validReviewDate(approval.date))
-    if (needsReview) {
+    const outdated =
+      locale !== "en" && approved
+        ? unreviewed(reviews[app][locale], current)
+        : []
+    if (outdated.length > 0) {
       console.error(
-        `${app}/${locale}: renew native review for ${critical[app].join(", ")}`
+        `${app}/${locale}: renew native review for ${outdated.join(", ")}`
       )
       process.exitCode = 1
     }
-    const review = needsReview ? "expired" : approved ? "approved" : "pending"
-    return { locale, review, translation, target }
+    const review =
+      outdated.length > 0 ? "expired" : approved ? "approved" : "pending"
+    return { locale, review, revisions: current, target }
   })
 
   if (verifyOnly) return
   const issues = checkAll(catalogs)
   const stale = staleKeys(app)
-  const details = locales.map(({ locale, review, translation, target }) => {
+  const details = locales.map(({ locale, review, revisions, target }) => {
     const namespaces = Object.fromEntries(
       [...english].map(([ns, catalog]) => {
         const problems = issues.filter(
@@ -154,14 +126,12 @@ function report(app: Project) {
       locale,
       {
         review,
-        translation,
+        revisions,
         namespaces,
       },
     ] as const
   })
   return {
-    critical: critical[app],
-    source,
     staleKeys: stale.size,
     locales: Object.fromEntries(details),
   }
