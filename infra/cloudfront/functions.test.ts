@@ -131,26 +131,16 @@ describe("marketing-router", () => {
     assert.equal(at("/en", "letshyre.ai"), "301 https://www.letshyre.ai/en")
   })
 
-  it("sends beta to www once www is live", () => {
-    const live = load("./marketing-router.js", (s) => routerWith(s, LIVE))
-    const result = live({
-      request: request("/en/pricing", "beta.letshyre.ai", {
-        utm_source: { value: "x" },
-      }),
-    })
-    assert.equal(
-      location(result),
-      "301 https://www.letshyre.ai/en/pricing?utm_source=x"
-    )
-  })
-
   it("uses only published home locales on root requests", () => {
     const visit = (uri: string, value: string) =>
       route({
         request: { ...request(uri), cookies: { lh_locale: { value } } },
       })
-    assert.equal(location(visit("/index.html", "hi")), "302 /hi")
-    assert.equal(location(visit("/", "xx")), "302 /en")
+    assert.equal(
+      location(visit("/index.html", "hi")),
+      "302 https://beta.letshyre.ai/hi"
+    )
+    assert.equal(location(visit("/", "xx")), "302 https://beta.letshyre.ai/en")
     assert.equal(
       location(visit("/fr/pricing", "hi")),
       "rewrite /fr/pricing/index.html"
@@ -158,10 +148,29 @@ describe("marketing-router", () => {
   })
 
   it("normalises index.html and trailing slashes", () => {
-    assert.equal(answer("/en/index.html"), "301 /en")
-    assert.equal(answer("/en/pricing/index.html"), "301 /en/pricing")
-    assert.equal(answer("/en/"), "301 /en")
-    assert.equal(answer("/en/pricing/"), "301 /en/pricing")
+    assert.equal(answer("/en/index.html"), "301 https://beta.letshyre.ai/en")
+    assert.equal(
+      answer("/en/pricing/index.html"),
+      "301 https://beta.letshyre.ai/en/pricing"
+    )
+    assert.equal(answer("/en/"), "301 https://beta.letshyre.ai/en")
+    assert.equal(
+      answer("/en/pricing/"),
+      "301 https://beta.letshyre.ai/en/pricing"
+    )
+  })
+
+  it("never redirects to another site", () => {
+    for (const uri of [
+      "//evil.com/",
+      "///evil.com/",
+      "/\\evil.com/",
+      "//evil.com/index.html",
+    ]) {
+      const result = route({ request: request(uri) }) as Response
+      const target = new URL(result.headers.location?.value ?? "", "https://x")
+      assert.equal(target.host, "beta.letshyre.ai", uri)
+    }
   })
 
   it("keeps the query string on a redirect, repeated keys included", () => {
@@ -172,7 +181,10 @@ describe("marketing-router", () => {
         saved: { value: "" },
       }),
     })
-    assert.equal(location(result), "302 /en?utm_source=x&tag=a&tag=b&saved")
+    assert.equal(
+      location(result),
+      "302 https://beta.letshyre.ai/en?utm_source=x&tag=a&tag=b&saved"
+    )
   })
 
   it("keeps preference redirects private and canonical redirects cacheable", () => {

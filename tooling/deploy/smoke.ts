@@ -71,7 +71,10 @@ async function check(path: string, expect: Expect, base = `https://${host}`) {
     problems.push(
       `status ${response.status}, expected ${expect.status}${expect.hint ? ` (${expect.hint})` : ""}`
     )
-  if (expect.location && header("location") !== expect.location)
+  if (
+    expect.location &&
+    new URL(header("location"), url).href !== new URL(expect.location, url).href
+  )
     problems.push(
       `location "${header("location")}", expected "${expect.location}"`
     )
@@ -151,6 +154,11 @@ if (app === "marketing") {
   })
   await check("/hi", page)
   await check("/en/", { status: 301, location: "/en" })
+  await check("//example.com/", {
+    status: 301,
+    hint,
+    location: `https://${host}//example.com`,
+  })
   await check("/en/pricing/index.html", {
     status: 301,
     location: "/en/pricing",

@@ -197,7 +197,8 @@ Source: `infra/cloudfront/marketing-router.js`, runtime `cloudfront-js-2.0`. The
 
 A page that doesn't exist (including one not shipped in that locale) falls out of step 6 as an S3
 404 and gets the 404 page. Every redirect keeps the query string (`?topic=sales`, `?saved=1`, UTM
-tags) and carries `Cache-Control: max-age=86400`. Generated responses never reach the cache, so a
+tags) and carries `Cache-Control: max-age=86400`. Redirects name the host in full: with a relative
+`Location`, `//evil.com/` would lose its slash and send the visitor to `evil.com`. Generated responses never reach the cache, so a
 redirect costs one function invocation. They also skip the viewer-response function, so the router
 adds `Strict-Transport-Security` to its own redirects.
 
@@ -292,6 +293,7 @@ Checked against the current build (250 pages, 251 `.data` files, deepest page fo
 | `/en/blogs/page/1`, a page past the last, a tag with under 3 posts     | 404 page                                      | not prerendered                                                  |
 | `/en/policy`, `/en/home-v2`, `/en/blogs/topics`, `/employer/dashboard` | 404 page                                      | redirects removed (decision A)                                   |
 | `/xx/pricing`, `/EN/pricing`, `/en/Pricing`                            | 404 page                                      | not a locale; S3 keys are case-sensitive                         |
+| `//evil.com/`                                                          | 301 to `//evil.com` on the same host, a 404   | step 4                                                           |
 | `//en`, `/en//pricing`, `/404`                                         | 404 page                                      | no such key                                                      |
 | `/en.data`, `/en/pricing.data`, `/404.data`                            | 200 `text/x-script`                           | step 5                                                           |
 | `/hi/employers.data` (client navigation to a missing page)             | 404 with the HTML 404 page as body            | one error page per status; React Router shows its error boundary |

@@ -45,17 +45,19 @@ function handler(event) {
 
   if (host !== CANONICAL && ALSO_SERVE.indexOf(host) === -1)
     return redirect("https://" + CANONICAL + uri + query)
+  // absolute, so a path like //evil.com/ can't become a redirect to another site
+  var origin = "https://" + host
   if (uri === "/" || uri === "/index.html") {
     var cookie = request.cookies && request.cookies.lh_locale
     var lang =
       cookie && HOMES.indexOf(cookie.value) !== -1 ? cookie.value : "en"
-    return redirect("/" + lang + query, true)
+    return redirect(origin + "/" + lang + query, true)
   }
   if (uri.endsWith("/index.html")) {
-    return redirect(uri.slice(0, -"/index.html".length) + query)
+    return redirect(origin + uri.slice(0, -"/index.html".length) + query)
   }
   if (uri.length > 1 && uri.endsWith("/")) {
-    return redirect(uri.slice(0, -1) + query)
+    return redirect(origin + uri.slice(0, -1) + query)
   }
   // the deploy's manifest lives in the bucket; a key that can't exist makes it S3's 404 page
   if (uri.startsWith("/_deploy/")) {
