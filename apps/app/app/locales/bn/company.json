@@ -17,7 +17,7 @@
     "linkedin": "LinkedIn পেজ",
     "address": "ঠিকানা",
     "description": "কোম্পানি সম্পর্কে",
-    "descriptionHint": "প্রার্থীরা চাকরির বিজ্ঞাপনে এই বিবরণ পড়বেন। সর্বোচ্চ ১০০০ অক্ষর লিখতে পারবেন।",
+    "descriptionHint": "প্রার্থীরা চাকরির বিজ্ঞাপনে এই বিবরণ পড়বেন। সর্বোচ্চ 1000 অক্ষর লিখতে পারবেন।",
     "linkedinShort": "LinkedIn",
     "linkedinPlaceholder": "https://www.linkedin.com/company/…",
     "counter": "{{count}} / {{max}}"
@@ -67,7 +67,7 @@
     "industry": "একটি শিল্পক্ষেত্র বেছে নিন।",
     "linkedin": "linkedin.com-এর লিংক দিন, অথবা ফাঁকা রাখুন।",
     "linkedinAdmin": "আপনার কোম্পানির পাবলিক LinkedIn পেজের লিংক দিন।",
-    "description": "১০০০ অক্ষরের মধ্যে রাখুন।"
+    "description": "1000 অক্ষরের মধ্যে রাখুন।"
   },
   "save": "পরিবর্তন সেভ করুন",
   "saving": "সেভ হচ্ছে…",

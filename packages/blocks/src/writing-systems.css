@@ -28,6 +28,14 @@
   --text-7xl--line-height: 1.25;
 }
 
+/* browsers break Korean between any two syllables, which splits a word at the end of a heading line */
+@layer base {
+  :root:lang(ko) :is(h1, h2, h3, h4) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
 /* Tamil and Malayalam words run long enough to overflow a phone at display sizes */
 @media (width < 40rem) {
   :root:is(:lang(ta), :lang(ml)) {

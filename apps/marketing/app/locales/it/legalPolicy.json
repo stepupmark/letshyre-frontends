@@ -2,8 +2,8 @@
   "policy": {
     "title": "Informativa sulla privacy",
     "intro": [
-      "Ti diamo il benvenuto su LetsHyre («LetsHyre», «noi», «nostro» o «ci»). Ci impegniamo a proteggere la tua privacy e a garantire la sicurezza delle tue informazioni personali.",
-      "Utilizzando la piattaforma LetsHyre, acconsenti alla raccolta, all'uso, alla conservazione e al trattamento delle tue informazioni come descritto nella presente Informativa sulla privacy."
+      "Le diamo il benvenuto su LetsHyre («LetsHyre», «noi», «nostro» o «ci»). Ci impegniamo a proteggere la Sua privacy e a garantire la sicurezza delle Sue informazioni personali.",
+      "Utilizzando la piattaforma LetsHyre, Lei acconsente alla raccolta, all'uso, alla conservazione e al trattamento delle Sue informazioni come descritto nella presente Informativa sulla privacy."
     ],
     "sections": [
       {
@@ -240,7 +240,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "I cookie sono piccoli file che un sito web salva nel tuo browser. Li usiamo per mantenere attivo il tuo accesso, ricordare le tue scelte e, solo con il tuo consenso, capire come viene utilizzato il nostro sito."
+            "text": "I cookie sono piccoli file che un sito web salva nel Suo browser. Li usiamo per mantenere attivo il Suo accesso, ricordare le Sue scelte e, solo con il Suo consenso, capire come viene utilizzato il nostro sito."
           },
           {
             "type": "subheading",
@@ -248,7 +248,7 @@
           },
           {
             "type": "p",
-            "text": "Sono sempre attivi. La piattaforma ne ha bisogno per funzionare oppure ricordano una scelta che hai fatto:"
+            "text": "Sono sempre attivi. La piattaforma ne ha bisogno per funzionare oppure ricordano una scelta che ha fatto:"
           },
           {
             "type": "ul",
@@ -257,31 +257,31 @@
                 {
                   "highlight": "Accesso:"
                 },
-                " refresh_token e refresh_csrf mantengono attivo il tuo accesso e proteggono la sessione finché non esci o la sessione non scade."
+                " refresh_token e refresh_csrf mantengono attivo il Suo accesso e proteggono la sessione finché non esce o la sessione non scade."
               ],
               [
                 {
                   "highlight": "Lingua:"
                 },
-                " lh_locale ricorda la tua lingua. Dura 1 anno."
+                " lh_locale ricorda la Sua lingua. Dura 1 anno."
               ],
               [
                 {
                   "highlight": "Scelta sui cookie:"
                 },
-                " lh_consent ricorda se hai accettato o rifiutato i cookie di analisi. Dura circa 6 mesi."
+                " lh_consent ricorda se ha accettato o rifiutato i cookie di analisi. Dura circa 6 mesi."
               ],
               [
                 {
                   "highlight": "Barra laterale:"
                 },
-                " sidebar_state ricorda se la barra laterale della tua dashboard è aperta o chiusa. Dura 7 giorni."
+                " sidebar_state ricorda se la barra laterale della Sua dashboard è aperta o chiusa. Dura 7 giorni."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "Conserviamo inoltre alcune informazioni nella memoria del tuo browser, come i moduli non completati, per non farti perdere il lavoro."
+            "text": "Conserviamo inoltre alcune informazioni nella memoria del Suo browser, come i moduli non completati, per non farLe perdere il lavoro."
           },
           {
             "type": "subheading",
@@ -289,7 +289,7 @@
           },
           {
             "type": "p",
-            "text": "Ci aiutano a capire come viene utilizzato il nostro sito. Li impostiamo solo se li accetti nel banner dei cookie. Se li rifiuti, il sito funziona allo stesso modo."
+            "text": "Ci aiutano a capire come viene utilizzato il nostro sito. Li impostiamo solo se li accetta nel banner dei cookie. Se li rifiuta, il sito funziona allo stesso modo."
           },
           {
             "type": "subheading",
@@ -297,7 +297,7 @@
           },
           {
             "type": "p",
-            "text": "Il pagamento e i video che scegli di riprodurre sul nostro sito sono forniti da altre aziende. Queste possono impostare i propri cookie, regolati dalle rispettive informative sulla privacy."
+            "text": "Il pagamento e i video che sceglie di riprodurre sul nostro sito sono forniti da altre aziende. Queste possono impostare i propri cookie, regolati dalle rispettive informative sulla privacy."
           },
           {
             "type": "subheading",
@@ -305,7 +305,7 @@
           },
           {
             "type": "p",
-            "text": "Puoi cambiare la tua risposta in qualsiasi momento da «Impostazioni dei cookie» in fondo al nostro sito web. Puoi anche bloccare o eliminare i cookie nelle impostazioni del browser, ma potresti essere disconnesso e alcune funzionalità potrebbero non funzionare correttamente."
+            "text": "Può cambiare la Sua risposta in qualsiasi momento da «Impostazioni dei cookie» in fondo al nostro sito web. Può anche bloccare o eliminare i cookie nelle impostazioni del browser, ma la Sua sessione potrebbe chiudersi e alcune funzionalità potrebbero non funzionare correttamente."
           }
         ]
       },
@@ -347,7 +347,7 @@
         "blocks": [
           {
             "type": "contact",
-            "intro": "Per domande, richieste o dubbi relativi alla privacy, contatta:",
+            "intro": "Per domande, richieste o dubbi relativi alla privacy, contatti:",
             "emailLabel": "Email:",
             "team": "Team di assistenza LetsHyre"
           }
@@ -366,7 +366,7 @@
     "title": "Informativa sulla privacy | letshyre.ai",
     "description": "Come LetsHyre raccoglie, usa, conserva e protegge i dati di candidati e aziende sulla piattaforma.",
     "name": "Informativa sulla privacy",
-    "schemaDescription": "Come LetsHyre gestisce e protegge i tuoi dati.",
+    "schemaDescription": "Come LetsHyre gestisce e protegge i Suoi dati.",
     "crumb": "Informativa sulla privacy"
   }
 }

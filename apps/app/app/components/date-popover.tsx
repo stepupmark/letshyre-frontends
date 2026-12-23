@@ -61,7 +61,7 @@ export function DatePopover({
           endMonth={range.max}
           disabled={[{ before: range.min }, { after: range.max }]}
           labels={{
-            labelNav: () => t("date.open"),
+            labelNav: () => t("date.month"),
             labelNext: () => t("date.nextMonth"),
             labelPrevious: () => t("date.previousMonth"),
             labelMonthDropdown: () => t("date.month"),

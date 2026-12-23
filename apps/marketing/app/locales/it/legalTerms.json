@@ -2,7 +2,7 @@
   "terms": {
     "title": "Termini e condizioni",
     "intro": [
-      "Accedendo a LetsHyre («LetsHyre», «noi», «nostro» o «ci») o utilizzandola, accetti di essere vincolato dai presenti Termini e condizioni. Se non accetti questi Termini, ti preghiamo di non utilizzare la piattaforma."
+      "Accedendo a LetsHyre («LetsHyre», «noi», «nostro» o «ci») o utilizzandola, Lei accetta di essere vincolato dai presenti Termini e condizioni. Se non accetta questi Termini, La preghiamo di non utilizzare la piattaforma."
     ],
     "sections": [
       {
@@ -39,7 +39,7 @@
           },
           {
             "type": "p",
-            "text": "LetsHyre è progettata esclusivamente per professionisti esperti in cerca di opportunità di lavoro. Per utilizzare LetsHyre come candidato, devi:"
+            "text": "LetsHyre è progettata esclusivamente per professionisti esperti in cerca di opportunità di lavoro. Per utilizzare LetsHyre come candidato, Lei deve:"
           },
           {
             "type": "ul",
@@ -383,7 +383,7 @@
         "blocks": [
           {
             "type": "contact",
-            "intro": "Per domande relative ai presenti Termini e condizioni, contatta:",
+            "intro": "Per domande relative ai presenti Termini e condizioni, contatti:",
             "emailLabel": "Email:",
             "team": "Team di assistenza LetsHyre"
           }

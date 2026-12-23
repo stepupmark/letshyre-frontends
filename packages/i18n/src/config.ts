@@ -86,7 +86,7 @@ export const OG_LOCALE: Record<Locale, string> = {
   ur: "ur_PK",
   bn: "bn_BD",
   de: "de_DE",
-  pt: "pt_PT",
+  pt: "pt_BR",
   it: "it_IT",
   ko: "ko_KR",
   id: "id_ID",

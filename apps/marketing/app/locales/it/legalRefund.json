@@ -2,7 +2,7 @@
   "refund": {
     "title": "Politica di rimborso",
     "intro": [
-      "Ti diamo il benvenuto su LetsHyre. La presente Politica di rimborso illustra le condizioni in base alle quali possono essere concessi rimborsi per i pagamenti effettuati sulla piattaforma LetsHyre."
+      "Le diamo il benvenuto su LetsHyre. La presente Politica di rimborso illustra le condizioni in base alle quali possono essere concessi rimborsi per i pagamenti effettuati sulla piattaforma LetsHyre."
     ],
     "sections": [
       {
@@ -144,7 +144,7 @@
         "blocks": [
           {
             "type": "contact",
-            "intro": "Per richieste relative a fatturazione, pagamenti o rimborsi, contatta:",
+            "intro": "Per richieste relative a fatturazione, pagamenti o rimborsi, contatti:",
             "emailLabel": "Email:",
             "team": "Team di assistenza LetsHyre"
           }
@@ -161,7 +161,7 @@
   },
   "meta": {
     "title": "Politica di rimborso | letshyre.ai",
-    "description": "Quando i crediti e gli abbonamenti LetsHyre danno diritto al rimborso, i tempi previsti e come fare richiesta.",
+    "description": "Quando i crediti LetsHyre danno diritto al rimborso, i tempi previsti e come fare richiesta.",
     "name": "Politica di rimborso",
     "schemaDescription": "Requisiti e procedura di rimborso per gli acquisti su LetsHyre.",
     "crumb": "Politica di rimborso"

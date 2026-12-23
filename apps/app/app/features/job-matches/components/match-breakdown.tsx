@@ -37,7 +37,7 @@ export function MatchBreakdown({
           {percent(matchScore(match))}
         </span>
       </p>
-      <dl className="flex min-w-36 flex-1 flex-col gap-1.5 text-xs">
+      <dl className="grid min-w-36 flex-1 grid-cols-[auto_1fr_auto] gap-x-2 gap-y-1.5 text-xs">
         {parts.map((part, i) => (
           <Part
             key={part.key}
@@ -66,11 +66,11 @@ function Part({
   const known = value != null
   const n = known ? Math.min(100, Math.max(0, value)) : 0
   return (
-    <div className="flex items-center gap-2">
-      <dt className="w-16 shrink-0 truncate text-muted-foreground">{label}</dt>
+    <div className="col-span-3 grid grid-cols-subgrid items-center">
+      <dt className="text-muted-foreground">{label}</dt>
       <span
         aria-hidden="true"
-        className="block h-1.5 flex-1 overflow-hidden rounded-full bg-brand-muted"
+        className="block h-1.5 overflow-hidden rounded-full bg-brand-muted"
       >
         <span className="block h-full" style={{ width: `${n}%` }}>
           <m.span
@@ -81,7 +81,7 @@ function Part({
           />
         </span>
       </span>
-      <dd className="w-12 shrink-0 text-end font-medium tabular-nums">
+      <dd className="min-w-8 text-end font-medium tabular-nums">
         {known ? format(n) : "—"}
       </dd>
     </div>
