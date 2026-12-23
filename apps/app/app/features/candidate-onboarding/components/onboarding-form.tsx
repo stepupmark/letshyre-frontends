@@ -133,7 +133,7 @@ export function CandidateOnboarding({
         ([field]) => !RESUME_FIELDS.includes(field) && !stepOf(fieldOf(field))
       )
       if ((!moved && !forResume) || unknown)
-        setFailed(detail ?? t("submitFailed"))
+        setFailed(detail(t("submitFailed")))
     },
   })
 

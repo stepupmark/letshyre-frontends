@@ -2,7 +2,8 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { CircleAlert } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { serverText } from "@/lib/api-error"
+import { useServerMessage } from "@/lib/api-error"
+import { ErrorText } from "@/components/error-text"
 
 import type { SendLog } from "../../schemas/send-log.schema"
 import { sendStatusOf } from "../../lib/send-status"
@@ -12,6 +13,7 @@ import { SendStatusBadge } from "./send-status-badge"
 export function SendLogDetail({ log }: { log: SendLog }) {
   const { t } = useTranslation("invitations")
   const locale = useLocale()
+  const serverMessage = useServerMessage()
   const failed = sendStatusOf(log.otp_status) === "failed"
 
   return (
@@ -25,10 +27,11 @@ export function SendLogDetail({ log }: { log: SendLog }) {
           <div className="flex min-w-0 flex-col gap-1">
             <p className="font-medium">{t("log.detail.failedTitle")}</p>
             <p className="text-pretty wrap-break-word">
-              {serverText(locale, log.error_detail) ??
-                (log.error_detail
-                  ? t("failure.refused")
-                  : t("log.detail.noReason"))}
+              <ErrorText>
+                {log.error_detail
+                  ? serverMessage(log.error_detail, t("failure.refused"))
+                  : t("log.detail.noReason")}
+              </ErrorText>
             </p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { errorKey, HttpError } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
 
-import { serverText } from "@/lib/api-error"
+import { useServerMessage } from "@/lib/api-error"
 
 const KEYS = {
   "errors.network": "failure.network",
@@ -12,7 +12,8 @@ const KEYS = {
 type Known = keyof typeof KEYS
 
 export function useInvitationFailure() {
-  const { t, i18n } = useTranslation("invitations")
+  const { t } = useTranslation("invitations")
+  const serverMessage = useServerMessage()
   return (error: unknown) => {
     const key = errorKey(error, { fallback: "refused" })
     if (key in KEYS) return t(KEYS[key as Known])
@@ -22,6 +23,6 @@ export function useInvitationFailure() {
           Object.values(error.fieldErrors ?? {})[0] ??
           error.backendMessage)
         : undefined
-    return serverText(i18n.language, reason) ?? t("failure.refused")
+    return serverMessage(reason, t("failure.refused"))
   }
 }

@@ -89,7 +89,7 @@ export function OnboardingForm({
         form.setError(name as keyof Values, { message })
       const moved = showFirst(known.map(([name]) => name))
       if (!moved || known.length < entries.length)
-        setFailed(detail ?? t("submitFailed"))
+        setFailed(detail(t("submitFailed")))
     },
   })
 

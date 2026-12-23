@@ -1,9 +1,11 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { TicketPercent, X } from "lucide-react"
 import { useId, useState } from "react"
+
+import { FieldError } from "@/components/field-error"
 
 import type { Checkout } from "../../mutations/use-checkout"
 

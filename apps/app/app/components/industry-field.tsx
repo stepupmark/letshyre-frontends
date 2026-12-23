@@ -3,7 +3,6 @@ import { Button } from "@workspace/ui/components/button"
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldLabel,
 } from "@workspace/ui/components/field"
 import {
@@ -17,6 +16,8 @@ import { useQuery } from "@tanstack/react-query"
 import { useId, type FocusEvent, type Ref } from "react"
 
 import { industriesQuery } from "@/lib/industries"
+
+import { FieldError } from "./field-error"
 
 export function IndustryField({
   label,

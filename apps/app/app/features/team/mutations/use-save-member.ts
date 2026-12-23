@@ -54,7 +54,7 @@ export function useSaveMember({
         form.setError(name, { message }, { shouldFocus: !placed })
         placed = true
       }
-      if (!placed) errorToast(detail ?? t("toast.saveFailed"))
+      if (!placed) errorToast(detail(t("toast.saveFailed")))
     },
     onSettled: () => client.invalidateQueries({ queryKey: TEAM_KEY }),
   })

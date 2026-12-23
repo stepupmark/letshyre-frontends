@@ -18,8 +18,9 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlert, LockKeyhole, RotateCw } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { serverText } from "@/lib/api-error"
+import { useServerMessage } from "@/lib/api-error"
 import { sitePage } from "@/lib/site"
+import { ErrorText } from "@/components/error-text"
 
 import type { CheckoutItem } from "../../lib/checkout"
 import { formatRupees } from "../../lib/money"
@@ -163,15 +164,17 @@ function Legal({ href, children }: { href: string; children?: ReactNode }) {
 }
 
 function NoticeAlert({ notice }: { notice: Notice }) {
-  const { t, i18n } = useTranslation("billing")
+  const { t } = useTranslation("billing")
+  const serverMessage = useServerMessage()
   const detail = "detail" in notice ? notice.detail : null
   return (
     <Alert variant={notice.kind === "priceChanged" ? "default" : "destructive"}>
       <CircleAlert />
       <AlertTitle>{t(`checkout.notice.${notice.kind}.title`)}</AlertTitle>
       <AlertDescription>
-        {serverText(i18n.language, detail) ??
-          t(`checkout.notice.${notice.kind}.body`)}
+        <ErrorText>
+          {serverMessage(detail, t(`checkout.notice.${notice.kind}.body`))}
+        </ErrorText>
       </AlertDescription>
     </Alert>
   )

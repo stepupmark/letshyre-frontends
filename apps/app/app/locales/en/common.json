@@ -147,6 +147,13 @@
   "validation": {
     "invalid": "Check this value and try again.",
     "required": "This field is required.",
-    "unique": "This value is already in use."
+    "unique": "This value is already in use.",
+    "tooLong": "This is too long. Maximum characters: {{max}}.",
+    "tooShort": "This is too short. Minimum characters: {{min}}.",
+    "email": "Enter a valid email.",
+    "url": "Enter a valid link.",
+    "fileType": "This file type isn't accepted.",
+    "expired": "This has expired.",
+    "limit": "The limit has been reached."
   }
 }

@@ -1,12 +1,7 @@
 import { numberFormat } from "@workspace/i18n"
 import { useTranslation } from "@workspace/i18n/react"
 import { Badge } from "@workspace/ui/components/badge"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@workspace/ui/components/field"
+import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Plus, X } from "lucide-react"
 import { useId, useRef, useState, type FocusEvent } from "react"
@@ -19,6 +14,7 @@ import { parseIsoDate, relativeDay } from "@/lib/date"
 import { formatPercent } from "@/lib/format"
 import { asciiDecimal, checkOnBlur, checkOnLeave } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
+import { FieldError } from "@/components/field-error"
 
 import {
   lastDayRange,

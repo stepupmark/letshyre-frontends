@@ -1,7 +1,6 @@
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@workspace/ui/components/field"
@@ -18,6 +17,7 @@ import { useId, type ReactNode } from "react"
 import { Controller, type UseFormReturn } from "react-hook-form"
 
 import { checkOnBlur } from "@/lib/forms"
+import { FieldError } from "@/components/field-error"
 
 import type { JobValues } from "../../lib/job-values"
 

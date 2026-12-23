@@ -5,7 +5,6 @@ import {
   AlertTitle,
 } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
-import { FieldError } from "@workspace/ui/components/field"
 import { Camera, CameraOff, Crop, ImageUp, RotateCcw, X } from "lucide-react"
 import {
   lazy,
@@ -18,6 +17,7 @@ import {
 } from "react"
 
 import { checkFile } from "@/lib/file-rules"
+import { FieldError } from "@/components/field-error"
 
 import { PHOTO } from "../../schemas/onboarding-form.schema"
 import { PhotoDrop, Preview, Viewfinder } from "./photo-parts"

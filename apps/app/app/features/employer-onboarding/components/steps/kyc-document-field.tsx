@@ -1,5 +1,5 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import {
   Select,
   SelectContent,
@@ -12,6 +12,7 @@ import { Controller, type UseFormReturn } from "react-hook-form"
 
 import { BUSINESS_PROOF, KYC_DOCUMENT_TYPES } from "@/lib/company-ids"
 import { checkOnLeave } from "@/lib/forms"
+import { FieldError } from "@/components/field-error"
 
 import type { Values } from "../../schemas/onboarding-form.schema"
 

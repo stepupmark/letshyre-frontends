@@ -5,7 +5,8 @@ import { AlertDescription, AlertTitle } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { CircleAlert } from "lucide-react"
 
-import { serverText } from "@/lib/api-error"
+import { useServerMessage } from "@/lib/api-error"
+import { ErrorText } from "@/components/error-text"
 
 import type { ResumeProblemReason } from "../../lib/resume-status"
 
@@ -34,6 +35,9 @@ export function ResumeProblem({
   onRetry: () => void
 }) {
   const { t, i18n } = useTranslation("candidateOnboarding")
+  const serverMessage = useServerMessage()
+  // the body already explains these in the reader's language
+  const explained = reason !== "error" && i18n.language !== "en"
   const fields = listFormat(i18n.language, { type: "conjunction" })
   const labels = missing.flatMap((field) => {
     if (i18n.language === "en") return [field]
@@ -46,7 +50,9 @@ export function ResumeProblem({
     <ErrorAlert>
       <CircleAlert />
       <AlertTitle>
-        {serverText(i18n.language, message) ?? t("resume.failedTitle")}
+        <ErrorText>
+          {serverMessage(explained ? null : message, t("resume.failedTitle"))}
+        </ErrorText>
       </AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-3">
         <p className="text-pretty">

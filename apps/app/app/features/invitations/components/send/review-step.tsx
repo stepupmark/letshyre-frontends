@@ -11,6 +11,7 @@ import * as m from "motion/react-m"
 import { useId, useState, type KeyboardEvent } from "react"
 
 import { duration, ease } from "@/lib/motion"
+import { ErrorText } from "@/components/error-text"
 
 import { useEmailPreview } from "../../hooks/use-email-preview"
 import type { Recipient } from "../../lib/recipients"
@@ -68,7 +69,9 @@ export function ReviewStep({
         <ErrorAlert className="lg:col-span-2">
           <CircleAlert />
           <AlertTitle>{t("failed.send")}</AlertTitle>
-          <AlertDescription>{problem}</AlertDescription>
+          <AlertDescription>
+            <ErrorText>{problem}</ErrorText>
+          </AlertDescription>
         </ErrorAlert>
       )}
       <aside className="min-w-0 overflow-hidden rounded-lg border max-lg:hidden lg:sticky lg:top-20">

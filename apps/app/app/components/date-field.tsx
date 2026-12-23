@@ -3,7 +3,6 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { cn } from "@workspace/ui/lib/utils"
@@ -23,6 +22,7 @@ import { toIsoDate } from "@/lib/date"
 import { asciiDigits } from "@/lib/forms"
 
 import { DatePopover, type CalendarRange } from "./date-popover"
+import { FieldError } from "./field-error"
 
 type Part = "day" | "month" | "year"
 type Parts = Record<Part, string>

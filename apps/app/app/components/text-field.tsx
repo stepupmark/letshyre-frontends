@@ -1,7 +1,6 @@
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
@@ -15,6 +14,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { cn } from "@workspace/ui/lib/utils"
 import { Check, Eye, EyeOff } from "lucide-react"
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
+
+import { FieldError } from "./field-error"
 
 type InputProps = Omit<ComponentProps<"input">, "id">
 

@@ -1,10 +1,12 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Plus, X } from "lucide-react"
 import { useId, type ReactNode } from "react"
 import { useController, type UseFormReturn } from "react-hook-form"
+
+import { FieldError } from "@/components/field-error"
 
 import type { JobValues } from "../../lib/job-values"
 

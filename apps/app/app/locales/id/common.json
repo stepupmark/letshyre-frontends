@@ -145,6 +145,13 @@
   "validation": {
     "invalid": "Periksa nilai ini dan coba lagi.",
     "required": "Kolom ini wajib diisi.",
-    "unique": "Nilai ini sudah digunakan."
+    "unique": "Nilai ini sudah digunakan.",
+    "tooLong": "Teks terlalu panjang. Maksimum karakter: {{max}}.",
+    "tooShort": "Teks terlalu pendek. Minimum karakter: {{min}}.",
+    "email": "Masukkan email yang valid.",
+    "url": "Masukkan tautan yang valid.",
+    "fileType": "Jenis file ini tidak diterima.",
+    "expired": "Masa berlakunya sudah habis.",
+    "limit": "Batas sudah tercapai."
   }
 }

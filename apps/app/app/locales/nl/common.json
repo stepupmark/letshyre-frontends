@@ -147,6 +147,13 @@
   "validation": {
     "invalid": "Controleer deze waarde en probeer het opnieuw.",
     "required": "Dit veld is verplicht.",
-    "unique": "Deze waarde is al in gebruik."
+    "unique": "Deze waarde is al in gebruik.",
+    "tooLong": "De tekst is te lang. Maximaal aantal tekens: {{max}}.",
+    "tooShort": "De tekst is te kort. Minimaal aantal tekens: {{min}}.",
+    "email": "Vul een geldig e-mailadres in.",
+    "url": "Vul een geldige link in.",
+    "fileType": "Dit bestandstype wordt niet geaccepteerd.",
+    "expired": "De geldigheid is verlopen.",
+    "limit": "De limiet is bereikt."
   }
 }

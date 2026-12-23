@@ -5,6 +5,7 @@ import { LOCALES, type Locale } from "@workspace/i18n"
 import en from "../app/locales/en/auth.json" with { type: "json" }
 import reviewed from "../app/locales/reviewed.json" with { type: "json" }
 import ur from "../app/locales/ur/billing.json" with { type: "json" }
+import urCommon from "../app/locales/ur/common.json" with { type: "json" }
 import { expect, fixture, reply, test, watch } from "./fixtures"
 
 const preview = process.env.I18N_PREVIEW === "1"
@@ -118,7 +119,12 @@ if (expected.some((lang) => lang === "ur"))
           data: {
             ...(quote.data as Record<string, unknown>),
             coupon: code
-              ? { code, applied: false, error_message: "Expired coupon" }
+              ? {
+                  code,
+                  applied: false,
+                  error_message:
+                    code === "EXPIRED" ? "Expired coupon" : "Not for this plan",
+                }
               : null,
           },
         })
@@ -134,6 +140,13 @@ if (expected.some((lang) => lang === "ur"))
     await expect(input).toHaveAttribute("dir", "ltr")
     await input.fill("EXPIRED")
     await dialog.getByRole("button", { name: coupon.apply }).click()
-    await expect(input).toHaveAccessibleDescription(coupon.rejected)
+    await expect(input).toHaveAccessibleDescription(urCommon.validation.expired)
     await expect(dialog).not.toContainText("Expired coupon")
+
+    await input.fill("OTHER")
+    await dialog.getByRole("button", { name: coupon.apply }).click()
+    await expect(dialog).toContainText(coupon.rejected)
+    await expect(
+      dialog.getByText("Not for this plan", { exact: true })
+    ).toHaveAttribute("lang", "en")
   })

@@ -1,10 +1,12 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Textarea } from "@workspace/ui/components/textarea"
 import { useQuery } from "@tanstack/react-query"
 import { useEffect, useId, useState, type KeyboardEvent } from "react"
+
+import { FieldError } from "@/components/field-error"
 
 import type { ResumeState } from "../../lib/resume-state"
 import { skillsQuery } from "../../queries/candidate-onboarding.queries"

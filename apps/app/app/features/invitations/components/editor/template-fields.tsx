@@ -1,7 +1,9 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import { useId } from "react"
 import { useFormState, type UseFormReturn } from "react-hook-form"
+
+import { FieldError } from "@/components/field-error"
 
 import { isMergeField } from "../../lib/merge-fields"
 import type { TemplateValues } from "../../schemas/template-form.schema"

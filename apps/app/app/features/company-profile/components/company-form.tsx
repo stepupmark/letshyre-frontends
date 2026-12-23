@@ -4,7 +4,6 @@ import { Button } from "@workspace/ui/components/button"
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldLabel,
 } from "@workspace/ui/components/field"
 import {
@@ -28,6 +27,7 @@ import { TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 import { industriesQuery } from "@/lib/industries"
 import { useLeaveGuard } from "@/hooks/use-leave-guard"
+import { FieldError } from "@/components/field-error"
 
 import { useCompanyForm } from "../hooks/use-company-form"
 import { useSaveCompany } from "../mutations/use-save-company"

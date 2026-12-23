@@ -10,6 +10,7 @@ import { formatBytes, type FileRules } from "@/lib/file-rules"
 
 import { PickedRow } from "./file-dropzone-row"
 import { FileImage } from "./file-image"
+import { ErrorText } from "./error-text"
 
 export interface FileDropzoneProps {
   label: string
@@ -249,7 +250,7 @@ export function FileDropzone({
       </label>
       {problem && (
         <p id={`${id}-error`} role="alert" className="text-sm text-danger">
-          {problem}
+          <ErrorText>{problem}</ErrorText>
         </p>
       )}
     </div>

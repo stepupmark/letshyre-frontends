@@ -18,6 +18,7 @@ import {
 import { formatBytes } from "@/lib/file-rules"
 import { industriesQuery } from "@/lib/industries"
 import { joinAddress } from "@/lib/address"
+import { ErrorText } from "@/components/error-text"
 
 import { type StepId, type Values } from "../../schemas/onboarding-form.schema"
 
@@ -146,7 +147,9 @@ export function OverviewStep({
       {failed && (
         <ErrorAlert>
           <CircleAlert />
-          <AlertDescription>{failed}</AlertDescription>
+          <AlertDescription>
+            <ErrorText>{failed}</ErrorText>
+          </AlertDescription>
         </ErrorAlert>
       )}
     </div>

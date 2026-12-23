@@ -1,13 +1,10 @@
 import { useTranslation } from "@workspace/i18n/react"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-} from "@workspace/ui/components/field"
+import { Field, FieldDescription } from "@workspace/ui/components/field"
 import { ImageUp } from "lucide-react"
 import { useId, type Ref } from "react"
 
 import { checkFile, type FileRules } from "@/lib/file-rules"
+import { FieldError } from "@/components/field-error"
 
 import { CompanyLogo } from "./parts"
 

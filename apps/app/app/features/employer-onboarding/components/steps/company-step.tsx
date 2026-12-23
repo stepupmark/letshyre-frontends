@@ -2,7 +2,6 @@ import { useTranslation } from "@workspace/i18n/react"
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSet,
@@ -16,6 +15,7 @@ import { TextField } from "@/components/text-field"
 import { checkOnBlur, checkOnLeave } from "@/lib/forms"
 import { useFieldValid } from "@/hooks/use-field-valid"
 import { withScheme } from "@/lib/company-ids"
+import { FieldError } from "@/components/field-error"
 
 import { DESCRIPTION, type Values } from "../../schemas/onboarding-form.schema"
 import { LogoField } from "./logo-field"

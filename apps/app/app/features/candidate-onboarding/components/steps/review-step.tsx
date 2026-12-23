@@ -11,6 +11,7 @@ import { joinFacts } from "@/lib/facts"
 import { StatusBadge } from "@/components/status-badge"
 import { parseIsoDate } from "@/lib/date"
 import { joinAddress } from "@/lib/address"
+import { ErrorText } from "@/components/error-text"
 
 import type { ResumeState } from "../../lib/resume-state"
 import {
@@ -147,7 +148,9 @@ export function ReviewStep({
       {failed && (
         <ErrorAlert>
           <CircleAlert />
-          <AlertDescription>{failed}</AlertDescription>
+          <AlertDescription>
+            <ErrorText>{failed}</ErrorText>
+          </AlertDescription>
         </ErrorAlert>
       )}
     </div>

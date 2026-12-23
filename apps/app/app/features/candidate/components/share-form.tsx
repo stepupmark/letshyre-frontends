@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@workspace/ui/components/dialog"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
+import { Field, FieldLabel } from "@workspace/ui/components/field"
 import {
   Select,
   SelectContent,
@@ -26,6 +26,7 @@ import { errorToast } from "@/lib/error-toast"
 import { TextField } from "@/components/text-field"
 import { asciiDigits, checkOnBlur } from "@/lib/forms"
 import { useLiveErrors } from "@/hooks/use-live-errors"
+import { FieldError } from "@/components/field-error"
 
 import { useCreateShareLink } from "../mutations/use-shared-links"
 import {
