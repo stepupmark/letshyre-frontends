@@ -115,6 +115,8 @@ jobs:
           path: |
             apps/${{ matrix.app }}/build/client
             apps/${{ matrix.app }}/build/csp.map
+          # .well-known/security.txt
+          include-hidden-files: true
           retention-days: 30
           if-no-files-found: error
 

@@ -32,6 +32,7 @@ import {
 } from "./llms.ts"
 import { strayPostPages } from "./blog-parity.ts"
 import { heldBackLeaks } from "./held-back-leaks.ts"
+import { writeSecurityTxt } from "./security-txt.ts"
 import { checkPage, entityConflicts } from "./seo-checks.ts"
 import {
   blogSitemapPages,
@@ -99,7 +100,6 @@ const lastmod = (id: PageId) => (lang: Locale) =>
 const htmlFile = (route: string) => join(CLIENT, route, "index.html")
 const gzipSize = (file: string) => gzipSync(readFileSync(file)).length
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} kB`
-
 // the date and previews the build used, so the pages checked are the pages it prerendered
 const blog = resumeBlogBuild(join(ROOT, "build"), previewsOn(env.VITE_ENV))
 const {
@@ -147,6 +147,7 @@ writeFileSync(
   )
 )
 writeFileSync(join(CLIENT, "robots.txt"), renderRobots(site, indexable))
+writeSecurityTxt(CLIENT, site)
 
 // IndexNow checks this file before it accepts a ping (scripts/indexnow.ts)
 if (indexNowKey && !/^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey))
@@ -263,7 +264,6 @@ for (const page of routes) {
 
 problems.push(...entityConflicts(builtPages))
 problems.push(...strayPostPages(CLIENT, ready.get("blog") ?? [], pagePaths))
-
 if (!blog.previews)
   problems.push(...heldBackLeaks(ROOT, join(CLIENT, "assets"), blog.date))
 
