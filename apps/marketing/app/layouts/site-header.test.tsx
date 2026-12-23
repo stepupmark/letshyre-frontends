@@ -62,7 +62,7 @@ describe("SiteHeader", () => {
   })
 
   it("ignores sub-pixel overflow from rounding", () => {
-    listWidth = 399.5
+    listWidth = 499.5
     renderPage(<SiteHeader />)
     expect(header()).not.toHaveAttribute("data-compact")
   })
