@@ -3,11 +3,11 @@ import { type MotionValue, useScroll, useTransform } from "motion/react"
 import * as m from "motion/react-m"
 import { useId, useRef } from "react"
 
+import { Photo } from "@/components/photo"
 import { Container } from "@/components/section"
 import { useHydrated } from "@/hooks/use-hydrated"
 
 import { AudienceCtas } from "./audience-ctas"
-import { Photo } from "./photo"
 import { settled } from "./scene-context"
 import { useStill } from "./use-still"
 

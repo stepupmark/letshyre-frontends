@@ -1,111 +1,85 @@
 {
   "hero": {
-    "title": "Un nuovo modo di assumere con i <hl>colloqui con l'IA</hl>",
-    "description": "LetsHyre è una piattaforma di selezione basata sull'IA, creata per aiutare le aziende a trovare, valutare e contattare professionisti esperti che cercano attivamente nuove opportunità di carriera."
+    "title": "I CV si somigliano tutti. <hl>Le persone no.</hl>",
+    "description": "LetsHyre è una piattaforma di selezione con IA per professionisti esperti. I candidati sostengono un colloquio per il loro ruolo e i datori di lavoro vedono com'è andato prima della prima chiamata.",
+    "photo": "Illustrazione di un candidato che risponde a un colloquio con l'IA sul suo portatile."
   },
-  "intro": {
-    "title": "La sfida <hl>e la nostra soluzione</hl>",
-    "p1": "I processi di selezione tradizionali richiedono spesso molto tempo e impegno per esaminare i curriculum, condurre i colloqui e individuare i candidati giusti. LetsHyre semplifica questo processo con uno screening intelligente dei candidati, colloqui con l'IA specifici per ruolo, schede di valutazione dei colloqui e una valutazione trasparente dei candidati.",
-    "p2": "La nostra piattaforma consente alle aziende di sbloccare i profili dei candidati, le schede di valutazione, le registrazioni dei colloqui e i dati di contatto con un semplice modello di pagamento per sblocco."
+  "story": {
+    "title": "Perché <hl>esiste LetsHyre</hl>",
+    "p1": "Leggi cento CV per lo stesso posto e finiranno per confondersi. Tutti sono orientati ai risultati e bravi a lavorare in squadra. La persona capace di fare quel lavoro è nel mucchio, ma il CV non ti dirà qual è.",
+    "p2": "Per questo mettiamo il colloquio al primo posto. I candidati rispondono a voce alle domande sul ruolo che vogliono, e i datori di lavoro confrontano come ragionano, non quanto bene scrivono di sé.",
+    "p3": "È utile anche ai candidati. In un CV c'è poco spazio per mostrare come risolvi un problema. Un colloquio ti dà quello spazio.",
+    "photo": "Illustrazione di una pila di CV sotto una lente d'ingrandimento."
   },
-  "mission": {
-    "title": "La nostra missione",
-    "desc": "Semplificare le assunzioni unendo l'intelligenza artificiale a una valutazione trasparente dei candidati, aiutando le aziende a trovare talenti qualificati in modo efficiente e offrendo ai professionisti esperti pari opportunità di mostrare le proprie capacità."
+  "today": {
+    "title": "A che punto siamo oggi",
+    "body": "LetsHyre è in accesso anticipato e nuove funzioni sono in arrivo. Se manca qualcosa che ti serve, contattaci e dicci di cosa hai bisogno.",
+    "link": "Contattaci"
   },
-  "vision": {
-    "title": "La nostra visione",
-    "desc": "Diventare il marketplace del lavoro basato sull'IA più affidabile per i professionisti esperti, permettendo alle aziende di prendere decisioni di assunzione migliori e aiutando i candidati a trovare opportunità di carriera significative."
+  "company": {
+    "title": "Chi c'è dietro LetsHyre",
+    "legalName": "Società registrata",
+    "founded": "Anno di fondazione",
+    "address": "Sede legale",
+    "phone": "Telefono",
+    "email": "Email",
+    "linkedin": "Vedi su LinkedIn"
   },
-  "whatWeDo": {
-    "title": "A chi si rivolge LetsHyre",
-    "employersHeading": "Per le aziende",
-    "employersLink": "Inizia ad assumere",
-    "employerPoints": [
-      "Accedi a professionisti esperti che cercano attivamente nuove opportunità",
-      "Conduci colloqui con l'IA specifici per ruolo",
-      "Consulta le schede di valutazione e le analisi dei colloqui",
-      "Paga solo per i profili dei candidati che scegli di sbloccare"
-    ],
-    "candidatesHeading": "Per i candidati",
-    "candidatesLink": "Crea il tuo profilo",
-    "candidatePoints": [
-      "Crea un profilo professionale",
-      "Partecipa a colloqui con l'IA specifici per ruolo",
-      "Aumenta le possibilità di farti trovare dalle aziende",
-      "Entra in contatto con aziende che assumono professionisti esperti"
-    ]
-  },
-  "why": {
-    "heading": "Perché LetsHyre?",
-    "cards": {
-      "aiPowered": {
-        "title": "Assunzioni con l'IA",
-        "desc": "I colloqui con l'IA specifici per ruolo aiutano le aziende a valutare i candidati in modo più efficiente."
+  "how": {
+    "title": "Come un colloquio diventa un punteggio",
+    "steps": {
+      "interview": {
+        "title": "Il candidato risponde",
+        "body": "Sceglie un ruolo e risponde a voce nella nostra app desktop. Registriamo videocamera, microfono e schermo e confrontiamo una foto dal vivo con quella del profilo."
       },
-      "faster": {
-        "title": "Assunzioni più rapide",
-        "desc": "Riduci lo screening manuale e accelera le decisioni di assunzione."
+      "score": {
+        "title": "L'IA valuta ogni risposta",
+        "body": "Ogni risposta riceve un punteggio in base al ruolo, poi se ne valutano chiarezza, pertinenza e profondità. Il risultato è un punteggio su 100."
       },
-      "network": {
-        "title": "Una rete di talenti esperti",
-        "desc": "Entra in contatto con candidati disponibili subito, professionisti in periodo di preavviso e candidati esperti che cercano attivamente nuove opportunità."
-      },
-      "payPerUnlock": {
-        "title": "Pagamento per sblocco",
-        "desc": "Paghi solo quando scegli di sbloccare le informazioni dei candidati adatti alle tue esigenze di assunzione."
-      },
-      "transparency": {
-        "title": "Trasparenza dei colloqui",
-        "desc": "Schede di valutazione e analisi strutturate dei colloqui aiutano a prendere decisioni di assunzione informate."
+      "unlock": {
+        "title": "Il datore di lavoro verifica",
+        "body": "Sbloccando un candidato si aprono la scheda di valutazione completa, la registrazione, il CV e i contatti. I datori di lavoro possono guardare le risposte e giudicare da sé."
       }
     },
     "links": {
-      "pricing": "Vedi i prezzi",
-      "interview": "Come funziona il colloquio"
+      "interview": "Come funziona il colloquio",
+      "pricing": "Vedi i prezzi"
+    },
+    "example": {
+      "label": "Esempio",
+      "clarity": "Chiarezza",
+      "relevance": "Pertinenza",
+      "depth": "Profondità"
     }
   },
-  "profileDuration": {
-    "title": "Per quanto tempo un profilo resta attivo",
-    "stages": {
-      "live": {
-        "when": "Giorno 1",
-        "body": "Per mantenere un bacino di talenti di alta qualità ed effettivamente disponibili, i profili dei candidati restano attivi sulla piattaforma fino a <b>90 giorni</b> dalla data di creazione del profilo."
+  "beliefs": {
+    "title": "I nostri principi",
+    "items": {
+      "people": {
+        "title": "L'IA valuta. Le persone decidono.",
+        "body": "Un punteggio non dovrebbe mai essere l'unico motivo per assumere o scartare qualcuno. La decisione finale spetta al datore di lavoro."
       },
-      "update": {
-        "when": "Fino al giorno 90",
-        "body": "I candidati possono aggiornare le informazioni del proprio profilo durante questo periodo."
+      "free": {
+        "title": "I candidati non pagano mai",
+        "body": "Creare un profilo e sostenere i colloqui è gratis. I datori di lavoro pagano con i crediti, e solo quando sbloccano un candidato."
       },
-      "removed": {
-        "when": "Dopo il giorno 90",
-        "body": "Trascorsi i 90 giorni, i profili dei candidati potrebbero essere rimossi definitivamente dal bacino di candidati attivi di LetsHyre."
-      },
-      "again": {
-        "when": "In qualsiasi momento dopo",
-        "body": "I candidati che desiderano continuare a utilizzare LetsHyre dopo la rimozione del profilo possono crearne uno nuovo, nel rispetto delle politiche e dei requisiti della piattaforma."
+      "private": {
+        "title": "Ciò che è privato resta privato",
+        "body": "I datori di lavoro non vedono mai il numero Aadhaar di un candidato. Contatti e registrazioni restano bloccati finché un datore di lavoro non sblocca il profilo."
       }
     }
-  },
-  "facts": {
-    "label": "LetsHyre in breve",
-    "aiInterviews": "Colloqui con l'IA per ruolo",
-    "payPerUnlock": "Paghi solo allo sblocco",
-    "activeProfiles": "Profili attivi per 90 giorni",
-    "languages": "Disponibile in {{total}} lingue"
-  },
-  "disclaimer": {
-    "title": "Avvertenza",
-    "body": "LetsHyre fornisce servizi di colloquio e screening dei candidati assistiti dall'IA. Le schede di valutazione e le analisi generate dall'IA servono a supportare le decisioni di assunzione e non devono essere considerate l'unica base per tali decisioni. Le decisioni finali di assunzione restano di responsabilità dei datori di lavoro."
   },
   "cta": {
     "title": "Vuoi assumere o farti assumere?",
     "description": "Pubblica un'offerta e ricevi candidati già valutati, oppure fai un colloquio e fatti notare dalle aziende che assumono ora.",
-    "startHiring": "Inizia ad assumere"
+    "startHiring": "Inizia ad assumere",
+    "createProfile": "Crea il tuo profilo"
   },
   "meta": {
     "title": "Chi è LetsHyre: colloqui con l'IA per assumere | letshyre.ai",
-    "description": "L'approccio di LetsHyre ai colloqui con l'IA: screening automatico, domande per ruolo e schede di valutazione verificate per i team di selezione.",
+    "description": "Perché esiste LetsHyre, come i colloqui con IA vengono registrati e valutati, chi paga e perché la decisione finale spetta alle persone.",
     "name": "Chi è LetsHyre",
-    "schemaDescription": "Come LetsHyre utilizza l'IA per automatizzare selezione, colloqui e verifica dei candidati.",
+    "schemaDescription": "Perché esiste LetsHyre, come i colloqui con IA vengono registrati e valutati, chi paga e perché la decisione finale spetta alle persone.",
     "crumb": "Chi siamo"
   }
 }

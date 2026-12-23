@@ -1,111 +1,85 @@
 {
   "hero": {
-    "title": "Recruiting neu definiert mit <hl>KI-gestützten Interviews</hl>",
-    "description": "LetsHyre ist eine KI-gestützte Recruiting-Plattform. Sie hilft Arbeitgebern, erfahrene Fachkräfte zu finden, zu bewerten und zu kontaktieren, die aktiv nach einer neuen Stelle suchen."
+    "title": "Lebensläufe klingen alle gleich. <hl>Menschen nicht.</hl>",
+    "description": "LetsHyre ist eine KI-Recruiting-Plattform für erfahrene Fachkräfte. Kandidaten absolvieren ein Interview für ihre Rolle, und Arbeitgeber sehen das Ergebnis vor dem ersten Gespräch.",
+    "photo": "Ein illustrierter Kandidat erklärt seine Antworten in einem KI-Interview an seinem Laptop."
   },
-  "intro": {
-    "title": "Die Herausforderung <hl>und unsere Lösung</hl>",
-    "p1": "Klassische Einstellungsprozesse kosten oft viel Zeit und Mühe: Lebensläufe prüfen, Interviews führen und die richtigen Kandidaten finden. LetsHyre vereinfacht diesen Prozess durch intelligente Vorauswahl, rollenbasierte KI-Interviews, Interview-Scorecards und eine transparente Kandidatenbewertung.",
-    "p2": "Auf unserer Plattform schalten Arbeitgeber Kandidatenprofile, Interview-Scorecards, Interviewaufzeichnungen und Kontaktdaten frei und zahlen einfach pro Freischaltung."
+  "story": {
+    "title": "Warum es <hl>LetsHyre gibt</hl>",
+    "p1": "Wer hundert Lebensläufe für eine Stelle liest, kann sie bald nicht mehr unterscheiden. Alle sind ergebnisorientiert und teamfähig. Die Person, die den Job kann, ist dabei, aber der Lebenslauf verrät nicht, wer es ist.",
+    "p2": "Deshalb steht bei uns das Interview am Anfang. Kandidaten beantworten mündlich Fragen zu der Rolle, die sie wollen. Arbeitgeber vergleichen, wie Menschen denken, und nicht, wie gut sie über sich schreiben.",
+    "p3": "Das hilft auch den Kandidaten. Ein Lebenslauf bietet wenig Platz, um zu zeigen, wie man ein Problem löst. Ein Interview gibt diesen Raum.",
+    "photo": "Ein illustrierter Stapel Lebensläufe unter einer Lupe."
   },
-  "mission": {
-    "title": "Unsere Mission",
-    "desc": "Wir vereinfachen die Personalgewinnung, indem wir künstliche Intelligenz mit transparenter Kandidatenbewertung verbinden. So finden Arbeitgeber effizient qualifizierte Talente, und erfahrene Fachkräfte erhalten eine faire Chance, ihre Fähigkeiten zu zeigen."
+  "today": {
+    "title": "Wo wir heute stehen",
+    "body": "LetsHyre ist im Early Access und es kommen neue Funktionen hinzu. Falls Ihnen etwas fehlt, kontaktieren Sie uns und sagen Sie uns, was Sie brauchen.",
+    "link": "Kontakt"
   },
-  "vision": {
-    "title": "Unsere Vision",
-    "desc": "Wir möchten der vertrauenswürdigste KI-gestützte Recruiting-Marktplatz für erfahrene Fachkräfte werden, der Arbeitgebern bessere Einstellungsentscheidungen ermöglicht und Kandidaten zu sinnvollen beruflichen Chancen verhilft."
+  "company": {
+    "title": "Wer hinter LetsHyre steht",
+    "legalName": "Eingetragenes Unternehmen",
+    "founded": "Gegründet",
+    "address": "Eingetragene Adresse",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "linkedin": "Auf LinkedIn ansehen"
   },
-  "whatWeDo": {
-    "title": "Für wen LetsHyre ist",
-    "employersHeading": "Für Arbeitgeber",
-    "employersLink": "Jetzt einstellen",
-    "employerPoints": [
-      "Zugang zu erfahrenen Fachkräften, die aktiv nach einer Stelle suchen",
-      "Rollenbasierte KI-Interviews durchführen",
-      "Interview-Scorecards und Erkenntnisse ansehen",
-      "Nur für die Kandidatenprofile bezahlen, die Sie freischalten möchten"
-    ],
-    "candidatesHeading": "Für Kandidaten",
-    "candidatesLink": "Profil erstellen",
-    "candidatePoints": [
-      "Ein professionelles Profil erstellen",
-      "Rollenbasierte KI-Interviews absolvieren",
-      "Die Chance erhöhen, von Arbeitgebern gefunden zu werden",
-      "Mit Unternehmen in Kontakt treten, die erfahrene Fachkräfte suchen"
-    ]
-  },
-  "why": {
-    "heading": "Warum LetsHyre?",
-    "cards": {
-      "aiPowered": {
-        "title": "KI-gestütztes Recruiting",
-        "desc": "Rollenbasierte KI-Interviews helfen Arbeitgebern, Kandidaten effizienter zu bewerten."
+  "how": {
+    "title": "Wie aus einem Interview eine Punktzahl wird",
+    "steps": {
+      "interview": {
+        "title": "Der Kandidat antwortet",
+        "body": "Kandidaten wählen eine Rolle und antworten mündlich in unserer Desktop-App. Wir zeichnen Kamera, Mikrofon und Bildschirm auf und vergleichen ein Live-Foto mit dem Profilfoto."
       },
-      "faster": {
-        "title": "Schnelleres Einstellen",
-        "desc": "Reduzieren Sie den manuellen Screening-Aufwand und beschleunigen Sie Einstellungsentscheidungen."
+      "score": {
+        "title": "Die KI bewertet jede Antwort",
+        "body": "Jede Antwort wird an der Rolle gemessen und dann auf Klarheit, Relevanz und Tiefe geprüft. Das Ergebnis ist eine Punktzahl von maximal 100."
       },
-      "network": {
-        "title": "Netzwerk erfahrener Talente",
-        "desc": "Erreichen Sie sofort verfügbare Kandidaten, Fachkräfte in der Kündigungsfrist und erfahrene Kandidaten, die aktiv nach einer Stelle suchen."
-      },
-      "payPerUnlock": {
-        "title": "Zahlen pro Freischaltung",
-        "desc": "Zahlen Sie nur, wenn Sie Kandidateninformationen freischalten, die für Ihren Personalbedarf relevant sind."
-      },
-      "transparency": {
-        "title": "Transparente Interviews",
-        "desc": "Strukturierte Interview-Scorecards und Erkenntnisse unterstützen fundierte Einstellungsentscheidungen."
+      "unlock": {
+        "title": "Der Arbeitgeber prüft nach",
+        "body": "Mit der Freischaltung sehen Arbeitgeber die vollständige Scorecard, die Aufzeichnung, den Lebenslauf und die Kontaktdaten. Sie können die Antworten ansehen und sich selbst ein Urteil bilden."
       }
     },
     "links": {
-      "pricing": "Preise ansehen",
-      "interview": "So läuft das Interview ab"
+      "interview": "So läuft das Interview ab",
+      "pricing": "Preise ansehen"
+    },
+    "example": {
+      "label": "Beispiel",
+      "clarity": "Klarheit",
+      "relevance": "Relevanz",
+      "depth": "Tiefe"
     }
   },
-  "profileDuration": {
-    "title": "Wie lange ein Profil aktiv bleibt",
-    "stages": {
-      "live": {
-        "when": "Tag 1",
-        "body": "Damit der Talentpool hochwertig und aktuell bleibt, sind Kandidatenprofile ab dem Datum der Profilerstellung bis zu <b>90 Tage</b> auf der Plattform aktiv."
+  "beliefs": {
+    "title": "Wofür wir stehen",
+    "items": {
+      "people": {
+        "title": "Die KI bewertet. Menschen entscheiden.",
+        "body": "Eine Punktzahl sollte nie der einzige Grund sein, jemanden einzustellen oder abzulehnen. Die endgültige Entscheidung liegt beim Arbeitgeber."
       },
-      "update": {
-        "when": "Bis Tag 90",
-        "body": "In dieser Zeit können Kandidaten ihre Profilangaben aktualisieren."
+      "free": {
+        "title": "Kandidaten zahlen nie",
+        "body": "Ein Profil anzulegen und Interviews zu absolvieren ist kostenlos. Arbeitgeber zahlen mit Credits, und nur, wenn sie einen Kandidaten freischalten."
       },
-      "removed": {
-        "when": "Nach Tag 90",
-        "body": "Nach Ablauf der 90-Tage-Frist können Kandidatenprofile dauerhaft aus dem aktiven LetsHyre-Kandidatenpool entfernt werden."
-      },
-      "again": {
-        "when": "Jederzeit danach",
-        "body": "Kandidaten, die LetsHyre nach dem Entfernen ihres Profils weiter nutzen möchten, können gemäß den Richtlinien und Anforderungen der Plattform ein neues Profil erstellen."
+      "private": {
+        "title": "Privates bleibt privat",
+        "body": "Arbeitgeber sehen nie die Aadhaar-Nummer eines Kandidaten. Kontaktdaten und Aufzeichnungen bleiben gesperrt, bis ein Arbeitgeber das Profil freischaltet."
       }
     }
-  },
-  "facts": {
-    "label": "LetsHyre auf einen Blick",
-    "aiInterviews": "Rollenbasierte KI-Interviews",
-    "payPerUnlock": "Zahlen nur pro Freischaltung",
-    "activeProfiles": "Profile 90 Tage aktiv",
-    "languages": "In {{total}} Sprachen verfügbar"
-  },
-  "disclaimer": {
-    "title": "Haftungsausschluss",
-    "body": "LetsHyre bietet KI-gestützte Interviews und eine KI-gestützte Vorauswahl von Kandidaten an. KI-generierte Scorecards und Erkenntnisse sollen Einstellungsentscheidungen unterstützen und sollten nicht deren alleinige Grundlage sein. Die endgültige Entscheidung liegt weiterhin bei den Arbeitgebern."
   },
   "cta": {
     "title": "Möchten Sie einstellen oder eingestellt werden?",
     "description": "Veröffentlichen Sie eine Stelle und erhalten Sie bewertete Kandidaten. Oder absolvieren Sie ein Interview und zeigen Sie sich Arbeitgebern, die jetzt einstellen.",
-    "startHiring": "Jetzt einstellen"
+    "startHiring": "Jetzt einstellen",
+    "createProfile": "Profil erstellen"
   },
   "meta": {
     "title": "LetsHyre: KI-Interviews für die Personalsuche | letshyre.ai",
-    "description": "Der Ansatz von LetsHyre für KI-Interviews: automatisches Screening, rollenbezogene Fragen und geprüfte Scorecards.",
+    "description": "Warum es LetsHyre gibt, wie KI-Interviews aufgezeichnet und bewertet werden, wer zahlt und warum am Ende Menschen über Einstellungen entscheiden.",
     "name": "Über LetsHyre",
-    "schemaDescription": "Wie LetsHyre KI einsetzt, um Vorauswahl, Interviews und die Überprüfung von Kandidaten zu automatisieren.",
+    "schemaDescription": "Warum es LetsHyre gibt, wie KI-Interviews aufgezeichnet und bewertet werden, wer zahlt und warum am Ende Menschen über Einstellungen entscheiden.",
     "crumb": "Über uns"
   }
 }

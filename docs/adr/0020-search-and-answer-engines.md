@@ -53,6 +53,9 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
   AI answers don't quote them as fact; postbuild fails one without it. Added 2026-12-16.
 - Share titles (`og:title`, `twitter:title`) drop the ` | letshyre.ai` suffix, which
   `og:site_name` already says; the image alt names the logo and the headline the image shows.
+- The Organization carries `legalName`, `foundingDate`, `founder`, `address` and `telephone`. They
+  come from `app/lib/company.ts`, which the About page and `llms.txt` also read, so the markup
+  matches the page. Names and the address aren't translated. Added 2026-12-23.
 - Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
   `noindex` and stay out of the sitemap, hreflang and `llms.txt` (ADR 0007).
 - The app's shell carries a title and a link preview with no personal data. App pages stay
@@ -65,8 +68,6 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 - FAQPage stays. Google shows it only for a few authoritative sites, but other engines read it,
   and the answers are on the page anyway.
 - No `aggregateRating` or reviews until there are real ones to mark up.
-- No `legalName`, address or founding date on the Organization. The site doesn't state them, and
-  structured data must match the page.
 
 ## Open
 

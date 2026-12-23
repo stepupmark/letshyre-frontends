@@ -4,10 +4,11 @@ import { clamp, type MotionValue, useTransform } from "motion/react"
 import * as m from "motion/react-m"
 import { useEffect, useId, useRef } from "react"
 
+import { Photo } from "@/components/photo"
+
 import { AudienceCtas } from "./audience-ctas"
 import { HeroResume } from "./hero-resume"
 import { HERO_SIZES } from "../lib/photos"
-import { Photo } from "./photo"
 import { useScene } from "./scene-context"
 import { ScrollScene } from "./scroll-scene"
 

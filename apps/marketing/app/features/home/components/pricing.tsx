@@ -3,12 +3,12 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { useId } from "react"
 
+import { Photo } from "@/components/photo"
 import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 import { CtaLink, TextLink } from "@/components/cta-links"
 import { Container } from "@/components/section"
 
-import { Photo } from "./photo"
 import { Magnetic } from "./pointer-effects"
 
 export function Pricing() {

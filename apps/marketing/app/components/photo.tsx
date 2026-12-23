@@ -1,6 +1,6 @@
 import { cn } from "@workspace/ui/lib/utils"
 
-import { type PhotoName, photoSize, photoSrcSet } from "../lib/photos"
+import { type PhotoName, photoSize, photoSrcSet } from "@/lib/photos"
 
 /** A photo from public/images in AVIF and WebP at two widths. */
 export function Photo({

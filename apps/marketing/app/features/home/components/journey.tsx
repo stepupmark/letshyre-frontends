@@ -5,13 +5,13 @@ import * as m from "motion/react-m"
 import { ArrowRightIcon } from "lucide-react"
 import { lazy, type MouseEvent, Suspense, useId, useState } from "react"
 
+import { Photo } from "@/components/photo"
+import { type PhotoName } from "@/lib/photos"
 import { Container } from "@/components/section"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { twoDigit } from "@/lib/two-digit"
 
-import { type PhotoName } from "../lib/photos"
 import { pinScrollTop } from "../lib/pin"
-import { Photo } from "./photo"
 import { useScene } from "./scene-context"
 import { ScrollScene } from "./scroll-scene"
 

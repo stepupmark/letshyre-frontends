@@ -1,111 +1,85 @@
 {
   "hero": {
-    "title": "Een nieuwe manier van werven met <hl>AI-interviews</hl>",
-    "description": "LetsHyre is een wervingsplatform met AI dat werkgevers helpt om ervaren professionals die actief op zoek zijn naar een nieuwe stap in hun loopbaan te vinden, te beoordelen en te benaderen."
+    "title": "Cv's klinken allemaal hetzelfde. <hl>Mensen niet.</hl>",
+    "description": "LetsHyre is een AI-wervingsplatform voor ervaren professionals. Kandidaten doen een interview voor hun functie en werkgevers zien vóór het eerste gesprek hoe het ging.",
+    "photo": "Illustratie van een kandidaat die op zijn laptop zijn antwoorden toelicht in een AI-interview."
   },
-  "intro": {
-    "title": "De uitdaging <hl>en onze oplossing</hl>",
-    "p1": "Traditionele werving kost vaak veel tijd en moeite: cv's screenen, interviews afnemen en de juiste kandidaten vinden. LetsHyre stroomlijnt dit proces met slimme screening van kandidaten, functiegerichte AI-interviews, interviewscorecards en een transparante beoordeling van kandidaten.",
-    "p2": "Via ons platform ontgrendelen werkgevers kandidaatprofielen, interviewscorecards, interviewopnamen en contactgegevens met een eenvoudig model: betalen per ontgrendeling."
+  "story": {
+    "title": "Waarom <hl>LetsHyre bestaat</hl>",
+    "p1": "Lees honderd cv's voor één vacature en ze lopen in elkaar over. Iedereen is resultaatgericht en een echte teamspeler. De persoon die het werk aankan zit in die stapel, maar het cv vertelt u niet wie het is.",
+    "p2": "Daarom zetten wij het interview voorop. Kandidaten beantwoorden hardop vragen over de functie die ze willen, en werkgevers vergelijken hoe mensen denken in plaats van hoe goed ze over zichzelf schrijven.",
+    "p3": "Ook kandidaten hebben er iets aan. Een cv biedt weinig ruimte om te laten zien hoe je een probleem oplost. Een interview geeft die ruimte wel.",
+    "photo": "Illustratie van een stapel cv's onder een vergrootglas."
   },
-  "mission": {
-    "title": "Onze missie",
-    "desc": "Werving vereenvoudigen door kunstmatige intelligentie te combineren met een transparante beoordeling van kandidaten. Zo vinden werkgevers efficiënt gekwalificeerd talent en krijgen ervaren professionals een eerlijke kans om te laten zien wat ze kunnen."
+  "today": {
+    "title": "Waar we nu staan",
+    "body": "LetsHyre is in early access en er komen nieuwe functies bij. Mist u iets? Neem dan contact met ons op en vertel ons wat u nodig hebt.",
+    "link": "Neem contact op"
   },
-  "vision": {
-    "title": "Onze visie",
-    "desc": "De meest vertrouwde AI-wervingsmarktplaats voor ervaren professionals worden, zodat werkgevers betere wervingsbeslissingen nemen en kandidaten een loopbaan vinden die ertoe doet."
+  "company": {
+    "title": "Wie er achter LetsHyre zit",
+    "legalName": "Geregistreerd bedrijf",
+    "founded": "Opgericht",
+    "address": "Statutair adres",
+    "phone": "Telefoon",
+    "email": "E-mail",
+    "linkedin": "Bekijk op LinkedIn"
   },
-  "whatWeDo": {
-    "title": "Voor wie LetsHyre is",
-    "employersHeading": "Voor werkgevers",
-    "employersLink": "Begin met werven",
-    "employerPoints": [
-      "Vind ervaren professionals die actief op zoek zijn naar werk",
-      "Neem functiegerichte AI-interviews af",
-      "Bekijk interviewscorecards en inzichten",
-      "Betaal alleen voor de kandidaatprofielen die u ontgrendelt"
-    ],
-    "candidatesHeading": "Voor kandidaten",
-    "candidatesLink": "Maak uw profiel",
-    "candidatePoints": [
-      "Maak een professioneel profiel aan",
-      "Doe mee aan functiegerichte AI-interviews",
-      "Vergroot de kans dat werkgevers u vinden",
-      "Kom in contact met bedrijven die ervaren professionals zoeken"
-    ]
-  },
-  "why": {
-    "heading": "Waarom LetsHyre?",
-    "cards": {
-      "aiPowered": {
-        "title": "Werven met AI",
-        "desc": "Met functiegerichte AI-interviews beoordelen werkgevers kandidaten efficiënter."
+  "how": {
+    "title": "Hoe een interview een score wordt",
+    "steps": {
+      "interview": {
+        "title": "De kandidaat antwoordt",
+        "body": "Kandidaten kiezen een functie en antwoorden hardop in onze desktop-app. We nemen camera, microfoon en scherm op en vergelijken een livefoto met de profielfoto."
       },
-      "faster": {
-        "title": "Sneller werven",
-        "desc": "Minder handmatige screening en snellere wervingsbeslissingen."
+      "score": {
+        "title": "AI beoordeelt elk antwoord",
+        "body": "Elk antwoord wordt beoordeeld op basis van de functie en daarna op duidelijkheid, relevantie en diepgang. Het resultaat is een score van maximaal 100."
       },
-      "network": {
-        "title": "Netwerk van ervaren talent",
-        "desc": "Kom in contact met direct beschikbare kandidaten, professionals in hun opzegtermijn en ervaren kandidaten die actief op zoek zijn naar werk."
-      },
-      "payPerUnlock": {
-        "title": "Betalen per ontgrendeling",
-        "desc": "U betaalt alleen als u informatie ontgrendelt van kandidaten die passen bij wat u zoekt."
-      },
-      "transparency": {
-        "title": "Transparante interviews",
-        "desc": "Gestructureerde interviewscorecards en inzichten helpen u weloverwogen wervingsbeslissingen te nemen."
+      "unlock": {
+        "title": "De werkgever controleert het",
+        "body": "Wie een kandidaat ontgrendelt, krijgt de volledige scorecard, de opname, het cv en de contactgegevens. Werkgevers kunnen de antwoorden bekijken en zelf oordelen."
       }
     },
     "links": {
-      "pricing": "Bekijk prijzen",
-      "interview": "Zo werkt het interview"
+      "interview": "Zo werkt het interview",
+      "pricing": "Bekijk prijzen"
+    },
+    "example": {
+      "label": "Voorbeeld",
+      "clarity": "Duidelijkheid",
+      "relevance": "Relevantie",
+      "depth": "Diepgang"
     }
   },
-  "profileDuration": {
-    "title": "Hoe lang een profiel actief blijft",
-    "stages": {
-      "live": {
-        "when": "Dag 1",
-        "body": "Om een talentenpool van hoge kwaliteit met beschikbare kandidaten te behouden, blijven kandidaatprofielen tot <b>90 dagen</b> na de aanmaakdatum actief op het platform."
+  "beliefs": {
+    "title": "Waar wij voor staan",
+    "items": {
+      "people": {
+        "title": "AI geeft scores. Mensen beslissen.",
+        "body": "Een score mag nooit de enige reden zijn om iemand aan te nemen of af te wijzen. De uiteindelijke beslissing is aan de werkgever."
       },
-      "update": {
-        "when": "Tot dag 90",
-        "body": "Kandidaten kunnen hun profielinformatie tijdens deze periode bijwerken."
+      "free": {
+        "title": "Kandidaten betalen nooit",
+        "body": "Een profiel maken en interviews doen is gratis. Werkgevers betalen met credits, en alleen als ze een kandidaat ontgrendelen."
       },
-      "removed": {
-        "when": "Na dag 90",
-        "body": "Na afloop van de periode van 90 dagen kunnen kandidaatprofielen permanent worden verwijderd uit de actieve kandidatenpool van LetsHyre."
-      },
-      "again": {
-        "when": "Daarna op elk moment",
-        "body": "Kandidaten die LetsHyre na de verwijdering van hun profiel willen blijven gebruiken, kunnen een nieuw profiel aanmaken, met inachtneming van het beleid en de vereisten van het platform."
+      "private": {
+        "title": "Privé blijft privé",
+        "body": "Werkgevers zien nooit het Aadhaar-nummer van een kandidaat. Contactgegevens en opnames blijven vergrendeld tot een werkgever het profiel ontgrendelt."
       }
     }
-  },
-  "facts": {
-    "label": "LetsHyre in het kort",
-    "aiInterviews": "Functiegerichte AI-interviews",
-    "payPerUnlock": "Betaal alleen per ontgrendeling",
-    "activeProfiles": "Profielen 90 dagen actief",
-    "languages": "Beschikbaar in {{total}} talen"
-  },
-  "disclaimer": {
-    "title": "Disclaimer",
-    "body": "LetsHyre biedt AI-ondersteunde interviews en screening van kandidaten. Door AI gegenereerde scorecards en inzichten zijn bedoeld als ondersteuning bij wervingsbeslissingen en mogen niet als enige basis daarvoor dienen. Werkgevers blijven verantwoordelijk voor de uiteindelijke wervingsbeslissingen."
   },
   "cta": {
     "title": "Iemand aannemen of zelf aangenomen worden?",
     "description": "Plaats een vacature en ontvang beoordeelde kandidaten, of doe één interview en word gezien door werkgevers die nu werven.",
-    "startHiring": "Begin met werven"
+    "startHiring": "Begin met werven",
+    "createProfile": "Maak uw profiel"
   },
   "meta": {
     "title": "Over LetsHyre: AI-interviews voor werving | letshyre.ai",
-    "description": "De aanpak van LetsHyre voor AI-interviews: geautomatiseerde selectie, functiegerichte vragen en geverifieerde scorecards.",
+    "description": "Waarom LetsHyre bestaat, hoe AI-interviews worden opgenomen en beoordeeld, wie betaalt en waarom mensen de uiteindelijke beslissing nemen.",
     "name": "Over LetsHyre",
-    "schemaDescription": "Hoe LetsHyre AI gebruikt om screening, interviews en de verificatie van kandidaten te automatiseren.",
+    "schemaDescription": "Waarom LetsHyre bestaat, hoe AI-interviews worden opgenomen en beoordeeld, wie betaalt en waarom mensen de uiteindelijke beslissing nemen.",
     "crumb": "Over ons"
   }
 }

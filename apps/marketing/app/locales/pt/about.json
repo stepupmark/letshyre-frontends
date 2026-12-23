@@ -1,111 +1,85 @@
 {
   "hero": {
-    "title": "Uma nova forma de contratar com <hl>entrevistas com IA</hl>",
-    "description": "A LetsHyre é uma plataforma de contratação com IA criada para ajudar empresas a encontrar, avaliar e conhecer profissionais experientes que estão buscando ativamente novas oportunidades de carreira."
+    "title": "Todo currículo parece igual. <hl>As pessoas, não.</hl>",
+    "description": "A LetsHyre é uma plataforma de contratação com IA para profissionais experientes. Os candidatos fazem uma entrevista para o cargo, e as empresas veem como eles se saíram antes da primeira ligação.",
+    "photo": "Um candidato ilustrado explica suas respostas em uma entrevista com IA no notebook."
   },
-  "intro": {
-    "title": "O desafio <hl>e a nossa solução</hl>",
-    "p1": "Os processos de contratação tradicionais costumam exigir muito tempo e esforço para analisar currículos, fazer entrevistas e identificar os candidatos certos. A LetsHyre simplifica esse processo com triagem inteligente de candidatos, entrevistas com IA por função, avaliações das entrevistas e transparência na análise de cada candidato.",
-    "p2": "Nossa plataforma permite que as empresas desbloqueiem perfis de candidatos, avaliações e gravações das entrevistas e dados de contato em um modelo simples de pagamento por desbloqueio."
+  "story": {
+    "title": "Por que <hl>a LetsHyre existe</hl>",
+    "p1": "Leia cem currículos para uma vaga e eles começam a se confundir. Todo mundo é focado em resultados e ótimo em equipe. A pessoa que dá conta do trabalho está naquela pilha, mas o currículo não vai dizer qual é.",
+    "p2": "Por isso colocamos a entrevista em primeiro lugar. Os candidatos respondem em voz alta a perguntas sobre o cargo que querem, e as empresas comparam como as pessoas pensam, e não como escrevem sobre si mesmas.",
+    "p3": "Isso também ajuda os candidatos. Um currículo tem pouco espaço para mostrar como você resolve um problema. Uma entrevista dá esse espaço.",
+    "photo": "Uma pilha de currículos ilustrada sob uma lupa."
   },
-  "mission": {
-    "title": "Nossa missão",
-    "desc": "Simplificar a contratação unindo inteligência artificial a uma avaliação transparente dos candidatos, para que as empresas encontrem talentos qualificados com eficiência e os profissionais experientes tenham oportunidades justas de mostrar o que sabem fazer."
+  "today": {
+    "title": "Onde estamos hoje",
+    "body": "A LetsHyre está em acesso antecipado, e novos recursos estão sendo adicionados. Se faltar algo, fale conosco e conte do que você precisa.",
+    "link": "Fale conosco"
   },
-  "vision": {
-    "title": "Nossa visão",
-    "desc": "Ser o marketplace de contratação com IA mais confiável para profissionais experientes, ajudando as empresas a tomar melhores decisões de contratação e os candidatos a encontrar oportunidades de carreira que façam sentido para eles."
+  "company": {
+    "title": "Quem está por trás da LetsHyre",
+    "legalName": "Empresa registrada",
+    "founded": "Ano de fundação",
+    "address": "Endereço registrado",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "linkedin": "Ver no LinkedIn"
   },
-  "whatWeDo": {
-    "title": "Para quem é a LetsHyre",
-    "employersHeading": "Para empresas",
-    "employersLink": "Comece a contratar",
-    "employerPoints": [
-      "Encontre profissionais experientes que buscam oportunidades ativamente",
-      "Realize entrevistas com IA por função",
-      "Veja as avaliações e os insights das entrevistas",
-      "Pague só pelos perfis de candidatos que escolher desbloquear"
-    ],
-    "candidatesHeading": "Para candidatos",
-    "candidatesLink": "Crie seu perfil",
-    "candidatePoints": [
-      "Crie um perfil profissional",
-      "Participe de entrevistas com IA por função",
-      "Aumente suas chances de ser encontrado pelas empresas",
-      "Conecte-se com empresas que contratam profissionais experientes"
-    ]
-  },
-  "why": {
-    "heading": "Por que a LetsHyre?",
-    "cards": {
-      "aiPowered": {
-        "title": "Contratação com IA",
-        "desc": "As entrevistas com IA por função ajudam as empresas a avaliar candidatos com mais eficiência."
+  "how": {
+    "title": "Como uma entrevista vira uma pontuação",
+    "steps": {
+      "interview": {
+        "title": "O candidato responde",
+        "body": "Ele escolhe um cargo e responde em voz alta no nosso app para computador. Gravamos a câmera, o microfone e a tela, e comparamos uma foto ao vivo com a foto do perfil."
       },
-      "faster": {
-        "title": "Contratação mais rápida",
-        "desc": "Reduza a triagem manual e acelere as decisões de contratação."
+      "score": {
+        "title": "A IA pontua cada resposta",
+        "body": "Cada resposta é pontuada de acordo com o cargo e depois avaliada em clareza, relevância e profundidade. O resultado é uma pontuação de até 100."
       },
-      "network": {
-        "title": "Rede de talentos experientes",
-        "desc": "Conecte-se com profissionais disponíveis de imediato, em aviso prévio ou experientes que buscam oportunidades ativamente."
-      },
-      "payPerUnlock": {
-        "title": "Pagamento por desbloqueio",
-        "desc": "Pague só quando escolher desbloquear informações de candidatos relevantes para o que você precisa contratar."
-      },
-      "transparency": {
-        "title": "Transparência nas entrevistas",
-        "desc": "Avaliações estruturadas e insights das entrevistas apoiam decisões de contratação bem informadas."
+      "unlock": {
+        "title": "A empresa confere",
+        "body": "Ao desbloquear um candidato, a empresa abre a avaliação completa, a gravação, o currículo e os dados de contato. Ela pode assistir às respostas e julgar por conta própria."
       }
     },
     "links": {
-      "pricing": "Ver preços",
-      "interview": "Como funciona a entrevista"
+      "interview": "Como funciona a entrevista",
+      "pricing": "Ver preços"
+    },
+    "example": {
+      "label": "Exemplo",
+      "clarity": "Clareza",
+      "relevance": "Relevância",
+      "depth": "Profundidade"
     }
   },
-  "profileDuration": {
-    "title": "Por quanto tempo um perfil fica ativo",
-    "stages": {
-      "live": {
-        "when": "Dia 1",
-        "body": "Para manter um banco de talentos de alta qualidade e com profissionais disponíveis, os perfis dos candidatos ficam ativos na plataforma por até <b>90 dias</b> a partir da data de criação do perfil."
+  "beliefs": {
+    "title": "No que acreditamos",
+    "items": {
+      "people": {
+        "title": "A IA pontua. As pessoas decidem.",
+        "body": "Uma pontuação nunca deve ser o único motivo para contratar ou recusar alguém. A decisão final é da empresa."
       },
-      "update": {
-        "when": "Até o dia 90",
-        "body": "Os candidatos podem atualizar as informações do perfil durante esse período."
+      "free": {
+        "title": "Candidatos nunca pagam",
+        "body": "Criar um perfil e fazer entrevistas é grátis. As empresas pagam com créditos, e só quando desbloqueiam um candidato."
       },
-      "removed": {
-        "when": "Após o dia 90",
-        "body": "Depois do período de 90 dias, os perfis dos candidatos podem ser removidos permanentemente do banco de candidatos ativos da LetsHyre."
-      },
-      "again": {
-        "when": "A qualquer momento depois disso",
-        "body": "Os candidatos que quiserem continuar usando a LetsHyre depois da remoção do perfil podem criar um novo, sujeito às políticas e aos requisitos da plataforma."
+      "private": {
+        "title": "O que é privado continua privado",
+        "body": "As empresas nunca veem o número Aadhaar de um candidato. Os dados de contato e as gravações ficam bloqueados até que uma empresa desbloqueie o perfil."
       }
     }
-  },
-  "facts": {
-    "label": "A LetsHyre em resumo",
-    "aiInterviews": "Entrevistas com IA por função",
-    "payPerUnlock": "Pague apenas ao desbloquear",
-    "activeProfiles": "Perfis ativos por 90 dias",
-    "languages": "Disponível em {{total}} idiomas"
-  },
-  "disclaimer": {
-    "title": "Aviso legal",
-    "body": "A LetsHyre oferece serviços de entrevista e triagem de candidatos com apoio de IA. As avaliações e os insights gerados por IA servem para apoiar as decisões de contratação e não devem ser considerados a única base para decisões de emprego. As decisões finais de contratação continuam sendo responsabilidade das empresas."
   },
   "cta": {
     "title": "Quer contratar ou ser contratado?",
     "description": "Publique uma vaga e receba candidatos avaliados, ou faça uma entrevista e seja visto por empresas que estão contratando agora.",
-    "startHiring": "Comece a contratar"
+    "startHiring": "Comece a contratar",
+    "createProfile": "Crie seu perfil"
   },
   "meta": {
     "title": "LetsHyre: entrevistas com IA para contratar | letshyre.ai",
-    "description": "Como a LetsHyre faz entrevistas com IA: triagem automática, perguntas por função e avaliações verificadas para equipes de contratação.",
+    "description": "Por que a LetsHyre existe, como as entrevistas com IA são gravadas e pontuadas, quem paga e por que a decisão final é das pessoas.",
     "name": "Sobre a LetsHyre",
-    "schemaDescription": "Como a LetsHyre usa IA para automatizar a triagem, as entrevistas e a verificação de candidatos.",
+    "schemaDescription": "Por que a LetsHyre existe, como as entrevistas com IA são gravadas e pontuadas, quem paga e por que a decisão final é das pessoas.",
     "crumb": "Sobre"
   }
 }

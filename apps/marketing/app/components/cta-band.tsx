@@ -1,4 +1,5 @@
 import { buttonVariants } from "@workspace/ui/components/button"
+import { cn } from "@workspace/ui/lib/utils"
 import { useId } from "react"
 import { Link } from "react-router"
 
@@ -7,20 +8,19 @@ import { Section, SectionHeader } from "./section"
 /** An app link (`href`) or a page on this site (`to`). */
 export type CtaAction = { label: string } & ({ href: string } | { to: string })
 
-const primaryClass = buttonVariants({ size: "lg", className: "h-10 px-4" })
-const outlineClass = buttonVariants({
-  variant: "outline",
-  size: "lg",
-  className: "h-10 px-4",
-})
-
 function ActionLink({
   action,
-  className,
+  outline = false,
 }: {
   action: CtaAction
-  className: string
+  outline?: boolean
 }) {
+  const className = cn(
+    buttonVariants({ variant: outline ? "outline" : "default", size: "lg" }),
+    "h-10 px-4",
+    outline && "border-foreground/20"
+  )
+
   return "to" in action ? (
     <Link to={action.to} className={className}>
       {action.label}
@@ -60,8 +60,8 @@ export function CtaBand({
           description={description}
         />
         <div className="flex flex-wrap gap-3">
-          <ActionLink action={primary} className={primaryClass} />
-          <ActionLink action={secondary} className={outlineClass} />
+          <ActionLink action={primary} />
+          <ActionLink action={secondary} outline />
         </div>
       </div>
     </Section>

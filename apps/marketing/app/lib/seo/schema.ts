@@ -1,6 +1,7 @@
 import { LOCALES, type Locale, localePath } from "@workspace/i18n"
 
 import type { Author } from "../blog/authors"
+import { COMPANY } from "../company"
 import { isReviewed, PAGES } from "../pages"
 import { planOffers, type PriceSnapshot } from "../prices"
 import { absUrl, SITE } from "./site"
@@ -12,7 +13,19 @@ export const organizationSchema = (): JsonLd => ({
   "@type": "Organization",
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
+  legalName: COMPANY.legalName,
   description: SITE.description,
+  foundingDate: COMPANY.founded,
+  founder: person(COMPANY.founder),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.street,
+    addressLocality: COMPANY.city,
+    addressRegion: COMPANY.region,
+    postalCode: COMPANY.postalCode,
+    addressCountry: "IN",
+  },
+  telephone: COMPANY.phone.value,
   url: `${SITE.url}/`,
   logo: absUrl("/icon-512.png"),
   sameAs: SITE.sameAs,

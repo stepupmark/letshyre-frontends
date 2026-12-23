@@ -8,6 +8,7 @@ import {
   termPath,
   topicPath,
 } from "../app/lib/blog/paths.ts"
+import { COMPANY } from "../app/lib/company.ts"
 import type { PageId } from "../app/lib/pages.ts"
 
 // "Optional" is the llms.txt name for links a reader with little context can skip
@@ -99,13 +100,16 @@ export function readIntro(root: string) {
   return {
     name: "LetsHyre",
     summary: home.meta.description,
-    facts: keyFacts(
-      {
-        plans: snapshot.plans.data.results,
-        costPerCredit: snapshot.creditPrice.data.cost_per_token,
-      },
-      [...home.faq.items, ...catalog("pricing").faq.items]
-    ),
+    facts: [
+      `LetsHyre is run by ${COMPANY.legalName}, founded in ${COMPANY.founded} and based in ${COMPANY.city}, ${COMPANY.region}, India. ${COMPANY.founder.name} is ${COMPANY.founder.jobTitle}.`,
+      ...keyFacts(
+        {
+          plans: snapshot.plans.data.results,
+          costPerCredit: snapshot.creditPrice.data.cost_per_token,
+        },
+        [...home.faq.items, ...catalog("pricing").faq.items]
+      ),
+    ],
   }
 }
 

@@ -1,111 +1,85 @@
 {
   "hero": {
-    "title": "Redefining hiring with <hl>AI-powered interviews</hl>",
-    "description": "LetsHyre is an AI-powered hiring platform designed to help employers discover, evaluate, and connect with experienced professionals who are actively seeking new career opportunities."
+    "title": "Resumes all sound alike. <hl>People don't.</hl>",
+    "description": "LetsHyre is an AI hiring platform for experienced professionals. Candidates take an interview for their role, and employers see how they did before the first call.",
+    "photo": "An illustrated candidate talks through his answers to an AI interview on his laptop."
   },
-  "intro": {
-    "title": "The challenge <hl>and our solution</hl>",
-    "p1": "Traditional hiring processes often require significant time and effort to screen resumes, conduct interviews, and identify the right candidates. LetsHyre streamlines this process through intelligent candidate screening, AI-powered role-based interviews, interview scorecards, and transparent candidate evaluation.",
-    "p2": "Our platform enables employers to unlock candidate profiles, interview scorecards, interview recordings, and contact information through a simple Pay-Per-Unlock model."
+  "story": {
+    "title": "Why LetsHyre <hl>exists</hl>",
+    "p1": "Read a hundred resumes for one job and they blur together. Everyone is results-driven and a great team player. The person who can do the work is in that pile, but the resume won't tell you which one it is.",
+    "p2": "So we put an interview first. Candidates answer questions for the role they want, out loud, and employers compare how people think instead of how well they write about themselves.",
+    "p3": "It works for candidates too. A resume has little room to show how you solve a problem. An interview gives you that room.",
+    "photo": "An illustrated pile of resumes under a magnifying glass."
   },
-  "mission": {
-    "title": "Our mission",
-    "desc": "To simplify hiring by combining artificial intelligence with transparent candidate evaluation, helping employers discover qualified talent efficiently while providing experienced professionals with fair opportunities to showcase their capabilities."
+  "today": {
+    "title": "Where we are today",
+    "body": "LetsHyre is in early access and new features are being added. If something you need isn't there yet, contact us and tell us what you need.",
+    "link": "Contact us"
   },
-  "vision": {
-    "title": "Our vision",
-    "desc": "To become the most trusted AI-powered hiring marketplace for experienced professionals, enabling employers to make better hiring decisions and helping candidates connect with meaningful career opportunities."
+  "company": {
+    "title": "Who's behind LetsHyre",
+    "legalName": "Registered company",
+    "founded": "Founded",
+    "address": "Registered address",
+    "phone": "Phone",
+    "email": "Email",
+    "linkedin": "View on LinkedIn"
   },
-  "whatWeDo": {
-    "title": "Who LetsHyre is for",
-    "employersHeading": "For employers",
-    "employersLink": "Start hiring",
-    "employerPoints": [
-      "Access experienced professionals actively seeking opportunities",
-      "Conduct AI-powered role-based interviews",
-      "Review interview scorecards and insights",
-      "Pay only for the candidate profiles you choose to unlock"
-    ],
-    "candidatesHeading": "For candidates",
-    "candidatesLink": "Create your profile",
-    "candidatePoints": [
-      "Create a professional profile",
-      "Participate in AI-powered role-based interviews",
-      "Increase opportunities to be discovered by employers",
-      "Connect with companies hiring experienced professionals"
-    ]
-  },
-  "why": {
-    "heading": "Why LetsHyre?",
-    "cards": {
-      "aiPowered": {
-        "title": "AI-powered hiring",
-        "desc": "Role-based AI interviews help employers evaluate candidates more efficiently."
+  "how": {
+    "title": "How an interview becomes a score",
+    "steps": {
+      "interview": {
+        "title": "The candidate answers",
+        "body": "They pick a role and answer out loud in our desktop app. We record the camera, microphone and screen, and compare a live photo with their profile photo."
       },
-      "faster": {
-        "title": "Faster hiring",
-        "desc": "Reduce manual screening effort and accelerate hiring decisions."
+      "score": {
+        "title": "AI scores each answer",
+        "body": "Every answer is scored against the role, then checked for clarity, relevance and depth. The result is a score out of 100."
       },
-      "network": {
-        "title": "Experienced talent network",
-        "desc": "Connect with immediate joiners, notice-period professionals, and experienced candidates actively seeking opportunities."
-      },
-      "payPerUnlock": {
-        "title": "Pay per unlock",
-        "desc": "Pay only when you choose to unlock candidate information relevant to your hiring needs."
-      },
-      "transparency": {
-        "title": "Interview transparency",
-        "desc": "Structured interview scorecards and insights support informed hiring decisions."
+      "unlock": {
+        "title": "The employer checks it",
+        "body": "Unlocking a candidate opens the full scorecard, the recording, the resume and contact details. Employers can watch the answers and judge for themselves."
       }
     },
     "links": {
-      "pricing": "See pricing",
-      "interview": "How the interview works"
+      "interview": "How the interview works",
+      "pricing": "See pricing"
+    },
+    "example": {
+      "label": "Example",
+      "clarity": "Clarity",
+      "relevance": "Relevance",
+      "depth": "Depth"
     }
   },
-  "profileDuration": {
-    "title": "How long a profile stays active",
-    "stages": {
-      "live": {
-        "when": "Day 1",
-        "body": "To maintain a high-quality and actively available talent pool, candidate profiles remain active on the platform for up to <b>90 days</b> from the date of profile creation."
+  "beliefs": {
+    "title": "What we stand by",
+    "items": {
+      "people": {
+        "title": "AI scores. People decide.",
+        "body": "A score should never be the only reason to hire someone or turn them down. The final decision belongs to the employer."
       },
-      "update": {
-        "when": "Up to day 90",
-        "body": "Candidates may update their profile information during this period."
+      "free": {
+        "title": "Candidates never pay",
+        "body": "Creating a profile and taking interviews is free. Employers pay with credits, and only when they unlock a candidate."
       },
-      "removed": {
-        "when": "After day 90",
-        "body": "After the 90-day period expires, candidate profiles may be permanently removed from the active LetsHyre candidate pool."
-      },
-      "again": {
-        "when": "Any time after",
-        "body": "Candidates who wish to continue using LetsHyre after profile removal may create a new profile, subject to the platform's policies and requirements."
+      "private": {
+        "title": "Private details stay private",
+        "body": "Employers never see a candidate's Aadhaar number. Contact details and recordings stay locked until an employer unlocks the profile."
       }
     }
-  },
-  "facts": {
-    "label": "LetsHyre at a glance",
-    "aiInterviews": "Role-based AI interviews",
-    "payPerUnlock": "Pay only per unlock",
-    "activeProfiles": "90-day active profiles",
-    "languages": "Available in {{total}} languages"
-  },
-  "disclaimer": {
-    "title": "Disclaimer",
-    "body": "LetsHyre provides AI-assisted interview and candidate screening services. AI-generated scorecards and insights are intended to support hiring decisions and should not be considered the sole basis for employment decisions. Final hiring decisions remain the responsibility of employers."
   },
   "cta": {
     "title": "Ready to hire or get hired?",
     "description": "Post a role and get scored candidates, or take one interview and get in front of employers who are hiring now.",
-    "startHiring": "Start hiring"
+    "startHiring": "Start hiring",
+    "createProfile": "Create your profile"
   },
   "meta": {
     "title": "About LetsHyre: AI interviews for hiring | letshyre.ai",
-    "description": "How LetsHyre approaches AI interviewing: automated screening, role-based questions, and verified scorecards for hiring teams.",
+    "description": "Why LetsHyre exists, how our AI interviews are recorded and scored, who pays, and why people make the final hiring decision.",
     "name": "About LetsHyre",
-    "schemaDescription": "How LetsHyre uses AI to automate screening, interviews, and candidate verification.",
+    "schemaDescription": "Why LetsHyre exists, how our AI interviews are recorded and scored, who pays, and why people make the final hiring decision.",
     "crumb": "About"
   }
 }

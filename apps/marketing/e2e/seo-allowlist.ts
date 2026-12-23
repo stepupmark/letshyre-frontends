@@ -72,6 +72,11 @@ export const SEO_ALLOWLIST: {
     reason: "names the company and what it does instead of a generic About Us",
   },
   {
+    page: "/about",
+    field: "description",
+    reason: "the page now says why LetsHyre exists and how scoring works",
+  },
+  {
     page: "/contact",
     field: "title",
     reason: "says who the page reaches instead of a generic Contact Us",
@@ -96,7 +101,6 @@ export const SEO_ALLOWLIST: {
       ["/download", "title"],
       ["/download", "description"],
       ["/contact", "description"],
-      ["/about", "description"],
       ["/terms", "description"],
       ["/policy", "description"],
     ] as const

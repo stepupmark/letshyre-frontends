@@ -67,6 +67,7 @@ export function PageHeader({
   description,
   children,
   art,
+  artOnMobile = false,
   variant = "default",
 }: {
   eyebrow?: ReactNode
@@ -74,6 +75,8 @@ export function PageHeader({
   description?: ReactNode
   children?: ReactNode
   art?: ReactNode
+  /** Keeps the art on phones, below the copy, for a picture that says something the copy doesn't. */
+  artOnMobile?: boolean
   variant?: "default" | "masthead"
 }) {
   const masthead = variant === "masthead"
@@ -128,7 +131,12 @@ export function PageHeader({
           {children}
         </div>
         {art && (
-          <div className="mx-auto w-full max-w-md max-sm:hidden lg:max-w-none">
+          <div
+            className={cn(
+              "mx-auto w-full max-w-md lg:max-w-none",
+              !artOnMobile && "max-sm:hidden"
+            )}
+          >
             {art}
           </div>
         )}
