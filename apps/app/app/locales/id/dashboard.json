@@ -8,11 +8,11 @@
     "postJob": "Pasang lowongan",
     "creditsOut": {
       "title": "Kredit Anda habis",
-      "body": "Tambah kredit untuk membuka kontak kandidat."
+      "body": "Tambah kredit untuk membuka detail kontak kandidat."
     },
     "creditsLow": {
       "title": "Kredit hampir habis",
-      "body_other": "Sisa kredit Anda {{count}}. Setiap pembukaan memakai satu."
+      "body_other": "Sisa kredit Anda {{count}}. Setiap akses kandidat memakai satu kredit."
     },
     "noOpenJobs": {
       "title": "Tidak ada lowongan yang dibuka",
@@ -20,7 +20,7 @@
     },
     "noJobs": {
       "title": "Pasang lowongan pertama Anda",
-      "body": "Kandidat yang cocok diwawancarai AI kami sebelum Anda melihatnya."
+      "body": "Kandidat yang cocok diwawancarai oleh AI kami sebelum Anda melihatnya."
     },
     "clear": {
       "title": "Semua sudah beres.",
@@ -31,18 +31,18 @@
     "heading": "Rekrutmen",
     "open": "Lowongan dibuka",
     "closed": "Ditutup atau draf",
-    "applications": "Lamaran diterima",
-    "errorTitle": "Angka rekrutmen gagal dimuat.",
+    "applications": "Lamaran masuk",
+    "errorTitle": "Data rekrutmen Anda gagal dimuat.",
     "errorBody": "Kredit tetap berfungsi. Periksa koneksi lalu coba lagi."
   },
   "credits": {
     "heading": "Kredit",
-    "low": "Rendah",
-    "explain": "Satu kredit membuka kontak, rekaman, dan CV satu kandidat.",
+    "low": "Hampir habis",
+    "explain": "Satu kredit membuka detail kontak, rekaman, dan CV satu kandidat.",
     "used": "{{percent}}% kredit Anda terpakai",
     "add": "Tambah kredit",
     "invoices": "Faktur",
-    "usedLabel": "Terpakai sejauh ini",
+    "usedLabel": "Terpakai sampai sekarang",
     "error": "Saldo Anda gagal dimuat."
   },
   "setup": {
@@ -56,7 +56,7 @@
     "job": {
       "title": "Pasang lowongan pertama Anda",
       "done": "Selesai",
-      "todo": "Unggah deskripsi pekerjaan dan kami isi formulirnya.",
+      "todo": "Unggah deskripsi pekerjaan dan kami akan mengisi formulirnya.",
       "action": "Pasang lowongan"
     },
     "is": {

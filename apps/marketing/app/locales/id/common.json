@@ -2,7 +2,7 @@
   "skipToContent": "Lewati ke konten utama",
   "copyright": "© {{year}} LetsHyre. Hak cipta dilindungi.",
   "nav": {
-    "interviewGuide": "Panduan Wawancara",
+    "interviewGuide": "Panduan wawancara",
     "employerGuide": "Panduan pemberi kerja",
     "candidateGuide": "Panduan kandidat",
     "interviewGuideDesc": "Cara mengikuti wawancara AI, langkah demi langkah",
@@ -13,24 +13,24 @@
     "contact": "Kontak",
     "blog": "Blog",
     "guides": "Panduan",
-    "getStarted": "Mulai Sekarang",
+    "getStarted": "Mulai sekarang",
     "language": "Ganti bahasa",
     "searchLanguage": "Cari bahasa",
     "noLanguage": "Bahasa tidak ditemukan",
     "logoAlt": "Beranda LetsHyre",
-    "toggle": "Alihkan navigasi",
+    "toggle": "Buka atau tutup navigasi",
     "close": "Tutup menu",
     "siteNavigation": "Navigasi situs",
     "primaryAria": "Navigasi utama",
     "mobileAria": "Navigasi seluler"
   },
   "footer": {
-    "tagline": "Rekrut orang yang tepat dengan wawancara AI yang menilai kandidat berdasarkan resume mereka.",
+    "tagline": "Rekrut orang yang tepat dengan wawancara AI yang menilai kandidat berdasarkan CV mereka.",
     "product": "Produk",
     "candidates": "Kandidat",
     "company": "Perusahaan",
     "legal": "Hukum",
-    "stayUpdated": "Tetap terkini",
+    "stayUpdated": "Ikuti kabar terbaru",
     "newsletterDesc": "Berita produk dan tips rekrutmen, sekitar sebulan sekali.",
     "social": "LetsHyre di media sosial",
     "socialLinks": {
@@ -51,7 +51,7 @@
       "privacy": "Kebijakan privasi",
       "refund": "Kebijakan pengembalian dana",
       "contact": "Kontak",
-      "employerRegister": "Buat akun perusahaan",
+      "employerRegister": "Buat akun pemberi kerja",
       "candidateRegister": "Buat profil kandidat"
     },
     "nav": "Footer",
@@ -64,16 +64,16 @@
     "subscribe": "Berlangganan",
     "subscribing": "Sedang berlangganan…",
     "subscribed": "Langganan berhasil disimpan.",
-    "subscribeFailed": "Gagal berlangganan. Silakan coba lagi.",
+    "subscribeFailed": "Gagal berlangganan. Coba lagi.",
     "emailRequired": "Masukkan alamat email Anda.",
-    "emailInvalid": "Masukkan alamat email yang valid, seperti nama@perusahaan.com.",
+    "emailInvalid": "Masukkan alamat email yang valid, seperti name@company.com.",
     "privacy": "Berhenti berlangganan kapan saja. Baca <pp>kebijakan privasi</pp> kami."
   },
   "pageState": {
     "loading": "Memuat halaman"
   },
   "notFound": {
-    "label": "Galat 404",
+    "label": "Kesalahan 404",
     "title": "Halaman ini tidak ada",
     "body": "Tautannya mungkin rusak atau halamannya sudah dipindahkan. Periksa alamatnya lalu coba lagi.",
     "goHome": "Ke beranda",
@@ -85,7 +85,7 @@
   },
   "error": {
     "label": "Kesalahan",
-    "title": "Halaman ini tidak termuat",
+    "title": "Halaman ini gagal dimuat",
     "body": "Terjadi kesalahan di pihak kami. Muat ulang halaman untuk mencoba lagi, atau hubungi kami jika masalah berlanjut.",
     "retry": "Coba lagi",
     "goHome": "Ke beranda",
@@ -109,7 +109,7 @@
   },
   "support": {
     "title": "Masih ada pertanyaan?",
-    "body": "Tulis kepada kami dan tim dukungan kami akan membantu.",
+    "body": "Kirim pesan kepada kami dan tim dukungan kami akan membantu.",
     "contact": "Hubungi kami"
   },
   "theme": {

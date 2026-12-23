@@ -3,7 +3,7 @@
   "intro": "Delapan langkah memisahkan Anda dari sesi wawancara. Berikut penjelasan lengkap setiap langkah agar tidak ada kejutan pada harinya.",
   "phases": {
     "setup": "Siapkan semuanya",
-    "checks": "Lewati pemeriksaan",
+    "checks": "Selesaikan pemeriksaan",
     "start": "Mulai wawancara"
   },
   "steps": {
@@ -13,16 +13,16 @@
     },
     "signIn": {
       "title": "Masuk",
-      "desc": "Buka aplikasi dan masuk dengan akun kandidat Anda. Baru di LetsHyre? <reg>Buat akun</reg> terlebih dahulu. Akun ini menyimpan jadwal wawancara, foto profil, dan hasil Anda."
+      "desc": "Buka aplikasi dan masuk dengan akun kandidat Anda. Baru di LetsHyre? <reg>Buat akun</reg> terlebih dahulu. Akun ini menyimpan slot wawancara, foto profil, dan hasil Anda."
     },
     "dashboard": {
       "title": "Buka dasbor Anda",
-      "desc": "Dasbor menampilkan profil Anda dan jadwal wawancara yang tersedia untuk Anda. Saat Anda mengklik Mulai Wawancara, aplikasi menjalankan pemeriksaan keamanan singkat sebelum membuka apa pun."
+      "desc": "Dasbor menampilkan profil Anda dan slot wawancara yang tersedia untuk Anda. Saat Anda mengklik “Take Interview”, aplikasi menjalankan pemeriksaan keamanan singkat sebelum membuka apa pun."
     },
     "clearEnv": {
       "title": "Tutup aplikasi lain",
-      "desc": "Pemeriksaan keamanan mencari aplikasi yang dapat mengganggu wawancara yang adil, seperti browser web, perekam layar, asisten AI, dan alat panggilan video. Tutup semua yang ditandai untuk melanjutkan.",
-      "tip": "Tutup semua aplikasi lain sebelum mengklik Mulai Wawancara."
+      "desc": "Pemeriksaan keamanan mencari aplikasi yang dapat mengganggu keadilan wawancara, seperti browser web, perekam layar, asisten AI, dan alat panggilan video. Tutup semua yang ditandai untuk melanjutkan.",
+      "tip": "Tutup semua aplikasi lain sebelum mengklik “Take Interview”."
     },
     "permissions": {
       "title": "Izinkan akses kamera, mikrofon, dan layar",
@@ -30,16 +30,16 @@
     },
     "verifyId": {
       "title": "Verifikasi identitas Anda",
-      "desc": "Bacakan pernyataan singkat untuk mendaftarkan suara Anda, lalu biarkan kamera mengambil foto langsung. Kami mencocokkannya dengan foto profil di akun Anda.",
+      "desc": "Bacakan pernyataan singkat untuk mendaftarkan suara Anda, lalu biarkan kamera mengambil foto langsung. Kami membandingkannya dengan foto profil di akun Anda.",
       "tip": "Hadapkan wajah ke kamera di ruangan yang terang."
     },
     "chooseRole": {
       "title": "Pilih posisi Anda",
-      "desc": "Pilih posisi yang Anda lamar. Anda bisa tetap memakai posisi dari proses orientasi, atau memilih jadwal lain jika tersedia lebih dari satu."
+      "desc": "Pilih posisi untuk wawancara Anda. Anda bisa tetap memakai posisi yang dipilih saat menyiapkan profil, atau memilih slot lain jika tersedia lebih dari satu."
     },
     "begin": {
       "title": "Mulai wawancara Anda",
-      "desc": "Wawancara terbuka dalam layar penuh dengan perekaman layar aktif. Jawab setiap pertanyaan dalam batas waktunya. Anda bisa berpindah antarpertanyaan sampai timer sesi habis."
+      "desc": "Wawancara terbuka dalam layar penuh dengan perekaman layar aktif. Jawab setiap pertanyaan dalam batas waktunya. Anda bisa berpindah antarpertanyaan sampai waktu sesi habis."
     }
   },
   "tip": "Tips",
@@ -74,11 +74,11 @@
   },
   "privacy": {
     "title": "Apa yang kami rekam dan alasannya",
-    "body": "Selama wawancara, kami merekam kamera, mikrofon, dan layar Anda. Pemberi kerja yang membuka profil Anda dapat menonton rekamannya bersama kartu skor AI Anda. Foto langsung Anda dicocokkan dengan foto profil untuk memastikan itu memang Anda. Baca <pp>kebijakan privasi</pp> untuk detailnya."
+    "body": "Selama wawancara, kami merekam kamera, mikrofon, dan layar Anda. Pemberi kerja yang membuka akses profil Anda dapat menonton rekamannya bersama kartu skor AI Anda. Foto langsung Anda dibandingkan dengan foto profil untuk memastikan itu memang Anda. Baca <pp>kebijakan privasi</pp> untuk detailnya."
   },
   "cta": {
-    "title": "Siap kapan pun Anda siap",
-    "desc": "Unduh aplikasi desktop, masuk, lalu klik Mulai Wawancara saat Anda sudah siap.",
+    "title": "Mulai kapan pun Anda siap",
+    "desc": "Unduh aplikasi desktop, masuk, lalu klik “Take Interview” saat Anda sudah siap.",
     "button": "Unduh aplikasi",
     "secondary": "Buat akun"
   },
@@ -88,6 +88,6 @@
     "name": "Panduan Wawancara AI untuk Kandidat",
     "schemaDescription": "Panduan langkah demi langkah proses wawancara kandidat LetsHyre.",
     "crumb": "Panduan Wawancara",
-    "audience": "Pencari kerja"
+    "audience": "Kandidat kerja"
   }
 }

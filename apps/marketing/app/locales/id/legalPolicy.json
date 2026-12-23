@@ -27,9 +27,9 @@
               "Resume/CV",
               "Riwayat Pekerjaan",
               "Kualifikasi Pendidikan",
-              "Keterampilan dan Pengalaman Profesional",
+              "Keahlian dan Pengalaman Profesional",
               "Jawaban Wawancara AI",
-              "Scorecard Wawancara",
+              "Kartu Skor Wawancara",
               "Informasi Profil yang disampaikan oleh kandidat"
             ]
           },
@@ -65,7 +65,7 @@
             "type": "ul",
             "items": [
               "Alamat IP",
-              "Informasi Peramban (Browser)",
+              "Informasi Browser",
               "Informasi Perangkat",
               "Sistem Operasi",
               "Data Penggunaan Situs Web",
@@ -76,7 +76,7 @@
       },
       {
         "id": "how-we-use-information",
-        "title": "2. Bagaimana Kami Menggunakan Informasi",
+        "title": "2. Cara Kami Menggunakan Informasi",
         "blocks": [
           {
             "type": "p",
@@ -87,9 +87,9 @@
             "items": [
               "Membuat dan mengelola akun pengguna",
               "Mencocokkan kandidat dengan peluang kerja yang relevan",
-              "Melaksanakan wawancara berbasis peran bertenaga AI",
-              "Menghasilkan kartu penilaian wawancara dan wawasan kandidat",
-              "Memfasilitasi proses perekrutan dan pengangkatan kerja",
+              "Melaksanakan wawancara berbasis AI sesuai posisi",
+              "Menghasilkan kartu skor wawancara dan wawasan kandidat",
+              "Memfasilitasi proses rekrutmen dan penerimaan kerja",
               "Meningkatkan kinerja platform dan pengalaman pengguna",
               "Menyampaikan pembaruan dan pemberitahuan platform",
               "Mencegah penipuan, penyalahgunaan, dan aktivitas tidak sah."
@@ -103,7 +103,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre menggunakan teknologi kecerdasan buatan untuk melakukan wawancara berbasis peran serta menghasilkan kartu penilaian dan wawasan wawancara."
+            "text": "LetsHyre menggunakan teknologi kecerdasan buatan untuk melakukan wawancara sesuai posisi serta menghasilkan kartu skor dan wawasan wawancara."
           },
           {
             "type": "p",
@@ -113,9 +113,9 @@
             "type": "ul",
             "items": [
               "Pemrosesan jawaban wawancara berbasis AI",
-              "Pembuatan kartu penilaian dan wawasan wawancara bertenaga AI",
+              "Pembuatan kartu skor dan wawasan wawancara berbasis AI",
               "Evaluasi jawaban untuk tujuan perekrutan",
-              "Pembagian kartu penilaian dan wawasan wawancara kepada pemberi kerja melalui platform LetsHyre"
+              "Pembagian kartu skor dan wawasan wawancara kepada pemberi kerja melalui platform LetsHyre"
             ]
           },
           {
@@ -127,12 +127,12 @@
             "items": [
               "Jawaban Wawancara",
               "Rekaman Wawancara",
-              "Scorecard Wawancara yang Dihasilkan AI"
+              "Kartu Skor Wawancara yang Dihasilkan AI"
             ]
           },
           {
             "type": "p",
-            "text": "Kartu penilaian dan wawasan yang dihasilkan AI dimaksudkan untuk membantu pemberi kerja dalam mengevaluasi kandidat dan tidak menjamin hasil perekrutan."
+            "text": "Kartu skor dan wawasan yang dihasilkan AI dimaksudkan untuk membantu pemberi kerja dalam mengevaluasi kandidat dan tidak menjamin hasil perekrutan."
           }
         ]
       },
@@ -148,18 +148,18 @@
             "type": "ul",
             "items": [
               "Pemberi kerja yang menggunakan LetsHyre untuk tujuan perekrutan yang sah",
-              "Penyedia layanan resmi yang mendukung operasional platform",
+              "Penyedia layanan berwenang yang mendukung operasional platform",
               "Penyedia layanan hosting cloud, analitik, komunikasi, pemrosesan pembayaran, dan layanan AI yang tepercaya",
               "Otoritas pemerintah atau hukum apabila diwajibkan oleh undang-undang yang berlaku"
             ]
           },
           {
             "type": "p",
-            "text": "Profil kandidat dapat dicocokkan dan ditampilkan kepada pemberi kerja berdasarkan kebutuhan pekerjaan, relevansi peran, keterampilan, pengalaman, dan kriteria pencocokan lainnya."
+            "text": "Profil kandidat dapat dicocokkan dan ditampilkan kepada pemberi kerja berdasarkan kebutuhan pekerjaan, relevansi posisi, keahlian, pengalaman, dan kriteria pencocokan lainnya."
           },
           {
             "type": "p",
-            "text": "Informasi rinci kandidat, kartu penilaian wawancara, rekaman wawancara, dan informasi kontak kandidat dapat disediakan kepada pemberi kerja apabila pemberi kerja memilih untuk membuka akses informasi kandidat melalui platform LetsHyre."
+            "text": "Informasi rinci kandidat, kartu skor wawancara, rekaman wawancara, dan informasi kontak kandidat dapat disediakan kepada pemberi kerja apabila pemberi kerja memilih untuk membuka akses informasi kandidat melalui platform LetsHyre."
           },
           {
             "type": "p",
@@ -177,15 +177,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Untuk menjaga kualitas dan ketersediaan kumpulan talenta yang aktif, profil kandidat akan tetap aktif di platform selama maksimal 90 hari sejak tanggal pembuatan profil."
+            "text": "Untuk menjaga kumpulan talenta tetap berkualitas dan aktif tersedia, profil kandidat tetap aktif di platform selama maksimal 90 hari sejak tanggal pembuatan profil."
           },
           {
             "type": "p",
-            "text": "Kandidat dapat memperbarui informasi profil mereka selama periode ini dan mengikuti wawancara AI tambahan, termasuk pengulangan untuk peran yang sama atau wawancara untuk peran yang berbeda, sesuai dengan kebijakan platform."
+            "text": "Kandidat dapat memperbarui informasi profil mereka selama periode ini dan mengikuti wawancara AI tambahan, termasuk pengulangan untuk posisi yang sama atau wawancara untuk posisi yang berbeda, sesuai dengan kebijakan platform."
           },
           {
             "type": "p",
-            "text": "LetsHyre dapat mengizinkan kandidat untuk menyelesaikan hingga tiga kali percobaan wawancara guna meningkatkan kartu penilaian wawancara, kekuatan profil, dan visibilitas kepada pemberi kerja."
+            "text": "LetsHyre dapat mengizinkan kandidat untuk menyelesaikan hingga tiga kali percobaan wawancara guna meningkatkan kartu skor wawancara, kekuatan profil, dan visibilitas kepada pemberi kerja."
           },
           {
             "type": "p",
@@ -193,7 +193,7 @@
           },
           {
             "type": "p",
-            "text": "Kandidat yang ingin melanjutkan penggunaan LetsHyre setelah profilnya dihapus dapat membuat profil baru, sesuai dengan kebijakan dan persyaratan platform."
+            "text": "Kandidat yang ingin terus menggunakan LetsHyre setelah profilnya dihapus dapat membuat profil baru, dengan tunduk pada kebijakan dan persyaratan platform."
           }
         ]
       },
@@ -211,12 +211,12 @@
               "Mengakses informasi pribadi mereka",
               "Meminta koreksi atas informasi yang tidak akurat",
               "Meminta penghapusan akun mereka",
-              "Meminta penghapusan informasi pribadi apabila secara hukum berlaku"
+              "Meminta penghapusan informasi pribadi apabila dimungkinkan oleh hukum yang berlaku"
             ]
           },
           {
             "type": "p",
-            "text": "Pengguna dapat mengajukan permintaan penghapusan akun atau data dengan menghubungi dukungan LetsHyre. Informasi tertentu mungkin tetap disimpan apabila diwajibkan oleh hukum atau untuk tujuan bisnis yang sah."
+            "text": "Pengguna dapat mengajukan permintaan penghapusan akun atau data dengan menghubungi tim dukungan LetsHyre. Informasi tertentu mungkin tetap disimpan apabila diwajibkan oleh hukum atau untuk tujuan bisnis yang sah."
           }
         ]
       },
@@ -226,7 +226,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre menerapkan langkah-langkah pengamanan teknis dan organisasi yang wajar untuk melindungi informasi pribadi dari akses tidak sah, pengungkapan, perubahan, penyalahgunaan, atau kerusakan."
+            "text": "LetsHyre menerapkan langkah-langkah pengamanan teknis dan organisasi yang wajar untuk melindungi informasi pribadi dari akses, pengungkapan, perubahan, penyalahgunaan, atau perusakan yang tidak sah."
           },
           {
             "type": "p",
@@ -240,7 +240,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Cookie adalah file kecil yang disimpan situs web di peramban Anda. Kami menggunakannya agar Anda tetap masuk, untuk mengingat pilihan Anda dan, hanya jika Anda setuju, untuk memahami bagaimana situs kami digunakan."
+            "text": "Cookie adalah file kecil yang disimpan situs web di browser Anda. Kami menggunakannya agar Anda tetap masuk, untuk mengingat pilihan Anda dan, hanya jika Anda setuju, untuk memahami bagaimana situs kami digunakan."
           },
           {
             "type": "subheading",
@@ -263,25 +263,25 @@
                 {
                   "highlight": "Bahasa:"
                 },
-                " lh_locale mengingat bahasa yang Anda pilih selama 1 tahun."
+                " lh_locale mengingat bahasa Anda. Cookie ini berlaku selama 1 tahun."
               ],
               [
                 {
                   "highlight": "Pilihan cookie:"
                 },
-                " lh_consent mengingat apakah Anda menerima atau menolak cookie analitik selama sekitar 6 bulan."
+                " lh_consent mengingat apakah Anda menerima atau menolak cookie analitik. Cookie ini berlaku selama sekitar 6 bulan."
               ],
               [
                 {
                   "highlight": "Bilah samping:"
                 },
-                " sidebar_state mengingat apakah bilah samping dasbor Anda terbuka atau tertutup selama 7 hari."
+                " sidebar_state mengingat apakah bilah samping dasbor Anda terbuka atau tertutup. Cookie ini berlaku selama 7 hari."
               ]
             ]
           },
           {
             "type": "p",
-            "text": "Kami juga menyimpan sebagian informasi di penyimpanan peramban Anda, seperti formulir yang belum selesai, agar pekerjaan Anda tidak hilang."
+            "text": "Kami juga menyimpan sebagian informasi di penyimpanan browser Anda, seperti formulir yang belum selesai, agar pekerjaan Anda tidak hilang."
           },
           {
             "type": "subheading",
@@ -297,7 +297,7 @@
           },
           {
             "type": "p",
-            "text": "Proses pembayaran dan video yang Anda putar di situs kami disediakan oleh perusahaan lain. Mereka dapat memasang cookie sendiri, yang diatur oleh kebijakan privasi mereka."
+            "text": "Proses pembayaran dan video yang Anda pilih untuk diputar di situs kami disediakan oleh perusahaan lain. Mereka dapat memasang cookie sendiri, yang diatur oleh kebijakan privasi masing-masing."
           },
           {
             "type": "subheading",
@@ -305,7 +305,7 @@
           },
           {
             "type": "p",
-            "text": "Anda dapat mengubah jawaban kapan saja melalui “Pengaturan cookie” di bagian bawah situs web kami. Anda juga dapat memblokir atau menghapus cookie di pengaturan peramban, tetapi Anda mungkin akan keluar dari akun dan beberapa fitur mungkin tidak berfungsi dengan baik."
+            "text": "Anda dapat mengubah jawaban kapan saja melalui “Pengaturan cookie” di bagian bawah situs web kami. Anda juga dapat memblokir atau menghapus cookie di pengaturan browser, tetapi Anda mungkin akan keluar dari akun dan beberapa fitur mungkin tidak berfungsi dengan baik."
           }
         ]
       },
@@ -337,7 +337,7 @@
           },
           {
             "type": "p",
-            "text": "Setiap pembaruan akan dipublikasikan di halaman ini. Penggunaan platform yang berkelanjutan setelah pembaruan tersebut merupakan bentuk penerimaan atas Kebijakan Privasi yang telah direvisi."
+            "text": "Setiap pembaruan akan dipublikasikan di halaman ini. Dengan terus menggunakan platform setelah pembaruan tersebut, Anda menyetujui Kebijakan Privasi yang telah direvisi."
           }
         ]
       },
@@ -357,14 +357,14 @@
   },
   "chrome": {
     "contents": "Daftar Isi",
-    "readTime": "~{{count}} menit membaca",
+    "readTime": "~{{count}} menit baca",
     "backToTop": "Kembali ke atas",
     "translationNotice": "Ini adalah terjemahan yang disediakan untuk kemudahan. Teks resmi adalah <en>versi bahasa Inggris</en>.",
     "lastUpdated": "Terakhir diperbarui {{date}}"
   },
   "meta": {
     "title": "Kebijakan privasi | letshyre.ai",
-    "description": "Bagaimana LetsHyre mengumpulkan, menggunakan, menyimpan, dan melindungi data kandidat serta perekrut di platform.",
+    "description": "Bagaimana LetsHyre mengumpulkan, menggunakan, menyimpan, dan melindungi data kandidat serta pemberi kerja di platform.",
     "name": "Kebijakan privasi",
     "schemaDescription": "Bagaimana LetsHyre menangani dan melindungi data Anda.",
     "crumb": "Kebijakan privasi"

@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "LetsHyre: Rekrutmen AI untuk profesional berpengalaman",
-    "description": "Rekrut profesional berpengalaman berdasarkan bukti: analisis CV AI, wawancara per peran, dan scorecard."
+    "description": "Rekrut profesional berpengalaman berdasarkan bukti. LetsHyre memeringkat kandidat dengan analisis CV AI, wawancara sesuai posisi, dan kartu skor."
   },
   "hero": {
     "eyebrow": "Rekrutmen AI untuk profesional berpengalaman",
     "title": "Rekrut berdasarkan bukti,",
     "accent": "bukan harapan.",
-    "description": "Setiap kandidat membawa analisis CV berbasis AI, skor wawancara sesuai peran, dan rekaman lengkap. Baca buktinya dulu, lalu buka akses orang yang layak dihubungi.",
-    "ctaHiring": "Saya merekrut",
+    "description": "Setiap kandidat membawa analisis CV berbasis AI, skor wawancara sesuai posisi, dan rekaman lengkap. Baca buktinya dulu, lalu buka akses ke orang yang layak dihubungi.",
+    "ctaHiring": "Saya sedang merekrut",
     "ctaCandidate": "Saya mencari pekerjaan",
-    "reassurance": "10 kredit gratis untuk perusahaan. Selalu gratis untuk profesional.",
+    "reassurance": "10 kredit gratis untuk pemberi kerja. Selalu gratis untuk profesional.",
     "photo": "Seorang perekrut dalam ilustrasi memeriksa CV dengan kaca pembesar.",
     "skip": "Lewati panduan",
     "resume": {
@@ -18,8 +18,8 @@
       "kicker": "CV",
       "name": "Vyshnavi Rao",
       "role": "Frontend engineer · 7 tahun",
-      "summary": "Frontend engineer yang berorientasi hasil dan pemain tim yang hebat, bersemangat membangun produk yang skalabel dan berpusat pada pengguna.",
-      "skills": "Keterampilan",
+      "summary": "Frontend engineer yang berorientasi hasil dan andal bekerja dalam tim, bersemangat membangun produk yang skalabel dan berpusat pada pengguna.",
+      "skills": "Keahlian",
       "claims": [
         "Ahli React",
         "Engineer 10x",
@@ -44,24 +44,24 @@
   },
   "proof": {
     "eyebrow": "Mengapa LetsHyre",
-    "title": "CV memberi tahu apa yang seseorang",
-    "claims": "klaim.",
-    "shows": "Wawancara",
-    "interview": "menunjukkannya.",
+    "title": "CV memuat apa yang",
+    "claims": "diklaim seseorang.",
+    "shows": "menunjukkannya.",
+    "interview": "Wawancara",
     "stages": [
       {
-        "label": "Yang sampai di meja Anda",
+        "label": "Yang tiba di meja Anda",
         "body": "Ratusan CV yang terdengar sama, ditulis untuk mengesankan.",
         "photo": "Tumpukan CV dalam ilustrasi di bawah kaca pembesar."
       },
       {
         "label": "Yang LetsHyre lakukan lebih dulu",
-        "body": "Setiap kandidat mengikuti wawancara AI sesuai peran sebelum Anda melihatnya.",
+        "body": "Setiap kandidat mengikuti wawancara AI sesuai posisi sebelum Anda melihatnya.",
         "photo": "Seorang kandidat dalam ilustrasi menjelaskan jawabannya dalam wawancara AI di laptopnya."
       },
       {
         "label": "Yang Anda baca sebelum menelepon",
-        "body": "Skor, scorecard, dan rekaman, agar Anda bisa membandingkan cara orang berpikir.",
+        "body": "Skor, kartu skor, dan rekaman, agar Anda bisa membandingkan cara orang berpikir.",
         "photo": "Seorang pewawancara dan kandidat dalam ilustrasi berbincang di meja kecil."
       }
     ]
@@ -73,23 +73,23 @@
     "steps": [
       {
         "title": "Pasang lowongan",
-        "body": "Tempel deskripsi pekerjaan Anda. LetsHyre membaca peran, keterampilan, dan pengalaman yang Anda butuhkan.",
+        "body": "Tempel deskripsi pekerjaan Anda. LetsHyre membaca posisi, keahlian, dan pengalaman yang Anda butuhkan.",
         "photo": "Seorang perekrut dalam ilustrasi memasang lowongan dari tabletnya di meja kerja."
       },
       {
         "title": "Temukan kandidat di kumpulan Anda",
         "body": "Buka Kumpulan kandidat, pilih lowongan yang Anda pasang, lalu buka “Kandidat yang dicocokkan AI”.",
-        "photo": "Seorang hiring manager dalam ilustrasi melihat tabletnya saat kandidat terbaik di antara kerumunan dilingkari."
+        "photo": "Seorang manajer perekrutan dalam ilustrasi melihat tabletnya saat kandidat terbaik di antara kerumunan dilingkari."
       },
       {
         "title": "Lihat wawasan kandidat",
-        "body": "Bandingkan kandidat berdasarkan kecocokan AI, keterampilan, kesesuaian peran, wawancara, dan pengalaman, lalu buka akses untuk melihat detail lengkap.",
-        "photo": "Seorang kandidat dalam ilustrasi di samping skor kecocokannya untuk peran, keterampilan, wawancara, dan pengalaman, dengan wawasan lengkap terkunci."
+        "body": "Bandingkan kandidat berdasarkan kecocokan AI, keahlian, kesesuaian posisi, wawancara, dan pengalaman, lalu buka aksesnya untuk melihat detail lengkap.",
+        "photo": "Seorang kandidat dalam ilustrasi di samping skor kecocokannya untuk posisi, keahlian, wawancara, dan pengalaman, dengan wawasan lengkap terkunci."
       },
       {
         "title": "Hubungi dan rekrut",
-        "body": "Akses CV, video wawancara, scorecard, dan detail kandidat yang sudah dibuka, lalu hubungi dan lanjutkan proses rekrutmen Anda.",
-        "photo": "Seorang hiring manager dalam ilustrasi berjabat tangan dengan kandidat setelah terhubung di LetsHyre."
+        "body": "Lihat CV, video wawancara, kartu skor, dan detail kandidat yang sudah dibuka aksesnya, lalu hubungi mereka dan lanjutkan proses rekrutmen Anda.",
+        "photo": "Seorang manajer perekrutan dalam ilustrasi berjabat tangan dengan kandidat setelah terhubung di LetsHyre."
       }
     ],
     "cards": {
@@ -123,17 +123,17 @@
         ]
       },
       "insights": {
-        "label": "Wawasan kandidat untuk Vyshnavi Rao: kecocokan AI 86 dari 100, keterampilan 88, kesesuaian peran 84, wawancara 78, dan pengalaman 90. Detail lengkap terbuka dengan satu kredit.",
+        "label": "Wawasan kandidat untuk Vyshnavi Rao: kecocokan AI 86 dari 100, keahlian 88, kesesuaian posisi 84, wawancara 78, dan pengalaman 90. Detail lengkap terbuka dengan satu kredit.",
         "kicker": "Wawasan kandidat",
         "score": "86",
         "outOf": "/100",
         "rows": [
           {
-            "label": "Keterampilan",
+            "label": "Keahlian",
             "score": 88
           },
           {
-            "label": "Kesesuaian peran",
+            "label": "Kesesuaian posisi",
             "score": 84
           },
           {
@@ -148,31 +148,31 @@
         "locked": "Buka akses untuk melihat detail lengkap"
       },
       "unlock": {
-        "label": "Berkas Vyshnavi Rao, terbuka dengan satu kredit, dengan nomor teleponnya terlihat.",
+        "label": "Berkas Vyshnavi Rao, dibuka dengan satu kredit, dengan nomor teleponnya terlihat.",
         "name": "Vyshnavi Rao",
         "role": "Frontend engineer · 7 thn",
-        "unlocked": "Terbuka",
+        "unlocked": "Sudah dibuka",
         "credit": "1 kredit",
         "phone": "+91 98765 43210"
       }
     },
-    "hint": "Terus gulir untuk melewati setiap langkah",
+    "hint": "Terus gulir untuk melihat setiap langkah",
     "jump": "Ke langkah {{n}}: {{title}}"
   },
   "professionals": {
     "eyebrow": "Untuk profesional",
     "title": "Wawancara sekali.",
     "accent": "Ditemukan berbulan-bulan.",
-    "body": "Dia mengikuti wawancara AI sesuai peran di aplikasi desktop, pada waktu yang cocok baginya. Selama 90 hari scorecard-nya ada di talent pool, tempat perusahaan yang merekrut untuk perannya menemukannya. Gratis untuk profesional.",
+    "body": "Dia mengikuti wawancara AI sesuai posisi di aplikasi desktop, pada waktu yang cocok baginya. Selama 90 hari, kartu skornya tersedia di kumpulan talenta, tempat pemberi kerja yang merekrut untuk posisi tersebut bisa menemukannya. Gratis untuk profesional.",
     "photo": "Seorang profesional dalam ilustrasi berdiri di bawah sorotan, terhubung dengan perusahaan di sekelilingnya.",
     "interviews": [
       {
         "label": "Wawancara 1",
-        "role": "Frontend engineer, peran utamanya"
+        "role": "Frontend engineer, posisi utamanya"
       },
       {
         "label": "Wawancara 2",
-        "role": "Peran lain, atau mengulang"
+        "role": "Posisi lain, atau mengulang"
       },
       {
         "label": "Wawancara 3",
@@ -180,12 +180,12 @@
       }
     ],
     "days": "90 hari",
-    "daysLabel": "di talent pool",
+    "daysLabel": "di kumpulan talenta",
     "cta": "Buat profil Anda",
     "download": "Unduh aplikasinya"
   },
   "pricing": {
-    "eyebrow": "Bayar per buka akses",
+    "eyebrow": "Bayar per akses",
     "title": "Bayar hanya untuk orang",
     "accent": "yang ingin Anda temui.",
     "photo": "Sederet kandidat berdiri di platform LetsHyre, dan yang Anda buka aksesnya menyala biru.",
@@ -200,9 +200,9 @@
   },
   "faq": {
     "eyebrow": "Pertanyaan umum tentang LetsHyre",
-    "title": "Pertanyaan,",
+    "title": "Pertanyaan Anda,",
     "accent": "terjawab.",
-    "description": "Jawaban lugas tentang cara kerja LetsHyre untuk perusahaan dan profesional.",
+    "description": "Jawaban lugas tentang cara kerja LetsHyre untuk pemberi kerja dan profesional.",
     "contact": {
       "title": "Masih ada pertanyaan?",
       "body": "Kirimkan kepada kami dan tim akan membalas Anda.",
@@ -212,31 +212,31 @@
     "items": [
       {
         "q": "Apa itu LetsHyre?",
-        "a": "LetsHyre adalah platform rekrutmen AI untuk profesional berpengalaman. Kandidat diverifikasi melalui analisis CV berbasis AI, wawancara AI sesuai peran, dan scorecard keterampilan, dan perusahaan menemukan mereka melalui pencocokan AI."
+        "a": "LetsHyre adalah platform rekrutmen AI untuk profesional berpengalaman. Kandidat diverifikasi melalui analisis CV berbasis AI, wawancara AI sesuai posisi, dan kartu skor keahlian, dan pemberi kerja menemukan mereka melalui pencocokan AI."
       },
       {
         "q": "Untuk siapa LetsHyre?",
-        "a": "Untuk perusahaan dan tim HR yang merekrut orang berpengalaman, dan untuk profesional berpengalaman, termasuk yang sedang menjalani masa pemberitahuan, yang ingin lebih dari sekadar CV yang berbicara untuk mereka."
+        "a": "Untuk pemberi kerja dan tim HR yang merekrut tenaga berpengalaman, serta profesional berpengalaman, termasuk yang sedang menjalani masa pemberitahuan, yang ingin dinilai lebih dari sekadar CV."
       },
       {
-        "q": "Apa yang didapat perusahaan saat membuka akses kandidat?",
-        "a": "CV, detail kontak, dokumen, scorecard keterampilan AI, dan rekaman lengkap wawancara AI. Setelah itu Anda menghubungi kandidat dan melanjutkan rekrutmen di luar LetsHyre."
+        "q": "Apa yang didapat pemberi kerja saat membuka akses kandidat?",
+        "a": "CV, detail kontak, dokumen, kartu skor keahlian AI, dan rekaman lengkap wawancara AI. Setelah itu Anda menghubungi kandidat dan melanjutkan rekrutmen di luar LetsHyre."
       },
       {
         "q": "Bagaimana kandidat dinilai?",
-        "a": "Setiap kandidat mengikuti wawancara AI sesuai peran, dan setiap wawancara menghasilkan scorecard keterampilan. LetsHyre menggabungkannya dengan analisis CV untuk menampilkan skor LetsHyre, kecocokan pekerjaan, dan kecocokan keterampilan untuk setiap peran."
+        "a": "Setiap kandidat mengikuti wawancara AI sesuai posisi, dan setiap wawancara menghasilkan kartu skor keahlian. LetsHyre menggabungkannya dengan analisis CV untuk menampilkan skor LetsHyre, kecocokan pekerjaan, dan kecocokan keahlian untuk setiap posisi."
       },
       {
-        "q": "Berapa banyak wawancara yang bisa diikuti kandidat?",
-        "a": "Hingga tiga, untuk tiga peran berbeda atau lebih dari satu percobaan untuk peran yang sama."
+        "q": "Berapa kali kandidat bisa mengikuti wawancara?",
+        "a": "Hingga tiga, untuk tiga posisi berbeda atau lebih dari satu percobaan untuk posisi yang sama."
       },
       {
         "q": "Mengapa profil berlaku 90 hari?",
-        "a": "Agar perusahaan melihat orang yang sedang aktif mencari. Profil tetap di talent pool selama 90 hari setelah dibuat."
+        "a": "Agar pemberi kerja melihat orang yang sedang aktif mencari. Profil tetap di kumpulan talenta selama 90 hari setelah dibuat."
       },
       {
         "q": "Apakah LetsHyre berbayar bagi profesional?",
-        "a": "Tidak. LetsHyre gratis untuk profesional. Perusahaan membayar dengan kredit hanya saat membuka akses kandidat."
+        "a": "Tidak. LetsHyre gratis untuk profesional. Pemberi kerja membayar dengan kredit hanya saat membuka akses kandidat."
       },
       {
         "q": "Apakah semua fitur sudah tersedia?",
@@ -247,7 +247,7 @@
   "final": {
     "title": "Mulai dengan kandidat yang relevan,",
     "accent": "bukan tumpukan CV.",
-    "description": "Dan jika Anda yang sedang direkrut, tunjukkan lebih dari CV Anda.",
+    "description": "Dan jika Anda yang sedang mencari kerja, tunjukkan lebih dari sekadar CV Anda.",
     "photo": "Lima profesional dalam ilustrasi berdiri berdampingan, terhubung oleh jaringan garis."
   },
   "chatbot": {

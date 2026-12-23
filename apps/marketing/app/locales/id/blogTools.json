@@ -3,11 +3,11 @@
     "title": "Berapa nilai bonus bergabung jika Anda keluar lebih awal",
     "ctc": "CTC per tahun",
     "bonus": "Bonus bergabung",
-    "months": "Bulan Anda bertahan",
+    "months": "Lama Anda bekerja (bulan)",
     "inHand": "Bonus bersih, setelah pajak",
     "prorated": "Dikembalikan, jika proporsional",
     "full": "Dikembalikan, jika penuh",
-    "note": "Mengasumsikan klausul 12 bulan. Perkiraan berdasarkan tarif rezim pajak baru 2025-26, dengan bonus dikenai pajak di atas gaji setahun. Pemberi kerja dapat memotong pengembalian dari penyelesaian akhir Anda, dan pajaknya paling mudah diklaim kembali dalam tahun buku yang sama."
+    "note": "Mengasumsikan klausul 12 bulan. Perkiraan berdasarkan lapisan rezim pajak baru India 2025-26, dengan bonus dikenai pajak di atas gaji setahun. Pemberi kerja dapat memotong pengembalian dari penyelesaian akhir Anda, dan pajaknya paling mudah diklaim kembali dalam tahun fiskal yang sama."
   },
   "commuteCost": {
     "title": "Berapa biaya perjalanan kerja Anda",
@@ -20,7 +20,7 @@
     "note": "Menghitung setiap minggu dalam setahun sebagai minggu kerja, jadi kurangi cuti dan hari libur agar lebih akurat. Biaya mencakup taksi atau bensin, parkir, dan pengeluaran lain untuk perjalanan."
   },
   "ctcTakeHome": {
-    "title": "Yang benar-benar Anda terima dari CTC",
+    "title": "Berapa yang Anda terima dari CTC",
     "ctc": "CTC per tahun (₹)",
     "variable": "Gaji variabel dalam CTC (%)",
     "basic": "Gaji pokok, % dari gaji tetap",
@@ -32,8 +32,8 @@
   "hireCost": {
     "title": "Biaya posisi yang masih kosong",
     "salary": "Gaji tahunan untuk posisi ini (₹)",
-    "daysNow": "Hari yang sekarang Anda butuhkan untuk mengisi",
-    "daysTarget": "Hari yang bisa Anda capai",
+    "daysNow": "Lama mengisi posisi saat ini (hari)",
+    "daysTarget": "Target lama mengisi posisi (hari)",
     "perDay": "Setiap hari posisi dibiarkan kosong",
     "extra_other": "{{count}} hari tambahan",
     "note": "Perkiraan batas bawah: setiap hari dihitung sebesar gaji posisi itu untuk satu hari. Kandidat yang hilang selama Anda menunggu tidak dihitung, padahal biasanya lebih mahal."
@@ -42,26 +42,26 @@
     "title": "Kapan masa pemberitahuan Anda berakhir, dan biaya keluar lebih awal",
     "resignedOn": "Anda mengundurkan diri pada",
     "noticeDays": "Masa pemberitahuan (hari)",
-    "monthlyPay": "Gaji bulanan untuk perhitungan (₹)",
+    "monthlyPay": "Gaji bulanan untuk menghitung biaya pengganti (₹)",
     "joinOn": "Anda ingin mulai pada",
-    "freeFrom": "Bebas mulai bekerja dari",
+    "freeFrom": "Bisa mulai bekerja dari",
     "unserved": "Hari yang tidak Anda jalani",
     "buyout": "Biaya pengganti, sebelum pajak",
-    "note": "Menghitung hari kalender dan gaji sebulan dibagi 30. Kebijakan pemberi kerja Anda yang menentukan rumus sebenarnya, gaji pokok atau gaji kotor, dan apakah keluar lebih awal diizinkan."
+    "note": "Menghitung hari kalender dan gaji sebulan dibagi 30. Kebijakan pemberi kerja Anda menentukan rumus sebenarnya, apakah memakai gaji pokok atau gaji kotor, dan apakah biaya pengganti diperbolehkan."
   },
   "money": {
     "lakh": "{{value}} lakh",
     "crore": "{{value}} crore"
   },
   "salaryHike": {
-    "title": "Apa yang ditambahkan kenaikan gaji ke slip gaji Anda",
+    "title": "Berapa tambahan di slip gaji Anda dari kenaikan gaji",
     "current": "CTC saat ini per tahun",
     "offered": "CTC yang ditawarkan per tahun",
     "variable": "Gaji variabel di setiap CTC (%)",
     "ctcHike": "Kenaikan CTC",
     "inHandHike": "Kenaikan gaji bersih bulanan",
     "extra": "Tambahan diterima setiap bulan",
-    "note": "Perkiraan berdasarkan lapisan pajak rezim baru 2025-26, dengan porsi variabel yang sama di kedua CTC dan gaji pokok setengah dari gaji tetap. Gaji variabel tidak masuk angka bulanan karena tidak dibayar setiap bulan."
+    "note": "Perkiraan berdasarkan lapisan rezim pajak baru India 2025-26, dengan porsi variabel yang sama di kedua CTC dan gaji pokok setengah dari gaji tetap. Gaji variabel tidak masuk angka bulanan karena tidak dibayar setiap bulan."
   },
   "offerCompare": {
     "title": "Dua tawaran berdampingan di tahun pertama",
@@ -69,9 +69,9 @@
     "variable": "Tawaran {{offer}}: gaji variabel (%)",
     "bonus": "Tawaran {{offer}}: bonus bergabung",
     "yearOne": "Tawaran {{offer}}, diterima di tahun pertama",
-    "more": "Membayar lebih di tahun pertama",
+    "more": "Bayaran lebih tinggi di tahun pertama",
     "ahead": "Tawaran {{offer}}, selisih {{amount}}",
     "even": "Tidak ada, keduanya sama",
-    "note": "Dua belas slip gaji, gaji variabel jika dibayar penuh, dan bonus bergabung setelah pajak, berdasarkan lapisan pajak rezim baru 2025-26 dengan gaji pokok setengah dari gaji tetap. Tanyakan apakah bonus harus dikembalikan jika Anda keluar dalam setahun."
+    "note": "Dua belas slip gaji, gaji variabel jika dibayar penuh, dan bonus bergabung setelah pajak, berdasarkan lapisan rezim pajak baru India 2025-26 dengan gaji pokok setengah dari gaji tetap. Tanyakan apakah bonus bergabung harus dikembalikan jika Anda keluar dalam setahun."
   }
 }

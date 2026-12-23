@@ -1,21 +1,21 @@
 {
   "meta": {
-    "description": "Mulai dengan 10 kredit gratis dan beli lagi hanya saat perlu, tanpa langganan. Setiap pembukaan mencakup profil, kartu penilaian, dan rekaman."
+    "description": "Mulai dengan 10 kredit gratis dan beli lagi hanya saat perlu, tanpa langganan. Setiap akses mencakup profil, kartu skor, dan rekaman kandidat."
   },
   "hero": {
     "eyebrow": "Harga",
-    "title": "Bayar hanya untuk <hl>kandidat yang Anda buka</hl>.",
-    "body": "Kredit membuka kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Anda membelinya sekali, tanpa tagihan bulanan, dan kredit tidak kedaluwarsa.",
-    "includes": "Setiap pembukaan mencakup",
+    "title": "Bayar hanya untuk <hl>kandidat yang Anda buka aksesnya</hl>.",
+    "body": "Kredit membuka akses ke kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Anda membelinya sekali, tanpa tagihan bulanan, dan kredit tidak kedaluwarsa.",
+    "includes": "Setiap akses mencakup",
     "items": [
       "Profil dan CV kandidat",
-      "Kartu penilaian wawancara AI",
+      "Kartu skor wawancara AI",
       "Rekaman wawancara"
     ]
   },
   "plans": {
     "heading": "Paket",
-    "note": "Harga dalam rupee India dan belum termasuk GST, yang ditambahkan saat checkout.",
+    "note": "Harga dalam rupee India dan belum termasuk GST, yang ditambahkan saat pembayaran.",
     "credits_other": "{{count}} kredit",
     "rate": "Setiap kredit seharga {{price}}, paket apa pun yang Anda pilih.",
     "unavailable": "Harga tidak tersedia",
@@ -44,8 +44,8 @@
     },
     "custom": {
       "name": "Khusus",
-      "audience": "Untuk volume besar dan agensi rekrutmen",
-      "price": "Mari bicara",
+      "audience": "Untuk rekrutmen dalam jumlah besar dan agensi",
+      "price": "Mari berdiskusi",
       "priceNote": "Harga sesuai volume",
       "cta": "Hubungi tim penjualan",
       "features": [
@@ -54,23 +54,23 @@
       ]
     },
     "trust": {
-      "label": "Mengapa membeli itu mudah",
-      "oneTime": "Pembayaran sekali",
+      "label": "Mengapa membeli kredit itu mudah",
+      "oneTime": "Pembayaran satu kali",
       "noRenewal": "Tidak ada perpanjangan otomatis",
       "noExpiry": "Kredit tidak pernah kedaluwarsa",
-      "razorpay": "Checkout aman dengan Razorpay"
+      "razorpay": "Pembayaran aman lewat Razorpay"
     }
   },
   "compare": {
     "title": "Bandingkan paket",
-    "body": "Setiap paket membuka informasi kandidat yang sama. Yang berbeda adalah jumlah kredit dan apakah Anda bisa mengisi ulang.",
+    "body": "Setiap paket membuka akses ke informasi kandidat yang sama. Yang berbeda adalah jumlah kredit dan apakah Anda bisa mengisi ulang.",
     "caption": "Isi setiap paket",
     "feature": "Fitur",
     "picker": "Paket untuk dibandingkan",
     "rows": {
       "credits": "Kredit yang termasuk",
       "profiles": "Profil dan CV kandidat",
-      "scorecards": "Kartu penilaian wawancara AI",
+      "scorecards": "Kartu skor wawancara AI",
       "recordings": "Rekaman wawancara",
       "topUps": "Beli kredit tambahan",
       "validity": "Masa berlaku kredit"
@@ -84,7 +84,7 @@
   },
   "topUps": {
     "title": "Butuh lebih banyak kredit?",
-    "body": "Dengan Pro atau Business Anda bisa isi ulang kapan saja. Kredit isi ulang tidak pernah kedaluwarsa, sama seperti kredit paket Anda.",
+    "body": "Dengan Pro atau Business, Anda bisa mengisi ulang kapan saja. Kredit isi ulang tidak pernah kedaluwarsa, sama seperti kredit dalam paket Anda.",
     "credits_other": "{{count}} kredit",
     "priceNote": "belum termasuk GST",
     "cta": "Beli",
@@ -99,7 +99,7 @@
     "items": [
       {
         "q": "Apa yang saya dapat dari satu kredit?",
-        "a": "Kredit membuka kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Kandidat yang dibuka menampilkan profil lengkap, CV, kartu penilaian AI, dan rekaman wawancara. Anda melihat berapa kredit yang dibutuhkan sebelum mengonfirmasi."
+        "a": "Kredit membuka akses ke kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Setelah akses dibuka, Anda bisa melihat profil lengkap, CV, kartu skor AI, dan rekaman wawancara kandidat. Anda akan melihat berapa kredit yang dibutuhkan sebelum mengonfirmasi."
       },
       {
         "q": "Apakah kredit bisa kedaluwarsa?",
@@ -107,21 +107,21 @@
       },
       {
         "q": "Apakah ini langganan?",
-        "a": "Tidak. Setiap pembelian adalah pembayaran sekali. Tidak ada yang diperpanjang dan Anda tidak pernah ditagih otomatis."
+        "a": "Tidak. Setiap pembelian adalah pembayaran satu kali. Tidak ada yang diperpanjang dan Anda tidak pernah ditagih secara otomatis."
       },
       {
         "q": "Bagaimana cara membayar?",
-        "a": "Pembayaran melalui Razorpay, jadi Anda bisa memakai UPI, kartu, atau internet banking. Harga dalam rupee India, dan pajak yang berlaku ditampilkan saat checkout sebelum Anda membayar."
+        "a": "Pembayaran dilakukan melalui Razorpay, jadi Anda bisa memakai UPI, kartu, atau internet banking. Harga dalam rupee India, dan pajak yang berlaku ditampilkan di halaman pembayaran sebelum Anda membayar."
       },
       {
         "q": "Bisakah saya mendapat pengembalian dana?",
-        "a": "Kami meninjau permintaan pengembalian dana yang diajukan dalam 7 hari untuk pembayaran ganda, kesalahan tagihan, atau masalah platform yang membuat Anda tidak mendapat yang dibayar. Profil yang sudah dibuka tidak dapat dikembalikan dananya. <refund>Kebijakan pengembalian dana</refund> memuat detail lengkapnya."
+        "a": "Kami meninjau permintaan pengembalian dana yang diajukan dalam 7 hari untuk pembayaran ganda, kesalahan tagihan, atau masalah platform yang membuat Anda tidak mendapatkan apa yang sudah dibayar. Dana untuk profil yang aksesnya sudah Anda buka tidak dapat dikembalikan. <refund>Kebijakan pengembalian dana</refund> memuat detail lengkapnya."
       }
     ]
   },
   "cta": {
     "title": "Mulai dengan kredit gratis.",
-    "body": "Buat akun perusahaan, pasang lowongan, dan buka kandidat pertama Anda tanpa membayar apa pun.",
+    "body": "Buat akun pemberi kerja, pasang lowongan, dan buka akses ke kandidat pertama Anda tanpa membayar apa pun.",
     "primary": "Buat akun gratis",
     "secondary": "Hubungi tim penjualan"
   },

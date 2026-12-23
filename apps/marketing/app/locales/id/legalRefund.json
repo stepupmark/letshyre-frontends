@@ -2,7 +2,7 @@
   "refund": {
     "title": "Kebijakan pengembalian dana",
     "intro": [
-      "Selamat datang di LetsHyre. Kebijakan Pengembalian Dana ini menjelaskan ketentuan-ketentuan di mana pengembalian dana dapat diberikan untuk pembayaran yang dilakukan di platform LetsHyre."
+      "Selamat datang di LetsHyre. Kebijakan Pengembalian Dana ini menjelaskan ketentuan pemberian pengembalian dana untuk pembayaran yang dilakukan di platform LetsHyre."
     ],
     "sections": [
       {
@@ -11,24 +11,24 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre beroperasi dengan model perekrutan Bayar-Per-Buka-Akses (Pay-Per-Unlock). Pemberi kerja dapat melakukan pembayaran satu kali untuk membuka akses ke:"
+            "text": "LetsHyre beroperasi dengan model perekrutan bayar per akses (Pay-Per-Unlock). Pemberi kerja dapat melakukan pembayaran satu kali untuk membuka akses ke:"
           },
           {
             "type": "ul",
             "items": [
               "Profil Kandidat",
-              "Scorecard Wawancara",
+              "Kartu Skor Wawancara",
               "Rekaman Wawancara",
               "Informasi Kontak Kandidat"
             ]
           },
           {
             "type": "p",
-            "text": "Setiap pembelian pembukaan akses memberikan akses ke informasi profil, kartu penilaian wawancara, rekaman wawancara, dan detail kontak kandidat terpilih, sesuai dengan ketersediaan platform."
+            "text": "Setiap pembelian akses memberikan akses ke informasi profil, kartu skor wawancara, rekaman wawancara, dan detail kontak kandidat yang dipilih, bergantung pada ketersediaan platform."
           },
           {
             "type": "p",
-            "text": "Pembelian pembukaan akses merupakan transaksi satu kali dan bukan merupakan langganan atau layanan berulang."
+            "text": "Pembelian akses merupakan transaksi satu kali dan bukan langganan atau layanan berulang."
           }
         ]
       },
@@ -38,14 +38,14 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Permintaan pengembalian dana hanya dapat dipertimbangkan dalam kondisi-kondisi berikut:"
+            "text": "Permintaan pengembalian dana hanya dapat dipertimbangkan dalam kondisi berikut:"
           },
           {
             "type": "ul",
             "items": [
-              "Pembayaran ganda untuk pembukaan akses kandidat yang sama.",
+              "Pembayaran ganda untuk akses kandidat yang sama.",
               "Kesalahan penagihan yang disebabkan oleh kesalahan teknis pada platform LetsHyre.",
-              "Pembayaran berhasil namun akses ke informasi kandidat yang dibeli tidak diberikan akibat masalah pada platform.",
+              "Pembayaran berhasil, tetapi akses ke informasi kandidat yang dibeli tidak diberikan akibat masalah pada platform.",
               "Transaksi tidak sah yang telah diverifikasi melalui investigasi."
             ]
           },
@@ -61,19 +61,19 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Pengembalian dana umumnya tidak akan diberikan dalam situasi-situasi berikut:"
+            "text": "Pengembalian dana umumnya tidak akan diberikan dalam situasi berikut:"
           },
           {
             "type": "ul",
             "items": [
               "Profil kandidat yang telah berhasil dibuka aksesnya.",
-              "Kartu penilaian wawancara atau rekaman wawancara yang telah berhasil diakses.",
-              "Informasi kontak kandidat yang telah berhasil diungkapkan.",
-              "Ketidakpuasan pemberi kerja terhadap kualifikasi, keterampilan, pengalaman, kemampuan komunikasi, atau kesesuaian kandidat untuk suatu peran.",
-              "Kegagalan menghubungi atau merekrut kandidat setelah membuka akses profilnya.",
-              "Kandidat tidak responsif setelah pembukaan akses profil.",
+              "Kartu skor wawancara atau rekaman wawancara yang telah berhasil diakses.",
+              "Informasi kontak kandidat yang telah berhasil ditampilkan.",
+              "Ketidakpuasan pemberi kerja terhadap kualifikasi, keahlian, pengalaman, kemampuan komunikasi, atau kesesuaian kandidat untuk suatu posisi.",
+              "Tidak berhasil menghubungi atau merekrut kandidat setelah membuka akses profilnya.",
+              "Kandidat tidak merespons setelah akses profilnya dibuka.",
               "Perubahan kebutuhan perekrutan setelah akses kandidat dibuka.",
-              "Hasil perekrutan atau hasil rekrutmen."
+              "Hasil penerimaan kerja atau rekrutmen."
             ]
           },
           {
@@ -96,7 +96,7 @@
           },
           {
             "type": "p",
-            "text": "Pengembalian dana yang disetujui akan diproses melalui metode pembayaran asli yang digunakan untuk transaksi tersebut. Waktu pemrosesan dapat bervariasi tergantung pada penyedia pembayaran atau lembaga keuangan."
+            "text": "Pengembalian dana yang disetujui akan diproses melalui metode pembayaran awal yang digunakan untuk transaksi tersebut. Waktu pemrosesan dapat bervariasi tergantung pada penyedia pembayaran atau lembaga keuangan."
           }
         ]
       },
@@ -106,7 +106,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk menolak permintaan pengembalian dana apabila terdapat kecurigaan aktivitas penipuan, penyalahgunaan platform, pelanggaran Syarat & Ketentuan, atau penyalahgunaan proses pengembalian dana."
+            "text": "LetsHyre berhak menolak permintaan pengembalian dana apabila terdapat kecurigaan aktivitas penipuan, penyalahgunaan platform, pelanggaran Syarat dan Ketentuan, atau penyalahgunaan proses pengembalian dana."
           },
           {
             "type": "p",
@@ -120,11 +120,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Apabila pengguna mengajukan chargeback atau sengketa pembayaran melalui bank, penerbit kartu, atau penyedia pembayaran, LetsHyre berhak untuk menyelidiki transaksi tersebut dan memberikan catatan yang relevan kepada penyedia pemrosesan pembayaran."
+            "text": "Apabila pengguna mengajukan chargeback atau sengketa pembayaran melalui bank, penerbit kartu, atau penyedia pembayaran, LetsHyre berhak menyelidiki transaksi tersebut dan memberikan catatan yang relevan kepada pemroses pembayaran."
           },
           {
             "type": "p",
-            "text": "Aktivitas chargeback yang curang atau bersifat penyalahgunaan dapat mengakibatkan penangguhan atau penghentian akun."
+            "text": "Pengajuan chargeback yang curang atau disalahgunakan dapat mengakibatkan penangguhan atau penghentian akun."
           }
         ]
       },
@@ -134,7 +134,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk mengubah atau memperbarui Kebijakan Pengembalian Dana ini kapan pun. Versi terbaru akan dipublikasikan di situs web dan berlaku efektif segera setelah dipublikasikan."
+            "text": "LetsHyre berhak mengubah atau memperbarui Kebijakan Pengembalian Dana ini kapan pun. Versi terbaru akan dipublikasikan di situs web dan berlaku sejak dipublikasikan."
           }
         ]
       },
@@ -154,7 +154,7 @@
   },
   "chrome": {
     "contents": "Daftar Isi",
-    "readTime": "~{{count}} menit membaca",
+    "readTime": "~{{count}} menit baca",
     "backToTop": "Kembali ke atas",
     "translationNotice": "Ini adalah terjemahan yang disediakan untuk kemudahan. Teks resmi adalah <en>versi bahasa Inggris</en>.",
     "lastUpdated": "Terakhir diperbarui {{date}}"

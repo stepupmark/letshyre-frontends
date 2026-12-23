@@ -15,12 +15,12 @@
     "jobs": "Lowongan",
     "candidatePool": "Kumpulan kandidat",
     "findCandidates": "Cari kandidat",
-    "unlocked": "Kandidat terbuka",
+    "unlocked": "Kandidat yang dibuka",
     "invitations": "Undangan",
     "companyProfile": "Profil perusahaan",
     "team": "Tim",
     "sharedLinks": "Tautan yang dibagikan",
-    "billing": "Penagihan",
+    "billing": "Tagihan",
     "findJobs": "Cari lowongan",
     "applications": "Lamaran saya",
     "scorecards": "Kartu skor",
@@ -46,7 +46,7 @@
       "invitations": "email undang template kirim kandidat wawancara",
       "companyProfile": "perusahaan verifikasi logo detail",
       "team": "anggota rekan undang",
-      "sharedLinks": "bagikan kartu-skor tautan",
+      "sharedLinks": "bagikan kartu skor tautan",
       "billing": "faktur kredit pembayaran kuitansi",
       "findJobs": "cari posisi lowongan kerja",
       "applications": "dilamar status kemajuan",
@@ -91,7 +91,7 @@
     },
     "credits": {
       "title": "Saldo kredit Anda",
-      "body": "Kredit membuka kontak kandidat. Pilih ini untuk menambah atau melihat faktur."
+      "body": "Kredit membuka detail kontak kandidat. Pilih ini untuk menambah kredit atau melihat faktur."
     }
   },
   "closeMenu": "Tutup menu",

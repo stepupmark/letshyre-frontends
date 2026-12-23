@@ -9,7 +9,7 @@
     "screen": "Berbagi layar",
     "room": "Ruangan tenang dan terang"
   },
-  "mobileNote": "Wawancara berjalan di komputer. Buka halaman ini di sana untuk mengunduh aplikasinya.",
+  "mobileNote": "Wawancara dilakukan di komputer. Buka halaman ini di sana untuk mendapatkan aplikasi desktop.",
   "phases": {
     "setup": "Persiapan",
     "security": "Pemeriksaan keamanan",
@@ -26,7 +26,7 @@
     },
     "dashboard": {
       "title": "Mulai dari dasbor Anda",
-      "body": "Pilih Ikuti wawancara. Aplikasi memeriksa komputer Anda sebelum membuka hal lain."
+      "body": "Pilih “Take Interview”. Aplikasi memeriksa komputer Anda sebelum membuka hal lain."
     },
     "clearEnv": {
       "title": "Tutup aplikasi lain",
@@ -39,23 +39,23 @@
     },
     "verifyId": {
       "title": "Pastikan itu Anda",
-      "body": "Baca kalimat singkat dengan suara keras, lalu kamera mengambil foto untuk dibandingkan dengan foto profil Anda.",
-      "tip": "Hadap kamera di ruangan yang terang."
+      "body": "Bacakan kalimat singkat, lalu kamera mengambil foto untuk dibandingkan dengan foto profil Anda.",
+      "tip": "Hadapkan wajah ke kamera di ruangan yang terang."
     },
     "chooseRole": {
       "title": "Pilih posisi",
-      "body": "Pilih posisi yang Anda wawancarai. Awalnya terpilih posisi dari profil Anda."
+      "body": "Pilih posisi untuk wawancara Anda. Posisi dari profil Anda sudah terpilih di awal."
     },
     "begin": {
       "title": "Mulai",
-      "body": "Wawancara terbuka dalam layar penuh dengan perekaman aktif. Jawab setiap pertanyaan dalam waktunya; Anda bisa berpindah antarpertanyaan sampai pengatur waktu habis."
+      "body": "Wawancara terbuka dalam layar penuh dengan perekaman aktif. Jawab setiap pertanyaan dalam batas waktunya; Anda bisa berpindah antarpertanyaan sampai waktu habis."
     }
   },
   "scene": {
     "app": "LetsHyre",
     "signIn": "Masuk",
-    "takeInterview": "Mulai wawancara",
-    "clear": "Semua siap",
+    "takeInterview": "Take Interview",
+    "clear": "Semua aman",
     "camera": "Kamera",
     "mic": "Mikrofon",
     "screen": "Layar",

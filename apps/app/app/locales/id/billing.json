@@ -1,12 +1,12 @@
 {
   "title": "Beli kredit",
-  "intro": "Kredit membuka wawancara AI kandidat. Bayar sekali, tanpa langganan.",
+  "intro": "Kredit membuka akses ke wawancara AI kandidat. Bayar sekali, tanpa langganan.",
   "balancePanel": {
     "label": "Saldo Anda",
     "unit_other": "kredit",
-    "body": "Setiap kandidat yang Anda buka memakai satu kredit.",
-    "low": "Saldo Anda hampir habis. Isi ulang sebelum membuka kandidat berikutnya.",
-    "error": "Saldo Anda tidak termuat, tetapi tetap aman."
+    "body": "Setiap kandidat yang Anda buka aksesnya memakai satu kredit.",
+    "low": "Saldo Anda hampir habis. Isi ulang sebelum membuka akses kandidat berikutnya.",
+    "error": "Saldo Anda gagal dimuat, tetapi kredit Anda tetap aman."
   },
   "invoices": "Faktur",
   "buyCredits": "Beli kredit",
@@ -46,7 +46,7 @@
     "title": "Paket ini tidak tersedia",
     "body": "Paket mungkin sudah berubah sejak tautan dibuat. Tutup ini dan pilih salah satu di bawah.",
     "failedTitle": "Kami tidak bisa memuat paket ini",
-    "failedBody": "Periksa koneksi Anda lalu coba lagi. Tidak ada yang ditagih.",
+    "failedBody": "Periksa koneksi Anda lalu coba lagi. Tidak ada biaya yang ditagih.",
     "close": "Tutup"
   },
   "checkout": {
@@ -58,7 +58,7 @@
     "discount": "Diskon",
     "gst": "GST ({{percent}}%)",
     "total": "Total",
-    "quoteError": "Kami tidak bisa menghitung total Anda. Tidak ada yang ditagih.",
+    "quoteError": "Kami tidak bisa menghitung total Anda. Tidak ada biaya yang ditagih.",
     "retry": "Coba lagi",
     "coupon": {
       "toggle": "Punya kode kupon?",
@@ -78,23 +78,23 @@
     "notice": {
       "cancelled": {
         "title": "Pembayaran dibatalkan",
-        "body": "Tidak ada yang ditagih. Bayar lagi kapan pun Anda siap."
+        "body": "Tidak ada biaya yang ditagih. Bayar lagi kapan pun Anda siap."
       },
       "failed": {
         "title": "Pembayaran tidak berhasil",
-        "body": "Tidak ada yang ditagih. Coba lagi atau gunakan metode pembayaran lain."
+        "body": "Tidak ada biaya yang ditagih. Coba lagi atau gunakan metode pembayaran lain."
       },
       "priceChanged": {
         "title": "Total Anda berubah",
-        "body": "Harga diperbarui setelah Anda membuka ini, dan tidak ada yang ditagih. Periksa total baru sebelum membayar."
+        "body": "Harga diperbarui setelah Anda membuka ini, dan tidak ada biaya yang ditagih. Periksa total baru sebelum membayar."
       },
       "blocked": {
-        "title": "Jendela pembayaran tidak termuat",
-        "body": "Tidak ada yang ditagih. Periksa koneksi Anda; jika memakai pemblokir iklan, izinkan checkout.razorpay.com."
+        "title": "Jendela pembayaran gagal dimuat",
+        "body": "Tidak ada biaya yang ditagih. Periksa koneksi Anda; jika memakai pemblokir iklan, izinkan checkout.razorpay.com."
       },
       "error": {
         "title": "Kami tidak bisa memulai pembayaran",
-        "body": "Tidak ada yang ditagih. Coba lagi sebentar lagi."
+        "body": "Tidak ada biaya yang ditagih. Coba lagi sebentar lagi."
       }
     },
     "verifying": {
@@ -103,7 +103,7 @@
     },
     "paid": {
       "title_other": "{{count}} kredit ditambahkan",
-      "body": "Kami menerima {{amount}}. Faktur Anda ada di halaman faktur.",
+      "body": "Kami telah menerima {{amount}}. Faktur Anda ada di halaman faktur.",
       "balance": "Saldo Anda sekarang",
       "primary": "Cari kandidat",
       "back": "Kembali ke kandidat",
@@ -113,7 +113,7 @@
       "title": "Kami belum bisa mengonfirmasi pembayaran Anda",
       "body": "Jika uang sudah keluar dari rekening Anda, kredit Anda tidak hilang. Coba lagi, atau hubungi kami dengan referensi pembayaran di bawah.",
       "retry": "Coba lagi",
-      "contact": "Hubungi dukungan"
+      "contact": "Hubungi tim dukungan"
     },
     "reference": "Referensi pembayaran"
   },

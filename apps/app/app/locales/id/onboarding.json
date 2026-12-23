@@ -18,18 +18,18 @@
     "descriptionHint": "Minimal 150 karakter.",
     "descriptionCount": "{{count}} / {{limit}}",
     "address": "Alamat terdaftar",
-    "addressLine": "Alamat jalan",
+    "addressLine": "Alamat",
     "city": "Kota",
     "state": "Negara bagian",
-    "pin": "Kode PIN",
+    "pin": "Kode pos",
     "logo": "Logo perusahaan",
-    "logoHint": "Paling bagus berbentuk persegi"
+    "logoHint": "Sebaiknya berbentuk persegi"
   },
   "documents": {
     "logoNotSquare": "Logo ini {{width}} × {{height}}. Logo persegi terlihat paling baik karena kami menampilkannya dalam persegi."
   },
   "submitting": "Mengunggah dokumen Anda… {{percent}}%",
-  "submitFailed": "Kami tidak bisa mengirim detail Anda. Semua yang Anda isi masih ada, jadi coba lagi.",
+  "submitFailed": "Kami tidak bisa mengirim data Anda. Semua yang Anda isi masih ada, jadi coba lagi.",
   "validation": {
     "nameRequired": "Masukkan nama perusahaan Anda",
     "nameMin": "Masukkan nama perusahaan yang valid",
@@ -51,14 +51,14 @@
     "incorporationRequired": "Tambahkan akta pendirian Anda",
     "udyamRequired": "Masukkan nomor registrasi Udyam Anda",
     "udyam": "Masukkan nomor registrasi Udyam yang valid",
-    "addressRequired": "Masukkan alamat jalan Anda",
-    "address": "Masukkan alamat jalan yang valid",
+    "addressRequired": "Masukkan alamat Anda",
+    "address": "Masukkan alamat yang valid",
     "cityRequired": "Masukkan kota Anda",
     "city": "Masukkan kota yang valid",
     "stateRequired": "Masukkan negara bagian Anda",
     "state": "Masukkan negara bagian yang valid",
-    "pinRequired": "Masukkan kode PIN Anda",
-    "pin": "Masukkan kode PIN yang valid",
+    "pinRequired": "Masukkan kode pos Anda",
+    "pin": "Masukkan kode pos yang valid",
     "logoRequired": "Tambahkan logo perusahaan Anda",
     "fileInvalid": "Gunakan file dengan jenis yang diterima, hingga 5 MB"
   },
@@ -73,9 +73,9 @@
     }
   },
   "done": {
-    "title": "Terima kasih, detail Anda sudah masuk",
+    "title": "Terima kasih, data Anda sudah kami terima",
     "lead": "Akun Anda sudah bisa dipakai selama kami memeriksa dokumen Anda.",
-    "nextHeading": "Apa selanjutnya",
+    "nextHeading": "Langkah selanjutnya",
     "postJob": "Pasang lowongan pertama Anda",
     "dashboard": "Ke dasbor",
     "timeline": {
@@ -92,15 +92,15 @@
         "body": "Kami akan mengirim email setelah selesai. Sementara itu, Anda bisa memasang lowongan dan melihat kandidat."
       },
       "rejected": {
-        "title": "Perlu perubahan",
+        "title": "Perlu perbaikan",
         "body": "Beberapa data perlu ditinjau ulang. Kami akan mengirim email ke {{email}} tentang yang perlu diperbaiki."
       }
     },
     "fixDetails": "Perbarui data perusahaan"
   },
   "review": {
-    "edit": "Ubah",
-    "editLabel": "Ubah {{section}}"
+    "edit": "Edit",
+    "editLabel": "Edit {{section}}"
   },
   "overview": {
     "lead": "Periksa data Anda sebelum mengirim.",

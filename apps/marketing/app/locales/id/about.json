@@ -1,37 +1,37 @@
 {
   "hero": {
-    "title": "Mendefinisikan Ulang Perekrutan dengan <hl>Wawancara Bertenaga AI</hl>",
-    "description": "LetsHyre adalah platform perekrutan bertenaga AI yang dirancang untuk membantu perusahaan menemukan, mengevaluasi, dan terhubung dengan para profesional berpengalaman yang sedang aktif mencari peluang karier baru."
+    "title": "Mendefinisikan ulang perekrutan dengan <hl>wawancara berbasis AI</hl>",
+    "description": "LetsHyre adalah platform perekrutan berbasis AI yang dirancang untuk membantu pemberi kerja menemukan, mengevaluasi, dan terhubung dengan para profesional berpengalaman yang sedang aktif mencari peluang karier baru."
   },
   "intro": {
-    "title": "Tantangan <hl>& Solusi Kami</hl>",
-    "p1": "Proses perekrutan tradisional sering kali membutuhkan banyak waktu dan tenaga untuk menyaring resume, melakukan wawancara, dan menemukan kandidat yang tepat. LetsHyre menyederhanakan proses ini melalui penyaringan kandidat cerdas, wawancara berbasis peran bertenaga AI, scorecard wawancara, dan evaluasi kandidat yang transparan.",
-    "p2": "Platform kami memungkinkan perusahaan membuka profil kandidat, scorecard wawancara, rekaman wawancara, dan informasi kontak melalui model Bayar-Per-Buka yang sederhana."
+    "title": "Tantangan <hl>dan solusi kami</hl>",
+    "p1": "Proses perekrutan tradisional sering kali membutuhkan banyak waktu dan tenaga untuk menyaring CV, melakukan wawancara, dan menemukan kandidat yang tepat. LetsHyre menyederhanakan proses ini melalui penyaringan kandidat yang cerdas, wawancara berbasis AI sesuai posisi, kartu skor wawancara, dan evaluasi kandidat yang transparan.",
+    "p2": "Platform kami memungkinkan pemberi kerja membuka akses ke profil kandidat, kartu skor wawancara, rekaman wawancara, dan informasi kontak melalui model bayar per akses (Pay-Per-Unlock) yang sederhana."
   },
   "mission": {
-    "title": "Misi Kami",
-    "desc": "Menyederhanakan proses perekrutan dengan memadukan kecerdasan buatan dan evaluasi kandidat yang transparan, membantu perusahaan menemukan talenta berkualitas secara efisien sekaligus memberi para profesional berpengalaman kesempatan yang adil untuk menunjukkan kemampuan mereka."
+    "title": "Misi kami",
+    "desc": "Menyederhanakan proses perekrutan dengan memadukan kecerdasan buatan dan evaluasi kandidat yang transparan, membantu pemberi kerja menemukan talenta berkualitas secara efisien sekaligus memberi para profesional berpengalaman kesempatan yang adil untuk menunjukkan kemampuan mereka."
   },
   "vision": {
-    "title": "Visi Kami",
-    "desc": "Menjadi marketplace perekrutan bertenaga AI paling terpercaya untuk para profesional berpengalaman, memungkinkan perusahaan mengambil keputusan perekrutan yang lebih baik dan membantu kandidat terhubung dengan peluang karier yang bermakna."
+    "title": "Visi kami",
+    "desc": "Menjadi marketplace perekrutan berbasis AI yang paling tepercaya bagi para profesional berpengalaman, memungkinkan pemberi kerja mengambil keputusan perekrutan yang lebih baik, dan membantu kandidat terhubung dengan peluang karier yang bermakna."
   },
   "whatWeDo": {
     "title": "Untuk siapa LetsHyre",
-    "employersHeading": "Untuk Perusahaan",
+    "employersHeading": "Untuk pemberi kerja",
     "employersLink": "Mulai merekrut",
     "employerPoints": [
-      "Akses ke profesional berpengalaman yang aktif mencari peluang",
-      "Lakukan wawancara berbasis peran bertenaga AI",
-      "Tinjau scorecard dan wawasan wawancara",
-      "Bayar hanya untuk profil kandidat yang Anda pilih untuk dibuka"
+      "Jangkau profesional berpengalaman yang aktif mencari peluang",
+      "Lakukan wawancara berbasis AI sesuai posisi",
+      "Tinjau kartu skor dan wawasan wawancara",
+      "Bayar hanya untuk profil kandidat yang Anda pilih untuk dibuka aksesnya"
     ],
-    "candidatesHeading": "Untuk Kandidat",
+    "candidatesHeading": "Untuk kandidat",
     "candidatesLink": "Buat profil Anda",
     "candidatePoints": [
       "Buat profil profesional",
-      "Ikuti wawancara berbasis peran bertenaga AI",
-      "Perbesar peluang untuk ditemukan oleh perusahaan",
+      "Ikuti wawancara berbasis AI sesuai posisi",
+      "Perbesar peluang untuk ditemukan oleh pemberi kerja",
       "Terhubung dengan perusahaan yang merekrut profesional berpengalaman"
     ]
   },
@@ -39,24 +39,24 @@
     "heading": "Mengapa LetsHyre?",
     "cards": {
       "aiPowered": {
-        "title": "Perekrutan Bertenaga AI",
-        "desc": "Wawancara AI berbasis peran membantu perusahaan mengevaluasi kandidat dengan lebih efisien."
+        "title": "Perekrutan berbasis AI",
+        "desc": "Wawancara AI sesuai posisi membantu pemberi kerja mengevaluasi kandidat dengan lebih efisien."
       },
       "faster": {
-        "title": "Perekrutan Lebih Cepat",
+        "title": "Perekrutan lebih cepat",
         "desc": "Kurangi upaya penyaringan manual dan percepat keputusan perekrutan."
       },
       "network": {
-        "title": "Jaringan Talenta Berpengalaman",
-        "desc": "Terhubung dengan kandidat yang siap bergabung segera, dalam masa notice period, dan profesional berpengalaman yang aktif mencari peluang."
+        "title": "Jaringan talenta berpengalaman",
+        "desc": "Terhubung dengan kandidat yang siap segera bergabung, profesional yang sedang menjalani masa pemberitahuan, dan kandidat berpengalaman yang aktif mencari peluang."
       },
       "payPerUnlock": {
-        "title": "Bayar per profil yang dibuka",
-        "desc": "Bayar hanya saat Anda memilih untuk membuka informasi kandidat yang relevan dengan kebutuhan perekrutan Anda."
+        "title": "Bayar per akses",
+        "desc": "Bayar hanya saat Anda memilih untuk membuka akses ke informasi kandidat yang relevan dengan kebutuhan perekrutan Anda."
       },
       "transparency": {
-        "title": "Transparansi Wawancara",
-        "desc": "Scorecard dan wawasan wawancara yang terstruktur mendukung keputusan perekrutan yang tepat."
+        "title": "Transparansi wawancara",
+        "desc": "Kartu skor dan wawasan wawancara yang terstruktur mendukung keputusan perekrutan yang tepat."
       }
     },
     "links": {
@@ -68,42 +68,42 @@
     "title": "Berapa lama profil tetap aktif",
     "stages": {
       "live": {
-        "when": "Hari 1",
-        "body": "Untuk menjaga kualitas dan ketersediaan aktif talenta, profil kandidat tetap aktif di platform selama maksimal <b>90 hari</b> sejak tanggal profil dibuat."
+        "when": "Hari ke-1",
+        "body": "Untuk menjaga kumpulan talenta tetap berkualitas dan aktif tersedia, profil kandidat tetap aktif di platform selama maksimal <b>90 hari</b> sejak tanggal profil dibuat."
       },
       "update": {
-        "when": "Hingga hari 90",
+        "when": "Hingga hari ke-90",
         "body": "Kandidat dapat memperbarui informasi profil mereka selama periode ini."
       },
       "removed": {
-        "when": "Setelah hari 90",
-        "body": "Setelah periode 90 hari berakhir, profil kandidat dapat dihapus secara permanen dari pool kandidat aktif LetsHyre."
+        "when": "Setelah hari ke-90",
+        "body": "Setelah periode 90 hari berakhir, profil kandidat dapat dihapus secara permanen dari kumpulan kandidat aktif LetsHyre."
       },
       "again": {
         "when": "Kapan saja setelahnya",
-        "body": "Kandidat yang ingin terus menggunakan LetsHyre setelah profil mereka dihapus dapat membuat profil baru, sesuai dengan kebijakan dan ketentuan platform."
+        "body": "Kandidat yang ingin terus menggunakan LetsHyre setelah profilnya dihapus dapat membuat profil baru, dengan tunduk pada kebijakan dan persyaratan platform."
       }
     }
   },
   "facts": {
     "label": "Sekilas tentang LetsHyre",
-    "aiInterviews": "Wawancara AI berbasis peran",
-    "payPerUnlock": "Bayar hanya saat membuka",
+    "aiInterviews": "Wawancara AI sesuai posisi",
+    "payPerUnlock": "Bayar hanya per akses",
     "activeProfiles": "Profil aktif 90 hari",
     "languages": "Tersedia dalam {{total}} bahasa"
   },
   "disclaimer": {
-    "title": "Sangkalan",
-    "body": "LetsHyre menyediakan layanan wawancara dan penyaringan kandidat berbantuan AI. Scorecard dan wawasan yang dihasilkan AI dimaksudkan untuk mendukung keputusan perekrutan dan tidak boleh dijadikan satu-satunya dasar keputusan ketenagakerjaan. Keputusan perekrutan akhir tetap menjadi tanggung jawab perusahaan."
+    "title": "Penafian",
+    "body": "LetsHyre menyediakan layanan wawancara dan penyaringan kandidat berbantuan AI. Kartu skor dan wawasan yang dihasilkan AI dimaksudkan untuk mendukung keputusan perekrutan dan tidak boleh dijadikan satu-satunya dasar keputusan ketenagakerjaan. Keputusan perekrutan akhir tetap menjadi tanggung jawab pemberi kerja."
   },
   "cta": {
-    "title": "Siap untuk Merekrut atau Direkrut?",
-    "description": "Pasang lowongan dan dapatkan kandidat yang sudah dinilai, atau ikuti satu wawancara dan tampil di depan perusahaan yang sedang merekrut.",
-    "startHiring": "Mulai Merekrut"
+    "title": "Siap merekrut atau direkrut?",
+    "description": "Pasang lowongan dan dapatkan kandidat yang sudah dinilai, atau ikuti satu wawancara dan tampil di depan pemberi kerja yang sedang merekrut.",
+    "startHiring": "Mulai merekrut"
   },
   "meta": {
     "title": "Tentang LetsHyre: wawancara AI untuk rekrutmen | letshyre.ai",
-    "description": "Pendekatan LetsHyre terhadap wawancara AI: penyaringan otomatis, pertanyaan sesuai peran, dan Scorecard terverifikasi.",
+    "description": "Pendekatan LetsHyre terhadap wawancara AI: penyaringan otomatis, pertanyaan sesuai posisi, dan kartu skor terverifikasi untuk tim rekrutmen.",
     "name": "Tentang LetsHyre",
     "schemaDescription": "Bagaimana LetsHyre menggunakan AI untuk mengotomatisasi penyaringan, wawancara, dan verifikasi kandidat.",
     "crumb": "Tentang"

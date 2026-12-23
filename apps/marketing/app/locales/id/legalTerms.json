@@ -2,7 +2,7 @@
   "terms": {
     "title": "Syarat dan ketentuan",
     "intro": [
-      "Dengan mengakses atau menggunakan LetsHyre (“LetsHyre”, “kami”), Anda setuju untuk terikat oleh Syarat & Ketentuan ini. Jika Anda tidak menyetujui Syarat ini, mohon untuk tidak menggunakan platform ini."
+      "Dengan mengakses atau menggunakan LetsHyre (“LetsHyre”, “kami”), Anda setuju untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak menyetujui Syarat ini, mohon untuk tidak menggunakan platform ini."
     ],
     "sections": [
       {
@@ -16,16 +16,16 @@
           {
             "type": "ul",
             "items": [
-              "Penyaringan Resume",
-              "Wawancara AI Berbasis Peran",
-              "Scorecard Wawancara",
+              "Penyaringan CV",
+              "Wawancara AI Sesuai Posisi",
+              "Kartu Skor Wawancara",
               "Transparansi Wawancara",
               "Penyaringan Kandidat"
             ]
           },
           {
             "type": "p",
-            "text": "LetsHyre dirancang untuk menyederhanakan proses perekrutan dengan memungkinkan pemberi kerja mengevaluasi kandidat melalui wawancara berbantuan AI dan wawasan wawancara yang terstruktur."
+            "text": "LetsHyre dirancang untuk menyederhanakan proses perekrutan dengan memungkinkan pemberi kerja mengevaluasi kandidat melalui wawancara berbantuan AI dan wawasan wawancara terstruktur."
           }
         ]
       },
@@ -39,7 +39,7 @@
           },
           {
             "type": "p",
-            "text": "LetsHyre dirancang khusus untuk profesional berpengalaman yang mencari peluang kerja. Untuk menggunakan LetsHyre sebagai kandidat, Anda harus:"
+            "text": "LetsHyre dirancang secara eksklusif untuk profesional berpengalaman yang mencari peluang kerja. Untuk menggunakan LetsHyre sebagai kandidat, Anda harus:"
           },
           {
             "type": "ul",
@@ -52,11 +52,11 @@
           },
           {
             "type": "p",
-            "text": "Fresh graduate, pelajar, peserta magang, dan kandidat tanpa pengalaman kerja profesional sebelumnya mungkin tidak memenuhi syarat untuk menggunakan layanan kandidat tertentu yang tersedia di platform."
+            "text": "Lulusan baru, pelajar, peserta magang, dan kandidat tanpa pengalaman kerja profesional sebelumnya mungkin tidak memenuhi syarat untuk menggunakan layanan kandidat tertentu yang tersedia di platform."
           },
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk meninjau, membatasi, menangguhkan, atau menghapus profil kandidat yang tidak sesuai dengan tujuan platform yang dimaksud."
+            "text": "LetsHyre berhak meninjau, membatasi, menangguhkan, atau menghapus profil kandidat yang tidak sesuai dengan tujuan platform."
           },
           {
             "type": "subheading",
@@ -64,7 +64,7 @@
           },
           {
             "type": "p",
-            "text": "Pemberi kerja, perekrut, manajer perekrutan, dan perwakilan resmi organisasi dapat menggunakan platform ini untuk tujuan perekrutan dan pengangkatan kerja yang sah."
+            "text": "Pemberi kerja, perekrut, manajer perekrutan, dan perwakilan resmi organisasi dapat menggunakan platform ini untuk tujuan rekrutmen dan penerimaan kerja yang sah."
           },
           {
             "type": "p",
@@ -84,15 +84,15 @@
             "type": "ul",
             "items": [
               "Seluruh informasi yang disampaikan adalah akurat dan benar.",
-              "Resume, riwayat pekerjaan, kualifikasi, dan detail pengalaman adalah asli.",
+              "CV, riwayat pekerjaan, kualifikasi, dan detail pengalaman adalah asli.",
               "Wawancara AI diselesaikan secara jujur dan tanpa penyamaran identitas.",
-              "Setiap informasi yang diberikan selama wawancara mencerminkan pengalaman dan keterampilan profesional mereka yang sebenarnya.",
-              "Mereka tidak akan membuat beberapa profil yang menyesatkan atau terlibat dalam aktivitas penipuan."
+              "Setiap informasi yang diberikan selama wawancara mencerminkan pengalaman dan keahlian profesional mereka yang sebenarnya.",
+              "Mereka tidak akan membuat banyak profil yang menyesatkan atau terlibat dalam aktivitas penipuan."
             ]
           },
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk menangguhkan atau menghapus profil yang terbukti memuat informasi palsu, menyesatkan, atau curang."
+            "text": "LetsHyre berhak menangguhkan atau menghapus profil yang terbukti memuat informasi palsu, menyesatkan, atau curang."
           }
         ]
       },
@@ -102,15 +102,15 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Untuk menjaga kualitas dan ketersediaan kumpulan talenta yang aktif, profil kandidat akan tetap aktif di platform selama maksimal 90 hari sejak tanggal pembuatan profil."
+            "text": "Untuk menjaga kumpulan talenta tetap berkualitas dan aktif tersedia, profil kandidat tetap aktif di platform selama maksimal 90 hari sejak tanggal pembuatan profil."
           },
           {
             "type": "p",
-            "text": "Kandidat dapat memperbarui informasi profil mereka selama periode ini dan mengikuti wawancara AI tambahan, termasuk pengulangan untuk peran yang sama atau wawancara untuk peran yang berbeda, sesuai dengan kebijakan platform."
+            "text": "Kandidat dapat memperbarui informasi profil mereka selama periode ini dan mengikuti wawancara AI tambahan, termasuk pengulangan untuk posisi yang sama atau wawancara untuk posisi yang berbeda, sesuai dengan kebijakan platform."
           },
           {
             "type": "p",
-            "text": "LetsHyre dapat mengizinkan kandidat untuk menyelesaikan hingga tiga kali percobaan wawancara guna meningkatkan kartu penilaian wawancara, kekuatan profil, dan visibilitas kepada pemberi kerja."
+            "text": "LetsHyre dapat mengizinkan kandidat untuk menyelesaikan hingga tiga kali percobaan wawancara guna meningkatkan kartu skor wawancara, kekuatan profil, dan visibilitas kepada pemberi kerja."
           },
           {
             "type": "p",
@@ -118,7 +118,7 @@
           },
           {
             "type": "p",
-            "text": "Kandidat yang ingin melanjutkan penggunaan LetsHyre setelah profilnya dihapus dapat membuat profil baru, sesuai dengan kebijakan dan persyaratan platform."
+            "text": "Kandidat yang ingin terus menggunakan LetsHyre setelah profilnya dihapus dapat membuat profil baru, dengan tunduk pada kebijakan dan persyaratan platform."
           }
         ]
       },
@@ -133,8 +133,8 @@
           {
             "type": "ul",
             "items": [
-              "Peluang kerja yang diposting di platform adalah asli.",
-              "Informasi kandidat hanya akan digunakan untuk tujuan perekrutan dan pengangkatan kerja.",
+              "Peluang kerja yang dipasang di platform adalah asli.",
+              "Informasi kandidat hanya akan digunakan untuk tujuan rekrutmen dan penerimaan kerja.",
               "Informasi kandidat tidak akan dijual, dibagikan, didistribusikan, atau disalahgunakan.",
               "Aktivitas perekrutan akan mematuhi semua undang-undang dan peraturan ketenagakerjaan yang berlaku.",
               "Pemberi kerja tidak akan menggunakan data kandidat untuk pemasaran, penawaran, atau aktivitas bisnis lain yang tidak terkait."
@@ -144,11 +144,11 @@
       },
       {
         "id": "ai-interview-disclaimer",
-        "title": "6. Sangkalan Wawancara AI",
+        "title": "6. Penafian Wawancara AI",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre menggunakan teknologi kecerdasan buatan untuk melakukan wawancara berbasis peran serta menghasilkan laporan dan wawasan wawancara."
+            "text": "LetsHyre menggunakan teknologi kecerdasan buatan untuk melakukan wawancara sesuai posisi serta menghasilkan laporan dan wawasan wawancara."
           },
           {
             "type": "p",
@@ -167,20 +167,20 @@
               ],
               "Wawasan wawancara mungkin tidak selalu sepenuhnya akurat atau lengkap.",
               "Laporan yang dihasilkan AI tidak boleh dianggap sebagai satu-satunya dasar untuk keputusan ketenagakerjaan.",
-              "Keputusan perekrutan akhir tetap menjadi tanggung jawab penuh pemberi kerja.",
+              "Keputusan perekrutan akhir sepenuhnya tetap menjadi tanggung jawab pemberi kerja.",
               "LetsHyre menyediakan layanan wawancara dan penyaringan kandidat berbantuan AI.",
-              "LetsHyre tidak menjamin peluang kerja, penawaran kerja, seleksi kandidat, hasil perekrutan yang berhasil, atau hasil rekrutmen."
+              "LetsHyre tidak menjamin peluang kerja, penawaran kerja, terpilihnya kandidat, keberhasilan perekrutan, atau hasil rekrutmen."
             ]
           }
         ]
       },
       {
         "id": "payment-and-candidate-unlocks",
-        "title": "7. Pembayaran dan Pembukaan Akses Kandidat",
+        "title": "7. Pembayaran dan Akses Kandidat",
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre beroperasi dengan model perekrutan Bayar-Per-Buka-Akses (Pay-Per-Unlock)."
+            "text": "LetsHyre beroperasi dengan model perekrutan bayar per akses (Pay-Per-Unlock)."
           },
           {
             "type": "p",
@@ -190,7 +190,7 @@
             "type": "ul",
             "items": [
               "Profil kandidat",
-              "Scorecard Wawancara",
+              "Kartu Skor Wawancara",
               "Rekaman Wawancara",
               "Informasi kontak kandidat"
             ]
@@ -205,7 +205,7 @@
           },
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk mengubah harga, biaya pembukaan akses, dan struktur pembayaran kapan pun. Perubahan harga apa pun hanya akan berlaku untuk transaksi di masa mendatang."
+            "text": "LetsHyre berhak mengubah harga, biaya akses, dan struktur pembayaran kapan pun. Setiap perubahan harga hanya akan berlaku untuk transaksi di masa mendatang."
           }
         ]
       },
@@ -219,7 +219,7 @@
               "Seluruh konten platform, perangkat lunak, merek, logo, kerangka wawancara, laporan, teknologi, desain, dan materi terkait merupakan ",
               {
                 "tip": "kekayaan eksklusif LetsHyre",
-                "tooltip": "Ciptaan hasil pemikiran, seperti perangkat lunak, merek, dan algoritma milik pribadi."
+                "tooltip": "Ciptaan hasil pemikiran, seperti perangkat lunak, merek, dan algoritma eksklusif."
               },
               "."
             ]
@@ -235,11 +235,11 @@
               [
                 {
                   "tip": "Melakukan rekayasa balik",
-                  "tooltip": "Membongkar perangkat lunak untuk mengekstrak kode sumber atau logika kepemilikannya."
+                  "tooltip": "Membongkar perangkat lunak untuk mengekstrak kode sumber atau logika eksklusifnya."
                 },
                 " terhadap fungsi platform"
               ],
-              "Menggandakan materi berhak milik",
+              "Menggandakan materi yang dilindungi hak milik",
               "Mendistribusikan konten platform tanpa izin",
               "Menggunakan merek LetsHyre tanpa izin tertulis terlebih dahulu"
             ]
@@ -275,7 +275,7 @@
           {
             "type": "p",
             "text": [
-              "LetsHyre berhak untuk ",
+              "LetsHyre berhak ",
               {
                 "highlight": "menangguhkan, membatasi, atau menghentikan"
               },
@@ -285,7 +285,7 @@
           {
             "type": "ul",
             "items": [
-              "Melanggar Syarat & Ketentuan ini.",
+              "Melanggar Syarat dan Ketentuan ini.",
               "Terlibat dalam aktivitas penipuan.",
               "Menyalahgunakan sumber daya platform.",
               "Memberikan informasi palsu atau menyesatkan.",
@@ -331,7 +331,7 @@
           },
           {
             "type": "p",
-            "text": "Pengguna mengakui bahwa mereka menggunakan platform ini atas kebijakan dan risiko mereka sendiri."
+            "text": "Pengguna mengakui bahwa mereka menggunakan platform ini atas pertimbangan dan risiko mereka sendiri."
           }
         ]
       },
@@ -351,7 +351,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Syarat & Ketentuan ini tunduk pada hukum negara India."
+            "text": "Syarat dan Ketentuan ini tunduk pada hukum negara India."
           },
           {
             "type": "p",
@@ -369,11 +369,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "LetsHyre berhak untuk mengubah Syarat & Ketentuan ini kapan pun."
+            "text": "LetsHyre berhak mengubah Syarat dan Ketentuan ini kapan pun."
           },
           {
             "type": "p",
-            "text": "Versi terbaru akan dipublikasikan di platform, dan penggunaan LetsHyre yang berkelanjutan setelah pembaruan tersebut merupakan bentuk penerimaan atas Syarat yang telah direvisi."
+            "text": "Versi terbaru akan dipublikasikan di platform. Dengan terus menggunakan LetsHyre setelah pembaruan tersebut, Anda menyetujui Syarat yang telah direvisi."
           }
         ]
       },
@@ -383,7 +383,7 @@
         "blocks": [
           {
             "type": "contact",
-            "intro": "Untuk pertanyaan mengenai Syarat & Ketentuan ini, silakan hubungi:",
+            "intro": "Untuk pertanyaan mengenai Syarat dan Ketentuan ini, silakan hubungi:",
             "emailLabel": "Email:",
             "team": "Tim Dukungan LetsHyre"
           }
@@ -393,14 +393,14 @@
   },
   "chrome": {
     "contents": "Daftar Isi",
-    "readTime": "~{{count}} menit membaca",
+    "readTime": "~{{count}} menit baca",
     "backToTop": "Kembali ke atas",
     "translationNotice": "Ini adalah terjemahan yang disediakan untuk kemudahan. Teks resmi adalah <en>versi bahasa Inggris</en>.",
     "lastUpdated": "Terakhir diperbarui {{date}}"
   },
   "meta": {
     "title": "Syarat dan ketentuan | letshyre.ai",
-    "description": "Ketentuan yang mengatur penggunaan LetsHyre, mencakup akun, wawancara, pembayaran, dan penggunaan yang wajar.",
+    "description": "Ketentuan yang mengatur penggunaan LetsHyre, mencakup akun, wawancara, pembayaran, dan penggunaan yang diperbolehkan.",
     "name": "Syarat dan ketentuan",
     "schemaDescription": "Ketentuan yang mengatur penggunaan platform LetsHyre.",
     "crumb": "Syarat dan ketentuan"

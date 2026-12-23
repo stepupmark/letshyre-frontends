@@ -22,7 +22,7 @@
     "addressLine": "Alamat",
     "city": "Kota",
     "state": "Negara bagian",
-    "pin": "Kode PIN"
+    "pin": "Kode pos"
   },
   "photo": {
     "lead": "Foto wajah yang jelas dan terbaru. Pemberi kerja melihatnya di samping kartu skor Anda.",
@@ -41,7 +41,7 @@
     "deniedTitle": "Akses kamera diblokir",
     "deniedBody": "Izinkan kamera untuk situs ini di bilah alamat browser, lalu coba lagi. Atau unggah foto saja.",
     "missingTitle": "Kami tidak menemukan kamera",
-    "missingBody": "Unggah foto saja. Foto wajah dengan pencahayaan yang baik paling bagus.",
+    "missingBody": "Unggah foto saja. Hasil terbaik didapat dari foto wajah dengan pencahayaan yang baik.",
     "tooLarge": "Foto lebih dari 5 MB. Pilih yang lebih kecil.",
     "wrongType": "Gunakan foto JPG, PNG, atau WebP."
   },
@@ -58,15 +58,15 @@
     "documents": "Dokumen",
     "docs": {
       "resignation_letter": "Surat pengunduran diri",
-      "experience_letter": "Surat pengalaman kerja",
-      "present_offer": "Surat pelepasan atau surat tawaran"
+      "experience_letter": "Surat keterangan kerja",
+      "present_offer": "Surat pelepasan kerja atau surat penawaran kerja"
     },
     "optional": "{{label}} (opsional)",
     "proofType": "Jenis bukti masa pemberitahuan",
     "noProofType": "Tidak ada",
     "proofTypes": {
-      "Relieving Letter": "Surat pelepasan",
-      "Offer Letter": "Surat tawaran"
+      "Relieving Letter": "Surat pelepasan kerja",
+      "Offer Letter": "Surat penawaran kerja"
     },
     "count": "{{added}} dari {{total}} ditambahkan",
     "addPlace": "Tambahkan {{place}}"
@@ -74,7 +74,7 @@
   "resume": {
     "lead": "AI kami membaca CV Anda, menyarankan posisi yang cocok, dan mengisi latar belakang Anda. Anda memeriksa semuanya sebelum disimpan.",
     "label": "CV",
-    "hint": "CV terbaru Anda paling bagus.",
+    "hint": "Sebaiknya gunakan CV terbaru Anda.",
     "uploadFailed": "Unggahan tidak selesai",
     "uploadFailedBody": "Periksa koneksi Anda dan pilih file lagi.",
     "stages": {
@@ -97,16 +97,16 @@
     "roleLead": "Disarankan dari CV Anda. Wawancara AI Anda untuk posisi ini.",
     "bestMatch": "Paling cocok",
     "noRoles": "Kami tidak bisa menyarankan posisi dari CV Anda. Beri tahu posisi yang Anda inginkan.",
-    "otherRole": "Peran khusus",
+    "otherRole": "Posisi khusus",
     "customRole": "Posisi",
     "customRolePlaceholder": "Misalnya, Analis Data",
     "reason": "Mengapa posisi ini?",
-    "reasonPlaceholder": "Satu atau dua kalimat tentang pengalaman Anda di bidang ini.",
+    "reasonPlaceholder": "Satu atau dua kalimat tentang pengalaman Anda di posisi ini.",
     "clarify": "Itu terlalu luas. Mana yang paling mendekati?",
     "roleSkills": "Wawancara Anda untuk {{role}} mencakup:",
-    "skills": "Keterampilan",
+    "skills": "Keahlian",
     "experience": "Pengalaman",
-    "noExperience": "Tidak ada pengalaman yang ditemukan di resume Anda.",
+    "noExperience": "Tidak ada pengalaman yang ditemukan di CV Anda.",
     "education": "Pendidikan",
     "noEducation": "Tidak ditemukan.",
     "fields": {
@@ -116,12 +116,12 @@
     }
   },
   "review": {
-    "lead": "Satu kali lagi diperiksa. Pastikan semuanya benar sebelum menyimpan profil Anda.",
+    "lead": "Periksa sekali lagi. Pastikan semuanya benar sebelum menyimpan profil Anda.",
     "photoReady": "Foto ditambahkan",
     "missing": "Belum selesai",
     "pay_other": "₹{{now}} → ₹{{next}} LPA",
-    "desired": "Diinginkan ₹{{value}} LPA",
-    "role_other": "{{role}}, {{count}} keterampilan",
+    "desired": "Gaji yang diinginkan ₹{{value}} LPA",
+    "role_other": "{{role}}, {{count}} keahlian",
     "edit": "Edit {{step}}",
     "editShort": "Edit"
   },
@@ -134,14 +134,14 @@
     "adult": "Anda harus berusia 18 tahun atau lebih untuk melamar",
     "aadhaarRequired": "Masukkan nomor Aadhaar Anda",
     "aadhaar": "Masukkan nomor Aadhaar yang valid",
-    "addressRequired": "Masukkan alamat jalan Anda",
-    "address": "Masukkan alamat jalan yang valid",
+    "addressRequired": "Masukkan alamat Anda",
+    "address": "Masukkan alamat yang valid",
     "cityRequired": "Masukkan kota Anda",
     "city": "Masukkan kota yang valid",
     "stateRequired": "Masukkan negara bagian Anda",
     "state": "Masukkan negara bagian yang valid",
-    "pinRequired": "Masukkan kode PIN Anda",
-    "pin": "Masukkan kode PIN yang valid",
+    "pinRequired": "Masukkan kode pos Anda",
+    "pin": "Masukkan kode pos yang valid",
     "photo": "Tambahkan foto Anda",
     "company": "Masukkan nama perusahaan",
     "lastDayRange": "Pilih hari dalam 5 tahun terakhir atau 6 bulan ke depan",
@@ -164,7 +164,7 @@
   },
   "submitFailed": "Profil Anda tidak tersimpan. Jawaban Anda masih ada; coba lagi.",
   "preview": {
-    "caption": "Cara perusahaan melihat Anda",
+    "caption": "Cara pemberi kerja melihat Anda",
     "you": "Nama Anda",
     "pay": "Gaji",
     "industry": "Industri",
@@ -174,10 +174,10 @@
   },
   "done": {
     "title": "Profil Anda sudah siap!",
-    "lead": "Selesaikan wawancara AI Anda untuk membuka lamaran kerja di {{app}}.",
+    "lead": "Selesaikan wawancara AI Anda agar bisa melamar lowongan di {{app}}.",
     "interview": "Mulai wawancara AI",
     "desktop": "Memerlukan aplikasi desktop {{app}}",
-    "nextHeading": "Apa selanjutnya",
+    "nextHeading": "Langkah selanjutnya",
     "timeline": {
       "saved": {
         "title": "Profil dibuat",
@@ -185,10 +185,10 @@
       },
       "interview": {
         "title": "Selesaikan wawancara AI Anda",
-        "body": "Ikuti wawancara AI singkat untuk {{role}} agar mendapat kartu skor Anda."
+        "body": "Ikuti wawancara AI singkat untuk {{role}} agar Anda mendapat kartu skor."
       },
       "apply": {
-        "title": "Lamar pekerjaan",
+        "title": "Lamar lowongan",
         "body": "Setelah wawancara selesai, Anda bisa menjelajahi lowongan dan melamar yang cocok."
       }
     }
@@ -213,9 +213,9 @@
     "types": {
       "RESIGNATION_LETTER": "Surat pengunduran diri",
       "EXPERIENCE_LETTER": "Surat keterangan kerja",
-      "PRESENT_OFFER_LETTER": "Surat penawaran saat ini",
+      "PRESENT_OFFER_LETTER": "Surat penawaran kerja saat ini",
       "RELIEVING_LETTER": "Surat pelepasan kerja",
-      "OFFER_LETTER": "Surat penawaran",
+      "OFFER_LETTER": "Surat penawaran kerja",
       "NOTICE_PERIOD_PROOF": "Bukti masa pemberitahuan"
     }
   }

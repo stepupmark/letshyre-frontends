@@ -6,7 +6,7 @@
   },
   "header": {
     "unnamed": "Kandidat",
-    "fresher": "Fresh Graduate",
+    "fresher": "Lulusan baru",
     "matchedTo": "Cocok dengan {{job}}",
     "yours": "Kartu skor wawancara Anda",
     "taken": "Diwawancarai {{date}}"
@@ -17,8 +17,8 @@
     "notScored": "Belum dinilai",
     "basedOn_other": "Berdasarkan {{count}} pertanyaan yang dijawab",
     "howScored": "Bagaimana penilaiannya?",
-    "howScoredBody": "Pewawancara AI menilai setiap jawaban terhadap posisi, lalu memeriksa kejelasan, relevansi, dan kedalamannya. Gunakan skor sebagai titik awal keputusan Anda, bukan pengganti keputusan.",
-    "howScoredYours": "Pewawancara AI menilai setiap jawaban terhadap posisi, lalu memeriksa kejelasan, relevansi, dan kedalamannya. Pemberi kerja yang membuka profil Anda melihat skor yang sama, jadi area yang perlu ditingkatkan adalah titik awal yang baik."
+    "howScoredBody": "Pewawancara AI menilai setiap jawaban berdasarkan posisi, lalu memeriksa kejelasan, relevansi, dan kedalamannya. Gunakan skor sebagai titik awal keputusan Anda, bukan sebagai penggantinya.",
+    "howScoredYours": "Pewawancara AI menilai setiap jawaban berdasarkan posisi, lalu memeriksa kejelasan, relevansi, dan kedalamannya. Pemberi kerja yang membuka akses profil Anda melihat skor yang sama, jadi area yang perlu ditingkatkan adalah titik awal yang baik."
   },
   "ring": {
     "score": "Skor keseluruhan {{score}} dari 100"
@@ -33,11 +33,11 @@
     "viewFit": "Lihat kecocokan"
   },
   "chapters": {
-    "match": "Seberapa cocok profil dan jawaban dengan peran ini.",
-    "communication": "Seberapa jelas dan yakin pemikirannya dijelaskan.",
+    "match": "Seberapa cocok profil dan jawaban dengan posisi ini.",
+    "communication": "Seberapa jelas dan percaya diri mereka menjelaskan pemikirannya.",
     "types": "Skor untuk setiap jenis pertanyaan yang dijawab.",
     "insights": "Apa yang menonjol, dan di mana perlu digali lebih dalam.",
-    "recording": "Tonton wawancaranya untuk mendengarnya dengan kata-kata mereka sendiri.",
+    "recording": "Tonton wawancaranya untuk mendengar langsung penjelasan mereka.",
     "profile": "Pengalaman, pendidikan, dan tautan dari profil.",
     "answers": "Setiap pertanyaan, jawabannya, dan cara penilaiannya."
   },
@@ -52,16 +52,16 @@
     "headingFor": "Kesesuaian dengan {{job}}",
     "overall": "Keseluruhan",
     "role": "Posisi",
-    "skills": "Keterampilan",
+    "skills": "Keahlian",
     "why": "Alasan kecocokan"
   },
   "metrics": {
     "heading": "Komunikasi",
     "clarity": "Kejelasan",
     "relevance": "Relevansi",
-    "confidence": "Kepercayaan Diri",
+    "confidence": "Kepercayaan diri",
     "depth": "Kedalaman berpikir",
-    "keyConcept": "Konsep kunci yang dibahas"
+    "keyConcept": "Konsep utama yang dibahas"
   },
   "types": {
     "heading": "Menurut jenis pertanyaan",
@@ -81,7 +81,7 @@
   "recording": {
     "heading": "Rekaman",
     "unsupported": "Browser Anda tidak bisa memutar rekaman ini.",
-    "failed": "Rekaman tidak termuat. Tautannya mungkin sudah kedaluwarsa.",
+    "failed": "Rekaman gagal dimuat. Tautannya mungkin sudah kedaluwarsa.",
     "retry": "Coba lagi",
     "length": "Durasi {{time}}",
     "expired": "Tautan ke rekaman ini sudah kedaluwarsa.",
@@ -90,13 +90,13 @@
   "profile": {
     "heading": "Profil",
     "empty": "Kandidat belum menambahkan detail profil.",
-    "skills": "Keterampilan",
+    "skills": "Keahlian",
     "experience": "Pengalaman",
     "education": "Pendidikan",
     "projects": "Proyek",
     "awards": "Sertifikasi dan pencapaian",
     "links": "CV dan tautan",
-    "resume": "Resume",
+    "resume": "CV",
     "untitled": "Proyek tanpa judul",
     "more": "+{{count}} lagi",
     "showLess": "Tampilkan lebih sedikit",
@@ -160,7 +160,7 @@
       "body": "Minta tautan baru kepada orang yang membagikannya."
     },
     "unavailable": {
-      "title": "Kartu skor ini tidak termuat",
+      "title": "Kartu skor ini gagal dimuat",
       "body": "Ada masalah di pihak kami. Coba lagi sebentar lagi."
     },
     "retry": "Coba lagi"
@@ -168,7 +168,7 @@
   "breakdown": {
     "title": "Apa saja yang membentuk skor ini",
     "share": "Pertanyaan: {{count}} dari {{total}}",
-    "note": "Bobot setiap bagian bergantung pada peran, jadi skor-skor ini tidak langsung berjumlah sama dengan skor keseluruhan."
+    "note": "Bobot setiap bagian bergantung pada posisi, jadi jumlah skor-skor ini tidak sama dengan skor keseluruhan."
   },
   "compare": {
     "title": "Bandingkan kandidat",
@@ -180,10 +180,10 @@
     "tooFewTitle": "Pilih minimal dua kandidat",
     "tooFewBody": "Pilih dua atau tiga kandidat yang sudah dibuka untuk membandingkan kartu skor mereka berdampingan.",
     "back": "Kembali ke kandidat yang dibuka",
-    "interviewedFor": "Wawancara untuk {{role}}",
+    "interviewedFor": "Diwawancarai untuk {{role}}",
     "remove": "Hapus {{name}} dari perbandingan",
-    "failed": "Scorecard ini gagal dimuat.",
-    "errorTitle": "Scorecard ini gagal dimuat.",
+    "failed": "Kartu skor ini gagal dimuat.",
+    "errorTitle": "Kartu skor ini gagal dimuat.",
     "errorBody": "Periksa koneksi lalu coba lagi."
   }
 }

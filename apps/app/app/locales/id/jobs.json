@@ -18,7 +18,7 @@
       "salary": "Gaji"
     },
     "emptyTitle": "Belum ada lowongan",
-    "emptyBody": "Unggah deskripsi pekerjaan dan kami isi formulirnya untuk Anda. Kandidat yang cocok muncul segera setelah lowongan dipasang.",
+    "emptyBody": "Unggah deskripsi pekerjaan dan kami akan mengisi formulirnya untuk Anda. Kandidat yang cocok muncul segera setelah lowongan dipasang.",
     "bulk": {
       "open": "Buka lagi",
       "pause": "Jeda",
@@ -31,7 +31,7 @@
     "salaryExact": "{{value}} LPA",
     "salaryUpTo": "Hingga {{max}} LPA",
     "salaryFrom": "Mulai {{min}} LPA",
-    "undoFailed": "Tidak bisa dibatalkan. Coba lagi.",
+    "undoFailed": "Perubahan tidak bisa dibatalkan. Coba lagi.",
     "errorTitle": "Lowongan Anda gagal dimuat.",
     "errorBody": "Tidak ada yang berubah. Periksa koneksi lalu coba lagi.",
     "openings_other": "{{count}} posisi"
@@ -65,7 +65,7 @@
   "posted": "Dipasang {{date}}",
   "post": {
     "title": "Pasang lowongan",
-    "lead": "Unggah deskripsi pekerjaan Anda dan kami isi formulirnya. Anda memeriksa, lalu memasang.",
+    "lead": "Unggah deskripsi pekerjaan Anda dan kami akan mengisi formulirnya. Anda memeriksanya, lalu memasang lowongan.",
     "steps": {
       "label": "Memasang lowongan",
       "upload": "Unggah deskripsi",
@@ -74,7 +74,7 @@
     },
     "upload": {
       "title": "Mulai dari deskripsi pekerjaan Anda",
-      "body": "Unggah deskripsi pekerjaan Anda. Kami mengisi semua kolom yang bisa, dan tidak ada yang dipasang sebelum Anda memeriksanya."
+      "body": "Unggah deskripsi pekerjaan Anda. Kami mengisi setiap kolom yang bisa kami isi, dan tidak ada yang dipasang sebelum Anda memeriksanya."
     },
     "how": {
       "title": "Cara kerjanya",
@@ -127,10 +127,10 @@
       "description": "Deskripsi"
     },
     "sectionHints": {
-      "role": "Judul, jenis, dan jumlah orang yang Anda butuhkan",
+      "role": "Jabatan, jenis, dan jumlah orang yang Anda butuhkan",
       "people": "Keahlian, pengalaman, dan pendidikan",
       "pay": "Gaji dan lokasi kerja",
-      "description": "Isi pekerjaan dan tugas yang dikerjakan"
+      "description": "Gambaran pekerjaan dan tugas yang akan dikerjakan"
     },
     "title": "Jabatan",
     "workMode": "Mode kerja",
@@ -138,20 +138,20 @@
     "choose": "Pilih salah satu",
     "industry": "Industri",
     "openings": "Jumlah posisi",
-    "skills": "Keterampilan wajib",
-    "skillsHint": "Tekan Enter atau koma setelah setiap keterampilan.",
+    "skills": "Keahlian wajib",
+    "skillsHint": "Tekan Enter atau koma setelah setiap keahlian.",
     "experience": "Pengalaman (tahun)",
     "salary": "Gaji (lakh per tahun)",
     "min": "Minimum",
     "max": "Maksimum",
     "education": "Pendidikan minimum",
-    "educationPlaceholder": "mis. B.Tech atau sarjana apa pun",
+    "educationPlaceholder": "mis. B.Tech atau sarjana semua jurusan",
     "specialization": "Spesialisasi",
     "country": "Negara",
     "state": "Negara bagian",
     "city": "Kota",
     "location": "Area atau kantor",
-    "deadline": "Lamar sebelum",
+    "deadline": "Batas lamaran",
     "deadlineCloses": "Lamaran ditutup {{date}}, {{relative}}",
     "deadlinePicks": "Pilihan cepat",
     "overview": "Tentang pekerjaan",
@@ -165,14 +165,14 @@
     "workMode": "Pilih mode kerja",
     "employmentType": "Pilih jenis pekerjaan",
     "industry": "Pilih industri",
-    "skills": "Tambahkan minimal satu keterampilan",
+    "skills": "Tambahkan minimal satu keahlian",
     "openings": "Masukkan bilangan bulat, 1 atau lebih",
     "salary": "Masukkan jumlah dari 0 sampai 500",
-    "salaryOrder": "Buat nilai maksimum lebih besar dari minimum",
+    "salaryOrder": "Nilai maksimum harus lebih besar dari minimum",
     "salaryMin": "Masukkan gaji minimum",
     "salaryMax": "Masukkan gaji maksimum",
-    "experience": "Masukkan tahun bulat dari 0 sampai 50",
-    "experienceOrder": "Buat nilai maksimum lebih besar dari minimum",
+    "experience": "Masukkan bilangan bulat dari 0 sampai 50",
+    "experienceOrder": "Nilai maksimum harus lebih besar dari minimum",
     "experienceMin": "Masukkan pengalaman minimum",
     "experienceMax": "Masukkan pengalaman maksimum",
     "country": "Masukkan negara",
@@ -191,8 +191,8 @@
     "lead": "Pratinjau halaman lowongan. Belum ada yang dipasang.",
     "about": "Tentang pekerjaan",
     "responsibilities": "Yang akan Anda kerjakan",
-    "skills": "Keterampilan wajib",
-    "applyBy": "Lamar sebelum {{date}}"
+    "skills": "Keahlian wajib",
+    "applyBy": "Lamar paling lambat {{date}}"
   },
   "detail": {
     "back": "Semua lowongan",
@@ -212,17 +212,17 @@
       "industry": "Industri",
       "education": "Pendidikan",
       "openings": "Jumlah posisi",
-      "applyBy": "Lamar sebelum"
+      "applyBy": "Batas lamaran"
     },
     "about": "Tentang pekerjaan",
     "responsibilities": "Tanggung jawab",
-    "skills": "Keterampilan wajib",
+    "skills": "Keahlian wajib",
     "none": "Belum ada yang ditambahkan.",
     "jdFile": "Deskripsi asli",
     "statusChanged": "Lowongan kini {{status}}",
     "statusFailed": "Status tidak berubah. Coba lagi.",
     "deleteTitle": "Hapus lowongan ini?",
-    "deleteBody": "Pelamar dan kecocokannya ikut terhapus. Ini tidak bisa dibatalkan.",
+    "deleteBody": "Pelamar dan kecocokannya ikut terhapus. Tindakan ini tidak bisa dibatalkan.",
     "deleteConfirm": "Hapus lowongan",
     "deleted": "Lowongan dihapus",
     "deleteFailed": "Lowongan tidak terhapus. Coba lagi.",
@@ -233,7 +233,7 @@
     "saving": "Menyimpan…",
     "cancel": "Batal",
     "saved": "Perubahan tersimpan",
-    "saveFailed": "Kami tidak bisa menyimpan perubahan Anda. Perubahan masih ada, jadi coba lagi.",
+    "saveFailed": "Kami tidak bisa menyimpan perubahan Anda. Perubahannya masih ada, jadi coba lagi.",
     "discardTitle": "Buang perubahan?",
     "discardBody": "Anda sudah mengedit lowongan ini. Keluar sekarang akan menghilangkan perubahan itu.",
     "discard": "Buang",
@@ -246,15 +246,15 @@
   },
   "applicants": {
     "title": "Pelamar",
-    "lead_other": "{{count}} melamar",
+    "lead_other": "{{count}} pelamar",
     "leadEmpty": "Belum ada yang melamar.",
     "emptyTitle": "Belum ada pelamar",
-    "emptyBody": "Orang yang melamar pekerjaan ini muncul di sini. Anda juga bisa mencari orang di kumpulan kandidat.",
+    "emptyBody": "Orang yang melamar lowongan ini muncul di sini. Anda juga bisa mencari orang di kumpulan kandidat.",
     "pool": "Buka kumpulan kandidat",
     "appliedOn": "Melamar {{when}}",
     "unnamed": "Kandidat tanpa nama",
     "status": {
-      "applied": "Melamar",
+      "applied": "Sudah melamar",
       "shortlisted": "Masuk daftar pendek",
       "selected": "Terpilih",
       "hired": "Diterima kerja",

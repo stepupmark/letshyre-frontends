@@ -1,32 +1,32 @@
 {
   "info": {
-    "title": "Hubungi <hl>Tim Kami</hl>",
-    "description": "Punya pertanyaan seputar wawancara AI, laporan kandidat, paket perekrutan, kredit, atau masalah teknis? Tim spesialis dukungan kami siap membantu."
+    "title": "Hubungi <hl>tim LetsHyre</hl>",
+    "description": "Punya pertanyaan seputar wawancara AI, laporan kandidat, paket rekrutmen, kredit, atau masalah teknis? Spesialis dukungan kami siap membantu."
   },
   "form": {
-    "title": "Kirim Pesan",
+    "title": "Kirim pesan",
     "fields": {
-      "name": "Nama Lengkap",
-      "email": "Alamat Email",
+      "name": "Nama lengkap",
+      "email": "Alamat email",
       "subject": "Subjek",
       "message": "Pesan"
     },
     "privacy": "Kami menghargai privasi Anda. Dengan mengirimkan informasi Anda, Anda menyetujui <pp>Kebijakan Privasi</pp> LetsHyre.",
-    "submit": "Kirim Pesan",
-    "sending": "Mengirim...",
+    "submit": "Kirim pesan",
+    "sending": "Mengirim…",
     "successTitle": "Pesan terkirim",
-    "successBody": "Terima kasih telah menghubungi kami. Tim dukungan kami telah menerima pesan Anda dan akan segera merespons.",
+    "successBody": "Terima kasih telah menghubungi kami. Tim dukungan kami telah menerima pesan Anda dan akan segera membalas.",
     "validation": {
       "nameRequired": "Masukkan nama Anda",
       "emailRequired": "Masukkan alamat email Anda",
       "subjectRequired": "Tambahkan subjek",
       "messageRequired": "Tulis pesan",
-      "nameMin": "Nama harus terdiri dari minimal 2 karakter",
+      "nameMin": "Nama minimal 2 karakter",
       "nameMax": "Nama maksimal 100 karakter",
-      "emailInvalid": "Silakan masukkan alamat email yang valid",
-      "subjectMin": "Subjek harus terdiri dari minimal 3 karakter",
+      "emailInvalid": "Masukkan alamat email yang valid",
+      "subjectMin": "Subjek minimal 3 karakter",
       "subjectMax": "Subjek maksimal 200 karakter",
-      "messageMin": "Pesan harus terdiri dari minimal 10 karakter",
+      "messageMin": "Pesan minimal 10 karakter",
       "messageMax": "Pesan maksimal 1000 karakter",
       "nameInvalid": "Masukkan nama yang valid",
       "subjectInvalid": "Masukkan subjek yang valid",
@@ -71,16 +71,16 @@
       "title": "Sedang bersiap untuk wawancara?",
       "link": "Baca panduan wawancara"
     },
-    "replyTime": "Tim kami biasanya merespons dalam waktu 2–4 jam."
+    "replyTime": "Tim kami biasanya membalas dalam 2–4 jam."
   },
   "meta": {
     "title": "Hubungi tim penjualan dan dukungan LetsHyre | letshyre.ai",
-    "description": "Ada pertanyaan tentang wawancara AI, Scorecard, paket, atau kredit? Hubungi tim LetsHyre dan kami akan membalas.",
+    "description": "Ada pertanyaan tentang wawancara AI, kartu skor, paket, atau kredit? Hubungi tim LetsHyre dan kami akan membalas.",
     "name": "Hubungi LetsHyre",
     "schemaDescription": "Hubungi tim dukungan dan penjualan LetsHyre.",
     "crumb": "Kontak"
   },
   "next": {
-    "title": "Apa yang terjadi selanjutnya"
+    "title": "Langkah selanjutnya"
   }
 }

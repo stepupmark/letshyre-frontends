@@ -10,8 +10,8 @@
     "secure": "Diawasi lewat kamera, mikrofon, dan layar"
   },
   "loading": "Memeriksa versi terbaru…",
-  "comingSoon": "Segera Hadir",
-  "retry": "Coba Lagi",
+  "comingSoon": "Segera hadir",
+  "retry": "Coba lagi",
   "copyLink": "Salin tautan halaman ini",
   "copied": "Tautan disalin",
   "next": {
@@ -22,7 +22,7 @@
   "downloadFor": "Unduh untuk {{os}}",
   "steps": {
     "download": "Unduh",
-    "install": "Instal",
+    "install": "Pasang",
     "interview": "Wawancara"
   },
   "os": {
@@ -41,7 +41,7 @@
     "title": "Dari unduhan ke wawancara",
     "download": "Simpan penginstal dari halaman ini. Hanya satu file.",
     "install": "Buka file dan ikuti petunjuknya. Windows mungkin meminta konfirmasi sebelum menjalankannya.",
-    "interview": "Buka LetsHyre, <signIn>masuk</signIn> dengan akun kandidat Anda, lalu klik Ikuti Wawancara."
+    "interview": "Buka LetsHyre, <signIn>masuk</signIn> dengan akun kandidat Anda, lalu klik “Take Interview”."
   },
   "faq": {
     "title": "Pertanyaan umum",
@@ -52,14 +52,14 @@
       },
       {
         "q": "Apa saja yang digunakan aplikasi selama wawancara?",
-        "a": "Kamera, mikrofon, dan layar Anda, agar wawancara bisa diawasi. Sebelum Anda mulai, aplikasi juga memeriksa bahwa tidak ada aplikasi terblokir yang berjalan."
+        "a": "Kamera, mikrofon, dan layar Anda, agar wawancara bisa diawasi. Sebelum Anda mulai, aplikasi juga memastikan tidak ada aplikasi terblokir yang sedang berjalan."
       },
       {
         "q": "Apakah saya perlu akun?",
-        "a": "Ya. Masuk dengan akun kandidat yang Anda gunakan saat melamar, lalu klik Take Interview."
+        "a": "Ya. Masuk dengan akun kandidat yang Anda gunakan saat melamar, lalu klik “Take Interview”."
       },
       {
-        "q": "Bagaimana cara menghapus aplikasinya?",
+        "q": "Bagaimana cara mencopot pemasangan aplikasi?",
         "a": "Buka Pengaturan, masuk ke Aplikasi, cari LetsHyre di daftar, lalu pilih Hapus instalan."
       }
     ]

@@ -8,7 +8,7 @@
     "invite_link": "Tautan undangan"
   },
   "library": {
-    "starter": "Awal",
+    "starter": "Template awal",
     "subject": "Subjek:",
     "copy": "Buat salinan",
     "edit": "Edit",
@@ -16,7 +16,7 @@
     "delete": "Hapus",
     "actions": "Tindakan untuk {{name}}",
     "emptyTitle": "Belum ada template milik Anda",
-    "errorTitle": "Template Anda tidak termuat.",
+    "errorTitle": "Template Anda gagal dimuat.",
     "tabs": {
       "label": "Grup template",
       "yours": "Template Anda",
@@ -141,12 +141,12 @@
     "subject": "Subjek",
     "noSubject": "Belum ada subjek",
     "frame": "Pratinjau email",
-    "sampleLegend": "Lihat sebagai",
+    "sampleLegend": "Pratinjau sebagai",
     "sampleName": "Alex Morgan",
     "sampleRole": "Backend Engineer",
     "sampleCompany": "Perusahaan Anda",
     "sampleSender": "Anda",
-    "sheetLead": "Email yang diterima kandidat, dengan perubahan yang belum disimpan. Ubah contoh untuk melihatnya bagi orang lain."
+    "sheetLead": "Email yang diterima kandidat, termasuk perubahan yang belum disimpan. Ganti contoh untuk melihatnya sebagai orang lain."
   },
   "ready": {
     "unknown": "Kolom tidak dikenal: {{fields}}",
@@ -204,7 +204,7 @@
       "template": "Pilih template untuk dikirim.",
       "none": "Tambahkan setidaknya satu kandidat.",
       "names": "Beri nama setiap kandidat; nama dipakai untuk menyapa.",
-      "role": "Masukkan posisi wawancara."
+      "role": "Masukkan posisi untuk wawancara ini."
     },
     "listNone": "Belum ada kandidat.",
     "sampleNote": "Pratinjau memakai data perusahaan contoh.",
@@ -215,7 +215,7 @@
     "reportUnread_other": "{{count}} tidak valid",
     "reportOverflow_other": "Melebihi batas, tetap di kotak: {{count}}",
     "leftover_other": "{{count}} kandidat dari draf terakhir Anda masih ada di daftar.",
-    "leftoverKeep": "Simpan",
+    "leftoverKeep": "Pertahankan",
     "leftoverClear": "Mulai dari awal",
     "removed": "{{email}} dihapus",
     "imported_other": "{{count}} kandidat diimpor dari {{name}}",
@@ -227,7 +227,7 @@
     "fileEmpty": "{{name}} kosong."
   },
   "result": {
-    "titleSent_other": "undangan dalam perjalanan",
+    "titleSent_other": "undangan sedang dikirim",
     "titleNone": "Tidak ada undangan yang terkirim",
     "missedTitle_other": "{{count}} tidak terkirim",
     "queuedTitle": "Dikirim ke",
@@ -240,13 +240,13 @@
   "failed": {
     "copy": "Salinan tidak dibuat",
     "delete": "Template tidak dihapus",
-    "save": "Perubahan Anda tidak disimpan",
+    "save": "Perubahan Anda tidak tersimpan",
     "send": "Tidak ada yang terkirim"
   },
   "failure": {
     "network": "Periksa koneksi Anda dan coba lagi.",
     "busy": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
-    "server": "Terjadi masalah di sisi kami. Coba lagi sebentar lagi.",
+    "server": "Terjadi masalah di pihak kami. Coba lagi sebentar lagi.",
     "refused": "Periksa detailnya dan coba lagi."
   },
   "log": {

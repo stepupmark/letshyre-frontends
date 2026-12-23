@@ -8,9 +8,9 @@
   },
   "applications": {
     "title": "Lamaran saya",
-    "lead": "Posisi setiap lamaran dan apa yang terjadi selanjutnya.",
+    "lead": "Status setiap lamaran dan langkah selanjutnya.",
     "stages": "Tahap lamaran",
-    "countFailed": "Jumlah tidak termuat",
+    "countFailed": "Jumlah gagal dimuat",
     "find": "Cari di halaman ini",
     "noMatch": "Tidak ada yang cocok dengan “{{q}}” di halaman ini.",
     "clearFind": "Hapus pencarian",
@@ -82,7 +82,7 @@
   "closesToday": "Ditutup hari ini",
   "closesIn_other": "Ditutup dalam {{count}} hari",
   "empty": {
-    "title": "Belum ada lowongan yang dibuka",
+    "title": "Saat ini tidak ada lowongan yang dibuka",
     "body": "Posisi baru dipasang setiap minggu. Kembali lagi nanti, atau perbarui kartu skor Anda agar pemberi kerja menemukan Anda.",
     "filteredTitle": "Tidak ada lowongan yang cocok dengan filter ini",
     "filteredBody": "Hapus salah satunya, atau hapus semuanya.",
@@ -107,8 +107,8 @@
   "untitled": "Posisi tanpa judul",
   "moreSkills": "+{{count}} lagi",
   "status": {
-    "Applied": "Melamar",
-    "Shortlisted": "Daftar pendek",
+    "Applied": "Sudah melamar",
+    "Shortlisted": "Masuk daftar pendek",
     "Reserved": "Ditunda",
     "Selected": "Terpilih",
     "Hired": "Diterima kerja",
@@ -120,10 +120,10 @@
     "salary": "Gaji",
     "type": "Jenis pekerjaan",
     "industry": "Industri",
-    "openings": "Posisi tersedia",
-    "deadline": "Lamar sebelum",
-    "skills": "Keterampilan yang dicari",
-    "about": "Tentang posisi",
+    "openings": "Jumlah posisi",
+    "deadline": "Batas lamaran",
+    "skills": "Keahlian yang dicari",
+    "about": "Tentang posisi ini",
     "noDescription": "Pemberi kerja belum menambahkan deskripsi."
   },
   "apply": {
@@ -135,11 +135,11 @@
     "needsInterviewTitle": "Ikuti wawancara AI Anda dulu",
     "needsInterviewBody": "Anda bisa melamar setelah menyelesaikan wawancara AI.",
     "takeInterview": "Cara mengikuti wawancara",
-    "alreadyTaken": "Sudah ikut? Lamar",
+    "alreadyTaken": "Sudah mengikuti wawancara? Lamar",
     "notInterviewed": "Anda belum mengikuti wawancara AI."
   },
   "next": {
-    "guide": "Cara wawancara berjalan",
+    "guide": "Cara kerja wawancara",
     "findJobs": "Cari lowongan"
   },
   "job": {
@@ -147,14 +147,14 @@
       "results": "Kembali ke hasil",
       "applications": "Kembali ke lamaran saya"
     },
-    "posted": "Diposting {{time}}",
+    "posted": "Dipasang {{time}}",
     "application": "Lamaran Anda",
     "closed": "Lamaran ditutup",
     "closedBody": "Batas waktu untuk posisi ini sudah lewat.",
-    "alreadyApplied": "Anda sudah melamar pekerjaan ini",
+    "alreadyApplied": "Anda sudah melamar lowongan ini",
     "where": "Lokasi kerja",
     "notFoundTitle": "Lowongan ini tidak tersedia",
-    "notFoundBody": "Pemberi kerja mungkin sudah mengisinya atau menghapusnya.",
+    "notFoundBody": "Pemberi kerja mungkin sudah mengisi atau menghapusnya.",
     "errorTitle": "Lowongan ini gagal dimuat"
   }
 }

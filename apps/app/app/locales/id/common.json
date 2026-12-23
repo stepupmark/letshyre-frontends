@@ -1,7 +1,7 @@
 {
   "appName": "LetsHyre",
   "nav": {
-    "dashboard": "Dashboard"
+    "dashboard": "Dasbor"
   },
   "notFound": {
     "title": "Kami tidak dapat menemukan halaman ini",
@@ -11,7 +11,7 @@
     "address": "Alamat yang Anda buka"
   },
   "error": {
-    "title": "Halaman ini tidak termuat",
+    "title": "Halaman ini gagal dimuat",
     "body": "Ada masalah di pihak kami. Muat ulang untuk mencoba lagi, atau hubungi kami jika terus terjadi.",
     "retry": "Coba lagi",
     "goHome": "Ke dasbor Anda"
@@ -46,12 +46,12 @@
     "firstPage": "Ke halaman 1"
   },
   "state": {
-    "error": "Tidak berhasil dimuat.",
+    "error": "Gagal dimuat.",
     "errorBody": "Tidak ada yang hilang. Coba lagi sebentar lagi.",
     "offlineBody": "Tidak ada yang hilang. Periksa koneksi Anda lalu coba lagi.",
     "retry": "Coba lagi",
     "loading": "Memuat",
-    "refreshFailed": "Daftar ini gagal diperbarui, jadi mungkin sudah usang."
+    "refreshFailed": "Daftar ini gagal diperbarui, jadi mungkin bukan yang terbaru."
   },
   "empty": {
     "filteredTitle": "Tidak ada yang cocok",
@@ -69,14 +69,14 @@
     "wrongType": "Jenis file itu tidak diterima. Gunakan {{types}}.",
     "uploading": "Mengunggah {{name}}",
     "failed": "Unggahan gagal. File Anda masih ada, jadi Anda bisa mencoba lagi.",
-    "failedNetwork": "Unggahan kehilangan koneksi. File Anda masih di sini, jadi Anda bisa mencoba lagi.",
+    "failedNetwork": "Koneksi terputus saat mengunggah. File Anda masih ada, jadi Anda bisa mencoba lagi.",
     "failedTooLarge": "File ini terlalu besar untuk server. Coba salinan yang lebih kecil.",
     "retry": "Coba lagi",
     "remove": "Hapus {{name}}",
     "done": "Terunggah"
   },
   "wizard": {
-    "progress": "Kemajuan",
+    "progress": "Progres",
     "item": "Langkah {{current}} dari {{total}}: {{title}}",
     "itemDone": "Langkah {{current}} dari {{total}}: {{title}}, selesai",
     "back": "Kembali",
@@ -125,7 +125,7 @@
     "remove": "Hapus {{skill}}"
   },
   "industries": {
-    "failed": "Daftar industri tidak termuat."
+    "failed": "Daftar industri gagal dimuat."
   },
   "imageCrop": {
     "hint": "Seret untuk menggeser. Cubit atau gulir untuk memperbesar.",

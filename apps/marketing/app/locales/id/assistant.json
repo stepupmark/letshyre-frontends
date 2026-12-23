@@ -7,8 +7,8 @@
     "slow": "Masih memproses…",
     "you": "Anda",
     "assistant": "Asisten",
-    "retry": "Coba Lagi",
-    "errorMessage": "Terjadi kesalahan. Silakan coba lagi.",
+    "retry": "Coba lagi",
+    "errorMessage": "Terjadi kesalahan. Coba lagi.",
     "newChat": "Obrolan baru",
     "cleared": "Obrolan dihapus.",
     "undo": "Urungkan",
@@ -28,11 +28,11 @@
     "prompts": {
       "what": "Apa itu LetsHyre?",
       "free": "Apakah gratis untuk memulai?",
-      "employersHow": "Bagaimana cara kerjanya untuk perusahaan?",
+      "employersHow": "Bagaimana cara kerjanya untuk pemberi kerja?",
       "employersCost": "Berapa biaya untuk merekrut?",
       "employersInterview": "Bagaimana cara kerja wawancara AI?",
       "seekersHow": "Bagaimana cara kerjanya untuk pencari kerja?",
-      "seekersInterview": "Bagaimana saya mempersiapkan wawancara?",
+      "seekersInterview": "Bagaimana cara mempersiapkan wawancara saya?",
       "seekersProfile": "Apa saja yang perlu ada di profil saya?"
     },
     "askNext": "Tanyakan berikutnya",
@@ -40,7 +40,7 @@
       "employers": {
         "title": "Siap merekrut?",
         "body": "Buat akun pemberi kerja untuk memasang lowongan pertama Anda.",
-        "cta": "Buat akun perusahaan"
+        "cta": "Buat akun pemberi kerja"
       },
       "seekers": {
         "title": "Sedang mencari kerja?",

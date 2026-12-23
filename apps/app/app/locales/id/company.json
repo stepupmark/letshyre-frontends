@@ -60,7 +60,7 @@
     "none": "Belum ada dokumen."
   },
   "errors": {
-    "email": "Masukkan email seperti hr@perusahaan.com.",
+    "email": "Masukkan email seperti hr@company.com.",
     "address": "Masukkan alamat lengkap.",
     "industry": "Pilih industri.",
     "linkedin": "Masukkan tautan linkedin.com, atau kosongkan.",
@@ -73,8 +73,8 @@
   "saveFailed": "Tidak tersimpan. Perubahan Anda masih ada; coba lagi.",
   "editCompany": "Edit perusahaan",
   "back": "Kembali ke profil perusahaan",
-  "loadFailed": "Profil perusahaan tidak termuat",
-  "industriesFailed": "Daftar industri tidak termuat.",
+  "loadFailed": "Profil perusahaan gagal dimuat",
+  "industriesFailed": "Daftar industri gagal dimuat.",
   "unsaved": "Perubahan belum disimpan",
   "noChanges": "Belum ada perubahan",
   "about": {
@@ -94,7 +94,7 @@
   "verification": {
     "verified": "Kandidat melihat lencana terverifikasi di lowongan Anda.",
     "pending": "Kami sedang memeriksa data Anda. Biasanya butuh satu hari kerja.",
-    "rejected": "Ada yang tidak cocok. Hubungi dukungan untuk memperbaiki data Anda."
+    "rejected": "Ada data yang tidak cocok. Hubungi tim dukungan untuk memperbaikinya."
   },
   "edit": {
     "title": "Edit perusahaan",

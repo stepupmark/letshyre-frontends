@@ -6,8 +6,8 @@
     "crumb": "Blog",
     "name": "Blog LetsHyre",
     "tagTitle": "Artikel tentang {{tag}}, blog LetsHyre | letshyre.ai",
-    "glossaryTitle": "Glosarium rekrutmen: CTC, masa pemberitahuan, dll | letshyre.ai",
-    "termTitle": "{{term}}: apa artinya | letshyre.ai"
+    "glossaryTitle": "Glosarium rekrutmen: CTC, masa pemberitahuan, dan lainnya | letshyre.ai",
+    "termTitle": "{{term}}: artinya | letshyre.ai"
   },
   "index": {
     "eyebrow": "Blog",
@@ -21,7 +21,7 @@
     "clearFilters": "Hapus filter",
     "results": "Artikel yang cocok: {{count}}",
     "noResults": "Tidak ada yang cocok dengan “{{query}}”",
-    "noResultsHint": "Coba kata yang lebih sedikit, atau jelajahi topik di atas.",
+    "noResultsHint": "Gunakan lebih sedikit kata, atau jelajahi topik di atas.",
     "pages": "Halaman blog",
     "page": "Halaman {{page}}",
     "newer": "Artikel lebih baru",
@@ -41,7 +41,7 @@
   "post": {
     "published": "Diterbitkan {{date}}",
     "updated": "Diperbarui {{date}}",
-    "readTime": "{{count}} menit membaca",
+    "readTime": "{{count}} menit baca",
     "allPosts": "Semua artikel",
     "backToTop": "Kembali ke atas",
     "toc": "Di halaman ini",
@@ -72,7 +72,7 @@
     "listen": "Dengarkan",
     "pause": "Jeda",
     "keepListening": "Lanjut dengarkan",
-    "stopListening": "Berhenti membacakan",
+    "stopListening": "Berhenti mendengarkan",
     "player": "Mendengarkan artikel ini",
     "previous": "Bagian sebelumnya",
     "next": "Bagian berikutnya",
@@ -105,20 +105,20 @@
   },
   "cta": {
     "employers": {
-      "title": "Wawancara dan scorecard siap sebelum Anda bertemu siapa pun",
-      "description": "LetsHyre menjalankan wawancara AI berbasis peran dengan setiap kandidat dan memberi tim Anda scorecard untuk dibandingkan.",
+      "title": "Wawancara dan kartu skor siap sebelum Anda bertemu siapa pun",
+      "description": "LetsHyre menjalankan wawancara AI sesuai posisi dengan setiap kandidat dan memberi tim Anda kartu skor untuk dibandingkan.",
       "primary": "Mulai dengan 10 kredit gratis",
       "secondary": "Lihat harga"
     },
     "candidates": {
       "title": "CV Anda mencantumkan apa yang pernah Anda lakukan. Wawancara Anda menunjukkan cara Anda bekerja.",
-      "description": "Buat profil Anda, ikuti wawancara AI pertama, dan biarkan pemberi kerja yang merekrut untuk peran Anda menemukan Anda.",
+      "description": "Buat profil Anda, ikuti wawancara AI pertama, dan biarkan pemberi kerja yang merekrut untuk posisi Anda menemukan Anda.",
       "primary": "Buat profil Anda",
       "secondary": "Cara kerjanya untuk profesional"
     },
     "everyone": {
-      "title": "Sedang merekrut, atau mencari peran berikutnya?",
-      "description": "Pemberi kerja mendapat wawancara AI dan scorecard untuk setiap kandidat. Profesional mendapat satu profil yang bisa ditemukan pemberi kerja yang merekrut untuk peran mereka.",
+      "title": "Sedang merekrut, atau mencari posisi berikutnya?",
+      "description": "Pemberi kerja mendapat wawancara AI dan kartu skor untuk setiap kandidat. Profesional mendapat satu profil yang bisa ditemukan pemberi kerja yang merekrut untuk posisi mereka.",
       "primary": "Saya merekrut",
       "secondary": "Saya mencari kerja"
     }
@@ -133,11 +133,11 @@
     "feature": {
       "employers": {
         "title": "Wawancarai setiap kandidat sebelum Anda bertemu",
-        "description": "LetsHyre menjalankan wawancara AI sesuai peran dengan setiap kandidat dan memberi tim Anda kartu nilai untuk dibandingkan."
+        "description": "LetsHyre menjalankan wawancara AI sesuai posisi dengan setiap kandidat dan memberi tim Anda kartu skor untuk dibandingkan."
       },
       "candidates": {
         "title": "Tunjukkan cara Anda bekerja, bukan hanya apa yang sudah Anda lakukan",
-        "description": "Ikuti wawancara AI sesuai peran dan biarkan perusahaan yang merekrut untuk peran Anda melihat kartu nilai dan rekamannya."
+        "description": "Ikuti wawancara AI sesuai posisi dan biarkan pemberi kerja yang merekrut untuk posisi Anda melihat kartu skor dan rekamannya."
       }
     },
     "callout": {
@@ -153,16 +153,16 @@
     }
   },
   "topicPage": {
-    "metaTitle": "{{topic}}, Blog LetsHyre | letshyre.ai",
+    "metaTitle": "{{topic}}, blog LetsHyre | letshyre.ai",
     "for": {
-      "employers": "Untuk perusahaan",
+      "employers": "Untuk pemberi kerja",
       "candidates": "Untuk profesional",
-      "both": "Untuk perusahaan dan profesional"
+      "both": "Untuk pemberi kerja dan profesional"
     },
     "description": {
       "interviewing": "Cara merencanakan, menjalankan, dan menilai wawancara yang membandingkan kandidat berdasarkan bukti, untuk perekrut.",
-      "hiring": "Cara menulis peran, menemukan orang, dan memutuskan siapa yang direkrut, dari brief pertama hingga penawaran.",
-      "careers": "Saran untuk profesional berpengalaman tentang mencari kerja, wawancara, dan pindah ke peran berikutnya.",
+      "hiring": "Cara menulis deskripsi posisi, menemukan orang, dan memutuskan siapa yang direkrut, dari brief pertama hingga penawaran.",
+      "careers": "Saran untuk profesional berpengalaman tentang mencari kerja, wawancara, dan pindah ke posisi berikutnya.",
       "trends": "Apa yang berubah dalam rekrutmen: data, aturan, dan alat yang perlu diketahui pemberi kerja dan profesional.",
       "news": "Pembaruan produk, peluncuran, dan kabar lain dari tim LetsHyre."
     },
@@ -183,7 +183,7 @@
     "india": "India",
     "job-search": "Mencari kerja",
     "hiring-process": "Proses rekrutmen",
-    "skills": "Keterampilan",
+    "skills": "Keahlian",
     "career-growth": "Pengembangan karier"
   },
   "tagPage": {
@@ -191,12 +191,12 @@
   },
   "saved": {
     "empty": "Belum ada yang disimpan",
-    "emptyHint": "Pilih \"Simpan untuk nanti\" di artikel mana pun dan artikel itu akan muncul di sini.",
+    "emptyHint": "Pilih “Simpan untuk nanti” di artikel mana pun dan artikel itu akan muncul di sini.",
     "browse": "Lihat artikel"
   },
   "glossary": {
     "title": "Glosarium rekrutmen",
-    "description": "Penjelasan sederhana tentang istilah yang muncul saat merekrut atau mencari kerja, dari CTC sampai menebus masa pemberitahuan.",
+    "description": "Penjelasan sederhana tentang istilah yang muncul saat merekrut atau mencari kerja, dari CTC sampai biaya pengganti masa pemberitahuan.",
     "aka": "Disebut juga {{names}}",
     "mentionedIn": "Artikel yang memakainya",
     "readMore": "Baca penjelasan lengkap",
