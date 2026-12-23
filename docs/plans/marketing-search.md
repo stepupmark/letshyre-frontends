@@ -325,6 +325,10 @@ content is English only.
   - Lighthouse fails `/en` over 5.5 s LCP or 300 ms TBT, and still warns at the 2 s and 200 ms
     targets. On a local server Lighthouse counts every early request as blocking first paint, so
     every page reads 3.5 to 4 s FCP; Search Console's field data is the real measure.
+  - Changing the 48 script preloads isn't worth it. On the live page at 1.6 Mbps and 150 ms, loading
+    the CSS first and the scripts at low priority painted at 1.9 s against 2.0 s (median of eight
+    runs), within the noise. Dropping the preloads made the page usable about 2 s later. Merging
+    the chunks would save 18 kB, about 0.1 s.
 
 - **Do:** find what the home route loads before first paint with the Vite bundle report. The
   likely candidates are motion, the scroll scene, pointer effects and the assistant launcher.
