@@ -32,6 +32,8 @@ interface Expect {
   notType?: RegExp
   headers?: Record<string, RegExp>
   absent?: string[]
+  /** What to fix when the status is wrong. */
+  hint?: string
 }
 
 const failures: string[] = []
@@ -66,7 +68,9 @@ async function check(path: string, expect: Expect, base = `https://${host}`) {
   const problems: string[] = []
   const header = (name: string) => response.headers.get(name) ?? ""
   if (response.status !== expect.status)
-    problems.push(`status ${response.status}, expected ${expect.status}`)
+    problems.push(
+      `status ${response.status}, expected ${expect.status}${expect.hint ? ` (${expect.hint})` : ""}`
+    )
   if (expect.location && header("location") !== expect.location)
     problems.push(
       `location "${header("location")}", expected "${expect.location}"`
@@ -130,14 +134,18 @@ if (app === "marketing") {
     .map((entry) => entry.name)
     .find((name) => !existsSync(join(client, "hi", name)))
 
+  const hint =
+    "publish infra/cloudfront/marketing-router.js in CloudFront, then re-run this job"
   await check("/", {
     status: 302,
+    hint,
     location: "/en",
     headers: { "cache-control": /private, no-store/ },
   })
   await check("/?utm_source=smoke", {
     localeCookie: "hi",
     status: 302,
+    hint,
     location: "/hi?utm_source=smoke",
     headers: { "cache-control": /private, no-store/ },
   })
@@ -166,7 +174,7 @@ if (app === "marketing") {
   })
   await check("/en/policy", { status: 404 })
   if (englishOnly) await check(`/hi/${englishOnly}`, { status: 404 })
-  await check("/index.html", { status: 302, location: "/en" })
+  await check("/index.html", { status: 302, hint, location: "/en" })
   await check("/_deploy/manifest.json", { status: 404, type: HTML })
 } else {
   const route = app === "app" ? "/employer/dashboard" : "/candidates"

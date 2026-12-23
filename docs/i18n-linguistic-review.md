@@ -39,6 +39,20 @@ The two entry columns show the current baseline for open reviews and verified co
 | Korean     | ko   | Completed |       2,073 |             1,265 |       567 |             307 |         874 | `9061f004`       |
 | Indonesian | id   | Completed |       2,073 |             1,265 |       268 |             278 |         546 | `16b08724`       |
 
+### Changes after completion
+
+Made on 23 Dec 2026 at the owner's request. The counts above describe the reviews and stay as they
+were. All of these strings still need native review.
+
+| Language                             | App | Marketing | Change                                                               |
+| ------------------------------------ | --: | --------: | -------------------------------------------------------------------- |
+| Bengali                              |  31 |        82 | Digits written as 0–9                                                |
+| Korean                               |  17 |       156 | 해요체 everywhere except the legal pages                             |
+| Italian                              |   0 |        19 | Legal pages address the reader as Lei                                |
+| Spanish                              |   0 |         2 | Two legal page descriptions use usted                                |
+| All 18 languages                     |   7 |         0 | New validation messages in `common.json`, no existing string changed |
+| All but Russian, Japanese and Korean |   0 |         1 | Refund page description no longer mentions subscriptions             |
+
 ### Active review
 
 None. While reviewing, replace this line with the locale, starting commit, external checkpoint path, completed namespaces, next key and any blockers. Reset it to “None” on completion.
@@ -109,7 +123,7 @@ Never invent reviewers, dates, approvals or revision hashes. Leave production av
 
 ## 5. Generate the review packet
 
-Create a standalone searchable HTML file outside the repository named `<Language>-review-revised.html`. Use the original baseline commit and final files. Include separate project sections, namespace, key, English source, final translation, expandable previous wording, highlighted corrections, a changed-only filter, critical sections, counts, source and translation revision hashes where available, and native review status. Escape HTML and preserve RTL and whitespace. Verify search, row counts and filtered counts against the catalog comparison. Do not commit this packet.
+Create a standalone searchable HTML file outside the repository named `<Language>-review-revised.html`. Use the original baseline commit and final files. Include separate project sections, namespace, key, English source, final translation, expandable previous wording, highlighted corrections, a changed-only filter, critical sections, counts and native review status. Escape HTML and preserve RTL and whitespace. Verify search, row counts and filtered counts against the catalog comparison. Do not commit this packet.
 
 ## 6. Commit, then update this tracker
 

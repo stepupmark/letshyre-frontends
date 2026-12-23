@@ -101,12 +101,12 @@ After that, the `enabled` step keeps only the apps listed in `ENABLED` in
 
 ### 2.2 The jobs, in order
 
-| Job      | Where it runs                     | What it does                                                                                                                                                                                                                         |
-| -------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `verify` | calls `ci.yml`                    | The full CI for all three apps: lint, typecheck, unit tests, tooling lint and typecheck, `test:edge`, `test:deploy`, `ui:drift`, `knip`, the builds, Lighthouse, the app's critical Playwright journeys. Skipped on the nightly run. |
-| `plan`   | `ubuntu-24.04`, 5 min             | Runs `affected.ts`, then filters by `ENABLED`. Output: `include=[{"app":"…","ref":"<sha>"}]`.                                                                                                                                        |
-| `build`  | one per app, 30 min, no AWS       | Checks out `ref` with full history (sitemap dates come from `git log`), installs everything, runs `pnpm turbo run build --filter=<app> --concurrency=1`, uploads `build/client` + `build/csp.map` as `build-<app>`, kept 30 days.    |
-| `deploy` | one per app, side by side, 30 min | In the `<app>-production` environment. Steps below.                                                                                                                                                                                  |
+| Job      | Where it runs                     | What it does                                                                                                                                                                                                                                      |
+| -------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verify` | calls `ci.yml`                    | The full CI for all three apps: lint, typecheck, unit tests, tooling lint and typecheck, `test:edge`, `test:deploy`, `test:i18n`, `ui:drift`, `knip`, the builds, Lighthouse, the app's critical Playwright journeys. Skipped on the nightly run. |
+| `plan`   | `ubuntu-24.04`, 5 min             | Runs `affected.ts`, then filters by `ENABLED`. Output: `include=[{"app":"…","ref":"<sha>"}]`.                                                                                                                                                     |
+| `build`  | one per app, 30 min, no AWS       | Checks out `ref` with full history (sitemap dates come from `git log`), installs everything, runs `pnpm turbo run build --filter=<app> --concurrency=1`, uploads `build/client` + `build/csp.map` as `build-<app>`, kept 30 days.                 |
+| `deploy` | one per app, side by side, 30 min | In the `<app>-production` environment. Steps below.                                                                                                                                                                                               |
 
 The `deploy` job's steps:
 
@@ -660,7 +660,7 @@ Then check by hand in a browser:
    `tooling/` runs everything).
 2. When the `ci` check is green, merge to `main`.
 3. The merge starts **Deploy**: CI again on the merged commit, then each changed app builds and
-   deploys. Nothing to do by hand.
+   deploys. Nothing to do by hand, unless the change touches `infra/cloudfront/` (8.6).
 4. Typical deploy: a few files uploaded, one invalidation, the smoke test, a few minutes in all
    after `verify`.
 
@@ -710,6 +710,32 @@ pnpm test:deploy
 ```powershell
 pnpm test:edge
 ```
+
+### 8.6 Changing an edge function
+
+Deploy doesn't publish the functions in `infra/cloudfront/`, but its smoke test expects the new
+behaviour. So when a pull request changes one, publish it **before** merging:
+
+1. Check that the new function also works with the build that's live now. If it doesn't, split the
+   change in two.
+2. **CloudFront → Functions** → the function → **Build** → paste the file from the pull request →
+   **Save changes** → **Test** → **Publish**. Wait until its status is **Deployed**.
+3. Check the changed URLs on the live host.
+4. Merge.
+
+For the saved-language redirect, step 3 is these two commands. The first must answer
+`302` with `location: /en`, the second `302` with `location: /hi`:
+
+```powershell
+curl.exe -sI https://www.letshyre.ai/
+```
+
+```powershell
+curl.exe -sI -H "Cookie: lh_locale=hi" https://www.letshyre.ai/
+```
+
+The old redirect was a 301 kept for a day, so a browser that opened `/` before the change can keep
+going to `/en` for up to 24 hours.
 
 ---
 
@@ -809,6 +835,7 @@ The deploy refuses any extension it has no content type for. Add the extension t
 | `plan` prints `nothing to deploy`                                                            | No app changed since its last successful deploy (or the nightly found no live marketing).                                                  | Expected. Use **Run workflow** to force one.                                                                                                                                                                                                                               |
 | An app changed but wasn't built                                                              | It isn't in `ENABLED` (6.5).                                                                                                               | Add it.                                                                                                                                                                                                                                                                    |
 | Smoke: wrong `location` on the host redirect, or everything 301s in a loop                   | The router's `HOST` (marketing: the published `marketing-hosts.json` stage) doesn't match `SITE_HOST`, or the alternate domain is missing. | Fix `HOST` in that distribution's router and republish; check the alternate domain (4.3).                                                                                                                                                                                  |
+| Smoke: `/` answers 301, expected 302                                                         | The published `marketing-router` is older than the one in the repo.                                                                        | Publish `infra/cloudfront/marketing-router.js` (8.6), then re-run the deploy job.                                                                                                                                                                                          |
 | Smoke: missing `content-security-policy…`, `x-robots-tag`, HSTS; or `x-amz-meta-csp leaked`  | The headers function isn't attached as **viewer response** on that behavior, or isn't published.                                           | Attach `<app>-headers` to **both** behaviors (4.3, 4.5) and publish it.                                                                                                                                                                                                    |
 | Smoke: missing asset returns HTML / 200                                                      | SPA error pages were added on app or admin, or the router lacks the `/assets/` rule.                                                       | Remove custom error responses on app/admin (4.6).                                                                                                                                                                                                                          |
 | Missing files answer **403** instead of 404                                                  | The bucket policy lacks `s3:ListBucket`.                                                                                                   | 4.4.                                                                                                                                                                                                                                                                       |

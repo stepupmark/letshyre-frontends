@@ -1,6 +1,7 @@
 # Multilingual: fixes and improvements for marketing and the app
 
-Status: phases 0 to 3 and 6 done on 18 Dec 2026; phase 4 postponed, phase 5 waits on reviewers. Reviewed 14 Dec 2026 at
+Status: phases 0 to 3 and 6 done on 18 Dec 2026; phase 4's app side
+done on 23 Dec 2026 (4.1), its backend side open (4.2), phase 5 waits on reviewers. Reviewed 14 Dec 2026 at
 `2b2e59c4`.
 
 Covers the 19 locales in `apps/marketing` and `apps/app`, plus the shared code they use in
@@ -38,11 +39,11 @@ Sizes are rough estimates for one developer and leave out review by native speak
 Settled: the app's translations are unreviewed, so `reviewed.json` goes back to `["en"]` (0.1) and each
 language returns after its review (5.3). Decision 1 went with the recommendation: 0–9 everywhere.
 
-| #   | Question                                                   | Recommendation                                                                                                                                    |
-| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Which digits should Urdu, Bengali, Hindi and the rest use? | Western digits (0–9) everywhere. Every `{{count}}` already uses them, and they match what people type and see on invoices.                        |
-| 2   | Formal or informal "you" in each language?                 | Formal, as most sign-in and legal copy already is: Sie, usted, u, vous, Lei, आप.                                                                  |
-| 3   | Which locales get reviewed first?                          | Hindi, Tamil, Telugu, Kannada, Malayalam and Bengali, as the product is sold in India. Arabic and Urdu next, because both need layout checks too. |
+| #   | Question                                                   | Recommendation                                                                                                                                                                   |
+| --- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Which digits should Urdu, Bengali, Hindi and the rest use? | Western digits (0–9) everywhere. Every `{{count}}` already uses them, and they match what people type and see on invoices.                                                       |
+| 2   | Formal or informal "you" in each language?                 | Formal in German, Dutch, French and Hindi. Changed on 23 Dec 2026: Spanish, Italian and Korean are less formal in the product and formal on legal pages (docs/i18n-glossary.md). |
+| 3   | Which locales get reviewed first?                          | Hindi, Tamil, Telugu, Kannada, Malayalam and Bengali, as the product is sold in India. Arabic and Urdu next, because both need layout checks too.                                |
 
 ## Phase 0: control which languages go live
 
@@ -275,16 +276,18 @@ Readers see the benefit once the first locale passes review.
 
 ## Phase 4: errors and server text
 
-Postponed on 18 Dec 2026: server messages stay in English until the backend has error codes.
+The app side is done (4.1). Error codes from the backend (4.2) are still needed: until then the app
+recognises reasons by their English wording, so a reworded message falls back to English text.
 
 ### 4.1 English messages from the server
 
 - **Problem:** raw server messages appear in every language in:
   - both onboarding forms, company details, team members and job posting
   - email templates, shared links, checkout, coupons and the invitation log
-- **Do:** follow the marketing contact form: show a translated message, and add the server's own text
-  only when the page is in English. Put the rule in one helper in `app/lib` and use it at each
-  `form.setError(name, { message })`.
+- **Done:** `useServerMessage` in `app/lib/api-error.ts`. An English page shows the server's text.
+  Other languages show a translated reason when it's a known one (required, in use, too long, too
+  short, file type or size, expired, limit reached). Otherwise they show the translated message
+  with the server's text below it, marked `lang="en"`.
 
 ### 4.2 Work for the backend team
 
@@ -333,14 +336,14 @@ Telugu, Tamil, Kannada and Malayalam, then Bengali, Urdu and Arabic, then French
 German, Portuguese, Italian and Dutch, then Japanese, Korean, Indonesian and Russian.
 
 1. Run `node tooling/i18n/quality.ts`. Give the reviewer the English and translated copy,
-   flagged keys and critical revisions. Check sign-in, billing, legal and error text first.
+   and the flagged keys. Check sign-in, billing, legal and error text first.
 2. Use a local review build with `VITE_ENV=staging`, `I18N_PREVIEW=1`,
    `VITE_LANGUAGE_SWITCHER=true` and `VITE_INDEXABLE=false`. Use localhost URLs and an empty
    cookie domain. The beta marketing host shares the live app and cannot isolate a preview.
 3. Verify sign-in, dashboard, invitations and billing on a phone-width screen. Switch
    languages on pricing, follow registration into the app and return to the marketing root.
    Check that the saved language survives and the app retains entered form values.
-4. Record each sign-off separately. Run `node tooling/i18n/quality.ts --verify`. Build with
+4. Record each sign-off separately, with the report's `revisions`. Run `node tooling/i18n/quality.ts --verify`. Build with
    `VITE_ENV=production` and `I18N_PREVIEW` unset. Compare the app's emitted catalogs with
    its approved list. Check marketing canonicals, robots, hreflang and sitemap membership
    against its own approvals. Untranslated guides must still return 404.
