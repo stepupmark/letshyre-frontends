@@ -31,7 +31,10 @@ const before = new Map(
 )
 const allowed = (path: string, field: string) =>
   SEO_ALLOWLIST.some(
-    (a) => path.replace(/^\/[a-z]{2}/, "") === a.page && a.field === field
+    (a) =>
+      path.replace(/^\/[a-z]{2}/, "") === a.page &&
+      a.field === field &&
+      !(a.translationsOnly && /^\/en(\/|$)/.test(path))
   )
 
 test.describe("seo baseline", () => {

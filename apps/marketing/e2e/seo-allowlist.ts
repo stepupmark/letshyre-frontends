@@ -1,10 +1,12 @@
-// Intended differences from docs/baseline/seo-baseline.json, per page in every locale. Each needs a reason.
+// Intended differences from docs/baseline/seo-baseline.json, per page, in every locale unless marked. Each needs a reason.
 
 export const SEO_ALLOWLIST: {
   /** without the locale: "" for home, "/pricing" */
   page: string
   field: "title" | "description" | "ogImage" | "jsonLd" | "faqQuestions"
   reason: string
+  /** keeps the English page compared */
+  translationsOnly?: true
 }[] = [
   {
     page: "/how-it-works-interview",
@@ -84,6 +86,26 @@ export const SEO_ALLOWLIST: {
     field: "faqQuestions",
     reason: "the page now has an FAQ, published as FAQPage",
   },
+  {
+    page: "/refund-policy",
+    field: "description",
+    reason: "subscriptions dropped from it: LetsHyre sells credits only",
+  },
+  ...(
+    [
+      ["/download", "title"],
+      ["/download", "description"],
+      ["/contact", "description"],
+      ["/about", "description"],
+      ["/terms", "description"],
+      ["/policy", "description"],
+    ] as const
+  ).map(([page, field]) => ({
+    page,
+    field,
+    translationsOnly: true as const,
+    reason: "translations revised since the baseline",
+  })),
   ...(["/terms", "/policy", "/refund-policy"] as const).map((page) => ({
     page,
     field: "title" as const,
