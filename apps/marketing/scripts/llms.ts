@@ -140,7 +140,7 @@ export function renderLlms(
 
 > ${summary}
 
-Pages are in English at ${site}/en; translated pages list their languages with hreflang.
+Pages are in English at ${site}/en.
 ${facts.length ? `\n${facts.map((fact) => `- ${fact}`).join("\n")}\n` : ""}
 ${sections.join("\n\n")}
 `

@@ -3,6 +3,8 @@ import { env } from "../env"
 export const SITE = {
   url: env.VITE_SITE_URL.replace(/\/$/, ""),
   name: "LetsHyre",
+  description:
+    "AI hiring platform that matches employers with experienced professionals verified through resume analysis, role-based AI interviews and skill scorecards.",
   // page titles end with the domain, so search engines should know both names
   domain: "letshyre.ai",
   twitter: "@letshyreAi",

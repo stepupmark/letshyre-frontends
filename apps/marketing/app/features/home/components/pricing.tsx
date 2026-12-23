@@ -32,7 +32,7 @@ export function Pricing() {
           >
             <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
               {t("pricing.eyebrow")}
-            </span>
+            </span>{" "}
             {t("pricing.title")}{" "}
             <span className="block">{t("pricing.accent")}</span>
           </h2>

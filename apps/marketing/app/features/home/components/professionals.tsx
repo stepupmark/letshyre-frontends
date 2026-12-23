@@ -76,7 +76,7 @@ function Split({
         >
           <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
             {t("professionals.eyebrow")}
-          </span>
+          </span>{" "}
           {t("professionals.title")}{" "}
           <span className="block">{t("professionals.accent")}</span>
         </h2>

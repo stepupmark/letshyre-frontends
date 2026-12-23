@@ -75,7 +75,7 @@ function ProofTitle({ id }: { id: string }) {
     >
       <span className="pin:mb-5 mb-4 block text-sm font-semibold tracking-normal text-brand-text">
         {t("proof.eyebrow")}
-      </span>
+      </span>{" "}
       {t("proof.title")} {t("proof.claims")}{" "}
       <m.span
         style={still ? undefined : { opacity: reveal, y: rise }}

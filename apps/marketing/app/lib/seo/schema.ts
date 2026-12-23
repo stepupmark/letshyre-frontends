@@ -12,6 +12,7 @@ export const organizationSchema = (): JsonLd => ({
   "@type": "Organization",
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
+  description: SITE.description,
   url: `${SITE.url}/`,
   logo: absUrl("/icon-512.png"),
   sameAs: SITE.sameAs,

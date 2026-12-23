@@ -26,7 +26,7 @@ export function Faq() {
           >
             <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
               {t("faq.eyebrow")}
-            </span>
+            </span>{" "}
             {t("faq.title")} <span className="block">{t("faq.accent")}</span>
           </h2>
           <p className="mt-4 max-w-sm text-pretty text-muted-foreground">

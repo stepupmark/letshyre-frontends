@@ -62,7 +62,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
         >
           <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
             {t("journey.eyebrow")}
-          </span>
+          </span>{" "}
           {t("journey.title")}
         </h2>
         {still ? null : <Rail labels={steps.map((step) => step.title)} />}
