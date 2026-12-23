@@ -84,7 +84,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
             ref={triggerRef}
             variant="ghost"
             size="icon-lg"
-            className={className}
+            className={cn("max-sm:size-11", className)}
           />
         }
         aria-label={t("nav.toggle")}
@@ -100,7 +100,13 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           <Logo label={SITE.name} />
           <SheetTitle className="sr-only">{t("nav.siteNavigation")}</SheetTitle>
           <SheetClose
-            render={<Button variant="ghost" size="icon-lg" />}
+            render={
+              <Button
+                variant="ghost"
+                size="icon-lg"
+                className="max-sm:size-11"
+              />
+            }
             aria-label={t("nav.close")}
           >
             <XIcon className="size-6" />

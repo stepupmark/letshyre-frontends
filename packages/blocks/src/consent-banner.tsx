@@ -31,10 +31,10 @@ export function ConsentBanner({
           {children}
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" onClick={onReject}>
+          <Button variant="outline" className="max-sm:h-11" onClick={onReject}>
             {rejectLabel}
           </Button>
-          <Button variant="outline" onClick={onAccept}>
+          <Button variant="outline" className="max-sm:h-11" onClick={onAccept}>
             {acceptLabel}
           </Button>
         </div>

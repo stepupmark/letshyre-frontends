@@ -4,15 +4,27 @@ import { cn } from "@workspace/ui/lib/utils"
 import { useEffect, useState } from "react"
 
 import { useAppLinks } from "@/hooks/use-app-links"
+import { useConsentPending } from "@/hooks/use-consent-pending"
 
 /**
  * Both sign-up paths pinned to the bottom of a phone screen, from when the hero scrolls
- * away until the closing call to action, which repeats them, comes into view.
+ * away until the closing call to action, which repeats them, comes into view. The cookie banner
+ * takes the same spot, so they wait for an answer.
  */
 export function StickyCtas() {
   const links = useAppLinks()
   const { t } = useTranslation("home")
-  const shown = useBetweenCtas()
+  const consentPending = useConsentPending()
+  const shown = useBetweenCtas() && !consentPending
+
+  // the chat launcher reads this to sit above the bar
+  useEffect(() => {
+    const root = document.documentElement
+    if (shown) root.dataset.ctaBar = ""
+    return () => {
+      delete root.dataset.ctaBar
+    }
+  }, [shown])
 
   return (
     <div
@@ -69,15 +81,6 @@ function useBetweenCtas() {
       observer.disconnect()
     }
   }, [])
-
-  // the chat launcher reads this to sit above the bar
-  useEffect(() => {
-    const root = document.documentElement
-    if (shown) root.dataset.ctaBar = ""
-    return () => {
-      delete root.dataset.ctaBar
-    }
-  }, [shown])
 
   return shown
 }
