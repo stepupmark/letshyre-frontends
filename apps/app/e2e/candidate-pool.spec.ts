@@ -72,8 +72,12 @@ test("an employer unlocks a candidate after seeing the cost", async ({
   ).toBeVisible()
   expect(sent).toEqual({ candidate: 5, interview: [501, 502] })
   // marked in place: matching is slow, so an unlock must not ask for it again
+  // a table row on wide screens, a card on phones
   await expect(
-    page.locator("tr", { hasText: "Arjun Mehta" }).getByText("Unlocked")
+    page
+      .locator("tr, button")
+      .filter({ hasText: "Arjun Mehta", visible: true })
+      .getByText("Unlocked")
   ).toBeVisible()
   expect(matched).toBe(1)
 

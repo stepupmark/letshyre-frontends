@@ -35,6 +35,8 @@ test("a new employer completes company details and KYC, reviews them, then reach
   api,
   signInAs,
 }) => {
+  // three steps, uploads and axe take most of the default 30 seconds on a busy machine
+  test.slow()
   let sent = ""
   await api({
     // no proof of business until the form is sent

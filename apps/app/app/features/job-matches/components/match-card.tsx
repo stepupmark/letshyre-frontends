@@ -4,6 +4,7 @@ import { useId } from "react"
 import type { Match } from "../schemas/job-matches.schema"
 import { MatchBreakdown } from "./match-breakdown"
 import { MatchPerson } from "./match-person"
+import { MatchUnlockStatus } from "./match-unlock"
 
 export function MatchCard({
   match,
@@ -19,7 +20,7 @@ export function MatchCard({
       type="button"
       onClick={onOpen}
       aria-labelledby={`${id}-person`}
-      aria-describedby={reason ? `${id}-reason` : undefined}
+      aria-describedby={reason ? `${id}-status ${id}-reason` : `${id}-status`}
       className="group flex w-full flex-col gap-3 rounded-lg border bg-card p-4 text-start transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted"
     >
       <span className="flex w-full items-center justify-between gap-3">
@@ -32,6 +33,9 @@ export function MatchCard({
         />
       </span>
       <MatchBreakdown match={match} />
+      <span id={`${id}-status`} className="empty:hidden">
+        <MatchUnlockStatus match={match} />
+      </span>
       {reason && (
         <span
           id={`${id}-reason`}

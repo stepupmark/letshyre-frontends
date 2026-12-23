@@ -7,13 +7,8 @@ import { StatusBadge } from "@/components/status-badge"
 import { unlockProgress } from "../lib/job-matches"
 import type { Match } from "../schemas/job-matches.schema"
 
-export function MatchUnlock({
-  match,
-  onOpen,
-}: {
-  match: Match
-  onOpen: () => void
-}) {
+// The card is itself a button, so it takes the status without the unlock action.
+export function MatchUnlockStatus({ match }: { match: Match }) {
   const { t } = useTranslation("matches")
   const { unlocked, total } = unlockProgress(match)
 
@@ -26,6 +21,26 @@ export function MatchUnlock({
     )
   if (unlocked === total)
     return <StatusBadge tone="success">{t("unlocked")}</StatusBadge>
+  if (unlocked === 0) return null
+  return (
+    <span className="text-xs text-muted-foreground tabular-nums">
+      {t("partlyUnlocked", { unlocked, total })}
+    </span>
+  )
+}
+
+export function MatchUnlock({
+  match,
+  onOpen,
+}: {
+  match: Match
+  onOpen: () => void
+}) {
+  const { t } = useTranslation("matches")
+  const { unlocked, total } = unlockProgress(match)
+
+  if (total === 0 || unlocked === total)
+    return <MatchUnlockStatus match={match} />
   return (
     <span className="flex flex-col items-start gap-1">
       <Button
