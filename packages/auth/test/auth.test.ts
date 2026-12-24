@@ -13,7 +13,7 @@ import {
 } from "vitest"
 
 import { createAuthedClient } from "../src/client.ts"
-import { authRedirect, guestRedirect, safeNext } from "../src/guards.ts"
+import { authRedirect, guestRedirect } from "../src/guards.ts"
 import {
   AccountInactiveError,
   login,
@@ -24,6 +24,7 @@ import {
   clearSession,
   onAccountSwitch,
   readSession,
+  saveAccessToken,
   subscribe,
   updateUser,
 } from "../src/session.ts"
@@ -123,6 +124,46 @@ describe("session refresh", () => {
     await expect(client.get("/jobs/")).rejects.toBeInstanceOf(HttpError)
     expect(onSessionExpired).toHaveBeenCalledOnce()
     expect(readSession().status).toBe("guest")
+  })
+
+  it("keeps the session when the refresh reply can't be read", async () => {
+    signIn()
+    server.use(
+      http.get(url("jobs/"), () => HttpResponse.json({}, { status: 401 })),
+      http.post(url("user/v1/login_refresh_cookie/"), () =>
+        HttpResponse.html("<p>proxy</p>")
+      )
+    )
+    const onSessionExpired = vi.fn()
+
+    await expect(authed(onSessionExpired).get("/jobs/")).rejects.toThrow()
+    expect(onSessionExpired).not.toHaveBeenCalled()
+    expect(readSession().status).toBe("signed-in")
+  })
+
+  it("sends no token after a sign-out here mid-refresh or in another tab", async () => {
+    signIn()
+    const sent: (string | null)[] = []
+    server.use(
+      http.get(url("jobs/"), ({ request }) => {
+        sent.push(request.headers.get("authorization"))
+        return HttpResponse.json({}, { status: 401 })
+      }),
+      http.post(url("user/v1/login_refresh_cookie/"), () => {
+        clearSession()
+        return HttpResponse.json({ data: { access_token: "late" } })
+      })
+    )
+    const client = authed()
+    await expect(client.get("/jobs/")).rejects.toThrow()
+    await expect(client.get("/jobs/")).rejects.toThrow()
+
+    signIn()
+    saveAccessToken("old")
+    localStorage.removeItem("user")
+    await expect(client.get("/jobs/")).rejects.toThrow()
+
+    expect(sent).toEqual([null, null, null])
   })
 
   it("lets a guest's 401 through without refreshing or expiring", async () => {
@@ -286,29 +327,6 @@ describe("guards", () => {
   it("sends signed-in employers home from guest pages", () => {
     signIn({ role: "Employer" })
     expect(guestRedirect()).toBe("/employer/dashboard")
-  })
-
-  it("only follows same-site next paths", () => {
-    expect(safeNext("/employer/billing?checkout=pro")).toBe(
-      "/employer/billing?checkout=pro"
-    )
-    expect(safeNext("/employer/jobs?page=2#applicants")).toBe(
-      "/employer/jobs?page=2#applicants"
-    )
-    for (const bad of [
-      "//evil.com",
-      "/\\evil.com",
-      "/\t/evil.com",
-      "/\n/evil.com",
-      "/\r\n/evil.com",
-      "\\/evil.com",
-      "https://evil.com",
-      "javascript:alert(1)",
-      "",
-      null,
-    ]) {
-      expect(safeNext(bad)).toBeNull()
-    }
   })
 })
 

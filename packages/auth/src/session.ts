@@ -63,7 +63,11 @@ export const hasLegacyTokens = () =>
 
 // memory only, so an injected script can't lift it from storage; each tab refreshes for its own
 let accessToken: string | null = null
-export const getAccessToken = () => accessToken
+export function getAccessToken() {
+  // a sign-out in another tab clears storage only
+  if (readSession().status !== "signed-in") accessToken = null
+  return accessToken
+}
 export function saveAccessToken(token: string) {
   accessToken = token
 }

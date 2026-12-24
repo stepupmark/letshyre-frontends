@@ -54,6 +54,7 @@ export function createRefresher({
 
     const csrf = getCsrfToken()
     let response: Response
+    let body: string
     try {
       response = await fetchImpl(endpoint, {
         method: "POST",
@@ -64,17 +65,23 @@ export function createRefresher({
         },
         signal: AbortSignal.timeout(timeoutMs),
       })
+      body = await response.text()
     } catch (error) {
       // offline or timed out: the refresh cookie may still be good, so keep the session
       throw new NetworkError("Token refresh failed", { cause: error })
     }
+    // signed out while this was in flight
+    if (readSession().status !== "signed-in") return false
     if (isTransient(response.status)) throw new HttpError(response.status)
     if (!response.ok) return expire()
 
-    const json = (await response.json().catch(() => null)) as Record<
-      string,
-      unknown
-    > | null
+    let json: Record<string, unknown> | null
+    try {
+      json = JSON.parse(body) as Record<string, unknown> | null
+    } catch (error) {
+      // a proxy's page or a cut-off reply says nothing about the session
+      throw new NetworkError("Token refresh was unreadable", { cause: error })
+    }
     const data = (json?.data ?? json) as Record<string, unknown> | null
     const access = data?.access_token ?? data?.access
     if (typeof access !== "string" || !access) return expire()
