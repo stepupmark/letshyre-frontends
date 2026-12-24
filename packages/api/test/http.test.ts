@@ -126,6 +126,27 @@ describe("createHttpClient", () => {
     expect(calls).toBe(2)
   })
 
+  it("retries a GET whose reply breaks off, and reports a POST's as a network failure", async () => {
+    const cutOff = () =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.error(new TypeError("terminated"))
+          },
+        })
+      )
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(cutOff())
+      .mockResolvedValueOnce(Response.json({ ok: true }))
+      .mockResolvedValueOnce(cutOff())
+    const api = client({ fetch, retryDelayMs: () => 0 })
+
+    expect(await api.get("/jobs/")).toEqual({ ok: true })
+    await expect(api.post("/jobs/")).rejects.toBeInstanceOf(NetworkError)
+    expect(fetch).toHaveBeenCalledTimes(3)
+  })
+
   it("never retries POSTs or client errors", async () => {
     let calls = 0
     server.use(

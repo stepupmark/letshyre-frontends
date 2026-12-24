@@ -108,13 +108,14 @@ export function createHttpClient({
     return { url: url(path, options.query), headers, credentials }
   }
 
-  async function raw(
+  async function send<T>(
     method: string,
     path: string,
     body: Body,
     options: RequestOptions,
+    read: (response: Response) => Promise<T>,
     timeoutMs = options.timeoutMs ?? defaultTimeout
-  ) {
+  ): Promise<T> {
     const { url: target, headers } = prepare(path, options)
     // FormData sets its own multipart content type with the boundary
     const form = body instanceof FormData
@@ -136,6 +137,8 @@ export function createHttpClient({
           body === undefined ? undefined : form ? body : JSON.stringify(body),
         signal,
       })
+      // the connection can still drop while the body arrives
+      if (response.ok) return await read(response)
     } catch (error) {
       if (options.signal?.aborted) throw options.signal.reason
       if (timeout.aborted)
@@ -145,13 +148,11 @@ export function createHttpClient({
       throw new NetworkError(`${method} ${path} failed`, { cause: error })
     }
 
-    if (!response.ok)
-      throw new HttpError(
-        response.status,
-        await readJson(response),
-        retryAfterMs(response.headers.get("Retry-After"))
-      )
-    return response
+    throw new HttpError(
+      response.status,
+      await readJson(response),
+      retryAfterMs(response.headers.get("Retry-After"))
+    )
   }
 
   async function withAuthRetry<T>(
@@ -193,8 +194,7 @@ export function createHttpClient({
     timeoutMs?: number
   ) {
     return withAuthRetry(async () => {
-      const response = await raw(method, path, body, options, timeoutMs)
-      const text = await response.text()
+      const text = await send(method, path, body, options, readText, timeoutMs)
       if (!text) return null
       try {
         return JSON.parse(text) as unknown
@@ -245,7 +245,8 @@ export function createHttpClient({
     delete: (path, options = {}) => json("DELETE", path, undefined, options),
     getBlob: (path, options = {}) =>
       withAuthRetry(
-        async () => (await raw("GET", path, undefined, options)).blob(),
+        () =>
+          send("GET", path, undefined, options, (response) => response.blob()),
         options
       ),
     prepare,
@@ -261,6 +262,8 @@ function retryAfterMs(value: string | null): number | undefined {
   const date = Date.parse(value)
   return Number.isNaN(date) ? undefined : Math.max(0, date - Date.now())
 }
+
+const readText = (response: Response) => response.text()
 
 async function readJson(response: Response): Promise<unknown> {
   try {
