@@ -4,10 +4,10 @@ import { AlertDescription } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Spinner } from "@workspace/ui/components/spinner"
 import { CircleAlert } from "lucide-react"
-import { useState } from "react"
 import { toast } from "sonner"
 
 import { ConfirmDialog } from "@/components/confirm-dialog"
+import { useLeaveGuard } from "@/hooks/use-leave-guard"
 
 import { useJobForm } from "../../hooks/use-job-form"
 import type { JobValues } from "../../lib/job-values"
@@ -27,9 +27,9 @@ export function EditJob({
   onDone: () => void
 }) {
   const { t } = useTranslation("jobs")
-  const [discarding, setDiscarding] = useState(false)
   const { form, showServerErrors } = useJobForm(values, { isNew: false })
   const save = useUpdateJob(jobId)
+  const { blocker, release } = useLeaveGuard(form.formState.isDirty)
 
   return (
     <form
@@ -40,6 +40,7 @@ export function EditJob({
           save.mutate(next, {
             onSuccess: () => {
               toast.success(t("detail.saved"))
+              release()
               onDone()
             },
             onError: (error) => {
@@ -61,26 +62,22 @@ export function EditJob({
           {save.isPending && <Spinner />}
           {save.isPending ? t("detail.saving") : t("detail.save")}
         </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="lg"
-          onClick={() => {
-            if (form.formState.isDirty) setDiscarding(true)
-            else onDone()
-          }}
-        >
+        <Button type="button" variant="ghost" size="lg" onClick={onDone}>
           {t("detail.cancel")}
         </Button>
       </div>
       <ConfirmDialog
-        open={discarding}
-        onOpenChange={setDiscarding}
+        open={blocker.state === "blocked"}
+        onOpenChange={(open) => {
+          if (!open) blocker.reset?.()
+        }}
         title={t("detail.discardTitle")}
         description={t("detail.discardBody")}
         confirmLabel={t("detail.discard")}
         destructive
-        onConfirm={onDone}
+        onConfirm={() => {
+          blocker.proceed?.()
+        }}
       />
     </form>
   )
