@@ -69,3 +69,8 @@ packageExtensions:
 overrides:
   handlebars: "^4.7.10"
   fast-uri: "^3.1.9"
+
+# zod inside shadcn's CLI and an ESLint plugin, which only read our own files
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5

@@ -82,6 +82,7 @@ jobs:
         run: pnpm turbo run lint typecheck test $SCOPE --cache-dir=.turbo/cache
 
       # the deploy scripts and edge functions sit outside the workspaces turbo runs
+      - run: pnpm format:check
       - run: pnpm lint:tooling
       - run: pnpm typecheck:tooling
       - run: pnpm test:edge
@@ -271,6 +272,20 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # nightly, so a new advisory can't hold up an unrelated change or a deploy
+  audit:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          filter: letshyre
+      - run: pnpm audit --prod --audit-level high
+
   # nightly: the app's response schemas against the real API, read-only, as one test employer and
   # one test candidate; says so and passes until the variable and secrets exist
   contracts:
@@ -302,7 +317,7 @@ jobs:
 
   # skipped jobs report no status, so branch protection requires this one instead
   ci:
-    needs: [changes, checks, build, lighthouse, e2e, contracts]
+    needs: [changes, checks, build, lighthouse, e2e, audit, contracts]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2

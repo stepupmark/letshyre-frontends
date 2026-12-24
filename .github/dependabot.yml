@@ -13,3 +13,26 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # past pnpm's own 24h minimum, and time for a bad release to be pulled
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(deps)
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # 19.3 puts marketing over its JS budget
+      - dependency-name: react
+        update-types: [version-update:semver-minor]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-minor]
+      # waits for typescript-eslint
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
