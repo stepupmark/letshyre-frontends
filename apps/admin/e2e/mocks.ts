@@ -566,7 +566,6 @@ export const MOCKS: Handlers = {
     data: {
       id: 1,
       maintenance_mode: false,
-      mfa_required_for_admins: true,
       max_file_upload_size_mb: 25,
       api_rate_limit_per_min: 600,
       default_video_retention_days: 180,

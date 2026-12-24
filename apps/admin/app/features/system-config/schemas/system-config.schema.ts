@@ -6,7 +6,6 @@ import { envelope, id } from "@/lib/schemas"
 const systemConfigSchema = z.object({
   id,
   maintenance_mode: z.boolean(),
-  mfa_required_for_admins: z.boolean(),
   max_file_upload_size_mb: z.number(),
   api_rate_limit_per_min: z.number(),
   default_video_retention_days: z.number(),
@@ -32,6 +31,5 @@ export const limitsSchema = z.object({
 export type SystemConfig = z.infer<typeof systemConfigSchema>
 export type LimitsInput = z.infer<typeof limitsSchema>
 export type SystemConfigUpdate = Partial<
-  LimitsInput &
-    Pick<SystemConfig, "maintenance_mode" | "mfa_required_for_admins">
+  LimitsInput & Pick<SystemConfig, "maintenance_mode">
 >

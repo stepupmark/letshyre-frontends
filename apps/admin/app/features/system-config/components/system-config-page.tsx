@@ -13,7 +13,6 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldSeparator,
 } from "@workspace/ui/components/field"
 import { Switch } from "@workspace/ui/components/switch"
 
@@ -48,9 +47,7 @@ export function SystemConfigPage() {
           <Card>
             <CardHeader>
               <CardTitle>Access</CardTitle>
-              <CardDescription>
-                Platform availability and admin security.
-              </CardDescription>
+              <CardDescription>Platform availability.</CardDescription>
             </CardHeader>
             <CardContent>
               <FieldGroup>
@@ -70,25 +67,6 @@ export function SystemConfigPage() {
                     onCheckedChange={(checked) => {
                       if (checked) setConfirmMaintenance(true)
                       else update.mutate({ maintenance_mode: false })
-                    }}
-                  />
-                </Field>
-                <FieldSeparator />
-                <Field orientation="horizontal">
-                  <FieldContent>
-                    <FieldLabel htmlFor="mfa_required_for_admins">
-                      Require MFA for admins
-                    </FieldLabel>
-                    <FieldDescription>
-                      Every admin account must use multi-factor authentication.
-                    </FieldDescription>
-                  </FieldContent>
-                  <Switch
-                    id="mfa_required_for_admins"
-                    checked={settings.mfa_required_for_admins}
-                    disabled={update.isPending}
-                    onCheckedChange={(checked) => {
-                      update.mutate({ mfa_required_for_admins: checked })
                     }}
                   />
                 </Field>
