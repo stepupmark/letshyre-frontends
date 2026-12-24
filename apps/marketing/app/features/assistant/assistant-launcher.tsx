@@ -19,12 +19,11 @@ import { PanelHeader, type PanelTitle } from "./components/panel-header"
 import { useLauncher } from "./hooks/use-launcher"
 import { useTucked } from "./hooks/use-tucked"
 
-const lazyPanel = () =>
-  lazy(() =>
-    import("./components/assistant-panel").then((m) => ({
-      default: m.AssistantPanel,
-    }))
-  )
+const AssistantPanel = lazy(() =>
+  import("./components/assistant-panel").then((m) => ({
+    default: m.AssistantPanel,
+  }))
+)
 
 type OpenChange = NonNullable<ComponentProps<typeof Popover>["onOpenChange"]>
 
@@ -37,8 +36,6 @@ export function AssistantLauncher() {
   const { t } = useTranslation("home")
   const [open, setOpen] = useState(false)
   const [phone, setPhone] = useState(false)
-  // a lazy component never forgets a failed import, so a retry needs a new one
-  const [AssistantPanel, setPanel] = useState(lazyPanel)
   const launcher = useLauncher()
   // the consent banner sits in the same corner
   const consentPending = useConsentPending()
@@ -61,11 +58,7 @@ export function AssistantLauncher() {
   }
 
   const panel = (Title: PanelTitle) => (
-    <LoadBoundary
-      onRetry={() => {
-        setPanel(lazyPanel())
-      }}
-    >
+    <LoadBoundary header={<PanelHeader Title={Title} onClose={close} />}>
       <Suspense
         fallback={
           <>

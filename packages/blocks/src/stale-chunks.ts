@@ -11,6 +11,8 @@ export function reloadOnStaleChunk(
   now: () => number = Date.now
 ) {
   target.addEventListener("vite:preloadError", (event) => {
+    // offline, a reload would swap the page for the browser's error page
+    if (!target.navigator.onLine) return
     try {
       const last = Number(target.sessionStorage.getItem(KEY) ?? 0)
       if (now() - last < RETRY_AFTER_MS) return

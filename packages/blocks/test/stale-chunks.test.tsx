@@ -6,9 +6,11 @@ function fakeWindow() {
   const target = new EventTarget() as EventTarget & {
     sessionStorage: Storage
     location: { reload: () => void }
+    navigator: { onLine: boolean }
   }
   target.sessionStorage = window.sessionStorage
   target.location = { reload: vi.fn() }
+  target.navigator = { onLine: true }
   return target
 }
 
@@ -40,6 +42,14 @@ describe("reloadOnStaleChunk", () => {
     const second = fail(target)
     expect(target.location.reload).toHaveBeenCalledTimes(1)
     expect(second.defaultPrevented).toBe(false)
+  })
+
+  it("keeps the page while offline", () => {
+    const target = fakeWindow()
+    target.navigator.onLine = false
+    reloadOnStaleChunk(target as unknown as Window)
+    expect(fail(target).defaultPrevented).toBe(false)
+    expect(target.location.reload).not.toHaveBeenCalled()
   })
 
   it("reloads again for a later deploy", () => {
