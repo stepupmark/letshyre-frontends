@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { startOfToday, toIsoDate } from "@/lib/date"
+
 export const WORK_MODES = ["on_site", "hybrid", "remote"] as const
 export const EMPLOYMENT_TYPES = [
   "full_time",
@@ -139,8 +141,11 @@ function checkRange(
 
 export type JobValues = z.infer<ReturnType<typeof makeJobSchema>>
 
-export const daysFromToday = (days: number) =>
-  new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
+export const daysFromToday = (days: number) => {
+  const date = startOfToday()
+  date.setDate(date.getDate() + days)
+  return toIsoDate(date)
+}
 
 export const today = () => daysFromToday(0)
 
