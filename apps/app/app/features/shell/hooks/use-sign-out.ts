@@ -13,6 +13,8 @@ export function useSignOut() {
     try {
       await logout(api)
     } finally {
+      // an autosave may have run while the server answered
+      clearAccountData()
       window.location.assign(PUBLIC_HOME)
     }
   }

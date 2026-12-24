@@ -27,7 +27,7 @@ export function claimAccountData() {
   if (!owner) return
   try {
     const previous = localStorage.getItem(OWNER)
-    if (previous && previous !== owner) clearAccountData()
+    if (previous !== owner) clearAccountData()
     localStorage.setItem(OWNER, owner)
   } catch {
     /* without storage there are no drafts to protect */

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, expect, test } from "vitest"
 
-import { claimAccountData } from "./account-data"
+import { claimAccountData, clearAccountData } from "./account-data"
 import { loadDraft, saveDraft } from "./draft"
 
 const signInAs = (id: number) => {
@@ -21,6 +21,13 @@ test("another account never sees the drafts the last one left", () => {
   expect(loadDraft("employer-onboarding")).toEqual({ pan: "ABCDE1234F" })
 
   signInAs(2)
+  claimAccountData()
+  expect(loadDraft("employer-onboarding")).toBeNull()
+
+  // an autosave that lands after a sign-out leaves a draft with no owner
+  clearAccountData()
+  saveDraft("employer-onboarding", { pan: "ABCDE1234F" })
+  signInAs(1)
   claimAccountData()
   expect(loadDraft("employer-onboarding")).toBeNull()
 })
