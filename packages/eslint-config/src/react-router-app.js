@@ -103,6 +103,11 @@ export function reactRouterApp(options = {}) {
             ],
           },
         ],
+        // its replacement needs React 19.3, and the catalog holds React on 19.2
+        "@typescript-eslint/no-deprecated": [
+          "error",
+          { allow: ["viewTransition"] },
+        ],
         "react-refresh/only-export-components": [
           "error",
           { allowConstantExport: true, allowExportNames: ROUTE_EXPORTS },
