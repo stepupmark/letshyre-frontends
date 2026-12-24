@@ -44,9 +44,9 @@ describe("getI18n", () => {
 
   it("pseudo-localizes when configured", () => {
     configureI18n({ pseudo: true })
-    addMessages({ ja: { home: { hi: "Hello {{name}}" } } })
+    addMessages({ ja: { home: { hi: "Hello <b>{{name}}</b>" } } })
     expect(getI18n("ja").t("home:hi", { name: "Ravi" })).toMatch(
-      /^⟦Ĥéłłó Ŕáṽí·+⟧$/
+      /^⟦Ĥéłłó <b>Ŕáṽí<\/b>·+⟧$/
     )
   })
 })
