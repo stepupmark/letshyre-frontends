@@ -63,7 +63,7 @@ export function SiteHeader() {
           ref={rowRef}
           className="flex h-16 items-center gap-4 lg:h-18 lg:gap-8"
         >
-          <div className="flex flex-1 basis-0">
+          <div className="flex min-w-max flex-1 basis-0">
             <Link
               to={pagePath("home")}
               className="shrink-0 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

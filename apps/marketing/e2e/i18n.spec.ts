@@ -162,14 +162,18 @@ test.describe("long words on the home page", () => {
     { width: 320, height: 640 },
     { width: 360, height: 780 },
     { width: 768, height: 1024 },
+    { width: 1024, height: 680 },
     { width: 1024, height: 768 },
+    { width: 1280, height: 680 },
     { width: 1280, height: 720 },
     { width: 1920, height: 930 },
   ]
 
-  for (const lang of ["en", "hi", "bn", "te", "kn", "ta", "ml", "id"]) {
+  for (const lang of ["en", "hi", "bn", "te", "kn", "ta", "ml", "id", "it"]) {
     test(`fit their headings in ${lang}`, async ({ page }) => {
       await page.goto(`/${lang}`)
+      // the journey's cards load after hydration
+      await expect(page.locator("main li [data-nosnippet]")).toHaveCount(4)
       for (const size of SCREENS) {
         await page.setViewportSize(size)
         await expect
@@ -182,7 +186,7 @@ test.describe("long words on the home page", () => {
   }
 })
 
-/** Hero words split across lines, headings wider than their column, and text a pinned scene cuts off. */
+/** Hero words split across lines, headings wider than their column, and pinned scenes taller than their stage. */
 async function headingProblems() {
   await document.fonts.ready
   const problems: string[] = []
@@ -209,6 +213,15 @@ async function headingProblems() {
     }
   }
 
+  const [logo, firstLink] = [
+    ...document.querySelectorAll("header a[href]"),
+  ].filter((link) => link.checkVisibility())
+  if (logo && firstLink) {
+    const a = logo.getBoundingClientRect()
+    const b = firstLink.getBoundingClientRect()
+    if (a.right > b.left + 1) problems.push("header links cover the logo")
+  }
+
   for (const heading of document.querySelectorAll("main :is(h1, h2, h3)")) {
     if (
       heading.checkVisibility() &&
@@ -221,6 +234,21 @@ async function headingProblems() {
     const { position, overflowY } = getComputedStyle(stage)
     if (position !== "sticky" || overflowY !== "hidden") continue
     const { bottom } = stage.getBoundingClientRect()
+    // text taller than the photo scene pushes its photos off centre
+    const scene = stage.querySelector(":scope > :has(> div > h2):has(> ol)")
+    if (scene && scene.scrollHeight > scene.clientHeight + 1)
+      problems.push(`too tall: ${scene.querySelector("h2")?.textContent}`)
+    for (const card of stage.querySelectorAll("li [data-nosnippet]")) {
+      // English keeps its cards even where they run past the panel
+      if (document.documentElement.lang === "en") break
+      const box = card.getBoundingClientRect()
+      const panel = card.closest("li")?.getBoundingClientRect()
+      const column = card.closest("li > div")?.getBoundingClientRect()
+      if (!panel || !column) continue
+      const hidden = box.left >= column.right || box.right <= column.left
+      if (!hidden && box.bottom > panel.bottom)
+        problems.push(`card past its panel: ${card.ariaLabel}`)
+    }
     for (const node of textNodes(stage)) {
       // the resume illustration is a picture to readers, and sr-only text has no visible box
       if (

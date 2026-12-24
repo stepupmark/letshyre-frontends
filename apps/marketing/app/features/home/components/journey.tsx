@@ -76,7 +76,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
           {steps.map((step, i) => (
             <li
               key={step.title}
-              className="unpin:reveal unpin:relative unpin:w-full! unpin:gap-4 unpin:rounded-none unpin:border-0 unpin:bg-transparent unpin:p-0! unpin:ps-12! unpin:pb-10! unpin:last:pb-0! grid w-[85vw] grid-cols-1 gap-6 rounded-3xl border bg-card p-4 sm:w-[min(36rem,80vw)] sm:p-6 sm:max-lg:grid-cols-2 sm:max-lg:items-center sm:max-lg:gap-8 lg:w-[min(72rem,85vw)] lg:grid-cols-5 lg:items-center lg:gap-10"
+              className="unpin:reveal unpin:relative unpin:w-full! unpin:gap-4 unpin:rounded-none unpin:border-0 unpin:bg-transparent unpin:p-0! unpin:ps-12! unpin:pb-10! unpin:last:pb-0! pin:not-[:lang(en)]:grid-rows-1 grid w-[85vw] grid-cols-1 gap-6 rounded-3xl border bg-card p-4 sm:w-[min(36rem,80vw)] sm:p-6 sm:max-lg:grid-cols-2 sm:max-lg:items-center sm:max-lg:gap-8 lg:w-[min(72rem,85vw)] lg:grid-cols-5 lg:items-center lg:gap-10"
             >
               <span
                 aria-hidden
@@ -100,19 +100,22 @@ function JourneyStage({ titleId }: { titleId: string }) {
                   name={PHOTOS[i]}
                   alt={step.photo}
                   sizes="(min-width: 64rem) 40rem, (min-width: 40rem) 50vw, 100vw"
-                  className="unpin:border aspect-video rounded-2xl lg:col-span-3"
+                  className="unpin:border pin:not-[:lang(en)]:max-h-full aspect-video rounded-2xl lg:col-span-3"
                 />
               ) : null}
-              <div className="unpin:order-first flex flex-col justify-center lg:col-span-2">
-                <p className="text-sm font-semibold text-brand-text tabular-nums">
-                  {t("journey.progress", { n: i + 1, total: steps.length })}
-                </p>
-                <h3 className="long-words:max-md:text-xl mt-2 text-2xl font-semibold tracking-tight text-balance wrap-break-word sm:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-md text-pretty text-muted-foreground sm:text-lg">
-                  {step.body}
-                </p>
+              {/* translations run longer, so a card with no room under the text wraps out of sight */}
+              <div className="unpin:order-first pin:not-[:lang(en)]:max-h-full pin:not-[:lang(en)]:flex-wrap pin:not-[:lang(en)]:overflow-x-clip flex flex-col justify-center lg:col-span-2">
+                <div className="w-full">
+                  <p className="text-sm font-semibold text-brand-text tabular-nums">
+                    {t("journey.progress", { n: i + 1, total: steps.length })}
+                  </p>
+                  <h3 className="long-words:max-md:text-xl mt-2 text-2xl font-semibold tracking-tight text-balance wrap-break-word sm:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p className="cramped:pin:text-base mt-3 max-w-md text-pretty text-muted-foreground sm:text-lg">
+                    {step.body}
+                  </p>
+                </div>
                 {hydrated ? (
                   <Suspense>
                     <JourneyCard index={i} className="unpin:hidden mt-8" />

@@ -40,7 +40,7 @@ function ProofStage({ titleId }: { titleId: string }) {
   const stages = t("proof.stages", { returnObjects: true })
 
   return (
-    <Container className="pin:grid pin:h-full pin:grid-cols-9 pin:grid-rows-[1fr_auto_auto_auto_1fr] pin:gap-x-16 pin:py-6 unpin:py-12 unpin:sm:py-20">
+    <Container className="pin:grid pin:h-full pin:grid-cols-9 pin:grid-rows-[1fr_auto_auto_auto_1fr] pin:gap-x-16 pin:py-6 pin:snug:py-2 unpin:py-12 unpin:sm:py-20">
       <div className="pin:col-span-4 pin:col-start-1 pin:row-start-2">
         <ProofTitle id={titleId} />
       </div>
@@ -134,7 +134,7 @@ function Stage({
       ) : null}
       <m.div
         style={still ? undefined : { opacity, y }}
-        className="pin:col-span-4 pin:col-start-1 pin:row-start-3 pin:mt-10 pin:max-w-md unpin:opacity-100! unpin:transform-none! unpin:mt-4 unpin:sm:mt-0 unpin:lg:mt-4"
+        className="pin:col-span-4 pin:col-start-1 pin:row-start-3 pin:mt-10 pin:snug:mt-6 pin:max-w-md unpin:opacity-100! unpin:transform-none! unpin:mt-4 unpin:sm:mt-0 unpin:lg:mt-4"
       >
         <p className="text-sm font-semibold tabular-nums">
           <span className="text-brand-text">{twoDigit(index + 1)}</span>
@@ -159,7 +159,7 @@ function Ticks({
   return (
     <div
       aria-hidden
-      className="pin:col-span-4 pin:col-start-1 pin:row-start-4 unpin:hidden mt-10 flex w-40 gap-2"
+      className="pin:col-span-4 pin:col-start-1 pin:row-start-4 pin:snug:mt-6 unpin:hidden mt-10 flex w-40 gap-2"
     >
       {Array.from({ length: total }, (_, i) => (
         <Tick key={i} index={i} total={total} progress={progress} />
