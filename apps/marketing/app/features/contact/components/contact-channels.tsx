@@ -67,7 +67,7 @@ export function ContactChannels() {
       <h2 id={titleId} className="text-2xl font-semibold tracking-tight">
         {t("channels.title")}
       </h2>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+      <ul className="mt-6 grid gap-4 md:grid-cols-3 md:max-lg:[&:lang(ml)]:grid-cols-1">
         <li className="group/channel flex flex-col gap-4 rounded-2xl border p-5 transition-colors duration-300 hover:border-brand/40">
           <div className="flex items-start justify-between gap-2">
             <ChannelIcon icon={MailIcon} />

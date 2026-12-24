@@ -46,12 +46,12 @@ export function SiteFooter() {
 
           <nav
             aria-label={t("footer.nav")}
-            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8"
+            className="grid grid-cols-[1fr_1fr] gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8 max-[22.5rem]:[:lang(de),:lang(ml),:lang(nl)]:grid-cols-1"
           >
             {FOOTER_COLUMNS.map((column) => (
               <div
                 key={column.id}
-                className="flex flex-col gap-3 max-sm:wrap-anywhere"
+                className="flex flex-col gap-3 max-sm:wrap-break-word"
               >
                 <p id={`footer-${column.id}`} className="text-sm font-semibold">
                   {t(column.title)}

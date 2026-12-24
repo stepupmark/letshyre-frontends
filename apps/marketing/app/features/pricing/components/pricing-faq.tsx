@@ -25,7 +25,7 @@ export function PricingFaq() {
 
   return (
     <Section aria-labelledby={titleId} className="border-t py-12 sm:py-16">
-      <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-3 lg:gap-12 lg:max-xl:[&:lang(ml)]:grid-cols-[21rem_1fr_1fr]">
         <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
           <SectionHeader
             id={titleId}

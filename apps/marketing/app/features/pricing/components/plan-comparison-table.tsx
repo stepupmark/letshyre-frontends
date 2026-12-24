@@ -73,14 +73,14 @@ export function PlanComparisonTable() {
       <div
         role="group"
         aria-label={t("compare.picker")}
-        className="mt-6 grid grid-flow-col gap-1 rounded-lg border p-1 md:hidden"
+        className="mt-6 flex flex-wrap gap-1 rounded-lg border p-1 md:hidden"
       >
         {plans.map((plan) => (
           <Button
             key={plan.id}
             variant="ghost"
             aria-pressed={plan.id === selected}
-            className="aria-pressed:bg-brand/10 aria-pressed:text-foreground"
+            className="grow aria-pressed:bg-brand/10 aria-pressed:text-foreground"
             onClick={() => {
               setPicked(plan.id)
             }}
