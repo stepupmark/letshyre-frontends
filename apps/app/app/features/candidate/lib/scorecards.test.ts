@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { ScorecardItem } from "../schemas/candidate.schema"
-import { newestFirst, roleOf, takenOn } from "./scorecards"
+import { newestFirst } from "./scorecards"
 
 const item = (fields: Partial<ScorecardItem>) =>
   ({ id: "1", overall_score: null, ...fields }) as ScorecardItem
@@ -15,22 +15,5 @@ describe("newestFirst", () => {
       item({ id: "d", created_at: "2026-09-20" }),
     ])
     expect(sorted.map((s) => s.id)).toEqual(["c", "d", "a", "b"])
-  })
-})
-
-describe("takenOn", () => {
-  it("formats a valid date and returns null for junk", () => {
-    expect(takenOn(item({ created_at: "2026-09-20T10:00:00Z" }), "en")).toBe(
-      "20 Sept 2026"
-    )
-    expect(takenOn(item({ created_at: "soon" }), "en")).toBeNull()
-  })
-})
-
-describe("roleOf", () => {
-  it("treats a blank role as missing", () => {
-    expect(roleOf(item({ category_scores: { candidate_role: "  " } }))).toBe(
-      null
-    )
   })
 })

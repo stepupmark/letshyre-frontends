@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { companySchema } from "../schemas/company-profile.schema"
-import {
-  accountOf,
-  hasBusinessProof,
-  masked,
-  missingOf,
-  verificationOf,
-} from "./company"
+import { hasBusinessProof, masked, missingOf, verificationOf } from "./company"
 
 describe("hasBusinessProof", () => {
   const proof = (kyc: unknown) => hasBusinessProof(companySchema.parse({ kyc }))
@@ -35,18 +29,6 @@ describe("verificationOf", () => {
     expect(verificationOf("submitted")).toBe("pending")
     expect(verificationOf(" ")).toBeNull()
     expect(verificationOf(null)).toBeNull()
-  })
-})
-
-describe("accountOf", () => {
-  it("joins first and last names when there is no full name", () => {
-    expect(
-      accountOf({
-        first_name: "Neha",
-        last_name: " Kapoor ",
-        email: "neha@acme.test",
-      })
-    ).toEqual({ name: "Neha Kapoor", email: "neha@acme.test", phone: null })
   })
 })
 

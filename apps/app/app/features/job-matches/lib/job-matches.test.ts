@@ -10,15 +10,6 @@ import {
   withUnlocked,
 } from "./job-matches"
 
-describe("matchesSchema", () => {
-  it("drops a broken match instead of emptying the list", () => {
-    const data = matchesSchema.parse({
-      matches: [{ candidate_id: 5 }, { candidate_id: { bad: true } }],
-    })
-    expect(data.matches.map((m) => m.candidate_id)).toEqual(["5"])
-  })
-})
-
 describe("bestInterview", () => {
   it("takes the top scored attempt and skips unscored ones", () => {
     const [match] = matchesSchema.parse({

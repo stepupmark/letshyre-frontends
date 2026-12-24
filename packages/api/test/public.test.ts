@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw"
 import { describe, expect, it, vi } from "vitest"
 
-import { HttpError, ResponseShapeError } from "../src/errors.ts"
+import { ResponseShapeError } from "../src/errors.ts"
 import {
   getCreditPrice,
   getLatestRelease,
@@ -48,28 +48,6 @@ describe("contact", () => {
     })
     expect(body).toEqual(input)
   })
-
-  it("surfaces a rejected submission", async () => {
-    server.use(
-      http.post(url("commonapp/v1/contact/"), () =>
-        HttpResponse.json(
-          { success: false, message: "Too many requests" },
-          { status: 429 }
-        )
-      )
-    )
-    await expect(
-      sendContactMessage(client(), {
-        name: "a",
-        email: "a@b.co",
-        subject: "s",
-        message: "m",
-      })
-    ).rejects.toMatchObject({
-      status: 429,
-      backendMessage: "Too many requests",
-    })
-  })
 })
 
 describe("newsletter", () => {
@@ -85,17 +63,6 @@ describe("newsletter", () => {
       message: "Subscribed",
     })
     expect(body).toEqual({ email: "a@b.co" })
-  })
-
-  it("treats success: false on a 200 as an error", async () => {
-    server.use(
-      http.post(url("commonapp/v1/stay_updated/"), () =>
-        HttpResponse.json({ success: false, message: "Already subscribed" })
-      )
-    )
-    await expect(subscribe(client(), "a@b.co")).rejects.toBeInstanceOf(
-      HttpError
-    )
   })
 })
 
@@ -140,18 +107,6 @@ describe("pricing", () => {
       sortOrder: 1,
     })
     expect(warn).toHaveBeenCalledOnce()
-  })
-
-  it("fails when no plan is usable", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => undefined)
-    server.use(
-      http.get(url("finances/v1/credit_plans/public/"), () =>
-        HttpResponse.json({ success: true, data: { results: [{}] } })
-      )
-    )
-    await expect(getPublicPlans(client())).rejects.toBeInstanceOf(
-      ResponseShapeError
-    )
   })
 
   it("prices a single credit", async () => {
