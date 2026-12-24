@@ -1,3 +1,4 @@
+import { sharedRate, isPricePending, useMoney } from "@workspace/pricing"
 import { useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import {
@@ -7,12 +8,9 @@ import {
   ShieldCheckIcon,
 } from "lucide-react"
 import { useId } from "react"
-import { sharedRate } from "@workspace/api/plans"
-import { isPricePending } from "@workspace/api/price-status"
 
 import { Container } from "@/components/section"
 
-import { useMoney } from "../hooks/use-money"
 import { usePlans } from "../hooks/use-plans"
 import { PlanCard } from "./plan-card"
 import { PriceNotice } from "./price-notice"

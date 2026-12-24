@@ -1,10 +1,8 @@
 import type { Plan } from "@workspace/api/public"
+import { TOP_UPS } from "@workspace/pricing"
 
 export const CHECKOUT = "checkout"
 export const NEXT = "next"
-
-export const TOP_UPS = [10, 25, 50, 100] as const
-export const topUpKey = (credits: number) => `${credits}-credits`
 
 export type CheckoutItem =
   | { key: string; kind: "plan"; plan: Plan; credits: number; planId: string }

@@ -37,6 +37,9 @@
     },
     "packages/auth": {
       "entry": ["test/**/*.test.ts"]
+    },
+    "packages/pricing": {
+      "entry": ["test/**/*.test.ts"]
     }
   }
 }

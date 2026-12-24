@@ -1,7 +1,6 @@
-import { mergePlans, PLANS } from "@workspace/api/plans"
+import { mergePlans, PLANS, usePriceStatus } from "@workspace/pricing"
 
 import { useCreditPrice, usePublicPlans } from "../queries/pricing.queries"
-import { usePriceStatus } from "./use-price-status"
 
 export function usePlans() {
   const query = usePublicPlans()

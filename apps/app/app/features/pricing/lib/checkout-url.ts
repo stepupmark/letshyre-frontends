@@ -1,6 +1,6 @@
 import type { Locale } from "@workspace/i18n"
 import { href } from "react-router"
-import type { PricingPlan } from "@workspace/api/plans"
+import { topUpKey, type PricingPlan } from "@workspace/pricing"
 
 import { sitePage } from "@/lib/site"
 
@@ -25,4 +25,4 @@ export function planHref(
   }
 }
 
-export const topUpHref = (credits: number) => checkout(`${credits}-credits`)
+export const topUpHref = (credits: number) => checkout(topUpKey(credits))

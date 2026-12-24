@@ -29,9 +29,6 @@ export const rupeeParts = (locale: string, value: number, whole = false) =>
       return parts
     }, [])
 
-export const priceFor = (credits: number, rate: number) =>
-  (toPaise(rate) * credits) / 100
-
 // whole percent a plan's rate saves over buying credits one pack at a time
 export const savingsVs = (rate: number, baseline: number) => {
   const base = toPaise(baseline)

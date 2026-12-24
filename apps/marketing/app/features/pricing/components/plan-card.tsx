@@ -1,3 +1,4 @@
+import { type PricingPlan, usePlanCopy } from "@workspace/pricing"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Badge } from "@workspace/ui/components/badge"
 import { buttonVariants } from "@workspace/ui/components/button"
@@ -12,9 +13,7 @@ import {
 } from "@workspace/ui/components/card"
 import { CheckIcon } from "lucide-react"
 import { Link } from "react-router"
-import type { PricingPlan } from "@workspace/api/plans"
 
-import { usePlanCopy } from "../hooks/use-plan-copy"
 import { planHref } from "../lib/checkout-url"
 import { Price } from "./price"
 

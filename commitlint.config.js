@@ -13,6 +13,7 @@ export default {
         "i18n",
         "api",
         "analytics",
+        "pricing",
         "eslint-config",
         "typescript-config",
         "marketing",

@@ -1,8 +1,7 @@
+import { useMoney } from "@workspace/pricing"
 import { useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { cn } from "@workspace/ui/lib/utils"
-
-import { useMoney } from "../hooks/use-money"
 
 export function Price({
   amount,

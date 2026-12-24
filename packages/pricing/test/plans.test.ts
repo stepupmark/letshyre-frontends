@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
+import type { Plan } from "@workspace/api/public"
 
-import type { Plan } from "../src/public/index.ts"
 import { mergePlans, PLANS, priceForCredits, sharedRate } from "../src/plans.ts"
 
 const live = (overrides: Partial<Plan>): Plan => ({

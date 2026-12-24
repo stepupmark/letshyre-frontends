@@ -1,7 +1,7 @@
+import { type PriceStatus } from "@workspace/pricing"
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { useState } from "react"
-import type { PriceStatus } from "@workspace/api/price-status"
 
 export function PriceNotice({
   status,

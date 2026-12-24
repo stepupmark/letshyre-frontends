@@ -1,5 +1,6 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { isKnownPlan, type PricingPlan } from "@workspace/api/plans"
+
+import { isKnownPlan, type PricingPlan } from "./plans.ts"
 
 /** Catalog copy for the plans we know, API copy for any the backend adds later. */
 export function usePlanCopy() {

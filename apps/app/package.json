@@ -29,6 +29,7 @@
     "@workspace/auth": "workspace:*",
     "@workspace/blocks": "workspace:*",
     "@workspace/i18n": "workspace:*",
+    "@workspace/pricing": "workspace:*",
     "@workspace/ui": "workspace:*",
     "input-otp": "^1.5.0",
     "isbot": "catalog:",

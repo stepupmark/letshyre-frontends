@@ -1,10 +1,8 @@
 import { type Locale, localePath } from "@workspace/i18n"
-import type { PricingPlan } from "@workspace/api/plans"
+import { topUpKey, type PricingPlan } from "@workspace/pricing"
 
 import { appLinks } from "@/lib/app-links"
 import { PAGES } from "@/lib/pages"
-
-const topUpKey = (credits: number) => `${credits}-credits`
 
 export const salesContactPath = (lang: Locale) =>
   `${localePath(lang, PAGES.contact.path)}?topic=sales`

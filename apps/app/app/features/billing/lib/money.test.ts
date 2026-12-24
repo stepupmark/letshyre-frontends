@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import type { Invoice } from "../schemas/billing.schema"
 import { invoiceCount, invoiceTotals } from "./invoices"
-import { formatRupees, priceFor, rupeeParts, savingsVs } from "./money"
+import { formatRupees, rupeeParts, savingsVs } from "./money"
 
 const invoice = (total: number, credits: number): Invoice => ({
   id: String(total),
@@ -17,13 +17,6 @@ const invoice = (total: number, credits: number): Invoice => ({
   total,
   reference: null,
   pdf: null,
-})
-
-describe("priceFor", () => {
-  it("works in paise so rates like 2.35 don't drift", () => {
-    expect(priceFor(3, 2.35)).toBe(7.05)
-    expect(priceFor(25, 49)).toBe(1225)
-  })
 })
 
 describe("rupeeParts", () => {

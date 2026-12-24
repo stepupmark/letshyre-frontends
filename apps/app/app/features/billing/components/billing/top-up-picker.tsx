@@ -1,3 +1,4 @@
+import { priceForCredits, TOP_UPS } from "@workspace/pricing"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -12,8 +13,7 @@ import { useId, useState } from "react"
 
 import { duration, ease } from "@/lib/motion"
 
-import { TOP_UPS } from "../../lib/checkout"
-import { formatRupees, priceFor } from "../../lib/money"
+import { formatRupees } from "../../lib/money"
 import { TopUpSummary } from "./top-up-summary"
 
 export function TopUpPicker({
@@ -35,7 +35,7 @@ export function TopUpPicker({
   const amountOf = (count: number) =>
     rate === undefined
       ? null
-      : formatRupees(locale, priceFor(count, rate), true)
+      : formatRupees(locale, priceForCredits(count, rate), true)
 
   return (
     <div className="flex flex-col gap-4">

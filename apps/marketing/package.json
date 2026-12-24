@@ -31,6 +31,7 @@
     "@workspace/api": "workspace:*",
     "@workspace/blocks": "workspace:*",
     "@workspace/i18n": "workspace:*",
+    "@workspace/pricing": "workspace:*",
     "@workspace/ui": "workspace:*",
     "github-slugger": "^2.0.0",
     "isbot": "catalog:",

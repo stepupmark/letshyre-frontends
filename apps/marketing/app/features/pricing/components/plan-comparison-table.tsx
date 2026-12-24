@@ -1,3 +1,9 @@
+import {
+  COMPARISON_ROWS,
+  comparisonValue,
+  type ComparisonValue,
+  usePlanCopy,
+} from "@workspace/pricing"
 import { useFormat, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -11,15 +17,9 @@ import {
 } from "@workspace/ui/components/table"
 import { CheckIcon } from "lucide-react"
 import { useId, useState } from "react"
-import {
-  COMPARISON_ROWS,
-  comparisonValue,
-  type ComparisonValue,
-} from "@workspace/api/plans"
 
 import { Section, SectionHeader } from "@/components/section"
 
-import { usePlanCopy } from "../hooks/use-plan-copy"
 import { usePlans } from "../hooks/use-plans"
 
 const COL = "col"

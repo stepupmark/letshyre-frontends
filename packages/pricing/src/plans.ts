@@ -1,4 +1,4 @@
-import type { Plan } from "./public/index.ts"
+import type { Plan } from "@workspace/api/public"
 
 type Billing = "free" | "credits" | "custom"
 
@@ -59,6 +59,9 @@ export const PLANS: PricingPlan[] = [
 ]
 
 export const TOP_UPS = [10, 25, 50, 100] as const
+
+/** The `?checkout=` key of a top-up in billing. */
+export const topUpKey = (credits: number) => `${credits}-credits`
 
 export const COMPARISON_ROWS = [
   "credits",

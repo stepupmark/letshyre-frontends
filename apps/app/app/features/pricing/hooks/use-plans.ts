@@ -1,9 +1,7 @@
+import { mergePlans, PLANS, usePriceStatus } from "@workspace/pricing"
 import { useQuery } from "@tanstack/react-query"
-import { mergePlans, PLANS } from "@workspace/api/plans"
 
 import { creditPriceQuery, plansQuery } from "@/lib/pricing"
-
-import { usePriceStatus } from "./use-price-status"
 
 export function usePlans() {
   const query = useQuery(plansQuery())
