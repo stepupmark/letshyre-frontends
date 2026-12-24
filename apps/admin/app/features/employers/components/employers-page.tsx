@@ -57,6 +57,7 @@ export function EmployersPage() {
       <Summary />
       <DataTable
         exportName="employers"
+        exportPersonal
         exportRows={() => fetchAllPages((page) => employersService.list(page))}
         columns={columns}
         data={employers.data?.results}

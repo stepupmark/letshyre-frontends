@@ -205,6 +205,7 @@ export function UnlocksPage() {
       <Overview />
       <DataTable
         exportName="unlocks"
+        exportPersonal
         exportRows={() =>
           fetchAllPages((page) => unlocksService.list({ ...filters, page }))
         }
