@@ -3,6 +3,7 @@ export {
   paginated,
   parseWith,
   payloadOf,
+  rowsOf,
   unwrap,
 } from "./envelope.ts"
 export { errorKey, normalizeMessage, type ErrorKeyRules } from "./error-key.ts"

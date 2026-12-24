@@ -37,10 +37,3 @@ describe("shortDate", () => {
     expect(shortDate("soon", "en", now)).toBeNull()
   })
 })
-
-describe("jobsPageSchema", () => {
-  it("drops a broken job instead of emptying the list", () => {
-    const page = jobsPageSchema.parse({ results: [{ id: 1 }, { id: {} }] })
-    expect(page.results.map((j) => j.id)).toEqual(["1"])
-  })
-})

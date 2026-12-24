@@ -1,3 +1,4 @@
+import { rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 const text = z.string().nullish()
@@ -64,7 +65,7 @@ export const jobDetailSchema = jobSchema.extend({
 export type JobDetail = z.infer<typeof jobDetailSchema>
 
 const page = z.looseObject({
-  results: z.array(jobSchema).catch([]),
+  results: rowsOf(jobSchema),
   count: z.number().nullish(),
   total_pages: z.number().nullish(),
   next: z.string().nullish(),

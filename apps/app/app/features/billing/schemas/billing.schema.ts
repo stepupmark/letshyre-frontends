@@ -1,4 +1,4 @@
-import { safeUrl } from "@workspace/api"
+import { rowsOf, safeUrl } from "@workspace/api"
 import { z } from "zod"
 
 import { env } from "@/lib/env"
@@ -99,18 +99,21 @@ const invoiceSchema = z
 
 export type Invoice = z.infer<typeof invoiceSchema>
 
+const unpaidSchema = z.looseObject({ is_paid: z.literal(false) })
+
 export const invoicesPageSchema = z
   .looseObject({
-    results: z.array(z.unknown()),
+    results: z
+      .array(z.unknown())
+      .transform((rows) =>
+        rows.filter((row) => !unpaidSchema.safeParse(row).success)
+      )
+      .pipe(rowsOf(invoiceSchema)),
     count: z.coerce.number().nullish(),
     total_pages: z.coerce.number().int().positive().catch(1),
   })
   .transform((page) => ({
-    // unpaid or unreadable rows are dropped, not the whole page
-    results: page.results.flatMap((item) => {
-      const row = invoiceSchema.safeParse(item)
-      return row.success ? [row.data] : []
-    }),
+    results: page.results,
     count: page.count ?? null,
     totalPages: page.total_pages,
   }))

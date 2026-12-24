@@ -1,3 +1,4 @@
+import { rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 const text = z.string().nullish()
@@ -48,16 +49,7 @@ const matchSchema = z.looseObject({
 export type Match = z.infer<typeof matchSchema>
 
 export const matchesSchema = z.looseObject({
-  // one malformed match shouldn't make the whole list look empty
-  matches: z
-    .array(z.unknown())
-    .catch([])
-    .transform((rows) =>
-      rows.flatMap((row) => {
-        const parsed = matchSchema.safeParse(row)
-        return parsed.success ? [parsed.data] : []
-      })
-    ),
+  matches: rowsOf(matchSchema),
   total_candidates: z.number().nullish(),
   matched_candidates_count: z.number().nullish(),
 })

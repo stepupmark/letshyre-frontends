@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { payloadOf, rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 import { experienceYears } from "@/lib/experience"
@@ -39,16 +39,7 @@ export type SearchResult = z.infer<typeof resultSchema>
 export const searchPageSchema = z.preprocess(
   payloadOf,
   z.looseObject({
-    // one malformed row shouldn't make the whole page look empty
-    results: z
-      .array(z.unknown())
-      .catch([])
-      .transform((rows) =>
-        rows.flatMap((row) => {
-          const parsed = resultSchema.safeParse(row)
-          return parsed.success ? [parsed.data] : []
-        })
-      ),
+    results: rowsOf(resultSchema),
     count: num,
     total_pages: num,
   })

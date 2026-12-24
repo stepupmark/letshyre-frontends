@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import {
-  unlockedPageSchema,
-  type Unlocked,
-} from "../schemas/candidate-unlock.schema"
+import type { Unlocked } from "../schemas/candidate-unlock.schema"
 import { payOf, unlockedOn } from "./unlocked"
 
 const row = (fields: Partial<Unlocked> = {}): Unlocked => ({
@@ -46,14 +43,5 @@ describe("unlockedOn", () => {
 
   it("is null for a missing or broken date", () => {
     expect(unlockedOn(row({ unlocked_date: "soon" }), "en-US", now)).toBeNull()
-  })
-})
-
-describe("unlockedPageSchema", () => {
-  it("drops a broken row instead of emptying the list", () => {
-    const page = unlockedPageSchema.parse({
-      data: { results: [{ id: 31 }, { id: { bad: true } }], count: 2 },
-    })
-    expect(page.results.map((r) => r.id)).toEqual(["31"])
   })
 })

@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 
-import { parseWith, payloadOf, unwrap } from "../src/envelope.ts"
+import { payloadOf, rowsOf, unwrap } from "../src/envelope.ts"
 import { HttpError, ResponseShapeError } from "../src/errors.ts"
 
 const read = unwrap(z.object({ n: z.number() }))
@@ -26,15 +26,15 @@ describe("unwrap", () => {
   })
 })
 
-describe("parseWith", () => {
-  it("reports data that doesn't fit as a ResponseShapeError naming the field", () => {
-    const schema = z.object({ credits: z.number() })
-    expect(parseWith(schema, { credits: 3 })).toEqual({ credits: 3 })
-    expect(() => parseWith(schema, { credits: "3" })).toThrow(
-      ResponseShapeError
-    )
-    expect(() => parseWith(schema, { credits: "3" })).toThrow(/credits/)
-  })
+it("drops rows that don't fit, but never reads a broken list as empty", () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined)
+  const rows = rowsOf(z.object({ id: z.number() }))
+  expect(rows.parse([{ id: 1 }, { id: "x" }])).toEqual([{ id: 1 }])
+  expect(warn).toHaveBeenCalledOnce()
+  expect(rows.parse([])).toEqual([])
+  expect(rows.safeParse([{ id: "x" }]).success).toBe(false)
+  expect(rows.safeParse(undefined).success).toBe(false)
+  warn.mockRestore()
 })
 
 describe("payloadOf", () => {

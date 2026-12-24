@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { payloadOf, rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 import { experienceYears } from "@/lib/experience"
@@ -55,16 +55,7 @@ export const unlockedPageSchema = z.preprocess(
       : data
   },
   z.looseObject({
-    // one malformed row shouldn't make the whole list look empty
-    results: z
-      .array(z.unknown())
-      .catch([])
-      .transform((rows) =>
-        rows.flatMap((row) => {
-          const parsed = unlockedSchema.safeParse(row)
-          return parsed.success ? [parsed.data] : []
-        })
-      ),
+    results: rowsOf(unlockedSchema),
     count: z.number().nullish(),
     total_pages: z.number().nullish(),
   })

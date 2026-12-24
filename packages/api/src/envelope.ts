@@ -59,6 +59,23 @@ export function acknowledge(json: unknown): { message: string | undefined } {
   return { message: open(json).message }
 }
 
+/**
+ * A list where a row that doesn't fit is dropped and logged, so it can't hide the others.
+ * Fails when the list is missing or no row fits: that isn't an empty list.
+ */
+export const rowsOf = <T extends z.ZodType>(row: T) =>
+  z.array(z.unknown()).transform((items, ctx) => {
+    const rows = items.flatMap((item) => {
+      const parsed = row.safeParse(item)
+      if (parsed.success) return [parsed.data]
+      console.warn("api: dropped a malformed row", parsed.error.issues)
+      return []
+    })
+    if (items.length > 0 && rows.length === 0)
+      ctx.addIssue({ code: "custom", message: "No row could be read" })
+    return rows
+  })
+
 /** DRF page: `{ count, next, previous, results }`, plus `total_pages` on some endpoints. */
 export const paginated = <T extends z.ZodType>(item: T) =>
   z.object({

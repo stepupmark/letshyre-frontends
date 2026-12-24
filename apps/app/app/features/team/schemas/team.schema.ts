@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { payloadOf, rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 const memberSchema = z.looseObject({
@@ -17,15 +17,6 @@ export const membersSchema = z.preprocess(
     return Array.isArray(data) ? { results: data } : data
   },
   z.looseObject({
-    // one malformed row shouldn't make the team look empty
-    results: z
-      .array(z.unknown())
-      .catch([])
-      .transform((rows) =>
-        rows.flatMap((row) => {
-          const parsed = memberSchema.safeParse(row)
-          return parsed.success ? [parsed.data] : []
-        })
-      ),
+    results: rowsOf(memberSchema),
   })
 )

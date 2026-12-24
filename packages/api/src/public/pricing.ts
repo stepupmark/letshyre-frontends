@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { unwrap } from "../envelope.ts"
+import { rowsOf, unwrap } from "../envelope.ts"
 import { ResponseShapeError } from "../errors.ts"
 import type { HttpClient } from "../http.ts"
 
@@ -32,21 +32,14 @@ const planSchema = z
 
 export type Plan = z.output<typeof planSchema>
 
-const readPlans = unwrap(z.object({ results: z.array(z.unknown()) }))
+const readPlans = unwrap(z.object({ results: rowsOf(planSchema) }))
 const readPrice = unwrap(
   z.object({ cost_per_token: z.coerce.number().positive() })
 )
 
 /** Sorted plans from the response. A malformed plan is dropped and logged rather than rendered. */
 export function parsePublicPlans(json: unknown): Plan[] {
-  const { results } = readPlans(json)
-
-  const plans = results.flatMap((item) => {
-    const plan = planSchema.safeParse(item)
-    if (plan.success) return [plan.data]
-    console.warn("api: dropped a malformed plan", plan.error.issues)
-    return []
-  })
+  const { results: plans } = readPlans(json)
   if (plans.length === 0)
     throw new ResponseShapeError("No valid plans in response")
 

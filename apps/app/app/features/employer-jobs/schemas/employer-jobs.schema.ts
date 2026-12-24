@@ -1,3 +1,4 @@
+import { rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 const text = z.string().nullish()
@@ -66,16 +67,7 @@ export const jobSchema = z.looseObject({
 export type Job = z.infer<typeof jobSchema>
 
 export const jobsPageSchema = z.looseObject({
-  // one malformed job shouldn't make the whole list look empty
-  results: z
-    .array(z.unknown())
-    .catch([])
-    .transform((rows) =>
-      rows.flatMap((row) => {
-        const parsed = jobSchema.safeParse(row)
-        return parsed.success ? [parsed.data] : []
-      })
-    ),
+  results: rowsOf(jobSchema),
   count: z.number().nullish(),
   total_pages: z.number().nullish(),
 })
@@ -116,7 +108,7 @@ const applicantSchema = z.looseObject({
 export type Applicant = z.infer<typeof applicantSchema>
 
 export const applicantsPageSchema = z.looseObject({
-  results: z.array(applicantSchema).catch([]),
+  results: rowsOf(applicantSchema),
   count: z.number().nullish(),
   total_pages: z.number().nullish(),
 })

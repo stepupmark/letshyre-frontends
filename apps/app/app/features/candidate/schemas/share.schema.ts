@@ -1,4 +1,4 @@
-import { payloadOf } from "@workspace/api"
+import { payloadOf, rowsOf } from "@workspace/api"
 import { z } from "zod"
 
 import { MAX_SHARE_DAYS } from "../lib/share"
@@ -53,7 +53,7 @@ export const sharedLinksPageSchema = z.preprocess(
       : data
   },
   z.looseObject({
-    results: z.array(sharedLinkSchema).catch([]),
+    results: rowsOf(sharedLinkSchema),
     count: z.number().nullish(),
     total_pages: z.number().nullish(),
   })
