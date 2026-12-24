@@ -21,20 +21,20 @@ import { Price } from "./price"
 function PlanLink({ plan, label }: { plan: PricingPlan; label: string }) {
   const lang = useLocale()
   const link = planHref(plan, lang)
-  const className = buttonVariants({
-    variant: plan.featured ? "default" : "outline",
-    size: "lg",
-    className: "h-10 w-full",
-  })
 
-  return link.internal ? (
-    <Link to={link.href} className={className}>
+  return (
+    <Link
+      to={link.href}
+      reloadDocument={!link.internal}
+      className={buttonVariants({
+        variant: plan.featured ? "default" : "outline",
+        size: "lg",
+        className:
+          "h-auto min-h-10 w-full not-[:lang(en)]:py-1.5 not-[:lang(en)]:text-center not-[:lang(en)]:whitespace-normal",
+      })}
+    >
       {label}
     </Link>
-  ) : (
-    <a href={link.href} className={className}>
-      {label}
-    </a>
   )
 }
 
@@ -62,16 +62,20 @@ export function PlanCard({
   return (
     <Card
       data-featured={plan.featured || undefined}
-      className="row-span-4 grid grid-rows-subgrid gap-0 py-0 data-featured:ring-2 data-featured:ring-brand"
+      className="row-span-4 grid grid-cols-1 grid-rows-subgrid gap-0 py-0 data-featured:ring-2 data-featured:ring-brand"
     >
-      <CardHeader className="gap-1 px-6 pt-6">
-        <CardTitle>
+      <CardHeader className="gap-1 px-6 pt-6 not-[:lang(en)]:flex not-[:lang(en)]:flex-wrap not-[:lang(en)]:content-start">
+        <CardTitle className="grow">
           <h3 className="text-lg font-semibold">{copy.name(plan)}</h3>
         </CardTitle>
-        <CardDescription>{copy.audience(plan)}</CardDescription>
+        <CardDescription className="order-last w-full">
+          {copy.audience(plan)}
+        </CardDescription>
         {plan.featured && (
-          <CardAction>
-            <Badge>{copy.badge(plan)}</Badge>
+          <CardAction className="not-[:lang(en)]:self-center">
+            <Badge className="not-[:lang(en)]:h-auto not-[:lang(en)]:shrink not-[:lang(en)]:text-center not-[:lang(en)]:whitespace-normal">
+              {copy.badge(plan)}
+            </Badge>
           </CardAction>
         )}
       </CardHeader>
@@ -79,7 +83,7 @@ export function PlanCard({
       <CardContent className="px-6 pt-5">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           {custom ? (
-            <span className="text-4xl font-semibold tracking-tight">
+            <span className="text-4xl font-semibold tracking-tight xl:[:lang(kn),:lang(ml)]:text-2xl">
               {t("plans.custom.price")}
             </span>
           ) : (

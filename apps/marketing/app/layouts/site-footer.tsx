@@ -46,7 +46,7 @@ export function SiteFooter() {
 
           <nav
             aria-label={t("footer.nav")}
-            className="grid grid-cols-[1fr_1fr] gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8 max-[22.5rem]:[:lang(de),:lang(ml),:lang(nl)]:grid-cols-1"
+            className="grid grid-cols-[1fr_1fr] gap-x-6 gap-y-8 sm:grid-cols-[repeat(4,minmax(min-content,1fr))] lg:col-span-8 max-[22.5rem]:[:lang(de),:lang(ml),:lang(nl)]:grid-cols-1"
           >
             {FOOTER_COLUMNS.map((column) => (
               <div
@@ -77,7 +77,7 @@ export function SiteFooter() {
                             <>
                               <ArrowUpRightIcon
                                 aria-hidden
-                                className="size-3.5 opacity-60 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none rtl:-scale-x-100"
+                                className="size-3.5 opacity-60 transition-transform duration-200 not-[:lang(en)]:shrink-0 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none rtl:-scale-x-100"
                               />
                               <span className="sr-only">
                                 {t("footer.opensApp")}

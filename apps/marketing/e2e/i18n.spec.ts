@@ -186,6 +186,53 @@ test.describe("long words on the home page", () => {
   }
 })
 
+test.describe("long words on the pricing page", () => {
+  test.skip(
+    ({ browserName }) => browserName !== "chromium",
+    "sizes are set per test, and one engine's measurements are enough"
+  )
+  test.use({ axeAtEnd: false })
+
+  for (const lang of ["en", "ar", "de", "kn", "ml", "ru", "ta", "te"]) {
+    test(`stay inside their cards and columns in ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}/pricing`)
+      for (const width of [320, 360, 640, 768, 1024, 1280, 1920]) {
+        await page.setViewportSize({ width, height: 800 })
+        await expect
+          .poll(() => page.evaluate(textPastItsBox), { message: `${width}px` })
+          .toEqual([])
+      }
+    })
+  }
+})
+
+/** Text wider than its plan card, button, badge, table or footer column. */
+async function textPastItsBox() {
+  await document.fonts.ready
+  const boxes = document.querySelectorAll(
+    "main :is([data-slot=card], [data-slot=card] a, [data-slot=badge], [data-slot=table-container]), footer nav > div"
+  )
+  return [...boxes].flatMap((box) => {
+    const { left, right } = box.getBoundingClientRect()
+    const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
+    const past: string[] = []
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text
+      if (
+        !node.parentElement?.checkVisibility() ||
+        node.parentElement.closest(".sr-only")
+      )
+        continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      const text = range.getBoundingClientRect()
+      if (text.width && (text.left < left - 1 || text.right > right + 1))
+        past.push(node.data)
+    }
+    return past
+  })
+}
+
 /** Hero words split across lines, headings wider than their column, and pinned scenes taller than their stage. */
 async function headingProblems() {
   await document.fonts.ready

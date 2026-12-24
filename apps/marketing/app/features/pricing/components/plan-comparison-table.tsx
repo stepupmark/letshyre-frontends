@@ -97,7 +97,10 @@ export function PlanComparisonTable() {
           </TableCaption>
           <TableHeader className="bg-muted/50">
             <TableRow className="hover:bg-transparent">
-              <TableHead scope={COL} className="h-12 px-4 md:w-1/3 md:px-6">
+              <TableHead
+                scope={COL}
+                className="h-12 px-4 md:w-1/3 md:px-6 max-[22.5rem]:[:lang(ml)]:px-1.5"
+              >
                 {t("compare.feature")}
               </TableHead>
               {plans.map((plan) => (
@@ -106,7 +109,7 @@ export function PlanComparisonTable() {
                   scope={COL}
                   data-selected={plan.id === selected || undefined}
                   data-featured={plan.featured || undefined}
-                  className="h-12 px-4 text-center whitespace-normal data-featured:bg-brand/10 max-md:not-data-selected:hidden"
+                  className="h-12 px-4 text-center whitespace-normal data-featured:bg-brand/10 max-md:not-data-selected:hidden md:max-lg:not-[:lang(en)]:px-1.5"
                 >
                   {copy.name(plan)}
                   {plan.featured && (
@@ -121,7 +124,7 @@ export function PlanComparisonTable() {
               <TableRow key={row} className="hover:bg-transparent">
                 <TableHead
                   scope={ROW}
-                  className="h-auto px-4 py-3 font-normal whitespace-normal md:px-6"
+                  className="h-auto px-4 py-3 font-normal whitespace-normal md:px-6 max-[22.5rem]:[:lang(ml)]:px-1.5"
                 >
                   {t(`compare.rows.${row}`)}
                 </TableHead>
@@ -130,7 +133,7 @@ export function PlanComparisonTable() {
                     key={plan.id}
                     data-selected={plan.id === selected || undefined}
                     data-featured={plan.featured || undefined}
-                    className="px-4 py-3 text-center whitespace-normal tabular-nums data-featured:bg-brand/5 max-md:not-data-selected:hidden"
+                    className="px-4 py-3 text-center whitespace-normal tabular-nums data-featured:bg-brand/5 max-md:not-data-selected:hidden max-[22.5rem]:[:lang(ml)]:px-1.5"
                   >
                     <Value value={comparisonValue(row, plan)} />
                   </TableCell>
