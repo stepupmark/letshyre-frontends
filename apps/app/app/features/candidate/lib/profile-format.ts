@@ -50,7 +50,6 @@ export const titleOf = (item: Named) =>
     ? { title: item, issuer: null }
     : { title: item.name ?? item.title ?? "", issuer: item.issuer ?? null }
 
-/** Skills as plain names, without repeats. */
 export const skillsOf = (skills: Named[] | null | undefined) => [
   ...new Set(
     (skills ?? []).map((skill) => titleOf(skill).title).filter(Boolean)

@@ -2,7 +2,6 @@ import { type ReactNode, useId } from "react"
 
 import { Section, SectionHeader } from "@/components/section"
 
-/** A band with its heading beside the content on large screens. */
 export function DownloadSection({
   id,
   title,

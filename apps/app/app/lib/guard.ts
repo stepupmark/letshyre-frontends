@@ -11,7 +11,6 @@ import { isAppPath } from "./app-paths"
 /** Redirect within the app, or a full load when the target is a marketing page. */
 const go = (to: string) => (isAppPath(to) ? redirect(to) : redirectDocument(to))
 
-/** clientMiddleware for a protected branch. */
 export const guard =
   (roles: Role[] = []): MiddlewareFunction<Response> =>
   async ({ request }, next) => {

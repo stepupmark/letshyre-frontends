@@ -11,10 +11,8 @@ import {
 interface FilterBarProps {
   search?: ReactNode
   children?: ReactNode
-  /** How many of the popover's filters are set. */
   activeCount?: number
   onClear?: () => void
-  /** True when anything is set, search included. */
   canClear?: boolean
 }
 

@@ -17,7 +17,6 @@ export interface FileDropzoneProps {
   rules: FileRules
   /** shown under the box, e.g. what the document is */
   description?: string
-  /** a form error for this file */
   error?: string
   /** without `upload` the file is only picked here and sent with the form */
   value?: File | null

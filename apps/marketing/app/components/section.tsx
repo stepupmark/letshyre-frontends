@@ -1,7 +1,6 @@
 import { cn } from "@workspace/ui/lib/utils"
 import type { ComponentProps, ReactNode } from "react"
 
-/** Page-width wrapper with the site gutters. */
 export function Container({ className, ...props }: ComponentProps<"div">) {
   return (
     <div

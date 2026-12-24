@@ -1,19 +1,15 @@
-/** Indian business identifiers and the web addresses companies give us. */
-
 export const PIN_CODE = /^[1-9][0-9]{5}$/
 
 /** The proofs of business an employer can give, one of them. */
 export const KYC_DOCUMENT_TYPES = ["gst", "incorporation", "udyam"] as const
 export type KycDocumentType = (typeof KYC_DOCUMENT_TYPES)[number]
 
-/** The field that carries each proof. */
 export const BUSINESS_PROOF = {
   gst: "gst_certificate",
   incorporation: "registration_certificate",
   udyam: "udyam_number",
 } as const satisfies Record<KycDocumentType, string>
 
-/** The business_proof_type sent for each proof. */
 export const BUSINESS_PROOF_TYPE = {
   gst: "gst_certificate",
   incorporation: "certificate_of_incorporation",

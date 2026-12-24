@@ -10,7 +10,6 @@ export type CheckoutItem =
   | { key: string; kind: "plan"; plan: Plan; credits: number; planId: string }
   | { key: string; kind: "topUp"; credits: number; planId: null }
 
-/** Plans that can be bought here: paid once, for credits. */
 export const paidPlans = (plans: readonly Plan[]) =>
   plans.filter((plan) => plan.planType === "paid_one_time")
 

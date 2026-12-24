@@ -45,7 +45,6 @@ export function isAadhaar(value: string) {
   return c === 0
 }
 
-/** 18 or older on `today`. */
 export function isAdult(dob: string, today = startOfToday()) {
   const born = parseIsoDate(dob)
   return born !== null && yearsBetween(born, today) >= 18

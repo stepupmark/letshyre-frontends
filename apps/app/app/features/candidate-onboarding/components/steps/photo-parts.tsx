@@ -15,7 +15,6 @@ export function Preview({ file }: { file: File }) {
         alt={t("photo.previewAlt")}
         className="size-full object-cover motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in motion-safe:zoom-in-105"
       />
-      {/* how it shows up as an avatar */}
       <span
         aria-hidden="true"
         className="border-on-media absolute inset-e-3 bottom-3 size-14 overflow-hidden rounded-full border-[3px] shadow-lg"

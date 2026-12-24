@@ -7,7 +7,6 @@ export const timeOf = (item: ScorecardItem) => {
   return Number.isNaN(time) ? null : time
 }
 
-// undated scorecards go last
 export const newestFirst = (items: ScorecardItem[]) =>
   items.toSorted((a, b) => (timeOf(b) ?? 0) - (timeOf(a) ?? 0))
 

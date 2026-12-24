@@ -14,8 +14,7 @@ import { deviceStore } from "@/lib/storage"
 import { setupSteps, type Step } from "../lib/employer-dashboard"
 import { Meter } from "./meter"
 
-// per account, so someone else signing in on this browser still sees theirs
-// kept per account on this device, past sign-out, so a hidden checklist stays hidden
+// kept per account and past sign-out, so a hidden checklist stays hidden
 const hiddenFor = (account: string) =>
   deviceStore(`setup-checklist:v2:hidden:${account}`)
 

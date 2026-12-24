@@ -1,7 +1,6 @@
 import { cn } from "@workspace/ui/lib/utils"
 import type { ReactNode } from "react"
 
-/** A small desktop window the scenes play inside. */
 export function Frame({
   children,
   className,

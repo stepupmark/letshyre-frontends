@@ -27,7 +27,6 @@ const osName = () => {
   return null
 }
 
-/** What to have ready, and the download. */
 export function NeedCard() {
   const { t } = useTranslation("guide")
   const locale = useLocale()

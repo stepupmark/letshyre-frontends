@@ -5,7 +5,6 @@ import type { DataTableColumn } from "@/lib/data-table-features"
 
 import { RowCheckbox } from "./data-table-controls"
 
-/** The leading checkbox column a table gets when it has bulk actions. */
 export function selectionColumn<T extends RowData>(
   allLabel: string,
   rowLabel: (row: T) => string
@@ -39,7 +38,6 @@ interface Hideable {
   toggleVisibility: (visible?: boolean) => void
 }
 
-/** What the columns menu needs from a hideable column. */
 export const menuColumn = (column: Hideable) => ({
   id: column.id,
   label:

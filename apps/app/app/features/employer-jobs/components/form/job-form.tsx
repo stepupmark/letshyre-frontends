@@ -27,7 +27,6 @@ type Name = FieldPath<JobValues>
 const NUMBER = { inputMode: "numeric", className: "tabular-nums" } as const
 const DECIMAL = { inputMode: "decimal", className: "tabular-nums" } as const
 
-/** The job's fields, shared by posting and editing. */
 export function JobForm({
   form,
   industries,

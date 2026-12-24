@@ -1,4 +1,3 @@
-/** A short label drawn in the sketch. */
 export function Label({
   x,
   y,

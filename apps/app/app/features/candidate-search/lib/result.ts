@@ -17,7 +17,6 @@ export const initials = (name: string) =>
     .join("")
     .toUpperCase()
 
-/** Splits `text` around the first case-insensitive match of `term`. */
 export function splitMatch(text: string, term: string) {
   const at = term ? text.toLowerCase().indexOf(term.toLowerCase()) : -1
   if (at < 0) return null

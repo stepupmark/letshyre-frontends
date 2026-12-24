@@ -62,7 +62,6 @@ export function subheadingIds(sectionId: string, blocks: LegalBlock[]) {
   return ids
 }
 
-/** Splits "7. Payments" into its number and the rest. */
 export function splitNumber(title: string) {
   const [, number, rest] = /^(\d+)\.\s*(.*)$/.exec(title) ?? []
   return number ? { number, rest: rest ?? "" } : { number: null, rest: title }

@@ -4,7 +4,6 @@ import type { ReactNode } from "react"
 const isEmpty = (value: ReactNode) =>
   value == null || value === false || value === ""
 
-/** One labelled fact in a `<dl>`, with an icon tile. */
 export function FactRow({
   icon: Icon,
   label,

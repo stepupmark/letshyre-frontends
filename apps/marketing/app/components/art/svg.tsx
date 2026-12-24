@@ -3,7 +3,6 @@ import { Check, type LucideIcon } from "lucide-react"
 
 import { wait } from "./delay"
 
-/** A line of text, sketched. */
 export function Line({
   x,
   y,

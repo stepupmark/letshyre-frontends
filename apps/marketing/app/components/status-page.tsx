@@ -11,7 +11,6 @@ interface StatusPageProps {
   art: ReactNode
 }
 
-/** Shared frame for the 404 and error pages. */
 export function StatusPage({
   label,
   title,

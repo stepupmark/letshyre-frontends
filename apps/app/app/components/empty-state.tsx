@@ -20,7 +20,6 @@ export function EmptyState({
   title: string
   description: string
   action?: ReactNode
-  /** a drawn illustration above the title */
   art?: ReactNode
 }) {
   return (

@@ -25,7 +25,6 @@ export function ProfileHeader({
   verified: boolean
   headline: string
   facts: HeaderFact[]
-  /** actions for an employer, completion for the candidate */
   aside?: ReactNode
 }) {
   const { t } = useTranslation("candidate")

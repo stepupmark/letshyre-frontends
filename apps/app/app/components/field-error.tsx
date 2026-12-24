@@ -8,7 +8,6 @@ type Props = Omit<
   "children" | "errors"
 > & { children?: string | null | false }
 
-/** The field error for messages that can come from the server. */
 export function FieldError({ children, ...props }: Props) {
   return (
     <BaseFieldError {...props}>

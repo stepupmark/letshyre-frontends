@@ -32,7 +32,6 @@ export function RotatingPlaceholder({ items }: { items: string[] }) {
   )
 }
 
-/** The assistant's face in the conversation. */
 export function AssistantMark({
   size = "sm",
   busy = false,
@@ -57,7 +56,6 @@ export function AssistantMark({
   )
 }
 
-/** A greeting and a few questions to start with. */
 export function AssistantSuggestions({
   greeting,
   hint,
