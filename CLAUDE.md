@@ -18,14 +18,14 @@ Build what the task asks for. Don't invent features, screens or API fields to fi
 
 ## Stack
 
-React 19.2 · React Router 8.4 (`ssr: false`) · Vite 8 · TanStack Query 5 and Table · React Hook
+React 19.2 · React Router 8.5 (`ssr: false`) · Vite 8 · TanStack Query 5 and Table · React Hook
 Form + Zod 4 · Tailwind 4 (CSS-first) · shadcn/ui on Base UI · motion · i18next · Sonner · Vitest +
 Testing Library · Playwright + axe · ESLint 10 + Prettier · pnpm 10 · Turborepo 2 · Node 24.
 
 Versions shared by more than one workspace live in the `catalog:` in `pnpm-workspace.yaml`; reference
 them as `"catalog:"` instead of repeating a version. React stays on `~19.2` because 19.3 puts
 marketing over its JS budget. TypeScript is `~6.0.3`; don't upgrade it without checking that
-`typescript-eslint` still supports it. Installs skip versions published in the last 24 hours.
+`typescript-eslint` still supports it (ADR 0028). Installs skip versions published in the last 24 hours.
 
 ## Layout
 
@@ -38,6 +38,7 @@ packages/blocks             shared app pieces: logo, theme provider, error scree
 packages/api                fetch client, uploads, error types, table params
 packages/auth               session keys, refresh, role guards, safeNext
 packages/i18n               catalog loader, readiness checks, locale cookie, typed keys
+packages/pricing            plans, top-up packs and price states, for marketing and the app
 packages/analytics          cookie consent choice
 packages/eslint-config      base, react and react-router-app presets plus local rules
 packages/typescript-config  shared tsconfigs
@@ -194,10 +195,10 @@ Don't claim a check passes without running it.
 - lefthook runs Prettier on staged files before a commit, commitlint on the message, and
   `lint typecheck --affected` (plus `lint:tooling typecheck:tooling` when `tooling/` or `infra/`
   changed) before a push.
-- CI (.github/workflows/ci.yml) runs lint, typecheck, unit tests, the tooling checks, `ui:drift`,
-  `knip`, the builds and Lighthouse. Playwright runs the app's sign-in, role and billing journeys
+- CI (.github/workflows/ci.yml) runs lint, typecheck, unit tests, `format:check`, the tooling checks,
+  `ui:drift`, `knip`, the builds and Lighthouse. Playwright runs the app's sign-in, role and billing journeys
   on Chromium when the app changes, then `e2e/locales.spec.ts` on a build with every locale, and
-  every spec nightly; run the rest locally for what you change. On `main`, CI runs inside the Deploy workflow, before anything ships.
+  every spec nightly, along with `pnpm audit`; run the rest locally for what you change. On `main`, CI runs inside the Deploy workflow, before anything ships.
 - Record a significant decision as an ADR in `docs/adr/` and add it to the index.
 
 ## Anti-patterns

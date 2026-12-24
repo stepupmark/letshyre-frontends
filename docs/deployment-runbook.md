@@ -144,7 +144,7 @@ Rules the workflow keeps:
 - One app's failed build doesn't stop the other apps' deploys. Its own deploy job fails at the
   artifact download.
 - Every action is pinned to a commit SHA; Dependabot proposes updates weekly after a 14-day
-  cooldown.
+  cooldown, and npm updates after 7 days.
 
 ### 2.3 What `deploy.ts` does to the bucket
 
@@ -913,7 +913,7 @@ at GoDaddy, so `www.letshyre.ai` is canonical and GoDaddy forwards the bare doma
 | `.github/workflows/ci.yml`             | CI for pull requests, nightly, and as Deploy's `verify`                          |
 | `.github/workflows/blog.yml`           | Blog post checks on pull requests that touch marketing content                   |
 | `.github/actions/setup/action.yml`     | pnpm, Node from `.nvmrc`, `pnpm install --frozen-lockfile` (optionally filtered) |
-| `.github/dependabot.yml`               | Weekly action pin updates, 14-day cooldown                                       |
+| `.github/dependabot.yml`               | Weekly updates: actions after 14 days, npm after 7                               |
 | `tooling/deploy/affected.ts`           | Which apps a run deploys, at which commit                                        |
 | `tooling/deploy/preflight.ts`          | Checks the deploy job's settings                                                 |
 | `tooling/deploy/deploy.ts`             | The upload, removal, invalidation, prune and manifest                            |

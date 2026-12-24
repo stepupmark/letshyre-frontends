@@ -81,8 +81,8 @@ jobs:
           SCOPE: ${{ needs.changes.outputs.scope }}
         run: pnpm turbo run lint typecheck test $SCOPE --cache-dir=.turbo/cache
 
-      # the deploy scripts and edge functions sit outside the workspaces turbo runs
       - run: pnpm format:check
+      # the deploy scripts and edge functions sit outside the workspaces turbo runs
       - run: pnpm lint:tooling
       - run: pnpm typecheck:tooling
       - run: pnpm test:edge

@@ -476,7 +476,7 @@ change neither the files nor the live commit, like most nightly rebuilds, writes
 Rules the workflow keeps:
 
 - Every action is pinned to a full commit SHA with its version in a comment; Dependabot
-  (`.github/dependabot.yml`) proposes updates after a 14-day cooldown.
+  (`.github/dependabot.yml`) proposes updates after a 14-day cooldown, and npm updates after 7 days (ADR 0028).
 - `permissions: {}` at the top; each job asks for what it uses, and only `deploy` gets
   `deployments: write`.
 - The deploy job installs only the root's dependencies (`--filter letshyre`), which is all the

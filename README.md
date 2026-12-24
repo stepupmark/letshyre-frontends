@@ -15,10 +15,10 @@ S3 and CloudFront.
 | [`apps/admin`](apps/admin/README.md) | Internal admin panel, English only, never indexed       | `adm.letshyre.ai`  | `http://localhost:5175` |
 
 Shared packages live in `packages/`: `ui` (shadcn, never edited), `blocks`, `api`, `auth`, `i18n`,
-`analytics`, `eslint-config` and `typescript-config`. Deploy scripts are in `tooling/deploy/`,
+`pricing`, `analytics`, `eslint-config` and `typescript-config`. Deploy scripts are in `tooling/deploy/`,
 edge functions in `infra/cloudfront/`.
 
-**Stack:** React 19.2, React Router 8.4 (`ssr: false`), Vite 8, TanStack Query, React Hook Form +
+**Stack:** React 19.2, React Router 8.5 (`ssr: false`), Vite 8, TanStack Query, React Hook Form +
 Zod, Tailwind 4, shadcn/ui, i18next, Vitest, Playwright.
 
 ## Getting started

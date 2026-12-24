@@ -111,7 +111,7 @@ origin server.
 | ---------------- | ------------------------------------------------------------- |
 | Runtime          | Node 24 (`.nvmrc`), pnpm 10, Turborepo 2                      |
 | Language         | TypeScript `~6.0.3`                                           |
-| UI               | React `~19.2`, React Router 8.4 (`ssr: false`), Vite 8        |
+| UI               | React `~19.2`, React Router 8.5 (`ssr: false`), Vite 8        |
 | Data             | TanStack Query 5, `ky`, Zod 4 at every response edge          |
 | Forms            | React Hook Form + Zod                                         |
 | Tables           | TanStack Table                                                |
@@ -143,6 +143,7 @@ packages/
   api/                    fetch client, uploads, error types, table params, safeUrl
   auth/                   session keys, token refresh, role guards, safeNext
   i18n/                   catalog loader, readiness checks, locale cookie, typed keys
+  pricing/                plans, top-up packs and price states, for marketing and the app
   analytics/              cookie consent choice; no tracker connected
   eslint-config/          base, react and react-router-app presets plus local rules
   typescript-config/      shared tsconfigs
@@ -385,7 +386,7 @@ A separate `blog.yml` checks MDX posts and their links on pull requests that tou
 `apps/marketing/content/**`.
 
 Supply-chain rules: every action is pinned to a full commit SHA; Dependabot proposes updates
-weekly after a 14-day cooldown; workflows start with `permissions: {}` or `contents: read` and
+weekly, actions after a 14-day cooldown and npm packages after 7; workflows start with `permissions: {}` or `contents: read` and
 each job requests only what it needs.
 
 ## 11. Deployment
@@ -517,7 +518,7 @@ and is covered by `pnpm test:edge`.
 | Other headers               | `nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` per app                                                                                                  |
 | Indexing                    | `X-Robots-Tag: noindex, nofollow` on app, admin and beta marketing                                                                                                                        |
 | Origin isolation            | Separate origin per app; S3 reachable only through CloudFront OAC                                                                                                                         |
-| Session tokens              | `localStorage` under legacy keys, isolated from marketing scripts ([token-storage.md](security/token-storage.md))                                                                         |
+| Session tokens              | Refresh token in an HttpOnly cookie, access token in memory ([token-storage.md](security/token-storage.md))                                                                               |
 | Untrusted URLs              | `safeUrl` for user links, `safeNext` for redirect targets                                                                                                                                 |
 | Input and response handling | Zod parsing of every API response                                                                                                                                                         |
 | Supply chain                | SHA-pinned actions, Dependabot with cooldown, 24-hour install delay, `onlyBuiltDependencies` allowlist                                                                                    |
