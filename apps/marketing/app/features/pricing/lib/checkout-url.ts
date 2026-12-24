@@ -1,9 +1,8 @@
 import { type Locale, localePath } from "@workspace/i18n"
+import type { PricingPlan } from "@workspace/api/plans"
 
 import { appLinks } from "@/lib/app-links"
 import { PAGES } from "@/lib/pages"
-
-import type { PricingPlan } from "./plans"
 
 const topUpKey = (credits: number) => `${credits}-credits`
 

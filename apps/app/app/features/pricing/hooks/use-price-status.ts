@@ -1,7 +1,6 @@
 import type { UseQueryResult } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
-
-import { priceStatus, SLOW_AFTER_MS } from "../lib/price-status"
+import { priceStatus, SLOW_AFTER_MS } from "@workspace/api/price-status"
 
 export function usePriceStatus(query: UseQueryResult) {
   const [slow, setSlow] = useState(false)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { priceStatus } from "./price-status"
+import { priceStatus } from "../src/price-status.ts"
 
 const base = {
   hasData: false,

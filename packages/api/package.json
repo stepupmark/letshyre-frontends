@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./plans": "./src/plans.ts",
+    "./price-status": "./src/price-status.ts",
     "./public": "./src/public/index.ts",
     "./table-params": "./src/table-params.ts"
   },

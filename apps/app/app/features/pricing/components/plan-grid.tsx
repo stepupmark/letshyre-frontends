@@ -7,11 +7,11 @@ import {
   ShieldCheckIcon,
 } from "lucide-react"
 import { useId } from "react"
+import { sharedRate } from "@workspace/api/plans"
+import { isPricePending } from "@workspace/api/price-status"
 
 import { useMoney } from "../hooks/use-money"
 import { usePlans } from "../hooks/use-plans"
-import { sharedRate } from "../lib/plans"
-import { isPricePending } from "../lib/price-status"
 import { PlanCard } from "./plan-card"
 import { PriceNotice } from "./price-notice"
 import { Container } from "./section"

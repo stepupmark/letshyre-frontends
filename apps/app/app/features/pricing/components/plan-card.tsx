@@ -10,13 +10,13 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 import { CheckIcon } from "lucide-react"
+import type { PricingPlan } from "@workspace/api/plans"
 
 import { AppLink } from "@/components/app-link"
 import { buttonLink } from "@/lib/button-link"
 
 import { usePlanCopy } from "../hooks/use-plan-copy"
 import { planHref } from "../lib/checkout-url"
-import type { PricingPlan } from "../lib/plans"
 import { Price } from "./price"
 
 function PlanLink({ plan, label }: { plan: PricingPlan; label: string }) {

@@ -1,4 +1,5 @@
-import { mergePlans, PLANS } from "../lib/plans"
+import { mergePlans, PLANS } from "@workspace/api/plans"
+
 import { useCreditPrice, usePublicPlans } from "../queries/pricing.queries"
 import { usePriceStatus } from "./use-price-status"
 

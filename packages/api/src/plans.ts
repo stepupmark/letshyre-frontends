@@ -1,9 +1,9 @@
-import type { Plan } from "@workspace/api/public"
+import type { Plan } from "./public/index.ts"
 
 type Billing = "free" | "credits" | "custom"
 
 export interface PricingPlan {
-  /** The plan slug, also the `?checkout=` key in billing. */
+  /** Also the `?checkout=` key in billing. */
   id: string
   billing: Billing
   credits: number | null
@@ -35,7 +35,7 @@ const plan = (
   ...values,
 })
 
-// what each plan includes beyond the API; shown until live plans load
+// shown until live plans load, and in marketing's prerendered page
 export const PLANS: PricingPlan[] = [
   plan({
     id: "free",

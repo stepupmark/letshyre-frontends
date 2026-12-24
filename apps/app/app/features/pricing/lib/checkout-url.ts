@@ -1,9 +1,8 @@
 import type { Locale } from "@workspace/i18n"
 import { href } from "react-router"
+import type { PricingPlan } from "@workspace/api/plans"
 
 import { sitePage } from "@/lib/site"
-
-import type { PricingPlan } from "./plans"
 
 const checkout = (key: string) =>
   `${href("/employer/billing")}?checkout=${encodeURIComponent(key)}`

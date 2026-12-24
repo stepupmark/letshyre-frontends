@@ -3,14 +3,14 @@ import { buttonVariants } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
 import { CoinsIcon } from "lucide-react"
 import { useId } from "react"
+import { priceForCredits, TOP_UPS } from "@workspace/api/plans"
+import { isPricePending } from "@workspace/api/price-status"
 
 import { Section, SectionHeader } from "@/components/section"
 
 import { useMoney } from "../hooks/use-money"
 import { useCreditCost } from "../hooks/use-plans"
 import { topUpHref } from "../lib/checkout-url"
-import { priceForCredits, TOP_UPS } from "../lib/plans"
-import { isPricePending } from "../lib/price-status"
 import { Price } from "./price"
 import { PriceNotice } from "./price-notice"
 

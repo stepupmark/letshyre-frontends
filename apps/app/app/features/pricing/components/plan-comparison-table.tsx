@@ -11,14 +11,14 @@ import {
 } from "@workspace/ui/components/table"
 import { CheckIcon } from "lucide-react"
 import { useId, useState } from "react"
-
-import { usePlanCopy } from "../hooks/use-plan-copy"
-import { usePlans } from "../hooks/use-plans"
 import {
   COMPARISON_ROWS,
   comparisonValue,
   type ComparisonValue,
-} from "../lib/plans"
+} from "@workspace/api/plans"
+
+import { usePlanCopy } from "../hooks/use-plan-copy"
+import { usePlans } from "../hooks/use-plans"
 import { Section, SectionHeader } from "./section"
 
 const COL = "col"
