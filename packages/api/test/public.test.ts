@@ -206,6 +206,7 @@ describe("desktop app", () => {
       available: false,
       version: null,
       filename: null,
+      sizeBytes: null,
     })
   })
 
@@ -219,6 +220,7 @@ describe("desktop app", () => {
             available: true,
             version: "1.4.0",
             original_filename: "LetsHyre.exe",
+            file_size_bytes: 114943211,
           },
         })
       ),
@@ -230,6 +232,7 @@ describe("desktop app", () => {
       available: true,
       version: "1.4.0",
       filename: "LetsHyre.exe",
+      sizeBytes: 114943211,
     })
     expect(await getLatestRelease(client(), "mac")).toBeNull()
   })

@@ -1,107 +1,45 @@
-import { Trans, useFormat, useTranslation } from "@workspace/i18n/react"
-import { cn } from "@workspace/ui/lib/utils"
-import { CheckIcon } from "lucide-react"
-import { useId } from "react"
-import { Link } from "react-router"
+import { useFormat, useTranslation } from "@workspace/i18n/react"
 
-import { SectionHeader } from "@/components/section"
-import { useAppLinks } from "@/hooks/use-app-links"
+import { useWindowsRelease } from "../queries/releases.queries"
+import { DownloadSection } from "./download-section"
 
-import { useDownloadState } from "../hooks/use-download-state"
-import { StepArt, type StepId } from "./art/step-art"
-
-const STEPS = ["download", "install", "interview"] as const satisfies StepId[]
+const STEPS = ["run", "signIn", "take"] as const
 
 export function InstallSteps() {
-  const links = useAppLinks()
   const { t } = useTranslation("download")
   const format = useFormat()
-  const { started } = useDownloadState()
-  const titleId = useId()
+  const { release } = useWindowsRelease()
 
   return (
-    <section
-      id="install"
-      aria-labelledby={titleId}
-      className="flex flex-col gap-8"
-    >
-      <SectionHeader id={titleId} title={t("install.title")} />
-      <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
-        <span
-          aria-hidden
-          className="grow-in absolute inset-s-9 inset-e-[calc(100%/3-4rem/3)] top-4.5 h-px origin-left bg-border max-md:hidden rtl:origin-right"
-        >
-          <span
-            className={cn(
-              "absolute inset-0 origin-left bg-primary transition-[scale] duration-700 ease-out motion-reduce:transition-none rtl:origin-right",
-              started ? "scale-x-50" : "scale-x-0"
-            )}
-          />
-        </span>
-        {STEPS.map((id, index) => {
-          const done = started && id === "download"
-          const next = started && id === "install"
-          return (
-            <li key={id} className="group/step reveal flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "relative grid size-9 place-items-center rounded-full border bg-background text-sm font-semibold tabular-nums transition-colors duration-300",
-                    done &&
-                      "border-transparent bg-primary text-primary-foreground",
-                    next &&
-                      "ring-once border-brand bg-brand-muted text-brand-text"
-                  )}
+    <DownloadSection id="install" title={t("install.title")}>
+      <ol className="flex flex-col">
+        {STEPS.map((id, index) => (
+          <li key={id} className="group/step flex gap-4">
+            <div aria-hidden className="flex flex-col items-center">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-muted text-sm font-semibold text-brand-text tabular-nums">
+                {format.number(index + 1)}
+              </span>
+              <span className="w-px flex-1 bg-border group-last/step:hidden" />
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-1 pb-8 group-last/step:pb-0">
+              <h3 className="text-lg/8 font-semibold tracking-tight wrap-break-word">
+                {t(`install.${id}.title`)}
+              </h3>
+              <p className="max-w-prose text-base/6 text-pretty text-muted-foreground">
+                {t(`install.${id}.body`)}
+              </p>
+              {id === "run" && release?.filename && (
+                <bdi
+                  dir="ltr"
+                  className="mt-2 w-fit max-w-full rounded-lg border bg-muted/40 px-3 py-1.5 text-sm wrap-anywhere"
                 >
-                  {done ? (
-                    <CheckIcon className="pop size-4" strokeWidth={3} />
-                  ) : (
-                    format.number(index + 1, { minimumIntegerDigits: 2 })
-                  )}
-                </span>
-                {next && (
-                  <span className="rise relative bg-background pe-2 text-sm font-medium text-brand-text">
-                    {t("next.badge")}
-                  </span>
-                )}
-              </div>
-              <div
-                className={cn(
-                  "rounded-2xl border bg-muted/40 p-4 transition-colors duration-500",
-                  next && "border-brand/40 bg-brand-muted/40"
-                )}
-              >
-                <StepArt step={id} active={done || next} />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-lg/7 font-semibold tracking-tight wrap-break-word">
-                  {t(`steps.${id}`)}
-                </h3>
-                <p className="text-base/6 text-pretty text-muted-foreground">
-                  {id === "interview" ? (
-                    <Trans
-                      t={t}
-                      i18nKey="install.interview"
-                      components={{
-                        signIn: (
-                          <Link
-                            to={links.candidateSignIn}
-                            reloadDocument
-                            className="text-link"
-                          />
-                        ),
-                      }}
-                    />
-                  ) : (
-                    t(`install.${id}`)
-                  )}
-                </p>
-              </div>
-            </li>
-          )
-        })}
+                  {release.filename}
+                </bdi>
+              )}
+            </div>
+          </li>
+        ))}
       </ol>
-    </section>
+    </DownloadSection>
   )
 }

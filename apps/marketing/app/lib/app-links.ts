@@ -15,7 +15,6 @@ export const appLinks = (lang: Locale) => ({
   getStarted: app("/", lang),
   employerRegister: app("/employer/register", lang),
   candidateRegister: app("/candidate/register", lang),
-  candidateSignIn: app("/candidate/sign-in", lang),
   checkout: (key: string) =>
     app(`/employer/billing?checkout=${encodeURIComponent(key)}`, lang),
 })

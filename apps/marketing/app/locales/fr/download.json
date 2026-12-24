@@ -1,62 +1,72 @@
 {
-  "title": "Téléchargez l'application d'entretien LetsHyre",
-  "subtitle": "Obtenez l'application de bureau sécurisée pour passer votre entretien dans de bonnes conditions, sans interruption ni distraction.",
-  "platforms": {
-    "title": "Choisissez votre plateforme"
-  },
-  "features": {
-    "distractionFree": "Lance l'entretien en plein écran",
-    "stable": "Vérifie les applications bloquées avant de commencer",
-    "secure": "Surveillance par caméra, micro et écran"
-  },
-  "loading": "Recherche de la dernière version…",
-  "comingSoon": "Bientôt disponible",
-  "retry": "Réessayer",
+  "title": "Téléchargez l'<hl>application d'entretien LetsHyre</hl>",
+  "subtitle": "Les entretiens se déroulent dans cette application, pas dans un navigateur. Installez-la avant le jour de l'entretien.",
+  "downloadFor": "Télécharger pour {{os}}",
+  "started": "Le téléchargement devrait commencer dans un instant. Sinon, <again>réessayez</again>.",
+  "seeSteps": "Voir les étapes",
   "copyLink": "Copier le lien de cette page",
   "copied": "Lien copié",
-  "next": {
-    "body": "Le téléchargement a commencé. Ouvrez ensuite le programme d'installation depuis vos téléchargements.",
-    "link": "Voir les étapes",
-    "badge": "Étape suivante"
-  },
-  "downloadFor": "Télécharger pour {{os}}",
-  "steps": {
-    "download": "Télécharger",
-    "install": "Installer",
-    "interview": "Entretien"
-  },
-  "os": {
-    "windows": "Windows",
-    "mac": "macOS"
-  },
   "release": {
-    "detected": "Votre ordinateur",
     "version": "Version {{version}}",
-    "notYet": "Pas encore disponible",
-    "error": "Impossible de vérifier la dernière version.",
     "unsupported": "L'application d'entretien fonctionne sur un ordinateur Windows. Ouvrez-y cette page pour la télécharger.",
-    "installer": "Programme d'installation {{type}}"
+    "anyway": "Télécharger quand même le programme d'installation Windows",
+    "none": "Le programme d'installation n'est pas disponible pour le moment. Veuillez réessayer plus tard."
+  },
+  "checks": {
+    "title": "Vérifications avant votre entretien",
+    "apps": "Autres applications fermées",
+    "access": "Caméra, micro et écran autorisés",
+    "face": "Visage comparé à votre photo de profil",
+    "voice": "Échantillon de voix enregistré"
+  },
+  "before": {
+    "title": "Avant l'installation",
+    "computer": {
+      "title": "Un ordinateur Windows",
+      "desc": "Il lui faut une caméra et un micro qui fonctionnent. L'application ne fonctionne pas sur téléphone ni sur tablette."
+    },
+    "profile": {
+      "title": "Un profil candidat complet",
+      "desc": "L'application compare votre visage à votre photo de profil. Nouveau sur LetsHyre ? <register>Créez d'abord un compte</register>."
+    },
+    "internet": {
+      "title": "Une connexion internet stable",
+      "desc": "Vos réponses et l'enregistrement sont envoyés pendant l'entretien."
+    }
   },
   "install": {
-    "title": "Du téléchargement à l'entretien",
-    "download": "Enregistrez le programme d'installation depuis cette page. C'est un seul fichier.",
-    "install": "Ouvrez le fichier et suivez les instructions. Windows peut vous demander de confirmer avant de l'exécuter.",
-    "interview": "Ouvrez LetsHyre, <signIn>connectez-vous</signIn> avec votre compte candidat et cliquez sur « Take Interview »."
+    "title": "Installez et connectez-vous",
+    "run": {
+      "title": "Installez l'application",
+      "body": "Ouvrez le fichier et suivez les instructions. Windows peut vous demander de confirmer avant de l'exécuter."
+    },
+    "signIn": {
+      "title": "Connectez-vous",
+      "body": "Ouvrez LetsHyre et connectez-vous avec votre compte candidat. Utilisez la même adresse e-mail et le même mot de passe que sur le site."
+    },
+    "take": {
+      "title": "Cliquez sur « Take Interview »",
+      "body": "Les vérifications passent en premier, puis l'entretien commence. Vous avez 3 entretiens au total : lancez-vous quand vous avez du temps et une pièce calme."
+    }
   },
   "faq": {
     "title": "Questions fréquentes",
     "items": [
       {
-        "q": "Quels ordinateurs sont pris en charge ?",
-        "a": "Les ordinateurs Windows. La version macOS arrive bientôt et cette page la proposera dès qu'elle sera prête."
+        "q": "Que faire si le téléchargement ne démarre pas ?",
+        "a": "Cliquez à nouveau sur le bouton de téléchargement. Si rien ne se passe, essayez un autre navigateur ou un autre réseau. Certains réseaux d'entreprise bloquent les programmes d'installation."
       },
       {
-        "q": "Qu'utilise l'application pendant l'entretien ?",
-        "a": "Votre caméra, votre micro et votre écran, pour que l'entretien puisse être surveillé. Avant de commencer, elle vérifie aussi qu'aucune application bloquée n'est ouverte."
+        "q": "Que faire si Windows bloque le programme d'installation ?",
+        "a": "Vérifiez que vous l'avez téléchargé depuis cette page, puis réessayez. S'il reste bloqué, envoyez-nous une capture d'écran du message."
       },
       {
-        "q": "Ai-je besoin d'un compte ?",
-        "a": "Oui. Connectez-vous avec le compte candidat utilisé pour postuler, puis cliquez sur « Take Interview »."
+        "q": "Puis-je utiliser un Mac ou un téléphone ?",
+        "a": "Pas encore. L'application fonctionne uniquement sur les ordinateurs Windows. Une version Mac est prévue. Les téléphones et les tablettes ne sont pas pris en charge."
+      },
+      {
+        "q": "Qu'enregistre l'application ?",
+        "a": "Votre caméra, votre micro et votre écran pendant l'entretien. Les employeurs qui débloquent votre profil peuvent voir l'enregistrement."
       },
       {
         "q": "Comment désinstaller l'application ?",

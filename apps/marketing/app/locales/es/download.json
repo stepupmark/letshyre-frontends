@@ -1,62 +1,72 @@
 {
-  "title": "Descarga la app de entrevistas de LetsHyre",
-  "subtitle": "Consigue la aplicación de escritorio segura para hacer tu entrevista de forma estable y sin distracciones.",
-  "platforms": {
-    "title": "Elige tu plataforma"
-  },
-  "features": {
-    "distractionFree": "Ejecuta la entrevista a pantalla completa",
-    "stable": "Comprueba si hay aplicaciones bloqueadas antes de empezar",
-    "secure": "Supervisada con cámara, micrófono y pantalla"
-  },
-  "loading": "Buscando la última versión…",
-  "comingSoon": "Próximamente",
-  "retry": "Reintentar",
+  "title": "Descarga la <hl>app de entrevistas de LetsHyre</hl>",
+  "subtitle": "Las entrevistas se hacen en esta app, no en el navegador. Instálala antes del día de la entrevista.",
+  "downloadFor": "Descargar para {{os}}",
+  "started": "La descarga debería empezar en unos instantes. Si no empieza, <again>inténtalo de nuevo</again>.",
+  "seeSteps": "Ver los pasos",
   "copyLink": "Copiar el enlace de esta página",
   "copied": "Enlace copiado",
-  "next": {
-    "body": "La descarga ha empezado. Ahora abre el instalador desde tus descargas.",
-    "link": "Ver los pasos",
-    "badge": "Siguiente"
-  },
-  "downloadFor": "Descargar para {{os}}",
-  "steps": {
-    "download": "Descarga",
-    "install": "Instalación",
-    "interview": "Entrevista"
-  },
-  "os": {
-    "windows": "Windows",
-    "mac": "macOS"
-  },
   "release": {
-    "detected": "Tu ordenador",
     "version": "Versión {{version}}",
-    "notYet": "Aún no disponible",
-    "error": "No pudimos comprobar la última versión.",
     "unsupported": "La aplicación de entrevistas funciona en un ordenador con Windows. Abre esta página allí para descargarla.",
-    "installer": "Instalador {{type}}"
+    "anyway": "Descargar el instalador de Windows de todos modos",
+    "none": "El instalador no está disponible ahora mismo. Vuelve a intentarlo más tarde."
+  },
+  "checks": {
+    "title": "Comprobaciones antes de la entrevista",
+    "apps": "Otras apps cerradas",
+    "access": "Cámara, micrófono y pantalla permitidos",
+    "face": "Rostro comparado con tu foto de perfil",
+    "voice": "Muestra de voz grabada"
+  },
+  "before": {
+    "title": "Antes de instalar",
+    "computer": {
+      "title": "Un ordenador con Windows",
+      "desc": "Necesita una cámara y un micrófono que funcionen. La app no funciona en móviles ni tabletas."
+    },
+    "profile": {
+      "title": "Un perfil de candidato completo",
+      "desc": "La app compara tu rostro con tu foto de perfil. ¿Es tu primera vez en LetsHyre? <register>Crea una cuenta</register> primero."
+    },
+    "internet": {
+      "title": "Una conexión a internet estable",
+      "desc": "Tus respuestas y la grabación se suben durante la entrevista."
+    }
   },
   "install": {
-    "title": "De la descarga a la entrevista",
-    "download": "Guarda el instalador desde esta página. Es un solo archivo.",
-    "install": "Abre el archivo y sigue las indicaciones. Windows puede pedirte que confirmes antes de ejecutarlo.",
-    "interview": "Abre LetsHyre, <signIn>inicia sesión</signIn> con tu cuenta de candidato y haz clic en «Take Interview»."
+    "title": "Instala e inicia sesión",
+    "run": {
+      "title": "Instala la app",
+      "body": "Abre el archivo y sigue las indicaciones. Windows puede pedirte que confirmes antes de ejecutarlo."
+    },
+    "signIn": {
+      "title": "Inicia sesión",
+      "body": "Abre LetsHyre e inicia sesión con tu cuenta de candidato. Usa el mismo correo y la misma contraseña que en el sitio web."
+    },
+    "take": {
+      "title": "Haz clic en «Take Interview»",
+      "body": "Primero van las comprobaciones y después la entrevista. Tienes 3 entrevistas en total, así que empieza cuando tengas tiempo y una habitación tranquila."
+    }
   },
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
       {
-        "q": "¿Qué ordenadores son compatibles?",
-        "a": "Los ordenadores con Windows. La versión para macOS está en camino y esta página la ofrecerá en cuanto esté lista."
+        "q": "¿Qué hago si la descarga no empieza?",
+        "a": "Haz clic otra vez en el botón de descarga. Si no pasa nada, prueba con otro navegador u otra red. Algunas redes de oficina bloquean los instaladores."
       },
       {
-        "q": "¿Qué usa la app durante la entrevista?",
-        "a": "Tu cámara, tu micrófono y tu pantalla, para que la entrevista pueda supervisarse. Antes de empezar, también comprueba que no haya apps bloqueadas abiertas."
+        "q": "¿Qué hago si Windows bloquea el instalador?",
+        "a": "Comprueba que lo descargaste de esta página e inténtalo de nuevo. Si sigue bloqueado, envíanos una captura del mensaje."
       },
       {
-        "q": "¿Necesito una cuenta?",
-        "a": "Sí. Inicia sesión con la cuenta de candidato con la que te postulaste y haz clic en «Take Interview»."
+        "q": "¿Puedo usar un Mac o un móvil?",
+        "a": "Todavía no. La app solo funciona en ordenadores con Windows. Está prevista una versión para Mac. Los móviles y las tabletas no son compatibles."
+      },
+      {
+        "q": "¿Qué graba la app?",
+        "a": "Tu cámara, tu micrófono y tu pantalla durante la entrevista. Las empresas que desbloquean tu perfil pueden ver la grabación."
       },
       {
         "q": "¿Cómo desinstalo la aplicación?",

@@ -97,7 +97,7 @@ carries the page language in `?lang=<locale>`. The app removes the parameter and
 | Pricing: Free plan "Start free"                  | `/employer/register`                   |                                                                                                 |
 | Pricing: buy plan / top-up                       | `/employer/billing?checkout=<key>`     | `<key>` = plan id or `<n>-credits`. Signed-out users sign in and return here.                   |
 | Pricing: Custom "Talk to sales"                  | marketing `/:lang/contact?topic=sales` | Stays on marketing                                                                              |
-| Download page: "Sign in" mention                 | `/candidate/sign-in`                    | The candidate sign-in page                                                                      |
+| Download page: "Create an account" | `/candidate/register` | For visitors without a candidate account |
 
 Both sites share `lh_locale` on `.letshyre.ai`.
 

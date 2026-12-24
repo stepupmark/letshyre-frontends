@@ -1,62 +1,72 @@
 {
-  "title": "Download de LetsHyre-interviewapp",
-  "subtitle": "Download de beveiligde desktopapp en doe uw interview in een stabiele omgeving zonder afleiding.",
-  "platforms": {
-    "title": "Kies uw platform"
-  },
-  "features": {
-    "distractionFree": "Toont het interview schermvullend",
-    "stable": "Controleert vooraf op geblokkeerde apps",
-    "secure": "Toezicht via camera, microfoon en scherm"
-  },
-  "loading": "Nieuwste versie controleren…",
-  "comingSoon": "Binnenkort beschikbaar",
-  "retry": "Opnieuw proberen",
+  "title": "Download de <hl>LetsHyre-interviewapp</hl>",
+  "subtitle": "Interviews vinden plaats in deze app, niet in een browser. Installeer de app vóór de dag van uw interview.",
+  "downloadFor": "Downloaden voor {{os}}",
+  "started": "De download start over enkele ogenblikken. Zo niet, <again>probeer het opnieuw</again>.",
+  "seeSteps": "Bekijk de stappen",
   "copyLink": "Link naar deze pagina kopiëren",
   "copied": "Link gekopieerd",
-  "next": {
-    "body": "De download is gestart. Open daarna het installatiebestand uit uw downloads.",
-    "link": "Bekijk de stappen",
-    "badge": "Volgende stap"
-  },
-  "downloadFor": "Downloaden voor {{os}}",
-  "steps": {
-    "download": "Downloaden",
-    "install": "Installeren",
-    "interview": "Interview"
-  },
-  "os": {
-    "windows": "Windows",
-    "mac": "macOS"
-  },
   "release": {
-    "detected": "Uw computer",
     "version": "Versie {{version}}",
-    "notYet": "Nog niet beschikbaar",
-    "error": "We konden de nieuwste versie niet controleren.",
     "unsupported": "De interviewapp werkt op een Windows-computer. Open deze pagina daar om de app te downloaden.",
-    "installer": "{{type}}-installatiebestand"
+    "anyway": "Windows-installatieprogramma toch downloaden",
+    "none": "Het installatieprogramma is nu niet beschikbaar. Probeer het later opnieuw."
+  },
+  "checks": {
+    "title": "Controles vóór uw interview",
+    "apps": "Andere apps gesloten",
+    "access": "Camera, microfoon en scherm toegestaan",
+    "face": "Gezicht vergeleken met uw profielfoto",
+    "voice": "Stemopname gemaakt"
+  },
+  "before": {
+    "title": "Voordat u installeert",
+    "computer": {
+      "title": "Een Windows-computer",
+      "desc": "Een werkende camera en microfoon zijn nodig. De app werkt niet op telefoons of tablets."
+    },
+    "profile": {
+      "title": "Een volledig kandidaatprofiel",
+      "desc": "De app vergelijkt uw gezicht met uw profielfoto. Nieuw bij LetsHyre? <register>Maak eerst een account aan</register>."
+    },
+    "internet": {
+      "title": "Een stabiele internetverbinding",
+      "desc": "Uw antwoorden en opname worden tijdens het interview geüpload."
+    }
   },
   "install": {
-    "title": "Van download tot interview",
-    "download": "Sla het installatieprogramma op vanaf deze pagina. Het is één bestand.",
-    "install": "Open het bestand en volg de stappen. Windows kan om bevestiging vragen voordat het bestand wordt uitgevoerd.",
-    "interview": "Open LetsHyre, <signIn>log in</signIn> met uw kandidaataccount en klik op ‘Take Interview’."
+    "title": "Installeren en inloggen",
+    "run": {
+      "title": "Installeer de app",
+      "body": "Open het bestand en volg de stappen. Windows kan om bevestiging vragen voordat het bestand wordt uitgevoerd."
+    },
+    "signIn": {
+      "title": "Log in",
+      "body": "Open LetsHyre en log in met uw kandidaataccount. Gebruik hetzelfde e-mailadres en wachtwoord als op de website."
+    },
+    "take": {
+      "title": "Klik op ‘Take Interview’",
+      "body": "Eerst komen de controles, daarna het interview. U hebt in totaal 3 interviews, dus begin als u tijd en een rustige ruimte hebt."
+    }
   },
   "faq": {
     "title": "Veelgestelde vragen",
     "items": [
       {
-        "q": "Welke computers worden ondersteund?",
-        "a": "Windows-computers. De macOS-versie komt eraan. Zodra die klaar is, kunt u hem op deze pagina downloaden."
+        "q": "Wat als de download niet start?",
+        "a": "Klik nogmaals op de downloadknop. Gebeurt er niets, probeer dan een andere browser of een ander netwerk. Sommige kantoornetwerken blokkeren installatieprogramma's."
       },
       {
-        "q": "Wat gebruikt de app tijdens het interview?",
-        "a": "Uw camera, microfoon en scherm, zodat er toezicht op het interview is. Voordat u begint, controleert de app ook of er geen geblokkeerde apps draaien."
+        "q": "Wat als Windows het installatieprogramma blokkeert?",
+        "a": "Controleer of u het van deze pagina hebt gedownload en probeer het opnieuw. Blijft het geblokkeerd, stuur ons dan een schermafbeelding van de melding."
       },
       {
-        "q": "Heb ik een account nodig?",
-        "a": "Ja. Log in met het kandidaataccount waarmee u hebt gesolliciteerd en klik op ‘Take Interview’."
+        "q": "Kan ik een Mac of telefoon gebruiken?",
+        "a": "Nog niet. De app werkt alleen op Windows-computers. Een Mac-versie is gepland. Telefoons en tablets worden niet ondersteund."
+      },
+      {
+        "q": "Wat neemt de app op?",
+        "a": "Uw camera, microfoon en scherm tijdens het interview. Werkgevers die uw profiel ontgrendelen, kunnen de opname bekijken."
       },
       {
         "q": "Hoe verwijder ik de app?",

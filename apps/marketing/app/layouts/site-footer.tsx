@@ -23,7 +23,7 @@ export function SiteFooter() {
   const pagePath = usePagePath()
 
   return (
-    <footer className="border-t print:hidden">
+    <footer className="border-t print:hidden [&:lang(ko)]:break-keep">
       <Container className="flex flex-col gap-10 pt-12 pb-10 sm:pt-16 sm:pb-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="flex max-w-sm flex-col gap-4 lg:col-span-4">

@@ -11,12 +11,14 @@ const releaseSchema = z
     available: z.boolean().default(false),
     version: z.string().nullish(),
     original_filename: z.string().nullish(),
+    file_size_bytes: z.number().positive().nullish().catch(null),
   })
   .transform((r) => ({
     platform: r.platform,
     available: r.available,
     version: r.version ?? null,
     filename: r.original_filename ?? null,
+    sizeBytes: r.file_size_bytes ?? null,
   }))
 
 export type DesktopRelease = z.output<typeof releaseSchema>

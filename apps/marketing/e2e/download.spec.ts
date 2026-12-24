@@ -9,18 +9,20 @@ const envelope = (data: unknown) => ({
   body: JSON.stringify({ success: true, data }),
 })
 
-async function mockReleases(page: Page, windows: "ok" | "fail" = "ok") {
-  await page.route("**/commonapp/v1/desktop_app/windows/latest/", (route) =>
-    windows === "ok"
+const installer = /\/commonapp\/v1\/desktop_app\/windows\/download\/$/
+
+const mockRelease = (page: Page, ok = true) =>
+  page.route("**/commonapp/v1/desktop_app/windows/latest/", (route) =>
+    ok
       ? route.fulfill(
           envelope([
             {
               platform: "windows",
               available: true,
-              version: "1.4.4",
-              original_filename: "LetsHyre-Setup-1.4.4.exe",
+              version: "1.4.9",
+              original_filename: "LetsHyre-Setup-1.4.9.exe",
+              file_size_bytes: 114943211,
             },
-            { platform: "mac", available: false },
           ])
         )
       : route.fulfill({
@@ -28,55 +30,71 @@ async function mockReleases(page: Page, windows: "ok" | "fail" = "ok") {
           headers: { "access-control-allow-origin": "*" },
         })
   )
-  await page.route("**/commonapp/v1/desktop_app/mac/latest/", (route) =>
-    route.fulfill({
-      status: 404,
-      contentType: "application/json",
-      headers: { "access-control-allow-origin": "*" },
-      body: JSON.stringify({ success: false, message: "Not found" }),
-    })
-  )
-}
 
-test("offers the Windows installer and marks macOS as coming soon", async ({
+const visitFrom = (page: Page, platform: string, mobile = false) =>
+  page.addInitScript(
+    (hints) => {
+      Object.defineProperty(navigator, "userAgentData", { get: () => hints })
+    },
+    { platform, mobile }
+  )
+
+test("offers the installer with its version and size on Windows", async ({
   page,
 }) => {
-  await mockReleases(page)
+  await visitFrom(page, "Windows")
+  await mockRelease(page)
   await page.goto("/en/download")
 
-  const windows = page.getByRole("group", { name: "Windows" })
-  const link = windows.getByRole("link", { name: "Download for Windows" })
-  await expect(link).toHaveAttribute(
-    "href",
-    /\/commonapp\/v1\/desktop_app\/windows\/download\/$/
-  )
-  await expect(windows.getByText("Version 1.4.4")).toBeVisible()
   await expect(
-    page.getByRole("group", { name: "macOS" }).getByText("Coming Soon")
-  ).toBeVisible()
-
+    page.getByRole("link", { name: "Download for Windows" })
+  ).toHaveAttribute("href", installer)
+  await expect(page.getByText(/^Version 1\.4\.9/)).toHaveText(
+    "Version 1.4.9 · 110 MB"
+  )
+  await expect(page.getByText("LetsHyre-Setup-1.4.9.exe")).toBeVisible()
   await axe(page)
 })
 
-test("shows a retry when releases can't be loaded", async ({ page }) => {
-  await mockReleases(page, "fail")
+test("keeps the installer when the release lookup fails", async ({ page }) => {
+  await visitFrom(page, "Windows")
+  await mockRelease(page, false)
+  const failed = page.waitForResponse("**/windows/latest/")
   await page.goto("/en/download")
+  await failed
 
-  const windows = page.getByRole("group", { name: "Windows" })
   await expect(
-    windows.getByRole("button", { name: "Retry Windows" })
-  ).toBeVisible({
-    timeout: 10_000,
-  })
+    page.getByRole("link", { name: "Download for Windows" })
+  ).toHaveAttribute("href", installer)
 })
 
-test("links sign in to the candidate app", async ({ page }) => {
-  await mockReleases(page)
+for (const [name, platform, mobile] of [
+  ["a Mac", "macOS", false],
+  ["a phone", "Android", true],
+] as const) {
+  test(`sends ${name} to a Windows computer`, async ({ page }) => {
+    await visitFrom(page, platform, mobile)
+    await mockRelease(page)
+    await page.goto("/en/download")
+
+    await expect(page.getByText(/runs on a Windows computer/)).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: "Download for Windows" })
+    ).toHaveCount(0)
+  })
+}
+
+test("links to candidate registration", async ({ page }) => {
+  await mockRelease(page)
   await page.goto("/en/download")
-  await expect(page.getByRole("link", { name: "sign in" })).toHaveAttribute(
-    "href",
-    /\/candidate\/sign-in\?lang=en$/
-  )
+  await expect(
+    page.getByRole("main").getByRole("link", { name: "Create an account" })
+  ).toHaveAttribute("href", /\/candidate\/register\?lang=en$/)
+})
+
+test("has the installer link in the prerendered HTML", async ({ request }) => {
+  const html = await (await request.get("/en/download")).text()
+  expect(html).toMatch(/<a [^>]*href="[^"]*\/desktop_app\/windows\/download\/"/)
 })
 
 test("ships SoftwareApplication and FAQ JSON-LD", async ({ request }) => {

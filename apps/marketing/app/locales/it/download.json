@@ -1,62 +1,72 @@
 {
-  "title": "Scarica l'app per i colloqui di LetsHyre",
-  "subtitle": "Scarica l'app desktop sicura per fare il colloquio in un ambiente stabile e senza distrazioni.",
-  "platforms": {
-    "title": "Scegli la tua piattaforma"
-  },
-  "features": {
-    "distractionFree": "Esegue il colloquio a schermo intero",
-    "stable": "Controlla che non ci siano app non consentite",
-    "secure": "Monitorato con fotocamera, microfono e schermo"
-  },
-  "loading": "Verifica dell'ultima versione…",
-  "comingSoon": "Prossimamente",
-  "retry": "Riprova",
+  "title": "Scarica l'<hl>app per i colloqui di LetsHyre</hl>",
+  "subtitle": "I colloqui si svolgono in questa app, non nel browser. Installala prima del giorno del colloquio.",
+  "downloadFor": "Scarica per {{os}}",
+  "started": "Il download dovrebbe iniziare tra un attimo. Se non inizia, <again>riprova</again>.",
+  "seeSteps": "Vedi i passaggi",
   "copyLink": "Copia il link a questa pagina",
   "copied": "Link copiato",
-  "next": {
-    "body": "Il download è iniziato. Ora apri il programma di installazione dai tuoi download.",
-    "link": "Vedi i passaggi",
-    "badge": "Prossimo passaggio"
-  },
-  "downloadFor": "Scarica per {{os}}",
-  "steps": {
-    "download": "Scarica",
-    "install": "Installa",
-    "interview": "Colloquio"
-  },
-  "os": {
-    "windows": "Windows",
-    "mac": "macOS"
-  },
   "release": {
-    "detected": "Il tuo computer",
     "version": "Versione {{version}}",
-    "notYet": "Non ancora disponibile",
-    "error": "Non siamo riusciti a verificare l'ultima versione.",
     "unsupported": "L'app per i colloqui funziona su un computer Windows. Apri questa pagina dal computer per scaricarla.",
-    "installer": "Programma di installazione {{type}}"
+    "anyway": "Scarica comunque il programma di installazione per Windows",
+    "none": "Il programma di installazione non è disponibile al momento. Riprova più tardi."
+  },
+  "checks": {
+    "title": "Controlli prima del colloquio",
+    "apps": "Altre app chiuse",
+    "access": "Fotocamera, microfono e schermo consentiti",
+    "face": "Volto confrontato con la foto del profilo",
+    "voice": "Campione vocale registrato"
+  },
+  "before": {
+    "title": "Prima di installare",
+    "computer": {
+      "title": "Un computer Windows",
+      "desc": "Servono una fotocamera e un microfono funzionanti. L'app non funziona su telefoni o tablet."
+    },
+    "profile": {
+      "title": "Un profilo candidato completo",
+      "desc": "L'app confronta il tuo volto con la foto del profilo. È la prima volta su LetsHyre? <register>Crea prima un account</register>."
+    },
+    "internet": {
+      "title": "Una connessione internet stabile",
+      "desc": "Le risposte e la registrazione vengono caricate durante il colloquio."
+    }
   },
   "install": {
-    "title": "Dal download al colloquio",
-    "download": "Salva il programma di installazione da questa pagina. È un unico file.",
-    "install": "Apri il file e segui le istruzioni. Windows potrebbe chiederti una conferma prima di avviarlo.",
-    "interview": "Apri LetsHyre, <signIn>accedi</signIn> con il tuo account candidato e fai clic su «Take Interview»."
+    "title": "Installa e accedi",
+    "run": {
+      "title": "Installa l'app",
+      "body": "Apri il file e segui le istruzioni. Windows potrebbe chiederti una conferma prima di avviarlo."
+    },
+    "signIn": {
+      "title": "Accedi",
+      "body": "Apri LetsHyre e accedi con il tuo account candidato. Usa la stessa email e la stessa password del sito web."
+    },
+    "take": {
+      "title": "Fai clic su «Take Interview»",
+      "body": "Prima ci sono i controlli, poi il colloquio. Hai 3 colloqui in totale, quindi inizia quando hai tempo e una stanza tranquilla."
+    }
   },
   "faq": {
     "title": "Domande frequenti",
     "items": [
       {
-        "q": "Quali computer sono supportati?",
-        "a": "I computer Windows. La versione per macOS è in arrivo e sarà disponibile in questa pagina appena sarà pronta."
+        "q": "Cosa faccio se il download non inizia?",
+        "a": "Fai di nuovo clic sul pulsante di download. Se non succede nulla, prova un altro browser o un'altra rete. Alcune reti aziendali bloccano i programmi di installazione."
       },
       {
-        "q": "Cosa usa l'app durante il colloquio?",
-        "a": "La fotocamera, il microfono e lo schermo, così il colloquio può essere monitorato. Prima dell'inizio, controlla anche che non siano aperte app non consentite."
+        "q": "Cosa faccio se Windows blocca il programma di installazione?",
+        "a": "Controlla di averlo scaricato da questa pagina, poi riprova. Se è ancora bloccato, inviaci uno screenshot del messaggio."
       },
       {
-        "q": "Mi serve un account?",
-        "a": "Sì. Accedi con l'account candidato che hai usato per candidarti, poi fai clic su «Take Interview»."
+        "q": "Posso usare un Mac o un telefono?",
+        "a": "Non ancora. L'app funziona solo su computer Windows. È prevista una versione per Mac. Telefoni e tablet non sono supportati."
+      },
+      {
+        "q": "Cosa registra l'app?",
+        "a": "La fotocamera, il microfono e lo schermo durante il colloquio. Le aziende che sbloccano il tuo profilo possono guardare la registrazione."
       },
       {
         "q": "Come disinstallo l'app?",

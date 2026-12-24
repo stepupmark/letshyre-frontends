@@ -1,37 +1,16 @@
-import { useTranslation } from "@workspace/i18n/react"
-import { useState } from "react"
-
-import { Container } from "@/components/section"
-
+import { BeforeInstall } from "./components/before-install"
 import { DownloadFaq } from "./components/download-faq"
 import { DownloadHero } from "./components/download-hero"
 import { InstallSteps } from "./components/install-steps"
-import { ReleaseList } from "./components/release-list"
-import { SupportBand } from "./components/support-band"
-import { DownloadState } from "./hooks/use-download-state"
 
 export function DownloadPage() {
-  const { t } = useTranslation("download")
-  const [started, setStarted] = useState(false)
-  const state = {
-    started,
-    start: () => {
-      setStarted(true)
-    },
-  }
-
   return (
-    <DownloadState value={state}>
+    // keeps Korean and Japanese words whole at the end of a line
+    <div className="[&:lang(ja)]:[word-break:auto-phrase] [&:lang(ko)]:break-keep">
       <DownloadHero />
-      <Container className="flex flex-col gap-16 py-12 sm:gap-24 sm:py-20">
-        <ReleaseList />
-        <InstallSteps />
-        <DownloadFaq />
-        <SupportBand />
-      </Container>
-      <p role="status" className="sr-only">
-        {started ? t("next.body") : ""}
-      </p>
-    </DownloadState>
+      <BeforeInstall />
+      <InstallSteps />
+      <DownloadFaq />
+    </div>
   )
 }

@@ -1,62 +1,72 @@
 {
-  "title": "Unduh aplikasi wawancara LetsHyre",
-  "subtitle": "Dapatkan aplikasi desktop yang aman untuk memulai sesi wawancara yang stabil dan bebas gangguan.",
-  "platforms": {
-    "title": "Pilih platform Anda"
-  },
-  "features": {
-    "distractionFree": "Menjalankan wawancara dalam layar penuh",
-    "stable": "Memeriksa aplikasi yang diblokir sebelum mulai",
-    "secure": "Diawasi lewat kamera, mikrofon, dan layar"
-  },
-  "loading": "Memeriksa versi terbaru…",
-  "comingSoon": "Segera hadir",
-  "retry": "Coba lagi",
+  "title": "Unduh <hl>aplikasi wawancara LetsHyre</hl>",
+  "subtitle": "Wawancara berlangsung di aplikasi ini, bukan di browser. Pasang sebelum hari wawancara.",
+  "downloadFor": "Unduh untuk {{os}}",
+  "started": "Unduhan akan segera dimulai. Jika tidak, <again>coba lagi</again>.",
+  "seeSteps": "Lihat langkahnya",
   "copyLink": "Salin tautan halaman ini",
   "copied": "Tautan disalin",
-  "next": {
-    "body": "Unduhan dimulai. Selanjutnya, buka penginstal dari folder unduhan Anda.",
-    "link": "Lihat langkahnya",
-    "badge": "Berikutnya"
-  },
-  "downloadFor": "Unduh untuk {{os}}",
-  "steps": {
-    "download": "Unduh",
-    "install": "Pasang",
-    "interview": "Wawancara"
-  },
-  "os": {
-    "windows": "Windows",
-    "mac": "macOS"
-  },
   "release": {
-    "detected": "Komputer Anda",
     "version": "Versi {{version}}",
-    "notYet": "Belum tersedia",
-    "error": "Kami tidak dapat memeriksa versi terbaru.",
     "unsupported": "Aplikasi wawancara berjalan di komputer Windows. Buka halaman ini di sana untuk mengunduhnya.",
-    "installer": "Penginstal {{type}}"
+    "anyway": "Tetap unduh penginstal Windows",
+    "none": "Penginstal sedang tidak tersedia. Silakan coba lagi nanti."
+  },
+  "checks": {
+    "title": "Pemeriksaan sebelum wawancara",
+    "apps": "Aplikasi lain ditutup",
+    "access": "Kamera, mikrofon, dan layar diizinkan",
+    "face": "Wajah cocok dengan foto profil Anda",
+    "voice": "Sampel suara direkam"
+  },
+  "before": {
+    "title": "Sebelum memasang",
+    "computer": {
+      "title": "Komputer Windows",
+      "desc": "Komputer harus memiliki kamera dan mikrofon yang berfungsi. Aplikasi tidak berjalan di ponsel atau tablet."
+    },
+    "profile": {
+      "title": "Profil kandidat yang lengkap",
+      "desc": "Aplikasi mencocokkan wajah Anda dengan foto profil. Baru di LetsHyre? <register>Buat akun</register> dahulu."
+    },
+    "internet": {
+      "title": "Koneksi internet yang stabil",
+      "desc": "Jawaban dan rekaman Anda diunggah selama wawancara."
+    }
   },
   "install": {
-    "title": "Dari unduhan ke wawancara",
-    "download": "Simpan penginstal dari halaman ini. Hanya satu file.",
-    "install": "Buka file dan ikuti petunjuknya. Windows mungkin meminta konfirmasi sebelum menjalankannya.",
-    "interview": "Buka LetsHyre, <signIn>masuk</signIn> dengan akun kandidat Anda, lalu klik “Take Interview”."
+    "title": "Pasang dan masuk",
+    "run": {
+      "title": "Pasang aplikasi",
+      "body": "Buka file dan ikuti petunjuknya. Windows mungkin meminta konfirmasi sebelum menjalankannya."
+    },
+    "signIn": {
+      "title": "Masuk",
+      "body": "Buka LetsHyre dan masuk dengan akun kandidat Anda. Gunakan email dan kata sandi yang sama seperti di situs web."
+    },
+    "take": {
+      "title": "Klik “Take Interview”",
+      "body": "Pemeriksaan dilakukan lebih dulu, lalu wawancara. Anda memiliki total 3 wawancara, jadi mulailah saat ada waktu dan ruangan yang tenang."
+    }
   },
   "faq": {
     "title": "Pertanyaan umum",
     "items": [
       {
-        "q": "Komputer apa yang didukung?",
-        "a": "Komputer Windows. Versi macOS sedang disiapkan, dan halaman ini akan menyediakannya begitu siap."
+        "q": "Bagaimana jika unduhan tidak dimulai?",
+        "a": "Klik lagi tombol unduh. Jika tidak terjadi apa-apa, coba browser atau jaringan lain. Beberapa jaringan kantor memblokir penginstal."
       },
       {
-        "q": "Apa saja yang digunakan aplikasi selama wawancara?",
-        "a": "Kamera, mikrofon, dan layar Anda, agar wawancara bisa diawasi. Sebelum Anda mulai, aplikasi juga memastikan tidak ada aplikasi terblokir yang sedang berjalan."
+        "q": "Bagaimana jika Windows memblokir penginstal?",
+        "a": "Pastikan Anda mengunduhnya dari halaman ini, lalu coba lagi. Jika masih diblokir, kirimkan tangkapan layar pesannya kepada kami."
       },
       {
-        "q": "Apakah saya perlu akun?",
-        "a": "Ya. Masuk dengan akun kandidat yang Anda gunakan saat melamar, lalu klik “Take Interview”."
+        "q": "Bisakah saya memakai Mac atau ponsel?",
+        "a": "Belum bisa. Aplikasi hanya berjalan di komputer Windows. Versi Mac sudah direncanakan. Ponsel dan tablet tidak didukung."
+      },
+      {
+        "q": "Apa yang direkam aplikasi?",
+        "a": "Kamera, mikrofon, dan layar Anda selama wawancara. Perusahaan yang membuka profil Anda dapat menonton rekamannya."
       },
       {
         "q": "Bagaimana cara mencopot pemasangan aplikasi?",

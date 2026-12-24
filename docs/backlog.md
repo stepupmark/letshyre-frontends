@@ -55,3 +55,16 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
   `employerGuide`) and the RTL check that follows.
 - **Launch:** the remaining hosting steps are in [launch-checklist.md](launch-checklist.md) and
   [deployment.md](deployment.md). Search Console and Bing were verified on 17 Dec.
+
+### Download page
+
+Waiting on details we don't have yet. The page leaves them out or uses a stand-in until then.
+
+- **App screenshots.** The hero draws the pre-interview checks in
+  `features/download/components/art/app-checks.tsx`. Replace the drawing with real screenshots.
+- **Oldest supported Windows version.** Add it to "Before you install".
+- **Installer signing.** Confirm whether the installer is code-signed, then make the "What if Windows
+  blocks the installer?" answer match what people see.
+- **Mac version.** The FAQ says one is planned. Confirm that, or change the answer.
+- **File size.** Check that the live API sends `file_size_bytes`; the size stays hidden without it.
+- **Translation review.** Native speakers haven't checked the page's copy in the 18 other locales.

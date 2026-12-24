@@ -1,12 +1,16 @@
-import { useTranslation } from "@workspace/i18n/react"
-import { CheckIcon } from "lucide-react"
+import { Trans, useTranslation } from "@workspace/i18n/react"
 
 import { PageHeader } from "@/components/section"
 
-import { AppWindow } from "./art/app-window"
-import { DetectedDownload } from "./detected-download"
+import { AppChecks } from "./art/app-checks"
+import { GetInstaller } from "./get-installer"
 
-const FEATURES = ["distractionFree", "stable", "secure"] as const
+// where the title isn't built around an article, the app's name stays on one line if it fits
+const NAME = {
+  hl: (
+    <span className="text-brand [&:lang(ar,bn,hi,ja,kn,ko,ml,ta,te,ur)]:inline-block" />
+  ),
+}
 
 export function DownloadHero() {
   const { t } = useTranslation("download")
@@ -14,21 +18,11 @@ export function DownloadHero() {
   return (
     <PageHeader
       eyebrow={t("meta.crumb")}
-      title={t("title")}
+      title={<Trans t={t} i18nKey="title" components={NAME} />}
       description={t("subtitle")}
-      art={<AppWindow />}
+      art={<AppChecks />}
     >
-      <ul className="mt-1 flex flex-col gap-2.5 text-sm">
-        {FEATURES.map((id) => (
-          <li key={id} className="flex items-center gap-2.5">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-brand-muted text-brand-text">
-              <CheckIcon aria-hidden className="size-3" strokeWidth={3} />
-            </span>
-            {t(`features.${id}`)}
-          </li>
-        ))}
-      </ul>
-      <DetectedDownload />
+      <GetInstaller />
     </PageHeader>
   )
 }
