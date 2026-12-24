@@ -3,21 +3,30 @@ import type { Share } from "../schemas/dashboard.schema"
 function titleCase(value: string) {
   return value
     .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase())
+    .replace(/(?<![\p{L}\p{M}\p{N}'’]|\p{L}\.)\p{L}/gu, (char) =>
+      char.toUpperCase()
+    )
     .trim()
 }
+
+// "C", "C++" and "C#" differ only by symbols; ".NET" by its first dot
+const keyOf = (name: string) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/(?!^)\.|[^\p{L}\p{M}\p{N}+#. ]/gu, "")
 
 /** Merges near-duplicates like "React" / "react" / "Reacts" and sorts by count. */
 export function toShares(
   items: { name: string; count: number; percentage: number }[]
 ): Share[] {
+  const names = new Set(items.map((item) => keyOf(item.name)))
   const merged = new Map<string, Share>()
   for (const item of items) {
-    const key = item.name
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, "")
-      .replace(/s$/, "")
-      .trim()
+    const name = keyOf(item.name)
+    // short names such as "AWS" aren't plurals
+    const singular = name.replace(/(?<=\w{3})s$/, "")
+    const key = names.has(singular) ? singular : name
     const existing = merged.get(key)
     if (existing) {
       existing.count += item.count
