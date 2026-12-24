@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { createHttpClient, payloadOf, type HttpClient } from "@workspace/api"
-import { beforeAll, describe, expect, test } from "vitest"
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest"
 
 import { CONTRACTS, type Asker, type Ids } from "./contracts"
 
@@ -68,6 +68,10 @@ describe.runIf(API)("the live API", () => {
     ids.scorecardId = firstOf(scorecards, "id")
   }, 60_000)
 
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   test.each(CONTRACTS.map((contract) => [contract.fixture, contract] as const))(
     "%s still answers in the shape the app reads",
     async (_name, { schemas, as, path, query }) => {
@@ -75,10 +79,15 @@ describe.runIf(API)("the live API", () => {
       // a record the test accounts don't have, or a read that would change something
       if (!target) return
       const json = payloadOf(await clients[as].get(target, { query }))
+      // rowsOf drops a row it can't read and only logs it, which would pass here
+      const dropped = vi
+        .spyOn(console, "warn")
+        .mockImplementation(() => undefined)
       for (const schema of schemas) {
         const parsed = schema.safeParse(json)
         expect(parsed.error?.issues ?? []).toEqual([])
       }
+      expect(dropped.mock.calls).toEqual([])
     },
     30_000
   )
