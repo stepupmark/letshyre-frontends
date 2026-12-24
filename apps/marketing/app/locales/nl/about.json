@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Cv's klinken allemaal hetzelfde. <hl>Mensen niet.</hl>",
-    "description": "LetsHyre is een AI-wervingsplatform voor ervaren professionals. Kandidaten doen een interview voor hun functie en werkgevers zien vóór het eerste gesprek hoe het ging.",
-    "photo": "Illustratie van een kandidaat die op zijn laptop zijn antwoorden toelicht in een AI-interview."
+    "title": "Werving hoort te beginnen bij <hl>wat mensen kunnen.</hl>",
+    "description": "LetsHyre is een AI-wervingsplatform voor ervaren professionals. Wij zetten het interview voorop, zodat werkgevers vóór het eerste gesprek zien hoe iemand denkt."
   },
-  "story": {
-    "title": "Waarom <hl>LetsHyre bestaat</hl>",
-    "p1": "Lees honderd cv's voor één vacature en ze lopen in elkaar over. Iedereen is resultaatgericht en een echte teamspeler. De persoon die het werk aankan zit in die stapel, maar het cv vertelt u niet wie het is.",
-    "p2": "Daarom zetten wij het interview voorop. Kandidaten beantwoorden hardop vragen over de functie die ze willen, en werkgevers vergelijken hoe mensen denken in plaats van hoe goed ze over zichzelf schrijven.",
-    "p3": "Ook kandidaten hebben er iets aan. Een cv biedt weinig ruimte om te laten zien hoe je een probleem oplost. Een interview geeft die ruimte wel.",
-    "photo": "Illustratie van een stapel cv's onder een vergrootglas."
-  },
-  "today": {
-    "title": "Waar we nu staan",
-    "body": "LetsHyre is in early access en er komen nieuwe functies bij. Mist u iets? Neem dan contact met ons op en vertel ons wat u nodig hebt.",
-    "link": "Neem contact op"
-  },
-  "company": {
-    "title": "Wie er achter LetsHyre zit",
-    "legalName": "Geregistreerd bedrijf",
-    "founded": "Opgericht",
-    "address": "Statutair adres",
-    "phone": "Telefoon",
-    "email": "E-mail",
+  "founder": {
     "linkedin": "Bekijk op LinkedIn"
   },
-  "how": {
-    "title": "Hoe een interview een score wordt",
-    "steps": {
-      "interview": {
-        "title": "De kandidaat antwoordt",
-        "body": "Kandidaten kiezen een functie en antwoorden hardop in onze desktop-app. We nemen camera, microfoon en scherm op en vergelijken een livefoto met de profielfoto."
-      },
-      "score": {
-        "title": "AI beoordeelt elk antwoord",
-        "body": "Elk antwoord wordt beoordeeld op basis van de functie en daarna op duidelijkheid, relevantie en diepgang. Het resultaat is een score van maximaal 100."
-      },
-      "unlock": {
-        "title": "De werkgever controleert het",
-        "body": "Wie een kandidaat ontgrendelt, krijgt de volledige scorecard, de opname, het cv en de contactgegevens. Werkgevers kunnen de antwoorden bekijken en zelf oordelen."
-      }
-    },
-    "links": {
-      "interview": "Zo werkt het interview",
-      "pricing": "Bekijk prijzen"
-    },
-    "example": {
-      "label": "Voorbeeld",
-      "clarity": "Duidelijkheid",
-      "relevance": "Relevantie",
-      "depth": "Diepgang"
-    }
+  "story": {
+    "title": "Ons verhaal",
+    "p1": "Een cv laat zien waar iemand heeft gewerkt, maar zegt weinig over hoe iemand problemen oplost. Daardoor worden goede mensen over het hoofd gezien, alleen omdat hun cv niet opviel.",
+    "p2": "We hebben LetsHyre gemaakt zodat mensen kunnen laten zien wat ze weten. Kandidaten doen een interview voor de functie die ze willen, en werkgevers zien hoe het ging voordat ze beslissen wie ze bellen.",
+    "today": "LetsHyre is in early access en we voegen nog steeds functies toe. Mist u iets wat u nodig hebt? <contact>Laat het ons weten</contact>."
   },
   "beliefs": {
-    "title": "Waar wij voor staan",
+    "title": "Waar we in geloven",
     "items": {
       "people": {
         "title": "AI geeft scores. Mensen beslissen.",
-        "body": "Een score mag nooit de enige reden zijn om iemand aan te nemen of af te wijzen. De uiteindelijke beslissing is aan de werkgever."
+        "body": "Een score mag nooit de enige reden zijn om iemand aan te nemen of af te wijzen."
       },
       "free": {
         "title": "Kandidaten betalen nooit",
-        "body": "Een profiel maken en interviews doen is gratis. Werkgevers betalen met credits, en alleen als ze een kandidaat ontgrendelen."
+        "body": "Een profiel maken en interviews doen is gratis."
       },
       "private": {
         "title": "Privé blijft privé",
-        "body": "Werkgevers zien nooit het Aadhaar-nummer van een kandidaat. Contactgegevens en opnames blijven vergrendeld tot een werkgever het profiel ontgrendelt."
+        "body": "Contactgegevens en opnames blijven vergrendeld tot een werkgever het profiel ontgrendelt."
       }
     }
+  },
+  "findUs": {
+    "title": "Waar u ons vindt",
+    "address": "Geregistreerd adres",
+    "phone": "Telefoon",
+    "email": "E-mail",
+    "legalName": "Statutaire naam",
+    "founded": "Opgericht"
   },
   "cta": {
     "title": "Iemand aannemen of zelf aangenomen worden?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "Over LetsHyre: AI-interviews voor werving | letshyre.ai",
-    "description": "Waarom LetsHyre bestaat, hoe AI-interviews worden opgenomen en beoordeeld, wie betaalt en waarom mensen de uiteindelijke beslissing nemen.",
+    "description": "Maak kennis met het bedrijf achter LetsHyre: de oprichter, ons verhaal, hoe wij denken over AI en werving, en hoe u ons bereikt.",
     "name": "Over LetsHyre",
-    "schemaDescription": "Waarom LetsHyre bestaat, hoe AI-interviews worden opgenomen en beoordeeld, wie betaalt en waarom mensen de uiteindelijke beslissing nemen.",
+    "schemaDescription": "Maak kennis met het bedrijf achter LetsHyre: de oprichter, ons verhaal, hoe wij denken over AI en werving, en hoe u ons bereikt.",
     "crumb": "Over ons"
   }
 }

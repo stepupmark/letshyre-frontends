@@ -74,7 +74,8 @@ export const SEO_ALLOWLIST: {
   {
     page: "/about",
     field: "description",
-    reason: "the page now says why LetsHyre exists and how scoring works",
+    reason:
+      "the page is now about the company: founder, story, beliefs and contact details",
   },
   {
     page: "/contact",

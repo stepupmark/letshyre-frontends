@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Resumes all sound alike. <hl>People don't.</hl>",
-    "description": "LetsHyre is an AI hiring platform for experienced professionals. Candidates take an interview for their role, and employers see how they did before the first call.",
-    "photo": "An illustrated candidate talks through his answers to an AI interview on his laptop."
+    "title": "Hiring should start with <hl>what people can do.</hl>",
+    "description": "LetsHyre is an AI hiring platform for experienced professionals. We put the interview first, so employers can see how someone thinks before the first call."
   },
-  "story": {
-    "title": "Why LetsHyre <hl>exists</hl>",
-    "p1": "Read a hundred resumes for one job and they blur together. Everyone is results-driven and a great team player. The person who can do the work is in that pile, but the resume won't tell you which one it is.",
-    "p2": "So we put an interview first. Candidates answer questions for the role they want, out loud, and employers compare how people think instead of how well they write about themselves.",
-    "p3": "It works for candidates too. A resume has little room to show how you solve a problem. An interview gives you that room.",
-    "photo": "An illustrated pile of resumes under a magnifying glass."
-  },
-  "today": {
-    "title": "Where we are today",
-    "body": "LetsHyre is in early access and new features are being added. If something you need isn't there yet, contact us and tell us what you need.",
-    "link": "Contact us"
-  },
-  "company": {
-    "title": "Who's behind LetsHyre",
-    "legalName": "Registered company",
-    "founded": "Founded",
-    "address": "Registered address",
-    "phone": "Phone",
-    "email": "Email",
+  "founder": {
     "linkedin": "View on LinkedIn"
   },
-  "how": {
-    "title": "How an interview becomes a score",
-    "steps": {
-      "interview": {
-        "title": "The candidate answers",
-        "body": "They pick a role and answer out loud in our desktop app. We record the camera, microphone and screen, and compare a live photo with their profile photo."
-      },
-      "score": {
-        "title": "AI scores each answer",
-        "body": "Every answer is scored against the role, then checked for clarity, relevance and depth. The result is a score out of 100."
-      },
-      "unlock": {
-        "title": "The employer checks it",
-        "body": "Unlocking a candidate opens the full scorecard, the recording, the resume and contact details. Employers can watch the answers and judge for themselves."
-      }
-    },
-    "links": {
-      "interview": "How the interview works",
-      "pricing": "See pricing"
-    },
-    "example": {
-      "label": "Example",
-      "clarity": "Clarity",
-      "relevance": "Relevance",
-      "depth": "Depth"
-    }
+  "story": {
+    "title": "Our story",
+    "p1": "A resume shows where someone has worked. It says very little about how they solve problems, so good people get passed over just because their resume didn't stand out.",
+    "p2": "We built LetsHyre so people can show what they know. Candidates take an interview for the role they want, and employers see how they did before deciding who to call.",
+    "today": "LetsHyre is in early access, and we're still adding features. If something you need is missing, <contact>tell us</contact>."
   },
   "beliefs": {
-    "title": "What we stand by",
+    "title": "What we believe",
     "items": {
       "people": {
         "title": "AI scores. People decide.",
-        "body": "A score should never be the only reason to hire someone or turn them down. The final decision belongs to the employer."
+        "body": "A score should never be the only reason to hire someone or turn them down."
       },
       "free": {
         "title": "Candidates never pay",
-        "body": "Creating a profile and taking interviews is free. Employers pay with credits, and only when they unlock a candidate."
+        "body": "Creating a profile and taking interviews is free."
       },
       "private": {
         "title": "Private details stay private",
-        "body": "Employers never see a candidate's Aadhaar number. Contact details and recordings stay locked until an employer unlocks the profile."
+        "body": "Contact details and recordings stay locked until an employer unlocks the profile."
       }
     }
+  },
+  "findUs": {
+    "title": "Where to find us",
+    "address": "Registered address",
+    "phone": "Phone",
+    "email": "Email",
+    "legalName": "Registered company",
+    "founded": "Founded"
   },
   "cta": {
     "title": "Ready to hire or get hired?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "About LetsHyre: AI interviews for hiring | letshyre.ai",
-    "description": "Why LetsHyre exists, how our AI interviews are recorded and scored, who pays, and why people make the final hiring decision.",
+    "description": "Meet the company behind LetsHyre: our founder, our story, what we believe about AI and hiring, and how to reach us.",
     "name": "About LetsHyre",
-    "schemaDescription": "Why LetsHyre exists, how our AI interviews are recorded and scored, who pays, and why people make the final hiring decision.",
+    "schemaDescription": "Meet the company behind LetsHyre: our founder, our story, what we believe about AI and hiring, and how to reach us.",
     "crumb": "About"
   }
 }

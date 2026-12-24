@@ -2,13 +2,12 @@ import { Trans, useTranslation } from "@workspace/i18n/react"
 
 import { CtaBand } from "@/components/cta-band"
 import { HIGHLIGHT } from "@/components/highlight"
-import { Photo } from "@/components/photo"
 import { PageHeader } from "@/components/section"
 import { useAppLinks } from "@/hooks/use-app-links"
 
 import { Beliefs } from "./components/beliefs"
-import { Company } from "./components/company"
-import { HowScoringWorks } from "./components/how-scoring-works"
+import { FindUs } from "./components/find-us"
+import { Founder } from "./components/founder"
 import { Story } from "./components/story"
 
 export function AboutPage() {
@@ -18,24 +17,15 @@ export function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow={t("meta.crumb")}
+        eyebrow={t("meta.name")}
         title={<Trans t={t} i18nKey="hero.title" components={HIGHLIGHT} />}
         description={t("hero.description")}
-        art={
-          <Photo
-            name="home/live-interview"
-            alt={t("hero.photo")}
-            sizes="(min-width: 80rem) 32rem, (min-width: 30rem) 28rem, 100vw"
-            priority
-            className="bg-transparent"
-          />
-        }
+        art={<Founder />}
         artOnMobile
       />
       <Story />
-      <Company />
-      <HowScoringWorks />
       <Beliefs />
+      <FindUs />
       <CtaBand
         title={t("cta.title")}
         description={t("cta.description")}

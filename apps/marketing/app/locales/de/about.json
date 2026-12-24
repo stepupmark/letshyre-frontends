@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Lebensläufe klingen alle gleich. <hl>Menschen nicht.</hl>",
-    "description": "LetsHyre ist eine KI-Recruiting-Plattform für erfahrene Fachkräfte. Kandidaten absolvieren ein Interview für ihre Rolle, und Arbeitgeber sehen das Ergebnis vor dem ersten Gespräch.",
-    "photo": "Ein illustrierter Kandidat erklärt seine Antworten in einem KI-Interview an seinem Laptop."
+    "title": "Recruiting sollte mit dem beginnen, <hl>was Menschen können.</hl>",
+    "description": "LetsHyre ist eine KI-Recruiting-Plattform für erfahrene Fachkräfte. Bei uns steht das Interview am Anfang. So sehen Arbeitgeber schon vor dem ersten Gespräch, wie jemand denkt."
   },
-  "story": {
-    "title": "Warum es <hl>LetsHyre gibt</hl>",
-    "p1": "Wer hundert Lebensläufe für eine Stelle liest, kann sie bald nicht mehr unterscheiden. Alle sind ergebnisorientiert und teamfähig. Die Person, die den Job kann, ist dabei, aber der Lebenslauf verrät nicht, wer es ist.",
-    "p2": "Deshalb steht bei uns das Interview am Anfang. Kandidaten beantworten mündlich Fragen zu der Rolle, die sie wollen. Arbeitgeber vergleichen, wie Menschen denken, und nicht, wie gut sie über sich schreiben.",
-    "p3": "Das hilft auch den Kandidaten. Ein Lebenslauf bietet wenig Platz, um zu zeigen, wie man ein Problem löst. Ein Interview gibt diesen Raum.",
-    "photo": "Ein illustrierter Stapel Lebensläufe unter einer Lupe."
-  },
-  "today": {
-    "title": "Wo wir heute stehen",
-    "body": "LetsHyre ist im Early Access und es kommen neue Funktionen hinzu. Falls Ihnen etwas fehlt, kontaktieren Sie uns und sagen Sie uns, was Sie brauchen.",
-    "link": "Kontakt"
-  },
-  "company": {
-    "title": "Wer hinter LetsHyre steht",
-    "legalName": "Eingetragenes Unternehmen",
-    "founded": "Gegründet",
-    "address": "Eingetragene Adresse",
-    "phone": "Telefon",
-    "email": "E-Mail",
+  "founder": {
     "linkedin": "Auf LinkedIn ansehen"
   },
-  "how": {
-    "title": "Wie aus einem Interview eine Punktzahl wird",
-    "steps": {
-      "interview": {
-        "title": "Der Kandidat antwortet",
-        "body": "Kandidaten wählen eine Rolle und antworten mündlich in unserer Desktop-App. Wir zeichnen Kamera, Mikrofon und Bildschirm auf und vergleichen ein Live-Foto mit dem Profilfoto."
-      },
-      "score": {
-        "title": "Die KI bewertet jede Antwort",
-        "body": "Jede Antwort wird an der Rolle gemessen und dann auf Klarheit, Relevanz und Tiefe geprüft. Das Ergebnis ist eine Punktzahl von maximal 100."
-      },
-      "unlock": {
-        "title": "Der Arbeitgeber prüft nach",
-        "body": "Mit der Freischaltung sehen Arbeitgeber die vollständige Scorecard, die Aufzeichnung, den Lebenslauf und die Kontaktdaten. Sie können die Antworten ansehen und sich selbst ein Urteil bilden."
-      }
-    },
-    "links": {
-      "interview": "So läuft das Interview ab",
-      "pricing": "Preise ansehen"
-    },
-    "example": {
-      "label": "Beispiel",
-      "clarity": "Klarheit",
-      "relevance": "Relevanz",
-      "depth": "Tiefe"
-    }
+  "story": {
+    "title": "Unsere Geschichte",
+    "p1": "Ein Lebenslauf zeigt, wo jemand gearbeitet hat. Er sagt aber wenig darüber, wie jemand Probleme löst. So werden gute Leute übersehen, nur weil ihr Lebenslauf nicht auffällt.",
+    "p2": "Wir haben LetsHyre entwickelt, damit Menschen zeigen können, was sie wissen. Kandidaten absolvieren ein Interview für die Rolle, die sie wollen, und Arbeitgeber sehen das Ergebnis, bevor sie entscheiden, wen sie anrufen.",
+    "today": "LetsHyre ist im Early Access, und wir ergänzen laufend neue Funktionen. Wenn Ihnen etwas fehlt, <contact>sagen Sie uns Bescheid</contact>."
   },
   "beliefs": {
-    "title": "Wofür wir stehen",
+    "title": "Woran wir glauben",
     "items": {
       "people": {
         "title": "Die KI bewertet. Menschen entscheiden.",
-        "body": "Eine Punktzahl sollte nie der einzige Grund sein, jemanden einzustellen oder abzulehnen. Die endgültige Entscheidung liegt beim Arbeitgeber."
+        "body": "Eine Punktzahl sollte nie der einzige Grund sein, jemanden einzustellen oder abzulehnen."
       },
       "free": {
         "title": "Kandidaten zahlen nie",
-        "body": "Ein Profil anzulegen und Interviews zu absolvieren ist kostenlos. Arbeitgeber zahlen mit Credits, und nur, wenn sie einen Kandidaten freischalten."
+        "body": "Ein Profil anzulegen und Interviews zu absolvieren ist kostenlos."
       },
       "private": {
         "title": "Privates bleibt privat",
-        "body": "Arbeitgeber sehen nie die Aadhaar-Nummer eines Kandidaten. Kontaktdaten und Aufzeichnungen bleiben gesperrt, bis ein Arbeitgeber das Profil freischaltet."
+        "body": "Kontaktdaten und Aufzeichnungen bleiben gesperrt, bis ein Arbeitgeber das Profil freischaltet."
       }
     }
+  },
+  "findUs": {
+    "title": "So finden Sie uns",
+    "address": "Firmensitz",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "legalName": "Eingetragener Firmenname",
+    "founded": "Gegründet"
   },
   "cta": {
     "title": "Möchten Sie einstellen oder eingestellt werden?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "LetsHyre: KI-Interviews für die Personalsuche | letshyre.ai",
-    "description": "Warum es LetsHyre gibt, wie KI-Interviews aufgezeichnet und bewertet werden, wer zahlt und warum am Ende Menschen über Einstellungen entscheiden.",
+    "description": "Das Unternehmen hinter LetsHyre: wer es gegründet hat, unsere Geschichte, woran wir bei KI und Recruiting glauben und wie Sie uns erreichen.",
     "name": "Über LetsHyre",
-    "schemaDescription": "Warum es LetsHyre gibt, wie KI-Interviews aufgezeichnet und bewertet werden, wer zahlt und warum am Ende Menschen über Einstellungen entscheiden.",
+    "schemaDescription": "Das Unternehmen hinter LetsHyre: wer es gegründet hat, unsere Geschichte, woran wir bei KI und Recruiting glauben und wie Sie uns erreichen.",
     "crumb": "Über uns"
   }
 }

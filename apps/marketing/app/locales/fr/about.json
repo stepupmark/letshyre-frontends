@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Tous les CV se ressemblent. <hl>Pas les personnes.</hl>",
-    "description": "LetsHyre est une plateforme de recrutement par IA pour les professionnels expérimentés. Les candidats passent un entretien pour leur poste, et les employeurs voient le résultat avant le premier appel.",
-    "photo": "Illustration : un candidat explique ses réponses lors d'un entretien IA sur son ordinateur portable."
+    "title": "Le recrutement devrait commencer par <hl>ce que les gens savent faire.</hl>",
+    "description": "LetsHyre est une plateforme de recrutement IA pour professionnels expérimentés. Nous plaçons l'entretien en premier pour que les employeurs voient comment chacun réfléchit avant le premier appel."
   },
-  "story": {
-    "title": "Pourquoi <hl>LetsHyre existe</hl>",
-    "p1": "Lisez cent CV pour un même poste et ils finissent par se confondre. Tout le monde est orienté résultats et a l'esprit d'équipe. La personne capable de faire le travail est dans la pile, mais son CV ne vous dira pas que c'est elle.",
-    "p2": "Nous avons donc placé l'entretien en premier. Les candidats répondent à voix haute à des questions sur le poste qu'ils visent, et les employeurs comparent leur façon de penser plutôt que leur talent pour se décrire.",
-    "p3": "Les candidats y gagnent aussi. Un CV laisse peu de place pour montrer comment vous résolvez un problème. Un entretien vous donne cette place.",
-    "photo": "Illustration : une pile de CV sous une loupe."
-  },
-  "today": {
-    "title": "Où nous en sommes aujourd'hui",
-    "body": "LetsHyre est en accès anticipé et de nouvelles fonctionnalités arrivent. Si quelque chose vous manque, contactez-nous et dites-nous ce dont vous avez besoin.",
-    "link": "Nous contacter"
-  },
-  "company": {
-    "title": "Qui est derrière LetsHyre",
-    "legalName": "Société enregistrée",
-    "founded": "Année de création",
-    "address": "Siège social",
-    "phone": "Téléphone",
-    "email": "E-mail",
+  "founder": {
     "linkedin": "Voir sur LinkedIn"
   },
-  "how": {
-    "title": "Comment un entretien devient un score",
-    "steps": {
-      "interview": {
-        "title": "Le candidat répond",
-        "body": "Il choisit un poste et répond à voix haute dans notre application de bureau. Nous enregistrons la caméra, le micro et l'écran, et comparons une photo en direct à celle de son profil."
-      },
-      "score": {
-        "title": "L'IA note chaque réponse",
-        "body": "Chaque réponse est notée par rapport au poste, puis évaluée sur sa clarté, sa pertinence et sa profondeur. Le résultat est un score sur 100."
-      },
-      "unlock": {
-        "title": "L'employeur vérifie",
-        "body": "Débloquer un candidat donne accès à la grille d'évaluation complète, à l'enregistrement, au CV et aux coordonnées. Les employeurs peuvent regarder les réponses et juger par eux-mêmes."
-      }
-    },
-    "links": {
-      "interview": "Comment se déroule l'entretien",
-      "pricing": "Voir les tarifs"
-    },
-    "example": {
-      "label": "Exemple",
-      "clarity": "Clarté",
-      "relevance": "Pertinence",
-      "depth": "Profondeur"
-    }
+  "story": {
+    "title": "Notre histoire",
+    "p1": "Un CV montre où une personne a travaillé, mais il en dit très peu sur sa façon de résoudre les problèmes. De bons profils sont donc écartés simplement parce que leur CV n'a pas attiré l'attention.",
+    "p2": "Nous avons créé LetsHyre pour que chacun puisse montrer ce qu'il sait. Les candidats passent un entretien pour le poste qu'ils visent, et les employeurs voient le résultat avant de décider qui appeler.",
+    "today": "LetsHyre est en accès anticipé et nous continuons d'ajouter des fonctionnalités. S'il vous manque quelque chose, <contact>dites-le-nous</contact>."
   },
   "beliefs": {
-    "title": "Ce que nous défendons",
+    "title": "Ce en quoi nous croyons",
     "items": {
       "people": {
         "title": "L'IA note. Les humains décident.",
-        "body": "Un score ne devrait jamais être la seule raison d'embaucher ou d'écarter quelqu'un. La décision finale revient à l'employeur."
+        "body": "Un score ne devrait jamais être la seule raison d'embaucher ou d'écarter quelqu'un."
       },
       "free": {
         "title": "Les candidats ne paient jamais",
-        "body": "Créer un profil et passer des entretiens est gratuit. Les employeurs paient avec des crédits, et seulement lorsqu'ils débloquent un candidat."
+        "body": "Créer un profil et passer des entretiens, c'est gratuit."
       },
       "private": {
         "title": "Ce qui est privé le reste",
-        "body": "Les employeurs ne voient jamais le numéro Aadhaar d'un candidat. Les coordonnées et les enregistrements restent verrouillés jusqu'à ce qu'un employeur débloque le profil."
+        "body": "Les coordonnées et les enregistrements restent verrouillés jusqu'à ce qu'un employeur débloque le profil."
       }
     }
+  },
+  "findUs": {
+    "title": "Où nous trouver",
+    "address": "Siège social",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "legalName": "Raison sociale",
+    "founded": "Année de création"
   },
   "cta": {
     "title": "Prêt à recruter ou à être recruté ?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "À propos de LetsHyre : entretiens IA | letshyre.ai",
-    "description": "Pourquoi LetsHyre existe, comment les entretiens par IA sont enregistrés et notés, qui paie et pourquoi la décision finale revient à des humains.",
+    "description": "Découvrez l'entreprise derrière LetsHyre : qui l'a fondée, notre histoire, notre vision de l'IA et du recrutement, et comment nous contacter.",
     "name": "À propos de LetsHyre",
-    "schemaDescription": "Pourquoi LetsHyre existe, comment les entretiens par IA sont enregistrés et notés, qui paie et pourquoi la décision finale revient à des humains.",
+    "schemaDescription": "Découvrez l'entreprise derrière LetsHyre : qui l'a fondée, notre histoire, notre vision de l'IA et du recrutement, et comment nous contacter.",
     "crumb": "À propos"
   }
 }

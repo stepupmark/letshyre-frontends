@@ -13,7 +13,7 @@ export const COMPANY = {
   region: REGION,
   postalCode: POSTAL_CODE,
   address: `${STREET}, ${CITY}, ${REGION} ${POSTAL_CODE}`,
-  phone: { label: "+91 93467 08639", value: "+919346708639" },
+  phone: { label: "+91 9494996237", value: "+919494996237" },
   founder: {
     name: "Prathyusha Galidevara",
     jobTitle: "Founder & CEO",

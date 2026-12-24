@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Todo currículo parece igual. <hl>As pessoas, não.</hl>",
-    "description": "A LetsHyre é uma plataforma de contratação com IA para profissionais experientes. Os candidatos fazem uma entrevista para o cargo, e as empresas veem como eles se saíram antes da primeira ligação.",
-    "photo": "Um candidato ilustrado explica suas respostas em uma entrevista com IA no notebook."
+    "title": "A contratação deve começar <hl>pelo que as pessoas sabem fazer.</hl>",
+    "description": "A LetsHyre é uma plataforma de contratação com IA para profissionais experientes. Colocamos a entrevista em primeiro lugar para que as empresas vejam como cada pessoa pensa antes da primeira ligação."
   },
-  "story": {
-    "title": "Por que <hl>a LetsHyre existe</hl>",
-    "p1": "Leia cem currículos para uma vaga e eles começam a se confundir. Todo mundo é focado em resultados e ótimo em equipe. A pessoa que dá conta do trabalho está naquela pilha, mas o currículo não vai dizer qual é.",
-    "p2": "Por isso colocamos a entrevista em primeiro lugar. Os candidatos respondem em voz alta a perguntas sobre o cargo que querem, e as empresas comparam como as pessoas pensam, e não como escrevem sobre si mesmas.",
-    "p3": "Isso também ajuda os candidatos. Um currículo tem pouco espaço para mostrar como você resolve um problema. Uma entrevista dá esse espaço.",
-    "photo": "Uma pilha de currículos ilustrada sob uma lupa."
-  },
-  "today": {
-    "title": "Onde estamos hoje",
-    "body": "A LetsHyre está em acesso antecipado, e novos recursos estão sendo adicionados. Se faltar algo, fale conosco e conte do que você precisa.",
-    "link": "Fale conosco"
-  },
-  "company": {
-    "title": "Quem está por trás da LetsHyre",
-    "legalName": "Empresa registrada",
-    "founded": "Ano de fundação",
-    "address": "Endereço registrado",
-    "phone": "Telefone",
-    "email": "E-mail",
+  "founder": {
     "linkedin": "Ver no LinkedIn"
   },
-  "how": {
-    "title": "Como uma entrevista vira uma pontuação",
-    "steps": {
-      "interview": {
-        "title": "O candidato responde",
-        "body": "Ele escolhe um cargo e responde em voz alta no nosso app para computador. Gravamos a câmera, o microfone e a tela, e comparamos uma foto ao vivo com a foto do perfil."
-      },
-      "score": {
-        "title": "A IA pontua cada resposta",
-        "body": "Cada resposta é pontuada de acordo com o cargo e depois avaliada em clareza, relevância e profundidade. O resultado é uma pontuação de até 100."
-      },
-      "unlock": {
-        "title": "A empresa confere",
-        "body": "Ao desbloquear um candidato, a empresa abre a avaliação completa, a gravação, o currículo e os dados de contato. Ela pode assistir às respostas e julgar por conta própria."
-      }
-    },
-    "links": {
-      "interview": "Como funciona a entrevista",
-      "pricing": "Ver preços"
-    },
-    "example": {
-      "label": "Exemplo",
-      "clarity": "Clareza",
-      "relevance": "Relevância",
-      "depth": "Profundidade"
-    }
+  "story": {
+    "title": "Nossa história",
+    "p1": "Um currículo mostra onde alguém trabalhou, mas diz muito pouco sobre como essa pessoa resolve problemas. Por isso, bons profissionais são deixados de lado só porque o currículo não chamou atenção.",
+    "p2": "Criamos a LetsHyre para que as pessoas possam mostrar o que sabem. Os candidatos fazem uma entrevista para o cargo que querem, e as empresas veem como eles se saíram antes de decidir para quem ligar.",
+    "today": "A LetsHyre está em acesso antecipado, e ainda estamos adicionando recursos. Se faltar algo de que você precisa, <contact>conte para nós</contact>."
   },
   "beliefs": {
     "title": "No que acreditamos",
     "items": {
       "people": {
         "title": "A IA pontua. As pessoas decidem.",
-        "body": "Uma pontuação nunca deve ser o único motivo para contratar ou recusar alguém. A decisão final é da empresa."
+        "body": "Uma pontuação nunca deve ser o único motivo para contratar ou recusar alguém."
       },
       "free": {
         "title": "Candidatos nunca pagam",
-        "body": "Criar um perfil e fazer entrevistas é grátis. As empresas pagam com créditos, e só quando desbloqueiam um candidato."
+        "body": "Criar um perfil e fazer entrevistas é grátis."
       },
       "private": {
         "title": "O que é privado continua privado",
-        "body": "As empresas nunca veem o número Aadhaar de um candidato. Os dados de contato e as gravações ficam bloqueados até que uma empresa desbloqueie o perfil."
+        "body": "Os dados de contato e as gravações ficam bloqueados até que uma empresa desbloqueie o perfil."
       }
     }
+  },
+  "findUs": {
+    "title": "Onde nos encontrar",
+    "address": "Endereço registrado",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "legalName": "Razão social",
+    "founded": "Ano de fundação"
   },
   "cta": {
     "title": "Quer contratar ou ser contratado?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "LetsHyre: entrevistas com IA para contratar | letshyre.ai",
-    "description": "Por que a LetsHyre existe, como as entrevistas com IA são gravadas e pontuadas, quem paga e por que a decisão final é das pessoas.",
+    "description": "Conheça a empresa por trás da LetsHyre: quem a fundou, nossa história, o que pensamos sobre IA e contratação e como falar conosco.",
     "name": "Sobre a LetsHyre",
-    "schemaDescription": "Por que a LetsHyre existe, como as entrevistas com IA são gravadas e pontuadas, quem paga e por que a decisão final é das pessoas.",
-    "crumb": "Sobre"
+    "schemaDescription": "Conheça a empresa por trás da LetsHyre: quem a fundou, nossa história, o que pensamos sobre IA e contratação e como falar conosco.",
+    "crumb": "Sobre nós"
   }
 }

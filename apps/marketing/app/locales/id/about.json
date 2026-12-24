@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "Semua CV terdengar sama. <hl>Orangnya tidak.</hl>",
-    "description": "LetsHyre adalah platform perekrutan AI untuk profesional berpengalaman. Kandidat mengikuti wawancara untuk posisinya, dan pemberi kerja melihat hasilnya sebelum panggilan pertama.",
-    "photo": "Seorang kandidat dalam ilustrasi menjelaskan jawabannya dalam wawancara AI di laptopnya."
+    "title": "Perekrutan seharusnya dimulai dari <hl>kemampuan seseorang.</hl>",
+    "description": "LetsHyre adalah platform rekrutmen AI untuk profesional berpengalaman. Kami mendahulukan wawancara agar pemberi kerja dapat melihat cara berpikir seseorang sebelum panggilan pertama."
   },
-  "story": {
-    "title": "Mengapa <hl>LetsHyre ada</hl>",
-    "p1": "Baca seratus CV untuk satu lowongan dan semuanya mulai tampak sama. Semua orang berorientasi pada hasil dan pandai bekerja dalam tim. Orang yang mampu mengerjakannya ada di tumpukan itu, tetapi CV tidak akan memberi tahu Anda yang mana.",
-    "p2": "Karena itu, kami mendahulukan wawancara. Kandidat menjawab secara lisan pertanyaan tentang posisi yang mereka inginkan, dan pemberi kerja membandingkan cara berpikir mereka, bukan kepandaian menulis tentang diri sendiri.",
-    "p3": "Ini juga membantu kandidat. CV tidak banyak memberi ruang untuk menunjukkan cara Anda memecahkan masalah. Wawancara memberi ruang itu.",
-    "photo": "Tumpukan CV dalam ilustrasi di bawah kaca pembesar."
-  },
-  "today": {
-    "title": "Posisi kami saat ini",
-    "body": "LetsHyre masih dalam akses awal dan fitur baru terus ditambahkan. Jika ada yang Anda butuhkan belum tersedia, hubungi kami dan beri tahu kebutuhan Anda.",
-    "link": "Hubungi kami"
-  },
-  "company": {
-    "title": "Siapa di balik LetsHyre",
-    "legalName": "Perusahaan terdaftar",
-    "founded": "Didirikan",
-    "address": "Alamat terdaftar",
-    "phone": "Telepon",
-    "email": "Email",
+  "founder": {
     "linkedin": "Lihat di LinkedIn"
   },
-  "how": {
-    "title": "Bagaimana wawancara menjadi skor",
-    "steps": {
-      "interview": {
-        "title": "Kandidat menjawab",
-        "body": "Mereka memilih posisi dan menjawab secara lisan di aplikasi desktop kami. Kami merekam kamera, mikrofon, dan layar, serta membandingkan foto langsung dengan foto profil."
-      },
-      "score": {
-        "title": "AI menilai setiap jawaban",
-        "body": "Setiap jawaban dinilai berdasarkan posisinya, lalu diperiksa kejelasan, relevansi, dan kedalamannya. Hasilnya adalah skor dari 100."
-      },
-      "unlock": {
-        "title": "Pemberi kerja memeriksanya",
-        "body": "Membuka kandidat menampilkan kartu skor lengkap, rekaman, CV, dan detail kontak. Pemberi kerja dapat menonton jawabannya dan menilai sendiri."
-      }
-    },
-    "links": {
-      "interview": "Cara kerja wawancara",
-      "pricing": "Lihat harga"
-    },
-    "example": {
-      "label": "Contoh",
-      "clarity": "Kejelasan",
-      "relevance": "Relevansi",
-      "depth": "Kedalaman"
-    }
+  "story": {
+    "title": "Cerita kami",
+    "p1": "CV menunjukkan di mana seseorang pernah bekerja, tetapi tidak banyak menjelaskan caranya memecahkan masalah. Akibatnya, orang-orang yang mampu terlewat hanya karena CV mereka tidak menonjol.",
+    "p2": "Kami membuat LetsHyre agar orang dapat menunjukkan apa yang mereka kuasai. Kandidat mengikuti wawancara untuk posisi yang mereka inginkan, dan pemberi kerja melihat hasilnya sebelum memutuskan siapa yang akan dihubungi.",
+    "today": "LetsHyre masih dalam akses awal dan kami terus menambahkan fitur. Jika ada yang Anda butuhkan tetapi belum tersedia, <contact>beri tahu kami</contact>."
   },
   "beliefs": {
-    "title": "Prinsip kami",
+    "title": "Yang kami yakini",
     "items": {
       "people": {
         "title": "AI menilai. Manusia memutuskan.",
-        "body": "Skor tidak boleh menjadi satu-satunya alasan untuk merekrut atau menolak seseorang. Keputusan akhir ada di tangan pemberi kerja."
+        "body": "Skor tidak boleh menjadi satu-satunya alasan untuk merekrut atau menolak seseorang."
       },
       "free": {
         "title": "Kandidat tidak pernah membayar",
-        "body": "Membuat profil dan mengikuti wawancara itu gratis. Pemberi kerja membayar dengan kredit, dan hanya saat membuka kandidat."
+        "body": "Membuat profil dan mengikuti wawancara itu gratis."
       },
       "private": {
         "title": "Data pribadi tetap pribadi",
-        "body": "Pemberi kerja tidak pernah melihat nomor Aadhaar kandidat. Detail kontak dan rekaman tetap terkunci sampai pemberi kerja membuka profilnya."
+        "body": "Detail kontak dan rekaman tetap terkunci sampai pemberi kerja membuka profilnya."
       }
     }
+  },
+  "findUs": {
+    "title": "Di mana menemukan kami",
+    "address": "Alamat terdaftar",
+    "phone": "Telepon",
+    "email": "Email",
+    "legalName": "Nama resmi perusahaan",
+    "founded": "Tahun berdiri"
   },
   "cta": {
     "title": "Siap merekrut atau direkrut?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "Tentang LetsHyre: wawancara AI untuk rekrutmen | letshyre.ai",
-    "description": "Mengapa LetsHyre ada, bagaimana wawancara AI direkam dan dinilai, siapa yang membayar, dan mengapa keputusan akhir ada di tangan manusia.",
+    "description": "Kenali perusahaan di balik LetsHyre: pendirinya, cerita kami, pandangan kami tentang AI dan perekrutan, serta cara menghubungi kami.",
     "name": "Tentang LetsHyre",
-    "schemaDescription": "Mengapa LetsHyre ada, bagaimana wawancara AI direkam dan dinilai, siapa yang membayar, dan mengapa keputusan akhir ada di tangan manusia.",
-    "crumb": "Tentang"
+    "schemaDescription": "Kenali perusahaan di balik LetsHyre: pendirinya, cerita kami, pandangan kami tentang AI dan perekrutan, serta cara menghubungi kami.",
+    "crumb": "Tentang kami"
   }
 }

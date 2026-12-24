@@ -1,73 +1,41 @@
 {
   "hero": {
-    "title": "I CV si somigliano tutti. <hl>Le persone no.</hl>",
-    "description": "LetsHyre è una piattaforma di selezione con IA per professionisti esperti. I candidati sostengono un colloquio per il loro ruolo e i datori di lavoro vedono com'è andato prima della prima chiamata.",
-    "photo": "Illustrazione di un candidato che risponde a un colloquio con l'IA sul suo portatile."
+    "title": "Le assunzioni dovrebbero partire da <hl>ciò che le persone sanno fare.</hl>",
+    "description": "LetsHyre è una piattaforma di selezione con l'IA per professionisti esperti. Mettiamo il colloquio al primo posto, così le aziende vedono come ragiona una persona prima della prima chiamata."
   },
-  "story": {
-    "title": "Perché <hl>esiste LetsHyre</hl>",
-    "p1": "Leggi cento CV per lo stesso posto e finiranno per confondersi. Tutti sono orientati ai risultati e bravi a lavorare in squadra. La persona capace di fare quel lavoro è nel mucchio, ma il CV non ti dirà qual è.",
-    "p2": "Per questo mettiamo il colloquio al primo posto. I candidati rispondono a voce alle domande sul ruolo che vogliono, e i datori di lavoro confrontano come ragionano, non quanto bene scrivono di sé.",
-    "p3": "È utile anche ai candidati. In un CV c'è poco spazio per mostrare come risolvi un problema. Un colloquio ti dà quello spazio.",
-    "photo": "Illustrazione di una pila di CV sotto una lente d'ingrandimento."
-  },
-  "today": {
-    "title": "A che punto siamo oggi",
-    "body": "LetsHyre è in accesso anticipato e nuove funzioni sono in arrivo. Se manca qualcosa che ti serve, contattaci e dicci di cosa hai bisogno.",
-    "link": "Contattaci"
-  },
-  "company": {
-    "title": "Chi c'è dietro LetsHyre",
-    "legalName": "Società registrata",
-    "founded": "Anno di fondazione",
-    "address": "Sede legale",
-    "phone": "Telefono",
-    "email": "Email",
+  "founder": {
     "linkedin": "Vedi su LinkedIn"
   },
-  "how": {
-    "title": "Come un colloquio diventa un punteggio",
-    "steps": {
-      "interview": {
-        "title": "Il candidato risponde",
-        "body": "Sceglie un ruolo e risponde a voce nella nostra app desktop. Registriamo videocamera, microfono e schermo e confrontiamo una foto dal vivo con quella del profilo."
-      },
-      "score": {
-        "title": "L'IA valuta ogni risposta",
-        "body": "Ogni risposta riceve un punteggio in base al ruolo, poi se ne valutano chiarezza, pertinenza e profondità. Il risultato è un punteggio su 100."
-      },
-      "unlock": {
-        "title": "Il datore di lavoro verifica",
-        "body": "Sbloccando un candidato si aprono la scheda di valutazione completa, la registrazione, il CV e i contatti. I datori di lavoro possono guardare le risposte e giudicare da sé."
-      }
-    },
-    "links": {
-      "interview": "Come funziona il colloquio",
-      "pricing": "Vedi i prezzi"
-    },
-    "example": {
-      "label": "Esempio",
-      "clarity": "Chiarezza",
-      "relevance": "Pertinenza",
-      "depth": "Profondità"
-    }
+  "story": {
+    "title": "La nostra storia",
+    "p1": "Un CV mostra dove una persona ha lavorato, ma dice molto poco su come risolve i problemi. Così persone valide vengono scartate solo perché il loro CV non si è fatto notare.",
+    "p2": "Abbiamo creato LetsHyre perché le persone possano dimostrare ciò che sanno. I candidati sostengono un colloquio per il ruolo che vogliono e le aziende vedono com'è andato prima di decidere chi chiamare.",
+    "today": "LetsHyre è in accesso anticipato e continuiamo ad aggiungere funzioni. Se manca qualcosa che ti serve, <contact>faccelo sapere</contact>."
   },
   "beliefs": {
-    "title": "I nostri principi",
+    "title": "In cosa crediamo",
     "items": {
       "people": {
         "title": "L'IA valuta. Le persone decidono.",
-        "body": "Un punteggio non dovrebbe mai essere l'unico motivo per assumere o scartare qualcuno. La decisione finale spetta al datore di lavoro."
+        "body": "Un punteggio non dovrebbe mai essere l'unico motivo per assumere o scartare qualcuno."
       },
       "free": {
         "title": "I candidati non pagano mai",
-        "body": "Creare un profilo e sostenere i colloqui è gratis. I datori di lavoro pagano con i crediti, e solo quando sbloccano un candidato."
+        "body": "Creare un profilo e sostenere i colloqui è gratis."
       },
       "private": {
         "title": "Ciò che è privato resta privato",
-        "body": "I datori di lavoro non vedono mai il numero Aadhaar di un candidato. Contatti e registrazioni restano bloccati finché un datore di lavoro non sblocca il profilo."
+        "body": "Contatti e registrazioni restano bloccati finché un'azienda non sblocca il profilo."
       }
     }
+  },
+  "findUs": {
+    "title": "Dove trovarci",
+    "address": "Sede legale",
+    "phone": "Telefono",
+    "email": "Email",
+    "legalName": "Ragione sociale",
+    "founded": "Anno di fondazione"
   },
   "cta": {
     "title": "Vuoi assumere o farti assumere?",
@@ -77,9 +45,9 @@
   },
   "meta": {
     "title": "Chi è LetsHyre: colloqui con l'IA per assumere | letshyre.ai",
-    "description": "Perché esiste LetsHyre, come i colloqui con IA vengono registrati e valutati, chi paga e perché la decisione finale spetta alle persone.",
+    "description": "Scopri l'azienda dietro LetsHyre: chi l'ha fondata, la nostra storia, cosa pensiamo di IA e assunzioni e come contattarci.",
     "name": "Chi è LetsHyre",
-    "schemaDescription": "Perché esiste LetsHyre, come i colloqui con IA vengono registrati e valutati, chi paga e perché la decisione finale spetta alle persone.",
+    "schemaDescription": "Scopri l'azienda dietro LetsHyre: chi l'ha fondata, la nostra storia, cosa pensiamo di IA e assunzioni e come contattarci.",
     "crumb": "Chi siamo"
   }
 }
