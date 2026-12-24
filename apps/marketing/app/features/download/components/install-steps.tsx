@@ -75,7 +75,7 @@ export function InstallSteps() {
                 <StepArt step={id} active={done || next} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <h3 className="text-lg/7 font-semibold tracking-tight">
+                <h3 className="text-lg/7 font-semibold tracking-tight wrap-break-word">
                   {t(`steps.${id}`)}
                 </h3>
                 <p className="text-base/6 text-pretty text-muted-foreground">

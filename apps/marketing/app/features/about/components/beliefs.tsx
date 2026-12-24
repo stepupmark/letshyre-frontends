@@ -18,7 +18,7 @@ export function Beliefs() {
       <ul className="mt-6 grid gap-6 sm:mt-8 md:grid-cols-3 md:gap-10 lg:gap-16">
         {BELIEFS.map((belief) => (
           <li key={belief} className="flex flex-col gap-2">
-            <h3 className="text-xl font-semibold tracking-tight text-balance wrap-break-word">
+            <h3 className="long-words:md:max-lg:text-base text-xl font-semibold tracking-tight text-balance wrap-break-word">
               {t(`beliefs.items.${belief}.title`)}
             </h3>
             <p className="text-pretty text-muted-foreground">

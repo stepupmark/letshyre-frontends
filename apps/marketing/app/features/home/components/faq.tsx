@@ -22,7 +22,7 @@ export function Faq() {
         <div className="lg:sticky lg:top-28 lg:col-span-2 lg:self-start">
           <h2
             id={titleId}
-            className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl"
           >
             <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
               {t("faq.eyebrow")}

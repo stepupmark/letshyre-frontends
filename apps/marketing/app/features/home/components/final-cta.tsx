@@ -53,7 +53,7 @@ function Closing({
       <div className="max-lg:text-center">
         <h2
           id={titleId}
-          className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
+          className="text-4xl font-semibold tracking-tight text-balance wrap-break-word sm:text-6xl"
         >
           {t("final.title")}{" "}
           <span className="block text-brand-text">{t("final.accent")}</span>

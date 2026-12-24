@@ -150,3 +150,89 @@ test.describe("localized mobile pages", () => {
     )
   }
 })
+
+test.describe("long words on the home page", () => {
+  test.skip(
+    ({ browserName }) => browserName !== "chromium",
+    "sizes are set per test, and one engine's measurements are enough"
+  )
+  test.use({ axeAtEnd: false })
+
+  const SCREENS = [
+    { width: 320, height: 640 },
+    { width: 360, height: 780 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+    { width: 1280, height: 720 },
+    { width: 1920, height: 930 },
+  ]
+
+  for (const lang of ["en", "hi", "bn", "te", "kn", "ta", "ml", "id"]) {
+    test(`fit their headings in ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}`)
+      for (const size of SCREENS) {
+        await page.setViewportSize(size)
+        await expect
+          .poll(() => page.evaluate(headingProblems), {
+            message: `${size.width}x${size.height}`,
+          })
+          .toEqual([])
+      }
+    })
+  }
+})
+
+/** Hero words split across lines, headings wider than their column, and text a pinned scene cuts off. */
+async function headingProblems() {
+  await document.fonts.ready
+  const problems: string[] = []
+  const textNodes = (root: Element) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    const nodes: Text[] = []
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text)
+    return nodes
+  }
+
+  const hero = document.querySelector("main h1")
+  if (!hero) return ["no hero heading"]
+  for (const node of textNodes(hero)) {
+    for (const word of node.data.matchAll(/\S+/g)) {
+      const range = document.createRange()
+      range.setStart(node, word.index)
+      range.setEnd(node, word.index + word[0].length)
+      const lines = new Set(
+        [...range.getClientRects()]
+          .filter((rect) => rect.width > 1)
+          .map((rect) => Math.round(rect.top))
+      )
+      if (lines.size > 1) problems.push(`split: ${word[0]}`)
+    }
+  }
+
+  for (const heading of document.querySelectorAll("main :is(h1, h2, h3)")) {
+    if (
+      heading.checkVisibility() &&
+      heading.scrollWidth > heading.clientWidth + 1
+    )
+      problems.push(`overflows: ${heading.textContent}`)
+  }
+
+  for (const stage of document.querySelectorAll("main section > div")) {
+    const { position, overflowY } = getComputedStyle(stage)
+    if (position !== "sticky" || overflowY !== "hidden") continue
+    const { bottom } = stage.getBoundingClientRect()
+    for (const node of textNodes(stage)) {
+      // the resume illustration is a picture to readers, and sr-only text has no visible box
+      if (
+        !node.data.trim() ||
+        node.parentElement?.closest(".sr-only, [role=img]")
+      )
+        continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      if (range.getBoundingClientRect().bottom > bottom + 2)
+        problems.push(`cut off: ${node.data}`)
+    }
+  }
+  return problems
+}

@@ -29,7 +29,11 @@ export function PricingFaq() {
         <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
           <SectionHeader
             id={titleId}
-            title={<span className="text-brand">{t("faq.title")}</span>}
+            title={
+              <span className="long-words:lg:text-3xl text-brand">
+                {t("faq.title")}
+              </span>
+            }
           />
           <Card className="gap-4 p-5">
             <span className="flex size-9 items-center justify-center rounded-lg bg-brand/10 text-brand">

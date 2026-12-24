@@ -28,7 +28,7 @@ export function Pricing() {
         <div className="lg:col-span-5">
           <h2
             id={titleId}
-            className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="long-words:lg:max-xl:text-3xl long-words:xl:text-4xl text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl"
           >
             <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
               {t("pricing.eyebrow")}

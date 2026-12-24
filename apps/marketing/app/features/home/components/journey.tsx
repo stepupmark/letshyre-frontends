@@ -58,7 +58,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
       <Container>
         <h2
           id={titleId}
-          className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          className="text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl"
         >
           <span className="mb-3 block text-sm font-semibold tracking-normal text-brand-text">
             {t("journey.eyebrow")}
@@ -68,7 +68,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
         {still ? null : <Rail labels={steps.map((step) => step.title)} />}
       </Container>
       {/* pinned it is a sideways track; everywhere else a vertical timeline */}
-      <div className="mt-8 min-h-0 flex-1">
+      <div className="cramped:pin:mt-4 mt-8 min-h-0 flex-1">
         <m.ol
           style={still ? undefined : { x }}
           className="unpin:mx-auto unpin:h-auto unpin:w-full unpin:max-w-6xl unpin:flex-col unpin:gap-0 unpin:transform-none! flex h-full w-max gap-4 px-4 sm:gap-6 sm:px-6 lg:px-8"
@@ -76,7 +76,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
           {steps.map((step, i) => (
             <li
               key={step.title}
-              className="unpin:reveal unpin:relative unpin:w-full! unpin:gap-4 unpin:rounded-none unpin:border-0 unpin:bg-transparent unpin:p-0! unpin:ps-12! unpin:pb-10! unpin:last:pb-0! grid w-[85vw] gap-6 rounded-3xl border bg-card p-4 sm:w-[min(36rem,80vw)] sm:p-6 sm:max-lg:grid-cols-2 sm:max-lg:items-center sm:max-lg:gap-8 lg:w-[min(72rem,85vw)] lg:grid-cols-5 lg:items-center lg:gap-10"
+              className="unpin:reveal unpin:relative unpin:w-full! unpin:gap-4 unpin:rounded-none unpin:border-0 unpin:bg-transparent unpin:p-0! unpin:ps-12! unpin:pb-10! unpin:last:pb-0! grid w-[85vw] grid-cols-1 gap-6 rounded-3xl border bg-card p-4 sm:w-[min(36rem,80vw)] sm:p-6 sm:max-lg:grid-cols-2 sm:max-lg:items-center sm:max-lg:gap-8 lg:w-[min(72rem,85vw)] lg:grid-cols-5 lg:items-center lg:gap-10"
             >
               <span
                 aria-hidden
@@ -107,7 +107,7 @@ function JourneyStage({ titleId }: { titleId: string }) {
                 <p className="text-sm font-semibold text-brand-text tabular-nums">
                   {t("journey.progress", { n: i + 1, total: steps.length })}
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+                <h3 className="long-words:max-md:text-xl mt-2 text-2xl font-semibold tracking-tight text-balance wrap-break-word sm:text-3xl">
                   {step.title}
                 </h3>
                 <p className="mt-3 max-w-md text-pretty text-muted-foreground sm:text-lg">
@@ -156,7 +156,7 @@ function Rail({ labels }: { labels: string[] }) {
   }
 
   return (
-    <div className="mt-8 max-lg:hidden">
+    <div className="cramped:mt-4 mt-8 max-lg:hidden">
       <div aria-hidden className="h-px bg-border">
         <m.div
           style={{ scaleX: fill }}
@@ -183,7 +183,7 @@ function Rail({ labels }: { labels: string[] }) {
       <m.p
         aria-hidden
         style={{ opacity: hint }}
-        className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"
+        className="cramped:hidden mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"
       >
         {t("journey.hint")}
         <ArrowRightIcon className="size-3.5 rtl:-scale-x-100" />

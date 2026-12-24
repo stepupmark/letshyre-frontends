@@ -15,20 +15,21 @@ function ActionLink({
   action: CtaAction
   outline?: boolean
 }) {
-  const className = cn(
-    buttonVariants({ variant: outline ? "outline" : "default", size: "lg" }),
-    "h-10 px-4",
-    outline && "border-foreground/20"
-  )
-
-  return "to" in action ? (
-    <Link to={action.to} className={className}>
+  return (
+    <Link
+      to={"to" in action ? action.to : action.href}
+      reloadDocument={"href" in action}
+      className={cn(
+        buttonVariants({
+          variant: outline ? "outline" : "default",
+          size: "lg",
+        }),
+        "h-auto min-h-10 max-w-full px-4 py-1.5 text-center whitespace-normal",
+        outline && "border-foreground/20"
+      )}
+    >
       {action.label}
     </Link>
-  ) : (
-    <a href={action.href} className={className}>
-      {action.label}
-    </a>
   )
 }
 

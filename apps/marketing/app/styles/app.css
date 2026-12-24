@@ -9,6 +9,52 @@
   --font-sans: "Schibsted Grotesk Variable", sans-serif;
 }
 
+/* display sizes step down where words run long, so the longest one fits the narrowest column that
+   uses the size: the hero has 28rem at lg and 32rem at xl */
+@media (width >= 40rem) {
+  :root:is(:lang(hi), :lang(bn), :lang(id)) {
+    --text-5xl: 2.75rem;
+    --text-6xl: 3rem;
+    --text-7xl: 3.5rem;
+  }
+  :root:is(:lang(te), :lang(kn)) {
+    --text-4xl: 2rem;
+    --text-5xl: 2.5rem;
+    --text-6xl: 2.875rem;
+    --text-7xl: 3.25rem;
+  }
+  :root:is(:lang(ta), :lang(ml)) {
+    --text-3xl: 1.5rem;
+    --text-4xl: 2rem;
+    --text-5xl: 2.125rem;
+    --text-6xl: 2.375rem;
+    --text-7xl: 2.75rem;
+  }
+}
+/* the vw caps only bite below 360px */
+@media (width < 40rem) {
+  :root:is(:lang(te), :lang(kn)) {
+    --text-3xl: 1.75rem;
+    --text-4xl: min(2rem, 9vw);
+  }
+  :root:is(:lang(ta), :lang(ml)) {
+    --text-3xl: min(1.5rem, 7vw);
+    --text-4xl: min(1.625rem, 7.5vw);
+  }
+}
+
+/* languages whose words need a smaller heading in the tightest columns */
+@custom-variant long-words (&:is(:lang(te), :lang(kn), :lang(ta), :lang(ml)));
+
+/* the journey scene in the shortest windows that pin, where these languages need a few more lines */
+@custom-variant cramped {
+  @media (height < 45rem) {
+    &:is(:lang(te), :lang(kn), :lang(ta), :lang(ml), :lang(de)) {
+      @slot;
+    }
+  }
+}
+
 /* browsers give list markers tabular figures, and Schibsted's widen the full stop in "1." */
 @layer base {
   ::marker {

@@ -71,7 +71,7 @@ function ProofTitle({ id }: { id: string }) {
   return (
     <h2
       id={id}
-      className="pin:max-w-none pin:text-5xl pin:xl:text-6xl max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+      className="pin:max-w-none pin:text-5xl pin:xl:text-6xl long-words:pin:text-4xl long-words:pin:xl:text-4xl max-w-3xl text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl"
     >
       <span className="pin:mb-5 mb-4 block text-sm font-semibold tracking-normal text-brand-text">
         {t("proof.eyebrow")}

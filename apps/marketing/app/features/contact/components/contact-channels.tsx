@@ -74,7 +74,7 @@ export function ContactChannels() {
             <CopyEmail />
           </div>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold tracking-tight">
+            <h3 className="font-semibold tracking-tight wrap-break-word">
               {t("channels.email.title")}
             </h3>
             <a
@@ -93,7 +93,7 @@ export function ContactChannels() {
             >
               <ChannelIcon icon={icon} />
               <div className="flex flex-col gap-1">
-                <h3 className="font-semibold tracking-tight">
+                <h3 className="font-semibold tracking-tight wrap-break-word">
                   {t(`channels.${id}.title`)}
                 </h3>
                 <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
