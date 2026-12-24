@@ -114,7 +114,10 @@ export function Checklist({
     link.href = url
     link.download = fileName(title, "txt")
     link.click()
-    URL.revokeObjectURL(url)
+    // Safari reads the file after the click
+    setTimeout(() => {
+      URL.revokeObjectURL(url)
+    }, 60_000)
   }
 
   return (

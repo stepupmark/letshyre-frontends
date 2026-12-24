@@ -10,6 +10,7 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { XIcon } from "lucide-react"
 import { lazy, Suspense, useState, type ComponentProps } from "react"
 
+import { LoadBoundary } from "@/components/load-boundary"
 import { useConsentPending } from "@/hooks/use-consent-pending"
 
 import { LauncherFace } from "./components/launcher-face"
@@ -18,11 +19,12 @@ import { PanelHeader, type PanelTitle } from "./components/panel-header"
 import { useLauncher } from "./hooks/use-launcher"
 import { useTucked } from "./hooks/use-tucked"
 
-const AssistantPanel = lazy(() =>
-  import("./components/assistant-panel").then((m) => ({
-    default: m.AssistantPanel,
-  }))
-)
+const lazyPanel = () =>
+  lazy(() =>
+    import("./components/assistant-panel").then((m) => ({
+      default: m.AssistantPanel,
+    }))
+  )
 
 type OpenChange = NonNullable<ComponentProps<typeof Popover>["onOpenChange"]>
 
@@ -35,6 +37,8 @@ export function AssistantLauncher() {
   const { t } = useTranslation("home")
   const [open, setOpen] = useState(false)
   const [phone, setPhone] = useState(false)
+  // a lazy component never forgets a failed import, so a retry needs a new one
+  const [AssistantPanel, setPanel] = useState(lazyPanel)
   const launcher = useLauncher()
   // the consent banner sits in the same corner
   const consentPending = useConsentPending()
@@ -57,18 +61,24 @@ export function AssistantLauncher() {
   }
 
   const panel = (Title: PanelTitle) => (
-    <Suspense
-      fallback={
-        <>
-          <PanelHeader Title={Title} onClose={close} />
-          <div className="flex flex-1 items-center justify-center">
-            <Spinner />
-          </div>
-        </>
-      }
+    <LoadBoundary
+      onRetry={() => {
+        setPanel(lazyPanel())
+      }}
     >
-      <AssistantPanel Title={Title} onClose={close} />
-    </Suspense>
+      <Suspense
+        fallback={
+          <>
+            <PanelHeader Title={Title} onClose={close} />
+            <div className="flex flex-1 items-center justify-center">
+              <Spinner />
+            </div>
+          </>
+        }
+      >
+        <AssistantPanel Title={Title} onClose={close} />
+      </Suspense>
+    </LoadBoundary>
   )
 
   if (consentPending) return null

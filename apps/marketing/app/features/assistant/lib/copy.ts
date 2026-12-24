@@ -17,7 +17,10 @@ const pending = new Map<Locale, Promise<void>>()
 export function loadAssistantCopy(lang: Locale): Promise<void> {
   let promise = pending.get(lang)
   if (!promise) {
-    promise = load(lang, ["assistant"]).then(addMessages)
+    promise = load(lang, ["assistant"]).then(addMessages, (error: unknown) => {
+      pending.delete(lang)
+      throw error
+    })
     pending.set(lang, promise)
   }
   return promise

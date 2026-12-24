@@ -20,13 +20,16 @@ export function vacancyCost({
   return { perDay, extra: Math.max(0, daysNow - daysTarget) * perDay }
 }
 
+// a longer notice overflows Date, and no contract asks for one
+const MAX_NOTICE_DAYS = 3650
+
 /**
  * When a notice period ends, and the buyout to leave by a chosen date. Calendar days, and a month
  * of pay over 30 days, the usual way Indian employers count it; their own policy decides.
  */
 export function noticeBuyout({
   resignedOn,
-  noticeDays,
+  noticeDays: noticeInput,
   monthlyPay,
   joinOn,
 }: {
@@ -35,6 +38,7 @@ export function noticeBuyout({
   monthlyPay: number
   joinOn?: string
 }) {
+  const noticeDays = Math.min(noticeInput, MAX_NOTICE_DAYS)
   const free = Date.parse(`${resignedOn}T00:00:00Z`) + noticeDays * DAY
   const join = joinOn ? Date.parse(`${joinOn}T00:00:00Z`) : free
   const unserved = Math.min(

@@ -86,6 +86,7 @@
   "error": {
     "label": "Erreur",
     "title": "Cette page ne s'est pas chargée",
+    "part": "Cette partie ne s'est pas chargée",
     "body": "Un problème est survenu de notre côté. Rechargez la page pour réessayer, ou contactez-nous si le problème persiste.",
     "retry": "Réessayer",
     "goHome": "Aller à l'accueil",

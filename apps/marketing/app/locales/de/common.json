@@ -86,6 +86,7 @@
   "error": {
     "label": "Fehler",
     "title": "Diese Seite konnte nicht geladen werden",
+    "part": "Dieser Teil konnte nicht geladen werden",
     "body": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu oder kontaktieren Sie uns, falls es weiterhin passiert.",
     "retry": "Erneut versuchen",
     "goHome": "Zur Startseite",
