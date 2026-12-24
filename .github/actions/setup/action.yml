@@ -21,3 +21,7 @@ runs:
       env:
         FILTER: ${{ inputs.filter }}
       run: pnpm install --frozen-lockfile ${FILTER:+--filter "$FILTER"}
+
+    # marketing's posts go live by date, so its build cache is kept per UTC day
+    - shell: bash
+      run: echo "BLOG_BUILD_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
