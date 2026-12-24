@@ -105,6 +105,7 @@ export function PaymentGatewaysPage() {
             <GatewayForm
               key={selected.id}
               id="edit-gateway"
+              failed={update.isError}
               defaultValues={toGatewayFormValues(selected)}
               onSubmit={(values) => {
                 update.mutate(

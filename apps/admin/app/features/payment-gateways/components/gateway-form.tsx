@@ -38,6 +38,8 @@ interface GatewayFormProps {
   id: string
   defaultValues?: GatewayFormValues
   onSubmit: (values: GatewayFormValues) => void
+  /** The last save was refused, so the edits still need keeping. */
+  failed: boolean
   footer: ReactNode
 }
 
@@ -45,6 +47,7 @@ export function GatewayForm({
   id,
   defaultValues = EMPTY_GATEWAY,
   onSubmit,
+  failed,
   footer,
 }: GatewayFormProps) {
   const form = useForm<GatewayFormValues>({
@@ -62,7 +65,10 @@ export function GatewayForm({
       }}
     >
       <UnsavedChangesGuard
-        when={form.formState.isDirty && !form.formState.isSubmitSuccessful}
+        when={
+          form.formState.isDirty &&
+          (failed || !form.formState.isSubmitSuccessful)
+        }
       />
       <FieldGroup className="gap-5">
         <div className="grid gap-5 sm:grid-cols-2">

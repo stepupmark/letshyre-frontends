@@ -22,6 +22,7 @@ export function NewCouponPage() {
         <CardContent>
           <CouponForm
             id="new-coupon"
+            failed={create.isError}
             onSubmit={(payload) => {
               create.mutate(payload, {
                 onSuccess: () => {

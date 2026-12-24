@@ -35,6 +35,8 @@ interface CouponFormProps {
   id: string
   defaultValues?: CouponFormValues
   onSubmit: (payload: CouponPayload) => void
+  /** The last save was refused, so the edits still need keeping. */
+  failed: boolean
   footer: ReactNode
 }
 
@@ -42,6 +44,7 @@ export function CouponForm({
   id,
   defaultValues = EMPTY_COUPON,
   onSubmit,
+  failed,
   footer,
 }: CouponFormProps) {
   const form = useForm<CouponFormValues>({
@@ -65,7 +68,10 @@ export function CouponForm({
       }}
     >
       <UnsavedChangesGuard
-        when={form.formState.isDirty && !form.formState.isSubmitSuccessful}
+        when={
+          form.formState.isDirty &&
+          (failed || !form.formState.isSubmitSuccessful)
+        }
       />
       <FieldGroup className="grid gap-5 sm:grid-cols-2">
         <Field data-invalid={Boolean(errors.code)}>

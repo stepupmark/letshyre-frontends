@@ -248,6 +248,7 @@ export function CouponsPage() {
             <CouponForm
               key={editing.id}
               id="edit-coupon"
+              failed={update.isError}
               defaultValues={toCouponFormValues(editing)}
               onSubmit={(payload) => {
                 update.mutate(

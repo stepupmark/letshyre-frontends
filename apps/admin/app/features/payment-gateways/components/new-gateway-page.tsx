@@ -22,6 +22,7 @@ export function NewGatewayPage() {
         <CardContent>
           <GatewayForm
             id="new-gateway"
+            failed={create.isError}
             onSubmit={(values) => {
               create.mutate(values, {
                 onSuccess: () => {
