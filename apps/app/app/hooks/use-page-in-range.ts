@@ -8,11 +8,12 @@ export function usePageInRange(
   page: number,
   pages: number,
   empty: boolean,
-  onParams: (change: { page: number }) => void
+  onParams: (change: { page: number }, replace?: boolean) => void
 ) {
   const pastEnd = page > 1 && empty
   const moveBack = useEffectEvent(() => {
-    onParams({ page: Math.max(1, Math.min(pages, page - 1)) })
+    // replaced, or Back would land on the empty page and be moved on again
+    onParams({ page: Math.max(1, Math.min(pages, page - 1)) }, true)
   })
   useEffect(() => {
     if (pastEnd) moveBack()

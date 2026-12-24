@@ -18,7 +18,7 @@ export function useJobSearch() {
   const [params, setParams] = useSearchParams()
   const search = readSearch(params)
 
-  const replace = (next: URLSearchParams, prev: URLSearchParams) => {
+  const keep = (next: URLSearchParams, prev: URLSearchParams) => {
     for (const name of KEEP) {
       const value = prev.get(name)
       if (value) next.set(name, value)
@@ -26,11 +26,11 @@ export function useJobSearch() {
     return next
   }
 
-  const update = (change: Partial<JobSearch>) => {
+  const update = (change: Partial<JobSearch>, replace = false) => {
     setParams(
       (prev) =>
-        replace(writeSearch({ ...readSearch(prev), page: 1, ...change }), prev),
-      { preventScrollReset: true }
+        keep(writeSearch({ ...readSearch(prev), page: 1, ...change }), prev),
+      { preventScrollReset: true, replace }
     )
   }
 
@@ -45,7 +45,7 @@ export function useJobSearch() {
       update(EMPTY_SEARCH)
     },
     restore: (key: string) => {
-      setParams((prev) => replace(new URLSearchParams(key), prev), {
+      setParams((prev) => keep(new URLSearchParams(key), prev), {
         preventScrollReset: true,
       })
     },

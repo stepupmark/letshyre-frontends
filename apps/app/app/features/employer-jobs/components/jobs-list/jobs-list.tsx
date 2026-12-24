@@ -60,9 +60,10 @@ export function JobsList() {
         label={t("list.title")}
         filterKey={tab}
         params={table}
-        onParams={(next) => {
+        onParams={(next, replace) => {
           setSearch((prev) => writeTableParams(prev, next), {
             preventScrollReset: true,
+            replace,
           })
         }}
         pending={jobs.isFetching}

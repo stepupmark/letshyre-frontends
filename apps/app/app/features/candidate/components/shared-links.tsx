@@ -157,9 +157,10 @@ export function SharedLinks() {
         rowLabel={(row) => row.candidate_name ?? row.id}
         label={t("links.title")}
         params={table}
-        onParams={(next) => {
+        onParams={(next, replace) => {
           setSearch((prev) => writeTableParams(prev, next), {
             preventScrollReset: true,
+            replace,
           })
         }}
         pending={query.isFetching}

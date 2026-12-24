@@ -65,9 +65,10 @@ export function SendLog() {
         rowLabel={(row) => row.email}
         label={t("log.title")}
         params={table}
-        onParams={(next) => {
+        onParams={(next, replace) => {
           setSearch((prev) => writeTableParams(prev, next), {
             preventScrollReset: true,
+            replace,
           })
         }}
         pending={query.isFetching}

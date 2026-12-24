@@ -49,7 +49,10 @@ export interface DataTableProps<T extends RowData> {
   label: string
   // left out for a list that arrives whole: one page, no sorting
   params?: TableParams
-  onParams?: (change: { page?: number; sort?: TableParams["sort"] }) => void
+  onParams?: (
+    change: { page?: number; sort?: TableParams["sort"] },
+    replace?: boolean
+  ) => void
   pending: boolean
   error: boolean
   onRetry: () => void
