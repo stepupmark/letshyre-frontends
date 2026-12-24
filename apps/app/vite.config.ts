@@ -102,7 +102,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
     resolve: { tsconfigPaths: true },
     plugins: [tailwindcss(), reactRouter(), catalogs(locales)],
     define: { __APP_LOCALES__: JSON.stringify(locales.shipped) },
-    server: { port: 5175, proxy: devProxy(mode) },
+    server: { port: 5174, proxy: devProxy(mode) },
     // "localhost" races ::1 and times out on Windows
     preview: { host: "127.0.0.1" },
   }
