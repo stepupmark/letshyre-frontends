@@ -32,7 +32,10 @@ const record = (value: unknown): Record<string, unknown> =>
 
 // the server finds the session by its refresh cookie, so no access token is needed
 const closeServerSession = (client: HttpClient) =>
-  client.post("user/v1/logout_cookie/", undefined, { auth: false })
+  client.post("user/v1/logout_cookie/", undefined, {
+    auth: false,
+    keepalive: true,
+  })
 
 /** Signs in and stores the session. The returned role decides where to go. */
 export async function login(

@@ -1,3 +1,4 @@
+import { logout } from "@workspace/auth"
 import { useSession } from "@workspace/auth/react"
 import { NavigationProgress } from "@workspace/blocks/navigation-progress"
 import { SkipLink } from "@workspace/blocks/skip-link"
@@ -7,6 +8,7 @@ import { SidebarInset, SidebarProvider } from "@workspace/ui/components/sidebar"
 import { TooltipProvider } from "@workspace/ui/components/tooltip"
 
 import { useIdleTimeout } from "@/hooks/use-idle-timeout"
+import { api } from "@/lib/api"
 import type { NavBadges } from "@/lib/navigation"
 import { endSession } from "@/lib/session"
 import type { SearchSource } from "@/lib/search"
@@ -29,6 +31,8 @@ export function AppShell({
   badges: NavBadges
 }) {
   useIdleTimeout(IDLE_TIMEOUT_MS, () => {
+    // not awaited, so a slow server can't keep the panel on screen
+    void logout(api)
     endSession("idle")
   })
   // signed out in another tab

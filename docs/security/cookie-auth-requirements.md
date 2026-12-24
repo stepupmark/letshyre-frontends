@@ -65,7 +65,7 @@ Enforced on the server; the cookie's `Max-Age` is not the control.
 | Candidate, Employer | 7 days       | 30 days          | persistent              |
 | Admin               | 1 hour       | 24 hours         | ends with the browser\* |
 
-\*No `Max-Age`. The admin panel also signs out after 30 idle minutes on its own.
+\*No `Max-Age`. The admin panel also signs out after 30 idle minutes, ending the server session too.
 
 - Activity extends the idle timeout, never the absolute one.
 - For candidates and employers, the server MUST re-send the cookie with a fresh `Max-Age` on

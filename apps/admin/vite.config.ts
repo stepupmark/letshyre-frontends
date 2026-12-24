@@ -39,7 +39,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     resolve: { tsconfigPaths: true },
     plugins: [tailwindcss(), reactRouter()],
-    server: { port: 5176, proxy: devProxy(mode) },
+    server: { port: 5175, proxy: devProxy(mode) },
     // "localhost" races ::1 and times out on Windows
     preview: { host: "127.0.0.1", headers: previewHeaders() },
   }

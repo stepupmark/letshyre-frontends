@@ -17,6 +17,8 @@ export interface RequestOptions {
   timeoutMs?: number
   /** Replaces the client's GET retries; 0 for a request too costly to repeat. */
   retries?: number
+  /** Lets the request finish after its page is left. */
+  keepalive?: boolean
 }
 
 export interface HttpClientOptions {
@@ -133,6 +135,7 @@ export function createHttpClient({
         method,
         headers,
         credentials,
+        keepalive: options.keepalive,
         body:
           body === undefined ? undefined : form ? body : JSON.stringify(body),
         signal,
