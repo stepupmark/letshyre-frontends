@@ -23,13 +23,16 @@ export function SearchBar({
   const id = useId()
   const [text, setText] = useState(value)
   const [synced, setSynced] = useState(value)
+  const [sent, setSent] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const input = useRef<HTMLInputElement>(null)
 
   // back, forward or a suggestion changed the URL under the field
   if (value !== synced) {
     setSynced(value)
-    if (text.trim() !== value) setText(value)
+    setSent(null)
+    // our own search landing late must not undo what was typed since
+    if (value !== sent) setText(value)
   }
 
   useEffect(
@@ -42,7 +45,9 @@ export function SearchBar({
   const send = (next: string, wait: number) => {
     clearTimeout(timer.current)
     timer.current = setTimeout(() => {
-      onSearch(next.trim())
+      const search = next.trim()
+      if (search !== value) setSent(search)
+      onSearch(search)
     }, wait)
   }
 

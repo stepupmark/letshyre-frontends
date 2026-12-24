@@ -16,6 +16,7 @@ import { AppLink } from "@/components/app-link"
 import { EmptyState } from "@/components/empty-state"
 import { LoadError, RefreshNote } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
+import { usePageInRange } from "@/hooks/use-page-in-range"
 import { buttonLink } from "@/lib/button-link"
 import { Pager } from "@/components/pager"
 
@@ -41,10 +42,17 @@ export function Applications() {
   const query = useQuery(applicationsQuery(stage, page))
   const skeleton = useDelayed(query.isPending)
   const reduceMotion = useReducedMotion()
+  const [cleared, setCleared] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
   const headingId = useId()
 
   const total = query.data?.total ?? null
+  const { pastEnd } = usePageInRange(
+    page,
+    query.data?.pages ?? 1,
+    query.data?.jobs.length === 0,
+    update
+  )
   const shown = query.data?.jobs.filter((job) => matchesApplication(job, q))
   const stale = query.isFetching && query.isPlaceholderData
   const stageLabel = t(`status.${stage}`)
@@ -60,7 +68,7 @@ export function Applications() {
         </h2>
         {(total ?? 0) > 0 && (
           <PageFind
-            key={`${stage}-${String(page)}`}
+            key={`${stage}-${String(page)}-${String(cleared)}`}
             value={q}
             onChange={(next) => {
               update({ q: next }, true)
@@ -85,7 +93,7 @@ export function Applications() {
             onRetry={() => void query.refetch()}
             retrying={query.isRefetching}
           />
-        ) : !shown ? (
+        ) : !shown || pastEnd ? (
           skeleton && <ApplicationsSkeleton />
         ) : query.data?.jobs.length === 0 ? (
           <StageEmpty stage={stage} />
@@ -97,6 +105,7 @@ export function Applications() {
               size="sm"
               onClick={() => {
                 update({ q: "" }, true)
+                setCleared((times) => times + 1)
               }}
             >
               {t("applications.clearFind")}

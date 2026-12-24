@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/empty-state"
 import { GuideLink } from "@/components/guide-link"
 import { LoadError } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
+import { usePageInRange } from "@/hooks/use-page-in-range"
 import { FilterChips } from "@/components/filter-chips"
 import { Pager } from "@/components/pager"
 
@@ -34,6 +35,12 @@ export function FindJobs() {
 
   const jobs = query.data?.jobs
   const total = query.data?.total ?? null
+  const { pastEnd } = usePageInRange(
+    search.page,
+    query.data?.pages ?? 1,
+    jobs?.length === 0,
+    update
+  )
   const chips = chipsOf(search)
   const count = filterCount(search)
   const stale = query.isFetching && query.isPlaceholderData
@@ -101,7 +108,7 @@ export function FindJobs() {
               onRetry={() => void query.refetch()}
               retrying={query.isRefetching}
             />
-          ) : !jobs ? (
+          ) : !jobs || pastEnd ? (
             skeleton && <ResultsSkeleton />
           ) : jobs.length === 0 ? (
             key ? (
