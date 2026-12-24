@@ -61,25 +61,32 @@ export const useSetLinkActive = (
 ) => {
   const queryClient = useQueryClient()
   const key = sharedLinksQuery(page).queryKey
+  const show = (id: string, active: boolean) => {
+    queryClient.setQueryData(
+      key,
+      (current) =>
+        current && {
+          ...current,
+          results: current.results.map((row) =>
+            row.id === id ? { ...row, is_active: active } : row
+          ),
+        }
+    )
+  }
   return useMutation({
     mutationFn: ({ link, active }: { link: SharedLink; active: boolean }) =>
       updateSharedLink(link.id, { is_active: active }),
-    onMutate: ({ link, active }) => {
-      queryClient.setQueryData(key, (current) =>
-        current
-          ? {
-              ...current,
-              results: current.results.map((row) =>
-                row.id === link.id ? { ...row, is_active: active } : row
-              ),
-            }
-          : current
-      )
+    onMutate: async ({ link, active }) => {
+      await queryClient.cancelQueries({ queryKey: key })
+      show(link.id, active)
     },
     onSuccess: (_, { link, active }) => {
       onDone(link, active)
     },
-    onError: onFailed,
+    onError: (_, { link }) => {
+      show(link.id, link.is_active)
+      onFailed()
+    },
     onSettled: () =>
       queryClient.invalidateQueries({ queryKey: SHARED_LINKS_KEY }),
   })

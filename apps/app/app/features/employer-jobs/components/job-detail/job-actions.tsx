@@ -49,10 +49,9 @@ export function JobActions({
           t("detail.statusChanged", { status: t(`statusWord.${next}`) }),
           t("common:undo"),
           () => {
-            changeStatus.mutate(before, {
-              onError: () => {
-                errorToast(t("detail.statusFailed"))
-              },
+            // the page may be gone by now, and mutate's own callbacks with it
+            changeStatus.mutateAsync(before).catch(() => {
+              errorToast(t("detail.statusFailed"))
             })
           }
         )
