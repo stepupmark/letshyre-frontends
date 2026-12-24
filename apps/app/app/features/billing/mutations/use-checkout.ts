@@ -22,7 +22,7 @@ import { type OrderRequest } from "../types"
 import { toPaise, type CheckoutItem } from "../lib/checkout"
 import {
   clearPendingPayment,
-  loadPendingPayment,
+  loadPendingPayments,
   savePendingPayment,
 } from "../lib/pending-payment"
 import {
@@ -78,10 +78,9 @@ export function useCheckout(item: CheckoutItem) {
   const serverMessage = useServerMessage()
   const queryClient = useQueryClient()
   const [coupon, setCoupon] = useState<string | null>(null)
-  const [resumed] = useState(() => {
-    const pending = loadPendingPayment()
-    return pending?.checkout === item.key ? pending : null
-  })
+  const [resumed] = useState(() =>
+    loadPendingPayments().find((pending) => pending.checkout === item.key)
+  )
   const [stage, setStage] = useState<Stage>(() =>
     resumed ? { name: "verifying", payment: resumed } : { name: "review" }
   )
@@ -141,7 +140,7 @@ export function useCheckout(item: CheckoutItem) {
         return
       }
     }
-    clearPendingPayment()
+    clearPendingPayment(payment.order.order_id)
     setStage({ name: "paid", payment })
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: creditsQuery().queryKey }),
