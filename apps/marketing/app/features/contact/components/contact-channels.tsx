@@ -96,11 +96,11 @@ export function ContactChannels() {
                 <h3 className="font-semibold tracking-tight wrap-break-word">
                   {t(`channels.${id}.title`)}
                 </h3>
-                <span className="flex items-center gap-1.5 text-sm font-medium text-primary">
+                <span className="flex items-center gap-1.5 text-sm font-medium text-primary not-[:lang(en)]:block not-[:lang(en)]:pe-5.5">
                   {t(`channels.${id}.link`)}
                   <ArrowRightIcon
                     aria-hidden
-                    className="size-4 transition-transform duration-300 group-hover/channel:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover/channel:-translate-x-0.5"
+                    className="size-4 transition-transform duration-300 not-[:lang(en)]:ms-1.5 not-[:lang(en)]:-me-5.5 not-[:lang(en)]:inline group-hover/channel:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover/channel:-translate-x-0.5"
                   />
                 </span>
               </div>

@@ -128,7 +128,7 @@ export function ContactForm({
       }}
       className="group/form flex flex-col"
     >
-      <div className="grid border-b sm:grid-cols-2 sm:divide-x rtl:sm:divide-x-reverse">
+      <div className="grid border-b sm:grid-cols-2 sm:divide-x">
         <ComposeField
           htmlFor={fieldId("name")}
           label={t("form.fields.name")}

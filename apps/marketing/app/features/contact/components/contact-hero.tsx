@@ -18,7 +18,7 @@ export function ContactHero() {
 
   return (
     <section aria-labelledby={titleId} className="overflow-hidden border-b">
-      <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,38rem)] lg:gap-x-16 lg:gap-y-12">
+      <Container className="grid gap-10 py-12 max-lg:not-[:lang(en)]:grid-cols-1 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,38rem)] lg:gap-x-16 lg:gap-y-12">
         <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
           <p className="text-sm font-semibold text-primary">
             {t("meta.crumb")}
@@ -36,7 +36,7 @@ export function ContactHero() {
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="rise overflow-hidden rounded-2xl border bg-card shadow-[0_24px_64px_-24px_rgb(15_23_42/0.25)]">
-            <div className="flex h-12 items-center gap-3 border-b px-5 sm:px-6">
+            <div className="flex h-12 items-center gap-3 border-b px-5 not-[:lang(en)]:h-auto not-[:lang(en)]:min-h-12 not-[:lang(en)]:flex-wrap not-[:lang(en)]:gap-y-0.5 not-[:lang(en)]:py-2 sm:px-6">
               <span aria-hidden className="flex gap-1.5">
                 <span className="size-2.5 rounded-full bg-muted-foreground/20" />
                 <span className="size-2.5 rounded-full bg-muted-foreground/20" />

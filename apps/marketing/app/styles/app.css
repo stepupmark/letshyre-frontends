@@ -34,7 +34,7 @@
 /* the vw caps only bite below 360px */
 @media (width < 40rem) {
   :root:is(:lang(te), :lang(kn)) {
-    --text-3xl: 1.75rem;
+    --text-3xl: min(1.75rem, 8.5vw);
     --text-4xl: min(2rem, 9vw);
   }
   :root:is(:lang(ta), :lang(ml)) {

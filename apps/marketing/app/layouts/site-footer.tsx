@@ -70,14 +70,14 @@ export function SiteFooter() {
                               ? links[item.app]
                               : pagePath(item.page)
                           }
-                          className="group/link inline-flex items-center gap-1 rounded-sm py-1 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                          className="group/link inline-flex items-center gap-1 rounded-sm py-1 text-sm text-muted-foreground outline-none not-[:lang(en)]:inline-block hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 not-[:lang(en)]:has-[svg]:pe-4.5"
                         >
                           {t(item.label)}
                           {"app" in item && (
                             <>
                               <ArrowUpRightIcon
                                 aria-hidden
-                                className="size-3.5 opacity-60 transition-transform duration-200 not-[:lang(en)]:shrink-0 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none rtl:-scale-x-100"
+                                className="size-3.5 opacity-60 transition-transform duration-200 not-[:lang(en)]:ms-1 not-[:lang(en)]:-me-4.5 not-[:lang(en)]:inline group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none rtl:-scale-x-100"
                               />
                               <span className="sr-only">
                                 {t("footer.opensApp")}

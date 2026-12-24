@@ -206,6 +206,34 @@ test.describe("long words on the pricing page", () => {
   }
 })
 
+test.describe("long words on the contact page", () => {
+  test.skip(
+    ({ browserName }) => browserName !== "chromium",
+    "sizes are set per test, and one engine's measurements are enough"
+  )
+  test.use({ axeAtEnd: false })
+
+  for (const lang of ["ar", "fr", "ml", "pt", "ta", "te"]) {
+    test(`keep the form on screen in ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}/contact`)
+      const form = page.locator("main form")
+      const email = page.locator("main section").first().locator(".truncate")
+      for (const width of [320, 360, 390, 768]) {
+        await page.setViewportSize({ width, height: 800 })
+        const box = await form.boundingBox()
+        expect(box?.x, `${width}px`).toBeGreaterThanOrEqual(16)
+        expect((box?.x ?? 0) + (box?.width ?? 0), `${width}px`).toBeLessThan(
+          width - 15
+        )
+        expect(
+          await email.evaluate((el) => el.scrollWidth - el.clientWidth),
+          `${width}px`
+        ).toBe(0)
+      }
+    })
+  }
+})
+
 /** Text wider than its plan card, button, badge, table or footer column. */
 async function textPastItsBox() {
   await document.fonts.ready
