@@ -226,6 +226,7 @@ function Places({
           setDraft(event.target.value)
         }}
         onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return
           if (event.key === "Enter" || event.key === ",") {
             event.preventDefault()
             add()

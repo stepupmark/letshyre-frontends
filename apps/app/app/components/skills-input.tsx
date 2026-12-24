@@ -70,6 +70,7 @@ export function SkillsInput({
           else setDraft(text)
         }}
         onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return
           if (event.key === "Enter") {
             event.preventDefault()
             add(draft)
