@@ -1,4 +1,4 @@
-import { safeUrl } from "@workspace/api"
+import { safePath, safeUrl } from "@workspace/api"
 import { Button } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
 import { Check, Copy, RotateCw } from "lucide-react"
@@ -177,7 +177,7 @@ function CopyAnswer({
 
 /** App paths stay in the app, web links open in a new tab, anything else stays plain text. */
 function MarkdownLink({ href = "", children }: ComponentProps<"a">) {
-  const path = appPath(href)
+  const path = safePath(href)
   if (path) return <Link to={path}>{children}</Link>
   const url = href.startsWith("mailto:") ? href : safeUrl(href)
   if (!url) return <>{children}</>
@@ -186,12 +186,4 @@ function MarkdownLink({ href = "", children }: ComponentProps<"a">) {
       {children}
     </a>
   )
-}
-
-const SELF = "https://self.invalid"
-
-function appPath(href: string) {
-  if (!href.startsWith("/")) return null
-  const url = new URL(href, SELF)
-  return url.origin === SELF ? url.pathname + url.search + url.hash : null
 }

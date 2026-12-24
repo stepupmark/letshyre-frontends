@@ -8,6 +8,7 @@ export {
 export { errorKey, normalizeMessage, type ErrorKeyRules } from "./error-key.ts"
 export * from "./errors.ts"
 export { apiPath } from "./path.ts"
+export { safePath } from "./safe-path.ts"
 export { safeUrl } from "./safe-url.ts"
 export {
   createHttpClient,

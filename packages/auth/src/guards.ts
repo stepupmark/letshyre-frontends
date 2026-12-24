@@ -1,3 +1,5 @@
+import { safePath } from "@workspace/api"
+
 import { readSession, ROLES, type Role, type Session } from "./session.ts"
 
 export const ROLE_HOME: Record<Role, string> = {
@@ -25,15 +27,8 @@ function signInFor(roles: Role[]) {
 
 type SignedIn = Extract<Session, { status: "signed-in" }>
 
-const SELF = "https://self.invalid"
-
-/** A same-site path, or null. */
-export function safeNext(target: unknown): string | null {
-  if (typeof target !== "string" || !target.startsWith("/")) return null
-  // resolve like a browser would: it strips tabs and newlines, so "/\t/x.com" is "//x.com"
-  const url = new URL(target, SELF)
-  return url.origin === SELF ? url.pathname + url.search + url.hash : null
-}
+/** Where `?next=` may send someone: a same-site path, or null. */
+export const safeNext = safePath
 
 // the employer layout sends anyone without a proof of business on to onboarding
 export const homeFor = (session: SignedIn) => ROLE_HOME[session.role]
