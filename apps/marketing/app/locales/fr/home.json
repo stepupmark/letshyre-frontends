@@ -185,11 +185,11 @@
     "download": "Télécharger l'application"
   },
   "pricing": {
-    "eyebrow": "Paiement au déblocage",
+    "eyebrow": "Result-as-a-Service",
     "title": "Ne payez que pour les personnes",
     "accent": "que vous voulez rencontrer.",
     "photo": "Une rangée de candidats se tient sur une plateforme LetsHyre, et celui dont vous débloquez le profil s'illumine en bleu.",
-    "body": "Comparez tous les candidats gratuitement. Un crédit débloque un CV, les coordonnées et l'enregistrement, pour que vous puissiez prendre contact à votre façon.",
+    "body": "Payez pour un résultat, pas pour un abonnement. Comparez tous les candidats gratuitement, puis utilisez un crédit pour débloquer le CV d'un candidat, ses coordonnées et l'enregistrement de son entretien.",
     "points": [
       "Sans abonnement",
       "Les crédits n'expirent jamais",
@@ -221,6 +221,10 @@
       {
         "q": "Qu'obtient un employeur en débloquant un profil ?",
         "a": "Le CV, les coordonnées, les documents, la grille de compétences IA et l'enregistrement complet de l'entretien IA. Vous contactez ensuite le candidat et poursuivez le recrutement en dehors de LetsHyre."
+      },
+      {
+        "q": "Qu'est-ce que le Result-as-a-Service ?",
+        "a": "Vous payez pour un résultat plutôt que pour un abonnement. Sur LetsHyre, ce résultat est un candidat qui a déjà passé un entretien IA et dont vous choisissez de débloquer le profil. Vous obtenez le CV, les coordonnées, la grille de compétences et l'enregistrement de l'entretien. La comparaison des candidats est gratuite, et la décision d'embauche vous appartient."
       },
       {
         "q": "Comment les candidats sont-ils évalués ?",

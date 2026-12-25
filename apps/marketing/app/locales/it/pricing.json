@@ -7,7 +7,7 @@
     "crumb": "Prezzi"
   },
   "hero": {
-    "eyebrow": "Prezzi",
+    "eyebrow": "Result-as-a-Service",
     "title": "Paghi solo per i <hl>candidati che sblocchi</hl>.",
     "body": "I crediti sbloccano i candidati che hanno già completato un colloquio con l'IA di LetsHyre. Li acquisti una volta, senza canone mensile, e non scadono.",
     "includes": "Ogni sblocco include",
@@ -109,6 +109,10 @@
     "body": "Non trovi quello che cerchi?",
     "contact": "Contattaci",
     "items": [
+      {
+        "q": "Cos'è il Result-as-a-Service?",
+        "a": "Significa che paghi per un risultato, non per un abbonamento. Su LetsHyre il risultato è un candidato che ha già sostenuto un colloquio con l'IA e che scegli tu di sbloccare. Ricevi il curriculum, i contatti, la scheda di valutazione delle competenze e la registrazione del colloquio. Confrontare i candidati è gratis e la decisione di assumere resta tua."
+      },
       {
         "q": "Cosa ottengo con un credito?",
         "a": "I crediti sbloccano i candidati che hanno completato un colloquio con l'IA di LetsHyre. Di un candidato sbloccato vedi il profilo completo, il curriculum, la scheda di valutazione dell'IA e la registrazione del colloquio. Prima di confermare vedi quanti crediti servono per lo sblocco."

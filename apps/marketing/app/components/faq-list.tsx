@@ -2,6 +2,8 @@ import { PlusIcon } from "lucide-react"
 
 import { twoDigit } from "@/lib/two-digit"
 
+import { UnbrokenTerms } from "./section"
+
 export interface FaqItem {
   q: string
   a: string
@@ -20,7 +22,9 @@ export function FaqList({ items }: { items: FaqItem[] }) {
               >
                 {twoDigit(index + 1)}
               </span>
-              <span className="flex-1 font-medium text-pretty">{item.q}</span>
+              <span className="flex-1 font-medium text-pretty">
+                <UnbrokenTerms text={item.q} />
+              </span>
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full border transition-colors group-open:border-primary group-open:bg-primary group-open:text-primary-foreground">
                 <PlusIcon
                   aria-hidden

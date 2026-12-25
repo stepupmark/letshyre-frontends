@@ -7,7 +7,7 @@
     "crumb": "Pricing"
   },
   "hero": {
-    "eyebrow": "Pricing",
+    "eyebrow": "Result-as-a-Service",
     "title": "Pay only for the <hl>candidates you unlock</hl>.",
     "body": "Credits unlock candidates who have already finished a LetsHyre AI interview. You buy them once, there's no monthly bill, and they don't expire.",
     "includes": "Every unlock includes",
@@ -102,6 +102,10 @@
     "body": "Can't find what you need?",
     "contact": "Get in touch",
     "items": [
+      {
+        "q": "What is Result-as-a-Service?",
+        "a": "It means you pay for a result instead of a subscription. On LetsHyre, the result is an AI-interviewed candidate you choose to unlock. You get their resume, contact details, skill scorecard and interview recording. Comparing candidates is free, and the hiring decision stays with you."
+      },
       {
         "q": "What does a credit get me?",
         "a": "Credits unlock candidates who have finished a LetsHyre AI interview. An unlocked candidate shows you their full profile, resume, AI scorecard and interview recording. You'll see how many credits an unlock needs before you confirm it."

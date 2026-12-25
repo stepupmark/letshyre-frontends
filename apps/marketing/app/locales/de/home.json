@@ -185,11 +185,11 @@
     "download": "App herunterladen"
   },
   "pricing": {
-    "eyebrow": "Zahlen pro Freischaltung",
+    "eyebrow": "Result-as-a-Service",
     "title": "Zahlen Sie nur für Menschen,",
     "accent": "die Sie kennenlernen möchten.",
     "photo": "Eine Reihe von Kandidaten steht auf einer LetsHyre-Plattform, und die Person, die Sie freischalten, leuchtet blau.",
-    "body": "Vergleichen Sie alle kostenlos. Ein Credit schaltet Lebenslauf, Kontaktdaten und Aufzeichnung frei, damit Sie sich auf Ihre Art melden können.",
+    "body": "Zahlen Sie für ein Ergebnis, nicht für ein Abo. Vergleichen Sie alle kostenlos und schalten Sie dann mit einem Credit Lebenslauf, Kontaktdaten und Interviewaufzeichnung eines Kandidaten frei.",
     "points": ["Kein Abo", "Credits verfallen nie", "Kostenlos für Fachkräfte"],
     "cta": "Mit 10 kostenlosen Credits starten",
     "more": "Preise ansehen"
@@ -217,6 +217,10 @@
       {
         "q": "Was erhält ein Arbeitgeber, wenn er einen Kandidaten freischaltet?",
         "a": "Den Lebenslauf, die Kontaktdaten, Dokumente, die KI-Skill-Scorecard und die vollständige Aufzeichnung des KI-Interviews. Danach kontaktieren Sie den Kandidaten und setzen den Einstellungsprozess außerhalb von LetsHyre fort."
+      },
+      {
+        "q": "Was bedeutet Result-as-a-Service?",
+        "a": "Sie zahlen für ein Ergebnis statt für ein Abo. Bei LetsHyre ist das Ergebnis ein Kandidat, der bereits ein KI-Interview absolviert hat und den Sie gezielt freischalten. Sie erhalten den Lebenslauf, die Kontaktdaten, die Skill-Scorecard und die Aufzeichnung des Interviews. Der Vergleich der Kandidaten ist kostenlos, und die Entscheidung über die Einstellung treffen Sie."
       },
       {
         "q": "Wie werden Kandidaten bewertet?",

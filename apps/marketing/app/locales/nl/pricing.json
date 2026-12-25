@@ -7,7 +7,7 @@
     "crumb": "Prijzen"
   },
   "hero": {
-    "eyebrow": "Prijzen",
+    "eyebrow": "Result-as-a-Service",
     "title": "Betaal alleen voor de <hl>kandidaten die u ontgrendelt</hl>.",
     "body": "Met credits ontgrendelt u kandidaten die al een AI-interview van LetsHyre hebben afgerond. U koopt ze één keer, zonder maandelijkse kosten, en ze verlopen niet.",
     "includes": "Elke ontgrendeling bevat",
@@ -102,6 +102,10 @@
     "body": "Niet gevonden wat u zoekt?",
     "contact": "Neem contact op",
     "items": [
+      {
+        "q": "Wat is Result-as-a-Service?",
+        "a": "U betaalt voor een resultaat in plaats van voor een abonnement. Bij LetsHyre is dat resultaat een kandidaat die al een AI-interview heeft gedaan en die u zelf kiest om te ontgrendelen. U krijgt het cv, de contactgegevens, de vaardigheidsscorecard en de opname van het interview. Kandidaten vergelijken is gratis en u beslist zelf wie u aanneemt."
+      },
       {
         "q": "Wat krijg ik voor een credit?",
         "a": "Met credits ontgrendelt u kandidaten die een AI-interview van LetsHyre hebben afgerond. Van een ontgrendelde kandidaat ziet u het volledige profiel, het cv, de AI-scorecard en de interviewopname. U ziet hoeveel credits een ontgrendeling kost voordat u bevestigt."

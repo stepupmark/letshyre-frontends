@@ -7,7 +7,7 @@
     "crumb": "Harga"
   },
   "hero": {
-    "eyebrow": "Harga",
+    "eyebrow": "Result-as-a-Service",
     "title": "Bayar hanya untuk <hl>kandidat yang Anda buka aksesnya</hl>.",
     "body": "Kredit membuka akses ke kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Anda membelinya sekali, tanpa tagihan bulanan, dan kredit tidak kedaluwarsa.",
     "includes": "Setiap akses mencakup",
@@ -101,6 +101,10 @@
     "body": "Tidak menemukan yang Anda cari?",
     "contact": "Hubungi kami",
     "items": [
+      {
+        "q": "Apa itu Result-as-a-Service?",
+        "a": "Artinya, Anda membayar untuk hasil, bukan langganan. Di LetsHyre, hasilnya adalah kandidat yang sudah menjalani wawancara AI dan Anda pilih untuk dibuka aksesnya. Anda mendapatkan CV, detail kontak, kartu skor keahlian, dan rekaman wawancara. Membandingkan kandidat itu gratis, dan keputusan rekrutmen tetap di tangan Anda."
+      },
       {
         "q": "Apa yang saya dapat dari satu kredit?",
         "a": "Kredit membuka akses ke kandidat yang sudah menyelesaikan wawancara AI LetsHyre. Setelah akses dibuka, Anda bisa melihat profil lengkap, CV, kartu skor AI, dan rekaman wawancara kandidat. Anda akan melihat berapa kredit yang dibutuhkan sebelum mengonfirmasi."

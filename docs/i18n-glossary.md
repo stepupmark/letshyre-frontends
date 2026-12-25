@@ -26,6 +26,7 @@ Write digits as 0–9 in every language, including Bengali.
 | Job, role, match                 | A job is a listing. A role describes the work. A match connects a candidate to a role.               |
 | Credit, balance                  | A credit is a unit spent on unlocks. The balance is the number remaining.                            |
 | Unlock, pay per unlock           | Access a candidate's profile, scorecard and recording. The charge applies per unlock.                |
+| Result-as-a-Service              | Keep in English, like SaaS. The result is an unlocked candidate, not a hire.                         |
 | Plan, top-up, checkout           | A plan is a credit package. A top-up adds credits. Checkout completes the purchase.                  |
 | Interview, invitation, recording | Keep the session, the request to participate and the saved video distinct.                           |
 | Scorecard, score, skill          | The scorecard summarizes an assessment. A score rates performance. A skill is what was assessed.     |

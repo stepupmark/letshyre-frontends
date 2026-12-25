@@ -41,17 +41,18 @@ The two entry columns show the current baseline for open reviews and verified co
 
 ### Changes after completion
 
-Made on 23 Dec 2026 at the owner's request. The counts above describe the reviews and stay as they
+Made on 23 Dec 2026 at the owner's request, except where a row gives another date. The counts above describe the reviews and stay as they
 were. All of these strings still need native review.
 
-| Language                             | App | Marketing | Change                                                               |
-| ------------------------------------ | --: | --------: | -------------------------------------------------------------------- |
-| Bengali                              |  31 |        82 | Digits written as 0–9                                                |
-| Korean                               |  17 |       156 | 해요체 everywhere except the legal pages                             |
-| Italian                              |   0 |        19 | Legal pages address the reader as Lei                                |
-| Spanish                              |   0 |         2 | Two legal page descriptions use usted                                |
-| All 18 languages                     |   7 |         0 | New validation messages in `common.json`, no existing string changed |
-| All but Russian, Japanese and Korean |   0 |         1 | Refund page description no longer mentions subscriptions             |
+| Language                             | App | Marketing | Change                                                                                                 |
+| ------------------------------------ | --: | --------: | ------------------------------------------------------------------------------------------------------ |
+| Bengali                              |  31 |        82 | Digits written as 0–9                                                                                  |
+| Korean                               |  17 |       156 | 해요체 everywhere except the legal pages                                                               |
+| Italian                              |   0 |        19 | Legal pages address the reader as Lei                                                                  |
+| Spanish                              |   0 |         2 | Two legal page descriptions use usted                                                                  |
+| All 18 languages                     |   7 |         0 | New validation messages in `common.json`, no existing string changed                                   |
+| All but Russian, Japanese and Korean |   0 |         1 | Refund page description no longer mentions subscriptions                                               |
+| All 18 languages (25 Dec 2026)       |   0 |         7 | Home and Pricing page labels, home pricing text and an FAQ entry on each introduce Result-as-a-Service |
 
 ### Active review
 

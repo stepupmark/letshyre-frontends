@@ -7,7 +7,7 @@
     "crumb": "Tarifs"
   },
   "hero": {
-    "eyebrow": "Tarifs",
+    "eyebrow": "Result-as-a-Service",
     "title": "Ne payez que pour les <hl>profils que vous débloquez</hl>.",
     "body": "Les crédits débloquent les profils de candidats qui ont déjà terminé un entretien IA LetsHyre. Vous les achetez une seule fois, sans facture mensuelle, et ils n'expirent pas.",
     "includes": "Chaque déblocage comprend",
@@ -109,6 +109,10 @@
     "body": "Vous ne trouvez pas ce qu'il vous faut ?",
     "contact": "Nous contacter",
     "items": [
+      {
+        "q": "Qu'est-ce que le Result-as-a-Service ?",
+        "a": "Vous payez pour un résultat plutôt que pour un abonnement. Sur LetsHyre, ce résultat est un candidat qui a déjà passé un entretien IA et dont vous choisissez de débloquer le profil. Vous obtenez le CV, les coordonnées, la grille de compétences et l'enregistrement de l'entretien. La comparaison des candidats est gratuite, et la décision d'embauche vous appartient."
+      },
       {
         "q": "Que m'apporte un crédit ?",
         "a": "Les crédits débloquent les profils des candidats qui ont terminé un entretien IA LetsHyre. Vous accédez alors au profil complet, au CV, à la grille d'évaluation IA et à l'enregistrement de l'entretien. Le nombre de crédits nécessaires s'affiche avant votre confirmation."

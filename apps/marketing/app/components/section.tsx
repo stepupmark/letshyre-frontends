@@ -143,3 +143,18 @@ export function PageHeader({
     </header>
   )
 }
+
+const HYPHENATED_TERM = /([a-z]+(?:-[a-z]+){2,})/i
+
+/** Keeps terms like "Result-as-a-Service" from breaking at a hyphen on phones. */
+export function UnbrokenTerms({ text }: { text: string }) {
+  return text.split(HYPHENATED_TERM).map((part, i) =>
+    i % 2 ? (
+      <span key={part} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}

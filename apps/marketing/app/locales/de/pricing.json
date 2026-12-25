@@ -7,7 +7,7 @@
     "crumb": "Preise"
   },
   "hero": {
-    "eyebrow": "Preise",
+    "eyebrow": "Result-as-a-Service",
     "title": "Zahlen Sie nur für die <hl>Kandidaten, die Sie freischalten</hl>.",
     "body": "Mit Credits schalten Sie Kandidaten frei, die bereits ein KI-Interview bei LetsHyre abgeschlossen haben. Sie kaufen sie einmalig. Es gibt keine Monatsrechnung und die Credits verfallen nicht.",
     "includes": "Jede Freischaltung enthält",
@@ -102,6 +102,10 @@
     "body": "Nicht gefunden, was Sie suchen?",
     "contact": "Kontakt aufnehmen",
     "items": [
+      {
+        "q": "Was bedeutet Result-as-a-Service?",
+        "a": "Sie zahlen für ein Ergebnis statt für ein Abo. Bei LetsHyre ist das Ergebnis ein Kandidat, der bereits ein KI-Interview absolviert hat und den Sie gezielt freischalten. Sie erhalten den Lebenslauf, die Kontaktdaten, die Skill-Scorecard und die Aufzeichnung des Interviews. Der Vergleich der Kandidaten ist kostenlos, und die Entscheidung über die Einstellung treffen Sie."
+      },
       {
         "q": "Was bekomme ich für einen Credit?",
         "a": "Mit Credits schalten Sie Kandidaten frei, die ein KI-Interview bei LetsHyre abgeschlossen haben. Danach sehen Sie das vollständige Profil, den Lebenslauf, die KI-Scorecard und die Interviewaufzeichnung. Wie viele Credits eine Freischaltung kostet, sehen Sie vor der Bestätigung."

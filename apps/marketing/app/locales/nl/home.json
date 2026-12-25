@@ -185,11 +185,11 @@
     "download": "App downloaden"
   },
   "pricing": {
-    "eyebrow": "Betalen per ontgrendeling",
+    "eyebrow": "Result-as-a-Service",
     "title": "U betaalt alleen voor mensen",
     "accent": "die u wilt ontmoeten.",
     "photo": "Een rij kandidaten op een LetsHyre-platform. De kandidaat die u ontgrendelt, licht blauw op.",
-    "body": "Vergelijk iedereen gratis. Eén credit ontgrendelt het cv, de contactgegevens en de opname, zodat u op uw eigen manier contact kunt opnemen.",
+    "body": "U betaalt voor een resultaat, niet voor een abonnement. Vergelijk iedereen gratis en ontgrendel daarna met één credit het cv, de contactgegevens en de interviewopname van een kandidaat.",
     "points": [
       "Geen abonnement",
       "Credits verlopen nooit",
@@ -221,6 +221,10 @@
       {
         "q": "Wat krijgt een werkgever na het ontgrendelen van een kandidaat?",
         "a": "Het cv, de contactgegevens, documenten, de AI-vaardigheidsscorecard en de volledige opname van het AI-interview. Daarna neemt u contact op met de kandidaat en gaat u buiten LetsHyre verder met werven."
+      },
+      {
+        "q": "Wat is Result-as-a-Service?",
+        "a": "U betaalt voor een resultaat in plaats van voor een abonnement. Bij LetsHyre is dat resultaat een kandidaat die al een AI-interview heeft gedaan en die u zelf kiest om te ontgrendelen. U krijgt het cv, de contactgegevens, de vaardigheidsscorecard en de opname van het interview. Kandidaten vergelijken is gratis en u beslist zelf wie u aanneemt."
       },
       {
         "q": "Hoe worden kandidaten beoordeeld?",

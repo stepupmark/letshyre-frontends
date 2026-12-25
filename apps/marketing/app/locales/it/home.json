@@ -185,11 +185,11 @@
     "download": "Scarica l'app"
   },
   "pricing": {
-    "eyebrow": "Pagamento per sblocco",
+    "eyebrow": "Result-as-a-Service",
     "title": "Paghi solo per le persone",
     "accent": "che vuoi incontrare.",
     "photo": "Una fila di candidati su una piattaforma LetsHyre: quello che sblocchi si illumina di blu.",
-    "body": "Confronta tutti gratis. Un credito sblocca il CV, i contatti e la registrazione, così puoi contattare la persona come preferisci.",
+    "body": "Paghi per un risultato, non per un abbonamento. Confronta tutti gratis, poi usa un credito per sbloccare il CV di un candidato, i suoi contatti e la registrazione del colloquio.",
     "points": [
       "Nessun abbonamento",
       "I crediti non scadono mai",
@@ -221,6 +221,10 @@
       {
         "q": "Cosa ottiene un'azienda sbloccando un candidato?",
         "a": "Il CV, i contatti, i documenti, la scheda di valutazione delle competenze generata dall'IA e la registrazione completa del colloquio con l'IA. Poi contatti il candidato e prosegui la selezione fuori da LetsHyre."
+      },
+      {
+        "q": "Cos'è il Result-as-a-Service?",
+        "a": "Significa che paghi per un risultato, non per un abbonamento. Su LetsHyre il risultato è un candidato che ha già sostenuto un colloquio con l'IA e che scegli tu di sbloccare. Ricevi il CV, i contatti, la scheda di valutazione delle competenze e la registrazione del colloquio. Confrontare i candidati è gratis e la decisione di assumere resta tua."
       },
       {
         "q": "Come vengono valutati i candidati?",

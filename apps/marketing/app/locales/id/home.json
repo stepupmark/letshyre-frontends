@@ -185,11 +185,11 @@
     "download": "Unduh aplikasinya"
   },
   "pricing": {
-    "eyebrow": "Bayar per akses",
+    "eyebrow": "Result-as-a-Service",
     "title": "Bayar hanya untuk orang",
     "accent": "yang ingin Anda temui.",
     "photo": "Sederet kandidat berdiri di platform LetsHyre, dan yang Anda buka aksesnya menyala biru.",
-    "body": "Bandingkan semua orang secara gratis. Satu kredit membuka CV, detail kontak, dan rekaman, agar Anda bisa menghubungi dengan cara Anda.",
+    "body": "Bayar untuk hasil, bukan langganan. Bandingkan semua orang secara gratis, lalu gunakan satu kredit untuk membuka CV, detail kontak, dan rekaman wawancara seorang kandidat.",
     "points": [
       "Tanpa langganan",
       "Kredit tidak pernah kedaluwarsa",
@@ -221,6 +221,10 @@
       {
         "q": "Apa yang didapat pemberi kerja saat membuka akses kandidat?",
         "a": "CV, detail kontak, dokumen, kartu skor keahlian AI, dan rekaman lengkap wawancara AI. Setelah itu Anda menghubungi kandidat dan melanjutkan rekrutmen di luar LetsHyre."
+      },
+      {
+        "q": "Apa itu Result-as-a-Service?",
+        "a": "Artinya, Anda membayar untuk hasil, bukan langganan. Di LetsHyre, hasilnya adalah kandidat yang sudah menjalani wawancara AI dan Anda pilih untuk dibuka aksesnya. Anda mendapatkan CV, detail kontak, kartu skor keahlian, dan rekaman wawancara. Membandingkan kandidat itu gratis, dan keputusan rekrutmen tetap di tangan Anda."
       },
       {
         "q": "Bagaimana kandidat dinilai?",

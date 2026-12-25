@@ -97,6 +97,7 @@ export function readIntro(root: string) {
       faq: { items: { q: string; a: string }[] }
     }
   const home = catalog("home")
+  const asked = new Set(home.faq.items.map((item) => item.q))
   return {
     name: "LetsHyre",
     summary: home.meta.description,
@@ -107,7 +108,10 @@ export function readIntro(root: string) {
           plans: snapshot.plans.data.results,
           costPerCredit: snapshot.creditPrice.data.cost_per_token,
         },
-        [...home.faq.items, ...catalog("pricing").faq.items]
+        [
+          ...home.faq.items,
+          ...catalog("pricing").faq.items.filter((item) => !asked.has(item.q)),
+        ]
       ),
     ],
   }

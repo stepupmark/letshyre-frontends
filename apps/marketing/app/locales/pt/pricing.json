@@ -7,7 +7,7 @@
     "crumb": "Preços"
   },
   "hero": {
-    "eyebrow": "Preços",
+    "eyebrow": "Result-as-a-Service",
     "title": "Pague só pelos <hl>candidatos que desbloquear</hl>.",
     "body": "Os créditos desbloqueiam candidatos que já concluíram uma entrevista com IA da LetsHyre. Você compra uma vez, não há mensalidade e eles não expiram.",
     "includes": "Cada desbloqueio inclui",
@@ -109,6 +109,10 @@
     "body": "Não encontrou o que precisa?",
     "contact": "Fale conosco",
     "items": [
+      {
+        "q": "O que é Result-as-a-Service?",
+        "a": "Significa que você paga por um resultado, não por uma assinatura. Na LetsHyre, o resultado é um candidato que já fez uma entrevista com IA e que você escolhe desbloquear. Você recebe o currículo, os dados de contato, a avaliação de habilidades e a gravação da entrevista. Comparar candidatos é grátis, e a decisão de contratar é sua."
+      },
       {
         "q": "O que recebo com um crédito?",
         "a": "Os créditos desbloqueiam candidatos que concluíram uma entrevista com IA da LetsHyre. Ao desbloquear um candidato, você vê o perfil completo, o currículo, a avaliação de IA e a gravação da entrevista. Antes de confirmar, você vê quantos créditos o desbloqueio exige."

@@ -185,11 +185,11 @@
     "download": "Download the app"
   },
   "pricing": {
-    "eyebrow": "Pay per unlock",
+    "eyebrow": "Result-as-a-Service",
     "title": "Pay only for the people",
     "accent": "you want to meet.",
     "photo": "A row of candidates stands on a LetsHyre platform, and the one you unlock is lit up in blue.",
-    "body": "Compare everyone for free. One credit unlocks a resume, contact details and the recording, so you can reach out your way.",
+    "body": "Pay for a result, not a subscription. Compare everyone for free, then use one credit to unlock a candidate's resume, contact details and interview recording.",
     "points": [
       "No subscription",
       "Credits never expire",
@@ -221,6 +221,10 @@
       {
         "q": "What does an employer get when they unlock a candidate?",
         "a": "The resume, contact details, documents, the AI skill scorecard and the full AI interview recording. You then contact the candidate and continue hiring outside LetsHyre."
+      },
+      {
+        "q": "What is Result-as-a-Service?",
+        "a": "It means you pay for a result instead of a subscription. On LetsHyre, the result is an AI-interviewed candidate you choose to unlock. You get their resume, contact details, skill scorecard and interview recording. Comparing candidates is free, and the hiring decision stays with you."
       },
       {
         "q": "How are candidates scored?",

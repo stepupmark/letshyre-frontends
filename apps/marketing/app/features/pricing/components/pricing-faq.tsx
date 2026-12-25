@@ -12,7 +12,7 @@ import { ArrowRightIcon, MessagesSquareIcon } from "lucide-react"
 import { useId } from "react"
 import { Link } from "react-router"
 
-import { Section, SectionHeader } from "@/components/section"
+import { Section, SectionHeader, UnbrokenTerms } from "@/components/section"
 import { PAGES } from "@/lib/pages"
 
 import { FaqAnswer } from "./faq-answer"
@@ -60,7 +60,9 @@ export function PricingFaq() {
               className="rounded-xl border bg-card px-5 transition-colors hover:border-brand/40 data-open:border-brand/40 data-open:bg-brand/5"
             >
               <AccordionTrigger className="py-4 text-base hover:no-underline">
-                {item.q}
+                <span>
+                  <UnbrokenTerms text={item.q} />
+                </span>
               </AccordionTrigger>
               {/* keepMounted leaves every answer in the prerendered HTML */}
               <AccordionContent
