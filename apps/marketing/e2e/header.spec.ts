@@ -204,10 +204,34 @@ test.describe(() => {
   // which WebKit's axe counts as tiny targets; the form is what this test is about
   test.use({ axeAtEnd: false })
 
+  test("a failed newsletter download leaves the page usable", async ({
+    page,
+  }) => {
+    await page.route("**/subscribe-form-*.js", (route) => route.abort())
+    await page.goto("/en/about")
+    const footer = page.getByRole("contentinfo")
+    await page.keyboard.press("End")
+    await expect(footer.getByRole("alert")).toContainText(
+      "This part didn't load"
+    )
+    await expect(
+      page.getByRole("link", { name: "Start hiring", exact: true })
+    ).toBeVisible()
+
+    await page.unroute("**/subscribe-form-*.js")
+    await Promise.all([
+      page.waitForEvent("load"),
+      footer.getByRole("button", { name: "Try again" }).click(),
+    ])
+    await page.keyboard.press("End")
+    await expect(
+      footer.getByRole("button", { name: "Subscribe" })
+    ).toBeEnabled()
+  })
+
   test("newsletter validates, then confirms inline", async ({ page }) => {
     await page.goto("/en")
     const footer = page.getByRole("contentinfo")
-    // the form's code loads as the footer nears, the way a reader reaches it
     await page.evaluate(() => {
       window.scrollTo(0, document.body.scrollHeight)
     })

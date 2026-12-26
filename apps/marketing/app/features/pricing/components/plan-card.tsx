@@ -19,6 +19,7 @@ import { Price } from "./price"
 
 function PlanLink({ plan, label }: { plan: PricingPlan; label: string }) {
   const lang = useLocale()
+  if (plan.billing === "credits" && plan.price === null) return null
   const link = planHref(plan, lang)
 
   return (

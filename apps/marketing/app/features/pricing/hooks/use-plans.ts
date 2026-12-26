@@ -1,17 +1,41 @@
-import { mergePlans, PLANS, usePriceStatus } from "@workspace/pricing"
+import {
+  mergePlans,
+  PLANS,
+  sharedRate,
+  usePriceStatus,
+  type PriceStatus,
+} from "@workspace/pricing"
+import { useLoaderData } from "react-router"
 
-import { useCreditPrice, usePublicPlans } from "../queries/pricing.queries"
+import type { PriceSnapshot } from "@/lib/prices"
+
+import { usePricingQuery } from "../queries/pricing.queries"
+
+export type Pricing = ReturnType<typeof usePlans>
 
 export function usePlans() {
-  const query = usePublicPlans()
-  const status = usePriceStatus(query)
-  return { ...status, plans: query.data ? mergePlans(query.data) : PLANS }
-}
+  const snapshot = useLoaderData<{ prices?: PriceSnapshot } | undefined>()
+    ?.prices
+  const query = usePricingQuery()
+  const state = usePriceStatus(query)
+  let status: PriceStatus = state.status
+  if (query.isPaused) status = "offline"
+  else if (query.isRefetchError) status = "error"
 
-export function useCreditCost() {
-  const query = useCreditPrice()
+  const initial = status === "loading" && query.errorUpdateCount === 0
+  const prices = initial
+    ? snapshot
+    : status === "ready"
+      ? query.data
+      : undefined
+  const plans = prices ? mergePlans(prices.plans) : PLANS
+  const costPerCredit = prices?.costPerCredit ?? null
+  if (prices) status = "ready"
   return {
-    ...usePriceStatus(query),
-    costPerCredit: query.data?.costPerCredit ?? null,
+    ...state,
+    status,
+    plans,
+    costPerCredit,
+    rate: sharedRate(plans) === costPerCredit ? costPerCredit : null,
   }
 }

@@ -1,7 +1,6 @@
 import { localePath } from "@workspace/i18n"
 import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
-import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
 import { Spinner } from "@workspace/ui/components/spinner"
 import type { ComponentProps, SubmitEventHandler } from "react"
@@ -17,7 +16,6 @@ export function NewsletterFields({
   onSubmit,
 }: {
   id: string
-  /** Missing until the form logic has loaded, which also keeps the button disabled. */
   input?: ComponentProps<"input">
   error?: string
   pending?: boolean
@@ -34,14 +32,15 @@ export function NewsletterFields({
       aria-describedby={`${id}-desc`}
       onSubmit={onSubmit}
     >
-      <Field data-invalid={error ? true : undefined}>
-        <FieldLabel htmlFor={`${id}-email`} className="sr-only">
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-email`} className="sr-only">
           {t("newsletter.emailLabel")}
-        </FieldLabel>
+        </label>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             id={`${id}-email`}
             type="email"
+            disabled={!onSubmit}
             autoComplete="email"
             inputMode="email"
             placeholder={t("newsletter.emailPlaceholder")}
@@ -55,7 +54,15 @@ export function NewsletterFields({
             {pending ? t("newsletter.subscribing") : t("newsletter.subscribe")}
           </Button>
         </div>
-        {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
+        {error && (
+          <p
+            role="alert"
+            className="text-sm text-destructive"
+            id={`${id}-error`}
+          >
+            {error}
+          </p>
+        )}
         <p className="text-xs text-muted-foreground">
           <Trans
             t={t}
@@ -70,7 +77,7 @@ export function NewsletterFields({
             }}
           />
         </p>
-      </Field>
+      </div>
     </form>
   )
 }

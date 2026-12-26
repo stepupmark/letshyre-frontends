@@ -1,4 +1,4 @@
-import { sharedRate, isPricePending, useMoney } from "@workspace/pricing"
+import { isPricePending, useMoney } from "@workspace/pricing"
 import { useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import {
@@ -11,7 +11,7 @@ import { useId } from "react"
 
 import { Container } from "@/components/section"
 
-import { usePlans } from "../hooks/use-plans"
+import type { Pricing } from "../hooks/use-plans"
 import { PlanCard } from "./plan-card"
 import { PriceNotice } from "./price-notice"
 
@@ -22,16 +22,19 @@ const TRUST = [
   { id: "razorpay", icon: ShieldCheckIcon },
 ] as const
 
-export function PlanGrid() {
+export function PlanGrid({ pricing }: { pricing: Pricing }) {
   const { t } = useTranslation("pricing")
   const titleId = useId()
   const money = useMoney()
-  const { status, plans, retry, isRetrying } = usePlans()
+  const { status, plans, rate, retry, isRetrying } = pricing
   const pending = isPricePending(status)
-  const rate = status === "ready" ? sharedRate(plans) : null
 
   return (
-    <section aria-labelledby={titleId} className="pt-10 sm:pt-14">
+    <section
+      id="plan-prices"
+      aria-labelledby={titleId}
+      className="scroll-mt-20 pt-10 sm:pt-14"
+    >
       <Container className="flex flex-col gap-5">
         <h2 id={titleId} className="sr-only">
           {t("plans.heading")}

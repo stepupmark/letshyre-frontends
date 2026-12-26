@@ -2,6 +2,7 @@ import {
   COMPARISON_ROWS,
   comparisonValue,
   type ComparisonValue,
+  type PricingPlan,
   usePlanCopy,
 } from "@workspace/pricing"
 import { useFormat, useTranslation } from "@workspace/i18n/react"
@@ -19,8 +20,6 @@ import { CheckIcon } from "lucide-react"
 import { useId, useState } from "react"
 
 import { Section, SectionHeader } from "@/components/section"
-
-import { usePlans } from "../hooks/use-plans"
 
 const COL = "col"
 const ROW = "row"
@@ -52,11 +51,10 @@ function Value({ value }: { value: ComparisonValue }) {
   return format.number(value)
 }
 
-export function PlanComparisonTable() {
+export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
   const { t } = useTranslation("pricing")
   const titleId = useId()
   const copy = usePlanCopy()
-  const { plans } = usePlans()
   const [picked, setPicked] = useState<string | null>(null)
   const selected = plans.some((plan) => plan.id === picked)
     ? picked

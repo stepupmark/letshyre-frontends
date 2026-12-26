@@ -35,7 +35,13 @@ const plan = (overrides: Partial<Plan>): Plan => ({
 const LIVE = [
   plan({ id: "p-free", slug: "free", planType: "free", basePrice: 0 }),
   plan({}),
-  plan({ id: "p-b", slug: "business", basePrice: 4900, highlight: true }),
+  plan({
+    id: "p-b",
+    slug: "business",
+    credits: 100,
+    basePrice: 4900,
+    highlight: true,
+  }),
 ]
 
 const never = () => new Promise<never>(() => undefined)
@@ -64,40 +70,24 @@ describe("PricingPage", () => {
     for (const name of ["Free", "Pro", "Business", "Custom"]) {
       expect(card(name)).toBeInTheDocument()
     }
-    // Pro and Business in the grid, plus four top-up packs
     expect(screen.getAllByTestId("price-skeleton")).toHaveLength(6)
     expect(screen.getAllByRole("status")[0]).toHaveTextContent(
       "Loading current prices"
     )
   })
 
-  it("shows live prices and links each plan to the right place", async () => {
+  it("omits the shared rate when top-ups cost more", async () => {
     plans.mockResolvedValue(LIVE)
-    creditPrice.mockResolvedValue({ costPerCredit: 49 })
+    creditPrice.mockResolvedValue({ costPerCredit: 60 })
     renderPage(<PricingPage reading={[]} />, { path: "/en/pricing" })
 
-    expect(await within(card("Pro")).findByText("₹2,450")).toBeInTheDocument()
     expect(
-      within(card("Pro")).getByRole("link", { name: "Buy Pro" })
-    ).toHaveAttribute("href", expect.stringContaining("checkout=pro") as string)
-    expect(
-      within(card("Free")).getByRole("link", { name: "Start free" })
-    ).toHaveAttribute(
-      "href",
-      expect.stringContaining("/employer/register") as string
-    )
-    expect(
-      within(card("Custom")).getByRole("link", { name: "Talk to sales" })
-    ).toHaveAttribute("href", "/en/contact?topic=sales")
-    expect(
-      screen.getByText("Every credit costs ₹49, whichever plan you choose.")
+      await screen.findByRole("link", { name: "Buy 25 credits for ₹1,500" })
     ).toBeInTheDocument()
+    expect(screen.queryByText(/Every credit costs/)).not.toBeInTheDocument()
     expect(
-      await screen.findByRole("link", { name: "Buy 25 credits for ₹1,225" })
-    ).toHaveAttribute(
-      "href",
-      expect.stringContaining("checkout=25-credits") as string
-    )
+      screen.queryByText(/Each credit costs the same/)
+    ).not.toBeInTheDocument()
   })
 
   it("explains a failure and recovers on retry", async () => {
@@ -115,6 +105,7 @@ describe("PricingPage", () => {
 
     await user.click(screen.getByRole("button", { name: "Try again" }))
     expect(await within(card("Pro")).findByText("₹2,450")).toBeInTheDocument()
+    expect(screen.getByText(/Every credit costs ₹49/)).toBeInTheDocument()
     expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 })

@@ -1,10 +1,10 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react"
 
+import { LoadBoundary } from "@/components/load-boundary"
+
 import { NewsletterFields } from "./newsletter-fields"
 
-// keeps react-hook-form, zod and the API client out of every page's initial JS; a prerendered
-// Suspense needs inline scripts the CSP blocks, so it loads in the browser, as the footer nears
 const SubscribeForm = lazy(() => import("./subscribe-form"))
 
 export function NewsletterForm() {
@@ -44,9 +44,11 @@ export function NewsletterForm() {
       </div>
 
       {near ? (
-        <Suspense fallback={placeholder}>
-          <SubscribeForm id={id} />
-        </Suspense>
+        <LoadBoundary>
+          <Suspense fallback={placeholder}>
+            <SubscribeForm id={id} />
+          </Suspense>
+        </LoadBoundary>
       ) : (
         placeholder
       )}

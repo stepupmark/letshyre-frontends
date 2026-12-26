@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { axe, expect, test } from "./fixtures.ts"
+import { expect, test } from "./fixtures.ts"
 import { mockApi } from "./mock-api.ts"
 import snapshot from "../app/lib/price-snapshot.json" with { type: "json" }
 
@@ -38,8 +38,6 @@ test("shows live prices and hands off to the right place", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Buy 100 credits for ₹4,900" })
   ).toHaveAttribute("href", /checkout=100-credits&lang=en$/)
-
-  await axe(page)
 })
 
 test("shows the build's prices until the live ones load", async ({ page }) => {
@@ -57,8 +55,33 @@ test("shows the build's prices until the live ones load", async ({ page }) => {
       .getByRole("region", { name: "Need more credits?" })
       .locator("[data-slot=card]")
   ).toHaveCount(4)
+})
 
-  await axe(page)
+test("a failed top-up refresh cannot mix snapshot and live prices", async ({
+  page,
+}) => {
+  await mockApi(page)
+  const endpoint = "**/payment/v1/public/calculate-token-cost/**"
+  await page.route(
+    endpoint,
+    (route) =>
+      route.fulfill({
+        status: 400,
+        headers: { "access-control-allow-origin": "*" },
+      }),
+    { times: 1 }
+  )
+  await page.goto("/en/pricing")
+  await expect(page.getByRole("alert")).toContainText(
+    "We couldn't load today's prices"
+  )
+  await expect(card(page, "Pro")).toContainText("Price unavailable")
+  await expect(page.locator('a[href*="checkout="]')).toHaveCount(0)
+  await page.getByRole("button", { name: "Try again" }).click()
+  await expect(card(page, "Business")).toContainText("₹4,900")
+  await expect(
+    page.getByRole("link", { name: "Buy 100 credits for ₹4,900" })
+  ).toBeVisible()
 })
 
 test("compares plans in a table with a caption and scoped headers", async ({
