@@ -20,7 +20,7 @@ export function SaveButton({ slug }: { slug: string }) {
 
   return (
     <Button
-      variant="outline"
+      variant="ghost"
       onClick={() => {
         const now = store.toggle(slug)
         toast.success(t(now ? "post.savedToast" : "post.unsavedToast"), {

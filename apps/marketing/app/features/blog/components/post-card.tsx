@@ -48,7 +48,7 @@ export function PostCard({
           <Highlight text={post.description} words={highlight} />
         </p>
         <div className="mt-auto pt-2">
-          <PostFacts post={post} variant="short" />
+          <PostFacts post={post} />
         </div>
       </div>
     </article>

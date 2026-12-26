@@ -1,15 +1,17 @@
 import { LogoMark } from "@workspace/blocks/logo"
-import { useTranslation } from "@workspace/i18n/react"
+import { localePath } from "@workspace/i18n"
+import { useLocale, useTranslation } from "@workspace/i18n/react"
+import { ChevronRightIcon, TimerIcon } from "lucide-react"
 import type { ReactNode } from "react"
+import { Link } from "react-router"
 
-import { Container } from "@/components/section"
 import { AUTHORS } from "@/lib/blog/authors"
-import { topicPath } from "@/lib/blog/paths"
-import type { Post } from "@/lib/blog/post"
+import { tagPath, topicPath } from "@/lib/blog/paths"
+import type { Post, Tag } from "@/lib/blog/post"
 
 import { BlogCrumbs } from "./blog-crumbs"
 import { PostCover } from "./post-cover"
-import { PostFacts } from "./post-facts"
+import { PostDates } from "./post-facts"
 
 const initials = (name: string) =>
   name
@@ -47,7 +49,7 @@ function Byline({ post }: { post: Post }) {
         <LogoMark label="" className="size-10 shrink-0 rounded-full border" />
       )}
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className="text-sm font-medium">
+        <p className="font-medium">
           {author ? (
             <a href={author.url} rel="author" className="hover:underline">
               {t("post.by", { name: author.name, role: author.jobTitle })}
@@ -64,7 +66,6 @@ function Byline({ post }: { post: Post }) {
             })}
           </p>
         )}
-        <PostFacts post={post} />
       </div>
     </div>
   )
@@ -72,46 +73,72 @@ function Byline({ post }: { post: Post }) {
 
 export function PostHeader({
   post,
+  tags,
   actions,
 }: {
   post: Post
+  tags: readonly Tag[]
   actions?: ReactNode
 }) {
   const { t } = useTranslation("blog")
+  const lang = useLocale()
+  const chips = [
+    { label: t(`topics.${post.topic}`), to: topicPath(post.topic) },
+    ...tags.map((tag) => ({ label: t(`tags.${tag}`), to: tagPath(tag) })),
+  ]
 
   return (
-    <header className="border-b">
-      <Container className="grid gap-10 py-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:gap-20">
-        <div className="flex max-w-2xl flex-col gap-4 sm:gap-5">
-          <p className="text-sm font-semibold text-primary">
-            <BlogCrumbs
-              trail={[
-                { label: t(`topics.${post.topic}`), to: topicPath(post.topic) },
-              ]}
-            />
+    <header>
+      <div className="dashed-b flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 py-4 text-sm print:hidden">
+        <span className="font-medium">
+          <BlogCrumbs />
+        </span>
+        <ChevronRightIcon
+          aria-hidden
+          className="size-4 text-muted-foreground max-sm:hidden rtl:-scale-x-100"
+        />
+        <ul className="flex flex-wrap gap-2">
+          {chips.map(({ label, to }) => (
+            <li key={to}>
+              <Link
+                to={localePath(lang, to)}
+                prefetch="intent"
+                className="block rounded-full border px-3 py-1 transition-colors duration-200 outline-none hover:border-brand/40 hover:text-brand-text focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-5 pt-8 pb-6 sm:pt-12 sm:pb-10 lg:pe-12">
+        <PostDates post={post} />
+        <h1 className="text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance">
+          {post.title}
+        </h1>
+        <p className="max-w-prose text-lg/7 text-pretty text-muted-foreground sm:text-xl/8">
+          {post.description}
+        </p>
+        <Byline post={post} />
+        <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="inline-flex items-center gap-1.5 text-sm font-medium tabular-nums">
+            <TimerIcon aria-hidden className="size-4 text-muted-foreground" />
+            {t("post.readTime", { count: post.minutes })}
           </p>
-          <h1 className="text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance">
-            {post.title}
-          </h1>
-          <p className="text-lg/7 text-pretty text-muted-foreground sm:text-xl/8">
-            {post.description}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t pt-5 sm:mt-3 sm:gap-y-4 sm:pt-6">
-            <Byline post={post} />
-            {actions && (
-              <div className="flex min-h-8 flex-wrap items-center gap-2 print:hidden">
-                {actions}
-              </div>
-            )}
-          </div>
+          {actions && (
+            <div className="flex flex-wrap items-center gap-2 max-sm:-ms-2.5 print:hidden">
+              {actions}
+            </div>
+          )}
         </div>
         {post.cover && (
           <PostCover
             post={post}
-            className="max-w-2xl rounded-2xl border max-sm:hidden lg:max-w-none"
+            priority
+            className="mt-3 rounded-lg border max-sm:hidden"
           />
         )}
-      </Container>
+      </div>
     </header>
   )
 }

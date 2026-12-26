@@ -1,16 +1,14 @@
 import { localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Toaster } from "@workspace/ui/components/sonner"
-import { cn } from "@workspace/ui/lib/utils"
 import { lazy, Suspense, useEffect } from "react"
-import { Link } from "react-router"
 
 import { BackToTop } from "@/components/back-to-top"
 import { ReadProgress } from "@/components/read-progress"
 import { Container } from "@/components/section"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { useLightPrint } from "@/hooks/use-light-print"
-import { postPath, tagPath } from "@/lib/blog/paths"
+import { postPath } from "@/lib/blog/paths"
 import type { Post, PostSummary, Tag } from "@/lib/blog/post"
 import { absUrl } from "@/lib/seo/site"
 
@@ -95,41 +93,37 @@ export function PostPage({
   }, [post.audience])
 
   return (
-    <div className="relative">
+    <div className="dashed-t relative">
       {/* the only page that toasts, so the rest of the site skips sonner */}
       <Toaster />
       <ReadProgress />
       <BackToTop label={t("post.backToTop")} />
-      <PostHeader
-        post={post}
-        actions={
-          <>
-            {hydrated && (
-              <Suspense>
-                <ListenButton
-                  key={post.slug}
-                  lang={post.lang}
-                  title={post.title}
-                />
-              </Suspense>
-            )}
-            <SaveButton slug={post.slug} />
-          </>
-        }
-      />
-      <Container
-        className={cn(
-          "grid gap-6 pb-10 sm:gap-8 sm:pb-14 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 lg:pt-14",
-          !hasToc && "pt-8 sm:pt-10"
-        )}
-      >
+      <Container className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] print:block">
+        <PostHeader
+          post={post}
+          tags={tags}
+          actions={
+            <>
+              {hydrated && (
+                <Suspense>
+                  <ListenButton
+                    key={post.slug}
+                    lang={post.lang}
+                    title={post.title}
+                  />
+                </Suspense>
+              )}
+              <SaveButton slug={post.slug} />
+            </>
+          }
+        />
         {hasToc && (
-          // contents, so the toc is a grid item and stays sticky the length of the post
-          <div className="contents print:hidden">
+          // no box of its own below lg, so the contents bar stays sticky the length of the post
+          <div className="dashed-s contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:ps-8 print:hidden">
             <PostToc headings={post.headings} />
           </div>
         )}
-        <div className="flex min-w-0 flex-col gap-10 pt-2 sm:gap-12 lg:col-start-2 lg:pt-0">
+        <div className="flex min-w-0 flex-col gap-10 pt-8 pb-10 sm:gap-12 sm:pt-10 sm:pb-14 lg:col-start-1 lg:pe-12 lg:pt-0">
           {series && <PostSeries series={series} current={post.slug} />}
           <article
             id={POST_BODY_ID}
@@ -147,21 +141,6 @@ export function PostPage({
             <PostSources sources={post.sources} />
           </div>
           <footer className="flex max-w-prose flex-col gap-6 border-t pt-8 print:hidden">
-            {tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="me-1 text-sm font-medium">{t("post.tags")}</p>
-                {tags.map((tag) => (
-                  <Link
-                    key={tag}
-                    to={localePath(lang, tagPath(tag))}
-                    prefetch="intent"
-                    className="rounded-full border px-3 py-1 text-sm transition-colors duration-200 hover:border-brand/40 hover:text-brand-text motion-reduce:transition-none"
-                  >
-                    {t(`tags.${tag}`)}
-                  </Link>
-                ))}
-              </div>
-            )}
             <PostShare url={url} title={post.title} />
           </footer>
           <PostNeighbours older={older} newer={newer} />

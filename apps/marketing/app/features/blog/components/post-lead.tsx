@@ -35,7 +35,7 @@ export function PostLead({ post }: { post: PostSummary }) {
         <p className="text-lg text-pretty text-muted-foreground">
           {post.description}
         </p>
-        <PostFacts post={post} variant="short" />
+        <PostFacts post={post} />
       </div>
     </article>
   )

@@ -239,6 +239,36 @@
   }
 }
 
+/* the long-dashed rules that frame a post */
+@utility dashed-t {
+  background: repeating-linear-gradient(
+      to right,
+      var(--color-border) 0 1.25rem,
+      transparent 0 2.5rem
+    )
+    top / 100% 1px no-repeat;
+}
+
+@utility dashed-b {
+  background: repeating-linear-gradient(
+      to right,
+      var(--color-border) 0 1.25rem,
+      transparent 0 2.5rem
+    )
+    bottom / 100% 1px no-repeat;
+}
+
+@utility dashed-s {
+  background: repeating-linear-gradient(
+      var(--color-border) 0 1.25rem,
+      transparent 0 2.5rem
+    )
+    left / 1px 100% no-repeat;
+  &:dir(rtl) {
+    background-position: right;
+  }
+}
+
 /* marks the section a link just jumped to */
 @utility flash {
   @media (prefers-reduced-motion: no-preference) {

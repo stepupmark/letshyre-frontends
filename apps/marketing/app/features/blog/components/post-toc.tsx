@@ -55,7 +55,7 @@ export function PostToc({ headings }: { headings: readonly Heading[] }) {
     <>
       <nav
         aria-label={t("post.toc")}
-        className="sticky top-16 z-30 -mx-4 border-b bg-background px-4 py-2 sm:-mx-6 sm:px-6 lg:hidden"
+        className="sticky top-16 z-30 -mx-4 border-y bg-background px-4 py-2 sm:-mx-6 sm:px-6 lg:hidden"
       >
         <details ref={details} className="group">
           <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md py-1.5 text-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
@@ -77,12 +77,22 @@ export function PostToc({ headings }: { headings: readonly Heading[] }) {
       </nav>
       <nav
         aria-label={t("post.toc")}
-        className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
+        className="hidden text-sm lg:sticky lg:top-18 lg:block lg:pt-5 lg:pb-14"
       >
-        <p className="px-2 text-sm font-medium">{t("post.toc")}</p>
-        <div className="mt-3">
-          <TocLinks groups={groups} active={active} />
-        </div>
+        <p className="font-medium">{t("post.toc")}</p>
+        <ul className="mt-4">
+          {headings.map(({ id, text }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={id === active ? "location" : undefined}
+                className="block border-s py-1.5 ps-4 text-pretty text-muted-foreground transition-colors duration-200 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-brand aria-[current=location]:font-medium aria-[current=location]:text-foreground motion-reduce:transition-none"
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </>
   )

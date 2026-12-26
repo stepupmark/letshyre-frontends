@@ -24,7 +24,7 @@ export default function ListenButton({
     <>
       <Button
         ref={trigger}
-        variant="outline"
+        variant="ghost"
         onClick={
           status === "playing"
             ? listen.pause
