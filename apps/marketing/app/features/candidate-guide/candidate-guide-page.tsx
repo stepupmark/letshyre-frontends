@@ -1,12 +1,12 @@
 import { localePath } from "@workspace/i18n"
 import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
-import { buttonVariants } from "@workspace/ui/components/button"
+import { BookOpenIcon } from "lucide-react"
 import type { ReactNode } from "react"
-import { Link } from "react-router"
 
 import { FurtherReading, type Reading } from "@/components/further-reading"
-import { CtaBand } from "@/components/cta-band"
+import { CtaBand, HeroActions } from "@/components/cta-band"
 import { GuideToc } from "@/components/guide/guide-toc"
+import { GuideMeta } from "@/components/guide/guide-meta"
 import { HIGHLIGHT } from "@/components/highlight"
 import { Container, PageHeader } from "@/components/section"
 import { useActiveSection } from "@/hooks/use-active-section"
@@ -65,26 +65,16 @@ export function CandidateGuidePage({
         description={t("intro")}
         art={<JourneyMap />}
       >
-        <div className="mt-2 flex flex-wrap gap-3">
-          <a
-            href={links.candidateRegister}
-            className={buttonVariants({ size: "lg", className: "h-10 px-4" })}
-          >
-            {t("register")}
-          </a>
-          <Link
-            to={download}
-            prefetch="intent"
-            className={buttonVariants({
-              variant: "outline",
-              size: "lg",
-              className: "h-10 px-4",
-            })}
-          >
-            {t("download")}
-          </Link>
-        </div>
-        <p className="text-sm text-muted-foreground">{t("readTime")}</p>
+        <GuideMeta
+          icon={BookOpenIcon}
+          detail={t("readTime")}
+          anchor={READY_ANCHOR}
+          label={t("ready.title")}
+        />
+        <HeroActions
+          primary={{ label: t("register"), href: links.candidateRegister }}
+          secondary={{ label: t("download"), to: download }}
+        />
       </PageHeader>
       <KeepReady />
       <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
