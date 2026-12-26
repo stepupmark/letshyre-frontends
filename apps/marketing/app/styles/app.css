@@ -748,6 +748,11 @@
     scroll-padding-top: 5.5rem;
   }
 
+  /* a header popover opens inside that padding, so focusing its field would scroll the page */
+  html:has([data-slot="popover-content"]) {
+    scroll-padding-top: 0;
+  }
+
   /* a modal dialog (an enlarged figure) holds the page still behind it */
   html:has(dialog[open]) {
     overflow: hidden;

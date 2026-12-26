@@ -19,6 +19,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 
 const SEARCH_FROM = 8
+const SCROLL_AWAY_PX = 100
 const ARROWS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 }
 
 interface LanguageSwitcherProps {
@@ -60,6 +61,7 @@ export function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const popupRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const searchable = locales.length > SEARCH_FROM
   const needle = query.trim().toLocaleLowerCase()
@@ -80,13 +82,16 @@ export function LanguageSwitcher({
   useEffect(() => {
     if (!open || !closeOnScroll) return
     // window scroll fires for the page only, so scrolling the list keeps it open
-    const close = () => {
+    const from = window.scrollY
+    const onScroll = () => {
+      // a scroll still settling as the list opens shouldn't close it
+      if (Math.abs(window.scrollY - from) < SCROLL_AWAY_PX) return
       setOpen(false)
       setQuery("")
     }
-    window.addEventListener("scroll", close, { passive: true })
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => {
-      window.removeEventListener("scroll", close)
+      window.removeEventListener("scroll", onScroll)
     }
   }, [open, closeOnScroll])
 
@@ -114,11 +119,14 @@ export function LanguageSwitcher({
         <ChevronDownIcon aria-hidden className="size-3.5 opacity-60" />
       </PopoverTrigger>
       <PopoverContent
+        ref={popupRef}
         side={side}
         align="end"
         aria-label={label}
         // touch keeps the phone keyboard from popping up
-        initialFocus={(type) => type === "touch" || (searchRef.current ?? true)}
+        initialFocus={(type) =>
+          type === "touch" ? popupRef.current : (searchRef.current ?? true)
+        }
         onKeyDown={moveFocus}
         className="w-64 gap-0 p-0"
       >

@@ -43,10 +43,10 @@ test.describe("desktop header", () => {
     page,
   }) => {
     await page.goto("/en")
-    await page
+    const trigger = page
       .getByRole("banner")
       .getByRole("button", { name: /language/i })
-      .click()
+    await trigger.click()
     const languages = page.getByRole("dialog")
     const list = languages.getByRole("list")
     await expect(languages).toBeVisible()
@@ -62,6 +62,20 @@ test.describe("desktop header", () => {
     await page.mouse.move(640, 600)
     await page.mouse.wheel(0, 400)
     await expect(languages).toBeHidden()
+
+    // focusing or typing in the search used to scroll the page, which closed the menu
+    await page.evaluate(() => {
+      window.scrollTo({ top: 1500, behavior: "instant" })
+    })
+    // trigger.click() would scroll the page itself before clicking
+    const box = await trigger.evaluate((el) => el.getBoundingClientRect())
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(languages.getByRole("searchbox")).toBeFocused()
+    await page.keyboard.type("hin")
+    await expect(languages.getByRole("link")).toHaveCount(1)
+    await page.waitForTimeout(300)
+    await expect(languages).toBeVisible()
+    expect(await page.evaluate(() => window.scrollY)).toBe(1500)
   })
 
   test("guides menu works from the keyboard", async ({ page }) => {

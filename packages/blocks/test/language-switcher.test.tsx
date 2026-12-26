@@ -82,14 +82,17 @@ describe("LanguageSwitcher", () => {
     expect(onSelect).toHaveBeenCalledWith("hi")
   })
 
-  it("closes when the page scrolls but not when the list does", async () => {
+  it("closes when the page scrolls away but not on a small scroll", async () => {
     const { user } = setup(LOCALES, "en", true)
     await user.click(screen.getByRole("button", { name: /Change language/ }))
-    const dialog = await screen.findByRole("dialog")
+    await screen.findByRole("dialog")
 
-    fireEvent.scroll(within(dialog).getByRole("list"))
-    expect(dialog).toBeInTheDocument()
+    const scrollY = vi.spyOn(window, "scrollY", "get")
+    scrollY.mockReturnValue(20)
+    fireEvent.scroll(window)
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-open")
 
+    scrollY.mockReturnValue(400)
     fireEvent.scroll(window)
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
