@@ -5,7 +5,8 @@ import { useHydrated } from "./use-hydrated"
 /** Copies text to the clipboard; `copied` stays true for two seconds. */
 export function useCopy() {
   const [copied, setCopied] = useState(false)
-  const canCopy = useHydrated() && "clipboard" in navigator
+  const clipboard = useHydrated() ? navigator.clipboard : undefined
+  const canCopy = typeof clipboard?.writeText === "function"
 
   useEffect(() => {
     if (!copied) return
@@ -17,14 +18,16 @@ export function useCopy() {
     }
   }, [copied])
 
-  const copy = (text: string) =>
-    navigator.clipboard.writeText(text).then(
-      () => {
-        setCopied(true)
-        return true
-      },
-      () => false
-    )
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      return true
+    } catch {
+      setCopied(false)
+      return false
+    }
+  }
 
   return { canCopy, copied, copy }
 }

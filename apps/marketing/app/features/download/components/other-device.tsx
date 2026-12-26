@@ -1,25 +1,50 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { CheckIcon, LinkIcon } from "lucide-react"
+import { useState } from "react"
 
 import { useCopy } from "@/hooks/use-copy"
 
 import { InstallerLink } from "./installer-link"
 
-/** Macs, phones, tablets and Linux: no build here, so help them get the page onto a Windows computer. */
+function selectLink(field: HTMLInputElement | null) {
+  field?.focus()
+  field?.select()
+}
+
 export function OtherDevice({ onStart }: { onStart: () => void }) {
   const { t } = useTranslation("download")
   const { canCopy, copied, copy } = useCopy()
 
+  const [manual, setManual] = useState(false)
+  const url = window.location.origin + window.location.pathname
+
   return (
-    <div className="flex flex-col items-start gap-4">
+    <div className="flex flex-col items-start gap-4 rounded-xl bg-brand-muted p-4 sm:p-5">
       <p className="max-w-xl text-pretty">{t("release.unsupported")}</p>
-      {canCopy && (
+      {manual || !canCopy ? (
+        <label className="flex w-full flex-col gap-2 text-sm font-medium">
+          {t("copyManually")}
+          <input
+            type="text"
+            dir="ltr"
+            readOnly
+            value={url}
+            ref={manual ? selectLink : undefined}
+            onClick={(event) => {
+              event.currentTarget.select()
+            }}
+            className="min-h-11 w-full rounded-lg border bg-background px-3 text-base"
+          />
+        </label>
+      ) : (
         <Button
           size="lg"
           className="h-auto min-h-12 max-w-full px-6 py-2 text-base whitespace-normal"
           onClick={() => {
-            void copy(window.location.href)
+            void copy(url).then((success) => {
+              if (!success) setManual(true)
+            })
           }}
         >
           {copied ? (
@@ -33,7 +58,7 @@ export function OtherDevice({ onStart }: { onStart: () => void }) {
       <span role="status" className="sr-only">
         {copied ? t("copied") : ""}
       </span>
-      <p className="text-sm">
+      <p className="text-sm [&>a]:text-brand-text">
         <InstallerLink inline onStart={onStart}>
           {t("release.anyway")}
         </InstallerLink>

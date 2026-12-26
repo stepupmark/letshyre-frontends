@@ -1,6 +1,7 @@
 {
+  "copyManually": "Copy this link manually",
   "title": "Download the <hl>LetsHyre interview app</hl>",
-  "subtitle": "Interviews run in this app, not in a browser. Install it before interview day.",
+  "subtitle": "Install the app on a Windows computer before interview day. You’ll need a camera, a microphone and a stable connection.",
   "downloadFor": "Download for {{os}}",
   "started": "Your download should start in a moment. If it doesn't, <again>try again</again>.",
   "seeSteps": "See the steps",

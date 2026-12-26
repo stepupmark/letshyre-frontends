@@ -1,4 +1,5 @@
 {
+  "copyManually": "Copiez ce lien manuellement",
   "title": "Téléchargez l'<hl>application d'entretien LetsHyre</hl>",
   "subtitle": "Les entretiens se déroulent dans cette application, pas dans un navigateur. Installez-la avant le jour de l'entretien.",
   "downloadFor": "Télécharger pour {{os}}",

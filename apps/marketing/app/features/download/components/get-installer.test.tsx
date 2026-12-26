@@ -85,13 +85,22 @@ describe("GetInstaller", () => {
     expect(button()).not.toBeInTheDocument()
   })
 
-  it("tells a Mac it needs a Windows computer", () => {
+  it("offers a selectable page link when clipboard access is denied", async () => {
+    const user = userEvent.setup()
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(
+      new Error("denied")
+    )
     latest.mockReturnValue(new Promise(() => undefined))
     detected.mockReturnValue("mac")
     renderInstaller()
 
-    expect(screen.getByText(/runs on a Windows computer/)).toBeInTheDocument()
-    expect(button()).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: download.copyLink }))
+    const link = await screen.findByRole("textbox", {
+      name: download.copyManually,
+    })
+    expect(link).toHaveValue(window.location.origin + window.location.pathname)
+    expect(link).toHaveFocus()
+    expect(screen.queryByText(download.copied)).not.toBeInTheDocument()
   })
 
   it("offers a second try once the download is clicked", async () => {

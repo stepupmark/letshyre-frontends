@@ -1,4 +1,5 @@
 {
+  "copyManually": "Copie este link manualmente",
   "title": "Baixe o <hl>aplicativo de entrevistas da LetsHyre</hl>",
   "subtitle": "As entrevistas acontecem neste aplicativo, não no navegador. Instale antes do dia da entrevista.",
   "downloadFor": "Baixar para {{os}}",

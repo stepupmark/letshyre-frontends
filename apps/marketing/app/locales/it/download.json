@@ -1,4 +1,5 @@
 {
+  "copyManually": "Copia manualmente questo link",
   "title": "Scarica l'<hl>app per i colloqui di LetsHyre</hl>",
   "subtitle": "I colloqui si svolgono in questa app, non nel browser. Installala prima del giorno del colloquio.",
   "downloadFor": "Scarica per {{os}}",

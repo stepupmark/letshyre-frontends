@@ -6,7 +6,6 @@ import { useWindowsRelease } from "../queries/releases.queries"
 import { InstallerLink, ReleaseMeta } from "./installer-link"
 import { OtherDevice } from "./other-device"
 
-/** Prerendered as the Windows button, so the installer is there before any script or API call. */
 export function GetInstaller() {
   const { t } = useTranslation("download")
   const detected = useDetectedOs()
@@ -17,12 +16,17 @@ export function GetInstaller() {
   }
 
   return (
-    <div className="mt-4 flex flex-col gap-3 pointer-coarse:min-h-40">
+    <div className="mt-2 flex flex-col gap-3">
       {missing ? (
         <p className="max-w-xl text-pretty">{t("release.none")}</p>
       ) : detected === null || detected === "windows" ? (
         <>
-          <InstallerLink onStart={start} />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <InstallerLink onStart={start} />
+            <a href="#install" className="text-link font-medium">
+              {t("seeSteps")}
+            </a>
+          </div>
           <ReleaseMeta release={release} />
         </>
       ) : (
@@ -32,7 +36,7 @@ export function GetInstaller() {
         role="status"
         className="max-w-xl text-sm text-pretty text-muted-foreground empty:hidden"
       >
-        {started && (
+        {started && !missing && (
           <>
             <Trans
               t={t}
@@ -40,10 +44,12 @@ export function GetInstaller() {
               components={{
                 again: <InstallerLink inline onStart={start} />,
               }}
-            />{" "}
-            <a href="#install" className="text-link inline-block">
-              {t("seeSteps")}
-            </a>
+            />
+            {detected && detected !== "windows" && (
+              <a href="#install" className="text-link ms-1 inline-block">
+                {t("seeSteps")}
+              </a>
+            )}
           </>
         )}
       </p>

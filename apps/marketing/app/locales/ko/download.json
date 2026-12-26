@@ -1,4 +1,5 @@
 {
+  "copyManually": "이 링크를 직접 복사하세요",
   "title": "<hl>LetsHyre 면접 앱</hl> 다운로드",
   "subtitle": "면접은 브라우저가 아닌 이 앱에서 진행돼요. 면접일 전에 미리 설치하세요.",
   "downloadFor": "{{os}}용 다운로드",

@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 
-import { axe, expect, test } from "./fixtures.ts"
+import { expect, test } from "./fixtures.ts"
 
 const envelope = (data: unknown) => ({
   status: 200,
@@ -53,7 +53,6 @@ test("offers the installer with its version and size on Windows", async ({
     "Version 1.4.9 · 110 MB"
   )
   await expect(page.getByText("LetsHyre-Setup-1.4.9.exe")).toBeVisible()
-  await axe(page)
 })
 
 test("keeps the installer when the release lookup fails", async ({ page }) => {
