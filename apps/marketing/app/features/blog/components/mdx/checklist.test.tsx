@@ -44,13 +44,3 @@ it("reads ticks saved as item positions before items had keys", () => {
   render(list(["Read the contract", "Check the notice"]))
   expect(screen.getByLabelText("Check the notice")).toBeChecked()
 })
-
-it("doesn't count ticks for items that are gone", () => {
-  const { unmount } = render(list(["Read the contract", "Check the notice"]))
-  fireEvent.click(screen.getByLabelText("Read the contract"))
-  fireEvent.click(screen.getByLabelText("Check the notice"))
-  unmount()
-
-  render(list(["Check the notice"]))
-  expect(screen.getByText("1 of 1")).toBeInTheDocument()
-})

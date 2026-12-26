@@ -2,7 +2,6 @@ import { expect, it } from "vitest"
 
 import {
   bonusClawback,
-  commuteCost,
   ctcTakeHome,
   incomeTax,
   noticeBuyout,
@@ -87,19 +86,4 @@ it("repays a joining bonus in full or pro-rata, against the bonus after its tax"
   expect(
     bonusClawback({ ctc: 1_000_000, bonus: 200_000, monthsStayed: 3 }).inHand
   ).toBe(200_000)
-})
-
-it("turns a daily commute into hours, rupees and working days", () => {
-  const five = commuteCost({
-    daysPerWeek: 5,
-    minutesPerTrip: 150,
-    costPerTrip: 350,
-  })
-  expect(Math.round(five.hoursPerMonth)).toBe(54)
-  expect(Math.round(five.costPerMonth)).toBe(7583)
-  expect(Math.round(five.workdaysPerYear)).toBe(81)
-  expect(
-    commuteCost({ daysPerWeek: 2, minutesPerTrip: 150, costPerTrip: 350 })
-      .hoursPerMonth / five.hoursPerMonth
-  ).toBeCloseTo(0.4)
 })

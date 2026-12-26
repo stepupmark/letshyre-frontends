@@ -23,7 +23,6 @@ export interface BlogRoute {
   locales: Locale[]
   /** The newest post date it shows, when it's a list of posts. */
   updated?: string
-  /** The glossary entry, for a term page. */
   term?: string
 }
 

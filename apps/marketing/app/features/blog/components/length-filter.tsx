@@ -8,7 +8,6 @@ export function LengthFilter({
   value,
   onChange,
 }: {
-  /** Only the lengths some post has. */
   lengths: readonly Length[]
   value: Length | undefined
   onChange: (length: Length | undefined) => void

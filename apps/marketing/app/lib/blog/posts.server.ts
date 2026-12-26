@@ -81,7 +81,6 @@ const routeLocales = new Map(
 export const blogLocalesOf = (path: string): Locale[] =>
   routeLocales.get(path) ?? []
 
-/** A post's own share image, `<slug>/og.jpg`, if it has one. */
 export const ogImageOf = (slug: string): string | undefined =>
   ogImages[`/content/blog/${slug}/og.jpg`]
 
@@ -97,6 +96,5 @@ export const termsIn = (lang: Locale) =>
 export const guideFor = (lang: Locale, topic: string) =>
   guides.find((guide) => guide.lang === lang && guide.topic === topic)
 
-/** The series a post is part of in its locale, if any. */
 export const seriesOf = (lang: Locale, slug: string) =>
   series.find((s) => s.lang === lang && s.posts.includes(slug))

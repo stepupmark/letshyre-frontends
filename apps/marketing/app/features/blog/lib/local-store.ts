@@ -26,7 +26,6 @@ function readRaw(area: Area, key: string): string | null {
   }
 }
 
-/** Returns the value if it has the right shape, else `undefined`. */
 export type Check<T> = (value: unknown) => T | undefined
 
 /** A record of `T` values, for maps kept in storage. */

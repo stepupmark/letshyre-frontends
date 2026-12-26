@@ -25,11 +25,9 @@ export interface LintContext {
   paths: ReadonlySet<string>
   /** An image beside the post, by file name; undefined if it isn't there. */
   image: (name: string) => Image | undefined
-  /** Whether a file sits beside the post. */
   has: (name: string) => boolean
   /** Glossary entries in the post's locale, by every name they go by. */
   terms?: readonly { id: string; names: readonly string[] }[]
-  /** The other posts in the post's locale. */
   posts?: readonly { path: string; title: string; tags: readonly string[] }[]
   /** The file as it is on the base branch, to spot revisions that need `updatedAt`. */
   before?: string

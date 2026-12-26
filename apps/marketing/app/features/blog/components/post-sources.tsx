@@ -5,7 +5,6 @@ import type { Source } from "@/lib/blog/post"
 
 import { SourcesContext } from "../lib/sources"
 
-/** The source's number in the list at the end of the post, as a link down to it. */
 export function SourceMark({ url }: { url: string }) {
   const { t } = useTranslation("blog")
   const sources = use(SourcesContext)

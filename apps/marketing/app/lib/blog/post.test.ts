@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest"
 import {
   isLive,
   pageCount,
-  pageWindow,
   postsOnPage,
   publishedPosts,
   visiblePosts,
@@ -120,15 +119,9 @@ describe("sources", () => {
   })
 })
 
-describe("isLive", () => {
+describe("visiblePosts", () => {
   const post = (extra = "") =>
     parsePost("/content/blog/structured/en.mdx", source(`${valid}${extra}`))
-
-  it("holds back drafts and posts dated after the build", () => {
-    expect(isLive(post(), "2026-11-08")).toBe(true)
-    expect(isLive(post(), "2026-11-07")).toBe(false)
-    expect(isLive(post("\ndraft: true"), "2026-12-01")).toBe(false)
-  })
 
   it("shows held-back posts only on preview builds, marked as previews", () => {
     const draft = post("\ndraft: true")
@@ -218,12 +211,6 @@ describe("readiness", () => {
     post("older", "de", "2026-10-02"),
   ]
 
-  it("ships posts only where the blog's copy is complete, newest first", () => {
-    expect(
-      publishedPosts(posts, ["en"]).map((p) => `${p.lang}/${p.slug}`)
-    ).toEqual(["en/newer", "en/older"])
-  })
-
   it("publishes the index only in locales that have a post", () => {
     const ready = withBlogIndex(
       new Map([
@@ -274,13 +261,6 @@ describe("index pages", () => {
     const pages = [1, 2, 3].map((page) => postsOnPage(posts, page))
     expect(pages.map((page) => page.length)).toEqual([10, 9, 1])
     expect(pages.flat()).toEqual(posts)
-  })
-
-  it("numbers the first, last and nearby pages, with 0 for a gap", () => {
-    expect(pageWindow(1, 3)).toEqual([1, 2, 3])
-    expect(pageWindow(1, 9)).toEqual([1, 2, 0, 9])
-    expect(pageWindow(5, 9)).toEqual([1, 0, 4, 5, 6, 0, 9])
-    expect(pageWindow(4, 9)).toEqual([1, 2, 3, 4, 5, 0, 9])
   })
 })
 

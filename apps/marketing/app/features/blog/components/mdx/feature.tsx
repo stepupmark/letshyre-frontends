@@ -11,7 +11,6 @@ const PAGE = {
   candidates: "candidateGuide",
 } as const satisfies Record<(typeof FEATURE_AUDIENCES)[number], PageId>
 
-/** A short link, inside a post, to the part of LetsHyre the paragraph above is about. */
 export function Feature({ audience }: { audience: keyof typeof PAGE }) {
   const { t } = useTranslation("blog")
   const pagePath = usePagePath()

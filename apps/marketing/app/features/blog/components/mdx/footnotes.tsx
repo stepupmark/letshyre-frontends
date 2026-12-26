@@ -68,7 +68,6 @@ export function FootnoteBack({ href }: { href: string }) {
   )
 }
 
-/** The notes at the end of a post, under a heading in the post's language. */
 export function Footnotes({ children, ...props }: ComponentProps<"section">) {
   const { t } = useTranslation("blog")
   const list = Children.toArray(children).filter(

@@ -48,7 +48,6 @@ function idAndLang(file: string) {
   return { id, lang }
 }
 
-/** Reads `content/glossary/<id>/<lang>.mdx`. */
 export function parseTerm(file: string, source: string): Term {
   const { id, lang } = idAndLang(file)
   const { data, tree } = readMdx(file, source, termSchema)

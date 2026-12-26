@@ -56,7 +56,6 @@ const bodyLines = (source: string) =>
     .map((line) => line.trim())
     .filter(Boolean)
 
-/** Lines of `after`'s body that aren't in `before`'s. */
 function changedLines(before: string, after: string) {
   const old = new Map<string, number>()
   for (const line of bodyLines(before)) old.set(line, (old.get(line) ?? 0) + 1)
@@ -69,8 +68,8 @@ function changedLines(before: string, after: string) {
   return changed
 }
 
-export /** The voice rules from docs/blog-style.md, on each paragraph's and heading's whole text. */
-function textIssues(tree: Node): Issue[] {
+/** The voice rules from docs/blog-style.md, on each paragraph's and heading's whole text. */
+export function textIssues(tree: Node): Issue[] {
   const issues: Issue[] = []
   const habits = HABITS.map((habit) => ({
     ...habit,

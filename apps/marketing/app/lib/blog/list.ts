@@ -80,7 +80,6 @@ export function withBlogIndex(
   )
 }
 
-/** The topics these posts cover, in the order the index lists them. */
 export const topicsOf = (posts: readonly Post[]): Topic[] =>
   TOPICS.filter((topic) => posts.some((post) => post.topic === topic))
 
@@ -100,7 +99,6 @@ export const topicCounts = (posts: readonly Post[]) =>
     count: posts.filter((post) => post.topic === topic).length,
   }))
 
-/** Newest first, with the newest featured post moved to the top of the index. */
 export function featuredFirst<T extends Pick<Post, "featured">>(
   posts: readonly T[]
 ): T[] {
