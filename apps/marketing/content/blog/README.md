@@ -120,14 +120,13 @@ post's own.
 ## Share image
 
 `og.jpg` in the post's folder is used when the post is shared. `blog:publish` draws it from the
-post's header. After changing a published post's title or description, draw it again:
+post's title, description and cover. After changing any of them, draw it again:
 
 ```bash
 pnpm --filter marketing blog:og <slug>
 ```
 
-It builds the site, draws the image and stops. Without a slug it draws every published post that
-has none.
+It needs no build. Without a slug it draws every published post that has none.
 
 ## Translations
 

@@ -69,8 +69,8 @@ the marketing site is already prerendered on a static host with hash-based CSP (
   in brand colours, light only: the blog has no dark versions of covers or figures. Without one, the card shows the topic's icon.
 - **Code is highlighted at build time** with Shiki in both themes, so no highlighter ships.
 - **Feeds are RSS 2.0, one per locale** at `/<lang>/blogs/feed.xml`, written by postbuild.
-- **A post's share image is `<slug>/og.jpg`**, drawn from its page header by
-  `pnpm --filter marketing blog:og` like the other pages' images. Without one, the default is used.
+- **A post's share image is `<slug>/og.jpg`**, a fixed card with its title,
+  description and cover, drawn by `pnpm --filter marketing blog:og`. Without one, the default is used.
 - **The index pages, ten posts then nine a page.** `/<lang>/blogs/page/<n>` is prerendered, never
   infinite scroll, so every post stays a crawlable link. Search runs in the browser across the
   whole blog: the first query fetches `/<lang>/blogs/search.json` (titles, descriptions and card
