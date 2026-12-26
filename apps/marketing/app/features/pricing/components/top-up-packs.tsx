@@ -7,6 +7,7 @@ import {
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
+import { cn } from "@workspace/ui/lib/utils"
 import { CoinsIcon } from "lucide-react"
 import { useId } from "react"
 
@@ -92,11 +93,10 @@ export function TopUpPacks({ pricing }: { pricing: Pricing }) {
                           count: credits,
                           price: money(amount),
                         })}
-                        className={buttonVariants({
-                          variant: "outline",
-                          size: "lg",
-                          className: "mt-auto h-10 w-full",
-                        })}
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "lg" }),
+                          "mt-auto h-auto min-h-11 w-full border-foreground/20 py-2 whitespace-normal hover:border-brand"
+                        )}
                       >
                         {t("topUps.cta")}
                       </a>

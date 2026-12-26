@@ -61,7 +61,11 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
     : (plans.find((plan) => plan.featured) ?? plans[0])?.id
 
   return (
-    <Section aria-labelledby={titleId} className="py-12 sm:py-16">
+    <Section
+      id="compare-plans"
+      aria-labelledby={titleId}
+      className="scroll-mt-16 py-12 sm:py-16"
+    >
       <SectionHeader
         id={titleId}
         title={<span className="text-brand">{t("compare.title")}</span>}
@@ -71,14 +75,14 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
       <div
         role="group"
         aria-label={t("compare.picker")}
-        className="mt-6 flex flex-wrap gap-1 rounded-lg border p-1 md:hidden"
+        className="mt-6 grid grid-cols-2 gap-1 rounded-lg border p-1 sm:grid-cols-4 md:hidden"
       >
         {plans.map((plan) => (
           <Button
             key={plan.id}
             variant="ghost"
             aria-pressed={plan.id === selected}
-            className="grow aria-pressed:bg-brand/10 aria-pressed:text-foreground"
+            className="h-auto min-h-11 wrap-anywhere whitespace-normal aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             onClick={() => {
               setPicked(plan.id)
             }}
@@ -89,7 +93,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
       </div>
 
       <div className="mt-4 overflow-hidden rounded-xl border md:mt-8">
-        <Table className="md:table-fixed">
+        <Table className="wrap-anywhere md:table-fixed">
           <TableCaption className="sr-only">
             {t("compare.caption")}
           </TableCaption>
@@ -141,6 +145,13 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
           </TableBody>
         </Table>
       </div>
+      <a
+        href="#plan-prices"
+        className="text-link mt-5 inline-flex items-center gap-2 font-medium"
+      >
+        <span aria-hidden>↑</span>
+        {t("plans.heading")}
+      </a>
     </Section>
   )
 }

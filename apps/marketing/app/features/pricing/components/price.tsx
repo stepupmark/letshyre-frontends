@@ -3,7 +3,6 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { cn } from "@workspace/ui/lib/utils"
 
-/** An amount, a skeleton the size of one line while it loads, or a dash when it can't. */
 export function Price({
   amount,
   pending,

@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
+import { cn } from "@workspace/ui/lib/utils"
 import { CheckIcon } from "lucide-react"
 import { Link } from "react-router"
 
@@ -26,12 +27,14 @@ function PlanLink({ plan, label }: { plan: PricingPlan; label: string }) {
     <Link
       to={link.href}
       reloadDocument={!link.internal}
-      className={buttonVariants({
-        variant: plan.featured ? "default" : "outline",
-        size: "lg",
-        className:
-          "h-auto min-h-10 w-full not-[:lang(en)]:py-1.5 not-[:lang(en)]:text-center not-[:lang(en)]:whitespace-normal",
-      })}
+      className={cn(
+        buttonVariants({
+          variant: plan.featured ? "default" : "outline",
+          size: "lg",
+        }),
+        "h-auto min-h-11 w-full py-2 text-center whitespace-normal",
+        !plan.featured && "border-foreground/20 hover:border-brand"
+      )}
     >
       {label}
     </Link>
@@ -51,18 +54,14 @@ export function PlanCard({
 
   const features = custom
     ? t("plans.custom.features", { returnObjects: true })
-    : [
-        t("compare.rows.profiles"),
-        t("compare.rows.scorecards"),
-        t("compare.rows.recordings"),
-        t("plans.noExpiry"),
-        plan.topUps && t("plans.topUps"),
-      ].filter((feature) => typeof feature === "string")
+    : [t("plans.noExpiry"), plan.topUps && t("plans.topUps")].filter(
+        (feature) => typeof feature === "string"
+      )
 
   return (
     <Card
       data-featured={plan.featured || undefined}
-      className="row-span-4 grid grid-cols-1 grid-rows-subgrid gap-0 py-0 data-featured:ring-2 data-featured:ring-brand"
+      className="row-span-4 grid grid-cols-1 grid-rows-subgrid gap-0 py-0 wrap-anywhere data-featured:bg-brand-muted/40 data-featured:ring-2 data-featured:ring-brand"
     >
       <CardHeader className="gap-1 px-6 pt-6 not-[:lang(en)]:flex not-[:lang(en)]:flex-wrap not-[:lang(en)]:content-start">
         <CardTitle className="grow">
@@ -81,7 +80,7 @@ export function PlanCard({
       </CardHeader>
 
       <CardContent className="px-6 pt-5">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex flex-col items-start gap-1">
           {custom ? (
             <span className="text-4xl font-semibold tracking-tight xl:[:lang(kn),:lang(ml)]:text-2xl">
               {t("plans.custom.price")}
@@ -102,14 +101,18 @@ export function PlanCard({
           </span>
         </div>
         {plan.credits !== null && (
-          <p className="mt-2 text-sm font-medium">
+          <p className="mt-2 text-base font-semibold">
             {t("plans.credits", { count: plan.credits })}
           </p>
         )}
       </CardContent>
 
-      <CardContent className="px-6 pt-5">
-        <ul className="flex flex-col gap-2.5 border-t pt-5">
+      <CardFooter className="items-end border-t-0 bg-transparent px-6 pt-4 pb-0">
+        <PlanLink plan={plan} label={copy.cta(plan)} />
+      </CardFooter>
+
+      <CardContent className="px-6 pt-4 pb-5">
+        <ul className="flex flex-col gap-2.5 border-t pt-4">
           {features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5 text-sm">
               <CheckIcon
@@ -121,10 +124,6 @@ export function PlanCard({
           ))}
         </ul>
       </CardContent>
-
-      <CardFooter className="items-end border-t-0 bg-transparent p-6">
-        <PlanLink plan={plan} label={copy.cta(plan)} />
-      </CardFooter>
     </Card>
   )
 }

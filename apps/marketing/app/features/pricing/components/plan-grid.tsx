@@ -33,7 +33,7 @@ export function PlanGrid({ pricing }: { pricing: Pricing }) {
     <section
       id="plan-prices"
       aria-labelledby={titleId}
-      className="scroll-mt-20 pt-10 sm:pt-14"
+      className="scroll-mt-20 pt-7 sm:pt-10"
     >
       <Container className="flex flex-col gap-5">
         <h2 id={titleId} className="sr-only">
