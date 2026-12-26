@@ -215,7 +215,9 @@ test.describe(() => {
       "This part didn't load"
     )
     await expect(
-      page.getByRole("link", { name: "Start hiring", exact: true })
+      page
+        .locator("main header")
+        .getByRole("link", { name: "Start hiring", exact: true })
     ).toBeVisible()
 
     await page.unroute("**/subscribe-form-*.js")

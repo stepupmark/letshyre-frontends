@@ -34,10 +34,10 @@ export function FindUs() {
   const id = useId()
 
   return (
-    <Section aria-labelledby={id} className="py-10 sm:py-14">
+    <Section id="company" aria-labelledby={id} className="py-10 sm:py-14">
       <div className="grid gap-6 lg:grid-cols-3 lg:gap-16">
         <SectionHeader id={id} title={t("findUs.title")} />
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-2">
+        <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:col-span-2">
           <Detail
             label={t("findUs.legalName")}
             className="col-span-full text-xl font-semibold tracking-tight"
@@ -47,7 +47,6 @@ export function FindUs() {
           <Detail label={t("findUs.address")} className="col-span-full">
             {COMPANY.address}
           </Detail>
-          <Detail label={t("findUs.founded")}>{COMPANY.founded}</Detail>
           <Detail label={t("findUs.phone")}>
             <a
               href={`tel:${phone.value}`}
@@ -56,7 +55,7 @@ export function FindUs() {
               {phone.label}
             </a>
           </Detail>
-          <Detail label={t("findUs.email")} className="max-sm:col-span-full">
+          <Detail label={t("findUs.email")}>
             <a href={`mailto:${SITE.email}`} className="text-link">
               {SITE.email}
             </a>

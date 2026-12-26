@@ -1,15 +1,15 @@
 {
   "hero": {
     "title": "Hiring should start with <hl>what people can do.</hl>",
-    "description": "LetsHyre is an AI hiring platform for experienced professionals. We put the interview first, so employers can see how someone thinks before the first call."
+    "description": "Experienced professionals show how they solve problems in an AI interview. Employers compare candidates and choose whose profile to unlock before arranging a call."
   },
   "founder": {
     "linkedin": "View on LinkedIn"
   },
   "story": {
     "title": "Our story",
-    "p1": "A resume shows where someone has worked. It says very little about how they solve problems, so good people get passed over just because their resume didn't stand out.",
-    "p2": "We built LetsHyre so people can show what they know. Candidates take an interview for the role they want, and employers see how they did before deciding who to call.",
+    "p1": "Two engineers can list the same tools on a resume. How would each one track down a bug that only appears in production?",
+    "p2": "We built LetsHyre to give candidates room to explain their choices. They interview for the role they want. Employers who unlock a profile can review the scorecard and watch the recording to hear the reasoning behind an answer.",
     "today": "LetsHyre is in early access, and we're still adding features. If something you need is missing, <contact>tell us</contact>."
   },
   "beliefs": {
@@ -39,7 +39,7 @@
   },
   "cta": {
     "title": "Ready to hire or get hired?",
-    "description": "Post a role and get scored candidates, or take one interview and get in front of employers who are hiring now.",
+    "description": "Post a role to compare candidates, or create a free profile and prepare for your interview.",
     "startHiring": "Start hiring",
     "createProfile": "Create your profile"
   },

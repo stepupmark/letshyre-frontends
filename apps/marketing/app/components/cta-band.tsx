@@ -1,23 +1,27 @@
 import { buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
-import { useId } from "react"
+import { type ReactNode, useId } from "react"
 import { Link } from "react-router"
 
 import { Section, SectionHeader } from "./section"
 
-/** An app link (`href`) or a page on this site (`to`). */
-export type CtaAction = { label: string } & ({ href: string } | { to: string })
+export type CtaAction = { label: ReactNode } & (
+  { href: string } | { to: string }
+)
 
 function ActionLink({
   action,
   outline = false,
+  hero = false,
 }: {
   action: CtaAction
   outline?: boolean
+  hero?: boolean
 }) {
   return (
     <Link
       to={"to" in action ? action.to : action.href}
+      prefetch={hero && "to" in action ? "intent" : "none"}
       reloadDocument={"href" in action}
       className={cn(
         buttonVariants({
@@ -25,11 +29,27 @@ function ActionLink({
           size: "lg",
         }),
         "h-auto min-h-10 max-w-full px-4 py-1.5 text-center whitespace-normal",
+        hero && "min-h-11 wrap-anywhere max-sm:w-full",
         outline && "border-foreground/20"
       )}
     >
       {action.label}
     </Link>
+  )
+}
+
+export function HeroActions({
+  primary,
+  secondary,
+}: {
+  primary: CtaAction
+  secondary: CtaAction
+}) {
+  return (
+    <div className="mt-2 flex flex-wrap gap-3">
+      <ActionLink action={primary} hero />
+      <ActionLink action={secondary} hero outline />
+    </div>
   )
 }
 

@@ -10,15 +10,15 @@ export function Founder() {
   const { t } = useTranslation("about")
 
   return (
-    <figure className="flex w-full max-w-sm flex-col gap-4 lg:ms-auto">
+    <figure className="mx-auto flex w-full max-w-sm flex-col overflow-hidden rounded-2xl border lg:me-0">
       <Photo
         name="about/prathyusha-galidevara"
         alt={founder.name}
         sizes="(min-width: 28rem) 24rem, 100vw"
         priority
-        className="aspect-square rounded-2xl border"
+        className="aspect-square"
       />
-      <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t p-4">
         <span lang="en" className="flex flex-col">
           <span className="text-lg font-semibold tracking-tight">
             {founder.name}
