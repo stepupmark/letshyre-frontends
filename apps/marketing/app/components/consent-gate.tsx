@@ -1,42 +1,26 @@
-import { clearConsent, setConsent, useConsent } from "@workspace/analytics"
-import { ConsentBanner } from "@workspace/blocks/consent-banner"
-import { localePath } from "@workspace/i18n"
-import { Trans, useLocale, useTranslation } from "@workspace/i18n/react"
-import { Link } from "react-router"
+import { clearConsent, useConsent } from "@workspace/analytics"
+import { useTranslation } from "@workspace/i18n/react"
+import { type ComponentType, lazy, Suspense } from "react"
 
 import { useConsentPending } from "@/hooks/use-consent-pending"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { asksConsent } from "@/lib/analytics"
-import { PAGES } from "@/lib/pages"
+
+// without an answer analytics stays off, so a failed load shows nothing instead of an error page
+const ConsentPrompt = lazy<ComponentType>(() =>
+  import("./consent-prompt").catch(() => ({ default: () => null }))
+)
 
 /** Shown after hydration only, so prerendered HTML never contains it. */
 export function ConsentGate() {
-  const { t } = useTranslation("common")
-  const lang = useLocale()
   const pending = useConsentPending()
 
   if (!pending) return null
 
   return (
-    <ConsentBanner
-      label={t("consent.label")}
-      acceptLabel={t("consent.accept")}
-      rejectLabel={t("consent.reject")}
-      onAccept={() => {
-        setConsent(true)
-      }}
-      onReject={() => {
-        setConsent(false)
-      }}
-    >
-      <Trans
-        t={t}
-        i18nKey="consent.body"
-        components={[
-          <Link key="policy" to={localePath(lang, PAGES.privacy.path)} />,
-        ]}
-      />
-    </ConsentBanner>
+    <Suspense>
+      <ConsentPrompt />
+    </Suspense>
   )
 }
 
