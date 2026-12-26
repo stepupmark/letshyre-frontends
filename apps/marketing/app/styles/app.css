@@ -175,6 +175,29 @@
   }
 }
 
+/* 5px scrollbars; phones keep their own, which float over the page */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+    &:hover {
+      background: var(--muted-foreground);
+    }
+  }
+  /* Firefox can't take a pixel width */
+  @supports not selector(::-webkit-scrollbar) {
+    @layer base {
+      * {
+        scrollbar-width: thin;
+      }
+    }
+  }
+}
+
 /* rows that scroll sideways on small screens, like the blog's topic tabs */
 @utility scrollbar-none {
   scrollbar-width: none;
