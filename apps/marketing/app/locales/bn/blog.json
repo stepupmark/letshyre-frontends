@@ -39,7 +39,6 @@
     "noLengthResults": "এই দৈর্ঘ্যের লেখা এখনও নেই"
   },
   "post": {
-    "published": "প্রকাশিত {{date}}",
     "updated": "হালনাগাদ {{date}}",
     "readTime": "পড়তে সময় লাগবে {{count}} মিনিট",
     "allPosts": "সব লেখা",
@@ -52,6 +51,7 @@
     "reviewedBy": "পর্যালোচনা করেছেন {{name}}, {{role}}",
     "draft": "খসড়া",
     "scheduled": "নির্ধারিত",
+    "scheduledFor": "{{date}} তারিখে প্রকাশের জন্য নির্ধারিত",
     "share": "এই পোস্ট শেয়ার করুন",
     "shareOn": "{{network}}-এ শেয়ার করুন",
     "shareEmail": "ইমেলে শেয়ার করুন",

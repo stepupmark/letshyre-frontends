@@ -39,7 +39,6 @@
     "noLengthResults": "Belum ada artikel sepanjang itu"
   },
   "post": {
-    "published": "Diterbitkan {{date}}",
     "updated": "Diperbarui {{date}}",
     "readTime": "{{count}} menit baca",
     "allPosts": "Semua artikel",
@@ -52,6 +51,7 @@
     "reviewedBy": "Ditinjau oleh {{name}}, {{role}}",
     "draft": "Draf",
     "scheduled": "Terjadwal",
+    "scheduledFor": "Dijadwalkan untuk {{date}}",
     "share": "Bagikan artikel ini",
     "shareOn": "Bagikan di {{network}}",
     "shareEmail": "Bagikan lewat email",

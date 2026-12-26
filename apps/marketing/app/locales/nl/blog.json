@@ -39,7 +39,6 @@
     "noLengthResults": "Nog geen artikelen van die lengte"
   },
   "post": {
-    "published": "Gepubliceerd op {{date}}",
     "updated": "Bijgewerkt op {{date}}",
     "readTime": "{{count}} min leestijd",
     "allPosts": "Alle artikelen",
@@ -52,6 +51,7 @@
     "reviewedBy": "Gecontroleerd door {{name}}, {{role}}",
     "draft": "Concept",
     "scheduled": "Gepland",
+    "scheduledFor": "Gepland voor {{date}}",
     "share": "Deel dit artikel",
     "shareOn": "Delen op {{network}}",
     "shareEmail": "Delen via e-mail",

@@ -39,7 +39,6 @@
     "noLengthResults": "اس دورانیے کا ابھی کوئی مضمون نہیں"
   },
   "post": {
-    "published": "{{date}} کو شائع ہوا",
     "updated": "{{date}} کو اپ ڈیٹ ہوا",
     "readTime": "{{count}} منٹ کا مطالعہ",
     "allPosts": "تمام مضامین",
@@ -52,6 +51,7 @@
     "reviewedBy": "نظرثانی: {{name}}، {{role}}",
     "draft": "مسودہ",
     "scheduled": "شیڈول شدہ",
+    "scheduledFor": "{{date}} کو شائع ہونا طے ہے",
     "share": "یہ مضمون شیئر کریں",
     "shareOn": "{{network}} پر شیئر کریں",
     "shareEmail": "ای میل سے شیئر کریں",

@@ -20,19 +20,26 @@ function PreviewBadge({ post }: { post: Pick<Post, "preview" | "draft"> }) {
   )
 }
 
-export function PostDates({
+/** The line under the author's name. */
+export function PostByFacts({
   post,
 }: {
-  post: Pick<Post, "publishedAt" | "updatedAt" | "preview" | "draft">
+  post: Pick<
+    Post,
+    "publishedAt" | "updatedAt" | "minutes" | "preview" | "draft"
+  >
 }) {
   const { t } = useTranslation("blog")
   const date = usePostDate()
+  const published = date(post.publishedAt, "long")
 
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-      <PreviewBadge post={post} />
+      {post.draft && <PreviewBadge post={post} />}
       <time dateTime={post.publishedAt}>
-        {t("post.published", { date: date(post.publishedAt, "long") })}
+        {post.preview && !post.draft
+          ? t("post.scheduledFor", { date: published })
+          : published}
       </time>
       {post.updatedAt && (
         <>
@@ -42,6 +49,10 @@ export function PostDates({
           </time>
         </>
       )}
+      <span aria-hidden>·</span>
+      <span className="tabular-nums">
+        {t("post.readTime", { count: post.minutes })}
+      </span>
     </p>
   )
 }

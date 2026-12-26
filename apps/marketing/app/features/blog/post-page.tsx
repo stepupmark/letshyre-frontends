@@ -118,12 +118,11 @@ export function PostPage({
           }
         />
         {hasToc && (
-          // no box of its own below lg, so the contents bar stays sticky the length of the post
-          <div className="dashed-s contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:ps-8 print:hidden">
+          <div className="dashed-s col-start-2 row-span-2 row-start-1 ps-8 max-lg:hidden print:hidden">
             <PostToc headings={post.headings} />
           </div>
         )}
-        <div className="flex min-w-0 flex-col gap-10 pt-8 pb-10 sm:gap-12 sm:pt-10 sm:pb-14 lg:col-start-1 lg:pe-12 lg:pt-0">
+        <div className="flex min-w-0 flex-col gap-10 pt-2 pb-10 sm:gap-12 sm:pt-0 sm:pb-14 lg:col-start-1 lg:pe-12">
           {series && <PostSeries series={series} current={post.slug} />}
           <article
             id={POST_BODY_ID}

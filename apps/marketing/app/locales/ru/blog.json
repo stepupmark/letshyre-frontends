@@ -39,7 +39,6 @@
     "noLengthResults": "Статей такой длины пока нет"
   },
   "post": {
-    "published": "Опубликовано {{date}}",
     "updated": "Обновлено {{date}}",
     "readTime": "{{count}} мин чтения",
     "allPosts": "Все статьи",
@@ -52,6 +51,7 @@
     "reviewedBy": "Проверено: {{name}}, {{role}}",
     "draft": "Черновик",
     "scheduled": "Запланировано",
+    "scheduledFor": "Запланировано на {{date}}",
     "share": "Поделиться статьёй",
     "shareOn": "Поделиться в {{network}}",
     "shareEmail": "Отправить по почте",

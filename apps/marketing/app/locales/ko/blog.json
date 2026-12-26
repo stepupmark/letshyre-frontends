@@ -39,7 +39,6 @@
     "noLengthResults": "아직 이 길이의 글이 없어요"
   },
   "post": {
-    "published": "게시일: {{date}}",
     "updated": "업데이트: {{date}}",
     "readTime": "{{count}}분 소요",
     "allPosts": "모든 글",
@@ -52,6 +51,7 @@
     "reviewedBy": "검토: {{name}}, {{role}}",
     "draft": "초안",
     "scheduled": "예약됨",
+    "scheduledFor": "게시 예정일: {{date}}",
     "share": "이 글 공유",
     "shareOn": "{{network}}에 공유",
     "shareEmail": "이메일로 공유",

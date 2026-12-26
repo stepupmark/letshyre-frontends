@@ -39,7 +39,6 @@
     "noLengthResults": "No posts of that length yet"
   },
   "post": {
-    "published": "Published {{date}}",
     "updated": "Updated {{date}}",
     "readTime": "{{count}} min read",
     "allPosts": "All posts",
@@ -52,6 +51,7 @@
     "reviewedBy": "Reviewed by {{name}}, {{role}}",
     "draft": "Draft",
     "scheduled": "Scheduled",
+    "scheduledFor": "Scheduled for {{date}}",
     "share": "Share this post",
     "shareOn": "Share on {{network}}",
     "shareEmail": "Share by email",

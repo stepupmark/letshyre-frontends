@@ -262,33 +262,36 @@
   }
 }
 
-/* the long-dashed rules that frame a post */
+/* the dashed rules that frame a post; each tile starts and ends mid-dash, so rules meet at corners */
 @utility dashed-t {
-  background: repeating-linear-gradient(
+  background: linear-gradient(
       to right,
-      var(--color-border) 0 1.25rem,
-      transparent 0 2.5rem
+      var(--color-border) 0.5rem,
+      transparent 0 1.5rem,
+      var(--color-border) 0
     )
-    top / 100% 1px no-repeat;
+    left top / 2rem 1px round no-repeat;
 }
 
 @utility dashed-b {
-  background: repeating-linear-gradient(
+  background: linear-gradient(
       to right,
-      var(--color-border) 0 1.25rem,
-      transparent 0 2.5rem
+      var(--color-border) 0.5rem,
+      transparent 0 1.5rem,
+      var(--color-border) 0
     )
-    bottom / 100% 1px no-repeat;
+    left bottom / 2rem 1px round no-repeat;
 }
 
 @utility dashed-s {
-  background: repeating-linear-gradient(
-      var(--color-border) 0 1.25rem,
-      transparent 0 2.5rem
+  background: linear-gradient(
+      var(--color-border) 0.5rem,
+      transparent 0 1.5rem,
+      var(--color-border) 0
     )
-    left / 1px 100% no-repeat;
+    left top / 1px 2rem repeat-y;
   &:dir(rtl) {
-    background-position: right;
+    background-position: right top;
   }
 }
 

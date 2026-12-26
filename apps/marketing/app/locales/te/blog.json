@@ -39,7 +39,6 @@
     "noLengthResults": "ఈ నిడివి వ్యాసాలు ఇంకా లేవు"
   },
   "post": {
-    "published": "ప్రచురణ తేదీ: {{date}}",
     "updated": "చివరి మార్పు: {{date}}",
     "readTime": "చదవడానికి {{count}} నిమి.",
     "allPosts": "అన్ని వ్యాసాలు",
@@ -52,6 +51,7 @@
     "reviewedBy": "సమీక్ష: {{name}}, {{role}}",
     "draft": "డ్రాఫ్ట్",
     "scheduled": "షెడ్యూల్ చేయబడింది",
+    "scheduledFor": "ప్రచురణకు షెడ్యూల్ చేసిన తేదీ: {{date}}",
     "share": "ఈ వ్యాసాన్ని షేర్ చేయండి",
     "shareOn": "{{network}}లో షేర్ చేయండి",
     "shareEmail": "ఇమెయిల్ ద్వారా షేర్ చేయండి",

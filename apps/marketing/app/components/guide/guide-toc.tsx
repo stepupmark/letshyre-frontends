@@ -25,7 +25,7 @@ function TocLink({
   )
 }
 
-export function TocLinks({
+function TocLinks({
   groups,
   active,
 }: {

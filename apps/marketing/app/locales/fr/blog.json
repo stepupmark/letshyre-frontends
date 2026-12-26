@@ -39,7 +39,6 @@
     "noLengthResults": "Aucun article de cette longueur pour l'instant"
   },
   "post": {
-    "published": "Publié le {{date}}",
     "updated": "Mis à jour le {{date}}",
     "readTime": "{{count}} min de lecture",
     "allPosts": "Tous les articles",
@@ -52,6 +51,7 @@
     "reviewedBy": "Relu par {{name}}, {{role}}",
     "draft": "Brouillon",
     "scheduled": "Programmé",
+    "scheduledFor": "Programmé pour le {{date}}",
     "share": "Partager cet article",
     "shareOn": "Partager sur {{network}}",
     "shareEmail": "Partager par e-mail",

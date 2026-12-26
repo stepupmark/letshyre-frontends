@@ -39,7 +39,6 @@
     "noLengthResults": "この長さの記事はまだありません"
   },
   "post": {
-    "published": "公開日：{{date}}",
     "updated": "更新日：{{date}}",
     "readTime": "読了時間：{{count}}分",
     "allPosts": "すべての記事",
@@ -52,6 +51,7 @@
     "reviewedBy": "確認：{{name}}（{{role}}）",
     "draft": "下書き",
     "scheduled": "公開予定",
+    "scheduledFor": "公開予定日：{{date}}",
     "share": "この記事を共有",
     "shareOn": "{{network}}で共有",
     "shareEmail": "メールで共有",

@@ -39,7 +39,6 @@
     "noLengthResults": "لا توجد مقالات بهذه المدة بعد"
   },
   "post": {
-    "published": "نُشر في {{date}}",
     "updated": "حُدّث في {{date}}",
     "readTime": "مدة القراءة: {{count}} د",
     "allPosts": "كل المقالات",
@@ -52,6 +51,7 @@
     "reviewedBy": "راجعه {{name}}، {{role}}",
     "draft": "مسودة",
     "scheduled": "مجدول",
+    "scheduledFor": "مجدول للنشر في {{date}}",
     "share": "شارك هذا المقال",
     "shareOn": "شارك على {{network}}",
     "shareEmail": "شارك عبر البريد الإلكتروني",

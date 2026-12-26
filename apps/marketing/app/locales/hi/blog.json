@@ -39,7 +39,6 @@
     "noLengthResults": "इतने लंबे लेख अभी नहीं हैं"
   },
   "post": {
-    "published": "{{date}} को प्रकाशित",
     "updated": "{{date}} को अपडेट किया गया",
     "readTime": "{{count}} मिनट में पढ़ें",
     "allPosts": "सभी लेख",
@@ -52,6 +51,7 @@
     "reviewedBy": "समीक्षा: {{name}}, {{role}}",
     "draft": "ड्राफ़्ट",
     "scheduled": "प्रकाशन तय है",
+    "scheduledFor": "{{date}} को प्रकाशन तय है",
     "share": "यह पोस्ट शेयर करें",
     "shareOn": "{{network}} पर शेयर करें",
     "shareEmail": "ईमेल से शेयर करें",
