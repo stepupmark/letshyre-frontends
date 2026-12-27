@@ -22,7 +22,7 @@ test.describe("desktop header", () => {
       page.getByRole("link", { name: "Skip to main content" }),
       banner.getByRole("link", { name: "LetsHyre home" }),
       nav.getByRole("link", { name: "Pricing" }),
-      nav.getByRole("link", { name: "Download the app" }),
+      nav.getByRole("link", { name: "Download" }),
       nav.getByRole("link", { name: "Blog" }),
       nav.getByRole("link", { name: "About" }),
       nav.getByRole("link", { name: "Contact" }),
@@ -177,7 +177,7 @@ test.describe("mobile menu", () => {
       .getByRole("button", { name: "Toggle navigation" })
       .click()
     const dialog = page.getByRole("dialog", { name: "Site navigation" })
-    await dialog.getByRole("link", { name: "Download the app" }).click()
+    await dialog.getByRole("link", { name: "Download" }).click()
     await expect(page).toHaveURL(/\/en\/download$/)
     await expect(dialog).toBeHidden()
   })
