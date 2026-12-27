@@ -38,9 +38,9 @@ export function useProductItems() {
 const NAV_ITEMS = [
   { id: "pricing", label: "nav.pricing", page: "pricing" },
   { id: "download", label: "nav.download", page: "download" },
-  { id: "blog", label: "nav.blog", page: "blog" },
   { id: "about", label: "nav.about", page: "about" },
   { id: "contact", label: "nav.contact", page: "contact" },
+  { id: "blog", label: "nav.blog", page: "blog" },
 ] as const
 
 export function useNavItems() {
