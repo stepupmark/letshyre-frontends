@@ -13,7 +13,6 @@ import { useActiveSection } from "@/hooks/use-active-section"
 import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 
-import { JourneyMap } from "./components/art/journey-map"
 import { Chapter } from "./components/chapter"
 import { DayRequirements } from "./components/day-requirements"
 import { GuideFaq } from "./components/guide-faq"
@@ -60,12 +59,13 @@ export function CandidateGuidePage({
   return (
     <>
       <PageHeader
+        variant="guide"
         eyebrow={t("meta.crumb")}
         title={<Trans t={t} i18nKey="title" components={HIGHLIGHT} />}
         description={t("intro")}
-        art={<JourneyMap />}
       >
         <GuideMeta
+          centered
           icon={BookOpenIcon}
           detail={t("readTime")}
           anchor={READY_ANCHOR}

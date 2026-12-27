@@ -45,7 +45,7 @@ export function HeroActions({
   secondary: CtaAction
 }) {
   return (
-    <div className="mt-2 flex flex-wrap gap-3">
+    <div className="mt-2 flex flex-wrap gap-3 max-sm:self-stretch">
       <ActionLink action={primary} hero />
       <ActionLink action={secondary} hero outline />
     </div>

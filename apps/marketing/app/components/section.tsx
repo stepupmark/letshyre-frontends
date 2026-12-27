@@ -56,10 +56,6 @@ export function SectionHeader({
   )
 }
 
-/**
- * The h1 band at the top of every page except home. `art` sits beside the copy on large screens;
- * `masthead` centres the copy on a brand tint, for section fronts like the blog.
- */
 export function PageHeader({
   eyebrow,
   title,
@@ -76,9 +72,11 @@ export function PageHeader({
   art?: ReactNode
   /** Keeps the art on phones, below the copy, for a picture that says something the copy doesn't. */
   artOnMobile?: boolean
-  variant?: "default" | "masthead"
+  variant?: "default" | "masthead" | "guide"
 }) {
   const masthead = variant === "masthead"
+  const guide = variant === "guide"
+  const centered = masthead || guide
 
   return (
     <header
@@ -88,6 +86,7 @@ export function PageHeader({
         className={cn(
           "py-10 sm:py-14",
           masthead && "pt-12 pb-10 sm:pt-16 sm:pb-12",
+          guide && "sm:pt-16",
           art &&
             "grid grid-cols-1 items-center gap-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]"
         )}
@@ -95,14 +94,14 @@ export function PageHeader({
         <div
           className={cn(
             "flex flex-col gap-4",
-            masthead && "items-center gap-5 text-center"
+            centered && "items-center gap-5 text-center"
           )}
         >
           {eyebrow && (
             <p
               className={cn(
                 "text-sm font-semibold text-primary",
-                masthead && "text-brand-text"
+                centered && "text-brand-text"
               )}
             >
               {eyebrow}
@@ -112,7 +111,8 @@ export function PageHeader({
             className={cn(
               "text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance wrap-break-word",
               art ? "max-w-xl" : "max-w-3xl",
-              masthead && "lg:max-w-none"
+              centered && "lg:max-w-none",
+              guide && "lg:text-[3.5rem]/[1.08]"
             )}
           >
             {title}
@@ -121,7 +121,8 @@ export function PageHeader({
             <p
               className={cn(
                 "max-w-2xl text-lg/7 text-pretty text-muted-foreground",
-                masthead && "max-w-3xl text-balance text-foreground/75"
+                masthead && "max-w-3xl text-balance text-foreground/75",
+                guide && "max-w-184 text-base/7 text-balance sm:text-lg/7"
               )}
             >
               {description}

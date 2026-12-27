@@ -8,23 +8,14 @@
     "audience": "Employers and recruiters"
   },
   "title": "Build your <hl>first shortlist</hl>",
-  "intro": "Verify your company, post a role and compare candidates who’ve already interviewed. Learn when to use credits and how to share scorecards with your team.",
-  "readTime": "7 chapters · about 10 minutes to read",
+  "intro": "Verify your company, post a job and compare candidates who have already interviewed. Learn how credits work and how to share scorecards with your team.",
+  "readTime": "7 chapters · 10 min read",
   "register": "Create employer account",
   "pricing": "See pricing",
   "toc": {
     "label": "In this guide",
     "chapters": "Chapters",
     "faq": "Questions"
-  },
-  "map": {
-    "account": "Sign up",
-    "company": "Verify",
-    "post": "Post a job",
-    "pool": "Pool",
-    "unlock": "Unlock",
-    "review": "Review",
-    "team": "Team"
   },
   "ready": {
     "title": "What to keep ready",

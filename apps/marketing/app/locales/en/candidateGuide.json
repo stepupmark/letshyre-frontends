@@ -8,8 +8,8 @@
     "audience": "Job candidates"
   },
   "title": "Prepare for your <hl>AI interview</hl>",
-  "intro": "Build your profile, install the app on a Windows computer and check your camera and microphone. See what happens during the interview and what employers can view afterward.",
-  "readTime": "8 chapters · about 12 minutes to read",
+  "intro": "Build your profile, set up the Windows app and check your camera and microphone. Learn what to expect during your interview and what employers can see afterward.",
+  "readTime": "8 chapters · 12 min read",
   "register": "Create candidate account",
   "download": "Download for Windows",
   "toc": {
@@ -20,16 +20,6 @@
     "join": "Join LetsHyre",
     "prepare": "Get ready",
     "interview": "Interview and after"
-  },
-  "map": {
-    "account": "Sign up",
-    "profile": "Profile",
-    "documents": "Documents",
-    "app": "Desktop app",
-    "checks": "Checks",
-    "role": "Role",
-    "interview": "Interview",
-    "after": "Get hired"
   },
   "ready": {
     "title": "What to keep ready",
