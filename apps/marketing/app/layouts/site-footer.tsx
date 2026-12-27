@@ -77,7 +77,7 @@ export function SiteFooter() {
                             <>
                               <ArrowUpRightIcon
                                 aria-hidden
-                                className="ms-1 inline size-3.5 text-brand-text motion-safe:transition-transform motion-safe:group-hover/link:-translate-y-0.5 rtl:-scale-x-100"
+                                className="ms-1 mt-0.5 size-3.5 shrink-0 text-brand-text motion-safe:transition-transform motion-safe:group-hover/link:-translate-y-0.5 rtl:-scale-x-100"
                               />
                               <span className="sr-only">
                                 {t("footer.opensApp")}

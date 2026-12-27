@@ -50,13 +50,16 @@ export function FindUs() {
           <Detail label={t("findUs.phone")}>
             <a
               href={`tel:${phone.value}`}
-              className="text-link whitespace-nowrap tabular-nums"
+              className="text-link inline-flex min-h-11 items-center whitespace-nowrap tabular-nums"
             >
               {phone.label}
             </a>
           </Detail>
           <Detail label={t("findUs.email")}>
-            <a href={`mailto:${SITE.email}`} className="text-link">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="text-link inline-flex min-h-11 items-center wrap-anywhere"
+            >
               {SITE.email}
             </a>
           </Detail>

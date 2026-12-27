@@ -39,7 +39,7 @@ export function PriceNotice({
         onClick={() => {
           if (!isRetrying) onRetry()
         }}
-        className="shrink-0 aria-disabled:opacity-70"
+        className="site-action h-auto max-w-full shrink-0 py-2 wrap-anywhere whitespace-normal aria-disabled:opacity-70"
       >
         {isRetrying ? t("prices.retrying") : t("prices.retry")}
       </Button>

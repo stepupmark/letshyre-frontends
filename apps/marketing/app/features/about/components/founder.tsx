@@ -29,7 +29,7 @@ export function Founder() {
           href={founder.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="more-link inline-flex items-center gap-2 text-sm [&_svg]:size-4"
+          className="more-link inline-flex min-h-11 items-center gap-2 text-sm wrap-anywhere [&_svg]:size-4 [&_svg]:shrink-0"
         >
           <SocialIcon network="linkedin" />
           {t("founder.linkedin")}

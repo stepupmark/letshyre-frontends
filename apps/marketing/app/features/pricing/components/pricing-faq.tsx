@@ -8,6 +8,7 @@ import {
 } from "@workspace/ui/components/accordion"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
+import { cn } from "@workspace/ui/lib/utils"
 import { ArrowRightIcon, MessagesSquareIcon } from "lucide-react"
 import { useId } from "react"
 import { Link } from "react-router"
@@ -30,7 +31,7 @@ export function PricingFaq() {
           <SectionHeader
             id={titleId}
             title={
-              <span className="long-words:lg:text-3xl text-brand">
+              <span className="long-words:lg:text-3xl text-brand-text">
                 {t("faq.title")}
               </span>
             }
@@ -42,10 +43,10 @@ export function PricingFaq() {
             <p className="font-medium">{t("faq.body")}</p>
             <Link
               to={localePath(lang, PAGES.contact.path)}
-              className={buttonVariants({
-                variant: "outline",
-                className: "h-9 w-fit",
-              })}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "site-action h-auto w-fit max-w-full border-foreground/20 py-2 wrap-anywhere whitespace-normal"
+              )}
             >
               {t("faq.contact")}
               <ArrowRightIcon aria-hidden className="rtl:rotate-180" />
@@ -59,15 +60,14 @@ export function PricingFaq() {
               key={item.q}
               className="rounded-xl border bg-card px-5 transition-colors hover:border-brand/40 data-open:border-brand/40 data-open:bg-brand/5"
             >
-              <AccordionTrigger className="py-4 text-base hover:no-underline">
-                <span>
+              <AccordionTrigger className="min-w-0 gap-3 py-4 text-base wrap-anywhere hover:no-underline">
+                <span className="min-w-0">
                   <UnbrokenTerms text={item.q} />
                 </span>
               </AccordionTrigger>
-              {/* keepMounted leaves every answer in the prerendered HTML */}
               <AccordionContent
                 keepMounted
-                className="max-w-prose pb-5 text-base text-pretty text-muted-foreground"
+                className="max-w-prose pb-5 text-base text-pretty wrap-anywhere text-foreground/80"
               >
                 <FaqAnswer text={item.a} />
               </AccordionContent>

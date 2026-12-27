@@ -68,7 +68,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
     >
       <SectionHeader
         id={titleId}
-        title={<span className="text-brand">{t("compare.title")}</span>}
+        title={<span className="text-brand-text">{t("compare.title")}</span>}
         description={t("compare.body")}
       />
 
@@ -82,7 +82,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
             key={plan.id}
             variant="ghost"
             aria-pressed={plan.id === selected}
-            className="h-auto min-h-11 wrap-anywhere whitespace-normal aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="site-action h-auto min-h-11 wrap-anywhere whitespace-normal aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             onClick={() => {
               setPicked(plan.id)
             }}
@@ -101,7 +101,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
             <TableRow className="hover:bg-transparent">
               <TableHead
                 scope={COL}
-                className="h-12 px-4 md:w-1/3 md:px-6 max-[22.5rem]:[:lang(ml)]:px-1.5"
+                className="h-12 px-4 whitespace-normal md:w-1/3 md:px-6 max-[22.5rem]:[:lang(ml)]:px-1.5"
               >
                 {t("compare.feature")}
               </TableHead>
@@ -147,7 +147,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
       </div>
       <a
         href="#plan-prices"
-        className="text-link mt-5 inline-flex items-center gap-2 font-medium"
+        className="text-link mt-3 inline-flex min-h-11 items-center gap-2 font-medium"
       >
         <span aria-hidden>↑</span>
         {t("plans.heading")}

@@ -31,6 +31,9 @@ export function OtherDevice({ onStart }: { onStart: () => void }) {
             readOnly
             value={url}
             ref={manual ? selectLink : undefined}
+            onFocus={(event) => {
+              event.currentTarget.select()
+            }}
             onClick={(event) => {
               event.currentTarget.select()
             }}
@@ -40,7 +43,7 @@ export function OtherDevice({ onStart }: { onStart: () => void }) {
       ) : (
         <Button
           size="lg"
-          className="h-auto min-h-12 max-w-full px-6 py-2 text-base whitespace-normal"
+          className="h-auto min-h-12 max-w-full px-4 py-2 text-base wrap-anywhere whitespace-normal"
           onClick={() => {
             void copy(url).then((success) => {
               if (!success) setManual(true)

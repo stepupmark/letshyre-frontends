@@ -89,7 +89,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
       <SheetContent
         side={dirFor(lang) === "rtl" ? "left" : "right"}
         showCloseButton={false}
-        className="w-full gap-0 sm:max-w-sm"
+        className="gap-0 data-[side=left]:w-full data-[side=right]:w-full motion-reduce:transition-none"
       >
         <SheetHeader className="h-16 flex-row items-center justify-between border-b px-4 py-0">
           <Logo label={SITE.name} />
@@ -129,7 +129,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           </nav>
 
           {env.VITE_LANGUAGE_SWITCHER && (
-            <div className="flex items-center justify-between gap-3 border-t px-3 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t px-3 pt-4">
               <span className="text-sm text-muted-foreground">
                 {t("nav.language")}
               </span>
@@ -138,7 +138,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           )}
         </div>
 
-        <SheetFooter className="border-t">
+        <SheetFooter className="border-t pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a
             href={links.getStarted}
             className={buttonVariants({ size: "lg", className: "site-action" })}

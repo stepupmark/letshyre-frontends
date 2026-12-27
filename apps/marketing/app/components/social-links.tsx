@@ -70,12 +70,10 @@ export function SocialLinks({ className }: { className?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t(`footer.socialLinks.${network}`)}
-              className={buttonVariants({
-                variant: "ghost",
-                size: "icon-lg",
-                className:
-                  "size-11 text-muted-foreground hover:text-brand-text motion-reduce:transition-none",
-              })}
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "icon-lg" }),
+                "size-11 text-muted-foreground hover:text-brand-text motion-reduce:transition-none"
+              )}
             >
               <SocialIcon network={network} />
             </a>

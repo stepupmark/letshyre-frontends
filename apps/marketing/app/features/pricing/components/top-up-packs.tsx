@@ -31,7 +31,7 @@ export function TopUpPacks({ pricing }: { pricing: Pricing }) {
     <Section aria-labelledby={titleId} className="border-t py-12 sm:py-16">
       <SectionHeader
         id={titleId}
-        title={<span className="text-brand">{t("topUps.title")}</span>}
+        title={<span className="text-brand-text">{t("topUps.title")}</span>}
         description={
           rate === null
             ? t("topUps.body")

@@ -35,12 +35,12 @@ export function DownloadFaq() {
       <Accordion className="border-t">
         {items.map((item) => (
           <AccordionItem key={item.q} className="border-b">
-            <AccordionTrigger className="py-4 text-base hover:no-underline">
+            <AccordionTrigger className="min-w-0 gap-3 py-4 text-base wrap-anywhere hover:no-underline">
               {item.q}
             </AccordionTrigger>
             <AccordionContent
               keepMounted
-              className="max-w-prose pb-4 text-base/6 text-pretty text-muted-foreground"
+              className="max-w-prose pb-4 text-base/6 text-pretty wrap-anywhere text-muted-foreground"
             >
               {item.a}
             </AccordionContent>
