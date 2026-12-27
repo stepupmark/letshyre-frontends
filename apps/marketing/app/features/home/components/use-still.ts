@@ -1,29 +1,27 @@
 import { useSyncExternalStore } from "react"
 
-import { useHydrated } from "@/hooks/use-hydrated"
+const reduced = "(prefers-reduced-motion: reduce)"
+// Keep in sync with the unpin variant in app.css.
+const unpinned = `(width < 64rem), (height < 42rem), ${reduced}`
+const never = () => false
 
-// keep in step with the `pin` variant in app.css
-const UNPINNED = "(width < 64rem) or (height < 42rem)"
-const REDUCED = "(prefers-reduced-motion: reduce)"
-
-const subscribe = (onChange: () => void) => {
-  const queries = [UNPINNED, REDUCED].map((query) => window.matchMedia(query))
-  for (const query of queries) query.addEventListener("change", onChange)
-  return () => {
-    for (const query of queries) query.removeEventListener("change", onChange)
+function subscribeTo(query: string) {
+  return (onChange: () => void) => {
+    const media = window.matchMedia(query)
+    media.addEventListener("change", onChange)
+    return () => {
+      media.removeEventListener("change", onChange)
+    }
   }
 }
 
-const matches = (query: string) => () => window.matchMedia(query).matches
-const never = () => false
+const watchReduced = subscribeTo(reduced)
+const watchUnpinned = subscribeTo(unpinned)
 
-/**
- * Whether scroll-driven motion should hold still: reduced motion, or a screen too small to
- * pin a scene when `onlyWhenPinned`. False until hydration, so the markup matches the
- * prerender. Both are read live, since either can change while the page is open.
- */
 export function useStill(onlyWhenPinned: boolean) {
-  const reduced = useSyncExternalStore(subscribe, matches(REDUCED), never)
-  const unpinned = useSyncExternalStore(subscribe, matches(UNPINNED), never)
-  return useHydrated() && (reduced || (onlyWhenPinned && unpinned))
+  return useSyncExternalStore(
+    onlyWhenPinned ? watchUnpinned : watchReduced,
+    () => window.matchMedia(onlyWhenPinned ? unpinned : reduced).matches,
+    never
+  )
 }

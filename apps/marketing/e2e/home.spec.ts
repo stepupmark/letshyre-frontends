@@ -92,6 +92,22 @@ test("the journey track runs rightwards in RTL and ends on the last step", async
     .toBe(true)
 })
 
+test("walkthrough navigation survives a failed card download @chromium-only", async ({
+  page,
+}) => {
+  const failed = page.waitForEvent("requestfailed", (request) =>
+    request.url().includes("/journey-cards-")
+  )
+  await page.route("**/journey-cards-*.js", (route) => route.abort())
+  await page.goto("/en")
+  const step = page.getByRole("button", { name: /Go to step 3/ })
+  await step.scrollIntoViewIfNeeded()
+  await failed
+  await step.click()
+  await expect(step).toHaveAttribute("aria-current", "step")
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+})
+
 test("plays through every scene without errors", async ({ page }) => {
   const errors: string[] = []
   page.on("console", (msg) => {

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react"
 
+import { LoadBoundary } from "@/components/load-boundary"
 import { HomePage, homeJsonLd } from "@/features/home"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { homeData } from "@/lib/page-data.server"
@@ -27,9 +28,11 @@ export default function HomeRoute({ loaderData }: Route.ComponentProps) {
     <>
       <HomePage />
       {hydrated && loaderData.assistant && (
-        <Suspense>
-          <AssistantLauncher />
-        </Suspense>
+        <LoadBoundary fallback={null}>
+          <Suspense>
+            <AssistantLauncher />
+          </Suspense>
+        </LoadBoundary>
       )}
     </>
   )

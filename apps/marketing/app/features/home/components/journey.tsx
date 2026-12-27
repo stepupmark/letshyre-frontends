@@ -10,6 +10,7 @@ import * as m from "motion/react-m"
 import { ArrowRightIcon } from "lucide-react"
 import { lazy, type MouseEvent, Suspense, useId, useRef, useState } from "react"
 
+import { LoadBoundary } from "@/components/load-boundary"
 import { Photo } from "@/components/photo"
 import { type PhotoName } from "@/lib/photos"
 import { Container } from "@/components/section"
@@ -124,12 +125,14 @@ function JourneyStage({ titleId }: { titleId: string }) {
                 </p>
               </div>
               {near && !still ? (
-                <Suspense>
-                  <JourneyCard
-                    index={i}
-                    className="col-start-2 row-span-2 row-start-1 w-full self-center justify-self-center"
-                  />
-                </Suspense>
+                <LoadBoundary fallback={null}>
+                  <Suspense>
+                    <JourneyCard
+                      index={i}
+                      className="col-start-2 row-span-2 row-start-1 w-full self-center justify-self-center"
+                    />
+                  </Suspense>
+                </LoadBoundary>
               ) : null}
             </li>
           ))}
@@ -139,7 +142,6 @@ function JourneyStage({ titleId }: { titleId: string }) {
   )
 }
 
-// where the track rests with step `index` of `total` in view
 const stepProgress = (index: number, total: number) =>
   TRACK_START + TRACK_SPAN * (index / Math.max(total - 1, 1))
 

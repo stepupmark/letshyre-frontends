@@ -2,9 +2,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Component, useSyncExternalStore, type ReactNode } from "react"
 
-/** Keeps a part that loads late from taking the whole page down when it can't. */
 export class LoadBoundary extends Component<
-  { children: ReactNode; header?: ReactNode },
+  { children: ReactNode; fallback?: ReactNode },
   { failed: boolean }
 > {
   override state = { failed: false }
@@ -14,13 +13,8 @@ export class LoadBoundary extends Component<
   }
 
   override render() {
-    if (!this.state.failed) return this.props.children
-    return (
-      <>
-        {this.props.header}
-        <LoadFailed />
-      </>
-    )
+    const { children, fallback = <LoadFailed /> } = this.props
+    return this.state.failed ? fallback : children
   }
 }
 

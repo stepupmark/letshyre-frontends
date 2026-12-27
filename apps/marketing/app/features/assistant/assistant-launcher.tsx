@@ -54,22 +54,24 @@ export function AssistantLauncher() {
     else if (reason !== "outside-press" && reason !== "focus-out") close()
   }
 
-  const panel = (Title: PanelTitle) =>
-    offline ? (
+  const panel = (Title: PanelTitle) => {
+    const header = <PanelHeader Title={Title} onClose={close} />
+    const failed = (
       <>
-        <PanelHeader Title={Title} onClose={close} />
-        <LoadFailed
-          onRetry={() => {
-            setOffline(false)
-          }}
-        />
+        {header}
+        <LoadFailed onRetry={offline ? retry : undefined} />
       </>
-    ) : (
-      <LoadBoundary header={<PanelHeader Title={Title} onClose={close} />}>
+    )
+    function retry() {
+      setOffline(false)
+    }
+    if (offline) return failed
+    return (
+      <LoadBoundary fallback={failed}>
         <Suspense
           fallback={
             <>
-              <PanelHeader Title={Title} onClose={close} />
+              {header}
               <div className="flex flex-1 items-center justify-center">
                 <Spinner />
               </div>
@@ -80,6 +82,7 @@ export function AssistantLauncher() {
         </Suspense>
       </LoadBoundary>
     )
+  }
 
   if (consentPending) return null
 

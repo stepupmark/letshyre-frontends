@@ -59,18 +59,17 @@ function useBetweenCtas() {
     const hero = document.querySelector("[data-watch=hero]")
     const final = document.querySelector("[data-watch=final]")
     if (!hero || !final) return
-    let pastHero = false
-    let atFinal = false
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const above = entry.boundingClientRect.top < 0
-        if (entry.target === hero) pastHero = !entry.isIntersecting && above
-        else atFinal = entry.isIntersecting || above
-      }
-      setShown(pastHero && !atFinal)
+    const observer = new IntersectionObserver(() => {
+      setShown(
+        hero.getBoundingClientRect().bottom < 0 &&
+          final.getBoundingClientRect().top > window.innerHeight
+      )
     })
     observer.observe(hero)
     observer.observe(final)
+    // A jump to the footer can skip the final section entirely.
+    const footer = document.querySelector("main + footer")
+    if (footer) observer.observe(footer)
     return () => {
       observer.disconnect()
     }
