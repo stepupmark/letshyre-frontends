@@ -35,6 +35,9 @@ export default defineConfig(({ mode }) => {
         POST_ASSET.test(file) ? false : undefined,
       // lets each blog route take only its own page from the feature's barrel
       rolldownOptions: {
+        output: {
+          codeSplitting: { inlineChunks: { maxSize: 8 * 1024 } },
+        },
         treeshake: {
           moduleSideEffects: (id: string) => !BLOG_BARREL.test(id),
         },

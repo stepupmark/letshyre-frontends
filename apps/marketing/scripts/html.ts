@@ -1,4 +1,21 @@
-// Regex is enough here: the HTML is React's own output, so attribute order and quoting are stable.
+import { PAGES } from "../app/lib/pages.ts"
+
+const marketingPaths: string[] = [
+  PAGES.home.path,
+  PAGES.download.path,
+  PAGES.pricing.path,
+  PAGES.about.path,
+]
+
+export function prioritizeEntry(html: string, path: string) {
+  if (!marketingPaths.includes(path)) return html
+
+  // On mobile, preload the entry and let imports fetch its dependencies.
+  return html.replace(
+    /<link rel="modulepreload" href="(?!\/assets\/entry\.client-)[^"]+"(?! media=)/g,
+    '$& media="(min-width: 64rem)"'
+  )
+}
 
 const decode = (s: string) =>
   s

@@ -1,11 +1,5 @@
 import { localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@workspace/ui/components/accordion"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
 import { cn } from "@workspace/ui/lib/utils"
@@ -13,6 +7,7 @@ import { ArrowRightIcon, MessagesSquareIcon } from "lucide-react"
 import { useId } from "react"
 import { Link } from "react-router"
 
+import { FaqDisclosure } from "@/components/faq-disclosure"
 import { Section, SectionHeader, UnbrokenTerms } from "@/components/section"
 import { PAGES } from "@/lib/pages"
 
@@ -54,26 +49,17 @@ export function PricingFaq() {
           </Card>
         </div>
 
-        <Accordion className="gap-3 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-2">
           {items.map((item) => (
-            <AccordionItem
+            <FaqDisclosure
               key={item.q}
-              className="rounded-xl border bg-card px-5 transition-colors hover:border-brand/40 data-open:border-brand/40 data-open:bg-brand/5"
+              question={<UnbrokenTerms text={item.q} />}
+              className="rounded-xl border bg-card px-5 transition-colors open:border-brand/40 open:bg-brand/5 hover:border-brand/40"
             >
-              <AccordionTrigger className="min-w-0 gap-3 py-4 text-base wrap-anywhere hover:no-underline">
-                <span className="min-w-0">
-                  <UnbrokenTerms text={item.q} />
-                </span>
-              </AccordionTrigger>
-              <AccordionContent
-                keepMounted
-                className="max-w-prose pb-5 text-base text-pretty wrap-anywhere text-foreground/80"
-              >
-                <FaqAnswer text={item.a} />
-              </AccordionContent>
-            </AccordionItem>
+              <FaqAnswer text={item.a} />
+            </FaqDisclosure>
           ))}
-        </Accordion>
+        </div>
       </div>
     </Section>
   )

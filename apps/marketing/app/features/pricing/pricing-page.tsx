@@ -8,14 +8,22 @@ import { PricingHero } from "./components/pricing-hero"
 import { TopUpPacks } from "./components/top-up-packs"
 import { usePlans } from "./hooks/use-plans"
 
-export function PricingPage({ reading }: { reading: readonly Reading[] }) {
+function Catalog() {
   const pricing = usePlans()
   return (
     <>
-      <PricingHero />
       <PlanGrid pricing={pricing} />
       <PlanComparisonTable plans={pricing.plans} />
       <TopUpPacks pricing={pricing} />
+    </>
+  )
+}
+
+export function PricingPage({ reading }: { reading: readonly Reading[] }) {
+  return (
+    <>
+      <PricingHero />
+      <Catalog />
       <PricingFaq />
       <FurtherReading posts={reading} />
       <PricingCta />

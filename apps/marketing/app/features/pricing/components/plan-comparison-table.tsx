@@ -24,41 +24,37 @@ import { Section, SectionHeader } from "@/components/section"
 const COL = "col"
 const ROW = "row"
 
-function Value({ value }: { value: ComparisonValue }) {
-  const { t } = useTranslation("pricing")
-  const format = useFormat()
-
-  if (value === true) {
-    return (
-      <>
-        <CheckIcon aria-hidden className="mx-auto size-4 text-brand" />
-        <span className="sr-only">{t("compare.values.included")}</span>
-      </>
-    )
-  }
-  if (value === false) {
-    return (
-      <>
-        <span aria-hidden className="text-muted-foreground">
-          —
-        </span>
-        <span className="sr-only">{t("compare.values.notIncluded")}</span>
-      </>
-    )
-  }
-  if (value === null) return t("compare.values.custom")
-  if (value === "noExpiry") return t("compare.values.noExpiry")
-  return format.number(value)
-}
-
 export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
   const { t } = useTranslation("pricing")
+  const format = useFormat()
   const titleId = useId()
   const copy = usePlanCopy()
   const [picked, setPicked] = useState<string | null>(null)
   const selected = plans.some((plan) => plan.id === picked)
     ? picked
     : (plans.find((plan) => plan.featured) ?? plans[0])?.id
+
+  const included = (
+    <>
+      <CheckIcon aria-hidden className="mx-auto size-4 text-brand" />
+      <span className="sr-only">{t("compare.values.included")}</span>
+    </>
+  )
+  const excluded = (
+    <>
+      <span aria-hidden className="text-muted-foreground">
+        —
+      </span>
+      <span className="sr-only">{t("compare.values.notIncluded")}</span>
+    </>
+  )
+
+  function renderValue(value: ComparisonValue) {
+    if (typeof value === "boolean") return value ? included : excluded
+    if (value === null) return t("compare.values.custom")
+    if (value === "noExpiry") return t("compare.values.noExpiry")
+    return format.number(value)
+  }
 
   return (
     <Section
@@ -137,7 +133,7 @@ export function PlanComparisonTable({ plans }: { plans: PricingPlan[] }) {
                     data-featured={plan.featured || undefined}
                     className="px-4 py-3 text-center whitespace-normal tabular-nums data-featured:bg-brand/5 max-md:not-data-selected:hidden max-[22.5rem]:[:lang(ml)]:px-1.5"
                   >
-                    <Value value={comparisonValue(row, plan)} />
+                    {renderValue(comparisonValue(row, plan))}
                   </TableCell>
                 ))}
               </TableRow>

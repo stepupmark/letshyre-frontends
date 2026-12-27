@@ -1,13 +1,8 @@
 import { localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@workspace/ui/components/accordion"
 import { Link } from "react-router"
 
+import { FaqDisclosure } from "@/components/faq-disclosure"
 import { PAGES } from "@/lib/pages"
 
 import { DownloadSection } from "./download-section"
@@ -32,21 +27,13 @@ export function DownloadFaq() {
         </p>
       }
     >
-      <Accordion className="border-t">
+      <div className="border-t">
         {items.map((item) => (
-          <AccordionItem key={item.q} className="border-b">
-            <AccordionTrigger className="min-w-0 gap-3 py-4 text-base wrap-anywhere hover:no-underline">
-              {item.q}
-            </AccordionTrigger>
-            <AccordionContent
-              keepMounted
-              className="max-w-prose pb-4 text-base/6 text-pretty wrap-anywhere text-muted-foreground"
-            >
-              {item.a}
-            </AccordionContent>
-          </AccordionItem>
+          <FaqDisclosure key={item.q} question={item.q} className="border-b">
+            {item.a}
+          </FaqDisclosure>
         ))}
-      </Accordion>
+      </div>
     </DownloadSection>
   )
 }

@@ -1,5 +1,3 @@
-// Runs after `react-router build`: sitemap, robots, SEO and size checks, CSP.
-
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
@@ -22,6 +20,7 @@ import type { BlogRoute } from "../app/lib/blog/routes.ts"
 import { BLOG_DIR, GLOSSARY_DIR, readiness } from "../app/lib/readiness.ts"
 import { initialScriptsOf, nginxMap, POLICY_MAX } from "../../../tooling/csp.ts"
 import { pagePolicy } from "./csp.ts"
+import { prioritizeEntry } from "./html.ts"
 import {
   type BlogCopy,
   englishBlog,
@@ -47,7 +46,6 @@ const CLIENT = join(ROOT, "build/client")
 const HTML_BUDGET = 60 * 1024
 // a long post nears the cap one figure at a time; flag it while there's still room to trim
 const HTML_WARNING = 0.85 * HTML_BUDGET
-// react, react-router and i18next alone are ~130 kB; ratchets, not targets (home has ~5 kB spare)
 const JS_BUDGET = 300 * 1024
 
 const env = parseEnv(loadEnv("production", ROOT, "VITE_"))
@@ -222,7 +220,9 @@ for (const page of routes) {
     problems.push(`${route}: not prerendered`)
     continue
   }
-  const html = readFileSync(file, "utf8")
+  const source = readFileSync(file, "utf8")
+  const html = prioritizeEntry(source, page.path)
+  if (html !== source) writeFileSync(file, html)
   builtPages.push({ route, lang: page.lang, html })
 
   for (const problem of checkPage(
