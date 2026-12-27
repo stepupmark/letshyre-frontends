@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Analisi di Vyshnavi Rao: compatibilità IA 86 su 100, competenze 88, idoneità al ruolo 84, colloqui 78 ed esperienza 90. Tutti i dettagli si sbloccano con un credito.",
         "kicker": "Analisi del candidato",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Sblocca per vedere tutti i dettagli"
       },
       "unlock": {
-        "label": "Il profilo di Vyshnavi Rao, sbloccato con un credito, con il suo numero di telefono visibile.",
         "name": "Vyshnavi Rao",
         "role": "Sviluppatrice frontend · 7 anni",
         "unlocked": "Sbloccato",
-        "credit": "1 credito",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Continua a scorrere per vedere i passaggi",

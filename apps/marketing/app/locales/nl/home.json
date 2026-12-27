@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Inzichten over Vyshnavi Rao: AI-match 86 van 100, vaardigheden 88, functiematch 84, interviews 78 en ervaring 90. Alle details ontgrendelt u met één credit.",
         "kicker": "Inzichten over kandidaat",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Ontgrendel om alle details te zien"
       },
       "unlock": {
-        "label": "Het dossier van Vyshnavi Rao, ontgrendeld voor één credit, met haar telefoonnummer zichtbaar.",
         "name": "Vyshnavi Rao",
         "role": "Frontend engineer · 7 jaar",
         "unlocked": "Ontgrendeld",
-        "credit": "1 credit",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Blijf scrollen om door de stappen te gaan",

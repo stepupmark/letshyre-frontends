@@ -33,7 +33,7 @@
       },
       {
         "label": "What you read before the call",
-        "body": "Scores, a scorecard and the recording, so you compare how people think.",
+        "body": "Compare match scores first. Unlock a profile to review the scorecard and recording.",
         "photo": "An illustrated interviewer and candidate in conversation across a small table."
       }
     ]
@@ -50,17 +50,17 @@
       },
       {
         "title": "Find candidates in your pool",
-        "body": "Open Candidate Pool, select your posted job, and navigate to AI-Matched Candidates.",
+        "body": "Choose your job in Candidate Pool to see people ranked by how closely they match.",
         "photo": "An illustrated hiring manager checks her tablet as the best matches in a crowd of candidates are circled."
       },
       {
         "title": "See candidate insights",
-        "body": "Compare candidates with AI match, skills, role fit, interviews and experience, then unlock to view complete details.",
+        "body": "Compare skills, role fit, interview scores and experience before you spend credits.",
         "photo": "An illustrated candidate beside her match scores for role, skills, interviews and experience, with the full insights locked."
       },
       {
         "title": "Connect and hire",
-        "body": "Access the unlocked candidate's resume, interview video, scorecard and details, then connect and continue with your hiring process.",
+        "body": "Unlock a profile to review the resume, scorecard and recording. Use the contact details to arrange a call.",
         "photo": "An illustrated hiring manager shakes hands with a candidate after connecting on LetsHyre."
       }
     ],
@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Candidate insights for Vyshnavi Rao: AI match 86 out of 100, skills 88, role fit 84, interviews 78 and experience 90. Full details unlock with one credit.",
         "kicker": "Candidate insights",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Unlock to view complete details"
       },
       "unlock": {
-        "label": "Vyshnavi Rao's file, unlocked for one credit, with her phone number showing.",
         "name": "Vyshnavi Rao",
         "role": "Frontend engineer · 7 yrs",
         "unlocked": "Unlocked",
-        "credit": "1 credit",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Keep scrolling to move through the steps",

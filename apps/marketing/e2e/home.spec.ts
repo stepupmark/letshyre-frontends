@@ -97,7 +97,6 @@ test("plays through every scene without errors", async ({ page }) => {
   })
 
   await page.goto("/en")
-  // pinned scenes only request their photos once scrolled into
   const height = await page.evaluate(() => document.body.scrollHeight)
   for (let y = 0; y < height; y += 600) {
     await page.mouse.wheel(0, 600)
@@ -111,9 +110,15 @@ test("plays through every scene without errors", async ({ page }) => {
   }
 
   if (test.info().project.name === "chromium") {
+    await page.setViewportSize({ width: 1024, height: 680 })
     const step = page.getByRole("button", { name: /Go to step 3/ })
     await step.click()
     await expect(step).toHaveAttribute("aria-current", "step")
+    await expect(
+      page
+        .getByRole("region", { name: /From job post/ })
+        .getByText("Unlock to view complete details")
+    ).toBeInViewport({ ratio: 1 })
   }
 
   await page.keyboard.press("Home")

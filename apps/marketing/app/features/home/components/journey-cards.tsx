@@ -32,7 +32,7 @@ function Frame({
   return (
     <Tilt className={cn("max-w-sm", className)}>
       <div
-        role="img"
+        role="group"
         data-nosnippet
         aria-label={label}
         className="rounded-2xl border bg-background p-4"
@@ -115,7 +115,7 @@ function InsightsCard({ className }: { className?: string }) {
   const rows = t("journey.cards.insights.rows", { returnObjects: true })
 
   return (
-    <Frame label={t("journey.cards.insights.label")} className={className}>
+    <Frame label={t("hero.sample")} className={className}>
       <div className="flex items-center gap-3">
         <ScoreRing
           score={Number(t("journey.cards.insights.score"))}
@@ -137,7 +137,7 @@ function InsightsCard({ className }: { className?: string }) {
       <ul className="mt-3 grid gap-2 border-t pt-3">
         {rows.map((row) => (
           <li key={row.label} className="flex items-center gap-3 text-xs">
-            <span className="w-28 shrink-0 truncate text-muted-foreground">
+            <span className="w-32 shrink-0 wrap-anywhere text-muted-foreground">
               {row.label}
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
@@ -164,7 +164,7 @@ function UnlockCard({ className }: { className?: string }) {
   const { t } = useTranslation("home")
 
   return (
-    <Frame label={t("journey.cards.unlock.label")} className={className}>
+    <Frame label={t("hero.sample")} className={className}>
       <div className="flex items-center gap-3">
         <Avatar
           name={t("journey.cards.unlock.name")}
@@ -184,13 +184,10 @@ function UnlockCard({ className }: { className?: string }) {
         </span>
       </div>
       <p className="mt-3 flex items-center justify-between gap-3 border-t pt-3 text-sm">
-        <span className="flex items-center gap-2 tabular-nums">
+        <bdi dir="ltr" className="flex items-center gap-2 tabular-nums">
           <PhoneIcon className="size-4 text-muted-foreground" />
           {t("journey.cards.unlock.phone")}
-        </span>
-        <span className="text-xs text-muted-foreground tabular-nums">
-          {t("journey.cards.unlock.credit")}
-        </span>
+        </bdi>
       </p>
     </Frame>
   )

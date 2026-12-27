@@ -8,14 +8,13 @@ export function Photo({
   alt,
   sizes,
   priority,
-  lazy,
+  lazy = !priority,
   className,
 }: {
   name: PhotoName
   alt: string
   sizes: string
   priority?: boolean
-  /** Keeps a priority photo lazy, so a screen that hides it never fetches it. */
   lazy?: boolean
   className?: string
 }) {
@@ -35,7 +34,7 @@ export function Photo({
         alt={alt}
         width={width}
         height={height}
-        loading={priority && !lazy ? "eager" : "lazy"}
+        loading={lazy ? "lazy" : "eager"}
         fetchPriority={priority ? "high" : "auto"}
         className="size-full object-cover"
       />

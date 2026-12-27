@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Análisis de Vyshnavi Rao: encaje IA de 86 sobre 100, habilidades 88, encaje con el puesto 84, entrevistas 78 y experiencia 90. Los detalles completos se desbloquean con un crédito.",
         "kicker": "Análisis del candidato",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Desbloquea para ver todos los detalles"
       },
       "unlock": {
-        "label": "El perfil de Vyshnavi Rao, desbloqueado por un crédito, con su número de teléfono visible.",
         "name": "Vyshnavi Rao",
         "role": "Ingeniera frontend · 7 años",
         "unlocked": "Desbloqueado",
-        "credit": "1 crédito",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Sigue desplazándote para recorrer los pasos",

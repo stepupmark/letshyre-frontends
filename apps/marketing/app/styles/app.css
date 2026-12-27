@@ -73,21 +73,18 @@
 
 /* the home page's scroll scenes pin only where a whole scene fits: a desktop width and a laptop height */
 @custom-variant pin {
-  @media (width >= 64rem) and (height >= 42rem) and (prefers-reduced-motion: no-preference) {
+  @media (width >= 64rem) and (height >= 42rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     @slot;
   }
 }
 
-/* a pinned stage stops growing past 56rem, so a tall screen doesn't fill it with blank space;
-   the hero, sized to its content, holds for --scene-hold before it scrolls away */
 :root {
   --scene-stage: min(100svh, 56rem);
-  --scene-hold: min(12svh, 5rem);
 }
 
 /* everywhere `pin` doesn't apply */
 @custom-variant unpin {
-  @media (width < 64rem) or (height < 42rem) or (prefers-reduced-motion: reduce) {
+  @media (width < 64rem) or (height < 42rem) or (prefers-reduced-motion: reduce) or (scripting: none) {
     @slot;
   }
 }

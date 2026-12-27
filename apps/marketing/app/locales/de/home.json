@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Einblicke zu Vyshnavi Rao: KI-Match 86 von 100, Fähigkeiten 88, Rollenpassung 84, Interviews 78 und Erfahrung 90. Alle Details lassen sich mit einem Credit freischalten.",
         "kicker": "Kandidaten-Einblicke",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Freischalten, um alle Details zu sehen"
       },
       "unlock": {
-        "label": "Das Profil von Vyshnavi Rao, für einen Credit freigeschaltet, mit sichtbarer Telefonnummer.",
         "name": "Vyshnavi Rao",
         "role": "Frontend-Entwicklerin · 7 J.",
         "unlocked": "Freigeschaltet",
-        "credit": "1 Credit",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Scrollen Sie weiter, um durch die Schritte zu gehen",

@@ -95,7 +95,6 @@
         ]
       },
       "insights": {
-        "label": "Wawasan kandidat untuk Vyshnavi Rao: kecocokan AI 86 dari 100, keahlian 88, kesesuaian posisi 84, wawancara 78, dan pengalaman 90. Detail lengkap terbuka dengan satu kredit.",
         "kicker": "Wawasan kandidat",
         "score": "86",
         "outOf": "/100",
@@ -120,12 +119,10 @@
         "locked": "Buka akses untuk melihat detail lengkap"
       },
       "unlock": {
-        "label": "Berkas Vyshnavi Rao, dibuka dengan satu kredit, dengan nomor teleponnya terlihat.",
         "name": "Vyshnavi Rao",
         "role": "Frontend engineer · 7 thn",
         "unlocked": "Sudah dibuka",
-        "credit": "1 kredit",
-        "phone": "+91 98765 43210"
+        "phone": "+91 ••••• ••210"
       }
     },
     "hint": "Terus gulir untuk melihat setiap langkah",
