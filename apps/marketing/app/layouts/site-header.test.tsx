@@ -30,7 +30,9 @@ beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
     function (this: HTMLElement) {
       const width =
-        this.dataset.slot === "navigation-menu-list" ? listWidth : 100
+        this.dataset.slot === "navigation-menu-list"
+          ? Math.min(listWidth, this.childElementCount * 100 - 0.5)
+          : 100
       return new DOMRect(0, 0, width, 36)
     }
   )
@@ -44,15 +46,6 @@ afterEach(() => {
 const header = () => screen.getByRole("banner")
 
 describe("SiteHeader", () => {
-  it("keeps the links inline when they fit", () => {
-    listWidth = 800
-    renderPage(<SiteHeader />)
-    expect(header()).not.toHaveAttribute("data-compact")
-    expect(
-      screen.getByRole("navigation", { name: "Primary navigation" })
-    ).toBeInTheDocument()
-  })
-
   it("collapses into the menu when the links overflow", async () => {
     listWidth = 300
     renderPage(<SiteHeader />)
@@ -62,7 +55,7 @@ describe("SiteHeader", () => {
   })
 
   it("ignores sub-pixel overflow from rounding", () => {
-    listWidth = 499.5
+    listWidth = 800
     renderPage(<SiteHeader />)
     expect(header()).not.toHaveAttribute("data-compact")
   })

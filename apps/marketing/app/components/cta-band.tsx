@@ -28,9 +28,8 @@ function ActionLink({
           variant: outline ? "outline" : "default",
           size: "lg",
         }),
-        "h-auto min-h-10 max-w-full px-4 py-1.5 text-center whitespace-normal",
-        hero && "min-h-11 wrap-anywhere max-sm:w-full",
-        outline && "border-foreground/20"
+        "site-action h-auto max-w-full px-4 py-2 text-center whitespace-normal max-sm:w-full",
+        outline && "border-foreground/20 hover:border-brand"
       )}
     >
       {action.label}
@@ -80,7 +79,7 @@ export function CtaBand({
           title={title}
           description={description}
         />
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-wrap gap-3">
           <ActionLink action={primary} />
           <ActionLink action={secondary} outline />
         </div>

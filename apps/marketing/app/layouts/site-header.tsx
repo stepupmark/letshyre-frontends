@@ -9,7 +9,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@workspace/ui/components/navigation-menu"
-import { type ReactNode, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 
 import { Container } from "@/components/section"
@@ -56,12 +56,12 @@ export function SiteHeader() {
     <header
       data-compact={compact || undefined}
       data-scrolled={scrolled || undefined}
-      className="group/header sticky top-0 z-40 border-b border-transparent bg-background transition-[border-color,box-shadow] data-scrolled:border-border data-scrolled:shadow-xs print:hidden"
+      className="group/header sticky top-0 z-40 border-b border-transparent bg-background data-scrolled:border-border data-scrolled:shadow-xs motion-safe:transition-[border-color,box-shadow] print:hidden"
     >
       <Container>
         <div
           ref={rowRef}
-          className="flex h-16 items-center gap-4 lg:h-18 lg:gap-8"
+          className="flex h-16 items-center gap-4 lg:h-18 lg:gap-5"
         >
           <div className="flex min-w-max flex-1 basis-0">
             <Link
@@ -88,9 +88,9 @@ export function SiteHeader() {
                     prefetch="intent"
                     aria-current={current(item)}
                     data-current={current(item) ? "" : undefined}
-                    className="group/link flex h-11 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-current:text-foreground"
+                    className="site-nav-link"
                   >
-                    <NavLabel>{t(item.label)}</NavLabel>
+                    {t(item.label)}
                   </Link>
                 </NavigationMenuItem>
               ))}
@@ -98,9 +98,9 @@ export function SiteHeader() {
               <NavigationMenuItem className="shrink-0">
                 <NavigationMenuTrigger
                   data-current={productCurrent || undefined}
-                  className="group/link h-11 bg-transparent px-3 text-muted-foreground hover:bg-transparent hover:text-foreground focus:bg-transparent data-current:text-foreground data-popup-open:bg-transparent data-popup-open:text-foreground data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:text-foreground data-open:hover:bg-transparent data-open:focus:bg-transparent"
+                  className="site-nav-link"
                 >
-                  <NavLabel>{t("nav.guides")}</NavLabel>
+                  {t("nav.guides")}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-88 p-1.5">
                   <ul className="flex flex-col gap-0.5">
@@ -112,9 +112,9 @@ export function SiteHeader() {
                           }
                           active={current(item) === "page"}
                           closeOnClick
-                          className="items-start gap-3 p-2.5"
+                          className="items-start gap-3 p-3 focus-visible:bg-brand-muted motion-reduce:transition-none"
                         >
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-background text-brand">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-muted text-brand-text">
                             <item.icon aria-hidden className="size-4.5" />
                           </span>
                           <span className="flex flex-col gap-0.5">
@@ -146,7 +146,7 @@ export function SiteHeader() {
               href={links.getStarted}
               className={buttonVariants({
                 size: "lg",
-                className: "max-sm:hidden",
+                className: "site-action max-sm:hidden",
               })}
             >
               {t("nav.getStarted")}
@@ -156,14 +156,5 @@ export function SiteHeader() {
         </div>
       </Container>
     </header>
-  )
-}
-
-/** Text with the brand bar: faint on hover, solid on the current page. */
-function NavLabel({ children }: { children: ReactNode }) {
-  return (
-    <span className="relative whitespace-nowrap after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-brand/35 after:transition-transform after:duration-200 group-hover/link:after:scale-x-100 group-data-current/link:after:scale-x-100 group-data-current/link:after:bg-brand motion-reduce:after:transition-none">
-      {children}
-    </span>
   )
 }

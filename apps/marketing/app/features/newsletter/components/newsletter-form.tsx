@@ -32,13 +32,16 @@ export function NewsletterForm() {
   return (
     <div
       ref={box}
-      className="grid gap-4 rounded-2xl border bg-background p-5 sm:p-6 md:grid-cols-2 md:items-center md:gap-8"
+      className="grid gap-4 rounded-xl border bg-muted/30 p-4 sm:p-6 md:grid-cols-2 md:items-center md:gap-8"
     >
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-title`} className="text-sm font-semibold">
+        <h2 id={`${id}-title`} className="text-lg font-semibold tracking-tight">
           {t("footer.stayUpdated")}
         </h2>
-        <p id={`${id}-desc`} className="text-sm text-muted-foreground">
+        <p
+          id={`${id}-desc`}
+          className="text-sm/6 text-pretty text-muted-foreground"
+        >
           {t("footer.newsletterDesc")}
         </p>
       </div>

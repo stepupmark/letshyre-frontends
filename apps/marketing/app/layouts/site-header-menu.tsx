@@ -23,12 +23,10 @@ import { Link } from "react-router"
 import { MenuIcon, XIcon } from "lucide-react"
 
 import { env } from "@/lib/env"
-import { usePublished } from "@/hooks/use-published"
 import { useAppLinks } from "@/hooks/use-app-links"
 import { usePagePath } from "@/hooks/use-page-path"
 import { SITE } from "@/lib/seo/site"
 
-import { FOOTER_COLUMNS } from "./site-footer-links"
 import { SiteLanguageSwitcher } from "./site-header-language"
 import {
   type NavItem,
@@ -39,7 +37,6 @@ import {
 
 export function SiteHeaderMenu({ className }: { className?: string }) {
   const links = useAppLinks()
-  const published = usePublished()
   const pagePath = usePagePath()
   const { t } = useTranslation("common")
   const lang = useLocale()
@@ -52,7 +49,6 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
     setOpen(false)
   }
 
-  // the trigger hides once the desktop nav fits, so the sheet shouldn't linger
   useEffect(() => {
     if (!open) return
     const onResize = () => {
@@ -70,7 +66,6 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
       to={pagePath(item.page)}
       aria-current={current(item)}
       onClick={close}
-      data-current={current(item) ? "" : undefined}
     >
       {t(item.label)}
     </MenuLink>
@@ -84,7 +79,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
             ref={triggerRef}
             variant="ghost"
             size="icon-lg"
-            className={cn("max-sm:size-11", className)}
+            className={cn("size-11", className)}
           />
         }
         aria-label={t("nav.toggle")}
@@ -101,11 +96,7 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           <SheetTitle className="sr-only">{t("nav.siteNavigation")}</SheetTitle>
           <SheetClose
             render={
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                className="max-sm:size-11"
-              />
+              <Button variant="ghost" size="icon-lg" className="size-11" />
             }
             aria-label={t("nav.close")}
           >
@@ -113,33 +104,29 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
           </SheetClose>
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-3">
-          <nav aria-label={t("nav.mobileAria")} className="flex flex-col gap-6">
-            <MenuGroup title={t("footer.company")}>
-              {navItems.map(navLink)}
-            </MenuGroup>
+        <div className="flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-4">
+          <nav aria-label={t("nav.mobileAria")} className="flex flex-col gap-4">
+            <div>{navItems.map(navLink)}</div>
             <MenuGroup title={t("nav.guides")}>
               {productItems.map(navLink)}
             </MenuGroup>
+            <MenuGroup title={t("nav.getStarted")}>
+              <MenuLink
+                to={links.employerRegister}
+                reloadDocument
+                onClick={close}
+              >
+                {t("footer.links.employerRegister")}
+              </MenuLink>
+              <MenuLink
+                to={links.candidateRegister}
+                reloadDocument
+                onClick={close}
+              >
+                {t("footer.links.candidateRegister")}
+              </MenuLink>
+            </MenuGroup>
           </nav>
-
-          <MenuGroup title={t("footer.candidates")}>
-            {FOOTER_COLUMNS[1].links
-              .filter(
-                (link) =>
-                  "app" in link ||
-                  (link.page === "download" && published(link.page))
-              )
-              .map((link) => (
-                <MenuLink
-                  key={link.label}
-                  to={"app" in link ? links[link.app] : pagePath(link.page)}
-                  onClick={close}
-                >
-                  {t(link.label)}
-                </MenuLink>
-              ))}
-          </MenuGroup>
 
           {env.VITE_LANGUAGE_SWITCHER && (
             <div className="flex items-center justify-between gap-3 border-t px-3 pt-4">
@@ -152,7 +139,10 @@ export function SiteHeaderMenu({ className }: { className?: string }) {
         </div>
 
         <SheetFooter className="border-t">
-          <a href={links.getStarted} className={buttonVariants({ size: "lg" })}>
+          <a
+            href={links.getStarted}
+            className={buttonVariants({ size: "lg", className: "site-action" })}
+          >
             {t("nav.getStarted")}
           </a>
         </SheetFooter>
@@ -165,7 +155,7 @@ function MenuLink({ className, ...props }: ComponentProps<typeof Link>) {
   return (
     <Link
       className={cn(
-        "flex min-h-12 items-center rounded-md border-s-2 border-transparent px-3 text-base font-medium text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-current:rounded-s-none data-current:border-s-brand data-current:text-foreground",
+        "flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium wrap-anywhere outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-brand-muted aria-[current]:text-brand-text motion-safe:transition-colors",
         className
       )}
       {...props}
@@ -181,8 +171,8 @@ function MenuGroup({
   children: ReactNode
 }) {
   return (
-    <section className="flex flex-col">
-      <h2 className="px-3 pb-1 text-xs font-medium text-muted-foreground">
+    <section className="flex flex-col border-t pt-4">
+      <h2 className="px-3 pb-1 text-sm font-semibold text-muted-foreground">
         {title}
       </h2>
       {children}

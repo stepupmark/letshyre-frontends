@@ -37,6 +37,7 @@ export function useProductItems() {
 
 const NAV_ITEMS = [
   { id: "pricing", label: "nav.pricing", page: "pricing" },
+  { id: "download", label: "footer.links.downloadApp", page: "download" },
   { id: "blog", label: "nav.blog", page: "blog" },
   { id: "about", label: "nav.about", page: "about" },
   { id: "contact", label: "nav.contact", page: "contact" },

@@ -73,7 +73,8 @@ export function SocialLinks({ className }: { className?: string }) {
               className={buttonVariants({
                 variant: "ghost",
                 size: "icon-lg",
-                className: "text-muted-foreground",
+                className:
+                  "size-11 text-muted-foreground hover:text-brand-text motion-reduce:transition-none",
               })}
             >
               <SocialIcon network={network} />

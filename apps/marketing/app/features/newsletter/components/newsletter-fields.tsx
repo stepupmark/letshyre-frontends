@@ -46,10 +46,15 @@ export function NewsletterFields({
             placeholder={t("newsletter.emailPlaceholder")}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className="h-9 bg-background sm:flex-1"
+            className="h-11 min-w-0 bg-background sm:flex-1"
             {...input}
           />
-          <Button type="submit" size="lg" disabled={!onSubmit || pending}>
+          <Button
+            type="submit"
+            size="lg"
+            className="site-action"
+            disabled={!onSubmit || pending}
+          >
             {pending && <Spinner aria-hidden />}
             {pending ? t("newsletter.subscribing") : t("newsletter.subscribe")}
           </Button>
@@ -63,7 +68,7 @@ export function NewsletterFields({
             {error}
           </p>
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs/5 text-muted-foreground">
           <Trans
             t={t}
             i18nKey="newsletter.privacy"
