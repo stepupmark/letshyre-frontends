@@ -72,9 +72,10 @@ export function EmployerGuidePage({
           icon={BookOpenIcon}
           detail={t("readTime")}
           anchor={READY_ANCHOR}
-          label={t("ready.title")}
+          label={t("beforeStart")}
         />
         <HeroActions
+          variant="guide"
           primary={{ label: t("register"), href: links.employerRegister }}
           secondary={{ label: t("pricing"), to: pricing }}
         />

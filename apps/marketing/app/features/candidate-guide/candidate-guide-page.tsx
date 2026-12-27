@@ -69,9 +69,10 @@ export function CandidateGuidePage({
           icon={BookOpenIcon}
           detail={t("readTime")}
           anchor={READY_ANCHOR}
-          label={t("ready.title")}
+          label={t("beforeStart")}
         />
         <HeroActions
+          variant="guide"
           primary={{ label: t("register"), href: links.candidateRegister }}
           secondary={{ label: t("download"), to: download }}
         />

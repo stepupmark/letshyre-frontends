@@ -1,5 +1,6 @@
 import { buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
+import { ArrowRightIcon } from "lucide-react"
 import { type ReactNode, useId } from "react"
 import { Link } from "react-router"
 
@@ -12,11 +13,11 @@ export type CtaAction = { label: ReactNode } & (
 function ActionLink({
   action,
   outline = false,
-  hero = false,
+  hero,
 }: {
   action: CtaAction
   outline?: boolean
-  hero?: boolean
+  hero?: "default" | "guide"
 }) {
   return (
     <Link
@@ -29,10 +30,16 @@ function ActionLink({
           size: "lg",
         }),
         "site-action h-auto max-w-full px-4 py-2 text-center whitespace-normal max-sm:w-full",
-        outline && "border-foreground/20 hover:border-brand"
+        outline && "border-foreground/20 hover:border-brand",
+        outline &&
+          hero === "guide" &&
+          "border-foreground/45 hover:border-brand-text hover:bg-brand-muted hover:text-brand-text"
       )}
     >
       {action.label}
+      {hero === "guide" && !outline && (
+        <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" />
+      )}
     </Link>
   )
 }
@@ -40,14 +47,21 @@ function ActionLink({
 export function HeroActions({
   primary,
   secondary,
+  variant = "default",
 }: {
   primary: CtaAction
   secondary: CtaAction
+  variant?: "default" | "guide"
 }) {
   return (
-    <div className="mt-2 flex flex-wrap gap-3 max-sm:self-stretch">
-      <ActionLink action={primary} hero />
-      <ActionLink action={secondary} hero outline />
+    <div
+      className={cn(
+        "flex flex-wrap gap-3 max-sm:self-stretch",
+        variant === "guide" ? "justify-center sm:mt-1" : "mt-2"
+      )}
+    >
+      <ActionLink action={primary} hero={variant} />
+      <ActionLink action={secondary} hero={variant} outline />
     </div>
   )
 }

@@ -86,7 +86,7 @@ export function PageHeader({
         className={cn(
           "py-10 sm:py-14",
           masthead && "pt-12 pb-10 sm:pt-16 sm:pb-12",
-          guide && "sm:pt-16",
+          guide && "py-8 sm:py-12",
           art &&
             "grid grid-cols-1 items-center gap-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]"
         )}
@@ -94,7 +94,9 @@ export function PageHeader({
         <div
           className={cn(
             "flex flex-col gap-4",
-            centered && "items-center gap-5 text-center"
+            centered && "items-center text-center",
+            masthead && "gap-5",
+            guide && "gap-3 sm:gap-4"
           )}
         >
           {eyebrow && (
@@ -112,7 +114,8 @@ export function PageHeader({
               "text-4xl/display sm:text-5xl/display font-semibold tracking-tight text-balance wrap-break-word",
               art ? "max-w-xl" : "max-w-3xl",
               centered && "lg:max-w-none",
-              guide && "lg:text-[3.5rem]/[1.08]"
+              guide &&
+                "text-[clamp(2rem,9vw,2.25rem)]/display lg:text-[3.5rem]/[1.08] max-sm:[&>span]:block"
             )}
           >
             {title}
@@ -122,7 +125,8 @@ export function PageHeader({
               className={cn(
                 "max-w-2xl text-lg/7 text-pretty text-muted-foreground",
                 masthead && "max-w-3xl text-balance text-foreground/75",
-                guide && "max-w-184 text-base/7 text-balance sm:text-lg/7"
+                guide &&
+                  "max-w-184 text-base/6 text-balance text-foreground/75 sm:text-lg/7"
               )}
             >
               {description}
