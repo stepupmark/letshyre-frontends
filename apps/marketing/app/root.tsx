@@ -7,6 +7,7 @@ import { I18nProvider } from "@workspace/i18n/react"
 import { useState } from "react"
 import {
   Links,
+  type Location,
   Meta,
   Outlet,
   Scripts,
@@ -39,6 +40,11 @@ export const links: Route.LinksFunction = () => [
   { rel: "manifest", href: "/site.webmanifest" },
 ]
 
+function scrollKey({ key, pathname, hash }: Location) {
+  // Native anchor jumps share the router's default history key.
+  return key === "default" && hash ? pathname + hash : key
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const lang = toLocale(useParams().lang)
 
@@ -52,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="min-h-svh bg-background text-foreground antialiased">
         {children}
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>

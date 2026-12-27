@@ -24,6 +24,19 @@ test("hero has one h1, both sign-up paths and stays light on a dark system", asy
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/)
 })
 
+test("section links do not reuse another page's scroll position", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/en/about", { waitUntil: "networkidle" })
+  await page.locator('a[href="#company"]').click()
+  await expect(page.locator("#company")).toBeInViewport()
+
+  await page.goto("/en", { waitUntil: "networkidle" })
+  await page.locator('a[href="#pricing"]').click()
+  await expect(page.locator("#pricing")).toBeInViewport()
+})
+
 test("FAQ answers are prerendered and open on demand", async ({
   page,
   request,
