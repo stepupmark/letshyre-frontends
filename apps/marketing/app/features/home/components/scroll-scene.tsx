@@ -1,9 +1,8 @@
 import { cn } from "@workspace/ui/lib/utils"
-import { useMotionValue } from "motion/react"
-import { type ComponentProps, type RefObject, useEffect, useRef } from "react"
+import { type ComponentProps, useRef } from "react"
 
-import { pinProgress } from "../lib/pin"
 import { SceneContext, settled } from "./scene-context"
+import { useSceneProgress } from "./use-scene-progress"
 import { useStill } from "./use-still"
 
 export function ScrollScene({
@@ -13,7 +12,7 @@ export function ScrollScene({
 }: ComponentProps<"section">) {
   const ref = useRef<HTMLElement>(null)
   const still = useStill(true)
-  const progress = usePinProgress(ref, still)
+  const progress = useSceneProgress(ref, still, "pin")
 
   return (
     <section
@@ -31,24 +30,4 @@ export function ScrollScene({
       </div>
     </section>
   )
-}
-
-function usePinProgress(ref: RefObject<HTMLElement | null>, still: boolean) {
-  const progress = useMotionValue(0)
-
-  useEffect(() => {
-    if (still) return
-    const update = () => {
-      if (ref.current) progress.set(pinProgress(ref.current))
-    }
-    update()
-    window.addEventListener("scroll", update, { passive: true })
-    window.addEventListener("resize", update)
-    return () => {
-      window.removeEventListener("scroll", update)
-      window.removeEventListener("resize", update)
-    }
-  }, [ref, progress, still])
-
-  return progress
 }

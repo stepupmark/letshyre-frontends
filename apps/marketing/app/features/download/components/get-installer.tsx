@@ -16,7 +16,7 @@ export function GetInstaller() {
   }
 
   return (
-    <div className="mt-2 flex flex-col gap-3">
+    <div className="mt-2 flex flex-col gap-3 max-sm:min-h-44">
       {missing ? (
         <p className="max-w-xl text-pretty">{t("release.none")}</p>
       ) : detected === null || detected === "windows" ? (

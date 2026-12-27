@@ -1,6 +1,6 @@
 import { dirFor, localePath } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
-import { type MotionValue, useScroll, useTransform } from "motion/react"
+import { type MotionValue, useTransform } from "motion/react"
 import * as m from "motion/react-m"
 import { ArrowRightIcon } from "lucide-react"
 import { useId, useRef } from "react"
@@ -14,6 +14,7 @@ import { useHydrated } from "@/hooks/use-hydrated"
 
 import { settled } from "./scene-context"
 import { usePlayOnView } from "./use-play-on-view"
+import { useSceneProgress } from "./use-scene-progress"
 import { useStill } from "./use-still"
 
 export function Professionals() {
@@ -22,10 +23,7 @@ export function Professionals() {
   const hydrated = useHydrated()
   const still = useStill(true)
   const played = usePlayOnView(ref, 1.4)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center center"],
-  })
+  const scrollYProgress = useSceneProgress(ref, still, "center")
 
   return (
     <section
@@ -33,7 +31,6 @@ export function Professionals() {
       aria-labelledby={titleId}
       className="overflow-x-clip border-y bg-muted/40 py-12 sm:py-20 lg:py-24"
     >
-      {/* settled until hydration so the prerender shows everything; a switch remounts the transforms */}
       <Split
         key={hydrated ? (still ? "still" : "live") : "prerender"}
         titleId={titleId}

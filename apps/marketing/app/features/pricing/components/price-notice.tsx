@@ -25,8 +25,12 @@ export function PriceNotice({
   if (status !== "error" && status !== "offline") return null
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-      <div key={attempt} role="alert" className="flex flex-col gap-1">
+    <div className="flex items-center justify-between gap-3 rounded-xl border p-3 sm:gap-4 sm:p-5">
+      <div
+        key={attempt}
+        role="alert"
+        className="flex min-w-0 flex-col gap-1 wrap-anywhere"
+      >
         <p className="font-medium">{t(`prices.${status}.title`)}</p>
         <p className="text-sm text-muted-foreground">
           {t(`prices.${status}.body`)}
@@ -39,7 +43,7 @@ export function PriceNotice({
         onClick={() => {
           if (!isRetrying) onRetry()
         }}
-        className="site-action h-auto max-w-full shrink-0 py-2 wrap-anywhere whitespace-normal aria-disabled:opacity-70"
+        className="site-action h-auto max-w-1/3 shrink-0 py-2 wrap-anywhere whitespace-normal aria-disabled:opacity-70"
       >
         {isRetrying ? t("prices.retrying") : t("prices.retry")}
       </Button>

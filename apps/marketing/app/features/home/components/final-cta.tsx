@@ -1,5 +1,5 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { type MotionValue, useScroll, useTransform } from "motion/react"
+import { type MotionValue, useTransform } from "motion/react"
 import * as m from "motion/react-m"
 import { useId, useRef } from "react"
 
@@ -9,6 +9,7 @@ import { useHydrated } from "@/hooks/use-hydrated"
 
 import { AudienceCtas } from "./audience-ctas"
 import { settled } from "./scene-context"
+import { useSceneProgress } from "./use-scene-progress"
 import { useStill } from "./use-still"
 
 export function FinalCta() {
@@ -16,10 +17,7 @@ export function FinalCta() {
   const titleId = useId()
   const hydrated = useHydrated()
   const still = useStill(false)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end end"],
-  })
+  const scrollYProgress = useSceneProgress(ref, still, "bottom")
 
   return (
     <section
@@ -28,7 +26,6 @@ export function FinalCta() {
       data-watch="final"
       className="overflow-x-clip border-t py-12 sm:py-20 lg:py-24"
     >
-      {/* settled until hydration so the prerender shows everything; a switch remounts the transforms */}
       <Closing
         key={hydrated && !still ? "live" : "still"}
         titleId={titleId}

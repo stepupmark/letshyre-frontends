@@ -20,9 +20,11 @@ import { RouteError } from "./layouts/route-error"
 import { NotFoundPage } from "./layouts/not-found-page"
 import { createQueryClient } from "./lib/query-client"
 import common from "./locales/en/common.json"
-import "./styles/app.css"
+import stylesheet from "./styles/app.css?url"
 
 export const links: Route.LinksFunction = () => [
+  { rel: "preload", href: stylesheet, as: "style" },
+  { rel: "stylesheet", href: stylesheet },
   {
     rel: "preload",
     href: schibstedLatin,
