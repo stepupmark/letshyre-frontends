@@ -1,131 +1,113 @@
-import { dirFor } from "@workspace/i18n"
-import { useLocale, useTranslation } from "@workspace/i18n/react"
-import { clamp, type MotionValue, useTransform } from "motion/react"
-import * as m from "motion/react-m"
-import { useEffect, useId, useRef } from "react"
+import { useTranslation } from "@workspace/i18n/react"
+import { ArrowDownIcon, LockIcon } from "lucide-react"
+import { useId } from "react"
 
-import { Photo } from "@/components/photo"
+import { ScoreRing } from "@/components/art/score-ring"
+import { Container } from "@/components/section"
 
 import { AudienceCtas } from "./audience-ctas"
-import { HeroResume } from "./hero-resume"
-import { HERO_SIZES } from "../lib/photos"
-import { useScene } from "./scene-context"
-import { ScrollScene } from "./scroll-scene"
 
-// the photo shrinks into the resume's 4:5 photo slot: 4rem wide, inset by the card's 1.25rem padding
-const THUMB = 64
-const INSET = 20
 export function Hero() {
   const titleId = useId()
   const { t } = useTranslation("home")
 
   return (
-    <ScrollScene fit="content" aria-labelledby={titleId} data-watch="hero">
-      <div className="pin:pt-16 pin:pb-0 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pt-8 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-0 lg:pb-8 [:lang(ta)]:items-start">
-        <div className="max-lg:text-center">
+    <section aria-labelledby={titleId}>
+      <Container className="grid grid-cols-1 items-center gap-8 py-9 sm:gap-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div data-watch="hero" className="max-lg:text-center">
           <p className="text-sm font-semibold text-brand-text">
             {t("hero.eyebrow")}
           </p>
           <h1
             id={titleId}
-            className="mt-5 text-4xl font-semibold tracking-tight text-balance wrap-break-word sm:text-6xl xl:text-7xl"
+            className="mt-4 text-4xl font-semibold tracking-tight text-balance wrap-anywhere sm:text-6xl"
           >
             {t("hero.title")}{" "}
             <span className="block text-brand-text">{t("hero.accent")}</span>
           </h1>
-          <p className="mt-5 max-w-lg text-base text-pretty text-muted-foreground max-lg:mx-auto sm:text-lg">
+          <p className="mt-5 max-w-lg text-base/7 text-pretty text-muted-foreground max-lg:mx-auto sm:text-lg/7">
             {t("hero.description")}
           </p>
-          <AudienceCtas className="mt-8 max-lg:justify-center max-sm:w-full max-sm:flex-col max-sm:items-stretch" />
-          <p className="mt-4 text-xs text-muted-foreground sm:text-sm">
+          <AudienceCtas className="mt-7 max-lg:justify-center max-sm:w-full max-sm:flex-col max-sm:items-stretch" />
+          <p className="mt-3 text-sm text-pretty text-muted-foreground">
             {t("hero.reassurance")}
           </p>
           <a
             href="#pricing"
-            className="sr-only rounded-sm text-sm font-medium underline-offset-4 outline-none focus-visible:not-sr-only focus-visible:mt-4 focus-visible:inline-block focus-visible:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="more-link mt-2 inline-flex min-h-11 items-center gap-2 text-sm"
           >
-            {t("hero.skip")}
+            <span className="sr-only">{t("hero.skip")} </span>
+            {t("pricing.more")}
+            <ArrowDownIcon aria-hidden className="size-4" />
           </a>
         </div>
-        <div className="max-lg:hidden">
-          <HeroStage />
-        </div>
-      </div>
-    </ScrollScene>
+        <MatchPreview />
+      </Container>
+    </section>
   )
 }
 
-function HeroStage() {
+function MatchPreview() {
   const { t } = useTranslation("home")
-  const { progress, still } = useScene()
-
-  if (still) {
-    return (
-      <div className="mx-auto grid w-full max-w-sm gap-4">
-        <Photo
-          name="home/hero"
-          alt={t("hero.photo")}
-          sizes="24rem"
-          priority
-          lazy
-          className="aspect-square rounded-3xl border"
-        />
-        <HeroResume progress={progress} />
-      </div>
-    )
-  }
-
-  return <LiveStage progress={progress} />
-}
-
-function LiveStage({ progress }: { progress: MotionValue<number> }) {
-  const { t } = useTranslation("home")
-  const stage = useRef<HTMLDivElement>(null)
-  const ratio = useRef(0.15)
-  const inset = dirFor(useLocale()) === "rtl" ? -INSET : INSET
-
-  // the target scale depends on the rendered width, which the breakpoints change
-  useEffect(() => {
-    const node = stage.current
-    if (!node) return
-    const measure = () => {
-      ratio.current = THUMB / node.offsetWidth
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(node)
-    return () => {
-      observer.disconnect()
-    }
-  }, [])
-
-  const shrink = (p: number) => clamp(0, 1, (p - 0.12) / 0.4)
-  const scale = useTransform(
-    progress,
-    (p) => 1 - shrink(p) * (1 - ratio.current)
-  )
-  const x = useTransform(progress, (p) => shrink(p) * inset)
-  const y = useTransform(progress, (p) => shrink(p) * INSET)
+  const rows = t("journey.cards.insights.rows", { returnObjects: true })
 
   return (
-    <div
-      ref={stage}
-      className="relative mx-auto aspect-square w-full max-w-sm lg:max-w-md xl:max-w-lg"
+    <figure
+      data-nosnippet
+      className="mx-auto w-full max-w-lg rounded-3xl bg-brand-muted p-2.5 wrap-anywhere sm:p-5"
     >
-      <HeroResume progress={progress} slot />
-      <m.div
-        style={{ scale, x, y }}
-        className="absolute inset-x-0 top-0 aspect-square overflow-hidden rounded-3xl border ltr:origin-top-left rtl:origin-top-right"
-      >
-        <Photo
-          name="home/hero"
-          alt={t("hero.photo")}
-          sizes={HERO_SIZES}
-          priority
-          lazy
-          className="size-full"
-        />
-      </m.div>
-    </div>
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-4 text-sm font-semibold text-brand-text">
+        {t("journey.cards.insights.kicker")}
+        <span className="rounded-full bg-background px-3 py-1 text-xs font-medium">
+          {t("hero.sample")}
+        </span>
+      </figcaption>
+      <div className="rounded-2xl border bg-background p-4 sm:p-7">
+        <div className="flex items-center gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium text-brand-text">
+              {t("journey.cards.shortlist.match")}
+            </p>
+            <p className="mt-1 text-lg font-semibold tracking-tight sm:text-2xl">
+              {t("journey.cards.unlock.name")}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t("journey.cards.unlock.role")}
+            </p>
+          </div>
+          <bdi dir="ltr">
+            <ScoreRing
+              score={Number(t("journey.cards.insights.score"))}
+              caption={t("journey.cards.insights.outOf")}
+              className="sm:size-24"
+            />
+          </bdi>
+        </div>
+        <ul className="my-5 grid gap-4 border-y py-5 sm:my-6 sm:py-6">
+          {rows.map(({ label, score }) => (
+            <li
+              key={label}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 text-sm"
+            >
+              <span>{label}</span>
+              <span className="font-semibold tabular-nums">{score}</span>
+              <span
+                aria-hidden
+                className="col-span-full h-1.5 rounded-full bg-muted"
+              >
+                <span
+                  className="block h-full rounded-full bg-brand"
+                  style={{ width: `${score}%` }}
+                />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <LockIcon aria-hidden className="size-4 shrink-0" />
+          {t("journey.cards.insights.locked")}
+        </p>
+      </div>
+    </figure>
   )
 }

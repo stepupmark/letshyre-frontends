@@ -7,40 +7,12 @@
     "eyebrow": "Werven met AI voor ervaren professionals",
     "title": "Werf op feiten,",
     "accent": "niet op hoop.",
-    "description": "Van elke kandidaat krijgt u een AI-analyse van het cv, scores uit functiegerichte interviews en de volledige opname. Bekijk eerst de feiten en ontgrendel daarna de mensen die een telefoontje waard zijn.",
+    "description": "Vergelijk gratis vaardigheden, ervaring en scores van AI-sollicitatiegesprekken. Ontgrendel een profiel om het cv, de contactgegevens en de opname te bekijken.",
     "ctaHiring": "Ik werf personeel",
     "ctaCandidate": "Ik zoek werk",
     "reassurance": "10 gratis credits voor werkgevers. Altijd gratis voor professionals.",
-    "photo": "Illustratie van een recruiter die cv's bekijkt met een vergrootglas.",
     "skip": "Rondleiding overslaan",
-    "resume": {
-      "label": "Het cv van Vyshnavi Rao, ter illustratie: dezelfde beweringen als in elk cv.",
-      "kicker": "Cv",
-      "name": "Vyshnavi Rao",
-      "role": "Frontend engineer · 7 jaar",
-      "summary": "Resultaatgerichte frontend engineer en echte teamspeler, met een passie voor schaalbare, gebruikersgerichte producten.",
-      "skills": "Vaardigheden",
-      "claims": [
-        "Expert in React",
-        "10x-engineer",
-        "Snelle leerling",
-        "Sterke communicator"
-      ],
-      "experience": "Ervaring",
-      "jobs": [
-        {
-          "title": "Frontend engineer · Nimbus Labs",
-          "dates": "2021 – heden"
-        },
-        {
-          "title": "UI-ontwikkelaar · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Opleiding",
-      "degree": "B.Tech, Informatica · 2018",
-      "note": "Elk cv op de stapel zegt hetzelfde."
-    }
+    "sample": "Voorbeeldprofiel"
   },
   "proof": {
     "eyebrow": "Waarom LetsHyre",

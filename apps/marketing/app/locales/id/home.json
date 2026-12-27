@@ -7,40 +7,12 @@
     "eyebrow": "Rekrutmen AI untuk profesional berpengalaman",
     "title": "Rekrut berdasarkan bukti,",
     "accent": "bukan harapan.",
-    "description": "Setiap kandidat membawa analisis CV berbasis AI, skor wawancara sesuai posisi, dan rekaman lengkap. Baca buktinya dulu, lalu buka akses ke orang yang layak dihubungi.",
+    "description": "Bandingkan keterampilan, pengalaman, dan skor wawancara AI kandidat secara gratis. Buka profil untuk melihat CV, detail kontak, dan rekaman wawancara.",
     "ctaHiring": "Saya sedang merekrut",
     "ctaCandidate": "Saya mencari pekerjaan",
     "reassurance": "10 kredit gratis untuk pemberi kerja. Selalu gratis untuk profesional.",
-    "photo": "Seorang perekrut dalam ilustrasi memeriksa CV dengan kaca pembesar.",
     "skip": "Lewati panduan",
-    "resume": {
-      "label": "CV Vyshnavi Rao, sebagai ilustrasi: klaim yang sama seperti di setiap CV.",
-      "kicker": "CV",
-      "name": "Vyshnavi Rao",
-      "role": "Frontend engineer · 7 tahun",
-      "summary": "Frontend engineer yang berorientasi hasil dan andal bekerja dalam tim, bersemangat membangun produk yang skalabel dan berpusat pada pengguna.",
-      "skills": "Keahlian",
-      "claims": [
-        "Ahli React",
-        "Engineer 10x",
-        "Cepat belajar",
-        "Komunikator andal"
-      ],
-      "experience": "Pengalaman",
-      "jobs": [
-        {
-          "title": "Frontend engineer · Nimbus Labs",
-          "dates": "2021 – sekarang"
-        },
-        {
-          "title": "UI developer · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Pendidikan",
-      "degree": "B.Tech, Ilmu Komputer · 2018",
-      "note": "Setiap CV di tumpukan mengatakan hal yang sama."
-    }
+    "sample": "Contoh profil"
   },
   "proof": {
     "eyebrow": "Mengapa LetsHyre",

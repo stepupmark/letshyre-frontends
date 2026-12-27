@@ -7,40 +7,12 @@
     "eyebrow": "Le recrutement par IA de professionnels expérimentés",
     "title": "Recrutez sur des preuves,",
     "accent": "pas sur des espoirs.",
-    "description": "Chaque candidat arrive avec une analyse de CV par IA, des scores d'entretien adaptés au poste et l'enregistrement complet. Consultez d'abord les preuves, puis débloquez les profils qui méritent un appel.",
+    "description": "Comparez gratuitement les compétences, l’expérience et les scores des entretiens avec l’IA. Débloquez un profil pour accéder au CV, aux coordonnées et à l’enregistrement.",
     "ctaHiring": "Je recrute",
     "ctaCandidate": "Je cherche un emploi",
     "reassurance": "10 crédits gratuits pour les employeurs. Toujours gratuit pour les professionnels.",
-    "photo": "Illustration : une recruteuse examine des CV à la loupe.",
     "skip": "Passer la présentation",
-    "resume": {
-      "label": "Le CV de Vyshnavi Rao, à titre d'illustration : les mêmes affirmations que dans tous les CV.",
-      "kicker": "CV",
-      "name": "Vyshnavi Rao",
-      "role": "Ingénieure frontend · 7 ans",
-      "summary": "Ingénieure frontend orientée résultats et excellente coéquipière, passionnée par la création de produits évolutifs centrés sur l'utilisateur.",
-      "skills": "Compétences",
-      "claims": [
-        "Experte React",
-        "Ingénieure 10x",
-        "Apprend vite",
-        "Excellente communicante"
-      ],
-      "experience": "Expérience",
-      "jobs": [
-        {
-          "title": "Ingénieure frontend · Nimbus Labs",
-          "dates": "2021 – aujourd'hui"
-        },
-        {
-          "title": "Développeuse UI · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Formation",
-      "degree": "B.Tech, Informatique · 2018",
-      "note": "Tous les CV de la pile disent la même chose."
-    }
+    "sample": "Exemple de profil"
   },
   "proof": {
     "eyebrow": "Pourquoi LetsHyre",

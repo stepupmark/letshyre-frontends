@@ -7,40 +7,12 @@
     "eyebrow": "KI-Recruiting für erfahrene Fachkräfte",
     "title": "Einstellen mit Fakten,",
     "accent": "nicht auf gut Glück.",
-    "description": "Zu jedem Kandidaten gibt es eine KI-Lebenslaufanalyse, Ergebnisse aus rollenbasierten Interviews und die vollständige Aufzeichnung. Sehen Sie sich zuerst die Fakten an und schalten Sie dann die Menschen frei, mit denen sich ein Gespräch lohnt.",
+    "description": "Vergleichen Sie Kompetenzen, Erfahrung und KI-Interviewergebnisse kostenlos. Schalten Sie ein Profil frei, um Lebenslauf, Kontaktdaten und Interviewaufzeichnung zu sehen.",
     "ctaHiring": "Ich stelle ein",
     "ctaCandidate": "Ich suche einen Job",
     "reassurance": "10 kostenlose Credits für Arbeitgeber. Für Fachkräfte immer kostenlos.",
-    "photo": "Eine illustrierte Recruiterin prüft Lebensläufe mit einer Lupe.",
     "skip": "Rundgang überspringen",
-    "resume": {
-      "label": "Lebenslauf von Vyshnavi Rao, zur Veranschaulichung: dieselben Behauptungen wie in jedem Lebenslauf.",
-      "kicker": "Lebenslauf",
-      "name": "Vyshnavi Rao",
-      "role": "Frontend-Entwicklerin · 7 Jahre",
-      "summary": "Ergebnisorientierte Frontend-Entwicklerin und echte Teamplayerin, mit Leidenschaft für skalierbare, nutzerzentrierte Produkte.",
-      "skills": "Fähigkeiten",
-      "claims": [
-        "React-Expertin",
-        "10x Engineer",
-        "Lernt schnell",
-        "Kommunikationsstark"
-      ],
-      "experience": "Berufserfahrung",
-      "jobs": [
-        {
-          "title": "Frontend-Entwicklerin · Nimbus Labs",
-          "dates": "2021 – heute"
-        },
-        {
-          "title": "UI-Entwicklerin · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Ausbildung",
-      "degree": "B.Tech, Informatik · 2018",
-      "note": "Jeder Lebenslauf auf dem Stapel sagt dasselbe."
-    }
+    "sample": "Beispielprofil"
   },
   "proof": {
     "eyebrow": "Warum LetsHyre",

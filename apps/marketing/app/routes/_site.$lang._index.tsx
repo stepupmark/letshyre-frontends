@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react"
 
-import { heroPreload, HomePage, homeJsonLd } from "@/features/home"
+import { HomePage, homeJsonLd } from "@/features/home"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { homeData } from "@/lib/page-data.server"
 import { priceSnapshot } from "@/lib/prices.server"
@@ -19,8 +19,6 @@ export const loader = ({ params }: Route.LoaderArgs) => ({
 })
 
 export const meta = pageMeta("home", homeJsonLd)
-
-export const links: Route.LinksFunction = heroPreload
 
 export default function HomeRoute({ loaderData }: Route.ComponentProps) {
   const hydrated = useHydrated()

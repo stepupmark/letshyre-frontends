@@ -7,40 +7,12 @@
     "eyebrow": "AI hiring for experienced professionals",
     "title": "Hire on evidence,",
     "accent": "not on hope.",
-    "description": "Every candidate brings an AI resume analysis, role-based interview scores and the full recording. Read the evidence first, then unlock the people worth a call.",
+    "description": "Compare candidates by skills, experience and AI interview scores for free. Unlock a profile to see the resume, contact details and interview recording.",
     "ctaHiring": "I'm hiring",
     "ctaCandidate": "I'm looking for a role",
     "reassurance": "10 free credits for employers. Always free for professionals.",
-    "photo": "An illustrated recruiter looks through resumes with a magnifying glass.",
     "skip": "Skip the walkthrough",
-    "resume": {
-      "label": "Vyshnavi Rao's resume, for illustration: the same claims every resume makes.",
-      "kicker": "Resume",
-      "name": "Vyshnavi Rao",
-      "role": "Frontend engineer · 7 years",
-      "summary": "Results-driven frontend engineer and great team player, passionate about building scalable, user-centric products.",
-      "skills": "Skills",
-      "claims": [
-        "Expert in React",
-        "10x engineer",
-        "Fast learner",
-        "Strong communicator"
-      ],
-      "experience": "Experience",
-      "jobs": [
-        {
-          "title": "Frontend engineer · Nimbus Labs",
-          "dates": "2021 – now"
-        },
-        {
-          "title": "UI developer · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Education",
-      "degree": "B.Tech, Computer Science · 2018",
-      "note": "Every resume on the pile says the same."
-    }
+    "sample": "Sample profile"
   },
   "proof": {
     "eyebrow": "Why LetsHyre",

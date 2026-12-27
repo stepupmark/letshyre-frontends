@@ -7,40 +7,12 @@
     "eyebrow": "Selezione con l'IA per professionisti esperti",
     "title": "Assumi in base ai fatti,",
     "accent": "non alle speranze.",
-    "description": "Di ogni candidato hai un'analisi IA del CV, i punteggi dei colloqui basati sul ruolo e la registrazione completa. Guarda prima i fatti, poi sblocca le persone che meritano una chiamata.",
+    "description": "Confronta gratuitamente competenze, esperienza e punteggi dei colloqui con l’IA. Sblocca un profilo per vedere il CV, i recapiti e la registrazione del colloquio.",
     "ctaHiring": "Sto assumendo",
     "ctaCandidate": "Cerco lavoro",
     "reassurance": "10 crediti gratuiti per le aziende. Sempre gratis per i professionisti.",
-    "photo": "Illustrazione di una recruiter che esamina i CV con una lente d'ingrandimento.",
     "skip": "Salta la presentazione",
-    "resume": {
-      "label": "Il CV di Vyshnavi Rao, a titolo di esempio: contiene le stesse affermazioni di ogni altro CV.",
-      "kicker": "Curriculum",
-      "name": "Vyshnavi Rao",
-      "role": "Sviluppatrice frontend · 7 anni",
-      "summary": "Sviluppatrice frontend orientata ai risultati e con un ottimo spirito di squadra, appassionata di prodotti scalabili e incentrati sull'utente.",
-      "skills": "Competenze",
-      "claims": [
-        "Esperta di React",
-        "Programmatrice 10x",
-        "Impara in fretta",
-        "Ottima comunicatrice"
-      ],
-      "experience": "Esperienza",
-      "jobs": [
-        {
-          "title": "Sviluppatrice frontend · Nimbus Labs",
-          "dates": "2021 – oggi"
-        },
-        {
-          "title": "Sviluppatrice UI · Brightpath",
-          "dates": "2018 – 2021"
-        }
-      ],
-      "education": "Formazione",
-      "degree": "B.Tech, Informatica · 2018",
-      "note": "Tutti i CV della pila dicono la stessa cosa."
-    }
+    "sample": "Profilo di esempio"
   },
   "proof": {
     "eyebrow": "Perché LetsHyre",
