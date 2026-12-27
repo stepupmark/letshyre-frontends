@@ -6,18 +6,12 @@ import { useEffect, useState } from "react"
 import { useAppLinks } from "@/hooks/use-app-links"
 import { useConsentPending } from "@/hooks/use-consent-pending"
 
-/**
- * Both sign-up paths pinned to the bottom of a phone screen, from when the hero scrolls
- * away until the closing call to action, which repeats them, comes into view. The cookie banner
- * takes the same spot, so they wait for an answer.
- */
 export function StickyCtas() {
   const links = useAppLinks()
   const { t } = useTranslation("home")
   const consentPending = useConsentPending()
   const shown = useBetweenCtas() && !consentPending
 
-  // the chat launcher reads this to sit above the bar
   useEffect(() => {
     const root = document.documentElement
     if (shown) root.dataset.ctaBar = ""
@@ -34,12 +28,12 @@ export function StickyCtas() {
         shown ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"
       )}
     >
-      <div className="mx-auto flex max-w-md gap-2">
+      <div className="mx-auto flex max-w-md gap-2 max-sm:[html:has(.launcher)_&]:pe-14">
         <a
           href={links.employerRegister}
           className={cn(
             buttonVariants({ size: "lg" }),
-            "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"
+            "site-action h-auto min-w-0 flex-1 px-2 py-1.5 text-center wrap-anywhere whitespace-normal"
           )}
         >
           {t("hero.ctaHiring")}
@@ -48,7 +42,7 @@ export function StickyCtas() {
           href={links.candidateRegister}
           className={cn(
             buttonVariants({ size: "lg", variant: "outline" }),
-            "h-auto min-h-11 min-w-0 flex-1 py-1.5 text-center whitespace-normal"
+            "site-action h-auto min-w-0 flex-1 border-foreground/20 px-2 py-1.5 text-center wrap-anywhere whitespace-normal"
           )}
         >
           {t("hero.ctaCandidate")}

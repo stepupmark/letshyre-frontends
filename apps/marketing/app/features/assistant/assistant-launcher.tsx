@@ -10,7 +10,7 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { XIcon } from "lucide-react"
 import { lazy, Suspense, useState, type ComponentProps } from "react"
 
-import { LoadBoundary } from "@/components/load-boundary"
+import { LoadBoundary, LoadFailed } from "@/components/load-boundary"
 import { useConsentPending } from "@/hooks/use-consent-pending"
 
 import { LauncherFace } from "./components/launcher-face"
@@ -27,22 +27,19 @@ const AssistantPanel = lazy(() =>
 
 type OpenChange = NonNullable<ComponentProps<typeof Popover>["onOpenChange"]>
 
-/**
- * Corner launcher. On wide screens the chat floats above it without covering
- * the page, so visitors can read while they ask; on phones it is a full-screen
- * sheet. The panel's code and copy load on first open.
- */
 export function AssistantLauncher() {
   const { t } = useTranslation("home")
   const [open, setOpen] = useState(false)
   const [phone, setPhone] = useState(false)
+  const [offline, setOffline] = useState(false)
   const launcher = useLauncher()
-  // the consent banner sits in the same corner
   const consentPending = useConsentPending()
   const tucked = useTucked()
 
   const show = () => {
     launcher.opened()
+    // Avoid caching a rejected module import while offline.
+    setOffline(!navigator.onLine)
     // the popover can't fill a phone screen: its positioner traps fixed children
     setPhone(!matchMedia("(min-width: 48rem)").matches)
     setOpen(true)
@@ -57,22 +54,32 @@ export function AssistantLauncher() {
     else if (reason !== "outside-press" && reason !== "focus-out") close()
   }
 
-  const panel = (Title: PanelTitle) => (
-    <LoadBoundary header={<PanelHeader Title={Title} onClose={close} />}>
-      <Suspense
-        fallback={
-          <>
-            <PanelHeader Title={Title} onClose={close} />
-            <div className="flex flex-1 items-center justify-center">
-              <Spinner />
-            </div>
-          </>
-        }
-      >
-        <AssistantPanel Title={Title} onClose={close} />
-      </Suspense>
-    </LoadBoundary>
-  )
+  const panel = (Title: PanelTitle) =>
+    offline ? (
+      <>
+        <PanelHeader Title={Title} onClose={close} />
+        <LoadFailed
+          onRetry={() => {
+            setOffline(false)
+          }}
+        />
+      </>
+    ) : (
+      <LoadBoundary header={<PanelHeader Title={Title} onClose={close} />}>
+        <Suspense
+          fallback={
+            <>
+              <PanelHeader Title={Title} onClose={close} />
+              <div className="flex flex-1 items-center justify-center">
+                <Spinner />
+              </div>
+            </>
+          }
+        >
+          <AssistantPanel Title={Title} onClose={close} />
+        </Suspense>
+      </LoadBoundary>
+    )
 
   if (consentPending) return null
 
@@ -81,7 +88,7 @@ export function AssistantLauncher() {
       <Popover open={open && !phone} onOpenChange={changeOpen} modal={false}>
         <div
           data-tucked={tucked && !open ? "" : undefined}
-          className="max-lg:with-cta-bar:bottom-24 fixed inset-e-4 bottom-4 z-40 flex flex-col items-end gap-2 transition duration-200 motion-reduce:transition-none max-sm:data-tucked:pointer-events-none max-sm:data-tucked:translate-y-24 max-sm:data-tucked:opacity-0 sm:inset-e-6 sm:bottom-6 sm:flex-row print:hidden"
+          className="max-lg:with-cta-bar:bottom-[max(0.75rem,env(safe-area-inset-bottom))] fixed inset-e-4 bottom-4 z-40 flex flex-col items-end gap-2 transition duration-200 motion-reduce:transition-none max-sm:data-tucked:not-focus-within:pointer-events-none max-sm:data-tucked:not-focus-within:translate-y-24 max-sm:data-tucked:not-focus-within:opacity-0 sm:inset-e-6 sm:bottom-6 sm:flex-row print:hidden"
         >
           {launcher.greeting && !open && (
             <LauncherGreeting
@@ -93,7 +100,7 @@ export function AssistantLauncher() {
             render={
               <button
                 type="button"
-                className="launcher group relative grid size-14 shrink-0 place-items-center rounded-full transition-transform duration-200 outline-none hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none sm:size-16"
+                className="launcher group max-lg:with-cta-bar:size-11 relative grid size-14 shrink-0 place-items-center rounded-full transition-transform duration-200 outline-none hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 motion-reduce:transition-none sm:size-16"
               />
             }
             aria-label={open ? t("chatbot.close") : t("chatbot.launcherAria")}

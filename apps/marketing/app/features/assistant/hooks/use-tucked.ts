@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 
-/** Whether the page is being scrolled down past the first screen; it settles back after a pause. */
 export function useTucked() {
   const [tucked, setTucked] = useState(false)
 
@@ -10,7 +9,11 @@ export function useTucked() {
     const onScroll = () => {
       const y = window.scrollY
       if (Math.abs(y - last) > 8) {
-        setTucked(y > last && y > window.innerHeight)
+        setTucked(
+          y > last &&
+            y > window.innerHeight &&
+            !document.documentElement.hasAttribute("data-cta-bar")
+        )
         last = y
       }
       window.clearTimeout(idle)

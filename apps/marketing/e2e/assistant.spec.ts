@@ -51,14 +51,13 @@ test("a chat that can't load can be closed, and loads on retry", async ({
   await launcher.click()
   const dialog = page.getByRole("dialog", { name: "LetsHyre Assistant" })
   const retry = dialog.getByRole("button", { name: "Try again" })
-  await expect(retry).toBeDisabled()
   await dialog.getByRole("button", { name: "Close chat" }).click()
   await expect(dialog).toBeHidden()
 
+  await launcher.click()
+  await expect(retry).toBeDisabled()
   await context.setOffline(false)
-  await launcher.click()
-  await Promise.all([page.waitForEvent("load"), retry.click()])
-  await launcher.click()
+  await retry.click()
   await expect(dialog.getByRole("tab", { name: "For employers" })).toBeVisible()
 })
 

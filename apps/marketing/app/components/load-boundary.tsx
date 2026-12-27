@@ -33,7 +33,11 @@ const onNetworkChange = (listener: () => void) => {
   }
 }
 
-function LoadFailed() {
+function reload() {
+  window.location.reload()
+}
+
+export function LoadFailed({ onRetry = reload }: { onRetry?: () => void }) {
   const { t } = useTranslation("common")
   const online = useSyncExternalStore(
     onNetworkChange,
@@ -46,16 +50,7 @@ function LoadFailed() {
       className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-sm"
     >
       <p>{t("error.part")}</p>
-      <Button
-        variant="outline"
-        size="sm"
-        // offline, a reload would lose the page as well
-        disabled={!online}
-        onClick={() => {
-          // Chromium keeps a failed import until the page reloads
-          window.location.reload()
-        }}
-      >
+      <Button variant="outline" size="sm" disabled={!online} onClick={onRetry}>
         {t("error.retry")}
       </Button>
     </div>

@@ -31,12 +31,18 @@ test("FAQ answers are prerendered and open on demand", async ({
   const html = await (await request.get("/en")).text()
   expect(html).toContain("Up to three, for three different roles")
 
+  await page.setViewportSize({ width: 360, height: 800 })
   await page.goto("/en")
-  const question = page.getByText("How many interviews can a candidate take?")
+  const question = page
+    .locator("summary")
+    .filter({ hasText: "How many interviews can a candidate take?" })
   const answer = page.getByText("Up to three, for three different roles")
   await expect(answer).toBeHidden()
-  await question.click()
-  await expect(answer).toBeVisible()
+  await question.evaluate((el) => {
+    window.scrollBy(0, el.getBoundingClientRect().top - 620)
+  })
+  await question.locator("svg").click()
+  await expect(answer).toBeInViewport({ ratio: 1 })
 })
 
 test("ships SoftwareApplication, FAQPage and WebPage JSON-LD", async ({
