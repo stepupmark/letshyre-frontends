@@ -8,7 +8,7 @@ export function TextLink({
   children?: ReactNode
 }) {
   return (
-    <a href={href} className="text-link">
+    <a href={href} className="guide-link">
       {children}
     </a>
   )

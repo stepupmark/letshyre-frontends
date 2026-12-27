@@ -42,8 +42,8 @@
         "desc": "Take one with your camera, or upload a recent, well-lit JPG, PNG or WebP up to 5 MB."
       },
       "letters": {
-        "title": "Your work letters, if you have them",
-        "desc": "Resignation, experience, and relieving or offer letters. All are optional. PDF or Word, up to 5 MB each."
+        "title": "Work letters (optional)",
+        "desc": "Resignation, experience, and relieving or offer letters. PDF or Word, up to 5 MB each."
       },
       "resume": {
         "title": "Your latest resume",
@@ -56,6 +56,7 @@
     }
   },
   "chapter": "Chapter {{number}}",
+  "important": "Important",
   "goodToKnow": "Good to know",
   "chapters": {
     "account": {

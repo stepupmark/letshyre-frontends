@@ -2,6 +2,8 @@ import { useTranslation } from "@workspace/i18n/react"
 import { UserRoundIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
+import { GuideNote } from "@/components/guide/guide-chapter"
+
 const METRICS = [
   "experience",
   "interview",
@@ -88,7 +90,7 @@ export function ScoreExplainer() {
         </ol>
       </div>
 
-      <p className="max-w-2xl text-sm text-pretty">{t("score.note")}</p>
+      <GuideNote label={t("tip")}>{t("score.note")}</GuideNote>
     </div>
   )
 }

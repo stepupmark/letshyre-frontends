@@ -82,7 +82,7 @@ export function CandidateGuidePage({
           groups={toc}
           backToTop={t("toc.backToTop")}
         />
-        <div className="flex min-w-0 flex-col gap-10 max-lg:**:[[id]]:scroll-mt-12">
+        <div className="flex min-w-0 flex-col gap-10 sm:gap-14 max-lg:**:[[id]]:scroll-mt-12">
           {CHAPTERS.map((id, index) => {
             const Extra = EXTRAS[id]
             return (

@@ -1,6 +1,8 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { CheckIcon, FileTextIcon } from "lucide-react"
 
+import { GuideNote } from "@/components/guide/guide-chapter"
+
 import { JD_ANCHOR } from "../lib/chapters"
 
 const GROUPS = ["role", "person", "place", "work"] as const
@@ -20,7 +22,7 @@ export function JdChecklist() {
         <p className="text-sm text-pretty text-muted-foreground">
           {t("jd.lead")}
         </p>
-        <p className="mt-2 text-sm text-pretty">{t("jd.tip")}</p>
+        <GuideNote label={t("tip")}>{t("jd.tip")}</GuideNote>
       </div>
 
       <div className="reveal overflow-hidden rounded-xl border bg-background">

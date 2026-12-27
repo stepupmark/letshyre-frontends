@@ -8,7 +8,6 @@ import { PAGES } from "@/lib/pages"
 
 import { REQUIREMENTS_ANCHOR, RULES_ANCHOR } from "../lib/chapters"
 
-/** `<Trans>` components for the links the guide copy can contain. */
 export function useGuideLinks() {
   const links = useAppLinks()
   const lang = useLocale()
@@ -17,10 +16,10 @@ export function useGuideLinks() {
     reqs: <TextLink href={`#${REQUIREMENTS_ANCHOR}`} />,
     rules: <TextLink href={`#${RULES_ANCHOR}`} />,
     dl: (
-      <Link to={localePath(lang, PAGES.download.path)} className="text-link" />
+      <Link to={localePath(lang, PAGES.download.path)} className="guide-link" />
     ),
     pp: (
-      <Link to={localePath(lang, PAGES.privacy.path)} className="text-link" />
+      <Link to={localePath(lang, PAGES.privacy.path)} className="guide-link" />
     ),
   }
 }

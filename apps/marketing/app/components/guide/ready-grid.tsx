@@ -10,7 +10,6 @@ export interface ReadyItem {
   desc: ReactNode
 }
 
-/** The "have these to hand" grid that opens a guide. */
 export function ReadyGrid({
   anchor,
   title,
@@ -35,18 +34,15 @@ export function ReadyGrid({
         title={<span className="text-brand-text">{title}</span>}
         description={description}
       />
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ id, icon: Icon, title, desc }) => (
-          <li
-            key={id}
-            className="reveal group/item flex gap-4 rounded-2xl border p-5 transition-colors hover:border-brand/40"
-          >
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-muted text-brand-text transition-transform duration-200 group-hover/item:-translate-y-0.5 motion-reduce:transition-none">
+          <li key={id} className="flex gap-3 border-t py-5 sm:gap-4 sm:py-6">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-muted text-brand-text">
               <Icon aria-hidden className="size-5" />
             </span>
             <div className="flex flex-col gap-1">
               <h3 className="font-semibold tracking-tight">{title}</h3>
-              <p className="text-sm text-pretty text-muted-foreground">
+              <p className="text-sm/relaxed text-pretty text-muted-foreground">
                 {desc}
               </p>
             </div>

@@ -8,7 +8,6 @@ import { TextLink } from "@/components/guide/text-link"
 
 import { CHAPTER_ANCHORS, JD_ANCHOR } from "../lib/chapters"
 
-/** `<Trans>` components for the links the guide copy can contain. */
 export function useGuideLinks() {
   const links = useAppLinks()
   const lang = useLocale()
@@ -17,7 +16,7 @@ export function useGuideLinks() {
     team: <TextLink href={`#${CHAPTER_ANCHORS.team}`} />,
     jd: <TextLink href={`#${JD_ANCHOR}`} />,
     refund: (
-      <Link to={localePath(lang, PAGES.refund.path)} className="text-link" />
+      <Link to={localePath(lang, PAGES.refund.path)} className="guide-link" />
     ),
   }
 }

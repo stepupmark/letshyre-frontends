@@ -24,12 +24,12 @@ export function Chapter({
   const { t } = useTranslation("candidateGuide")
   const links = useGuideLinks()
   const number = CHAPTERS.indexOf(id) + 1
+  const warning = id === "app" || id === "interview"
   const steps: readonly StepId[] = CHAPTER_STEPS[id]
 
   return (
     <GuideChapter
       anchor={CHAPTER_ANCHORS[id]}
-      number={number}
       eyebrow={t("chapter", { number })}
       title={t(`chapters.${id}.title`)}
       lead={t(`chapters.${id}.lead`)}
@@ -39,7 +39,8 @@ export function Chapter({
         body: <Trans t={t} i18nKey={`steps.${step}.body`} components={links} />,
       }))}
       scene={<Scene chapter={id} />}
-      noteLabel={t("goodToKnow")}
+      warning={warning}
+      noteLabel={warning ? t("important") : t("goodToKnow")}
       note={<Trans t={t} i18nKey={`chapters.${id}.note`} components={links} />}
     >
       {children}
