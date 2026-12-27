@@ -42,7 +42,7 @@ gradients or decorative blobs.
 
 ## Budget
 
-`scripts/postbuild.ts` fails the build over 280 kB of initial JS (260 kB on home) or 60 kB of HTML per
-page (gzip).
+`scripts/postbuild.ts` fails the build if any page exceeds 300 KiB of initial JS or 60 KiB of HTML
+after gzip compression.
 CI also runs Lighthouse (`pnpm --filter marketing lighthouse`), which fails home on an LCP or
 blocking-time regression.
