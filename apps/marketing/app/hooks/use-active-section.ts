@@ -6,7 +6,10 @@ import { onScrollFrame } from "@/lib/scroll-frame"
  * Id of the last heading scrolled past the top third of the viewport. At the very bottom
  * it's the last one, since short closing sections never reach that line.
  */
-export function useActiveSection(ids: readonly string[]): string | undefined {
+export function useActiveSection(
+  ids: readonly string[],
+  minOffset = 0
+): string | undefined {
   const [active, setActive] = useState<string>()
   const key = ids.join("|")
 
@@ -23,8 +26,9 @@ export function useActiveSection(ids: readonly string[]): string | undefined {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2
       let current = headings[0]?.id
+      const threshold = Math.max(minOffset, window.innerHeight / 3)
       for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > window.innerHeight / 3) break
+        if (heading.getBoundingClientRect().top > threshold) break
         current = heading.id
       }
       setActive(atBottom ? headings.at(-1)?.id : current)
@@ -32,7 +36,7 @@ export function useActiveSection(ids: readonly string[]): string | undefined {
 
     update()
     return onScrollFrame(update)
-  }, [key])
+  }, [key, minOffset])
 
   return active
 }

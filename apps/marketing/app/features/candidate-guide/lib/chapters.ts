@@ -58,9 +58,3 @@ export const READY_ANCHOR = "what-to-keep-ready"
 export const REQUIREMENTS_ANCHOR = "what-you-need"
 export const RULES_ANCHOR = "what-ends-an-interview"
 export const FAQ_ANCHOR = "questions"
-
-export const ANCHORS = [
-  READY_ANCHOR,
-  ...CHAPTERS.map((id) => CHAPTER_ANCHORS[id]),
-  FAQ_ANCHOR,
-]

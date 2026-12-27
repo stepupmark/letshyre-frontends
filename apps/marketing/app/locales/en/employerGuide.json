@@ -15,6 +15,9 @@
   "pricing": "See pricing",
   "toc": {
     "label": "In this guide",
+    "backToTop": "Back to top",
+    "previous": "Previous",
+    "next": "Next",
     "chapters": "Chapters",
     "faq": "Questions"
   },

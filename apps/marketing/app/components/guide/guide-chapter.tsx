@@ -77,7 +77,7 @@ export function GuideChapter({
             </li>
           ))}
         </ol>
-        <div className="reveal max-w-80 self-start rounded-2xl border bg-muted/40 p-3 transition-colors hover:border-brand/40 max-md:order-first md:sticky md:top-24">
+        <div className="reveal max-w-80 self-start rounded-2xl border bg-muted/40 p-3 transition-colors hover:border-brand/40 max-md:order-first md:sticky md:top-32 lg:top-24">
           {scene}
         </div>
       </div>

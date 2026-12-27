@@ -15,6 +15,9 @@
   "download": "Download for Windows",
   "toc": {
     "label": "In this guide",
+    "backToTop": "Back to top",
+    "previous": "Previous",
+    "next": "Next",
     "faq": "Questions"
   },
   "phases": {

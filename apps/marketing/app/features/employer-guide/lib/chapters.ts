@@ -53,9 +53,3 @@ export const READY_ITEMS = [
   "logo",
   "jd",
 ] as const
-
-export const ANCHORS = [
-  READY_ANCHOR,
-  ...CHAPTERS.map((id) => CHAPTER_ANCHORS[id]),
-  FAQ_ANCHOR,
-]

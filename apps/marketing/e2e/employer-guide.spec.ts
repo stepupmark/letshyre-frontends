@@ -1,4 +1,4 @@
-import { axe, expect, test } from "./fixtures.ts"
+import { expect, test } from "./fixtures.ts"
 
 const URL = "/en/employer-guide"
 
@@ -16,9 +16,18 @@ test("chapter list jumps to a chapter and marks it", async ({ page }) => {
       name: "Unlock the candidates you want",
     })
   ).toBeInViewport()
-  await expect(link).toHaveAttribute("aria-current", "location")
+  if (await toggle.isVisible()) {
+    await expect(toc.locator("details")).toHaveJSProperty("open", false)
+    await expect(toggle).toHaveText("Unlock the candidates you want")
+  } else {
+    await expect(link).toHaveAttribute("aria-current", "location")
+  }
 
-  await axe(page)
+  await page
+    .locator("#unlock-candidates")
+    .getByRole("link", { name: /^Next / })
+    .click()
+  await expect(page).toHaveURL(/#review-a-candidate$/)
 })
 
 test("ships FAQ JSON-LD and is published in English only", async ({

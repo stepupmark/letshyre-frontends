@@ -5,11 +5,10 @@ import type { ReactNode } from "react"
 
 import { FurtherReading, type Reading } from "@/components/further-reading"
 import { CtaBand, HeroActions } from "@/components/cta-band"
-import { GuideToc } from "@/components/guide/guide-toc"
+import { ChapterLinks, ChapterToc } from "@/components/guide/guide-toc"
 import { GuideMeta } from "@/components/guide/guide-meta"
 import { HIGHLIGHT } from "@/components/highlight"
 import { Container, PageHeader } from "@/components/section"
-import { useActiveSection } from "@/hooks/use-active-section"
 import { useAppLinks } from "@/hooks/use-app-links"
 import { PAGES } from "@/lib/pages"
 
@@ -19,7 +18,6 @@ import { GuideFaq } from "./components/guide-faq"
 import { KeepReady } from "./components/keep-ready"
 import { ProctoringRules } from "./components/proctoring-rules"
 import {
-  ANCHORS,
   CHAPTER_ANCHORS,
   CHAPTERS,
   type ChapterId,
@@ -41,7 +39,6 @@ export function CandidateGuidePage({
   const links = useAppLinks()
   const { t } = useTranslation("candidateGuide")
   const lang = useLocale()
-  const active = useActiveSection(ANCHORS)
   const download = localePath(lang, PAGES.download.path)
 
   const toc = [
@@ -55,6 +52,7 @@ export function CandidateGuidePage({
     })),
     { items: [{ anchor: FAQ_ANCHOR, label: t("toc.faq") }] },
   ]
+  const sections = toc.flatMap((group) => group.items)
 
   return (
     <>
@@ -79,13 +77,23 @@ export function CandidateGuidePage({
       </PageHeader>
       <KeepReady />
       <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
-        <GuideToc label={t("toc.label")} groups={toc} active={active} />
-        <div className="flex min-w-0 flex-col gap-14">
-          {CHAPTERS.map((id) => {
+        <ChapterToc
+          label={t("toc.label")}
+          groups={toc}
+          backToTop={t("toc.backToTop")}
+        />
+        <div className="flex min-w-0 flex-col gap-10 max-lg:**:[[id]]:scroll-mt-12">
+          {CHAPTERS.map((id, index) => {
             const Extra = EXTRAS[id]
             return (
               <Chapter key={id} id={id}>
                 {Extra && <Extra />}
+                <ChapterLinks
+                  previous={sections[index]}
+                  next={sections[index + 2]}
+                  previousLabel={t("toc.previous")}
+                  nextLabel={t("toc.next")}
+                />
               </Chapter>
             )
           })}
