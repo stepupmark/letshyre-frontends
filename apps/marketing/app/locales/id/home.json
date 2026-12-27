@@ -12,7 +12,11 @@
     "ctaCandidate": "Saya mencari pekerjaan",
     "reassurance": "10 kredit gratis untuk pemberi kerja. Selalu gratis untuk profesional.",
     "skip": "Lewati panduan",
-    "sample": "Contoh profil"
+    "sample": "Contoh profil",
+    "shortlist": "Contoh daftar",
+    "match": "cocok",
+    "why": "Alasan kecocokan",
+    "locked": "Buka akses ke CV, detail kontak, dan rekaman."
   },
   "proof": {
     "eyebrow": "Mengapa LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "Frontend engineer · 7 thn",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi sudah tujuh tahun memakai <hl>React dan TypeScript</hl>. Posisi ini mensyaratkan lima tahun."
           },
           {
             "name": "Arjun Mehta",
             "role": "React developer · 5 thn",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun punya <hl>lima tahun pengalaman</hl> dan memakai React. Profilnya tidak mencantumkan TypeScript."
           },
           {
             "name": "Meera Shah",
             "role": "UI engineer · 6 thn",
-            "score": 68
+            "score": 68,
+            "reason": "Meera memakai <hl>TypeScript dan Vue</hl>. Posisi ini memerlukan React, yang tidak tercantum di profilnya."
           }
         ]
       },

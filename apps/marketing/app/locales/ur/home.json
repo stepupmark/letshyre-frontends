@@ -12,7 +12,11 @@
     "ctaCandidate": "مجھے ملازمت کی تلاش ہے",
     "reassurance": "آجروں کے لیے 10 مفت کریڈٹس۔ پیشہ ور افراد کے لیے ہمیشہ مفت۔",
     "skip": "تعارف چھوڑیں",
-    "sample": "نمونہ پروفائل"
+    "sample": "نمونہ پروفائل",
+    "shortlist": "نمونہ فہرست",
+    "match": "مطابقت",
+    "why": "اس اسکور کی وجہ",
+    "locked": "ریزیومے، رابطے کی تفصیلات اور ریکارڈنگ دیکھنے کے لیے اَن لاک کریں۔"
   },
   "proof": {
     "eyebrow": "LetsHyre کیوں",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "فرنٹ اینڈ انجینئر · 7 سال",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi کو <hl>React اور TypeScript</hl> کا سات سال کا تجربہ ہے۔ اس عہدے کے لیے پانچ سال درکار ہیں۔"
           },
           {
             "name": "Arjun Mehta",
             "role": "React ڈیولپر · 5 سال",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun کو <hl>پانچ سال کا تجربہ</hl> ہے اور وہ React استعمال کرتے ہیں۔ پروفائل میں TypeScript درج نہیں۔"
           },
           {
             "name": "Meera Shah",
             "role": "UI انجینئر · 6 سال",
-            "score": 68
+            "score": 68,
+            "reason": "Meera ‏<hl>TypeScript اور Vue</hl> استعمال کرتی ہیں۔ اس عہدے کے لیے ضروری React ان کے پروفائل میں درج نہیں۔"
           }
         ]
       },

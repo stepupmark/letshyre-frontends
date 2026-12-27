@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 225" fill="none" stroke="#12275a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+<defs>
+<pattern id="lh-halftone" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><circle cx="1" cy="1" r=".85" fill="#5989ed" stroke="none"/></pattern>
+<pattern id="lh-ink" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V6" stroke="#12275a" stroke-width="1.6"/></pattern>
+</defs>
+<circle cx="99" cy="118" r="89" fill="#dfecff" stroke="none"/>
+<circle cx="99" cy="118" r="89" fill="url(#lh-halftone)" opacity=".48" stroke="none"/>
+<path d="M9 72l18-9M13 46l17 7M31 29l7 15" stroke="#2555e2" stroke-width="2.5"/>
+<circle cx="132" cy="40" r="34" fill="#11265c"/>
+<path d="M40 87C30 32 72 23 101 30Q154 34 151 89L136 141L57 132Z" fill="#11265c"/>
+<path d="M81 122L81 146L42 166L86 210L150 167L123 145L120 105Z" fill="#be7656"/>
+<path d="M120 116L80 138L81 157L116 135Z" fill="#924936" stroke="none"/>
+<path d="M52 80L56 104Q60 130 78 137Q104 139 123 108Q139 111 140 88Q136 80 126 88L120 69Q89 66 72 47L52 62Z" fill="#d6936e"/>
+<path d="M48 66Q64 63 71 45Q90 61 123 62M112 23Q128 10 148 28M52 54Q47 39 83 29M99 47Q127 48 142 72" stroke="#7694ce"/>
+<path d="M55 80Q62 75 71 77M82 76Q94 71 103 77" stroke-width="3"/>
+<path d="M55 87Q61 82 69 86M84 86Q94 80 101 84M76 85L71 102L79 103M71 111Q83 121 94 108M77 119L83 120"/>
+<circle cx="61" cy="86" r="2.5" fill="#12275a"/><circle cx="91" cy="85" r="2.5" fill="#12275a"/>
+<path d="M99 94L110 91M55 96L61 94" stroke="#aa5851" stroke-width="3"/>
+<circle cx="130" cy="109" r="5" fill="#f9d25a"/>
+<path d="M2 225Q4 181 29 171L78 145L90 165L128 143L176 171Q191 180 198 225" fill="#eff6ff"/>
+<path d="M76 143L89 163L73 186L52 157ZM126 140L90 164L107 185L151 156Z" fill="#346cf0"/>
+<path d="M26 179L37 225M157 225L170 180M89 165L91 225" stroke="#3563d4" stroke-width="2"/>
+<path d="M8 195L25 180L37 225H2M157 225L170 179L193 211L197 225" fill="url(#lh-ink)"/>
+</svg>

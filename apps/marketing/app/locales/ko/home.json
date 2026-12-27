@@ -12,7 +12,11 @@
     "ctaCandidate": "일자리를 찾고 있어요",
     "reassurance": "기업은 무료 크레딧 10개. 구직자는 언제나 무료.",
     "skip": "소개 건너뛰기",
-    "sample": "프로필 예시"
+    "sample": "프로필 예시",
+    "shortlist": "후보 목록 예시",
+    "match": "일치",
+    "why": "매칭 이유",
+    "locked": "잠금을 해제하면 이력서, 연락처, 녹화 영상을 볼 수 있습니다."
   },
   "proof": {
     "eyebrow": "왜 LetsHyre인가요?",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "프론트엔드 엔지니어 · 7년",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi는 <hl>React와 TypeScript</hl>를 7년간 사용해 필수 경력 5년을 충족합니다."
           },
           {
             "name": "Arjun Mehta",
             "role": "React 개발자 · 5년",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun은 <hl>경력 5년</hl> 요건을 충족하고 React를 사용합니다. 프로필에 TypeScript는 없습니다."
           },
           {
             "name": "Meera Shah",
             "role": "UI 엔지니어 · 6년",
-            "score": 68
+            "score": 68,
+            "reason": "Meera는 <hl>TypeScript와 Vue</hl>를 사용합니다. 필수 기술인 React는 프로필에 없습니다."
           }
         ]
       },

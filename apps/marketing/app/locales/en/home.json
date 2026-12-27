@@ -12,7 +12,11 @@
     "ctaCandidate": "I'm looking for a role",
     "reassurance": "10 free credits for employers. Always free for professionals.",
     "skip": "Skip the walkthrough",
-    "sample": "Sample profile"
+    "sample": "Sample profile",
+    "shortlist": "Sample shortlist",
+    "match": "match",
+    "why": "Why this match",
+    "locked": "Unlock to see the resume, contact details and recording."
   },
   "proof": {
     "eyebrow": "Why LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "Frontend engineer · 7 yrs",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi has worked with <hl>React and TypeScript</hl> for seven years. The role calls for five."
           },
           {
             "name": "Arjun Mehta",
             "role": "React developer · 5 yrs",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun meets the <hl>five-year requirement</hl> and works with React. His profile doesn’t list TypeScript."
           },
           {
             "name": "Meera Shah",
             "role": "UI engineer · 6 yrs",
-            "score": 68
+            "score": 68,
+            "reason": "Meera uses <hl>TypeScript and Vue</hl>. The role requires React, which her profile doesn’t list."
           }
         ]
       },

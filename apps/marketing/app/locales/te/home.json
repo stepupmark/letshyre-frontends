@@ -12,7 +12,11 @@
     "ctaCandidate": "నేను ఉద్యోగం వెతుకుతున్నాను",
     "reassurance": "యజమానులకు 10 ఉచిత క్రెడిట్లు. నిపుణులకు ఎప్పుడూ ఉచితం.",
     "skip": "పరిచయాన్ని దాటవేయండి",
-    "sample": "నమూనా ప్రొఫైల్"
+    "sample": "నమూనా ప్రొఫైల్",
+    "shortlist": "నమూనా జాబితా",
+    "match": "సరిపోలిక",
+    "why": "ఈ స్కోరుకు కారణం",
+    "locked": "రెజ్యూమే, సంప్రదింపు వివరాలు, రికార్డింగ్ చూడటానికి అన్‌లాక్ చేయండి."
   },
   "proof": {
     "eyebrow": "LetsHyre ఎందుకు",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "ఫ్రంట్‌ఎండ్ ఇంజినీర్ · 7 సం.",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnaviకి <hl>React, TypeScript</hl>లో ఏడేళ్ల అనుభవం ఉంది. ఈ ఉద్యోగానికి ఐదేళ్లు అవసరం."
           },
           {
             "name": "Arjun Mehta",
             "role": "React డెవలపర్ · 5 సం.",
-            "score": 74
+            "score": 74,
+            "reason": "Arjunకి <hl>ఐదేళ్ల అనుభవం</hl> ఉంది. React వాడతారు. ప్రొఫైల్‌లో TypeScript లేదు."
           },
           {
             "name": "Meera Shah",
             "role": "UI ఇంజినీర్ · 6 సం.",
-            "score": 68
+            "score": 68,
+            "reason": "Meera <hl>TypeScript, Vue</hl> వాడతారు. ఉద్యోగానికి అవసరమైన React ప్రొఫైల్‌లో లేదు."
           }
         ]
       },

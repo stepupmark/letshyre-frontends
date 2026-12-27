@@ -24,6 +24,25 @@ test("hero has one h1, both sign-up paths and stays light on a dark system", asy
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/)
 })
 
+test("hero shortlist switches the visible profile and match evidence", async ({
+  page,
+}) => {
+  await page.goto("/en", { waitUntil: "networkidle" })
+  const shortlist = page.getByRole("figure", { name: "Sample shortlist" })
+  await expect(shortlist.getByRole("button", { pressed: true })).toHaveText(
+    /Vyshnavi.*86%/
+  )
+
+  await shortlist.getByRole("button", { name: /Arjun/ }).press("Space")
+  await expect(shortlist.getByRole("button", { pressed: true })).toHaveText(
+    /Arjun.*74%/
+  )
+  await expect(shortlist.getByRole("heading", { level: 3 })).toHaveText(
+    "Arjun Mehta"
+  )
+  await expect(shortlist.getByText(/five-year requirement/)).toBeVisible()
+})
+
 test("section links do not reuse another page's scroll position", async ({
   page,
 }) => {

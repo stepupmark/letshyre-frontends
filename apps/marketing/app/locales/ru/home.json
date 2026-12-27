@@ -12,7 +12,11 @@
     "ctaCandidate": "Я ищу работу",
     "reassurance": "10 бесплатных кредитов для работодателей. Для специалистов всегда бесплатно.",
     "skip": "Пропустить обзор",
-    "sample": "Пример профиля"
+    "sample": "Пример профиля",
+    "shortlist": "Пример списка",
+    "match": "совпадение",
+    "why": "Почему такая оценка?",
+    "locked": "Откройте доступ к резюме, контактам и записи."
   },
   "proof": {
     "eyebrow": "Почему LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "Frontend-инженер · 7 лет",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi работает с <hl>React и TypeScript</hl> семь лет. Для вакансии нужно пять."
           },
           {
             "name": "Arjun Mehta",
             "role": "React-разработчик · 5 лет",
-            "score": 74
+            "score": 74,
+            "reason": "У Arjun есть нужные <hl>пять лет опыта</hl> и навыки React. В профиле нет TypeScript."
           },
           {
             "name": "Meera Shah",
             "role": "UI-инженер · 6 лет",
-            "score": 68
+            "score": 68,
+            "reason": "Meera использует <hl>TypeScript и Vue</hl>. В профиле не указан обязательный для вакансии React."
           }
         ]
       },

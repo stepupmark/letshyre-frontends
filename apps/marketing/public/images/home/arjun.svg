@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 225" fill="none" stroke="#12275a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+<defs>
+<pattern id="lh-halftone" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><circle cx="1" cy="1" r=".85" fill="#5989ed" stroke="none"/></pattern>
+<pattern id="lh-ink" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V6" stroke="#12275a" stroke-width="1.6"/></pattern>
+</defs>
+<circle cx="99" cy="118" r="89" fill="#dfecff" stroke="none"/>
+<circle cx="99" cy="118" r="89" fill="url(#lh-halftone)" opacity=".48" stroke="none"/>
+<path d="M9 72l18-9M13 46l17 7M31 29l7 15" stroke="#2555e2" stroke-width="2.5"/>
+<path d="M65 124L63 155L43 171L112 201L144 167L121 148L120 109Z" fill="#cf8965"/>
+<path d="M68 127L120 137L68 156Z" stroke="none" fill="#944f39"/>
+<path d="M49 83Q37 77 42 95Q46 105 55 105L68 126Q95 151 118 139L141 114L144 94Q157 70 140 79L131 46L60 47Z" fill="#e5a47c"/>
+<path d="M51 84Q27 65 42 49Q30 31 57 29Q54 5 79 17Q96 0 110 17Q128 8 130 26Q158 27 147 48Q158 58 143 85L134 80L125 50Q103 61 75 51Q73 65 57 61L56 84Z" fill="#11265c"/>
+<path d="M49 52Q39 33 66 38Q62 20 84 27Q96 12 108 31M85 45Q107 32 117 45M136 38Q146 45 136 56" stroke="#7794d8"/>
+<path d="M53 89Q63 116 85 118Q99 106 118 117Q133 112 143 90L140 116Q118 153 92 142Q66 133 58 112Z" fill="#20376b"/>
+<path d="M90 120Q102 128 114 119" stroke="#fff0ca" stroke-width="3"/>
+<path d="M65 73Q78 67 90 73M111 72Q124 68 132 72" stroke-width="3"/>
+<path d="M101 83L97 102L107 103M56 80L63 83M97 84Q102 79 107 84" stroke-width="2"/>
+<rect x="62" y="76" width="34" height="21" rx="7" stroke-width="2.5"/><rect x="107" y="76" width="31" height="21" rx="7" stroke-width="2.5"/>
+<circle cx="82" cy="85" r="3" fill="#12275a"/><circle cx="120" cy="85" r="3" fill="#12275a"/>
+<path d="M0 225L11 187Q19 173 65 150Q98 187 124 149Q176 167 186 187L199 225" fill="#2158de"/>
+<path d="M54 156Q102 207 135 154M24 195L35 225M175 190L166 225" stroke="#bcd9ff" stroke-width="4"/>
+<path d="M10 201H189M5 213H194" stroke="#bcd9ff" stroke-width="2"/>
+</svg>

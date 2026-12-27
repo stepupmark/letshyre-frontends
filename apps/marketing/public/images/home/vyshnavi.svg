@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 225" fill="none" stroke="#12275a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+<defs>
+<pattern id="lh-halftone" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><circle cx="1" cy="1" r=".85" fill="#5989ed" stroke="none"/></pattern>
+<pattern id="lh-ink" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V6" stroke="#12275a" stroke-width="1.6"/></pattern>
+</defs>
+<circle cx="99" cy="118" r="89" fill="#dfecff" stroke="none"/>
+<circle cx="99" cy="118" r="89" fill="url(#lh-halftone)" opacity=".48" stroke="none"/>
+<path d="M9 72l18-9M13 46l17 7M31 29l7 15" stroke="#2555e2" stroke-width="2.5"/>
+<path d="M14 195Q5 172 26 146C59 106 22 55 67 30C91 15 130 22 142 49C162 72 143 93 160 118C174 140 174 173 166 191Z" fill="#11265c"/>
+<path d="M38 165C68 140 41 69 74 41M26 167C48 137 39 89 50 70M143 91Q137 115 157 139M53 153Q74 113 60 80" stroke="#6081c9" stroke-width="1"/>
+<path d="M73 109L73 147L53 160L101 218L137 159L112 142L113 109Z" fill="#efb386"/>
+<path d="M73 117Q91 144 111 139L73 160Z" fill="#bf7152" stroke="none"/>
+<path d="M67 87Q51 72 55 95Q58 108 70 106C75 121 97 137 112 135Q126 133 134 110L139 80L132 54Q122 45 107 44Q99 64 67 70Z" fill="#ffd3a9"/>
+<path d="M66 79Q66 115 94 127Q75 116 69 103Q55 103 57 88Z" fill="#e59670" stroke="none"/>
+<path d="M58 88Q62 86 65 95M85 78Q95 72 104 77M121 76Q130 73 135 78" stroke-width="2.5"/>
+<path d="M86 86Q96 81 102 86M121 85Q129 82 134 86M115 85L119 100L112 102M101 111Q110 117 122 109M109 119L115 118"/>
+<path d="M57 74Q87 65 105 41Q124 49 141 61Q134 34 110 33C86 25 63 48 57 74" fill="#11265c" stroke="none"/>
+<path d="M68 58Q91 44 96 34M58 65Q74 40 85 37M114 36L132 49" stroke="#7497de" stroke-width="1"/>
+<path d="M82 95l10-2M124 94l6-1" stroke="#dd886c" stroke-width="3"/>
+<circle cx="97" cy="86" r="2.7" fill="#12275a"/><circle cx="129" cy="85" r="2.6" fill="#12275a"/>
+<ellipse cx="64" cy="108" rx="5" ry="8" stroke="#ffce5b" stroke-width="3"/>
+<path d="M0 225L11 191Q17 173 67 151L96 167L117 146Q174 163 183 194L195 225" fill="#235cea"/>
+<path d="M66 149L98 166L115 145L107 225H99Z" fill="#fff9eb"/>
+<path d="M66 143L38 171L60 177L49 190L88 225H101L78 163ZM115 142L129 156L146 172L128 177L141 190L116 225H106Z" fill="#94beff"/>
+<path d="M29 225L36 199L45 225M158 225L164 195L179 225" fill="url(#lh-ink)"/>
+</svg>

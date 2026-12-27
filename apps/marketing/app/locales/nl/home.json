@@ -12,7 +12,11 @@
     "ctaCandidate": "Ik zoek werk",
     "reassurance": "10 gratis credits voor werkgevers. Altijd gratis voor professionals.",
     "skip": "Rondleiding overslaan",
-    "sample": "Voorbeeldprofiel"
+    "sample": "Voorbeeldprofiel",
+    "shortlist": "Voorbeeldlijst",
+    "match": "match",
+    "why": "Waarom deze score?",
+    "locked": "Ontgrendel het cv, de contactgegevens en de opname."
   },
   "proof": {
     "eyebrow": "Waarom LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "Frontend engineer · 7 jaar",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi werkt al zeven jaar met <hl>React en TypeScript</hl>. Vijf jaar is vereist."
           },
           {
             "name": "Arjun Mehta",
             "role": "React-ontwikkelaar · 5 jaar",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun heeft de vereiste <hl>vijf jaar ervaring</hl> en gebruikt React. TypeScript ontbreekt op zijn profiel."
           },
           {
             "name": "Meera Shah",
             "role": "UI-engineer · 6 jaar",
-            "score": 68
+            "score": 68,
+            "reason": "Meera gebruikt <hl>TypeScript en Vue</hl>. De functie vereist React, dat niet op haar profiel staat."
           }
         ]
       },

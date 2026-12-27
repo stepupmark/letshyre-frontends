@@ -12,7 +12,11 @@
     "ctaCandidate": "Busco un puesto",
     "reassurance": "10 créditos gratis para empresas. Siempre gratis para profesionales.",
     "skip": "Saltar el recorrido",
-    "sample": "Perfil de ejemplo"
+    "sample": "Perfil de ejemplo",
+    "shortlist": "Lista de ejemplo",
+    "match": "afinidad",
+    "why": "Motivo de la puntuación",
+    "locked": "Desbloquea el CV, los datos de contacto y la grabación."
   },
   "proof": {
     "eyebrow": "Por qué LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "Ingeniera frontend · 7 años",
-            "score": 86
+            "score": 86,
+            "reason": "Vyshnavi lleva siete años con <hl>React y TypeScript</hl>. El puesto exige cinco."
           },
           {
             "name": "Arjun Mehta",
             "role": "Desarrollador React · 5 años",
-            "score": 74
+            "score": 74,
+            "reason": "Arjun tiene los <hl>cinco años de experiencia</hl> requeridos y usa React. Su perfil no menciona TypeScript."
           },
           {
             "name": "Meera Shah",
             "role": "Ingeniera UI · 6 años",
-            "score": 68
+            "score": 68,
+            "reason": "Meera usa <hl>TypeScript y Vue</hl>. El puesto exige React, que no figura en su perfil."
           }
         ]
       },

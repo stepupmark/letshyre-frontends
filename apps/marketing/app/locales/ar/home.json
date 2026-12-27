@@ -12,7 +12,11 @@
     "ctaCandidate": "أبحث عن وظيفة",
     "reassurance": "10 وحدات رصيد مجانية لأصحاب العمل. ومجاني دائمًا للمهنيين.",
     "skip": "تخطي الجولة",
-    "sample": "ملف تجريبي"
+    "sample": "ملف تجريبي",
+    "shortlist": "قائمة تجريبية",
+    "match": "تطابق",
+    "why": "سبب التطابق",
+    "locked": "افتح الملف لعرض السيرة الذاتية وبيانات الاتصال والتسجيل."
   },
   "proof": {
     "eyebrow": "لماذا LetsHyre",
@@ -80,17 +84,20 @@
           {
             "name": "Vyshnavi Rao",
             "role": "مهندسة واجهات أمامية · 7 سنوات",
-            "score": 86
+            "score": 86,
+            "reason": "لدى Vyshnavi سبع سنوات من الخبرة في <hl>React وTypeScript</hl> والمطلوب خمس سنوات."
           },
           {
             "name": "Arjun Mehta",
             "role": "مطوّر React · 5 سنوات",
-            "score": 74
+            "score": 74,
+            "reason": "لدى Arjun خبرة <hl>خمس سنوات</hl> ويستخدم React. لم يذكر TypeScript في ملفه."
           },
           {
             "name": "Meera Shah",
             "role": "مهندسة واجهات · 6 سنوات",
-            "score": 68
+            "score": 68,
+            "reason": "تستخدم Meera ‏<hl>TypeScript وVue</hl>. تتطلب الوظيفة React ولم تذكره في ملفها."
           }
         ]
       },
