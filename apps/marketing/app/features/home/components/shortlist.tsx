@@ -1,12 +1,22 @@
-import { Trans, useTranslation } from "@workspace/i18n/react"
+import { useTranslation } from "@workspace/i18n/react"
 import { FolderClosedIcon, LockIcon } from "lucide-react"
 import { useState } from "react"
 
 const portraits = ["vyshnavi", "arjun", "meera"]
-const highlight = {
-  hl: (
-    <mark className="bg-transparent bg-linear-to-b from-transparent from-55% to-brand/15 to-55% font-semibold text-inherit" />
-  ),
+
+function MatchReason({ text }: { text: string }) {
+  return text.split(/<hl>(.*?)<\/hl>/g).map((part, index) =>
+    index % 2 === 0 ? (
+      part
+    ) : (
+      <mark
+        key={index}
+        className="bg-transparent bg-linear-to-b from-transparent from-55% to-brand/15 to-55% font-semibold text-inherit"
+      >
+        {part}
+      </mark>
+    )
+  )
 }
 
 export function Shortlist() {
@@ -115,7 +125,7 @@ export function Shortlist() {
                       {t("hero.why")}
                     </strong>
                     <p className="mt-1 text-[clamp(0.9375rem,3.2cqw,1.0625rem)] leading-relaxed text-pretty">
-                      <Trans t={t} defaults={reason} components={highlight} />
+                      <MatchReason text={reason} />
                     </p>
                   </div>
                 </div>

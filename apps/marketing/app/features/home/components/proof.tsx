@@ -112,7 +112,9 @@ function Stage({
   )
 
   return (
-    <li className="pin:contents unpin:reveal unpin:sm:grid unpin:sm:grid-cols-2 unpin:sm:items-center unpin:sm:gap-6 unpin:lg:block">
+    <li
+      className={`${still && index > 0 ? "pin:hidden" : "pin:contents"} unpin:reveal unpin:sm:grid unpin:sm:grid-cols-2 unpin:sm:items-center unpin:sm:gap-6 unpin:lg:block`}
+    >
       {photo ? (
         <m.div
           style={still ? undefined : { opacity }}
@@ -124,6 +126,7 @@ function Stage({
           >
             <Photo
               name={photo}
+              lazy={still}
               alt={alt}
               sizes="(min-width: 64rem) 40rem, (min-width: 40rem) 50vw, 100vw"
               className="aspect-4/3"

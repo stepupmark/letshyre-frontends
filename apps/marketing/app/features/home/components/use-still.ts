@@ -3,7 +3,6 @@ import { useSyncExternalStore } from "react"
 const reduced = "(prefers-reduced-motion: reduce)"
 // Keep in sync with the unpin variant in app.css.
 const unpinned = `(width < 64rem), (height < 42rem), ${reduced}`
-const never = () => false
 
 function subscribeTo(query: string) {
   return (onChange: () => void) => {
@@ -22,6 +21,7 @@ export function useStill(onlyWhenPinned: boolean) {
   return useSyncExternalStore(
     onlyWhenPinned ? watchUnpinned : watchReduced,
     () => window.matchMedia(onlyWhenPinned ? unpinned : reduced).matches,
-    never
+    // Start with stacked scenes so phones can reuse the prerendered content.
+    () => onlyWhenPinned
   )
 }

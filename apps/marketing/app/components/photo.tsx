@@ -1,4 +1,5 @@
 import { cn } from "@workspace/ui/lib/utils"
+import { preload } from "react-dom"
 
 import { type PhotoName, photoSize, photoSrcSet } from "@/lib/photos"
 
@@ -19,14 +20,20 @@ export function Photo({
   className?: string
 }) {
   const { width, height } = photoSize(name)
+  const avif = photoSrcSet(name, "avif")
+  if (priority) {
+    preload(`/images/${name}-${width}.avif`, {
+      as: "image",
+      type: "image/avif",
+      imageSrcSet: avif,
+      imageSizes: sizes,
+      fetchPriority: "high",
+    })
+  }
 
   return (
     <picture className={cn("block overflow-hidden bg-muted", className)}>
-      <source
-        type="image/avif"
-        srcSet={photoSrcSet(name, "avif")}
-        sizes={sizes}
-      />
+      <source type="image/avif" srcSet={avif} sizes={sizes} />
       <img
         src={`/images/${name}-${width}.webp`}
         srcSet={photoSrcSet(name, "webp")}

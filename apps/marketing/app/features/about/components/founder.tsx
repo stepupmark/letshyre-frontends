@@ -14,7 +14,7 @@ export function Founder() {
       <Photo
         name="about/prathyusha-galidevara"
         alt={founder.name}
-        sizes="(min-width: 28rem) 24rem, 100vw"
+        sizes="(min-width: 26rem) 24rem, calc(100vw - 2rem)"
         priority
         className="aspect-square"
       />
