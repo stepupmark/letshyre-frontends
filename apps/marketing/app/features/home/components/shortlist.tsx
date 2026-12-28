@@ -34,7 +34,7 @@ export function Shortlist() {
           <FolderClosedIcon aria-hidden className="size-4 shrink-0" />
           {t("hero.shortlist")}
         </figcaption>
-        <div className="rounded-e-2xl rounded-es-2xl bg-brand-text bg-linear-165 from-brand-text from-10% to-foreground/30 px-2 pb-2 @sm:px-3 @sm:pb-3">
+        <div className="rounded-e-2xl rounded-es-2xl bg-brand-text from-brand-text from-10% to-foreground/30 px-2 pb-2 sm:bg-linear-165 @sm:px-3 @sm:pb-3">
           <div className="flex items-center justify-between gap-2 px-2 py-4 max-md:pe-14 @sm:py-5">
             <h2 className="text-[clamp(1.0625rem,4.3cqw,1.5rem)] leading-tight font-semibold tracking-tight">
               {t("journey.cards.job.title")}

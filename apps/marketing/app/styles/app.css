@@ -862,10 +862,14 @@
   top: 1.15rem;
   rotate: -4deg;
   border: 1px solid #b1c9f4;
-  background:
-    repeating-linear-gradient(90deg, #a4bce5 0 1px, transparent 1px 8px) right
-      1rem top 8px/4rem 9px no-repeat,
-    linear-gradient(#f5f9ff, #c1d7ff);
+  background: #dae6ff;
+
+  @media (width >= 40rem) {
+    background:
+      repeating-linear-gradient(90deg, #a4bce5 0 1px, transparent 1px 8px) right
+        1rem top 8px/4rem 9px no-repeat,
+      linear-gradient(#f5f9ff, #c1d7ff);
+  }
 }
 
 .shortlist-folder:dir(rtl) figcaption::after,
