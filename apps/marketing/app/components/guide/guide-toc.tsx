@@ -124,6 +124,16 @@ export function ChapterLinks({
   )
 }
 
+function revealCurrentChapter(panel: HTMLDivElement | null) {
+  if (!panel || panel.scrollHeight <= panel.clientHeight) return
+  const link = panel.querySelector<HTMLElement>('[aria-current="location"]')
+  if (!link) return
+  const top = link.offsetTop - panel.scrollTop
+  if (top < 0 || top + link.offsetHeight > panel.clientHeight) {
+    panel.scrollTop = link.offsetTop - panel.clientHeight / 2
+  }
+}
+
 export function ChapterToc({
   label,
   groups,
@@ -140,16 +150,12 @@ export function ChapterToc({
   )
   const current = items.find((item) => item.anchor === active)
   const menu = useRef<HTMLDetailsElement>(null)
+  const mobileList = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const panel = list.current
-    const link = panel?.querySelector<HTMLElement>('[aria-current="location"]')
-    if (!panel || !link || panel.scrollHeight <= panel.clientHeight) return
-    const top = link.offsetTop - panel.scrollTop
-    if (top < 0 || top + link.offsetHeight > panel.clientHeight) {
-      panel.scrollTop = link.offsetTop - panel.clientHeight / 2
-    }
+    revealCurrentChapter(list.current)
+    if (menu.current?.open) revealCurrentChapter(mobileList.current)
   }, [active])
 
   function close() {
@@ -187,7 +193,14 @@ export function ChapterToc({
         aria-label={label}
         className="sticky top-16 z-20 flex items-center self-start border-b bg-background lg:top-22 lg:block lg:border-0 print:hidden [&_a[aria-current]]:border-brand [&_a[aria-current]]:text-brand-text [&_li>a]:border-s-3 [&_li>a]:border-transparent [&_li>a]:font-medium"
       >
-        <details ref={menu} className="group min-w-0 flex-1 lg:hidden">
+        <details
+          ref={menu}
+          className="group min-w-0 flex-1 lg:hidden"
+          onToggle={(event) => {
+            if (event.currentTarget.open)
+              revealCurrentChapter(mobileList.current)
+          }}
+        >
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-semibold focus-visible:ring-2 [&::-webkit-details-marker]:hidden">
             <span className="truncate">
               {current && current !== items[0] ? current.label : label}
@@ -197,7 +210,10 @@ export function ChapterToc({
               className="size-4 shrink-0 group-open:rotate-180"
             />
           </summary>
-          <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-xl border bg-background p-2 shadow-lg [&_a]:flex [&_a]:min-h-11 [&_a]:items-center">
+          <div
+            ref={mobileList}
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-xl border bg-background p-2 shadow-lg [&_a]:flex [&_a]:min-h-11 [&_a]:items-center"
+          >
             <TocLinks groups={groups} active={active} onNavigate={close} />
           </div>
         </details>
