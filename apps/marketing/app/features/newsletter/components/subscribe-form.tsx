@@ -25,7 +25,11 @@ export default function SubscribeForm({ id }: { id: string }) {
       {!subscription.isSuccess && (
         <NewsletterFields
           id={id}
-          input={register("email")}
+          input={register("email", {
+            onChange: () => {
+              if (subscription.isError) subscription.reset()
+            },
+          })}
           error={error}
           pending={subscription.isPending}
           onSubmit={(event) => {

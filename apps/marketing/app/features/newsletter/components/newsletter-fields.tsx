@@ -41,6 +41,7 @@ export function NewsletterFields({
             id={`${id}-email`}
             type="email"
             disabled={!onSubmit}
+            readOnly={pending}
             autoComplete="email"
             inputMode="email"
             placeholder={t("newsletter.emailPlaceholder")}
