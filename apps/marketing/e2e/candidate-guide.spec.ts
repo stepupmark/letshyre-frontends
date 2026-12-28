@@ -2,13 +2,24 @@ import { expect, test } from "./fixtures.ts"
 
 const URL = "/en/candidate-guide"
 
-test("chapter list jumps to a chapter and marks it", async ({ page }) => {
+test.use({ hasTouch: true })
+
+test("chapter list jumps to a chapter and marks it", async ({
+  page,
+  browserName,
+}) => {
+  if (browserName === "webkit")
+    await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(URL)
   const toc = page.getByRole("navigation", { name: "In this guide" })
   const toggle = toc.locator("summary")
-  if (await toggle.isVisible()) await toggle.click()
   const link = toc.getByRole("link", { name: "Pass the checks" })
-  await link.click()
+  if (await toggle.isVisible()) {
+    await toggle.tap()
+    await link.tap()
+  } else {
+    await link.click()
+  }
   await expect(page).toHaveURL(/#pass-the-checks$/)
   await expect(
     page.getByRole("heading", { level: 2, name: "Pass the checks" })

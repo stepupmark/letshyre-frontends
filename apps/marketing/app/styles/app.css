@@ -825,8 +825,8 @@
   color: var(--shiki-dark);
 }
 
-@utility shortlist-folder {
-  filter: drop-shadow(0 16px 18px #17398624);
+.shortlist-folder > div {
+  box-shadow: 0 16px 36px #17398624;
 }
 
 .shortlist-folder figcaption::after {

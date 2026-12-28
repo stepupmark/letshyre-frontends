@@ -5,6 +5,8 @@ const marketingPaths: string[] = [
   PAGES.download.path,
   PAGES.pricing.path,
   PAGES.about.path,
+  PAGES.candidateGuide.path,
+  PAGES.employerGuide.path,
 ]
 
 export function prioritizeEntry(html: string, path: string) {

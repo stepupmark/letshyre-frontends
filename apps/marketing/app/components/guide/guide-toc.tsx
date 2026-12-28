@@ -33,6 +33,10 @@ function TocLink({
   return (
     <a
       href={`#${anchor}`}
+      onMouseDown={(event) => {
+        // Keep WebKit from blurring the menu before a tap activates the link.
+        if (onNavigate) event.preventDefault()
+      }}
       onClick={onNavigate}
       aria-current={anchor === active ? "location" : undefined}
       className="block rounded-md px-2 py-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-[current=location]:bg-brand/10 aria-[current=location]:font-medium aria-[current=location]:text-foreground"
