@@ -59,7 +59,7 @@
     "verified": "Verificado",
     "scorecard": "Evaluación",
     "emptyTitle": "Aún no has desbloqueado a nadie",
-    "emptyBody": "Desbloquea a un candidato desde la reserva o una lista de candidaturas para ver sus datos aquí.",
+    "emptyBody": "Desbloquea a alguien desde la reserva de candidatos o desde Buscar candidatos para ver aquí sus datos.",
     "toPool": "Abrir la reserva de candidatos",
     "payRead": "Salario actual {{now}}, esperado {{next}}, en lakhs al año",
     "notShared": "no indicado",

@@ -9,10 +9,11 @@ import { findNav, type Area, type Crumb } from "../lib/nav"
 export function SectionTitle({ area }: { area: Area }) {
   const { t } = useTranslation("shell")
   const { pathname } = useLocation()
-  const key = useMatches()
-    .map((match) => (match.handle as Crumb | undefined)?.crumb)
-    .findLast((crumb) => crumb !== undefined)
-  if (!key) return null
+  const handle = useMatches()
+    .map((match) => match.handle as Crumb | undefined)
+    .findLast((item) => item?.crumb !== undefined)
+  const key = handle?.crumb
+  if (!key || handle.ownBack) return null
 
   const found = findNav(area, key)
   const label = t(`nav.${key}`)

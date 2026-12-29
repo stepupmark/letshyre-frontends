@@ -3,10 +3,10 @@ import { Badge } from "@workspace/ui/components/badge"
 import * as m from "motion/react-m"
 import { useId, type ReactNode } from "react"
 
+import { formatDate } from "@/lib/date"
 import { joinFacts } from "@/lib/facts"
 import { duration, ease } from "@/lib/motion"
 
-import { dateLabel } from "../lib/format"
 import {
   EMPLOYMENT_TYPES,
   experienceText,
@@ -71,7 +71,7 @@ export function JobView({
     },
     {
       label: t("detail.facts.applyBy"),
-      value: dateLabel(values.deadline, locale) ?? "",
+      value: formatDate(values.deadline, locale) ?? "",
     },
   ].filter((fact) => fact.value)
 
@@ -139,7 +139,7 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-base font-semibold tracking-tight">
+      <h2 id={id} className="text-lg font-semibold tracking-tight">
         {title}
       </h2>
       {children}

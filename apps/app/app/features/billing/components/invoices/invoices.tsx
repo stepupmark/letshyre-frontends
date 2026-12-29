@@ -13,7 +13,7 @@ import { EmptyState } from "@/components/empty-state"
 import { useDetailParam } from "@/hooks/use-detail-param"
 import { buttonLink } from "@/lib/button-link"
 
-import { invoiceCount, invoiceTotals } from "../../lib/invoices"
+import { awaitsInvoice, invoiceCount, invoiceTotals } from "../../lib/invoices"
 import { formatRupees } from "../../lib/money"
 import { invoicesQuery } from "../../queries/billing.queries"
 import type { Invoice } from "../../schemas/billing.schema"
@@ -121,7 +121,10 @@ export function Invoices() {
         }}
         title={t("receipt.title")}
         description={
-          shown ? (shown.number ?? t("invoiceList.preparing")) : undefined
+          shown?.number ??
+          (shown && awaitsInvoice(shown)
+            ? t("invoiceList.preparing")
+            : undefined)
         }
         position={
           rows && index >= 0

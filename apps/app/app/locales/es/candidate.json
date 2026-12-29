@@ -47,7 +47,8 @@
     "background": "Trayectoria",
     "currentPay": "Salario actual",
     "expectedPay": "Salario esperado",
-    "desiredPay": "Salario deseado"
+    "desiredPay": "Salario deseado",
+    "places": "Ubicaciones preferidas"
   },
   "scorecard": {
     "title": "Ficha de evaluación",

@@ -51,13 +51,13 @@ export function JobApplicants({ jobId }: { jobId: string }) {
           ref={heading}
           id={headingId}
           tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none"
+          className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none sm:text-3xl"
         >
           {t("applicants.title")}
         </h1>
         <p
           aria-live="polite"
-          className="min-h-5 text-sm text-muted-foreground tabular-nums"
+          className="min-h-6 text-muted-foreground tabular-nums"
         >
           {total === undefined || total === null
             ? null

@@ -20,9 +20,11 @@ const SKILLS = 4
 export function LatestScorecard({
   item,
   enter,
+  variant = "default",
 }: {
   item: ScorecardItem
   enter: boolean
+  variant?: "default" | "outline"
 }) {
   const { t } = useTranslation("candidate")
   const locale = useLocale()
@@ -87,7 +89,10 @@ export function LatestScorecard({
           })}
           onPointerEnter={prefetch}
           onFocus={prefetch}
-          className={buttonLink({ className: "group max-sm:h-11" })}
+          className={buttonLink({
+            variant,
+            className: "group max-sm:h-11",
+          })}
         >
           {t("list.open")}
           <span className="sr-only">{role}</span>

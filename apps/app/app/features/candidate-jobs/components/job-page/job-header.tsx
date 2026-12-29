@@ -18,7 +18,7 @@ export function JobHeader({ job }: { job: JobDetail }) {
   const locale = useLocale()
   const location = useLocation()
   const back = backOf(location.state)
-  const facts = useJobFacts({ ...job, location: job.city ?? job.location })
+  const facts = useJobFacts(job)
   const company = companyOf(job)
   const closing = closingInDays(job)
 
@@ -31,7 +31,7 @@ export function JobHeader({ job }: { job: JobDetail }) {
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <h1
             tabIndex={-1}
-            className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none"
+            className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none sm:text-3xl"
           >
             {job.title ?? t("untitled")}
           </h1>
@@ -39,13 +39,13 @@ export function JobHeader({ job }: { job: JobDetail }) {
             {company && (
               <span className="flex min-w-0 items-center gap-1.5 font-medium text-foreground">
                 <Building2 aria-hidden="true" className="size-4 shrink-0" />
-                {company}
+                <span className="min-w-0">{company}</span>
               </span>
             )}
             {facts.location && (
               <span className="flex min-w-0 items-center gap-1.5">
                 <MapPin aria-hidden="true" className="size-4 shrink-0" />
-                {facts.location}
+                <span className="min-w-0">{facts.location}</span>
               </span>
             )}
           </p>

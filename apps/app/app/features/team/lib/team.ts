@@ -20,17 +20,32 @@ export const initials = (name: string) =>
     .map((part) => part[0]?.toUpperCase())
     .join("")
 
-const LETTERS = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-// the largest multiple of LETTERS.length under 256, so every letter is equally likely
-const LIMIT = 256 - (256 % LETTERS.length)
+const SETS = [
+  "abcdefghijkmnpqrstuvwxyz",
+  "ABCDEFGHJKLMNPQRSTUVWXYZ",
+  "23456789",
+  "!@#%&*+-?",
+]
 
-export function generatePassword(length = 14) {
-  let out = ""
-  while (out.length < length) {
-    for (const byte of crypto.getRandomValues(new Uint8Array(length))) {
-      if (byte < LIMIT && out.length < length)
-        out += LETTERS.charAt(byte % LETTERS.length)
-    }
+/** Every index under `size` is equally likely. */
+function randomIndex(size: number) {
+  const limit = 256 - (256 % size)
+  for (;;) {
+    const [byte = 0] = crypto.getRandomValues(new Uint8Array(1))
+    if (byte < limit) return byte % size
   }
-  return out
+}
+
+/** One character of every kind the password rules ask for, the rest from all of them, shuffled. */
+export function generatePassword(length = 14) {
+  const all = SETS.join("")
+  const out = Array.from({ length }, (_, i) => {
+    const set = SETS[i] ?? all
+    return set.charAt(randomIndex(set.length))
+  })
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randomIndex(i + 1)
+    ;[out[i], out[j]] = [out[j] ?? "", out[i] ?? ""]
+  }
+  return out.join("")
 }

@@ -22,7 +22,6 @@
     "name": "Nombre completo",
     "email": "Correo del trabajo",
     "password": "Contraseña",
-    "passwordHint": "Al menos 8 caracteres. Compártela en privado.",
     "generate": "Generar",
     "add": "Añadir miembro",
     "save": "Guardar cambios",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Introduce el nombre completo (de 2 a 100 caracteres).",
-    "email": "Introduce un correo válido.",
-    "password": "Usa de 8 a 50 caracteres."
+    "email": "Introduce un correo válido."
   },
   "toast": {
     "added": "{{name}} añadido",

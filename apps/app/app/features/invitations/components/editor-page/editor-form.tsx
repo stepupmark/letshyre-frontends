@@ -122,7 +122,7 @@ export function EditorForm({
             template.name
           ) : (
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {template.name}
+              <span className="min-w-0">{template.name}</span>
               <StatusBadge tone="neutral">{t("library.starter")}</StatusBadge>
             </span>
           )

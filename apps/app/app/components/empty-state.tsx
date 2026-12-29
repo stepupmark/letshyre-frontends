@@ -16,17 +16,28 @@ export function EmptyState({
   description,
   action,
   art,
+  page = false,
 }: {
   title: string
   description: string
   action?: ReactNode
   art?: ReactNode
+  /** it stands in for the whole page, so its title is the h1 */
+  page?: boolean
 }) {
   return (
     <Empty className="border">
       <EmptyHeader>
         {art && <EmptyMedia>{art}</EmptyMedia>}
-        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyTitle>
+          {page ? (
+            <h1 tabIndex={-1} className="outline-none">
+              {title}
+            </h1>
+          ) : (
+            title
+          )}
+        </EmptyTitle>
         <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>
       {action && <EmptyContent>{action}</EmptyContent>}

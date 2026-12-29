@@ -18,13 +18,12 @@ export function HiringSummary({
   caughtUp: boolean
 }) {
   const { t } = useTranslation("dashboard")
-  const locale = useLocale()
   const id = useId()
   const jobs = href("/employer/jobs")
   const figures = [
     { key: "open", value: openJobs, to: `${jobs}?status=open` },
     { key: "closed", value: closedJobs, to: `${jobs}?status=closed` },
-    { key: "applications", value: applications, to: jobs },
+    { key: "applications", value: applications, to: null },
   ] as const
 
   return (
@@ -46,20 +45,35 @@ export function HiringSummary({
       <ul className="grid grid-cols-3 divide-x overflow-hidden rounded-lg border bg-card rtl:divide-x-reverse">
         {figures.map((figure) => (
           <li key={figure.key}>
-            <AppLink
-              to={figure.to}
-              className="group flex h-full flex-col gap-1 p-3 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:p-5"
-            >
-              <span className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
-                <AnimatedNumber value={figure.value} locale={locale} from={0} />
-              </span>
-              <span className="text-xs text-pretty text-muted-foreground group-hover:text-foreground sm:text-sm">
-                {t(`stats.${figure.key}`)}
-              </span>
-            </AppLink>
+            {figure.to ? (
+              <AppLink
+                to={figure.to}
+                className="group flex h-full flex-col gap-1 p-3 transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 sm:p-5"
+              >
+                <Figure value={figure.value} label={t(`stats.${figure.key}`)} />
+              </AppLink>
+            ) : (
+              <div className="flex h-full flex-col gap-1 p-3 sm:p-5">
+                <Figure value={figure.value} label={t(`stats.${figure.key}`)} />
+              </div>
+            )}
           </li>
         ))}
       </ul>
     </section>
+  )
+}
+
+function Figure({ value, label }: { value: number; label: string }) {
+  const locale = useLocale()
+  return (
+    <>
+      <span className="text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
+        <AnimatedNumber value={value} locale={locale} from={0} />
+      </span>
+      <span className="text-xs text-pretty text-muted-foreground group-hover:text-foreground sm:text-sm">
+        {label}
+      </span>
+    </>
   )
 }

@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Lamaran saya",
-    "lead": "Status setiap lamaran dan langkah selanjutnya.",
+    "lead": "Lowongan yang sudah Anda lamar.",
     "stages": "Tahap lamaran",
     "countFailed": "Jumlah gagal dimuat",
     "find": "Cari di halaman ini",
@@ -88,7 +88,7 @@
     "filteredBody": "Hapus salah satunya, atau hapus semuanya.",
     "Applied": {
       "title": "Belum ada lamaran",
-      "body": "Lowongan yang Anda lamar muncul di sini, lengkap dengan statusnya."
+      "body": "Lowongan yang Anda lamar muncul di sini."
     },
     "Shortlisted": {
       "title": "Belum masuk daftar pendek",
@@ -156,5 +156,15 @@
     "notFoundTitle": "Lowongan ini tidak tersedia",
     "notFoundBody": "Pemberi kerja mungkin sudah mengisi atau menghapusnya.",
     "errorTitle": "Lowongan ini gagal dimuat"
+  },
+  "home": {
+    "title": "Beranda",
+    "lead": "Langkah berikutnya dan aktivitas terbaru Anda.",
+    "nextStep": "Langkah Anda berikutnya",
+    "applyTitle": "Lamar sebuah lowongan",
+    "applyBody": "Anda sudah menyelesaikan wawancara AI, jadi Anda bisa melamar lowongan mana pun yang masih dibuka.",
+    "applied": "Lowongan yang sudah Anda lamar",
+    "newJobs": "Lowongan baru",
+    "seeAll": "Lihat semua"
   }
 }

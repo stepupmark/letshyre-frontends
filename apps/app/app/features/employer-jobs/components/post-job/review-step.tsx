@@ -109,7 +109,7 @@ export function ReviewStep({
           className="settle flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:p-6"
         >
           <div className="flex flex-col gap-1">
-            <h2 className="text-base font-semibold text-brand-text">
+            <h2 className="text-lg font-semibold text-brand-text">
               {t("post.reattach.title")}
             </h2>
             <p className="text-sm text-pretty text-muted-foreground">
@@ -138,22 +138,20 @@ export function ReviewStep({
         </ErrorAlert>
       )}
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">
-        <Button type="submit" size="lg" disabled={post.isPending}>
-          {post.isPending && <Spinner />}
-          {post.isPending ? t("post.submitting") : t("post.submit")}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          onClick={() => {
-            setPreviewing(true)
-          }}
-        >
-          <Eye />
-          {t("post.preview")}
-        </Button>
+      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">
+        <div className="me-auto flex items-center gap-3">
+          <DraftSaved saves={saves} />
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={onStartOver}
+          >
+            <RotateCcw />
+            {t("post.startOver")}
+          </Button>
+        </div>
         {unresolved.length > 0 && (
           <Button
             type="button"
@@ -167,19 +165,21 @@ export function ReviewStep({
             {t("post.needsAttention", { count: unresolved.length })}
           </Button>
         )}
-        <div className="ms-auto flex items-center gap-3">
-          <DraftSaved saves={saves} />
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground"
-            onClick={onStartOver}
-          >
-            <RotateCcw />
-            {t("post.startOver")}
-          </Button>
-        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          onClick={() => {
+            setPreviewing(true)
+          }}
+        >
+          <Eye />
+          {t("post.preview")}
+        </Button>
+        <Button type="submit" size="lg" disabled={post.isPending}>
+          {post.isPending && <Spinner />}
+          {post.isPending ? t("post.submitting") : t("post.submit")}
+        </Button>
       </div>
 
       <Sheet open={previewing} onOpenChange={setPreviewing}>

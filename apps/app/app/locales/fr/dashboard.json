@@ -1,6 +1,5 @@
 {
   "title": "Tableau de bord",
-  "postJob": "Publier une offre",
   "attention": {
     "heading": "À traiter",
     "addCredits": "Ajouter des crédits",
@@ -29,6 +28,14 @@
     "clear": {
       "title": "Vous êtes à jour.",
       "body": "Rien ne requiert votre attention pour le moment."
+    },
+    "extend": "Prolonger la date limite",
+    "closing": {
+      "today": "{{job}} se clôture aujourd'hui",
+      "title_one": "{{job}} se clôture dans {{count}} jour",
+      "title_many": "{{job}} se clôture dans {{count}} jours",
+      "title_other": "{{job}} se clôture dans {{count}} jours",
+      "body": "Prolongez la date limite si vous cherchez encore des candidats."
     }
   },
   "stats": {

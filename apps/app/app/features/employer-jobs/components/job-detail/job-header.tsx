@@ -3,13 +3,12 @@ import { Users } from "lucide-react"
 import { href } from "react-router"
 
 import { AppLink } from "@/components/app-link"
-import { BackLink } from "@/components/back-link"
 import { PageHeader } from "@/components/page-header"
 import { StatusBadge } from "@/components/status-badge"
 import { buttonLink } from "@/lib/button-link"
+import { formatDate } from "@/lib/date"
 
 import { statusOf } from "../../lib/employer-jobs"
-import { dateLabel } from "../../lib/format"
 import type { Job } from "../../schemas/employer-jobs.schema"
 import { JobStatusBadge } from "../jobs-list/job-status"
 
@@ -24,11 +23,10 @@ export function JobHeader({
 }) {
   const { t } = useTranslation("jobs")
   const locale = useLocale()
-  const posted = dateLabel(job.job_posted_date, locale)
+  const posted = formatDate(job.job_posted_date, locale)
 
   return (
     <div className="flex flex-col gap-3">
-      <BackLink to={href("/employer/jobs")}>{t("detail.back")}</BackLink>
       <PageHeader
         title={job.title}
         description={

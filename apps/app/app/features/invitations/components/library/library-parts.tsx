@@ -36,6 +36,7 @@ export function CardItem({ children }: { children: ReactNode }) {
   return (
     <m.li
       layout
+      className="min-w-0"
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}

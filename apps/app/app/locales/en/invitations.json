@@ -262,7 +262,6 @@
   "log": {
     "title": "Delivery logs",
     "lead": "Every invitation email you've sent, newest first.",
-    "back": "Templates",
     "columns": {
       "recipient": "Recipient",
       "subject": "Subject",

@@ -46,7 +46,8 @@
     "background": "Achtergrond",
     "currentPay": "Huidig salaris",
     "expectedPay": "Gewenst salaris",
-    "desiredPay": "Ideaal salaris"
+    "desiredPay": "Ideaal salaris",
+    "places": "Voorkeurslocaties"
   },
   "scorecard": {
     "title": "Scorecard",

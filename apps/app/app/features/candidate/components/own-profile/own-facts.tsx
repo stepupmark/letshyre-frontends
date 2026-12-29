@@ -1,4 +1,3 @@
-import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import {
   Building2,
@@ -9,6 +8,8 @@ import {
   MapPin,
   Phone,
 } from "lucide-react"
+
+import { formatDate } from "@/lib/date"
 
 import { addressOf, phoneOf } from "../../lib/profile-format"
 import type { OwnProfile } from "../../schemas/candidate.schema"
@@ -39,18 +40,13 @@ export function ContactFacts({ profile }: { profile: OwnProfile }) {
 export function WorkFacts({ profile }: { profile: OwnProfile }) {
   const { t } = useTranslation("candidate")
   const locale = useLocale()
-  const day = profile.last_day_of_working
-    ? new Date(profile.last_day_of_working)
-    : null
   return (
     <dl className="flex flex-col gap-4">
       <FactRow icon={Building2} label={t("own.work.company")}>
         {profile.present_or_last_working_company}
       </FactRow>
       <FactRow icon={CalendarDays} label={t("own.work.lastDay")}>
-        {day && !Number.isNaN(day.getTime())
-          ? dateTimeFormat(locale, { dateStyle: "medium" }).format(day)
-          : null}
+        {formatDate(profile.last_day_of_working, locale)}
       </FactRow>
     </dl>
   )

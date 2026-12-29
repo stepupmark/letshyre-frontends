@@ -1,6 +1,5 @@
 {
   "title": "대시보드",
-  "postJob": "공고 올리기",
   "attention": {
     "heading": "확인이 필요해요",
     "addCredits": "크레딧 추가",
@@ -25,6 +24,12 @@
     "clear": {
       "title": "모두 확인했어요.",
       "body": "지금은 할 일이 없어요."
+    },
+    "extend": "마감일 연장",
+    "closing": {
+      "today": "{{job}} 공고가 오늘 마감됩니다",
+      "title_other": "{{job}} 공고가 {{count}}일 후 마감됩니다",
+      "body": "지원자가 더 필요하면 마감일을 연장하세요."
     }
   },
   "stats": {

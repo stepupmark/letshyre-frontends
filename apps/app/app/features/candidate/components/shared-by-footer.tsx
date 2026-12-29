@@ -21,7 +21,7 @@ export function SharedByFooter({ company }: { company?: string | null }) {
       </div>
       <a
         href={env.VITE_SITE_URL}
-        className="group/link inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-md text-sm font-medium text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:self-center"
+        className="group/link inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-md text-sm font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 sm:self-center"
       >
         {t("footer.about", { app: t("common:appName") })}
         <ArrowRight

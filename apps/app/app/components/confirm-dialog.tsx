@@ -45,7 +45,10 @@ export function ConfirmDialog({
           </DialogClose>
           <Button
             variant={destructive ? "destructive" : "default"}
-            onClick={onConfirm}
+            onClick={(event) => {
+              // the second click of a double click would confirm twice
+              if (event.detail < 2) onConfirm()
+            }}
             disabled={pending}
           >
             {confirmLabel}

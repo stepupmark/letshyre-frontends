@@ -13,7 +13,7 @@ export function GuideLink({ chapter }: { chapter: GuideChapter }) {
       href={guideChapter(locale, chapter)}
       target="_blank"
       rel="noopener"
-      className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <BookOpen aria-hidden className="size-4" />
       {t("empty.guide")}

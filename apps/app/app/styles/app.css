@@ -9,6 +9,19 @@
   --font-sans: "Schibsted Grotesk Variable", sans-serif;
 }
 
+/* the font's tabular commas, full stops and colons are as wide as a digit; these keep their own width */
+@font-face {
+  font-family: "Schibsted Punctuation";
+  src: url("../assets/fonts/schibsted-punctuation.woff2?no-inline")
+    format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+2C, U+2E, U+3A-3B;
+}
+@utility tabular-nums {
+  font-family: "Schibsted Punctuation", var(--font-sans);
+}
+
 /* browsers give list markers tabular figures, and Schibsted's widen the full stop in "1." */
 @layer base {
   ::marker {
@@ -32,6 +45,11 @@
 }
 :root {
   --raised-tint: rgb(15 23 42 / 0.12);
+}
+/* a shade darker than the theme's, so both reach 4.5:1 on the tinted backgrounds they sit on */
+:root:not(.dark) {
+  --muted-foreground: oklch(0.52 0 0);
+  --destructive: oklch(0.5 0.21 27.325);
 }
 .dark {
   --raised-tint: rgb(0 0 0 / 0.5);
@@ -294,6 +312,12 @@ input:autofill {
   /* keeps focused elements and anchor targets out from under the sticky topbar (WCAG 2.4.11) */
   html {
     scroll-padding-top: 4.5rem;
+  }
+
+  /* a word longer than its line breaks instead of pushing the page sideways; `anywhere` would also
+     let flex and grid columns shrink until ordinary words split */
+  :is(main, [role="dialog"]) {
+    overflow-wrap: break-word;
   }
 
   #main:focus,

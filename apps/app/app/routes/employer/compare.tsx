@@ -46,7 +46,7 @@ export default function ComparePage() {
   )
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("compare.title")} · ${t("common:appName")}`}</title>
       <PageHeader
         title={t("compare.title")}

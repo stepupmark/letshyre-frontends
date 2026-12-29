@@ -21,6 +21,7 @@
     "team": "Equipo",
     "sharedLinks": "Enlaces compartidos",
     "billing": "Facturación",
+    "home": "Inicio",
     "findJobs": "Buscar empleo",
     "applications": "Mis candidaturas",
     "scorecards": "Fichas de evaluación",
@@ -48,6 +49,7 @@
       "team": "miembros compañeros invitar",
       "sharedLinks": "compartir fichas evaluaciones enlaces",
       "billing": "facturas créditos pagos recibos",
+      "home": "inicio resumen panel",
       "findJobs": "buscar puestos vacantes trabajo",
       "applications": "postulación estado progreso",
       "scorecards": "resultados entrevistas evaluaciones puntuaciones",
@@ -57,8 +59,8 @@
     }
   },
   "credits": {
-    "label_many": "{{count}} créditos",
     "label_one": "{{count}} crédito",
+    "label_many": "{{count}} créditos",
     "label_other": "{{count}} créditos",
     "add": "Añadir créditos",
     "loading": "Cargando créditos",

@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Meine Bewerbungen",
-    "lead": "Der Stand jeder Bewerbung und wie es weitergeht.",
+    "lead": "Die Stellen, auf die Sie sich beworben haben.",
     "stages": "Bewerbungsphasen",
     "countFailed": "Anzahl konnte nicht geladen werden",
     "find": "Auf dieser Seite suchen",
@@ -95,7 +95,7 @@
     "filteredBody": "Entfernen Sie einen Filter oder setzen Sie alle zurück.",
     "Applied": {
       "title": "Noch keine Bewerbungen",
-      "body": "Jobs, auf die Sie sich bewerben, erscheinen hier mit ihrem aktuellen Stand."
+      "body": "Stellen, auf die Sie sich bewerben, erscheinen hier."
     },
     "Shortlisted": {
       "title": "Noch nicht in der engeren Wahl",
@@ -163,5 +163,15 @@
     "notFoundTitle": "Dieser Job ist nicht verfügbar",
     "notFoundBody": "Der Arbeitgeber hat ihn vielleicht besetzt oder entfernt.",
     "errorTitle": "Dieser Job konnte nicht geladen werden"
+  },
+  "home": {
+    "title": "Startseite",
+    "lead": "Ihr nächster Schritt und Ihre letzten Aktivitäten.",
+    "nextStep": "Ihr nächster Schritt",
+    "applyTitle": "Auf eine Stelle bewerben",
+    "applyBody": "Sie haben ein KI-Interview abgeschlossen und können sich auf jede offene Stelle bewerben.",
+    "applied": "Ihre Bewerbungen",
+    "newJobs": "Neue Stellen",
+    "seeAll": "Alle ansehen"
   }
 }

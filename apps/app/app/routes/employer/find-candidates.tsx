@@ -16,7 +16,7 @@ export default function FindCandidatesPage() {
   const queryClient = useQueryClient()
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("title")} · ${t("common:appName")}`}</title>
       <PageHeader title={t("title")} description={t("lead")} />
       <CandidateSearch

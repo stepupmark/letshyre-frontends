@@ -22,7 +22,6 @@
     "name": "Nome e cognome",
     "email": "Email di lavoro",
     "password": "Password",
-    "passwordHint": "Almeno 8 caratteri. Comunicala in privato.",
     "generate": "Genera",
     "add": "Aggiungi membro",
     "save": "Salva le modifiche",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Inserisci nome e cognome (da 2 a 100 caratteri).",
-    "email": "Inserisci un indirizzo email valido.",
-    "password": "Usa da 8 a 50 caratteri."
+    "email": "Inserisci un indirizzo email valido."
   },
   "toast": {
     "added": "{{name}} aggiunto",

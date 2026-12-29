@@ -47,7 +47,8 @@
     "background": "Parcours",
     "currentPay": "Salaire actuel",
     "expectedPay": "Salaire souhaité",
-    "desiredPay": "Salaire idéal"
+    "desiredPay": "Salaire idéal",
+    "places": "Lieux souhaités"
   },
   "scorecard": {
     "title": "Grille d'évaluation",

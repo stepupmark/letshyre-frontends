@@ -262,7 +262,6 @@
   "log": {
     "title": "Verzendlogboek",
     "lead": "Alle uitnodigingsmails die u hebt verstuurd, nieuwste eerst.",
-    "back": "Sjablonen",
     "columns": {
       "recipient": "Ontvanger",
       "subject": "Onderwerp",

@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Minhas candidaturas",
-    "lead": "Em que etapa está cada candidatura e o que vem depois.",
+    "lead": "As vagas às quais você se candidatou.",
     "stages": "Etapas da candidatura",
     "countFailed": "A contagem não carregou",
     "find": "Buscar nesta página",
@@ -102,7 +102,7 @@
     "filteredBody": "Remova um deles, ou limpe todos.",
     "Applied": {
       "title": "Ainda não há candidaturas",
-      "body": "As vagas em que você se candidata aparecem aqui, com o andamento de cada uma."
+      "body": "As vagas às quais você se candidatar aparecem aqui."
     },
     "Shortlisted": {
       "title": "Ainda não há pré-seleções",
@@ -170,5 +170,15 @@
     "notFoundTitle": "Esta vaga não está disponível",
     "notFoundBody": "A empresa pode tê-la preenchido ou removido.",
     "errorTitle": "Esta vaga não carregou"
+  },
+  "home": {
+    "title": "Início",
+    "lead": "Seu próximo passo e sua atividade mais recente.",
+    "nextStep": "Seu próximo passo",
+    "applyTitle": "Candidate-se a uma vaga",
+    "applyBody": "Você concluiu uma entrevista com IA, então pode se candidatar a qualquer vaga aberta.",
+    "applied": "Vagas às quais você se candidatou",
+    "newJobs": "Novas vagas",
+    "seeAll": "Ver tudo"
   }
 }

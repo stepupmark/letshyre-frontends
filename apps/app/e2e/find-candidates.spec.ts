@@ -21,6 +21,7 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
   )
   const asked: Record<string, string>[] = []
   let sent: unknown = null
+  let unlocks = 0
   await api({
     [SEARCH]: async (route) => {
       const query = Object.fromEntries(
@@ -63,6 +64,7 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
       }),
     "POST /user/v1/employer_unlock_candidate/": async (route) => {
       sent = route.request().postDataJSON()
+      unlocks += 1
       await reply(route, { success: true })
     },
   })
@@ -119,7 +121,13 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
   await axe(page)
 
   await dialog.getByRole("checkbox").check()
-  await dialog.getByRole("button", { name: "Unlock · 1 credit" }).click()
+  // both taps land before React can disable the button, as on a slow phone
+  await dialog
+    .getByRole("button", { name: "Unlock · 1 credit" })
+    .evaluate((button: HTMLButtonElement) => {
+      button.click()
+      button.click()
+    })
   await expect
     .poll(() => sent)
     .toEqual({
@@ -129,6 +137,7 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
   await expect(
     dialog.getByText("Everything for this candidate is unlocked.")
   ).toBeVisible()
+  expect(unlocks, "a double tap spends credits once").toBe(1)
 
   await dialog.getByRole("button", { name: "Previous" }).click()
   await expect(

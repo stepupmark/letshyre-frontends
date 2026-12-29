@@ -1,6 +1,5 @@
 {
   "title": "Dashboard",
-  "postJob": "Post a job",
   "attention": {
     "heading": "Needs your attention",
     "addCredits": "Add credits",
@@ -27,6 +26,13 @@
     "clear": {
       "title": "You're all caught up.",
       "body": "Nothing needs you right now."
+    },
+    "extend": "Extend deadline",
+    "closing": {
+      "today": "{{job}} closes today",
+      "title_one": "{{job}} closes in {{count}} day",
+      "title_other": "{{job}} closes in {{count}} days",
+      "body": "Extend the deadline if you still need candidates."
     }
   },
   "stats": {

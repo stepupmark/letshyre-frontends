@@ -71,12 +71,22 @@ export const EmailButton = Node.create<EmailButtonOptions>({
       dom.contentEditable = "false"
       const button = document.createElement("button")
       button.type = "button"
+      let label = ""
       const render = (attributes: ButtonAttributes) => {
         button.dataset.tone = toneOf(attributes.style)
         button.textContent = attributes.label
-        button.setAttribute("aria-label", `${editLabel}: ${attributes.label}`)
+        label = attributes.label
+        sync()
+      }
+      // a starter template can't be edited, so its button is only a picture of one
+      const sync = () => {
+        button.disabled = !editor.isEditable
+        if (editor.isEditable)
+          button.setAttribute("aria-label", `${editLabel}: ${label}`)
+        else button.removeAttribute("aria-label")
       }
       render(node.attrs as ButtonAttributes)
+      editor.on("transaction", sync)
       button.addEventListener("click", () => {
         if (!editor.isEditable) return
         const pos = getPos()
@@ -93,6 +103,9 @@ export const EmailButton = Node.create<EmailButtonOptions>({
         stopEvent: (event) =>
           event.target === button && event.type !== "dragstart",
         ignoreMutation: () => true,
+        destroy: () => {
+          editor.off("transaction", sync)
+        },
       }
     }
   },

@@ -57,13 +57,13 @@ export function EditJob({
           <AlertDescription>{t("detail.saveFailed")}</AlertDescription>
         </ErrorAlert>
       )}
-      <div className="sticky bottom-3 z-10 flex flex-wrap gap-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">
+      <div className="sticky bottom-3 z-10 flex flex-wrap justify-end gap-2 rounded-2xl border bg-background/95 p-3 backdrop-blur-sm supports-backdrop-filter:bg-background/80">
+        <Button type="button" variant="outline" size="lg" onClick={onDone}>
+          {t("detail.cancel")}
+        </Button>
         <Button type="submit" size="lg" disabled={save.isPending}>
           {save.isPending && <Spinner />}
           {save.isPending ? t("detail.saving") : t("detail.save")}
-        </Button>
-        <Button type="button" variant="ghost" size="lg" onClick={onDone}>
-          {t("detail.cancel")}
         </Button>
       </div>
       <ConfirmDialog

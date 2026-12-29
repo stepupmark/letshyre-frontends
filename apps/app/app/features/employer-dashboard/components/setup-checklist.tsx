@@ -1,33 +1,26 @@
-import { useSession } from "@workspace/auth/react"
 import { useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { Check, CircleDashed } from "lucide-react"
 import * as m from "motion/react-m"
-import { useId, useState } from "react"
+import { useId } from "react"
 import { href } from "react-router"
 
 import { AppLink } from "@/components/app-link"
 import { buttonLink } from "@/lib/button-link"
 import { duration, ease } from "@/lib/motion"
-import { deviceStore } from "@/lib/storage"
 
 import { setupSteps, type Step } from "../lib/employer-dashboard"
 import { Meter } from "./meter"
 
-// kept per account and past sign-out, so a hidden checklist stays hidden
-const hiddenFor = (account: string) =>
-  deviceStore(`setup-checklist:v2:hidden:${account}`)
-
-export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
+export function SetupChecklist({
+  hasJobs,
+  onHide,
+}: {
+  hasJobs: boolean
+  onHide: () => void
+}) {
   const { t } = useTranslation("dashboard")
-  const session = useSession()
   const id = useId()
-  const user = session.status === "signed-in" ? session.user : null
-  const owner = user?.id ?? user?.email
-  const account =
-    typeof owner === "string" || typeof owner === "number" ? String(owner) : ""
-  const store = hiddenFor(account)
-  const [hidden, setHidden] = useState(() => store.read() === "1")
 
   const detail = (step: Step) => {
     switch (step.key) {
@@ -39,7 +32,7 @@ export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
   }
   const steps = setupSteps({ hasJobs })
   const done = steps.filter((step) => step.state === "done").length
-  if (hidden || done === steps.length) return null
+  if (done === steps.length) return null
 
   return (
     <section
@@ -55,14 +48,7 @@ export function SetupChecklist({ hasJobs }: { hasJobs: boolean }) {
             {t("setup.progress", { done, total: steps.length })}
           </p>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setHidden(true)
-            store.write("1")
-          }}
-        >
+        <Button variant="ghost" size="sm" onClick={onHide}>
           {t("setup.hide")}
         </Button>
       </div>

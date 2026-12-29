@@ -1,6 +1,7 @@
-import { Tabs as BaseTabs } from "@base-ui/react/tabs"
 import { useTranslation } from "@workspace/i18n/react"
-import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
+import { Tabs } from "@workspace/ui/components/tabs"
+
+import { LineTab, LineTabsList } from "@/components/line-tabs"
 
 import { JOB_TABS } from "../../lib/employer-jobs"
 import type { JobTab } from "../../types"
@@ -21,29 +22,13 @@ export function JobTabs({
       }}
     >
       <div className="-mx-4 no-scrollbar overflow-x-auto overflow-y-hidden px-4">
-        <TabsList
-          variant="line"
-          className="relative gap-0 border-b p-0 group-data-horizontal/tabs:h-10"
-        >
+        <LineTabsList>
           {JOB_TABS.map((tab) => (
-            <TabsTrigger
-              key={tab}
-              value={tab}
-              className="h-full flex-none px-3 after:hidden data-active:text-foreground"
-            >
+            <LineTab key={tab} value={tab}>
               {t(`list.tabs.${tab}`)}
-            </TabsTrigger>
+            </LineTab>
           ))}
-          <BaseTabs.Indicator
-            className="absolute -bottom-px h-0.5 rounded-full bg-foreground transition-[translate,width] duration-300 ease-out motion-reduce:transition-none"
-            style={{
-              // Base UI measures the active tab from the physical left, in both directions
-              left: 0,
-              translate: "var(--active-tab-left) 0",
-              width: "var(--active-tab-width)",
-            }}
-          />
-        </TabsList>
+        </LineTabsList>
       </div>
     </Tabs>
   )

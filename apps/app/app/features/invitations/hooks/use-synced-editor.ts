@@ -21,7 +21,11 @@ export function useSyncedEditor(
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return
-    editor.setEditable(editable, false)
+    if (editor.isEditable !== editable) {
+      editor.setEditable(editable, false)
+      // node views only hear about it through a transaction
+      editor.view.dispatch(editor.state.tr)
+    }
     const { editorProps } = editor.options
     const attributes = Object.fromEntries(
       Object.entries(

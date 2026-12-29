@@ -1,10 +1,4 @@
-import { Tabs as BaseTabs } from "@base-ui/react/tabs"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/ui/components/tabs"
+import { Tabs, TabsContent } from "@workspace/ui/components/tabs"
 import type { LucideIcon } from "lucide-react"
 import {
   useEffect,
@@ -14,6 +8,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react"
+
+import { LineTab, LineTabsList } from "@/components/line-tabs"
 
 export interface BackgroundTab {
   key: string
@@ -66,38 +62,20 @@ export function BackgroundTabs({
         data-after={more.after}
         className="no-scrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain border-b px-2 data-[after=true]:mask-r-from-90% data-[before=true]:mask-l-from-90% data-[after=true]:data-[before=true]:mask-x-from-90% sm:px-4 rtl:data-[after=true]:mask-r-from-100% rtl:data-[after=true]:mask-l-from-90% rtl:data-[before=true]:mask-r-from-90% rtl:data-[before=true]:mask-l-from-100%"
       >
-        <TabsList
-          variant="line"
-          aria-label={label}
-          className="relative gap-0 p-0 group-data-horizontal/tabs:h-12"
-        >
+        <LineTabsList aria-label={label} className="border-b-0">
           {tabs.map((tab) => (
-            <TabsTrigger
+            <LineTab
               key={tab.key}
               value={tab.key}
+              count={tab.count === 0 ? undefined : tab.count}
               onClick={reveal}
               onFocus={reveal}
-              className="h-full flex-none gap-1.5 px-2.5 text-sm after:hidden sm:px-3 data-active:text-brand-text"
             >
               <tab.icon aria-hidden="true" />
               {tab.label}
-              {tab.count !== undefined && tab.count > 0 && (
-                <span className="rounded-full bg-muted px-1.5 text-xs text-muted-foreground tabular-nums">
-                  {tab.count}
-                </span>
-              )}
-            </TabsTrigger>
+            </LineTab>
           ))}
-          <BaseTabs.Indicator
-            className="absolute bottom-0 h-0.5 rounded-full bg-brand transition-[translate,width] duration-300 ease-out motion-reduce:transition-none"
-            style={{
-              // Base UI measures the active tab from the physical left, in both directions
-              left: 0,
-              translate: "var(--active-tab-left) 0",
-              width: "var(--active-tab-width)",
-            }}
-          />
-        </TabsList>
+        </LineTabsList>
       </div>
       {tabs.map((tab) => (
         <TabsContent

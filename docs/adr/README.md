@@ -33,3 +33,4 @@ record that supersedes the old one; old records stay as written.
 | [0026](./0026-candidate-url-prefix.md)      | Candidate pages live under `/candidate`                     | Accepted                                                   |
 | [0027](./0027-www-canonical-host.md)        | Marketing's canonical host is `www.letshyre.ai`             | Accepted                                                   |
 | [0028](./0028-dependency-upkeep.md)         | Dependencies move weekly, with React held on 19.2           | Accepted                                                   |
+| [0029](./0029-candidate-home.md)            | Candidates land on a home page                              | Accepted                                                   |

@@ -1,6 +1,5 @@
 {
   "title": "Dashboard",
-  "postJob": "Vacature plaatsen",
   "attention": {
     "heading": "Vraagt uw aandacht",
     "addCredits": "Credits toevoegen",
@@ -27,6 +26,13 @@
     "clear": {
       "title": "Alles is bijgewerkt.",
       "body": "Er is nu niets dat uw aandacht vraagt."
+    },
+    "extend": "Deadline verlengen",
+    "closing": {
+      "today": "{{job}} sluit vandaag",
+      "title_one": "{{job}} sluit over {{count}} dag",
+      "title_other": "{{job}} sluit over {{count}} dagen",
+      "body": "Verleng de deadline als je nog kandidaten nodig hebt."
     }
   },
   "stats": {

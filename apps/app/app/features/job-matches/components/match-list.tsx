@@ -1,3 +1,8 @@
+import {
+  PAGE_SIZE,
+  readTableParams,
+  writeTableParams,
+} from "@workspace/api/table-params"
 import { useTranslation } from "@workspace/i18n/react"
 import { useQuery } from "@tanstack/react-query"
 import { useMemo, useState, type ReactNode } from "react"
@@ -54,12 +59,19 @@ export function MatchList({
     [all, band]
   )
 
+  const table = readTableParams(search, { sortable: [] })
+  const pages = Math.max(1, Math.ceil((rows?.length ?? 0) / PAGE_SIZE))
+  // an old link past the end shows the last page
+  const page = Math.min(table.page, pages)
+  const pageRows = rows?.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+
   const setBand = (value: BandFilter) => {
     setSearch(
       (prev) => {
         const params = new URLSearchParams(prev)
         if (value === "all") params.delete(BAND_PARAM)
         else params.set(BAND_PARAM, value)
+        params.delete("page")
         return params
       },
       { replace: true, preventScrollReset: true }
@@ -83,9 +95,16 @@ export function MatchList({
 
       <DataTable
         columns={columns}
-        data={rows}
+        data={pageRows}
         total={rows?.length ?? 0}
-        pageCount={1}
+        pageCount={pages}
+        params={{ ...table, page }}
+        onParams={(change, replace) => {
+          setSearch((prev) => writeTableParams(prev, change), {
+            preventScrollReset: true,
+            replace,
+          })
+        }}
         getRowId={rowId}
         rowLabel={rowLabel}
         label={t("tableLabel")}

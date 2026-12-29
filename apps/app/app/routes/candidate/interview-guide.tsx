@@ -11,7 +11,7 @@ export const clientMiddleware = [namespaces(["guide"])]
 export default function InterviewGuidePage() {
   const { t } = useTranslation(["guide", "common"])
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("title")} · ${t("common:appName")}`}</title>
       <PageHeader title={t("title")} description={t("lead")} />
       <InterviewGuide />

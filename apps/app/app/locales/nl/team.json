@@ -22,7 +22,6 @@
     "name": "Volledige naam",
     "email": "Zakelijk e-mailadres",
     "password": "Wachtwoord",
-    "passwordHint": "Minstens 8 tekens. Deel het privé.",
     "generate": "Genereren",
     "add": "Lid toevoegen",
     "save": "Wijzigingen opslaan",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Vul de volledige naam in (2 tot 100 tekens).",
-    "email": "Vul een geldig e-mailadres in.",
-    "password": "Gebruik 8 tot 50 tekens."
+    "email": "Vul een geldig e-mailadres in."
   },
   "toast": {
     "added": "{{name}} toegevoegd",

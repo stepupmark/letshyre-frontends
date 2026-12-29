@@ -272,7 +272,6 @@
   "log": {
     "title": "Registro de envíos",
     "lead": "Todos los correos de invitación que has enviado, los más recientes primero.",
-    "back": "Plantillas",
     "columns": {
       "recipient": "Destinatario",
       "subject": "Asunto",

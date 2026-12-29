@@ -1,17 +1,14 @@
-import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 
 import type { DataTableColumn } from "@/lib/data-table-features"
+import { formatDate } from "@/lib/date"
 
 import type { SendLog } from "../../schemas/send-log.schema"
 import { SendStatusBadge } from "./send-status-badge"
 
 export const sentAt = (iso: string, locale: string) =>
-  dateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(iso))
+  formatDate(iso, locale, { dateStyle: "medium", timeStyle: "short" }) ?? "—"
 
 // the table needs stable columns, or it rebuilds every row on each render
 export function useSendLogColumns(open: (id: string) => void) {
@@ -30,7 +27,7 @@ export function useSendLogColumns(open: (id: string) => void) {
             onClick={() => {
               open(row.original.id)
             }}
-            className="max-w-64 truncate rounded-sm text-start font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="max-w-40 truncate rounded-sm text-start font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 lg:max-w-48 2xl:max-w-64"
           >
             {row.original.email}
           </button>
@@ -40,7 +37,7 @@ export function useSendLogColumns(open: (id: string) => void) {
         id: "subject",
         header: t("log.columns.subject"),
         cell: ({ row }) => (
-          <span className="block max-w-80 truncate text-muted-foreground">
+          <span className="block truncate text-muted-foreground">
             {row.original.subject}
           </span>
         ),
@@ -49,7 +46,7 @@ export function useSendLogColumns(open: (id: string) => void) {
         id: "template",
         header: t("log.columns.template"),
         cell: ({ row }) => (
-          <span className="block max-w-56 truncate text-muted-foreground">
+          <span className="block max-w-28 truncate text-muted-foreground lg:max-w-36 xl:max-w-52">
             {row.original.template_name ?? t("log.deletedTemplate")}
           </span>
         ),

@@ -252,7 +252,6 @@
   "log": {
     "title": "Log pengiriman email",
     "lead": "Semua email undangan yang Anda kirim, terbaru lebih dulu.",
-    "back": "Template",
     "columns": {
       "recipient": "Penerima",
       "subject": "Subjek",

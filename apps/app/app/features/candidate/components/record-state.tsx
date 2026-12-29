@@ -32,6 +32,7 @@ export function RecordState<T>({
   if (gone)
     return (
       <EmptyState
+        page
         title={missing.title}
         description={missing.body}
         action={
@@ -47,6 +48,7 @@ export function RecordState<T>({
   if (query.isError)
     return (
       <LoadError
+        page
         onRetry={() => void query.refetch()}
         retrying={query.isRefetching}
       />

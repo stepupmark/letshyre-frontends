@@ -37,7 +37,7 @@ test("an employer adds, holds with undo, and removes a team member", async ({
   await dialog.getByLabel("Work email").fill("sana@acme.test")
   await dialog.getByLabel("Password", { exact: true }).fill("short")
   await dialog.getByRole("button", { name: "Add member" }).click()
-  await expect(dialog.getByText("Use 8 to 50 characters.")).toBeVisible()
+  await expect(dialog.getByText("Use at least 8 characters")).toBeVisible()
   expect(sent).toEqual([])
   await expect(
     dialog.getByRole("button", { name: "Copy password" })
@@ -46,13 +46,13 @@ test("an employer adds, holds with undo, and removes a team member", async ({
   await expect(
     dialog.getByRole("button", { name: "Copy password" })
   ).toBeVisible()
-  await dialog.getByLabel("Password", { exact: true }).fill("e2e-pass-123")
+  await dialog.getByLabel("Password", { exact: true }).fill("Mango-tr33")
   await dialog.getByRole("button", { name: "Add member" }).click()
   await expect(page.getByText("Sana Khan added")).toBeVisible()
   expect(sent[0]).toEqual({
     full_name: "Sana Khan",
     email: "sana@acme.test",
-    password: "e2e-pass-123",
+    password: "Mango-tr33",
     title: "Recruiter",
   })
 

@@ -1,6 +1,6 @@
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 
-import { experienceOf, salaryOf } from "../lib/job-facts"
+import { experienceOf, salaryOf, workModeKey } from "../lib/job-facts"
 import { type Job } from "../schemas/candidate-jobs.schema"
 
 const humanize = (value: string) =>
@@ -11,9 +11,10 @@ export function useJobFacts(job: Job) {
   const locale = useLocale()
   const years = experienceOf(job, locale)
   const pay = salaryOf(job, locale)
-  const place = job.location ?? job.city
+  // location can be a full street address
+  const place = job.city?.trim() ? job.city : job.location
   const mode = job.work_mode
-    ? t(`workModes.${job.work_mode.toLowerCase()}` as "workModes.hybrid", {
+    ? t(`workModes.${workModeKey(job.work_mode)}` as "workModes.hybrid", {
         defaultValue: humanize(job.work_mode),
       })
     : null
@@ -29,6 +30,7 @@ export function useJobFacts(job: Job) {
       place && mode && place.toLowerCase() !== job.work_mode?.toLowerCase()
         ? `${place} · ${mode}`
         : (place ?? mode),
+    mode,
     type: job.employment_type
       ? t(`types.${job.employment_type}` as "types.full_time", {
           defaultValue: humanize(job.employment_type),

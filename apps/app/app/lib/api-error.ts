@@ -68,7 +68,7 @@ export function useServerMessage() {
 }
 
 export function useApiError() {
-  const { t, i18n } = useTranslation("common")
+  const { t } = useTranslation("common")
   const serverMessage = useServerMessage()
   return (error: unknown) => {
     const http = error instanceof HttpError ? error : undefined
@@ -80,8 +80,8 @@ export function useApiError() {
         serverMessage(message, t("validation.invalid"), code),
       ])
     )
-    // a 5xx message describes the server, which is no help on a translated page
-    const internal = i18n.language !== "en" && (http?.status ?? 0) >= 500
+    // a 5xx message describes the server, not what the person can do about it
+    const internal = (http?.status ?? 0) >= 500
     return {
       fields,
       detail: (fallback: string) =>

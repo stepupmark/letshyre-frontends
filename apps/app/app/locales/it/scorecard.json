@@ -43,6 +43,13 @@
     "profile": "Esperienza, formazione e link dal profilo.",
     "answers": "Ogni domanda, la risposta e come è stata valutata."
   },
+  "chaptersYours": {
+    "match": "Quanto il tuo profilo e le tue risposte corrispondono a questo ruolo.",
+    "communication": "Con quanta chiarezza e sicurezza hai spiegato il tuo ragionamento.",
+    "types": "I punteggi per ogni tipo di domanda a cui hai risposto.",
+    "insights": "Che cosa è andato bene e su cosa lavorare.",
+    "answers": "Ogni domanda, la tua risposta e la sua valutazione."
+  },
   "footer": {
     "sharedBy": "{{company}} ha condiviso con te questa scheda di valutazione",
     "shared": "Questa scheda di valutazione è stata condivisa con te",

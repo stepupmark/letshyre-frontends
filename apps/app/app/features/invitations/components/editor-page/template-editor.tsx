@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query"
 import { href } from "react-router"
 
 import { AppLink } from "@/components/app-link"
-import { BackLink } from "@/components/back-link"
 import { EmptyState } from "@/components/empty-state"
 import { QueryState } from "@/components/query-state"
 import { buttonLink } from "@/lib/button-link"
@@ -19,8 +18,8 @@ export function TemplateEditor({ templateId }: { templateId: string }) {
   const templates = useQuery(templatesQuery())
   return (
     <div className="flex flex-col gap-6">
-      <BackLink to={LIBRARY}>{t("title")}</BackLink>
       <QueryState
+        page
         query={templates}
         skeleton={<EditorSkeleton />}
         error={{
@@ -38,6 +37,7 @@ export function TemplateEditor({ templateId }: { templateId: string }) {
             />
           ) : (
             <EmptyState
+              page
               title={t("editor.missingTitle")}
               description={t("editor.missingBody")}
               action={

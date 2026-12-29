@@ -1,5 +1,10 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import {
+  useIsMutating,
+  useMutation,
+  useQueryClient,
+  type MutateOptions,
+} from "@tanstack/react-query"
 import { href, useNavigate } from "react-router"
 import { toast } from "sonner"
 
@@ -11,16 +16,18 @@ import { applyForJob } from "../services/candidate-jobs.service"
 import { type JobDetail } from "../schemas/candidate-jobs.schema"
 import { type JobsPage } from "../types"
 
-export function useApply({
-  onNeedsInterview,
-}: {
-  onNeedsInterview: () => void
-}) {
+export function useApply(
+  jobId: string,
+  { onNeedsInterview }: { onNeedsInterview: () => void }
+) {
   const { t } = useTranslation("candidateJobs")
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
-  const markApplied = async (jobId: string) => {
+  const mutationKey = ["apply", jobId]
+  const isPending = useIsMutating({ mutationKey }) > 0
+
+  const markApplied = async () => {
     queryClient.setQueriesData<JobsPage>(
       { queryKey: candidateJobsKeys.find },
       (page) =>
@@ -40,24 +47,34 @@ export function useApply({
     })
   }
 
-  return useMutation({
-    mutationFn: applyForJob,
-    onSuccess: async (_, jobId) => {
+  const mutation = useMutation({
+    mutationKey,
+    mutationFn: () => applyForJob(jobId),
+    onSuccess: async () => {
       toast.success(t("apply.done"), {
         action: {
           label: t("apply.track"),
           onClick: () => void navigate(href("/candidate/applications")),
         },
       })
-      await markApplied(jobId)
+      await markApplied()
     },
-    onError: async (error, jobId) => {
+    onError: async (error) => {
       // retrying can't help; the apply panel explains what to do instead
       if (missingInterview(error)) onNeedsInterview()
       // applied in another tab, or the list was stale
-      else if (applyProblem(error) === "alreadyApplied")
-        await markApplied(jobId)
+      else if (applyProblem(error) === "alreadyApplied") await markApplied()
       else errorToast(t("apply.failed"))
     },
   })
+
+  return {
+    isPending,
+    isError: mutation.isError,
+    apply: (options?: MutateOptions) => {
+      // isPending only updates on the next render, too late for a double tap
+      if (queryClient.isMutating({ mutationKey }) === 0)
+        mutation.mutate(undefined, options)
+    },
+  }
 }

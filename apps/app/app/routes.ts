@@ -91,6 +91,7 @@ export default [
   layout("layouts/candidate-layout.tsx", [
     ...prefix("candidate", [
       index("routes/role-home.tsx", { id: "candidate-home" }),
+      route("home", "routes/candidate/home.tsx"),
       route("jobs", "routes/candidate/find-jobs.tsx"),
       route("jobs/:jobId", "routes/candidate/job.tsx"),
       route("applications", "routes/candidate/applications.tsx"),

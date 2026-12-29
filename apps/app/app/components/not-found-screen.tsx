@@ -25,7 +25,7 @@ export function NotFoundScreen({ home }: { home: string }) {
       className="mx-auto grid min-h-[60svh] w-full max-w-5xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-16 md:py-20"
     >
       <div className="settle flex flex-col items-start gap-6">
-        <p className="rounded-full border px-2.5 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+        <p className="rounded-full border px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
           {404}
         </p>
         <div className="flex flex-col gap-3">

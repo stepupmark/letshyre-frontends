@@ -19,6 +19,10 @@ export const formatPercent = (value: number, locale: string, signed = false) =>
 export const formatScore = (value: number, locale: string) =>
   numberFormat(locale, { maximumFractionDigits: 2 }).format(value)
 
+/** 78.4 → "78.4 / 100", as the scorecard shows it. */
+export const formatScoreOutOf = (value: number, locale: string) =>
+  `${formatScore(value, locale)} / ${numberFormat(locale).format(100)}`
+
 /** 24.5 → "24.5%". */
 export const formatScorePercent = (value: number, locale: string) =>
   numberFormat(locale, {

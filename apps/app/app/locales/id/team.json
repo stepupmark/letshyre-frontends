@@ -22,7 +22,6 @@
     "name": "Nama lengkap",
     "email": "Email kantor",
     "password": "Kata sandi",
-    "passwordHint": "Minimal 8 karakter. Bagikan secara pribadi.",
     "generate": "Buat otomatis",
     "add": "Tambah anggota",
     "save": "Simpan perubahan",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Masukkan nama lengkap (2 sampai 100 karakter).",
-    "email": "Masukkan email yang valid.",
-    "password": "Gunakan 8 sampai 50 karakter."
+    "email": "Masukkan email yang valid."
   },
   "toast": {
     "added": "{{name}} ditambahkan",

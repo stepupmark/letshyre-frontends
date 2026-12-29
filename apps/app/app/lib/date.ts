@@ -1,4 +1,5 @@
-import { relativeTimeFormat } from "@workspace/i18n"
+import { dateTimeFormat, relativeTimeFormat } from "@workspace/i18n"
+
 /** "1998-08-15" → a local Date, or null unless it's a real yyyy-mm-dd day. */
 export function parseIsoDate(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
@@ -6,6 +7,23 @@ export function parseIsoDate(value: string) {
   const [y, m, d] = [Number(match[1]), Number(match[2]), Number(match[3])]
   const date = new Date(y, m - 1, d)
   return date.getMonth() === m - 1 && date.getDate() === d ? date : null
+}
+
+/** A date-only value is that day everywhere; `new Date` would read it as UTC and show the day before. */
+export function dateOf(iso: string | null | undefined) {
+  if (!iso) return null
+  const date = parseIsoDate(iso) ?? new Date(iso)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+/** The formatted date, or null when the value is missing or unreadable. */
+export const formatDate = (
+  iso: string | null | undefined,
+  locale: string,
+  options: Intl.DateTimeFormatOptions = { dateStyle: "medium" }
+) => {
+  const date = dateOf(iso)
+  return date && dateTimeFormat(locale, options).format(date)
 }
 
 export const toIsoDate = (date: Date) =>

@@ -45,7 +45,8 @@
     "background": "Latar belakang",
     "currentPay": "Gaji saat ini",
     "expectedPay": "Gaji yang diharapkan",
-    "desiredPay": "Gaji yang diinginkan"
+    "desiredPay": "Gaji yang diinginkan",
+    "places": "Lokasi pilihan"
   },
   "scorecard": {
     "title": "Kartu skor",

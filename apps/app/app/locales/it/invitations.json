@@ -272,7 +272,6 @@
   "log": {
     "title": "Registro delle consegne",
     "lead": "Tutte le email di invito che hai inviato, dalla più recente.",
-    "back": "Modelli",
     "columns": {
       "recipient": "Destinatario",
       "subject": "Oggetto",

@@ -23,7 +23,7 @@ export default function ApplicationsPage() {
       />
     )
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <PageHeader
         title={t("applications.title")}
         description={t("applications.lead")}

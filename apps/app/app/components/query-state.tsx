@@ -12,6 +12,7 @@ export function QueryState<T>({
   query,
   skeleton,
   error,
+  page,
   children,
 }: {
   query: Pick<
@@ -20,6 +21,7 @@ export function QueryState<T>({
   >
   skeleton: ReactNode
   error?: { title: string; body: string }
+  page?: boolean
   children: (data: T) => ReactNode
 }) {
   const showSkeleton = useDelayed(query.isPending)
@@ -43,6 +45,7 @@ export function QueryState<T>({
         retrying={query.isRefetching}
         title={error?.title}
         body={error?.body}
+        page={page}
       />
     )
   }
@@ -55,13 +58,17 @@ export function LoadError({
   title,
   body,
   onFirstPage,
+  page = false,
 }: {
   onRetry: () => void
   retrying?: boolean
   title?: string
   body?: string
   onFirstPage?: () => void
+  /** it stands in for the whole page, so its title is the h1 */
+  page?: boolean
 }) {
+  const Title = page ? "h1" : "p"
   const { t } = useTranslation("common")
   const online = useOnline()
   return (
@@ -70,7 +77,12 @@ export function LoadError({
       className="flex flex-col items-start gap-3 rounded-lg border p-6"
     >
       <div>
-        <p className="font-medium">{title ?? t("state.error")}</p>
+        <Title
+          tabIndex={page ? -1 : undefined}
+          className="font-medium outline-none"
+        >
+          {title ?? t("state.error")}
+        </Title>
         <p className="mt-1 text-sm text-muted-foreground">
           {body ?? (online ? t("state.errorBody") : t("state.offlineBody"))}
         </p>

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { href, Navigate } from "react-router"
 
 import { AccountError } from "@/components/account-error"
+import { AppLoading } from "@/components/app-loading"
 import { BareHeader } from "@/components/bare-header"
 import { SessionGate } from "@/features/auth"
 import { companyQuery, hasBusinessProof } from "@/features/company-profile"
@@ -29,7 +30,7 @@ function EmployerArea() {
   if (!company.data)
     // a retry is pending again, so the count keeps the error on screen until it loads
     return company.errorUpdateCount === 0 ? (
-      <div aria-busy="true" className="min-h-svh" />
+      <AppLoading />
     ) : (
       <>
         <BareHeader />

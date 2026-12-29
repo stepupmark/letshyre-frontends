@@ -42,6 +42,13 @@
     "profile": "Ervaring, opleiding en links uit het profiel.",
     "answers": "Elke vraag, het antwoord en hoe het is beoordeeld."
   },
+  "chaptersYours": {
+    "match": "Hoe goed je profiel en antwoorden bij deze functie passen.",
+    "communication": "Hoe duidelijk en zelfverzekerd je je gedachten hebt uitgelegd.",
+    "types": "Scores voor elk soort vraag dat je hebt beantwoord.",
+    "insights": "Wat goed ging en waar je aan kunt werken.",
+    "answers": "Elke vraag, jouw antwoord en de beoordeling ervan."
+  },
   "footer": {
     "sharedBy": "{{company}} heeft deze scorecard met u gedeeld",
     "shared": "Deze scorecard is met u gedeeld",

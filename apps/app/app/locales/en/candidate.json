@@ -46,7 +46,8 @@
     "background": "Background",
     "currentPay": "Current pay",
     "expectedPay": "Expected pay",
-    "desiredPay": "Desired pay"
+    "desiredPay": "Desired pay",
+    "places": "Preferred locations"
   },
   "scorecard": {
     "title": "Scorecard",

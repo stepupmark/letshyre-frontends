@@ -22,7 +22,6 @@
     "name": "Nom complet",
     "email": "E-mail professionnel",
     "password": "Mot de passe",
-    "passwordHint": "Au moins 8 caractères. Partagez-le en privé.",
     "generate": "Générer",
     "add": "Ajouter le membre",
     "save": "Enregistrer les modifications",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Saisissez son nom complet (2 à 100 caractères).",
-    "email": "Saisissez une adresse e-mail valide.",
-    "password": "Utilisez 8 à 50 caractères."
+    "email": "Saisissez une adresse e-mail valide."
   },
   "toast": {
     "added": "{{name}} ajouté",

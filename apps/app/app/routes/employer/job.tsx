@@ -42,6 +42,7 @@ export default function JobPage({ params }: Route.ComponentProps) {
         />
       ) : (
         <EmptyState
+          page
           title={t("detail.notFoundTitle")}
           description={t("detail.notFoundBody")}
           action={

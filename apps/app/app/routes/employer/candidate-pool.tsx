@@ -26,7 +26,7 @@ export const handle = { crumb: "candidatePool" } as const
 export const clientMiddleware = [namespaces(["jobs", "matches", "unlock"])]
 
 // a new list starts unfiltered, with no one open
-const RESET = ["band", "candidate"]
+const RESET = ["band", "candidate", "page"]
 
 export default function CandidatePoolPage() {
   const { t } = useTranslation(["unlock", "common"])
@@ -34,7 +34,7 @@ export default function CandidatePoolPage() {
   const job = useJobParam(RESET)
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("pool.title")} · ${t("common:appName")}`}</title>
       <PageHeader title={t("pool.title")} description={t("pool.lead")} />
 

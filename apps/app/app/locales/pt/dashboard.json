@@ -1,6 +1,5 @@
 {
   "title": "Painel",
-  "postJob": "Publicar uma vaga",
   "attention": {
     "heading": "Precisa da sua atenção",
     "addCredits": "Adicionar créditos",
@@ -29,6 +28,14 @@
     "clear": {
       "title": "Está tudo em dia.",
       "body": "Nada precisa da sua atenção agora."
+    },
+    "extend": "Prorrogar o prazo",
+    "closing": {
+      "today": "{{job}} fecha hoje",
+      "title_one": "{{job}} fecha em {{count}} dia",
+      "title_many": "{{job}} fecha em {{count}} dias",
+      "title_other": "{{job}} fecha em {{count}} dias",
+      "body": "Prorrogue o prazo se ainda precisar de candidatos."
     }
   },
   "stats": {

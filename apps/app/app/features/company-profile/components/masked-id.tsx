@@ -24,7 +24,7 @@ export function MaskedId({ label, value }: { label: string; value: string }) {
     <span className="flex items-center gap-1">
       <span
         key={String(shown)}
-        className="settle me-auto truncate font-mono text-sm tabular-nums"
+        className="settle me-auto truncate font-mono text-sm"
       >
         {shown ? value : masked(value)}
       </span>

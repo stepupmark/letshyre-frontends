@@ -83,7 +83,8 @@ export function AppSidebar({
                     aria-current={
                       isActive(primary, pathname) ? "page" : undefined
                     }
-                    className="h-9 justify-center bg-primary font-medium text-primary-foreground transition-[background-color,scale] hover:bg-primary/90 hover:text-primary-foreground active:scale-98 active:bg-primary/90 active:text-primary-foreground motion-reduce:transition-none max-md:h-10"
+                    isActive={isActive(primary, pathname)}
+                    className="h-auto min-h-9 transition-colors hover:bg-sidebar-accent/70 max-md:h-10 data-active:border data-active:bg-background data-active:text-primary data-active:hover:bg-background data-active:hover:text-primary data-active:[&_svg]:text-primary"
                     render={<AppLink to={primary.to} onClick={close} />}
                   >
                     <primary.icon />

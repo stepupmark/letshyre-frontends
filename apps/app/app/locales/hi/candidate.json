@@ -46,7 +46,8 @@
     "background": "पृष्ठभूमि",
     "currentPay": "मौजूदा वेतन",
     "expectedPay": "अपेक्षित वेतन",
-    "desiredPay": "इच्छित वेतन"
+    "desiredPay": "इच्छित वेतन",
+    "places": "पसंदीदा स्थान"
   },
   "scorecard": {
     "title": "स्कोरकार्ड",

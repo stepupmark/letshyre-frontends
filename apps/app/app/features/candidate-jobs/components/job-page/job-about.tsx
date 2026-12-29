@@ -2,6 +2,7 @@ import { useTranslation } from "@workspace/i18n/react"
 import { MapPin } from "lucide-react"
 import { useId, type ReactNode } from "react"
 
+import { useJobFacts } from "../../hooks/use-job-facts"
 import { linesOf, regionOf } from "../../lib/job-page"
 import { type JobDetail } from "../../schemas/candidate-jobs.schema"
 import { SkillList } from "../job-parts"
@@ -47,11 +48,7 @@ export function JobAbout({ job }: { job: JobDetail }) {
 function WorkPlace({ job }: { job: JobDetail }) {
   const { t } = useTranslation("candidateJobs")
   const address = [job.location, regionOf(job)].filter(Boolean).join(", ")
-  const mode = job.work_mode
-    ? t(`workModes.${job.work_mode.toLowerCase()}` as "workModes.hybrid", {
-        defaultValue: job.work_mode,
-      })
-    : null
+  const { mode } = useJobFacts(job)
   if (!address && !mode) return null
 
   return (
@@ -78,7 +75,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-base font-semibold">
+      <h2 id={id} className="text-lg font-semibold">
         {title}
       </h2>
       {children}

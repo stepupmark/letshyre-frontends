@@ -22,7 +22,6 @@
     "name": "Vollständiger Name",
     "email": "Geschäftliche E-Mail",
     "password": "Passwort",
-    "passwordHint": "Mindestens 8 Zeichen. Geben Sie es nur vertraulich weiter.",
     "generate": "Erzeugen",
     "add": "Mitglied hinzufügen",
     "save": "Änderungen speichern",
@@ -33,8 +32,7 @@
   },
   "errors": {
     "name": "Geben Sie den vollständigen Namen ein (2 bis 100 Zeichen).",
-    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
-    "password": "Verwenden Sie 8 bis 50 Zeichen."
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein."
   },
   "toast": {
     "added": "{{name}} hinzugefügt",

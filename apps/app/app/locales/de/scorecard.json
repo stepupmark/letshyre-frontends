@@ -42,6 +42,13 @@
     "profile": "Erfahrung, Ausbildung und Links aus dem Profil.",
     "answers": "Jede Frage mit Antwort und Bewertung."
   },
+  "chaptersYours": {
+    "match": "Wie gut Ihr Profil und Ihre Antworten zu dieser Stelle passen.",
+    "communication": "Wie klar und sicher Sie Ihre Überlegungen erklärt haben.",
+    "types": "Bewertungen für jede Art von Frage, die Sie beantwortet haben.",
+    "insights": "Was gut lief und woran Sie arbeiten können.",
+    "answers": "Jede Frage, Ihre Antwort und die Bewertung dazu."
+  },
   "footer": {
     "sharedBy": "{{company}} hat diese Scorecard mit Ihnen geteilt",
     "shared": "Diese Scorecard wurde mit Ihnen geteilt",

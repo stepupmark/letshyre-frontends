@@ -42,6 +42,13 @@
     "profile": "Experience, education and links from their profile.",
     "answers": "Every question, their answer and how it was assessed."
   },
+  "chaptersYours": {
+    "match": "How closely your profile and answers fit this role.",
+    "communication": "How clearly and confidently you explained your thinking.",
+    "types": "Scores for each kind of question you answered.",
+    "insights": "What went well, and what to work on.",
+    "answers": "Every question, your answer and how it was assessed."
+  },
   "footer": {
     "sharedBy": "{{company}} shared this scorecard with you",
     "shared": "This scorecard was shared with you",

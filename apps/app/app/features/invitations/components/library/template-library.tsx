@@ -4,25 +4,19 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@workspace/ui/components/dropdown-menu"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/ui/components/tabs"
+import { Tabs, TabsContent } from "@workspace/ui/components/tabs"
 import { useQuery } from "@tanstack/react-query"
 import { Copy, History, Send, Trash2 } from "lucide-react"
-import * as m from "motion/react-m"
-import { useId, useState } from "react"
+import { useState } from "react"
 import { href, useSearchParams } from "react-router"
 
 import { AppLink } from "@/components/app-link"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { EmptyState } from "@/components/empty-state"
+import { LineTab, LineTabsList } from "@/components/line-tabs"
 import { PageHeader } from "@/components/page-header"
 import { QueryState } from "@/components/query-state"
 import { buttonLink } from "@/lib/button-link"
-import { duration, ease } from "@/lib/motion"
 import { useGo } from "@/lib/navigation"
 
 import { useDeleteTemplate } from "../../mutations/use-delete-template"
@@ -144,7 +138,6 @@ function LibraryTabs({
 }) {
   const { t } = useTranslation("invitations")
   const [params, setParams] = useSearchParams()
-  const indicator = useId()
   const asked = params.get(TAB)
   const tab =
     asked === YOURS || asked === LETSHYRE
@@ -179,32 +172,15 @@ function LibraryTabs({
       }}
       className="gap-6"
     >
-      <TabsList
-        variant="line"
-        aria-label={t("library.tabs.label")}
-        className="h-auto w-full justify-start gap-6 rounded-none border-b p-0"
-      >
-        {tabs.map((item) => (
-          <TabsTrigger
-            key={item.value}
-            value={item.value}
-            className="h-auto min-w-0 flex-initial cursor-pointer gap-2 px-0 pt-1 pb-3 text-start text-sm whitespace-normal after:hidden data-active:text-brand-text"
-          >
-            {item.label}
-            <span className="shrink-0 rounded-full bg-muted px-2 text-xs text-muted-foreground tabular-nums">
-              {item.count}
-            </span>
-            {item.value === tab && (
-              <m.span
-                layoutId={indicator}
-                aria-hidden="true"
-                transition={{ duration: duration.base, ease }}
-                className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-brand"
-              />
-            )}
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      <div className="-mx-4 no-scrollbar overflow-x-auto overflow-y-hidden px-4">
+        <LineTabsList aria-label={t("library.tabs.label")}>
+          {tabs.map((item) => (
+            <LineTab key={item.value} value={item.value} count={item.count}>
+              {item.label}
+            </LineTab>
+          ))}
+        </LineTabsList>
+      </div>
 
       <TabsContent value={YOURS}>
         <Panel>

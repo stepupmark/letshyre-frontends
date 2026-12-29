@@ -170,3 +170,32 @@ test("when the balance fails, the unlock panel says why and can retry", async ({
   await expect(panel.getByText("Balance 4")).toBeVisible()
   await expect(panel.getByRole("button", { name: /^Unlock ·/ })).toBeEnabled()
 })
+
+test("a long pool is split into pages, and a filter starts at the first", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    "GET /user/v1/employer_job_ai/matching/101/": (route) =>
+      reply(route, {
+        data: {
+          total_candidates: 40,
+          matched_candidates_count: 25,
+          matches: Array.from({ length: 25 }, (_, i) => ({
+            candidate_id: i + 1,
+            candidate_name: `Person ${String(i + 1)}`,
+            ai_match: { ai_matching_score: 95 - i },
+          })),
+        },
+      }),
+  })
+  await signInAs("employer")
+  await page.goto("/employer/candidates?job=101&page=2")
+
+  await expect(page.getByRole("button", { name: /Person 21$/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /Person 20$/ })).toBeHidden()
+  await page.getByRole("tab", { name: /70%/ }).click()
+  await expect(page.getByRole("button", { name: /Person 1$/ })).toBeVisible()
+  await expect(page).not.toHaveURL(/page=/)
+})

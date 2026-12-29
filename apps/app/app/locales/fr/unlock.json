@@ -59,7 +59,7 @@
     "verified": "Vérifié",
     "scorecard": "Évaluation",
     "emptyTitle": "Aucun profil débloqué pour l'instant",
-    "emptyBody": "Débloquez un profil depuis le vivier ou une liste de candidatures pour voir ses informations ici.",
+    "emptyBody": "Débloquez une personne depuis le vivier de candidats ou Trouver des candidats pour voir ses informations ici.",
     "toPool": "Ouvrir le vivier de candidats",
     "payRead": "Salaire actuel {{now}}, souhaité {{next}}, en lakhs par an",
     "notShared": "non indiqué",

@@ -1,6 +1,5 @@
 {
   "title": "Panel",
-  "postJob": "Publicar una oferta",
   "attention": {
     "heading": "Requiere tu atención",
     "addCredits": "Añadir créditos",
@@ -29,6 +28,14 @@
     "clear": {
       "title": "Está todo al día.",
       "body": "Ahora mismo no hay nada pendiente."
+    },
+    "extend": "Ampliar el plazo",
+    "closing": {
+      "today": "{{job}} se cierra hoy",
+      "title_one": "{{job}} se cierra en {{count}} día",
+      "title_many": "{{job}} se cierra en {{count}} días",
+      "title_other": "{{job}} se cierra en {{count}} días",
+      "body": "Amplía el plazo si aún necesitas candidatos."
     }
   },
   "stats": {

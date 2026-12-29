@@ -3,9 +3,7 @@ import { Spinner } from "@workspace/ui/components/spinner"
 import { useQuery } from "@tanstack/react-query"
 import { Send } from "lucide-react"
 import { useState } from "react"
-import { href } from "react-router"
 
-import { BackLink } from "@/components/back-link"
 import { PageHeader } from "@/components/page-header"
 import { QueryState } from "@/components/query-state"
 import { Wizard } from "@/components/wizard"
@@ -29,8 +27,8 @@ export function SendInvitations({ jobTitles }: { jobTitles: string[] }) {
   const templates = useQuery(templatesQuery())
   return (
     <div className="flex flex-col gap-6">
-      <BackLink to={href("/employer/invitations")}>{t("title")}</BackLink>
       <QueryState
+        page
         query={templates}
         skeleton={<SendSkeleton />}
         error={{

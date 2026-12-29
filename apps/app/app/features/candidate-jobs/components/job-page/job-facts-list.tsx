@@ -55,7 +55,7 @@ export function JobFactsList({ job }: { job: JobDetail }) {
       aria-labelledby={headingId}
       className="flex flex-col gap-3 rounded-lg border p-4"
     >
-      <h2 id={headingId} className="text-base font-semibold">
+      <h2 id={headingId} className="text-lg font-semibold">
         {t("detail.facts")}
       </h2>
       <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1">

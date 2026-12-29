@@ -77,7 +77,7 @@ export function VerifyCard({ form }: { form: UseFormReturn<Values> }) {
               <span
                 className={cn(
                   "max-w-1/2 truncate text-xs",
-                  row.mono && "font-mono tracking-wider tabular-nums"
+                  row.mono && "font-mono tracking-wider"
                 )}
               >
                 {row.value}

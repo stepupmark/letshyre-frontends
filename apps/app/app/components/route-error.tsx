@@ -9,7 +9,7 @@ import { NotFoundScreen } from "./not-found-screen"
 
 const homeFor = (pathname: string) =>
   pathname.startsWith("/candidate")
-    ? href("/candidate/jobs")
+    ? href("/candidate/home")
     : href("/employer/dashboard")
 
 /** Body of every ErrorBoundary. Needs an I18nProvider with `common` loaded. */

@@ -11,7 +11,7 @@ export const clientMiddleware = [namespaces(["candidate"])]
 export default function SharedLinksPage() {
   const { t } = useTranslation(["candidate", "common"])
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("links.title")} · ${t("common:appName")}`}</title>
       <PageHeader title={t("links.title")} description={t("links.lead")} />
       <SharedLinks />

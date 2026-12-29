@@ -57,7 +57,7 @@
     "verified": "Verified",
     "scorecard": "Scorecard",
     "emptyTitle": "No one unlocked yet",
-    "emptyBody": "Unlock a candidate from the pool or an applicant list to see their details here.",
+    "emptyBody": "Unlock someone from the candidate pool or Find candidates to see their details here.",
     "toPool": "Open the candidate pool",
     "payRead": "Current pay {{now}}, expected {{next}}, in lakh per year",
     "notShared": "not shared",

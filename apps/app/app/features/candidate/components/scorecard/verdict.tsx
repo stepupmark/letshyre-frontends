@@ -56,8 +56,8 @@ export function Verdict({
       aria-labelledby="summary-title"
       className="flex flex-col gap-8 rounded-2xl border p-5 sm:p-8"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
+        <div className="flex min-w-0 flex-1 basis-80 flex-col gap-4">
           <div className="flex items-center gap-4">
             <Avatar className="size-20 sm:size-24">
               {photo && <AvatarImage src={photo} alt="" />}
@@ -132,9 +132,7 @@ export function Verdict({
         </div>
       </div>
 
-      <div className="border-t pt-6">
-        <Takeaways report={report} own={own} onProbe={onProbe} />
-      </div>
+      <Takeaways report={report} own={own} onProbe={onProbe} />
     </section>
   )
 }

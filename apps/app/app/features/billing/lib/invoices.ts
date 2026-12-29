@@ -15,3 +15,7 @@ export const invoiceTotals = (rows: Invoice[]) => ({
   spent: rows.reduce((sum, row) => sum + toPaise(row.total), 0) / 100,
   credits: rows.reduce((sum, row) => sum + row.credits, 0),
 })
+
+// free credits are listed at zero and never get an invoice
+export const awaitsInvoice = (invoice: Invoice) =>
+  invoice.total > 0 && !(invoice.number && invoice.pdf)

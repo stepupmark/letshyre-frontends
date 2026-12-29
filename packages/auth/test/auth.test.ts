@@ -321,7 +321,7 @@ describe("guards", () => {
     signIn({ role: "Candidate" })
     expect(
       authRedirect(at("/employer/dashboard"), { roles: ["Employer"] })
-    ).toBe("/candidate/jobs")
+    ).toBe("/candidate/home")
   })
 
   it("sends signed-in employers home from guest pages", () => {

@@ -272,7 +272,6 @@
   "log": {
     "title": "Journal des envois",
     "lead": "Tous les e-mails d'invitation que vous avez envoyés, les plus récents en premier.",
-    "back": "Modèles",
     "columns": {
       "recipient": "Destinataire",
       "subject": "Objet",

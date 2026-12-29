@@ -52,7 +52,7 @@ export function FormSection({
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2
             id={id}
-            className="text-base font-semibold text-balance text-brand-text"
+            className="text-lg font-semibold text-balance text-brand-text"
           >
             {title}
           </h2>

@@ -76,7 +76,6 @@
   "saved": "Datos de la empresa guardados",
   "saveFailed": "No se ha guardado. Tus cambios siguen aquí; inténtalo de nuevo.",
   "editCompany": "Editar empresa",
-  "back": "Volver al perfil de la empresa",
   "loadFailed": "No se cargó el perfil de la empresa",
   "industriesFailed": "No se cargaron los sectores.",
   "unsaved": "Cambios sin guardar",

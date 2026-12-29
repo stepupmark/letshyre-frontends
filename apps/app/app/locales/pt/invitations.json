@@ -272,7 +272,6 @@
   "log": {
     "title": "Registros de entrega",
     "lead": "Todos os e-mails de convite que você enviou, os mais recentes primeiro.",
-    "back": "Modelos",
     "columns": {
       "recipient": "Destinatário",
       "subject": "Assunto",

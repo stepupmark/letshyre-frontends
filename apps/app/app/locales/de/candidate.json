@@ -46,7 +46,8 @@
     "background": "Werdegang",
     "currentPay": "Aktuelles Gehalt",
     "expectedPay": "Erwartetes Gehalt",
-    "desiredPay": "Wunschgehalt"
+    "desiredPay": "Wunschgehalt",
+    "places": "Bevorzugte Standorte"
   },
   "scorecard": {
     "title": "Scorecard",

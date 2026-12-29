@@ -55,7 +55,7 @@ test("an employer reviews their company and edits it, with a guard on leaving", 
   await axe(page)
 
   await page
-    .getByRole("link", { name: "Back to company profile", exact: true })
+    .getByRole("link", { name: "Back to Company profile", exact: true })
     .click()
   const leave = page.getByRole("dialog", { name: "Leave without saving?" })
   await leave.getByRole("button", { name: "Cancel" }).click()

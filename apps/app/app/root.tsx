@@ -8,6 +8,7 @@ import { lazy, Suspense, useState } from "react"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
 import type { Route } from "./+types/root"
+import { AppLoading } from "./components/app-loading"
 import { MotionProvider } from "./components/motion/motion-provider"
 import { RouteError } from "./components/route-error"
 import { env } from "./lib/env"
@@ -82,15 +83,15 @@ const shareImage = new URL("/og/default.jpg", env.VITE_SITE_URL).href
 // so these tags are all they see; each route's own <title> replaces them once this unmounts.
 export function HydrateFallback() {
   return (
-    <div aria-busy="true" className="grid min-h-svh place-items-center">
+    <>
       <title>{common.appName}</title>
       <meta property="og:site_name" content={common.appName} />
       <meta property="og:title" content={common.appName} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={shareImage} />
       <meta name="twitter:card" content="summary_large_image" />
-      <Logo label="" className="h-8" />
-    </div>
+      <AppLoading />
+    </>
   )
 }
 

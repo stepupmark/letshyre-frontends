@@ -160,7 +160,7 @@ function OutLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="inline-flex min-h-9 max-w-full items-center gap-2 rounded-sm text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0"
+      className="inline-flex min-h-9 max-w-full items-center gap-2 rounded-sm text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4 [&_svg]:shrink-0"
     >
       <Icon aria-hidden="true" />
       <span className="truncate">{children}</span>

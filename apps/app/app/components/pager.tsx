@@ -21,7 +21,7 @@ export function Pager({
   return (
     <nav
       aria-label={t("table.pages")}
-      className="flex items-center justify-between gap-3"
+      className="flex flex-wrap items-center justify-between gap-3"
     >
       <span className="text-sm text-muted-foreground tabular-nums sm:hidden">
         {pages ? t("table.pageOf", { page, total: pages }) : null}

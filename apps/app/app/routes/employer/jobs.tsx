@@ -15,7 +15,7 @@ export const clientMiddleware = [namespaces(["jobs"])]
 export default function JobsPage() {
   const { t } = useTranslation(["jobs", "common"])
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("list.title")} · ${t("common:appName")}`}</title>
       <PageHeader
         title={t("list.title")}

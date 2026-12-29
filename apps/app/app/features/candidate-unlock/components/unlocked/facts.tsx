@@ -2,7 +2,7 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 
 import { formatYearsMonths } from "@/lib/experience"
 import { StatusBadge } from "@/components/status-badge"
-import { formatScorePercent } from "@/lib/format"
+import { formatScoreOutOf } from "@/lib/format"
 import { bandOf, toneOf } from "@/lib/score-band"
 
 import { payOf } from "../../lib/unlocked"
@@ -48,7 +48,9 @@ export function Band({ row }: { row: Unlocked }) {
   if (score == null) return <Blank />
   return (
     <StatusBadge tone={toneOf[bandOf(score)]}>
-      <span className="tabular-nums">{formatScorePercent(score, locale)}</span>
+      <bdi dir="ltr" className="tabular-nums">
+        {formatScoreOutOf(score, locale)}
+      </bdi>
     </StatusBadge>
   )
 }

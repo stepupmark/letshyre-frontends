@@ -1,4 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import {
+  useIsMutating,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query"
 
 import { creditsQuery } from "@/lib/credits"
 
@@ -21,7 +25,10 @@ export function useUnlock(
   const queryClient = useQueryClient()
   const credits = creditsQuery().queryKey
   const interviews = interviewsQuery(candidateId).queryKey
-  return useMutation({
+  const mutationKey = ["unlock-candidate", candidateId]
+  const isPending = useIsMutating({ mutationKey }) > 0
+  const mutation = useMutation({
+    mutationKey,
     mutationFn: (ids: (string | number)[]) => unlockCandidate(candidateId, ids),
     onSuccess: async (_, ids) => {
       await Promise.all([
@@ -38,4 +45,13 @@ export function useUnlock(
         void queryClient.invalidateQueries({ queryKey: interviews })
     },
   })
+
+  return {
+    isPending,
+    error: mutation.error,
+    unlock: (ids: (string | number)[]) => {
+      // isPending only updates on the next render, too late for a double tap
+      if (queryClient.isMutating({ mutationKey }) === 0) mutation.mutate(ids)
+    },
+  }
 }

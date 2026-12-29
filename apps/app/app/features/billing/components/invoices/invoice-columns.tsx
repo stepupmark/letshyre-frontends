@@ -3,13 +3,16 @@ import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { useMemo } from "react"
 
 import type { DataTableColumn } from "@/lib/data-table-features"
+import { dateOf } from "@/lib/date"
 
+import { awaitsInvoice } from "../../lib/invoices"
 import { formatRupees } from "../../lib/money"
 import type { Invoice } from "../../schemas/billing.schema"
 import { Pdf, Purchase } from "./receipt"
 
 export const paidOn = (iso: string, locale: string, now = new Date()) => {
-  const when = new Date(iso)
+  const when = dateOf(iso)
+  if (!when) return "—"
   return dateTimeFormat(locale, {
     day: "numeric",
     month: "short",
@@ -55,7 +58,8 @@ export function useInvoiceColumns(open: (id: string) => void) {
         header: t("invoiceList.columns.number"),
         cell: ({ row }) => (
           <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-            {row.original.number ?? t("invoiceList.preparing")}
+            {row.original.number ??
+              (awaitsInvoice(row.original) ? t("invoiceList.preparing") : "—")}
           </span>
         ),
       },

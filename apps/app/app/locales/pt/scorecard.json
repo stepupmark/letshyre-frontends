@@ -43,6 +43,13 @@
     "profile": "Experiência, formação e links do perfil.",
     "answers": "Cada pergunta, a resposta e como foi avaliada."
   },
+  "chaptersYours": {
+    "match": "O quanto seu perfil e suas respostas combinam com esta vaga.",
+    "communication": "Com que clareza e confiança você explicou seu raciocínio.",
+    "types": "As notas de cada tipo de pergunta que você respondeu.",
+    "insights": "O que foi bem e o que melhorar.",
+    "answers": "Cada pergunta, sua resposta e como ela foi avaliada."
+  },
   "footer": {
     "sharedBy": "{{company}} compartilhou esta avaliação com você",
     "shared": "Esta avaliação foi compartilhada com você",

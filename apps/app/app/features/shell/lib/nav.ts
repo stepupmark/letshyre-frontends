@@ -5,6 +5,7 @@ import {
   Building2,
   CreditCard,
   FilePlus2,
+  House,
   LayoutDashboard,
   Link2,
   MailPlus,
@@ -34,6 +35,7 @@ export interface NavItem {
     | "team"
     | "sharedLinks"
     | "billing"
+    | "home"
     | "findJobs"
     | "applications"
     | "scorecards"
@@ -44,7 +46,7 @@ export interface NavItem {
   icon: LucideIcon
   /** route patterns it is also active under */
   match?: RoutePattern[]
-  /** an action, shown as a button above the list */
+  /** an action, kept above the groups */
   primary?: boolean
 }
 
@@ -133,6 +135,7 @@ export const NAV = {
     {
       key: "you",
       items: [
+        { key: "home", to: href("/candidate/home"), icon: House },
         { key: "findJobs", to: href("/candidate/jobs"), icon: Search },
         {
           key: "applications",
@@ -190,6 +193,8 @@ export const homeOf = (area: Area) => NAV[area][0]?.items[0]?.to ?? "/"
 /** Set on a route as `handle: { crumb: "jobs" }`. */
 export interface Crumb {
   crumb?: NavItem["key"]
+  /** the page links back to somewhere closer than its section */
+  ownBack?: boolean
 }
 
 export function findNav(area: Area, key: NavItem["key"]) {

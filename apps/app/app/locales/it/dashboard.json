@@ -1,6 +1,5 @@
 {
   "title": "Dashboard",
-  "postJob": "Pubblica un'offerta",
   "attention": {
     "heading": "Richiede la tua attenzione",
     "addCredits": "Aggiungi crediti",
@@ -29,6 +28,14 @@
     "clear": {
       "title": "È tutto in ordine.",
       "body": "Al momento non devi fare nulla."
+    },
+    "extend": "Proroga la scadenza",
+    "closing": {
+      "today": "{{job}} chiude oggi",
+      "title_one": "{{job}} chiude tra {{count}} giorno",
+      "title_many": "{{job}} chiude tra {{count}} giorni",
+      "title_other": "{{job}} chiude tra {{count}} giorni",
+      "body": "Proroga la scadenza se ti servono ancora candidati."
     }
   },
   "stats": {

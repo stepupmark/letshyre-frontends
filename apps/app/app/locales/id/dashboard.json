@@ -1,6 +1,5 @@
 {
   "title": "Dasbor",
-  "postJob": "Pasang lowongan",
   "attention": {
     "heading": "Perlu perhatian Anda",
     "addCredits": "Tambah kredit",
@@ -25,6 +24,12 @@
     "clear": {
       "title": "Semua sudah beres.",
       "body": "Tidak ada yang perlu Anda tangani sekarang."
+    },
+    "extend": "Perpanjang tenggat",
+    "closing": {
+      "today": "{{job}} ditutup hari ini",
+      "title_other": "{{job}} ditutup dalam {{count}} hari",
+      "body": "Perpanjang tenggat jika Anda masih membutuhkan kandidat."
     }
   },
   "stats": {

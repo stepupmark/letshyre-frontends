@@ -43,6 +43,13 @@
     "profile": "Experiencia, formación y enlaces de su perfil.",
     "answers": "Cada pregunta, su respuesta y cómo se evaluó."
   },
+  "chaptersYours": {
+    "match": "Hasta qué punto tu perfil y tus respuestas encajan con este puesto.",
+    "communication": "Con qué claridad y seguridad explicaste tus ideas.",
+    "types": "Puntuaciones de cada tipo de pregunta que respondiste.",
+    "insights": "Qué salió bien y qué puedes mejorar.",
+    "answers": "Cada pregunta, tu respuesta y cómo se evaluó."
+  },
   "footer": {
     "sharedBy": "{{company}} ha compartido esta ficha de evaluación contigo",
     "shared": "Se ha compartido esta ficha de evaluación contigo",

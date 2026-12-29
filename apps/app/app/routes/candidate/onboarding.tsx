@@ -50,7 +50,7 @@ export default function CandidateOnboardingPage() {
       />
     )
   if (me.data.is_profile)
-    return <Navigate to={href("/candidate/jobs")} replace />
+    return <Navigate to={href("/candidate/home")} replace />
 
   return (
     <div className="flex flex-col gap-10">

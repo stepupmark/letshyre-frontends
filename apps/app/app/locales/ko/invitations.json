@@ -252,7 +252,6 @@
   "log": {
     "title": "전송 기록",
     "lead": "보낸 모든 초대 이메일을 최신순으로 보여 줘요.",
-    "back": "템플릿",
     "columns": {
       "recipient": "받는 사람",
       "subject": "제목",

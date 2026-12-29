@@ -15,7 +15,7 @@ export const clientMiddleware = [namespaces(["billing"])]
 export default function InvoicesPage() {
   const { t } = useTranslation(["billing", "common"])
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <title>{`${t("invoiceList.title")} · ${t("common:appName")}`}</title>
       <PageHeader
         title={t("invoiceList.title")}

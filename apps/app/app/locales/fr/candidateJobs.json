@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Mes candidatures",
-    "lead": "Où en est chaque candidature et ce qui se passe ensuite.",
+    "lead": "Les offres auxquelles vous avez postulé.",
     "stages": "Étapes de la candidature",
     "countFailed": "Nombre non chargé",
     "find": "Chercher sur cette page",
@@ -102,7 +102,7 @@
     "filteredBody": "Retirez-en un, ou effacez-les tous.",
     "Applied": {
       "title": "Aucune candidature pour l'instant",
-      "body": "Les offres auxquelles vous postulez apparaissent ici, avec leur avancement."
+      "body": "Les offres auxquelles vous postulez s'affichent ici."
     },
     "Shortlisted": {
       "title": "Aucune présélection pour l'instant",
@@ -170,5 +170,15 @@
     "notFoundTitle": "Cette offre n'est plus disponible",
     "notFoundBody": "L'employeur l'a peut-être pourvue ou retirée.",
     "errorTitle": "Cette offre ne s'est pas chargée"
+  },
+  "home": {
+    "title": "Accueil",
+    "lead": "Votre prochaine étape et votre activité récente.",
+    "nextStep": "Votre prochaine étape",
+    "applyTitle": "Postulez à une offre",
+    "applyBody": "Vous avez terminé un entretien avec l'IA : vous pouvez postuler à toutes les offres ouvertes.",
+    "applied": "Vos candidatures",
+    "newJobs": "Nouvelles offres",
+    "seeAll": "Tout voir"
   }
 }

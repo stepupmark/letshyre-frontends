@@ -41,7 +41,7 @@ export function UploadStep({
         <div className="flex flex-col gap-1">
           <h2
             id={id}
-            className="text-base font-semibold text-balance wrap-break-word text-brand-text"
+            className="text-lg font-semibold text-balance wrap-break-word text-brand-text"
           >
             {t("post.upload.title")}
           </h2>
@@ -106,10 +106,7 @@ export function UploadStep({
         <div className="max-lg:hidden">
           <JdFlowArt />
         </div>
-        <h2
-          id={`${id}-how`}
-          className="text-base font-semibold text-brand-text"
-        >
+        <h2 id={`${id}-how`} className="text-lg font-semibold text-brand-text">
           {t("post.how.title")}
         </h2>
         <ol className="flex flex-col gap-4">

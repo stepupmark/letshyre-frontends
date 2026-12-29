@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Mijn sollicitaties",
-    "lead": "Zie hoe het met elke sollicitatie staat en wat er hierna gebeurt.",
+    "lead": "De vacatures waarop je hebt gesolliciteerd.",
     "stages": "Sollicitatiefasen",
     "countFailed": "Aantal niet geladen",
     "find": "Zoeken op deze pagina",
@@ -95,7 +95,7 @@
     "filteredBody": "Verwijder er een, of wis ze allemaal.",
     "Applied": {
       "title": "Nog geen sollicitaties",
-      "body": "Vacatures waarop u solliciteert, verschijnen hier met de actuele status."
+      "body": "Vacatures waarop je solliciteert, verschijnen hier."
     },
     "Shortlisted": {
       "title": "Nog niet op een shortlist",
@@ -163,5 +163,15 @@
     "notFoundTitle": "Deze vacature is niet beschikbaar",
     "notFoundBody": "De werkgever heeft de vacature misschien vervuld of verwijderd.",
     "errorTitle": "Deze vacature is niet geladen"
+  },
+  "home": {
+    "title": "Start",
+    "lead": "Je volgende stap en je laatste activiteit.",
+    "nextStep": "Je volgende stap",
+    "applyTitle": "Solliciteer op een vacature",
+    "applyBody": "Je hebt een AI-interview afgerond, dus je kunt op elke open vacature solliciteren.",
+    "applied": "Vacatures waarop je hebt gesolliciteerd",
+    "newJobs": "Nieuwe vacatures",
+    "seeAll": "Alles bekijken"
   }
 }

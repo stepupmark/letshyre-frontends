@@ -180,7 +180,7 @@ function Preferences({ profile }: { profile: Profile }) {
           </FactRow>
         )}
         {places.length > 0 && (
-          <FactRow icon={MapPin} label={t("own.preferences.places")}>
+          <FactRow icon={MapPin} label={t("profile.places")}>
             {listFormat(locale).format(places)}
           </FactRow>
         )}

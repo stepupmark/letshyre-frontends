@@ -43,6 +43,13 @@
     "profile": "Expérience, formation et liens issus du profil.",
     "answers": "Chaque question, la réponse donnée et son évaluation."
   },
+  "chaptersYours": {
+    "match": "À quel point votre profil et vos réponses correspondent à ce poste.",
+    "communication": "Avec quelle clarté et quelle assurance vous avez expliqué votre raisonnement.",
+    "types": "Les scores pour chaque type de question auquel vous avez répondu.",
+    "insights": "Ce qui s'est bien passé et ce qu'il faut travailler.",
+    "answers": "Chaque question, votre réponse et son évaluation."
+  },
   "footer": {
     "sharedBy": "{{company}} a partagé cette grille d'évaluation avec vous",
     "shared": "Cette grille d'évaluation a été partagée avec vous",

@@ -54,7 +54,7 @@ export function Takeaways({
         <button
           type="button"
           onClick={onProbe}
-          className="group/probe mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
+          className="group/probe mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
         >
           {t("takeaways.seeWrong")}
           <ArrowDown
@@ -77,7 +77,7 @@ export function Takeaways({
       action: report.ai_match && (
         <a
           href="#match"
-          className="group/fit mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
+          className="group/fit mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
         >
           {t("takeaways.viewFit")}
           <ArrowRight
@@ -91,11 +91,11 @@ export function Takeaways({
   if (tiles.length === 0) return null
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 border-t pt-6">
       <SubHeading icon={ScanEye} as="h2">
         {t("takeaways.heading")}
       </SubHeading>
-      <ul className="grid gap-3 sm:grid-cols-3">
+      <ul className="grid gap-6 sm:auto-cols-fr sm:grid-flow-col">
         {tiles.map((tile, i) => (
           <m.li
             key={tile.key}
@@ -106,7 +106,7 @@ export function Takeaways({
               ease,
               delay: 0.2 + i * 0.06,
             }}
-            className="flex flex-col gap-2 rounded-lg border p-4 print:transform-none! print:opacity-100!"
+            className="flex flex-col gap-2 print:transform-none! print:opacity-100!"
           >
             <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0">
               {tile.icon}

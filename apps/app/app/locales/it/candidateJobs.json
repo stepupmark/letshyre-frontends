@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "Le mie candidature",
-    "lead": "A che punto è ogni candidatura e cosa succede dopo.",
+    "lead": "Le offerte a cui ti sei candidato.",
     "stages": "Fasi della candidatura",
     "countFailed": "Numero non caricato",
     "find": "Cerca in questa pagina",
@@ -102,7 +102,7 @@
     "filteredBody": "Rimuovi un filtro o cancellali tutti.",
     "Applied": {
       "title": "Ancora nessuna candidatura",
-      "body": "Le offerte a cui ti candidi compaiono qui, con lo stato di ciascuna."
+      "body": "Le offerte a cui ti candidi compaiono qui."
     },
     "Shortlisted": {
       "title": "Ancora nessuna preselezione",
@@ -170,5 +170,15 @@
     "notFoundTitle": "Questa offerta non è disponibile",
     "notFoundBody": "L'azienda potrebbe averla coperta o rimossa.",
     "errorTitle": "Questa offerta non si è caricata"
+  },
+  "home": {
+    "title": "Home",
+    "lead": "Il tuo prossimo passo e la tua attività più recente.",
+    "nextStep": "Il tuo prossimo passo",
+    "applyTitle": "Candidati a un'offerta",
+    "applyBody": "Hai completato un colloquio con l'IA, quindi puoi candidarti a qualsiasi offerta aperta.",
+    "applied": "Offerte a cui ti sei candidato",
+    "newJobs": "Nuove offerte",
+    "seeAll": "Vedi tutto"
   }
 }

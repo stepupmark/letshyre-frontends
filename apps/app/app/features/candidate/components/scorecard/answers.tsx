@@ -73,7 +73,7 @@ export function Answers({
     <Chapter
       id="answers"
       title={t("answers.heading")}
-      hint={t("chapters.answers")}
+      hint={own ? t("chaptersYours.answers") : t("chapters.answers")}
       action={
         all.length > 0 && (
           <Button

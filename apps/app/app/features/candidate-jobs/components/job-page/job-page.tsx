@@ -41,6 +41,7 @@ export function JobPage({
       <>
         <title>{`${t("job.notFoundTitle")} · ${t("common:appName")}`}</title>
         <EmptyState
+          page
           title={t("job.notFoundTitle")}
           description={t("job.notFoundBody")}
           action={
@@ -57,6 +58,7 @@ export function JobPage({
 
   return (
     <QueryState
+      page
       query={job}
       skeleton={<JobPageSkeleton />}
       error={{ title: t("job.errorTitle"), body: t("common:state.errorBody") }}

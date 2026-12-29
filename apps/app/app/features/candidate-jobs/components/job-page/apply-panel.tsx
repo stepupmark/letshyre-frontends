@@ -37,7 +37,7 @@ export function ApplyPanel({
 }) {
   const { t } = useTranslation("candidateJobs")
   const headingId = useId()
-  const apply = useApply({ onNeedsInterview })
+  const { apply, isPending, isError } = useApply(job.id, { onNeedsInterview })
   const state = job.status
     ? "applied"
     : isClosed(job)
@@ -66,10 +66,10 @@ export function ApplyPanel({
         ) : state === "interview" ? (
           <m.div key="interview" {...enter}>
             <InterviewFirst
-              focus={apply.isError}
-              applying={apply.isPending}
+              focus={isError}
+              applying={isPending}
               onApply={() => {
-                apply.mutate(job.id, {
+                apply({
                   // the panel already asks for an interview, so a second refusal needs a visible answer
                   onError: (error) => {
                     if (missingInterview(error))
@@ -83,13 +83,13 @@ export function ApplyPanel({
           <m.div key="apply" {...enter}>
             <Button
               className="h-10 w-full"
-              disabled={apply.isPending}
+              disabled={isPending}
               onClick={() => {
-                apply.mutate(job.id)
+                apply()
               }}
             >
-              {apply.isPending && <Spinner />}
-              {apply.isPending ? t("apply.sending") : t("apply.button")}
+              {isPending && <Spinner />}
+              {isPending ? t("apply.sending") : t("apply.button")}
             </Button>
           </m.div>
         )}

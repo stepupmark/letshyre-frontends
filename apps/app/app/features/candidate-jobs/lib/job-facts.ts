@@ -36,9 +36,14 @@ export const experienceOf = (job: Job, locale: string) =>
     : tidy(String(job.experience_required), /\s*(years?|yrs?)$/i))
 
 /** "8–14" in lakhs a year; the caller adds the unit. */
-export const salaryOf = (job: Job, locale: string) =>
-  span(job.salary_min_lpa, job.salary_max_lpa, locale) ??
-  (job.salary_range ? tidy(job.salary_range, /\s*lpa$/i) : null)
+export const salaryOf = (job: Job, locale: string) => {
+  // a job posted without pay comes back as 0 to 0
+  if (job.salary_min_lpa === 0 && !job.salary_max_lpa) return null
+  return (
+    span(job.salary_min_lpa, job.salary_max_lpa, locale) ??
+    (job.salary_range ? tidy(job.salary_range, /\s*lpa\b/gi) : null)
+  )
+}
 
 export const isNew = (job: Job, now = Date.now()) => {
   const posted = job.created_at ? Date.parse(job.created_at) : Number.NaN
@@ -77,3 +82,7 @@ export const statusOf = (raw: string | null | undefined): Status | null => {
     "Applied"
   )
 }
+
+// the API writes "on_site" and "On-site" as well as "onsite"
+export const workModeKey = (mode: string) =>
+  mode.toLowerCase().replace(/[^a-z]/g, "")

@@ -1,12 +1,7 @@
 import { useSession } from "@workspace/auth/react"
 import { AssistantMark } from "@workspace/blocks/assistant"
 import { useTranslation } from "@workspace/i18n/react"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@workspace/ui/components/tabs"
+import { Tabs, TabsContent } from "@workspace/ui/components/tabs"
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -17,6 +12,8 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react"
+
+import { LineTab, LineTabsList } from "@/components/line-tabs"
 
 import { TOPICS, type Side, type Topic } from "../lib/prompts"
 
@@ -66,17 +63,17 @@ export function TopicPicker({
       defaultValue={topics[0]?.[0]}
       className="mt-8 animate-in items-center delay-100 duration-300 fill-mode-backwards fade-in motion-reduce:animate-none"
     >
-      <TabsList className="max-w-full scrollbar-none justify-start overflow-x-auto overflow-y-hidden">
+      <LineTabsList className="no-scrollbar max-w-full justify-start overflow-x-auto overflow-y-hidden">
         {topics.map(([topic]) => {
           const Icon = ICONS[topic]
           return (
-            <TabsTrigger key={topic} value={topic}>
+            <LineTab key={topic} value={topic}>
               <Icon aria-hidden="true" />
               {t(`topics.${topic}`)}
-            </TabsTrigger>
+            </LineTab>
           )
         })}
-      </TabsList>
+      </LineTabsList>
       {topics.map(([topic, prompts]) => (
         <TabsContent
           key={topic}

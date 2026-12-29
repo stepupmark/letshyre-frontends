@@ -41,6 +41,13 @@
     "profile": "Pengalaman, pendidikan, dan tautan dari profil.",
     "answers": "Setiap pertanyaan, jawabannya, dan cara penilaiannya."
   },
+  "chaptersYours": {
+    "match": "Seberapa cocok profil dan jawaban Anda dengan posisi ini.",
+    "communication": "Seberapa jelas dan percaya diri Anda menjelaskan pemikiran Anda.",
+    "types": "Skor untuk setiap jenis pertanyaan yang Anda jawab.",
+    "insights": "Apa yang berjalan baik, dan apa yang perlu ditingkatkan.",
+    "answers": "Setiap pertanyaan, jawaban Anda, dan penilaiannya."
+  },
   "footer": {
     "sharedBy": "{{company}} membagikan kartu skor ini kepada Anda",
     "shared": "Kartu skor ini dibagikan kepada Anda",

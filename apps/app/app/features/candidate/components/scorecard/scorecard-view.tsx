@@ -52,6 +52,11 @@ export function ScorecardView({
     document.getElementById("answers-title")?.focus({ preventScroll: true })
   }
 
+  const hintOf = (id: ChapterId) =>
+    own && id !== "recording" && id !== "profile"
+      ? t(`chaptersYours.${id}`)
+      : t(`chapters.${id}`)
+
   const titleOf = (id: ChapterId) =>
     id === "match" && report.matched_job_title
       ? t("match.headingFor", { job: report.matched_job_title })
@@ -116,7 +121,7 @@ export function ScorecardView({
             key={id}
             id={id}
             title={titleOf(id)}
-            hint={t(`chapters.${id}`)}
+            hint={hintOf(id)}
             action={
               id === "recording" && length !== null ? (
                 <RecordingLength seconds={length} />

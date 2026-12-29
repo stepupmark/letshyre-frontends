@@ -19,7 +19,7 @@ function AddLink({
   return (
     <AppLink
       to={`${href("/employer/company/edit")}?focus=${field}`}
-      className="inline-flex items-center gap-1 rounded-sm text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="inline-flex items-center gap-1 rounded-sm text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <Plus aria-hidden="true" className="size-3.5" />
       {children}

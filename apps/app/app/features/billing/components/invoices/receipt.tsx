@@ -1,12 +1,13 @@
-import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { FileDown } from "lucide-react"
 import * as m from "motion/react-m"
 
 import { CopyButton } from "@/components/copy-button"
 import { buttonLink } from "@/lib/button-link"
+import { formatDate } from "@/lib/date"
 import { duration, ease } from "@/lib/motion"
 
+import { awaitsInvoice } from "../../lib/invoices"
 import { formatRupees } from "../../lib/money"
 import type { Invoice } from "../../schemas/billing.schema"
 
@@ -29,11 +30,12 @@ export function Purchase({ invoice }: { invoice: Invoice }) {
 export function Pdf({ invoice }: { invoice: Invoice }) {
   const { t } = useTranslation("billing")
   if (!invoice.pdf)
-    return (
+    // without a number, the invoice column already says it is being prepared
+    return invoice.number && awaitsInvoice(invoice) ? (
       <span className="text-xs whitespace-nowrap text-muted-foreground">
         {t("invoiceList.preparing")}
       </span>
-    )
+    ) : null
   return (
     <a
       href={invoice.pdf}
@@ -51,10 +53,11 @@ export function Receipt({ invoice }: { invoice: Invoice }) {
   const { t } = useTranslation("billing")
   const locale = useLocale()
   const money = (n: number) => formatRupees(locale, n)
-  const paid = dateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(invoice.paidAt))
+  const paid =
+    formatDate(invoice.paidAt, locale, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }) ?? "—"
 
   return (
     <m.div
@@ -105,7 +108,7 @@ export function Receipt({ invoice }: { invoice: Invoice }) {
           <Row label={t("checkout.reference")} value={invoice.reference} mono />
         )}
       </dl>
-      {!invoice.pdf && (
+      {!invoice.pdf && awaitsInvoice(invoice) && (
         <p className="text-pretty text-muted-foreground">
           {t("receipt.noPdf")}
         </p>

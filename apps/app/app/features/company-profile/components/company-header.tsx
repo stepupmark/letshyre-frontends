@@ -50,7 +50,7 @@ export function CompanyHeader({ company }: { company: Company }) {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h1
           tabIndex={-1}
-          className="text-center text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none sm:text-start"
+          className="text-center text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none sm:text-start sm:text-3xl"
         >
           {kyc.company_name?.trim() ? kyc.company_name : t("unnamed")}
         </h1>
@@ -76,7 +76,7 @@ export function CompanyHeader({ company }: { company: Company }) {
             {missing.length > 0 && (
               <AppLink
                 to={firstField ? `${edit}?focus=${firstField}` : edit}
-                className="inline-flex items-center gap-1 rounded-sm text-brand-text underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="inline-flex items-center gap-1 rounded-sm text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <CircleAlert aria-hidden="true" className="size-3.5" />
                 {t("missing", { count: missing.length })}

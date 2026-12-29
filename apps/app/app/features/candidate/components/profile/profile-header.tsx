@@ -29,8 +29,8 @@ export function ProfileHeader({
 }) {
   const { t } = useTranslation("candidate")
   return (
-    <header className="settle flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-      <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
+    <header className="settle flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4 sm:basis-80 sm:gap-5">
         <Avatar className="size-16 shrink-0 ring-4 ring-brand-muted sm:size-20">
           {photo && <AvatarImage src={photo} alt="" className="object-cover" />}
           <AvatarFallback className="bg-brand-muted text-xl font-semibold text-brand-text sm:text-2xl">
@@ -60,12 +60,15 @@ export function ProfileHeader({
           {facts.length > 0 && (
             <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground sm:gap-x-4 sm:text-sm">
               {facts.map((fact) => (
-                <li key={fact.text} className="flex items-center gap-1.5">
+                <li
+                  key={fact.text}
+                  className="flex min-w-0 items-center gap-1.5"
+                >
                   <fact.icon
                     aria-hidden="true"
                     className="size-3.5 shrink-0 sm:size-4"
                   />
-                  {fact.text}
+                  <span className="min-w-0">{fact.text}</span>
                 </li>
               ))}
             </ul>

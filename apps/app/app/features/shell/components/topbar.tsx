@@ -47,9 +47,7 @@ export function Topbar({
           aria-keyshortcuts={`${mod}+K`}
         >
           <Search />
-          <span className="hidden truncate lg:inline">
-            {t("search.button")}
-          </span>
+          <span className="hidden truncate lg:inline">{t("search.title")}</span>
           <Kbd className="ms-auto hidden text-foreground lg:inline-flex">
             {shortcut}
           </Kbd>

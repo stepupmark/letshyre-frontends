@@ -8,7 +8,7 @@
   },
   "applications": {
     "title": "My applications",
-    "lead": "Where each application stands and what happens next.",
+    "lead": "The jobs you've applied for.",
     "stages": "Application stages",
     "countFailed": "Count didn't load",
     "find": "Find on this page",
@@ -95,7 +95,7 @@
     "filteredBody": "Remove one of them, or clear them all.",
     "Applied": {
       "title": "No applications yet",
-      "body": "Jobs you apply to show up here, with where each one stands."
+      "body": "Jobs you apply for show up here."
     },
     "Shortlisted": {
       "title": "No shortlists yet",
@@ -163,5 +163,15 @@
     "notFoundTitle": "This job isn't available",
     "notFoundBody": "The employer may have filled or removed it.",
     "errorTitle": "This job didn't load"
+  },
+  "home": {
+    "title": "Home",
+    "lead": "Your next step and your latest activity.",
+    "nextStep": "Your next step",
+    "applyTitle": "Apply for a job",
+    "applyBody": "You've finished an AI interview, so you can apply for any open job.",
+    "applied": "Jobs you've applied for",
+    "newJobs": "New jobs",
+    "seeAll": "See all"
   }
 }

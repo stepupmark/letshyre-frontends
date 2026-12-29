@@ -39,6 +39,7 @@ export function JobDetail({
   if (job.error instanceof HttpError && job.error.status === 404)
     return (
       <EmptyState
+        page
         title={t("detail.notFoundTitle")}
         description={t("detail.notFoundBody")}
         action={
@@ -54,6 +55,7 @@ export function JobDetail({
 
   return (
     <QueryState
+      page
       query={job}
       skeleton={<JobDetailSkeleton />}
       error={{ title: t("detail.errorTitle"), body: t("detail.errorBody") }}

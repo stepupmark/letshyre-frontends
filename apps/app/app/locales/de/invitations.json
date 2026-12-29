@@ -262,7 +262,6 @@
   "log": {
     "title": "Zustellprotokolle",
     "lead": "Alle Einladungs-E-Mails, die Sie gesendet haben, die neuesten zuerst.",
-    "back": "Vorlagen",
     "columns": {
       "recipient": "Empfänger",
       "subject": "Betreff",

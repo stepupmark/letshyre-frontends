@@ -1,3 +1,6 @@
 export { Applications } from "./components/applications"
 export { FindJobs } from "./components/find-jobs"
 export { JobPage } from "./components/job-page/job-page"
+export { AppliedJobs } from "./components/home/applied-jobs"
+export { NewJobs } from "./components/home/new-jobs"
+export { NextStep } from "./components/home/next-step"

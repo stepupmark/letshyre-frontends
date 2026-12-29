@@ -1,19 +1,11 @@
 import { useTranslation } from "@workspace/i18n/react"
-import { Check } from "lucide-react"
 import { useWatch, type Path, type UseFormReturn } from "react-hook-form"
 
+import { PasswordRules } from "@/components/password-rules"
 import { PasswordField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 
-import {
-  PASSWORD_MAX,
-  PASSWORD_MIN,
-  PASSWORD_RULES,
-  type PasswordRule,
-  type PasswordValues,
-} from "../../schemas/password.schema"
-
-const RULES = Object.keys(PASSWORD_RULES) as PasswordRule[]
+import type { PasswordValues } from "../../schemas/password.schema"
 
 export function NewPasswordFields<T extends PasswordValues>({
   form,
@@ -38,36 +30,7 @@ export function NewPasswordFields<T extends PasswordValues>({
         autoComplete="new-password"
         autoFocus
         error={errors.password?.message as string | undefined}
-        hint={
-          <span role="list" className="flex flex-wrap gap-1.5 pt-1">
-            {RULES.map((rule) => {
-              const met = PASSWORD_RULES[rule](password)
-              const range = { min: PASSWORD_MIN, max: PASSWORD_MAX }
-              return (
-                <span
-                  key={rule}
-                  role="listitem"
-                  data-met={met}
-                  className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs tabular-nums transition-colors data-[met=true]:border-transparent data-[met=true]:bg-success-muted data-[met=true]:text-success motion-reduce:transition-none"
-                >
-                  {met && (
-                    <Check
-                      aria-hidden="true"
-                      strokeWidth={2.5}
-                      className="size-3 shrink-0"
-                    />
-                  )}
-                  <span aria-hidden="true">
-                    {t(`passwordRules.short.${rule}`, range)}
-                  </span>
-                  <span className="sr-only">
-                    {t(`passwordRules.${rule}`, range)}
-                  </span>
-                </span>
-              )
-            })}
-          </span>
-        }
+        hint={<PasswordRules password={password} />}
         {...checkOnBlur(form, passwordName)}
       />
       <PasswordField

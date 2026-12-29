@@ -57,7 +57,7 @@
     "verified": "Verifiziert",
     "scorecard": "Scorecard",
     "emptyTitle": "Noch niemand freigeschaltet",
-    "emptyBody": "Schalten Sie einen Kandidaten im Pool oder in einer Bewerberliste frei, um seine Daten hier zu sehen.",
+    "emptyBody": "Schalten Sie jemanden im Kandidatenpool oder unter „Kandidaten finden“ frei, um die Details hier zu sehen.",
     "toPool": "Kandidatenpool öffnen",
     "payRead": "Aktuelles Gehalt {{now}}, erwartet {{next}}, in Lakh pro Jahr",
     "notShared": "nicht angegeben",

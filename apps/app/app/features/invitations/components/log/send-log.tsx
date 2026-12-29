@@ -25,6 +25,7 @@ import { SendLogSkeleton } from "./send-log-skeleton"
 import { SendStatusBadge } from "./send-status-badge"
 
 const rowId = (row: Log) => row.id
+const SUBJECT = "subject"
 
 export function SendLog() {
   const { t } = useTranslation("invitations")
@@ -82,6 +83,7 @@ export function SendLog() {
           body: t("log.errorBody"),
         }}
         keyboard
+        fill={SUBJECT}
         empty={
           <EmptyState
             art={<EnvelopeArt />}

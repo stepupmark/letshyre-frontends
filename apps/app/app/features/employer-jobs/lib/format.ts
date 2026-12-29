@@ -1,6 +1,7 @@
 import { dateTimeFormat } from "@workspace/i18n"
 
 import type { Tone } from "@/components/status-badge"
+import { dateOf } from "@/lib/date"
 
 import type { Job } from "../schemas/employer-jobs.schema"
 import type { JobStatus } from "../types"
@@ -26,18 +27,12 @@ export const placeOf = (job: Job) => {
   return [job.city, job.state, job.country].filter(Boolean).join(", ") || null
 }
 
-export const dateLabel = (iso: string | null | undefined, locale: string) => {
-  if (!iso) return null
-  const date = new Date(iso)
-  return Number.isNaN(date.getTime())
-    ? null
-    : dateTimeFormat(locale, { dateStyle: "medium" }).format(date)
-}
-
 // older jobs only have the text, e.g. "8 - 12 LPA" or "Up to 10 LPA"
 export function salaryOf(job: Job) {
   const min = job.salary_min_lpa
   const max = job.salary_max_lpa
+  // a job posted without pay comes back as 0 to 0
+  if (min === 0 && !max) return null
   if (min != null || max != null) return { min, max }
   const text = job.salary_range ?? ""
   const numbers = text.match(/\d+(?:\.\d+)?/g)?.map(Number)
@@ -51,9 +46,8 @@ export const shortDate = (
   locale: string,
   now = new Date()
 ) => {
-  if (!iso) return null
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return null
+  const date = dateOf(iso)
+  if (!date) return null
   return dateTimeFormat(locale, {
     day: "numeric",
     month: "short",

@@ -4,7 +4,7 @@ import { readSession, ROLES, type Role, type Session } from "./session.ts"
 
 export const ROLE_HOME: Record<Role, string> = {
   [ROLES.employer]: "/employer/dashboard",
-  [ROLES.candidate]: "/candidate/jobs",
+  [ROLES.candidate]: "/candidate/home",
   [ROLES.admin]: "/dashboard",
 }
 

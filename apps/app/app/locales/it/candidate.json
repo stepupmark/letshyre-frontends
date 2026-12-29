@@ -47,7 +47,8 @@
     "background": "Percorso",
     "currentPay": "Retribuzione attuale",
     "expectedPay": "Retribuzione desiderata",
-    "desiredPay": "Retribuzione ideale"
+    "desiredPay": "Retribuzione ideale",
+    "places": "Sedi preferite"
   },
   "scorecard": {
     "title": "Scheda di valutazione",

@@ -1,6 +1,5 @@
 {
   "title": "Dashboard",
-  "postJob": "Stelle veröffentlichen",
   "attention": {
     "heading": "Das braucht Ihre Aufmerksamkeit",
     "addCredits": "Credits hinzufügen",
@@ -27,6 +26,13 @@
     "clear": {
       "title": "Sie sind auf dem neuesten Stand.",
       "body": "Im Moment ist nichts zu tun."
+    },
+    "extend": "Frist verlängern",
+    "closing": {
+      "today": "{{job}} schließt heute",
+      "title_one": "{{job}} schließt in {{count}} Tag",
+      "title_other": "{{job}} schließt in {{count}} Tagen",
+      "body": "Verlängern Sie die Frist, wenn Sie noch Kandidaten suchen."
     }
   },
   "stats": {

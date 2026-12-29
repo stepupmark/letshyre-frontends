@@ -58,7 +58,7 @@ export function UnlockPanel({
   const short = balance !== undefined && cost > balance
   const back = `${location.pathname}${location.search}`
 
-  const unlock = useUnlock(candidateId, {
+  const { unlock, isPending, error } = useUnlock(candidateId, {
     onUnlocked: async (left, count) => {
       const used = cost
       setSelected(new Set())
@@ -160,7 +160,7 @@ export function UnlockPanel({
                         <Checkbox
                           className="size-5 border-muted-foreground/60 bg-background"
                           checked={choice.unlocked || selected.has(key)}
-                          disabled={choice.unlocked || unlock.isPending}
+                          disabled={choice.unlocked || isPending}
                           onCheckedChange={() => {
                             setSelected((prev) => toggle(prev, choice))
                           }}
@@ -209,12 +209,10 @@ export function UnlockPanel({
               ) : (
                 <div className="flex flex-col items-start gap-1.5">
                   <Button
-                    disabled={
-                      cost === 0 || balance === undefined || unlock.isPending
-                    }
-                    aria-busy={unlock.isPending}
+                    disabled={cost === 0 || balance === undefined || isPending}
+                    aria-busy={isPending}
                     onClick={() => {
-                      unlock.mutate(
+                      unlock(
                         choices
                           .filter((c) => selected.has(String(c.id)))
                           .map((c) => c.id)
@@ -233,9 +231,9 @@ export function UnlockPanel({
                   )}
                 </div>
               )}
-              {unlock.isError && (
+              {error && (
                 <p role="alert" className="text-destructive">
-                  {t(FAILED[unlockProblem(unlock.error)])}
+                  {t(FAILED[unlockProblem(error)])}
                 </p>
               )}
             </m.div>

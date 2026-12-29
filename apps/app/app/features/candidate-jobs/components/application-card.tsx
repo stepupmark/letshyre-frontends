@@ -26,7 +26,7 @@ export function ApplicationCard({ job, query }: { job: Job; query: string }) {
         <CompanyLogo job={job} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-base font-semibold tracking-tight text-pretty">
+            <h3 className="min-w-0 text-base font-semibold tracking-tight text-pretty">
               <JobLink id={job.id}>
                 <Highlight text={job.title ?? t("untitled")} query={query} />
               </JobLink>

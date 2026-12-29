@@ -1,4 +1,3 @@
-import { dateTimeFormat } from "@workspace/i18n"
 import { useLocale, useTranslation } from "@workspace/i18n/react"
 import { Button } from "@workspace/ui/components/button"
 import { PenLine, Send } from "lucide-react"
@@ -8,6 +7,7 @@ import { href } from "react-router"
 import { AppLink } from "@/components/app-link"
 import { StatusBadge } from "@/components/status-badge"
 import { buttonLink } from "@/lib/button-link"
+import { formatDate } from "@/lib/date"
 
 import { sendBlock } from "../../lib/sendable"
 import type { Template } from "../../schemas/template.schema"
@@ -30,11 +30,7 @@ export function TemplateCard({
   const { t } = useTranslation("invitations")
   const locale = useLocale()
   const block = sendBlock(template)
-  const edited = template.updated_at
-    ? dateTimeFormat(locale, { dateStyle: "medium" }).format(
-        new Date(template.updated_at)
-      )
-    : null
+  const edited = formatDate(template.updated_at, locale)
 
   return (
     <article className="group flex h-full flex-col rounded-lg border bg-card transition-colors hover:border-foreground/20">

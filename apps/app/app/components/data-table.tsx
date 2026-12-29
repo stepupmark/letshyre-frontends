@@ -62,6 +62,8 @@ export interface DataTableProps<T extends RowData> {
   onClearFilters?: () => void
   // anything besides page and sort that changes which rows are shown
   filterKey?: string
+  // the text column that takes the spare width and truncates
+  fill?: string
   // j/k move between rows' [data-row-open] targets, Enter follows them
   keyboard?: boolean
   bulkActions?: (selectedIds: string[], clear: () => void) => ReactNode
@@ -95,6 +97,7 @@ export function DataTable<T extends RowData>({
   filtered = false,
   onClearFilters,
   filterKey = "",
+  fill,
   keyboard = false,
   bulkActions,
   note,
@@ -252,7 +255,10 @@ export function DataTable<T extends RowData>({
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={compact ? "py-1.5" : "py-3"}
+                    className={cn(
+                      compact ? "py-1.5" : "py-3",
+                      cell.column.id === fill && "w-full max-w-32"
+                    )}
                   >
                     <table.FlexRender cell={cell} />
                   </TableCell>

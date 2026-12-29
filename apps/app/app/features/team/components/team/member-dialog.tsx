@@ -14,11 +14,14 @@ import { Wand2 } from "lucide-react"
 import * as m from "motion/react-m"
 import { useMemo, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
+import { z } from "zod"
 
 import { CopyButton } from "@/components/copy-button"
+import { PasswordRules } from "@/components/password-rules"
 import { PasswordField, TextField } from "@/components/text-field"
 import { checkOnBlur } from "@/lib/forms"
 import { duration, ease } from "@/lib/motion"
+import { newPassword } from "@/lib/password"
 import { useLiveErrors } from "@/hooks/use-live-errors"
 
 import { generatePassword } from "../../lib/team"
@@ -39,19 +42,20 @@ export function MemberDialog({
   onSaved: (values: MemberValues) => void
 }) {
   const { t } = useTranslation(["team", "common"])
+  const { t: passwordText } = useTranslation("auth")
   const isNew = member === null
   const [spins, setSpins] = useState(0)
+  const passwordSchema = useMemo(
+    () => newPassword(passwordText),
+    [passwordText]
+  )
   const schema = useMemo(
     () =>
       makeMemberSchema(
-        {
-          name: t("errors.name"),
-          email: t("errors.email"),
-          password: t("errors.password"),
-        },
-        { isNew }
+        { name: t("errors.name"), email: t("errors.email") },
+        isNew ? passwordSchema : z.string()
       ),
-    [t, isNew]
+    [t, passwordSchema, isNew]
   )
   const form = useForm<MemberValues>({
     resolver: zodResolver(schema),
@@ -124,7 +128,7 @@ export function MemberDialog({
                 <PasswordField
                   label={t("dialog.password")}
                   autoComplete="new-password"
-                  hint={t("dialog.passwordHint")}
+                  hint={<PasswordRules password={password} />}
                   error={errors.password?.message}
                   labelAside={
                     <Button
@@ -154,7 +158,7 @@ export function MemberDialog({
                   }
                   {...checkOnBlur(form, "password")}
                 />
-                {password.length >= 8 && (
+                {passwordSchema.safeParse(password).success && (
                   <span className="self-start">
                     <CopyButton value={password} label={t("dialog.copy")} />
                   </span>

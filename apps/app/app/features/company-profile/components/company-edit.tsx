@@ -1,8 +1,7 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { useQuery } from "@tanstack/react-query"
-import { href, useSearchParams } from "react-router"
+import { useSearchParams } from "react-router"
 
-import { BackLink } from "@/components/back-link"
 import { LoadError } from "@/components/query-state"
 import { useDelayed } from "@/hooks/use-delayed"
 
@@ -20,19 +19,14 @@ export function CompanyEdit() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <BackLink to={href("/employer/company")}>{t("back")}</BackLink>
-        <div className="flex flex-col gap-1">
-          <h1
-            tabIndex={-1}
-            className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none"
-          >
-            {t("edit.title")}
-          </h1>
-          <p className="text-sm text-pretty text-muted-foreground">
-            {t("edit.lead")}
-          </p>
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <h1
+          tabIndex={-1}
+          className="text-2xl font-semibold tracking-tight text-balance text-brand-text outline-none sm:text-3xl"
+        >
+          {t("edit.title")}
+        </h1>
+        <p className="text-pretty text-muted-foreground">{t("edit.lead")}</p>
       </div>
       {query.data ? (
         <CompanyForm company={query.data} focus={search.get(FOCUS)} />
