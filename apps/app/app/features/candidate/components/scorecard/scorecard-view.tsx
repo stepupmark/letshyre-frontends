@@ -1,10 +1,12 @@
 import { safeUrl } from "@workspace/api"
 import { useTranslation } from "@workspace/i18n/react"
+import { cn } from "@workspace/ui/lib/utils"
 import { useState, type ReactNode } from "react"
 
 import { useActiveChapter } from "../../hooks/use-active-chapter"
 import {
   answered,
+  answeredCount,
   chaptersOf,
   isWrong,
   type ChapterId,
@@ -89,48 +91,73 @@ export function ScorecardView({
     }
   }
 
-  const rail = [
-    { id: "summary", label: t("toc.summary") },
-    ...chapters.map((id) => ({
-      id,
-      // the rail is narrow, so the match chapter drops the job title there
-      label: id === "match" ? t("match.heading") : titleOf(id),
-    })),
-    { id: "answers", label: t("answers.heading") },
-  ]
+  const chapterOf = (id: ChapterId) => (
+    <Chapter
+      key={id}
+      id={id}
+      title={titleOf(id)}
+      hint={hintOf(id)}
+      action={
+        id === "recording" && length !== null ? (
+          <RecordingLength seconds={length} />
+        ) : undefined
+      }
+    >
+      {bodyOf(id)}
+    </Chapter>
+  )
+
+  const paired =
+    own && chapters.includes("communication") && chapters.includes("types")
+
+  const rail = own
+    ? []
+    : [
+        { id: "summary", label: t("toc.summary") },
+        ...chapters.map((id) => ({
+          id,
+          // the rail is narrow, so the match chapter drops the job title there
+          label: id === "match" ? t("match.heading") : titleOf(id),
+        })),
+        { id: "answers", label: t("answers.heading") },
+      ]
   const active = useActiveChapter(rail.map((item) => item.id))
 
   return (
-    <div className="grid gap-10 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-12">
-      <ChapterRail items={rail} active={active} />
+    <div
+      className={cn(
+        "grid gap-10",
+        !own && "xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-12"
+      )}
+    >
+      {!own && <ChapterRail items={rail} active={active} />}
 
       <article className="flex min-w-0 flex-col gap-14 sm:gap-16">
         <div className="flex flex-col gap-4">
           <Verdict
             report={report}
             own={own}
-            answeredCount={questions.length}
+            answeredCount={answeredCount(questions)}
             actions={actions}
             onProbe={questions.some(isWrong) ? probe : undefined}
           />
-          <ChapterPills items={rail} active={active} />
+          {!own && <ChapterPills items={rail} active={active} />}
         </div>
 
-        {chapters.map((id) => (
-          <Chapter
-            key={id}
-            id={id}
-            title={titleOf(id)}
-            hint={hintOf(id)}
-            action={
-              id === "recording" && length !== null ? (
-                <RecordingLength seconds={length} />
-              ) : undefined
-            }
-          >
-            {bodyOf(id)}
-          </Chapter>
-        ))}
+        {chapters.map((id) => {
+          if (!paired || (id !== "communication" && id !== "types"))
+            return chapterOf(id)
+          if (id === "types") return null
+          return (
+            <div
+              key={id}
+              className="grid gap-14 sm:gap-16 xl:grid-cols-2 xl:gap-12"
+            >
+              {chapterOf("communication")}
+              {chapterOf("types")}
+            </div>
+          )
+        })}
 
         <Answers
           questions={questions}

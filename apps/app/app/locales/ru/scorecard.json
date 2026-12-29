@@ -151,13 +151,7 @@
   },
   "toc": {
     "label": "На этой странице",
-    "summary": "Итог",
-    "communication": "Коммуникация",
-    "types": "По типам вопросов",
-    "insights": "Выводы",
-    "recording": "Запись",
-    "profile": "Профиль",
-    "answers": "Ответы"
+    "summary": "Итог"
   },
   "unavailable": {
     "invalid": {

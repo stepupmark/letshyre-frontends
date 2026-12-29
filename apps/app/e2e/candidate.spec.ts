@@ -42,6 +42,11 @@ test("an employer reads an unlocked candidate and shares their scorecard", async
   await page.getByRole("link", { name: "Scorecard" }).click()
   await expect(page).toHaveURL("/employer/candidates/31/scorecard")
   await expect(page.getByRole("heading", { name: "Recording" })).toBeVisible()
+  const contents = page.getByRole("navigation", { name: "On this page" })
+  await contents.getByRole("link", { name: "Answers" }).click()
+  await expect(contents.locator("[aria-current=location]")).toHaveText(
+    "Answers"
+  )
   await axe(page)
 
   await page.getByRole("button", { name: "Share" }).click()
@@ -223,7 +228,9 @@ test("a candidate reads their own scorecard in their own words", async ({
   await expect(page.getByRole("heading", { name: "Recording" })).toHaveCount(0)
   await expect(page.getByRole("heading", { name: "Profile" })).toHaveCount(0)
   await expect(page.getByText("Recommendations")).toHaveCount(0)
-  await expect(page.getByText(/(Strong|Mixed|Weak) interview/)).toHaveCount(0)
+  await expect(
+    page.getByRole("navigation", { name: "On this page" })
+  ).toHaveCount(0)
 })
 
 test("a candidate sees their latest scorecard and opens an earlier one", async ({

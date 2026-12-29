@@ -29,6 +29,7 @@ export default function OwnScorecardPage({ params }: Route.ComponentProps) {
     <>
       <title>{`${t("scorecard:header.yours")} · ${t("common:appName")}`}</title>
       <RecordState
+        rail={false}
         valid={valid}
         query={scorecard}
         missing={{

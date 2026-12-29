@@ -10,16 +10,17 @@ import { buttonLink } from "@/lib/button-link"
 
 import { ReportSkeleton } from "./report-skeleton"
 
-/** A profile or scorecard: missing, failed, loading or ready. */
 export function RecordState<T>({
   valid,
   query,
   missing,
+  rail,
   children,
 }: {
   valid: boolean
   query: UseQueryResult<T>
   missing: { title: string; body: string; back: string; to: string }
+  rail?: boolean
   children: (data: T) => ReactNode
 }) {
   const skeleton = useDelayed(valid && query.isPending)
@@ -53,5 +54,5 @@ export function RecordState<T>({
         retrying={query.isRefetching}
       />
     )
-  return skeleton ? <ReportSkeleton /> : null
+  return skeleton ? <ReportSkeleton rail={rail} /> : null
 }

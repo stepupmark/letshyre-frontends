@@ -6,17 +6,9 @@ import { Meter } from "@/components/meter"
 import { formatScore } from "@/lib/format"
 import { duration, ease } from "@/lib/motion"
 
-import { scoredSections } from "../../lib/scorecard"
+import { isMarkedSection, METRICS, scoredSections } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
 import { SubHeading } from "./sub-heading"
-
-const METRICS = [
-  ["clarity", "clarity"],
-  ["relevance", "relevance"],
-  ["confidence", "confidence"],
-  ["depth_of_thought", "depth"],
-  ["key_concept_coverage", "keyConcept"],
-] as const
 
 type Match = NonNullable<Scorecard["ai_match"]>
 
@@ -121,14 +113,15 @@ export function QuestionTypes({ report }: { report: Scorecard }) {
                 />
               </span>
             </span>
-            {typeof section?.correct === "number" && (
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {t("types.correct", {
-                  correct: section.correct,
-                  count: section.count ?? 0,
-                })}
-              </span>
-            )}
+            {typeof section?.correct === "number" &&
+              isMarkedSection(report, key) && (
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  {t("types.correct", {
+                    correct: section.correct,
+                    count: section.count ?? 0,
+                  })}
+                </span>
+              )}
           </li>
         )
       })}

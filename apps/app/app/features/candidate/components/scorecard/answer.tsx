@@ -12,39 +12,44 @@ export function Answer({ q, own }: { q: Question; own: boolean }) {
 
   if (MCQ.has(type)) {
     return (
-      <ul className="flex flex-col gap-1.5">
-        {(q.options ?? []).map((option, i) => {
-          const chosen = option === q.answer_provided
-          const correct = option === q.correct_answer
-          return (
-            <li
-              key={i}
-              className={cn(
-                "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border px-3 py-2",
-                correct && "border-success/40 bg-success-muted",
-                chosen && !correct && "border-danger/40 bg-danger-muted"
-              )}
-            >
-              <span className="flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
-                {correct ? (
-                  <Check className="text-success" />
-                ) : chosen ? (
-                  <X className="text-danger" />
-                ) : null}
-                {option}
-              </span>
-              <span className="text-xs text-muted-foreground">
-                {[
-                  chosen && (own ? t("answers.yours") : t("answers.chosen")),
-                  correct && t("answers.correctAnswer"),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </li>
-          )
-        })}
-      </ul>
+      <>
+        {!q.answer_provided && (
+          <p className="text-muted-foreground">{t("answers.noAnswer")}</p>
+        )}
+        <ul className="flex flex-col gap-1.5">
+          {(q.options ?? []).map((option, i) => {
+            const chosen = option === q.answer_provided
+            const correct = option === q.correct_answer
+            return (
+              <li
+                key={i}
+                className={cn(
+                  "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border px-3 py-2",
+                  correct && "border-success/40 bg-success-muted",
+                  chosen && !correct && "border-danger/40 bg-danger-muted"
+                )}
+              >
+                <span className="flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0">
+                  {correct ? (
+                    <Check className="text-success" />
+                  ) : chosen ? (
+                    <X className="text-danger" />
+                  ) : null}
+                  {option}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {[
+                    chosen && (own ? t("answers.yours") : t("answers.chosen")),
+                    correct && t("answers.correctAnswer"),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      </>
     )
   }
 

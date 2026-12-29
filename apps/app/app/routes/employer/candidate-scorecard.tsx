@@ -57,7 +57,10 @@ export default function CandidateScorecardPage({
                   to={href("/employer/candidates/:candidateId", {
                     candidateId: id,
                   })}
-                  className={buttonLink({ variant: "outline" })}
+                  className={buttonLink({
+                    variant: "outline",
+                    className: "max-sm:h-11",
+                  })}
                 >
                   <SquareUser />
                   {t("scorecard.profile")}
@@ -66,6 +69,7 @@ export default function CandidateScorecardPage({
                   unlockId={id}
                   name={data.candidate_name ?? ""}
                   jobs={jobs}
+                  className="max-sm:h-11"
                 />
               </>
             }

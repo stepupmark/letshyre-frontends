@@ -12,7 +12,7 @@ import { Info, LayoutList, MessageCircle } from "lucide-react"
 
 import { Meter } from "@/components/meter"
 
-import { scoredSections } from "../../lib/scorecard"
+import { hasCommunication, scoredSections } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
 import { Communication } from "./scores"
 import { SubHeading } from "./sub-heading"
@@ -35,7 +35,7 @@ export function ScoreBreakdown({
 
   return (
     <Sheet>
-      <SheetTrigger className="flex min-h-10 items-center gap-1.5 rounded-md text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden">
+      <SheetTrigger className="flex min-h-10 items-center gap-1.5 rounded-md text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11 print:hidden">
         <Info aria-hidden className="size-4" />
         {t("summary.howScored")}
       </SheetTrigger>
@@ -55,15 +55,23 @@ export function ScoreBreakdown({
               <SubHeading icon={LayoutList}>{t("types.heading")}</SubHeading>
               <ul className="flex flex-col gap-3">
                 {sections.map((key, i) => (
-                  <li key={key} className="flex flex-col gap-1">
-                    <ul>
-                      <Meter
-                        label={t(`types.${key}`)}
-                        value={summary?.[key]?.section_score ?? null}
-                        missing={t("summary.notScored")}
-                        index={i}
-                      />
-                    </ul>
+                  <li
+                    key={key}
+                    data-own={own}
+                    className="flex flex-col gap-1 data-[own=true]:flex-row data-[own=true]:items-baseline data-[own=true]:justify-between data-[own=true]:gap-3"
+                  >
+                    {own ? (
+                      <span className="text-sm">{t(`types.${key}`)}</span>
+                    ) : (
+                      <ul>
+                        <Meter
+                          label={t(`types.${key}`)}
+                          value={summary?.[key]?.section_score ?? null}
+                          missing={t("summary.notScored")}
+                          index={i}
+                        />
+                      </ul>
+                    )}
                     <span className="text-xs text-muted-foreground tabular-nums">
                       {t("breakdown.share", {
                         count: summary?.[key]?.count ?? 0,
@@ -76,10 +84,14 @@ export function ScoreBreakdown({
             </section>
           )}
 
-          <section className="flex flex-col gap-3">
-            <SubHeading icon={MessageCircle}>{t("metrics.heading")}</SubHeading>
-            <Communication report={report} />
-          </section>
+          {!own && hasCommunication(report) && (
+            <section className="flex flex-col gap-3">
+              <SubHeading icon={MessageCircle}>
+                {t("metrics.heading")}
+              </SubHeading>
+              <Communication report={report} />
+            </section>
+          )}
 
           <p className="rounded-lg bg-muted/60 p-3 text-sm text-pretty text-muted-foreground">
             {t("breakdown.note")}

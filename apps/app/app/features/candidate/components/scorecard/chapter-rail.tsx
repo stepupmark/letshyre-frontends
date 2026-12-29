@@ -98,7 +98,7 @@ export function ChapterPills({
             <a
               href={`#${item.id}`}
               aria-current={item.id === active ? "location" : undefined}
-              className="flex min-h-10 items-center rounded-full border px-3.5 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-brand/40 aria-[current=location]:bg-brand-muted aria-[current=location]:text-brand-text"
+              className="flex min-h-10 items-center rounded-full border px-3.5 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=location]:border-brand/40 aria-[current=location]:bg-brand-muted aria-[current=location]:text-brand-text max-sm:min-h-11"
             >
               {item.label}
             </a>

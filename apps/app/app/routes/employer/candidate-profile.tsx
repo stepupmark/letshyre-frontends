@@ -33,6 +33,7 @@ export default function CandidateProfilePage({ params }: Route.ComponentProps) {
     <>
       <title>{`${name ?? t("profile.title")} · ${t("common:appName")}`}</title>
       <RecordState
+        rail={false}
         valid={valid}
         query={profile}
         missing={{

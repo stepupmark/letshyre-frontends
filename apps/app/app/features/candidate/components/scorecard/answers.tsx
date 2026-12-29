@@ -14,7 +14,14 @@ import { flushSync } from "react-dom"
 import { QuestionText } from "@/components/question-text"
 import { StatusBadge } from "@/components/status-badge"
 
-import { isMarked, isWrong, RICH, typeOf, upperType } from "../../lib/scorecard"
+import {
+  headlineOf,
+  isMarked,
+  isWrong,
+  RICH,
+  typeOf,
+  upperType,
+} from "../../lib/scorecard"
 import type { Question } from "../../schemas/scorecard.schema"
 import { Answer } from "./answer"
 import { Chapter } from "./chapter"
@@ -79,7 +86,7 @@ export function Answers({
           <Button
             variant="ghost"
             size="sm"
-            className="print:hidden"
+            className="max-sm:h-11 print:hidden"
             onClick={() => {
               setOpen(allOpen ? [] : all)
             }}
@@ -114,7 +121,7 @@ export function Answers({
               onClick={() => {
                 onFilter(chip.wrong)
               }}
-              className="flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand/40 aria-pressed:bg-brand-muted aria-pressed:text-brand-text"
+              className="flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand/40 aria-pressed:bg-brand-muted aria-pressed:text-brand-text max-sm:min-h-11"
             >
               {chip.label}
               <span className="text-xs tabular-nums opacity-80">
@@ -172,7 +179,10 @@ export function Answers({
                       </span>
                       <span className="line-clamp-2 font-medium">
                         {RICH.has(upper)
-                          ? label
+                          ? (headlineOf(q.question_text) ??
+                            t("answers.number", {
+                              number: number.format(i + 1),
+                            }))
                           : q.question_text?.length
                             ? q.question_text
                             : t("answers.noQuestion")}

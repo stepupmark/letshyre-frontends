@@ -25,7 +25,7 @@ export function Chapter({
       aria-labelledby={`${id}-title`}
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true }}
       transition={{ duration: duration.base, ease }}
       className="flex break-inside-avoid-page flex-col gap-5 print:transform-none! print:opacity-100!"
     >

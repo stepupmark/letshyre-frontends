@@ -1,15 +1,19 @@
 import { useTranslation } from "@workspace/i18n/react"
 import { Skeleton } from "@workspace/ui/components/skeleton"
+import { cn } from "@workspace/ui/lib/utils"
 
-export function ReportSkeleton() {
+export function ReportSkeleton({ rail = true }: { rail?: boolean }) {
   const { t } = useTranslation("common")
   return (
     <div
       aria-busy="true"
       aria-label={t("state.loading")}
-      className="grid gap-10 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-12"
+      className={cn(
+        "grid gap-10",
+        rail && "xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-12"
+      )}
     >
-      <div aria-hidden="true" className="hidden xl:block" />
+      {rail && <div aria-hidden="true" className="hidden xl:block" />}
       <div className="flex min-w-0 flex-col gap-14 sm:gap-16">
         <div className="flex flex-col gap-8 rounded-2xl border p-5 sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">

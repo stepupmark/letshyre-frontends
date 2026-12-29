@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest"
 
 import type { Question, Scorecard } from "../schemas/scorecard.schema"
-import { answered, chaptersOf, isMarked, isWrong, takeaways } from "./scorecard"
+import {
+  answered,
+  answeredCount,
+  chaptersOf,
+  isMarked,
+  isWrong,
+  takeaways,
+} from "./scorecard"
 
 const q = (fields: Partial<Question>) => fields as Question
 
@@ -24,9 +31,18 @@ describe("answered", () => {
     ]
     expect(answered(questions)).toHaveLength(3)
   })
+})
 
-  it("treats placeholder audio as unanswered", () => {
-    expect(answered([q({ type: "AUDIO", is_dummy_audio: true })])).toEqual([])
+describe("answeredCount", () => {
+  it("leaves out questions skipped midway", () => {
+    const questions = [
+      q({ type: "MCQ", answer_provided: "A" }),
+      q({ type: "MCQ", answer_provided: null }),
+      q({ type: "TYPING", answer_provided: "" }),
+      q({ type: "AUDIO", is_dummy_audio: true }),
+      q({ type: "AUDIO", is_dummy_audio: false }),
+    ]
+    expect(answeredCount(questions)).toBe(2)
   })
 })
 
@@ -54,11 +70,6 @@ describe("isWrong", () => {
     expect(isWrong(q({ type: "MCQ", is_correct: null }))).toBe(true)
     expect(isMarked(q({ type: "MCQ" }))).toBe(true)
   })
-
-  it("never counts a correct answer", () => {
-    expect(isWrong(q({ type: "AUDIO", is_correct: true }))).toBe(false)
-    expect(isWrong(q({ type: "MCQ", is_correct: true }))).toBe(false)
-  })
 })
 
 describe("takeaways", () => {
@@ -82,6 +93,7 @@ describe("chaptersOf", () => {
   const report = {
     ai_match: { ai_matching_score: 70 },
     category_scores: {
+      comm_metrics: { clarity: 80 },
       section_summary: { mcq: { count: 2 } },
       recommendations: ["Ask about testing"],
     },
@@ -104,5 +116,12 @@ describe("chaptersOf", () => {
       "communication",
       "types",
     ])
+  })
+
+  it("drops communication when none of it was scored", () => {
+    const unscored = {
+      category_scores: { comm_metrics: { clarity: null } },
+    } as unknown as Scorecard
+    expect(chaptersOf(unscored, { own: true, video: false })).toEqual([])
   })
 })

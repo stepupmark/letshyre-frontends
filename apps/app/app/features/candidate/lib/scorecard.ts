@@ -22,6 +22,14 @@ export const SECTIONS = [
   "audio",
 ] as const
 
+export const METRICS = [
+  ["clarity", "clarity"],
+  ["relevance", "relevance"],
+  ["confidence", "confidence"],
+  ["depth_of_thought", "depth"],
+  ["key_concept_coverage", "keyConcept"],
+] as const
+
 export type QuestionType = (typeof TYPES)[number]
 
 export const upperType = (q: Question) => (q.type ?? "").toUpperCase()
@@ -55,9 +63,41 @@ export function answered(questions: Question[]) {
   return questions.slice(0, questions.findLastIndex((q) => !unanswered(q)) + 1)
 }
 
+const unpicked = (q: Question) => MCQ.has(upperType(q)) && !q.answer_provided
+
+export const answeredCount = (questions: Question[]) =>
+  questions.filter((q) => !unanswered(q) && !unpicked(q)).length
+
+export const headlineOf = (markdown: string | null | undefined) => {
+  const line = markdown?.split("\n").find((text) => text.trim())
+  if (!line || line.trim().startsWith("```")) return null
+  return (
+    line
+      .replace(/^\s*#+\s*/, "")
+      .replace(/\*\*|`/g, "")
+      .trim() || null
+  )
+}
+
 export const scoredSections = (report: Scorecard) =>
   SECTIONS.filter(
     (key) => (report.category_scores?.section_summary?.[key]?.count ?? 0) > 0
+  )
+
+// reports send "0 correct" for spoken, typed and coding answers nobody marked
+export const isMarkedSection = (
+  report: Scorecard,
+  key: (typeof SECTIONS)[number]
+) =>
+  key === "mcq" ||
+  key === "pseudocode_mcq" ||
+  (report.category_scores?.question_breakdown ?? []).some(
+    (q) => typeOf(q) === key && isMarked(q)
+  )
+
+export const hasCommunication = (report: Scorecard) =>
+  METRICS.some(
+    ([field]) => report.category_scores?.comm_metrics?.[field] != null
   )
 
 const hasInsights = (report: Scorecard, own: boolean) => {
@@ -78,14 +118,13 @@ export type ChapterId =
   | "profile"
   | "answers"
 
-/** The chapters between the summary and the answers, in reading order. */
 export function chaptersOf(
   report: Scorecard,
   { own, video }: { own: boolean; video: boolean }
 ) {
   const chapters: ChapterId[] = []
   if (report.ai_match) chapters.push("match")
-  chapters.push("communication")
+  if (hasCommunication(report)) chapters.push("communication")
   if (scoredSections(report).length > 0) chapters.push("types")
   if (hasInsights(report, own)) chapters.push("insights")
   if (video) chapters.push("recording")

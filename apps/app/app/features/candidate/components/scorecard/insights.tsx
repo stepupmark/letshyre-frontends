@@ -8,6 +8,7 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react"
+import { cn } from "@workspace/ui/lib/utils"
 import type { ReactNode } from "react"
 
 import { hasItems } from "../../lib/scorecard"
@@ -19,7 +20,12 @@ export function Insights({ report, own }: { report: Scorecard; own: boolean }) {
   const scores = report.category_scores
 
   return (
-    <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+    <div
+      className={cn(
+        "grid gap-8",
+        own ? "md:grid-cols-2 xl:gap-12" : "md:grid-cols-3 md:gap-6"
+      )}
+    >
       <List
         icon={ThumbsUp}
         title={t("insights.strengths")}

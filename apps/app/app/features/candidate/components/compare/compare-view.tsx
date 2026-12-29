@@ -2,18 +2,10 @@ import { useTranslation } from "@workspace/i18n/react"
 import type { ReactNode } from "react"
 
 import { compareHref } from "../../lib/compare"
-import { SECTIONS, takeaways } from "../../lib/scorecard"
+import { METRICS, SECTIONS, takeaways } from "../../lib/scorecard"
 import type { Scorecard } from "../../schemas/scorecard.schema"
 import { CompareFailed, ComparePerson } from "./compare-person"
 import { Group, ScoreRow, TextRow, type Score } from "./score-row"
-
-const METRICS = [
-  ["clarity", "clarity"],
-  ["relevance", "relevance"],
-  ["confidence", "confidence"],
-  ["depth_of_thought", "depth"],
-  ["key_concept_coverage", "keyConcept"],
-] as const
 
 export interface Compared {
   id: string

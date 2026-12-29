@@ -149,13 +149,7 @@
   },
   "toc": {
     "label": "Sur cette page",
-    "summary": "Synthèse",
-    "communication": "Communication",
-    "types": "Par type de question",
-    "insights": "Analyses",
-    "recording": "Enregistrement",
-    "profile": "Profil",
-    "answers": "Réponses"
+    "summary": "Synthèse"
   },
   "unavailable": {
     "invalid": {

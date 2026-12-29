@@ -23,7 +23,12 @@ export function RecordingFailure({
             : t("recording.failed")}
       </p>
       {kind !== "unsupported" && (
-        <Button variant="outline" size="sm" onClick={onRetry}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="max-sm:h-11"
+          onClick={onRetry}
+        >
           <RotateCw />
           {t("recording.retry")}
         </Button>

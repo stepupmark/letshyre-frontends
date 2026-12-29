@@ -54,7 +54,7 @@ export function Takeaways({
         <button
           type="button"
           onClick={onProbe}
-          className="group/probe mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
+          className="group/probe mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11 print:hidden"
         >
           {t("takeaways.seeWrong")}
           <ArrowDown
@@ -77,7 +77,7 @@ export function Takeaways({
       action: report.ai_match && (
         <a
           href="#match"
-          className="group/fit mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 print:hidden"
+          className="group/fit mt-auto flex min-h-9 items-center gap-1.5 self-start rounded-md text-xs font-medium text-brand-text underline decoration-brand/40 underline-offset-4 outline-none hover:decoration-current focus-visible:ring-3 focus-visible:ring-ring/50 max-sm:min-h-11 print:hidden"
         >
           {t("takeaways.viewFit")}
           <ArrowRight
