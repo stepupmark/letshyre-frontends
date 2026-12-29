@@ -109,7 +109,7 @@ function Loaded({
         </Rise>
         <Rise
           index={2}
-          className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-1"
+          className="flex min-w-0 flex-col gap-10 sm:gap-12 lg:col-start-1 lg:row-start-1"
         >
           <JobAbout job={job} />
         </Rise>

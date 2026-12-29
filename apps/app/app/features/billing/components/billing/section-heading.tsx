@@ -13,7 +13,7 @@ export function SectionHeading({
     <div className="flex flex-col gap-1">
       <h2
         id={id}
-        className="text-lg font-semibold tracking-tight text-balance text-brand-text"
+        className="text-xl font-semibold tracking-tight text-balance text-brand-text"
       >
         {title}
       </h2>

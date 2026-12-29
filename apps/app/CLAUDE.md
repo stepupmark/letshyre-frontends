@@ -56,7 +56,8 @@ Screens are reviewed against docs/design/app-design.md. The patterns live in the
 `/_lab` (dev only, `app/lab/`); add a pattern there when it becomes shared.
 
 - Content `max-w-6xl`, forms `max-w-xl`, tables full width.
-- `text-2xl sm:text-3xl` page title, `text-lg` section (`text-base` on the employer dashboard), `text-sm` body and tables, `text-xs` meta. Sentence
+- `gap-10 sm:gap-12` between headed sections; bordered cards in a group sit closer.
+- `text-2xl sm:text-3xl` page title, `text-xl` section (`text-base` on the employer dashboard), `text-sm` body and tables, `text-xs` meta. Sentence
   case.
 - Setup help is a checklist and tips, not a modal tour (ADR 0010).
 - Auth screens use drawn illustrations and one typeface (ADR 0017).

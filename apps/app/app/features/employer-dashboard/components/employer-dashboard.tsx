@@ -49,7 +49,7 @@ export function EmployerDashboard({
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex min-w-0 flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-10 sm:gap-12">
         {data && cards.isError && (
           <RefreshNote
             onRetry={() => void cards.refetch()}

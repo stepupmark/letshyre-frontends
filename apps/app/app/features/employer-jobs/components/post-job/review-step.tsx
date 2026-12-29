@@ -109,7 +109,7 @@ export function ReviewStep({
           className="settle flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:p-6"
         >
           <div className="flex flex-col gap-1">
-            <h2 className="text-lg font-semibold text-brand-text">
+            <h2 className="text-xl font-semibold text-brand-text">
               {t("post.reattach.title")}
             </h2>
             <p className="text-sm text-pretty text-muted-foreground">

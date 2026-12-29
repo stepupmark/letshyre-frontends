@@ -34,7 +34,7 @@ export default function CandidateHomePage() {
         actions={<InterviewAttempts />}
       />
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="flex min-w-0 flex-col gap-10">
+        <div className="flex min-w-0 flex-col gap-10 sm:gap-12">
           {scorecards.data ? (
             <NextStep interviewed={scorecards.data.length > 0} />
           ) : scorecards.isError ? (

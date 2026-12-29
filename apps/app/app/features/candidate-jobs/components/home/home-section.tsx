@@ -16,7 +16,7 @@ export function HomeSection({
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id={id} className="text-lg font-semibold tracking-tight">
+        <h2 id={id} className="text-xl font-semibold tracking-tight">
           {title}
         </h2>
         <AppLink

@@ -25,7 +25,7 @@ export function NextStep({ interviewed }: { interviewed: boolean }) {
 
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-lg font-semibold tracking-tight">
+      <h2 id={id} className="text-xl font-semibold tracking-tight">
         {t("home.nextStep")}
       </h2>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-lg border bg-card p-5">

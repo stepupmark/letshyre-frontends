@@ -40,7 +40,7 @@ export function Scorecards() {
   if (!latest) return <ScorecardsEmpty />
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10 sm:gap-12">
       {query.isRefetchError && (
         <RefreshNote
           onRetry={() => void query.refetch()}

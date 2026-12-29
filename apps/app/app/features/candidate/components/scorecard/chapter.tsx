@@ -37,7 +37,7 @@ export function Chapter({
           <h2
             id={`${id}-title`}
             tabIndex={-1}
-            className="text-lg font-semibold tracking-tight text-balance text-brand-text outline-none"
+            className="text-xl font-semibold tracking-tight text-balance text-brand-text outline-none"
           >
             {title}
           </h2>

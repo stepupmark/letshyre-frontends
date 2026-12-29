@@ -52,7 +52,7 @@ export function ReadingStep({
             id={id}
             ref={heading}
             tabIndex={-1}
-            className="text-lg font-semibold text-balance text-brand-text outline-none"
+            className="text-xl font-semibold text-balance text-brand-text outline-none"
           >
             {t("post.reading")}
           </h2>

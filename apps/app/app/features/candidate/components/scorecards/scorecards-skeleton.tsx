@@ -7,7 +7,7 @@ export function ScorecardsSkeleton() {
     <div
       aria-busy="true"
       aria-label={t("state.loading")}
-      className="flex flex-col gap-8"
+      className="flex flex-col gap-10 sm:gap-12"
     >
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-2">

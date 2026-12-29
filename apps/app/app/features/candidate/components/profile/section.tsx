@@ -32,7 +32,7 @@ export function Section({
       <div className="flex min-h-8 items-center justify-between gap-3">
         <h2
           id={id}
-          className="flex items-center gap-2 text-lg font-semibold text-balance text-brand-text"
+          className="flex items-center gap-2 text-xl font-semibold text-balance text-brand-text"
         >
           <Icon aria-hidden="true" className="size-4 shrink-0" />
           {title}

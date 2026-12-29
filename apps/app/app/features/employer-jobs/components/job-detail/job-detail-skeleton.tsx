@@ -20,7 +20,7 @@ export function JobDetailSkeleton() {
         </div>
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-10 sm:gap-12">
           <div className="grid gap-x-8 border-t sm:grid-cols-2">
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="flex flex-col gap-1.5 border-b py-3">

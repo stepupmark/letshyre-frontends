@@ -25,7 +25,7 @@ export function ScorecardRows({
     <section aria-labelledby={titleId} className="flex flex-col gap-3">
       <h2
         id={titleId}
-        className="text-lg font-semibold tracking-tight text-balance"
+        className="text-xl font-semibold tracking-tight text-balance"
       >
         {t("list.earlier")}
       </h2>

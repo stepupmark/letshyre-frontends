@@ -76,7 +76,7 @@ export function JobView({
   ].filter((fact) => fact.value)
 
   return (
-    <article className="flex flex-col gap-8 text-sm">
+    <article className="flex flex-col gap-10 text-sm sm:gap-12">
       <dl className="grid gap-x-8 border-t sm:grid-cols-2">
         {facts.map(({ label, value }, i) => (
           <m.div
@@ -139,7 +139,7 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-lg font-semibold tracking-tight">
+      <h2 id={id} className="text-xl font-semibold tracking-tight">
         {title}
       </h2>
       {children}

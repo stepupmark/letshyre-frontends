@@ -52,7 +52,7 @@ export function LatestScorecard({
         </p>
         <h2
           id={titleId}
-          className="text-lg font-semibold tracking-tight text-pretty first-letter:uppercase"
+          className="text-xl font-semibold tracking-tight text-pretty first-letter:uppercase"
         >
           {role}
         </h2>

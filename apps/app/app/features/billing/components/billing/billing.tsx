@@ -38,7 +38,7 @@ export function Billing() {
   const paid = paidPlans(plans.data ?? [])
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 sm:gap-12">
       <div className="flex flex-col gap-6">
         <PageHeader
           title={t("title")}
