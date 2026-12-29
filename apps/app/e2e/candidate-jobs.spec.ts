@@ -224,6 +224,50 @@ test("on a phone, filters open in a sheet and apply as they change", async ({
   await axe(page)
 })
 
+test("quick filter taps all count, and Back undoes them", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  // the filters sit beside the results only on wide screens
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await api({
+    [FIND]: (route) =>
+      reply(route, fixture("user.v1.candidate_find_jobs.json")),
+  })
+  await signInAs("candidate")
+  await page.goto("/candidate/jobs")
+
+  const internship = page.getByRole("checkbox", { name: "Internship" })
+  const contract = page.getByRole("checkbox", { name: "Contract" })
+  await page.getByRole("button", { name: "Job type" }).click()
+  await expect(contract).toBeVisible()
+  // the taps land before the first one reaches the URL, as on a slow phone
+  await page.evaluate(async () => {
+    const tap = async (role: string, name: string) => {
+      const target = [
+        ...document.querySelectorAll<HTMLElement>(`[role="${role}"]`),
+      ].find((el) => el.closest("label")?.textContent.includes(name))
+      if (!target) throw new Error(`no ${role} "${name}"`)
+      target.click()
+      await Promise.resolve()
+    }
+    await tap("checkbox", "Internship")
+    await tap("checkbox", "Contract")
+    await tap("switch", "Hide jobs")
+  })
+  await expect(page).toHaveURL(
+    "/candidate/jobs?type=internship&type=contract&hide=applied"
+  )
+  await expect(internship).toBeChecked()
+
+  await page.goBack()
+  await expect(page).toHaveURL("/candidate/jobs")
+  await expect(internship).not.toBeChecked()
+  await contract.click()
+  await expect(page).toHaveURL("/candidate/jobs?type=contract")
+})
+
 test("a candidate reads their profile as employers see it, without editing", async ({
   page,
   signInAs,

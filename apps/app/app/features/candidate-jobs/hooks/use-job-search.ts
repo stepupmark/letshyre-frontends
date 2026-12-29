@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { useSearchParams } from "react-router"
+
+import { useUrlParams } from "@/hooks/use-url-params"
 
 import {
   EMPTY_SEARCH,
@@ -15,7 +16,7 @@ const KEEP = ["job"]
 
 /** The search lives in the URL; any change but paging starts again at page 1. */
 export function useJobSearch() {
-  const [params, setParams] = useSearchParams()
+  const [params, setParams] = useUrlParams()
   const search = readSearch(params)
 
   const keep = (next: URLSearchParams, prev: URLSearchParams) => {
@@ -30,7 +31,7 @@ export function useJobSearch() {
     setParams(
       (prev) =>
         keep(writeSearch({ ...readSearch(prev), page: 1, ...change }), prev),
-      { preventScrollReset: true, replace }
+      { replace }
     )
   }
 
@@ -45,9 +46,7 @@ export function useJobSearch() {
       update(EMPTY_SEARCH)
     },
     restore: (key: string) => {
-      setParams((prev) => keep(new URLSearchParams(key), prev), {
-        preventScrollReset: true,
-      })
+      setParams((prev) => keep(new URLSearchParams(key), prev))
     },
   }
 }

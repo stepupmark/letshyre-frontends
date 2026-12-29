@@ -81,6 +81,39 @@ test("an employer filters unlocked candidates by skill and experience and pages 
   await expect(page).toHaveURL(/\/employer\/candidates\/unlocked$/)
 })
 
+test("a filter undone with Back stays undone when the next one is added", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  test.skip(
+    test.info().project.name === "mobile",
+    "drives the desktop popovers; the sheet holds the same fields"
+  )
+  await api({
+    "GET /user/v1/employer_unlock_candidate/": (route) =>
+      reply(route, {
+        success: true,
+        data: { count: 1, total_pages: 1, results: [row] },
+      }),
+  })
+  await signInAs("employer")
+  await page.goto("/employer/candidates/unlocked")
+  const add = async (skill: string) => {
+    await page.getByRole("button", { name: "Skills" }).first().click()
+    await page.getByLabel("Skills to match").fill(`${skill},`)
+    await page.keyboard.press("Escape")
+  }
+
+  await add("Git")
+  await expect(page).toHaveURL(/skills=Git$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/unlocked$/)
+  await expect(page.getByRole("button", { name: "Remove Git" })).toBeHidden()
+  await add("Python")
+  await expect(page).toHaveURL(/skills=Python$/)
+})
+
 test("a page past the end moves back to the last page", async ({
   page,
   api,

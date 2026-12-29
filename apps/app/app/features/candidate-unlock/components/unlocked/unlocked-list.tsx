@@ -86,10 +86,7 @@ export function UnlockedList({
         note={note}
         params={table}
         onParams={(next, replace) => {
-          setSearch((prev) => writeTableParams(prev, next), {
-            preventScrollReset: true,
-            replace,
-          })
+          setSearch((prev) => writeTableParams(prev, next), { replace })
         }}
         pending={query.isFetching}
         error={query.isError}

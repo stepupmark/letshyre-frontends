@@ -168,3 +168,33 @@ test("an employer searches interviewed candidates, filters, pages and unlocks on
   await expect(page.getByText("Search across every AI interview")).toBeVisible()
   expect(asked).toHaveLength(calls)
 })
+
+test("after Back, opening a candidate stays on the page that is showing", async ({
+  page,
+  api,
+  signInAs,
+}) => {
+  await api({
+    [SEARCH]: (route) =>
+      reply(route, {
+        success: true,
+        data: {
+          count: 40,
+          total_pages: 2,
+          results: [unlockedRow, lockedRow],
+        },
+      }),
+    [interviews(lockedRow)]: (route) => reply(route, { data: [] }),
+    [interviews(unlockedRow)]: (route) => reply(route, { data: [] }),
+  })
+  await signInAs("employer")
+  await page.goto("/employer/find-candidates?q=devops")
+  await page.getByRole("button", { name: "Next page" }).click()
+  await expect(page).toHaveURL(/page=2/)
+  await page.goBack()
+  await expect(page).not.toHaveURL(/page=2/)
+
+  await page.getByRole("button", { name: /Meera Nair/ }).click()
+  await expect(page).toHaveURL(/candidate=/)
+  await expect(page).not.toHaveURL(/page=2/)
+})
