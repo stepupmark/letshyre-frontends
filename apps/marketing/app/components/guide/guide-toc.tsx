@@ -1,9 +1,4 @@
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpIcon,
-  ChevronDownIcon,
-} from "lucide-react"
+import { ArrowUpIcon, ChevronDownIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import { ReadProgress } from "@/components/read-progress"
@@ -80,51 +75,6 @@ function TocLinks({
         </li>
       ))}
     </ul>
-  )
-}
-
-export function ChapterLinks({
-  previous,
-  next,
-  previousLabel,
-  nextLabel,
-}: {
-  previous?: TocItem
-  next?: TocItem
-  previousLabel: string
-  nextLabel: string
-}) {
-  return (
-    <div className="mt-8 grid grid-cols-2 gap-4 text-sm">
-      {previous && (
-        <a
-          className="group min-h-11 rounded-sm focus-visible:ring-2"
-          href={`#${previous.anchor}`}
-        >
-          <span className="flex items-center gap-1 text-muted-foreground">
-            <ArrowLeftIcon aria-hidden className="size-4 rtl:rotate-180" />
-            {previousLabel}
-          </span>
-          <span className="font-semibold text-brand-text group-hover:underline">
-            {previous.label}
-          </span>
-        </a>
-      )}
-      {next && (
-        <a
-          className="group col-start-2 min-h-11 rounded-sm text-end focus-visible:ring-2"
-          href={`#${next.anchor}`}
-        >
-          <span className="flex items-center justify-end gap-1 text-muted-foreground">
-            {nextLabel}
-            <ArrowRightIcon aria-hidden className="size-4 rtl:rotate-180" />
-          </span>
-          <span className="font-semibold text-brand-text group-hover:underline">
-            {next.label}
-          </span>
-        </a>
-      )}
-    </div>
   )
 }
 

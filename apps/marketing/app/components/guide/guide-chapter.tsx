@@ -52,7 +52,7 @@ export function GuideChapter({
       <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <ol className="flex flex-col">
           {steps.map((step, i) => (
-            <li key={step.id} className="flex gap-3 sm:gap-4">
+            <li key={step.id} className="group flex gap-3 sm:gap-4">
               <div aria-hidden className="flex flex-col items-center">
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-muted text-xs font-semibold text-brand-text tabular-nums">
                   {i + 1}
@@ -61,7 +61,7 @@ export function GuideChapter({
                   <span className="mt-1.5 w-px flex-1 bg-border" />
                 )}
               </div>
-              <div className="flex max-w-prose flex-col gap-1.5 pb-7">
+              <div className="flex max-w-prose flex-col gap-1.5 pb-7 group-last:pb-0">
                 <h3 className="text-lg font-semibold tracking-tight">
                   {step.title}
                 </h3>
@@ -72,14 +72,16 @@ export function GuideChapter({
             </li>
           ))}
         </ol>
-        <div className="reveal w-full max-w-80 self-start rounded-2xl border bg-muted/40 p-3 max-md:order-first max-md:justify-self-center md:sticky md:top-32 lg:top-24">
+        <div className="reveal w-full max-w-md self-start max-md:order-first max-md:justify-self-center md:sticky md:top-32 lg:top-24">
           {scene}
         </div>
       </div>
 
-      <GuideNote label={noteLabel} warning={warning}>
-        {note}
-      </GuideNote>
+      <div className="mt-8">
+        <GuideNote label={noteLabel} warning={warning}>
+          {note}
+        </GuideNote>
+      </div>
       {children}
     </section>
   )

@@ -16,8 +16,6 @@
   "toc": {
     "label": "In this guide",
     "backToTop": "Back to top",
-    "previous": "Previous",
-    "next": "Next",
     "chapters": "Chapters",
     "faq": "Questions"
   },
@@ -337,22 +335,97 @@
     "link": "See plans and prices"
   },
   "scenes": {
-    "code": "Check your email",
-    "verify": "Verify",
-    "details": "Details",
-    "kyc": "KYC",
-    "overview": "Overview",
-    "review": "Under review",
-    "fromJd": "From your JD",
-    "matched": "AI matched",
-    "strong": "Strong",
-    "unlock": "Unlock · 1 credit",
-    "balance": "Balance",
-    "score": "82",
-    "outOf": "/ 100",
-    "recruiter": "Recruiter",
-    "expires": "7 days",
-    "views": "3 views"
+    "account": {
+      "label": "Work email",
+      "user": "name@",
+      "domain": "yourcompany.com",
+      "hint": "Use the address you hire from.",
+      "email": "Email confirmed",
+      "mobile": "Mobile number confirmed"
+    },
+    "company": {
+      "document": "GST certificate",
+      "name": {
+        "label": "Legal name",
+        "value": "Your company"
+      },
+      "number": {
+        "label": "GSTIN",
+        "value": "36•••••••••1Z5"
+      },
+      "address": {
+        "label": "Registered in",
+        "value": "Hyderabad"
+      },
+      "stamp": "Verified",
+      "checked": "Checked by our team",
+      "private": "Candidates never see your proof of business."
+    },
+    "post": {
+      "file": "Your JD",
+      "title": "Senior frontend engineer",
+      "before": "You have",
+      "experience": "five or more years",
+      "between": "of experience and work daily in",
+      "skills": "React and TypeScript",
+      "experienceLabel": "Experience",
+      "experienceValue": "5+ years",
+      "skillsLabel": "Skills",
+      "skillsValue": "React, TypeScript",
+      "fromJd": "From your JD",
+      "payLabel": "Pay",
+      "payValue": "Not in the JD, add it"
+    },
+    "pool": {
+      "job": "Senior frontend engineer",
+      "sorted": "Best match first",
+      "vyshnavi": {
+        "name": "Vyshnavi Rao",
+        "band": "Strong match",
+        "match": "86%"
+      },
+      "arjun": {
+        "name": "Arjun Mehta",
+        "band": "Strong match",
+        "match": "74%"
+      },
+      "meera": {
+        "name": "Meera Shah",
+        "band": "Partial match",
+        "match": "68%"
+      }
+    },
+    "unlock": {
+      "title": "Choose an interview",
+      "first": "Frontend engineer",
+      "jobRole": "This job's role",
+      "second": "UI engineer",
+      "cost": "Unlock one interview",
+      "credit": "1 credit",
+      "balance": "Balance",
+      "before": "10",
+      "after": "9"
+    },
+    "review": {
+      "time": "08:24",
+      "person": "Vyshnavi Rao",
+      "scoreLabel": "Score out of 100",
+      "score": "82",
+      "strengthLabel": "Strength",
+      "strength": "Explains the trade-offs before choosing.",
+      "improveLabel": "To improve",
+      "improve": "Could say more about testing."
+    },
+    "team": {
+      "account": "On your account",
+      "member": "Priya Nair",
+      "role": "Recruiter",
+      "link": "By shared link",
+      "scorecard": "Scorecard and profile",
+      "expires": "Works for 7 days",
+      "views": "Opens 3 times",
+      "hidden": "Contact details hidden"
+    }
   },
   "faq": {
     "title": "Questions employers ask",

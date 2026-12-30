@@ -16,8 +16,6 @@
   "toc": {
     "label": "In this guide",
     "backToTop": "Back to top",
-    "previous": "Previous",
-    "next": "Next",
     "faq": "Questions"
   },
   "phases": {
@@ -268,34 +266,73 @@
     ]
   },
   "scenes": {
-    "checkEmail": "Check your email",
-    "sms": "SMS code",
-    "create": "Create account",
-    "aadhaar": "Aadhaar",
-    "masked": "•••• •••• 4821",
-    "adult": "18+",
-    "saved": "Saved as you go",
-    "resignation": "Resignation",
-    "experience": "Experience",
-    "notice": "Notice proof",
-    "private": "Private until unlocked",
-    "roleA": "Data Analyst",
-    "roleB": "BI Analyst",
-    "takeInterview": "Take Interview",
-    "left": "3 interviews",
-    "camera": "Camera",
-    "mic": "Mic",
-    "screen": "Screen",
-    "face": "Face",
-    "voice": "Voice",
-    "fromOnboarding": "From onboarding",
-    "question": "Question 2",
-    "rec": "REC",
-    "timer": "24:10",
-    "strikes": "Strikes",
-    "scorecard": "Scorecard",
-    "score": "82",
-    "unlocked": "Unlocked"
+    "person": "Vyshnavi Rao",
+    "roleA": "Frontend engineer",
+    "roleB": "UI engineer",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Your code is",
+      "code": "482913",
+      "enter": "Enter your code"
+    },
+    "profile": {
+      "photo": "Your photo",
+      "seen": "Employers see this",
+      "aadhaar": "Aadhaar",
+      "masked": "•••• 4821",
+      "private": "Employers never see this"
+    },
+    "documents": {
+      "resume": "Resume",
+      "experience": {
+        "label": "Experience",
+        "value": "Frontend engineer, 7 years"
+      },
+      "skills": {
+        "label": "Skills",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Education",
+        "value": "B.Tech, Computer Science"
+      },
+      "suggested": "Roles that fit you"
+    },
+    "app": {
+      "left": "3 interviews left",
+      "take": "Take Interview",
+      "windows": "Windows computer",
+      "phone": "Phone or tablet"
+    },
+    "checks": {
+      "profile": "Profile photo",
+      "live": "Live photo",
+      "match": "It's a match",
+      "apps": "Other apps closed",
+      "permissions": "Camera, mic and screen on",
+      "voice": "Voice sample recorded"
+    },
+    "role": {
+      "question": "Which role is this interview for?",
+      "onboarding": "From onboarding",
+      "count": "Uses 1 of your 3 interviews"
+    },
+    "interview": {
+      "recording": "Recording",
+      "timer": "24:10",
+      "number": "Question 2",
+      "question": "When would you use useMemo in React?",
+      "answer": "When a calculation is slow and its inputs rarely change"
+    },
+    "after": {
+      "sample": "Sample scorecard",
+      "score": "82",
+      "scoreLabel": "interview score",
+      "unlockedBy": "Unlocked by an employer",
+      "contact": "Contact details",
+      "documents": "Documents",
+      "recording": "Interview recording"
+    }
   },
   "faq": {
     "title": "Questions candidates ask",

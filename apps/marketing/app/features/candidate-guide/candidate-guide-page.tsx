@@ -5,7 +5,7 @@ import type { ReactNode } from "react"
 
 import { FurtherReading, type Reading } from "@/components/further-reading"
 import { CtaBand, HeroActions } from "@/components/cta-band"
-import { ChapterLinks, ChapterToc } from "@/components/guide/guide-toc"
+import { ChapterToc } from "@/components/guide/guide-toc"
 import { GuideMeta } from "@/components/guide/guide-meta"
 import { HIGHLIGHT } from "@/components/highlight"
 import { Container, PageHeader } from "@/components/section"
@@ -52,7 +52,6 @@ export function CandidateGuidePage({
     })),
     { items: [{ anchor: FAQ_ANCHOR, label: t("toc.faq") }] },
   ]
-  const sections = toc.flatMap((group) => group.items)
 
   return (
     <>
@@ -83,17 +82,11 @@ export function CandidateGuidePage({
           backToTop={t("toc.backToTop")}
         />
         <div className="flex min-w-0 flex-col gap-10 sm:gap-14 max-lg:**:[[id]]:scroll-mt-12">
-          {CHAPTERS.map((id, index) => {
+          {CHAPTERS.map((id) => {
             const Extra = EXTRAS[id]
             return (
               <Chapter key={id} id={id}>
                 {Extra && <Extra />}
-                <ChapterLinks
-                  previous={sections[index]}
-                  next={sections[index + 2]}
-                  previousLabel={t("toc.previous")}
-                  nextLabel={t("toc.next")}
-                />
               </Chapter>
             )
           })}

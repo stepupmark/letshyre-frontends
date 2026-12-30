@@ -1,181 +1,90 @@
 import { useTranslation } from "@workspace/i18n/react"
-import {
-  AudioLines,
-  Briefcase,
-  Webcam,
-  type LucideIcon,
-  ScreenShare,
-} from "lucide-react"
+import { CheckIcon, MonitorIcon, SmartphoneIcon, XIcon } from "lucide-react"
 
-import { wait } from "@/components/art/delay"
-import { Label } from "@/components/art/label"
-import { IconDot, Line, Tick } from "@/components/art/svg"
+import {
+  Fact,
+  GuideArt,
+  PenUnderline,
+  Portrait,
+} from "@/components/guide/guide-art"
 
 export function AppScene() {
   const { t } = useTranslation("candidateGuide")
 
   return (
-    <>
-      <rect
-        x={40}
-        y={42}
-        width={160}
-        height={86}
-        rx={6}
-        className="fill-background stroke-border"
-      />
-      <path
-        d="M26 132 h188 l-10 10 h-168 z"
-        className="fill-muted stroke-border"
-      />
-      <circle cx={62} cy={62} r={9} className="fill-brand-muted" />
-      <Line x={78} y={56} width={52} strong />
-      <Line x={78} y={68} width={74} />
-      <rect
-        x={60}
-        y={90}
-        width={120}
-        height={22}
-        rx={11}
-        className="fill-primary"
-      />
-      <Label
-        x={120}
-        y={104}
-        anchor="middle"
-        className="fill-primary-foreground font-semibold"
-      >
-        {t("scenes.takeInterview")}
-      </Label>
-      {[0, 1, 2].map((i) => (
-        <circle
-          key={i}
-          cx={80 + i * 14}
-          cy={155}
-          r={5}
-          className="pop fill-brand"
-          style={wait(200 + i * 150)}
-        />
-      ))}
-      <Label x={116} y={158}>
-        {t("scenes.left")}
-      </Label>
-    </>
+    <GuideArt>
+      <div className="bg-brand-muted px-4 pt-5 pb-4">
+        <div className="mx-4 rounded-t-xl border-2 border-b-0 border-brand-text bg-card p-3">
+          <div className="flex items-end gap-2 border-b">
+            <Portrait of="vyshnavi" className="w-12 shrink-0" />
+            <p className="pb-2 text-xs">
+              <span className="block font-semibold">{t("scenes.person")}</span>
+              <span className="text-muted-foreground">
+                {t("scenes.app.left")}
+              </span>
+            </p>
+          </div>
+          <p className="mt-3 rounded-lg bg-primary py-2 text-center text-xs font-semibold text-primary-foreground">
+            {t("scenes.app.take")}
+          </p>
+        </div>
+        <div className="flex h-3 justify-center rounded-b-xl border-2 border-brand-text bg-card">
+          <span className="h-1 w-12 rounded-b-sm bg-brand-text" />
+        </div>
+      </div>
+      <ul className="flex flex-col gap-2.5 p-4">
+        <li className="flex items-center gap-2">
+          <MonitorIcon className="size-4 shrink-0 text-brand-text" />
+          {t("scenes.app.windows")}
+          <CheckIcon className="ms-auto size-4 shrink-0 text-success" />
+        </li>
+        <li className="flex items-center gap-2 text-muted-foreground">
+          <SmartphoneIcon className="size-4 shrink-0" />
+          {t("scenes.app.phone")}
+          <XIcon className="ms-auto size-4 shrink-0" />
+        </li>
+      </ul>
+    </GuideArt>
   )
 }
 
-const PERMISSIONS: { id: "camera" | "mic" | "screen"; icon: LucideIcon }[] = [
-  { id: "camera", icon: Webcam },
-  { id: "mic", icon: AudioLines },
-  { id: "screen", icon: ScreenShare },
-]
-
-const WAVE = [6, 12, 18, 10, 16, 8, 14, 6]
+const CHECKS = ["apps", "permissions", "voice"] as const
 
 export function ChecksScene() {
   const { t } = useTranslation("candidateGuide")
 
   return (
-    <>
-      {PERMISSIONS.map(({ id, icon: Icon }, i) => {
-        const x = 16 + i * 72
-        return (
-          <g key={id}>
-            <rect
-              x={x}
-              y={42}
-              width={64}
-              height={44}
-              rx={8}
-              className="fill-background stroke-border"
-            />
-            <Icon
-              x={x + 8}
-              y={50}
-              width={14}
-              height={14}
-              strokeWidth={2}
-              className="text-brand-text"
-            />
-            <rect
-              x={x + 38}
-              y={51}
-              width={18}
-              height={10}
-              rx={5}
-              className="fill-primary"
-            />
-            <circle
-              cx={x + 51}
-              cy={56}
-              r={3.5}
-              className="pop-in fill-primary-foreground"
-            />
-            <Label x={x + 8} y={78}>
-              {t(`scenes.${id}`)}
-            </Label>
-          </g>
-        )
-      })}
-
-      <rect
-        x={16}
-        y={96}
-        width={100}
-        height={60}
-        rx={8}
-        className="fill-background stroke-border"
-      />
-      <rect
-        x={24}
-        y={104}
-        width={24}
-        height={30}
-        rx={4}
-        className="fill-brand-muted"
-      />
-      <circle cx={36} cy={115} r={5} className="fill-brand/40" />
-      <path d="M28 134 q8 -12 16 0 z" className="fill-brand/40" />
-      <path d="M52 119 h28" strokeDasharray="3 3" className="stroke-brand" />
-      <circle
-        cx={96}
-        cy={119}
-        r={13}
-        className="fill-none stroke-brand"
-        strokeWidth={1.5}
-      />
-      <circle cx={96} cy={115} r={5} className="fill-muted-foreground/30" />
-      <path d="M88 129 q8 -10 16 0" className="fill-muted-foreground/30" />
-      <Tick cx={66} cy={119} r={7} className="pop-in" />
-      <Label x={24} y={150}>
-        {t("scenes.face")}
-      </Label>
-
-      <rect
-        x={124}
-        y={96}
-        width={100}
-        height={60}
-        rx={8}
-        className="fill-background stroke-border"
-      />
-      {WAVE.map((h, i) => (
-        <rect
-          key={i}
-          x={134 + i * 7}
-          y={119 - h / 2}
-          width={4}
-          height={h}
-          rx={2}
-          className="level fill-brand"
-          style={wait(i * 90)}
-        />
-      ))}
-      <Tick cx={208} cy={119} r={7} className="pop-in" />
-      <Label x={132} y={150}>
-        {t("scenes.voice")}
-      </Label>
-    </>
+    <GuideArt>
+      <div className="grid grid-cols-2 gap-3 p-4">
+        <figure>
+          <div className="overflow-hidden rounded-lg border px-2 pt-2">
+            <Portrait of="vyshnavi" className="w-full" />
+          </div>
+          <figcaption className="mt-1.5 text-xs text-muted-foreground">
+            {t("scenes.checks.profile")}
+          </figcaption>
+        </figure>
+        <figure>
+          <div className="overflow-hidden rounded-lg border-2 border-brand px-2 pt-2">
+            <Portrait of="vyshnavi" className="w-full" />
+          </div>
+          <figcaption className="mt-1.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-danger" />
+            {t("scenes.checks.live")}
+          </figcaption>
+        </figure>
+      </div>
+      <p className="pb-5 text-center font-semibold text-brand-text">
+        <PenUnderline>{t("scenes.checks.match")}</PenUnderline>
+      </p>
+      <ul className="flex flex-col gap-2 border-t p-4">
+        {CHECKS.map((check) => (
+          <Fact key={check} icon={CheckIcon}>
+            {t(`scenes.checks.${check}`)}
+          </Fact>
+        ))}
+      </ul>
+    </GuideArt>
   )
 }
 
@@ -183,76 +92,49 @@ export function RoleScene() {
   const { t } = useTranslation("candidateGuide")
 
   return (
-    <>
-      <rect
-        x={18}
-        y={44}
-        width={204}
-        height={44}
-        rx={8}
-        strokeWidth={1.5}
-        className="fill-background stroke-brand"
-      />
-      <IconDot cx={40} cy={66} r={12} icon={Briefcase} />
-      <Label x={60} y={62} strong>
-        {t("scenes.roleA")}
-      </Label>
-      <rect
-        x={60}
-        y={68}
-        width={76}
-        height={13}
-        rx={6.5}
-        className="fill-brand-muted"
-      />
-      <text
-        x={98}
-        y={77}
-        textAnchor="middle"
-        fontSize={7.5}
-        className="fill-brand-text font-semibold"
-      >
-        {t("scenes.fromOnboarding")}
-      </text>
-      <Tick cx={206} cy={66} r={8} className="pop-in" />
-
-      <g className="slide-in">
-        <rect
-          x={18}
-          y={96}
-          width={204}
-          height={40}
-          rx={8}
-          className="fill-muted/40 stroke-border"
-        />
-        <circle cx={40} cy={116} r={12} className="fill-muted" />
-        <Briefcase
-          x={33}
-          y={109}
-          width={14}
-          height={14}
-          strokeWidth={2}
-          className="text-muted-foreground"
-        />
-        <Label x={60} y={120} strong>
-          {t("scenes.roleB")}
-        </Label>
-        <circle
-          cx={206}
-          cy={116}
-          r={7}
-          className="fill-background stroke-border"
-        />
-      </g>
-      <rect
-        x={18}
-        y={144}
-        width={204}
-        height={14}
-        rx={7}
-        className="fill-primary"
-      />
-      <Line x={96} y={148} width={48} className="fill-primary-foreground/80" />
-    </>
+    <GuideArt>
+      <div className="p-4">
+        <p className="text-base font-semibold text-balance">
+          {t("scenes.role.question")}
+        </p>
+        <div className="mt-4 flex items-center gap-3 rounded-xl border-2 border-brand p-3">
+          <span className="relative size-5 shrink-0 rounded-sm border-2 border-brand-text">
+            <svg
+              viewBox="0 0 28 28"
+              className="absolute -inset-e-2 -top-2.5 size-7 overflow-visible text-brand-text"
+            >
+              <path
+                pathLength={1}
+                d="M4 15C7 17 9 20 11 24C14 15 19 8 27 3"
+                strokeWidth={3}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="draw-in fill-none stroke-current"
+              />
+            </svg>
+          </span>
+          <p>
+            <span className="block font-semibold">{t("scenes.roleA")}</span>
+            <span className="text-xs text-muted-foreground">
+              {t("scenes.role.onboarding")}
+            </span>
+          </p>
+        </div>
+        <div className="mt-2 flex items-center gap-3 rounded-xl border p-3">
+          <span className="size-5 shrink-0 rounded-sm border-2" />
+          <p className="font-medium">{t("scenes.roleB")}</p>
+        </div>
+      </div>
+      <div className="border-t bg-brand-muted px-4 py-3">
+        <p className="flex items-center justify-between gap-2 text-xs font-semibold text-brand-text">
+          {t("scenes.role.count")}
+          <span className="flex gap-1.5">
+            <span className="size-3 rounded-full bg-brand-text" />
+            <span className="size-3 rounded-full border-2 border-brand-text" />
+            <span className="size-3 rounded-full border-2 border-brand-text" />
+          </span>
+        </p>
+      </div>
+    </GuideArt>
   )
 }

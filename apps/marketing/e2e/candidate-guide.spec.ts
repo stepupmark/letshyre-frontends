@@ -30,12 +30,6 @@ test("chapter list jumps to a chapter and marks it", async ({
   } else {
     await expect(link).toHaveAttribute("aria-current", "location")
   }
-
-  await page
-    .locator("#pass-the-checks")
-    .getByRole("link", { name: /^Next / })
-    .click()
-  await expect(page).toHaveURL(/#choose-your-role$/)
 })
 
 test("ships FAQ JSON-LD and is published in English only", async ({
