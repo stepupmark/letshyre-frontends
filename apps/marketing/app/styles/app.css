@@ -2,6 +2,7 @@
 @import "@fontsource-variable/schibsted-grotesk/wght.css";
 @import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
 @import "../../../../packages/blocks/src/writing-systems.css";
+@import "../../../../packages/blocks/src/scrollbars.css";
 @source "../../../../packages/blocks/src";
 
 /* replaces the shared Outfit, which has no italic; the blog sets mentioned words in italics */
@@ -199,29 +200,6 @@
 @keyframes ink {
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-/* 5px scrollbars; phones keep their own, which float over the page */
-@media (pointer: fine) {
-  ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-  }
-  ::-webkit-scrollbar-thumb {
-    border-radius: 5px;
-    background: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
-    &:hover {
-      background: var(--muted-foreground);
-    }
-  }
-  /* Firefox can't take a pixel width */
-  @supports not selector(::-webkit-scrollbar) {
-    @layer base {
-      * {
-        scrollbar-width: thin;
-      }
-    }
   }
 }
 

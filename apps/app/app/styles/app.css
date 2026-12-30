@@ -2,6 +2,7 @@
 @import "@fontsource-variable/schibsted-grotesk/wght.css";
 @import "@fontsource-variable/schibsted-grotesk/wght-italic.css";
 @import "../../../../packages/blocks/src/writing-systems.css";
+@import "../../../../packages/blocks/src/scrollbars.css";
 @source "../../../../packages/blocks/src";
 
 /* marketing's typeface (ADR 0023); the italic file loads only when the invitation editor uses it */

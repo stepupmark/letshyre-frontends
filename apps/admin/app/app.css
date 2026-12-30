@@ -1,5 +1,6 @@
 @import "@workspace/ui/globals.css";
 @import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "../../../packages/blocks/src/scrollbars.css";
 @source "../../../packages/blocks/src";
 
 /* marketing's typeface (ADR 0023) */
