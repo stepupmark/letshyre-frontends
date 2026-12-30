@@ -16,7 +16,6 @@
   },
   "input": "Fai una domanda",
   "try": "Prova «{{question}}»",
-  "enterHint": "Invio per inviare · Maiusc + Invio per andare a capo",
   "send": "Invia",
   "stop": "Interrompi la risposta",
   "thinking": "Sto pensando…",

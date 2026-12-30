@@ -33,11 +33,9 @@ export function RotatingPlaceholder({ items }: { items: string[] }) {
 }
 
 export function AssistantMark({
-  size = "sm",
   busy = false,
   className,
 }: {
-  size?: "sm" | "lg"
   busy?: boolean
   className?: string
 }) {
@@ -45,13 +43,12 @@ export function AssistantMark({
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center bg-brand-muted text-brand-text",
-        size === "sm" ? "size-7 rounded-lg" : "size-11 rounded-xl",
+        "grid size-7 shrink-0 place-items-center rounded-lg bg-brand-muted text-brand-text",
         busy && "animate-pulse motion-reduce:animate-none",
         className
       )}
     >
-      <Sparkles className={size === "sm" ? "size-3.5" : "size-5"} />
+      <Sparkles className="size-3.5" />
     </span>
   )
 }

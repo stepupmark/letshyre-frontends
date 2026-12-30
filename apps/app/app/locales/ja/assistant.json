@@ -16,7 +16,6 @@
   },
   "input": "質問を入力",
   "try": "例：「{{question}}」",
-  "enterHint": "Enterで送信 · Shift + Enterで改行",
   "send": "送信",
   "stop": "回答を停止",
   "thinking": "考えています…",

@@ -16,7 +16,6 @@
   },
   "input": "Poser une question",
   "try": "Essayez « {{question}} »",
-  "enterHint": "Entrée pour envoyer · Maj + Entrée pour aller à la ligne",
   "send": "Envoyer",
   "stop": "Arrêter la réponse",
   "thinking": "Réflexion…",

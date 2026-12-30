@@ -16,7 +16,6 @@
   },
   "input": "اطرح سؤالًا",
   "try": "جرّب «{{question}}»",
-  "enterHint": "Enter للإرسال · Shift + Enter لسطر جديد",
   "send": "إرسال",
   "stop": "إيقاف الإجابة",
   "thinking": "جارٍ التفكير…",

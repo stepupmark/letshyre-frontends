@@ -16,7 +16,6 @@
   },
   "input": "Ajukan pertanyaan",
   "try": "Coba “{{question}}”",
-  "enterHint": "Enter untuk mengirim · Shift + Enter untuk baris baru",
   "send": "Kirim",
   "stop": "Hentikan jawaban",
   "thinking": "Sedang berpikir…",

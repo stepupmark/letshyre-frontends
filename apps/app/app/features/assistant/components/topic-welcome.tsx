@@ -1,5 +1,4 @@
 import { useSession } from "@workspace/auth/react"
-import { AssistantMark } from "@workspace/blocks/assistant"
 import { useTranslation } from "@workspace/i18n/react"
 import { Tabs, TabsContent } from "@workspace/ui/components/tabs"
 import {
@@ -36,7 +35,6 @@ export function AssistantGreeting({ side }: { side: Side }) {
 
   return (
     <div className="flex animate-in flex-col items-center gap-3 text-center duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none">
-      <AssistantMark size="lg" />
       <h2 className="text-2xl font-semibold tracking-tight text-balance">
         {name ? t("askName", { name }) : t("ask")}
       </h2>

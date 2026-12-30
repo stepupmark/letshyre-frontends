@@ -16,7 +16,6 @@
   },
   "input": "Stel een vraag",
   "try": "Probeer ‘{{question}}’",
-  "enterHint": "Enter om te versturen · Shift + Enter voor een nieuwe regel",
   "send": "Versturen",
   "stop": "Antwoord stoppen",
   "thinking": "Bezig met nadenken…",

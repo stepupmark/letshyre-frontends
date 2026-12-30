@@ -16,7 +16,6 @@
   },
   "input": "Haz una pregunta",
   "try": "Prueba «{{question}}»",
-  "enterHint": "Intro para enviar · Mayús + Intro para una nueva línea",
   "send": "Enviar",
   "stop": "Detener la respuesta",
   "thinking": "Pensando…",

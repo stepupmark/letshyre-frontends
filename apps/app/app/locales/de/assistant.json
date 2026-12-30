@@ -16,7 +16,6 @@
   },
   "input": "Frage stellen",
   "try": "Zum Beispiel: „{{question}}“",
-  "enterHint": "Enter zum Senden · Umschalt + Enter für eine neue Zeile",
   "send": "Senden",
   "stop": "Antwort stoppen",
   "thinking": "Denkt nach…",

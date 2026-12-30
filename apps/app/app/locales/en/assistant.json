@@ -16,7 +16,6 @@
   },
   "input": "Ask a question",
   "try": "Try “{{question}}”",
-  "enterHint": "Enter to send · Shift + Enter for a new line",
   "send": "Send",
   "stop": "Stop answering",
   "thinking": "Thinking…",

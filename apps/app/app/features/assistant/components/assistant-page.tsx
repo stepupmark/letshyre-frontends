@@ -32,7 +32,6 @@ export function AssistantPage({ side }: { side: Side }) {
           labels={labels}
           layout="page"
           focusOnOpen
-          hint={t("enterHint")}
           placeholders={examples}
           welcome={() => <AssistantGreeting side={side} />}
           suggestions={(ask) => <TopicPicker side={side} onAsk={ask} />}

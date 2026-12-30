@@ -62,7 +62,6 @@ export function AssistantChat({
   next,
   onClear,
   tools,
-  hint,
   notice,
   placeholders,
   layout = "panel",
@@ -80,8 +79,6 @@ export function AssistantChat({
   onClear?: (undo: () => void) => void
   /** At the start of the input once the conversation has begun. */
   tools?: ReactNode
-  /** Under the input before the first message. */
-  hint?: string
   /** Under the input for the whole conversation. */
   notice?: ReactNode
   /** Example questions the empty input cycles through. */
@@ -253,9 +250,6 @@ export function AssistantChat({
             </Button>
           )}
         </div>
-        {page && empty && hint && (
-          <p className="text-center text-xs text-muted-foreground">{hint}</p>
-        )}
         {notice}
         {!page && !empty && !pending && onClear && (
           <Button

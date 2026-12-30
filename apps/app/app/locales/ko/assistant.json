@@ -16,7 +16,6 @@
   },
   "input": "질문하기",
   "try": "“{{question}}”라고 물어보세요",
-  "enterHint": "Enter로 보내기 · Shift + Enter로 줄바꿈",
   "send": "보내기",
   "stop": "답변 중지",
   "thinking": "생각 중…",
