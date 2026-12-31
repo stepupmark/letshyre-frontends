@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { formatNumber } from "@/lib/format"
 import { envelope, id, paginated } from "@/lib/schemas"
 
 const couponSchema = z.object({
@@ -27,7 +28,7 @@ const positiveNumber = (label: string) =>
     .refine((value) => !Number.isNaN(Number(value)), "Enter a number")
     .refine((value) => Number(value) > 0, "Must be more than 0")
 
-export const couponFormSchema = z
+const couponFormSchema = z
   .object({
     code: z
       .string()
@@ -58,6 +59,25 @@ export const couponFormSchema = z
   )
 
 export type Coupon = z.infer<typeof couponSchema>
+
+/** Rules that depend on the coupon being edited, or on there not being one. */
+export function couponFormSchemaFor(coupon?: Coupon) {
+  return couponFormSchema
+    .refine(
+      ({ usage_limit }) =>
+        !coupon ||
+        Number(usage_limit) >= coupon.used_count ||
+        Number(usage_limit) === coupon.usage_limit,
+      {
+        message: `Already used ${formatNumber(coupon?.used_count)} times`,
+        path: ["usage_limit"],
+      }
+    )
+    .refine(
+      ({ end_date }) => Boolean(coupon) || new Date(end_date) > new Date(),
+      { message: "Must be in the future", path: ["end_date"] }
+    )
+}
 export type CouponFormValues = z.infer<typeof couponFormSchema>
 export interface CouponPayload {
   code: string

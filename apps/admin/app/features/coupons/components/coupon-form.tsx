@@ -18,44 +18,61 @@ import {
 } from "@workspace/ui/components/select"
 
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard"
+import { useFieldErrors } from "@/hooks/use-field-errors"
 
 import {
-  couponFormSchema,
+  couponFormSchemaFor,
+  type Coupon,
   type CouponFormValues,
   type CouponPayload,
 } from "../schemas/coupons.schema"
-import { EMPTY_COUPON, toCouponPayload } from "../utils/coupon-values"
+import {
+  EMPTY_COUPON,
+  toCouponFormValues,
+  toCouponPayload,
+} from "../utils/coupon-values"
 
 const DISCOUNT_TYPES = {
   flat: "Flat amount (₹)",
   percentage: "Percentage (%)",
 }
 
+const API_FIELDS: Record<string, keyof CouponFormValues> = {
+  code: "code",
+  discount_type: "discount_type",
+  discount_value: "discount_value",
+  usage_limit: "usage_limit",
+  start_date: "start_date",
+  end_date: "end_date",
+}
+
 interface CouponFormProps {
   id: string
-  defaultValues?: CouponFormValues
+  /** The coupon being edited; leave out to create one. */
+  coupon?: Coupon
   onSubmit: (payload: CouponPayload) => void
-  /** The last save was refused, so the edits still need keeping. */
-  failed: boolean
-  footer: ReactNode
+  /** Why the last save was refused; the edits still need keeping. */
+  error: unknown
+  footer?: ReactNode
 }
 
 export function CouponForm({
   id,
-  defaultValues = EMPTY_COUPON,
+  coupon,
   onSubmit,
-  failed,
+  error,
   footer,
 }: CouponFormProps) {
   const form = useForm<CouponFormValues>({
-    resolver: zodResolver(couponFormSchema),
-    defaultValues,
+    resolver: zodResolver(couponFormSchemaFor(coupon)),
+    defaultValues: coupon ? toCouponFormValues(coupon) : EMPTY_COUPON,
   })
   const discountType = useWatch({
     control: form.control,
     name: "discount_type",
   })
   const { errors } = form.formState
+  useFieldErrors(form.setError, error, API_FIELDS)
 
   return (
     <form
@@ -63,14 +80,14 @@ export function CouponForm({
       noValidate
       onSubmit={(event) => {
         void form.handleSubmit((values) => {
-          onSubmit(toCouponPayload(values))
+          onSubmit(toCouponPayload(values, coupon))
         })(event)
       }}
     >
       <UnsavedChangesGuard
         when={
           form.formState.isDirty &&
-          (failed || !form.formState.isSubmitSuccessful)
+          (Boolean(error) || !form.formState.isSubmitSuccessful)
         }
       />
       <FieldGroup className="grid gap-5 sm:grid-cols-2">
@@ -104,7 +121,7 @@ export function CouponForm({
           <FieldError errors={[errors.usage_limit]} />
         </Field>
 
-        <Field>
+        <Field data-invalid={Boolean(errors.discount_type)}>
           <FieldLabel htmlFor={`${id}-type`}>Discount type</FieldLabel>
           <Controller
             control={form.control}
@@ -128,6 +145,7 @@ export function CouponForm({
               </Select>
             )}
           />
+          <FieldError errors={[errors.discount_type]} />
         </Field>
 
         <Field data-invalid={Boolean(errors.discount_value)}>

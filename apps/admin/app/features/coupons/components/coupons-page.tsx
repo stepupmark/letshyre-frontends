@@ -1,24 +1,8 @@
 import { useState } from "react"
 import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import {
-  LoaderCircle,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  Tag,
-  Trash2,
-} from "lucide-react"
+import { MoreHorizontal, Pencil, Plus, Tag, Trash2 } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@workspace/ui/components/dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,20 +14,18 @@ import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
+import { FormDialog } from "@/components/form-dialog"
 import { PageHeader } from "@/components/page-header"
 import { StatusBadge, type StatusTone } from "@/components/status-badge"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { formatCurrency, formatDateTime, formatNumber } from "@/lib/format"
 import { pageOf, useSearchState } from "@/lib/search-params"
 
-import { couponsService } from "../services/coupons.service"
 import {
   useDeleteCoupon,
   useUpdateCoupon,
 } from "../mutations/use-coupon-mutations"
 import { couponsQueries } from "../queries/coupons.queries"
 import type { Coupon } from "../schemas/coupons.schema"
-import { toCouponFormValues } from "../utils/coupon-values"
 import { CouponForm } from "./coupon-form"
 
 function couponStatus(coupon: Coupon): { label: string; tone: StatusTone } {
@@ -75,7 +57,6 @@ function buildColumns({
   return [
     {
       id: "code",
-      meta: { csv: (row) => ({ Code: row.code }) },
       header: "Code",
       cell: ({ row }) => (
         <span className="font-mono font-medium">{row.original.code}</span>
@@ -83,12 +64,6 @@ function buildColumns({
     },
     {
       id: "discount",
-      meta: {
-        csv: (row) => ({
-          "Discount type": row.discount_type,
-          Discount: row.discount_value,
-        }),
-      },
       header: "Discount",
       cell: ({ row }) => discountLabel(row.original),
     },
@@ -96,7 +71,6 @@ function buildColumns({
       id: "usage",
       meta: {
         align: "end",
-        csv: (row) => ({ Used: row.used_count, Limit: row.usage_limit }),
       },
       header: "Used",
       cell: ({ row }) => (
@@ -108,7 +82,6 @@ function buildColumns({
     },
     {
       id: "validity",
-      meta: { csv: (row) => ({ Starts: row.start_date, Ends: row.end_date }) },
       header: "Valid",
       cell: ({ row }) => (
         <div className="flex flex-col text-xs">
@@ -121,7 +94,6 @@ function buildColumns({
     },
     {
       id: "status",
-      meta: { csv: (row) => ({ Status: couponStatus(row).label }) },
       header: "Status",
       cell: ({ row }) => {
         const status = couponStatus(row.original)
@@ -181,6 +153,7 @@ export function CouponsPage() {
 
   const columns = buildColumns({
     onEdit: (coupon) => {
+      update.reset()
       setEditing(coupon)
       setEditOpen(true)
     },
@@ -205,20 +178,18 @@ export function CouponsPage() {
         }
       />
       <DataTable
-        exportName="coupons"
-        exportRows={() => fetchAllPages((next) => couponsService.list(next))}
         columns={columns}
         data={coupons.data?.results}
-        getRowId={(row) => row.id}
-        page={page}
         pageCount={coupons.data?.total_pages ?? 1}
         totalCount={coupons.data?.count}
-        onPageChange={(next) => {
-          setPage({ page: next })
-        }}
         isLoading={coupons.isPending}
         error={coupons.error}
         onRetry={() => void coupons.refetch()}
+        getRowId={(row) => row.id}
+        page={page}
+        onPageChange={(next) => {
+          setPage({ page: next })
+        }}
         empty={
           <ListEmptyState
             noun="coupons"
@@ -236,49 +207,34 @@ export function CouponsPage() {
         }
       />
 
-      <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Edit coupon</DialogTitle>
-            <DialogDescription>
-              Changes apply to future checkouts only.
-            </DialogDescription>
-          </DialogHeader>
-          {editing && (
-            <CouponForm
-              key={editing.id}
-              id="edit-coupon"
-              failed={update.isError}
-              defaultValues={toCouponFormValues(editing)}
-              onSubmit={(payload) => {
-                update.mutate(
-                  { id: editing.id, payload },
-                  {
-                    onSuccess: () => {
-                      setEditOpen(false)
-                    },
-                  }
-                )
-              }}
-              footer={
-                <DialogFooter className="mt-6">
-                  <DialogClose
-                    render={<Button type="button" variant="outline" />}
-                  >
-                    Cancel
-                  </DialogClose>
-                  <Button type="submit" disabled={update.isPending}>
-                    {update.isPending && (
-                      <LoaderCircle className="animate-spin" />
-                    )}
-                    Save changes
-                  </Button>
-                </DialogFooter>
-              }
-            />
-          )}
-        </DialogContent>
-      </Dialog>
+      <FormDialog
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        title="Edit coupon"
+        description="Changes apply to future checkouts only."
+        formId="edit-coupon"
+        pending={update.isPending}
+        className="sm:max-w-2xl"
+      >
+        {editing && (
+          <CouponForm
+            key={editing.id}
+            id="edit-coupon"
+            error={update.error}
+            coupon={editing}
+            onSubmit={(payload) => {
+              update.mutate(
+                { id: editing.id, payload },
+                {
+                  onSuccess: () => {
+                    setEditOpen(false)
+                  },
+                }
+              )
+            }}
+          />
+        )}
+      </FormDialog>
 
       <ConfirmDialog
         open={deleteOpen}

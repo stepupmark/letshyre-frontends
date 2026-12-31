@@ -14,7 +14,6 @@ export function NewCouponPage() {
 
   return (
     <DetailPage
-      back={{ to: "/dashboard/coupons", label: "Coupons" }}
       title="New coupon"
       meta="Discount codes for campaigns, onboarding offers and promotions."
     >
@@ -22,7 +21,7 @@ export function NewCouponPage() {
         <CardContent>
           <CouponForm
             id="new-coupon"
-            failed={create.isError}
+            error={create.error}
             onSubmit={(payload) => {
               create.mutate(payload, {
                 onSuccess: () => {
