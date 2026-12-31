@@ -3,44 +3,44 @@ packages:
   - packages/*
 
 catalog:
-  "@axe-core/playwright": ^4.13.0
-  "@base-ui/react": ^1.8.0
-  "@fontsource-variable/outfit": ^5.3.0
-  "@fontsource-variable/schibsted-grotesk": ^5.3.0
+  "@axe-core/playwright": ^4.14.1
+  "@base-ui/react": ^1.10.0
+  "@fontsource-variable/outfit": ^5.3.1
+  "@fontsource-variable/schibsted-grotesk": ^5.3.1
   "@hookform/resolvers": ^5.9.1
-  "@playwright/test": ^1.63.0
+  "@playwright/test": ^1.66.1
   "@react-router/dev": 8.5.5
   "@react-router/fs-routes": 8.5.5
   "@react-router/node": 8.5.5
-  "@tailwindcss/vite": ^4.3.3
-  "@tanstack/react-query": ^5.104.1
-  "@tanstack/react-table": ^9.2.6
+  "@tailwindcss/vite": ^4.3.5
+  "@tanstack/react-query": ^5.108.9
+  "@tanstack/react-table": ^9.3.7
   "@testing-library/jest-dom": ^6.9.1
   "@testing-library/react": ^16.3.3
-  "@testing-library/user-event": ^14.6.7
+  "@testing-library/user-event": ^14.6.15
   "@types/node": ^24.19.1
   "@types/react": ^19.3.0
   "@types/react-dom": ^19.3.0
-  "@vitest/coverage-v8": ^5.0.3
-  eslint: ^10.12.0
+  "@vitest/coverage-v8": ^5.1.2
+  eslint: ^10.17.0
   i18next: ^26.4.2
-  isbot: ^5.2.2
+  isbot: ^5.2.6
   jsdom: ^30.1.2
-  lucide-react: ^1.52.0
+  lucide-react: ^1.96.0
   motion: ^14.0.0
   msw: ^2.15.0
   next-themes: ^0.4.6
   # 19.3 puts marketing /download over its 280 kB JS budget
-  react: ~19.2.8
-  react-dom: ~19.2.8
-  react-hook-form: ^7.89.0
+  react: ~19.2.9
+  react-dom: ~19.2.9
+  react-hook-form: ^7.94.0
   react-router: 8.5.5
-  recharts: ^3.8.0
+  recharts: ^3.11.3
   sonner: ^2.0.8
-  tailwindcss: ^4.3.3
+  tailwindcss: ^4.3.5
   typescript: ~6.0.3
   vite: ^8.3.7
-  vitest: ^5.0.3
+  vitest: ^5.1.2
   zod: ^4.6.6
 
 # don't install versions published in the last 24h
