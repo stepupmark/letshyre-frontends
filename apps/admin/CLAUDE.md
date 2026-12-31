@@ -26,12 +26,17 @@ These differences are deliberate. Everything else, including import order, follo
   don't build phone layouts, card fallbacks or mobile sheets. Check 768, 1280 and 1536px.
 - Titles and the active tab are brand blue from `app/app.css`; give text links and headline numbers
   `text-brand-text`, and leave body text on the default ink (ADR 0024).
-- Page headers: `PageHeader` on list pages, `DetailPage` on pages with a back link or a single
-  record (it also owns the loading and error states). Summary numbers go in a `KpiStrip`, list
-  filters in a `FilterBar`, and `DataTable` columns that can go below `lg` get `priority: "low"`.
+- Page headers: `PageHeader` on list pages, `DetailPage` on a single record or form (it also owns the
+  loading and error states). The breadcrumb is the way back, so pages have no back link. Summary
+  numbers go in a `KpiStrip`, list filters in a `FilterBar` with the ones in force in
+  `ActiveFilters`, and `DataTable` columns that can go below `lg` get `priority: "low"`.
+- In a list, the record's name is the link. Dates people check against something use `ExactTime`.
 - Mutations set `meta.successMessage` and `meta.invalidates`; destructive actions go through
   `ConfirmDialog`.
-- Tables use `DataTable` with columns typed as `DataTableColumn<T>`.
+- Tables use `DataTable` with columns typed as `DataTableColumn<T>`. Pass it the whole `query`; it
+  handles loading, errors and a page that no longer exists.
+- `useSearchState` adds a Back step per change; pass `{ replace: true }` for typing.
+- A form in a dialog goes in `FormDialog`, which asks before dropping unsaved edits.
 - User links go through `<ExternalLink>` / `safeUrl()` from `@workspace/api`; personal identifiers through
   `<SensitiveValue>`.
 - No new inline scripts: the CSP only allows the hashed ones in `index.html`.
