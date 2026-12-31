@@ -35,7 +35,7 @@ const gatewaySchema = z
 export const gatewaysResponseSchema = envelope(z.array(gatewaySchema))
 
 export const gatewayFormSchema = z.object({
-  provider: z.enum(["razorpay", "stripe", "paypal"]),
+  provider: z.string().min(1),
   displayName: z.string().trim().min(2, "At least 2 characters"),
   environment: z.enum(["sandbox", "live"]),
   clientId: z.string().trim().min(4, "Enter the client ID"),

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import {
@@ -24,30 +24,40 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 
+import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { PasswordInput } from "@/components/password-input"
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard"
+import { useFieldErrors } from "@/hooks/use-field-errors"
 
 import {
   GATEWAY_PROVIDERS,
   gatewayFormSchema,
   type GatewayFormValues,
 } from "../schemas/payment-gateways.schema"
-import { EMPTY_GATEWAY } from "../utils/gateway-values"
+import { EMPTY_GATEWAY, isProvider } from "../utils/gateway-values"
+
+const API_FIELDS: Record<string, keyof GatewayFormValues> = {
+  name: "provider",
+  display_name: "displayName",
+  is_sandbox: "environment",
+  client_id: "clientId",
+  client_secret: "clientSecret",
+}
 
 interface GatewayFormProps {
   id: string
   defaultValues?: GatewayFormValues
   onSubmit: (values: GatewayFormValues) => void
-  /** The last save was refused, so the edits still need keeping. */
-  failed: boolean
-  footer: ReactNode
+  /** Why the last save was refused; the edits still need keeping. */
+  error: unknown
+  footer?: ReactNode
 }
 
 export function GatewayForm({
   id,
   defaultValues = EMPTY_GATEWAY,
   onSubmit,
-  failed,
+  error,
   footer,
 }: GatewayFormProps) {
   const form = useForm<GatewayFormValues>({
@@ -55,47 +65,73 @@ export function GatewayForm({
     defaultValues,
   })
   const { errors } = form.formState
+  useFieldErrors(form.setError, error, API_FIELDS)
+
+  const [submitted, setSubmitted] = useState(false)
+  const [live, setLive] = useState<GatewayFormValues | null>(null)
+  const [liveOpen, setLiveOpen] = useState(false)
+
+  const save = (values: GatewayFormValues) => {
+    setSubmitted(true)
+    onSubmit(values)
+  }
 
   return (
     <form
       id={id}
       noValidate
       onSubmit={(event) => {
-        void form.handleSubmit(onSubmit)(event)
+        void form.handleSubmit((values) => {
+          if (
+            values.environment === "live" &&
+            defaultValues.environment !== "live"
+          ) {
+            setLive(values)
+            setLiveOpen(true)
+          } else save(values)
+        })(event)
       }}
     >
       <UnsavedChangesGuard
-        when={
-          form.formState.isDirty &&
-          (failed || !form.formState.isSubmitSuccessful)
-        }
+        when={form.formState.isDirty && (Boolean(error) || !submitted)}
       />
       <FieldGroup className="gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field>
+          <Field data-invalid={Boolean(errors.provider)}>
             <FieldLabel htmlFor={`${id}-provider`}>Provider</FieldLabel>
-            <Controller
-              control={form.control}
-              name="provider"
-              render={({ field }) => (
-                <Select
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  items={GATEWAY_PROVIDERS}
-                >
-                  <SelectTrigger id={`${id}-provider`} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Object.entries(GATEWAY_PROVIDERS).map(([value, label]) => (
-                      <SelectItem key={value} value={value}>
-                        {label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
+            {isProvider(defaultValues.provider) ? (
+              <Controller
+                control={form.control}
+                name="provider"
+                render={({ field }) => (
+                  <Select
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    items={GATEWAY_PROVIDERS}
+                  >
+                    <SelectTrigger id={`${id}-provider`} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.entries(GATEWAY_PROVIDERS).map(
+                        ([value, label]) => (
+                          <SelectItem key={value} value={value}>
+                            {label}
+                          </SelectItem>
+                        )
+                      )}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            ) : (
+              <Input
+                id={`${id}-provider`}
+                readOnly
+                {...form.register("provider")}
+              />
+            )}
+            <FieldError errors={[errors.provider]} />
           </Field>
           <Field data-invalid={Boolean(errors.displayName)}>
             <FieldLabel htmlFor={`${id}-name`}>Display name</FieldLabel>
@@ -162,6 +198,17 @@ export function GatewayForm({
         </Field>
       </FieldGroup>
       {footer}
+      <ConfirmDialog
+        open={liveOpen}
+        onOpenChange={setLiveOpen}
+        title={`Take ${live?.displayName ?? "this gateway"} live?`}
+        description="Employers will be charged real money through this gateway."
+        confirmLabel="Go live"
+        onConfirm={() => {
+          setLiveOpen(false)
+          if (live) save(live)
+        }}
+      />
     </form>
   )
 }

@@ -13,7 +13,7 @@ export const EMPTY_GATEWAY: GatewayFormValues = {
   clientSecret: "",
 }
 
-function isProvider(value: string): value is GatewayProvider {
+export function isProvider(value: string): value is GatewayProvider {
   return value in GATEWAY_PROVIDERS
 }
 
@@ -23,7 +23,7 @@ export function providerLabel(value: string) {
 
 export function toGatewayFormValues(gateway: Gateway): GatewayFormValues {
   return {
-    provider: isProvider(gateway.provider) ? gateway.provider : "razorpay",
+    provider: gateway.provider,
     displayName: gateway.displayName,
     environment: gateway.sandbox ? "sandbox" : "live",
     clientId: gateway.clientId,

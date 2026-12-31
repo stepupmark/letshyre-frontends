@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { LoaderCircle } from "lucide-react"
@@ -24,7 +25,10 @@ import {
   InputGroupText,
 } from "@workspace/ui/components/input-group"
 
+import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard"
+import { useFieldErrors } from "@/hooks/use-field-errors"
+import { formatNumber } from "@/lib/format"
 
 import { useUpdateSystemConfig } from "../mutations/use-update-system-config"
 import {
@@ -59,6 +63,18 @@ const FIELDS: {
   },
 ]
 
+const API_FIELDS: Record<string, keyof LimitsInput> = Object.fromEntries(
+  FIELDS.map(({ name }) => [name, name])
+)
+
+interface Change {
+  name: keyof LimitsInput
+  label: string
+  unit: string
+  from: number
+  to: number
+}
+
 export function LimitsForm({ config }: { config: SystemConfig }) {
   const update = useUpdateSystemConfig()
   const form = useForm<LimitsInput>({
@@ -70,13 +86,27 @@ export function LimitsForm({ config }: { config: SystemConfig }) {
     },
   })
 
+  useFieldErrors(form.setError, update.error, API_FIELDS)
+
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [changes, setChanges] = useState<Change[]>([])
+  const retention = changes.find(
+    ({ name, from, to }) => name === "default_video_retention_days" && to < from
+  )
+
   const submit = form.handleSubmit((values) => {
-    const dirty = Object.fromEntries(
-      Object.entries(values).filter(
-        ([key]) => form.formState.dirtyFields[key as keyof LimitsInput]
+    setChanges(
+      FIELDS.filter(({ name }) => values[name] !== config[name]).map(
+        ({ name, label, unit }) => ({
+          name,
+          label,
+          unit,
+          from: config[name],
+          to: values[name],
+        })
       )
     )
-    update.mutate(dirty)
+    setConfirmOpen(true)
   })
 
   return (
@@ -143,6 +173,41 @@ export function LimitsForm({ config }: { config: SystemConfig }) {
           </Button>
         </CardFooter>
       </form>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={retention ? "Delete older recordings?" : "Change these limits?"}
+        description={
+          retention
+            ? `Recordings older than ${formatNumber(retention.to)} days will be deleted.`
+            : "The new limits apply to the whole platform."
+        }
+        confirmLabel={retention ? "Save and delete" : "Save changes"}
+        destructive={Boolean(retention)}
+        pending={update.isPending}
+        onConfirm={() => {
+          update.mutate(
+            Object.fromEntries(changes.map(({ name, to }) => [name, to])),
+            {
+              onSettled: () => {
+                setConfirmOpen(false)
+              },
+            }
+          )
+        }}
+      >
+        <dl className="space-y-2 text-sm">
+          {changes.map(({ name, label, unit, from, to }) => (
+            <div key={name} className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="tabular-nums">
+                {formatNumber(from)} → {formatNumber(to)} {unit}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </ConfirmDialog>
     </Card>
   )
 }

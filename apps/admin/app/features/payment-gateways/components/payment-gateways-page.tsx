@@ -1,22 +1,14 @@
 import { useState } from "react"
 import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
-import { CreditCard, LoaderCircle, Plus } from "lucide-react"
+import { CreditCard, Plus } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@workspace/ui/components/dialog"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorState } from "@/components/feedback/error-state"
+import { FormDialog } from "@/components/form-dialog"
 import { PageHeader } from "@/components/page-header"
 
 import {
@@ -74,6 +66,7 @@ export function PaymentGatewaysPage() {
         key={gateway.id}
         gateway={gateway}
         onEdit={() => {
+          update.reset()
           setSelected(gateway)
           setEditOpen(true)
         }}
@@ -93,49 +86,34 @@ export function PaymentGatewaysPage() {
       />
       <div className="grid max-w-4xl gap-4">{content}</div>
 
-      <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-xl">
-          <DialogHeader>
-            <DialogTitle>Edit gateway</DialogTitle>
-            <DialogDescription>
-              New credentials take effect on the next payment.
-            </DialogDescription>
-          </DialogHeader>
-          {selected && (
-            <GatewayForm
-              key={selected.id}
-              id="edit-gateway"
-              failed={update.isError}
-              defaultValues={toGatewayFormValues(selected)}
-              onSubmit={(values) => {
-                update.mutate(
-                  { id: selected.id, values },
-                  {
-                    onSuccess: () => {
-                      setEditOpen(false)
-                    },
-                  }
-                )
-              }}
-              footer={
-                <DialogFooter className="mt-6">
-                  <DialogClose
-                    render={<Button type="button" variant="outline" />}
-                  >
-                    Cancel
-                  </DialogClose>
-                  <Button type="submit" disabled={update.isPending}>
-                    {update.isPending && (
-                      <LoaderCircle className="animate-spin" />
-                    )}
-                    Save changes
-                  </Button>
-                </DialogFooter>
-              }
-            />
-          )}
-        </DialogContent>
-      </Dialog>
+      <FormDialog
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        title="Edit gateway"
+        description="New credentials take effect on the next payment."
+        formId="edit-gateway"
+        pending={update.isPending}
+        className="sm:max-w-xl"
+      >
+        {selected && (
+          <GatewayForm
+            key={selected.id}
+            id="edit-gateway"
+            error={update.error}
+            defaultValues={toGatewayFormValues(selected)}
+            onSubmit={(values) => {
+              update.mutate(
+                { id: selected.id, values },
+                {
+                  onSuccess: () => {
+                    setEditOpen(false)
+                  },
+                }
+              )
+            }}
+          />
+        )}
+      </FormDialog>
 
       <ConfirmDialog
         open={deleteOpen}

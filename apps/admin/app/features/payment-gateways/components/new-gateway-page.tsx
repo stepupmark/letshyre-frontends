@@ -14,7 +14,6 @@ export function NewGatewayPage() {
 
   return (
     <DetailPage
-      back={{ to: "/dashboard/payment-gateways", label: "Payment gateways" }}
       title="Add payment gateway"
       meta="Connect a provider using the API keys from its dashboard."
     >
@@ -22,7 +21,7 @@ export function NewGatewayPage() {
         <CardContent>
           <GatewayForm
             id="new-gateway"
-            failed={create.isError}
+            error={create.error}
             onSubmit={(values) => {
               create.mutate(values, {
                 onSuccess: () => {

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { useQueries } from "@tanstack/react-query"
-import { CreditCard, Moon, Tag, type LucideIcon } from "lucide-react"
+import { CreditCard, Moon, RotateCw, Tag, type LucideIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 import {
   Command,
@@ -100,6 +100,8 @@ export function CommandPaletteDialog({
   const groups = sources.map((source, index) => ({
     source,
     hits: searching ? (results[index]?.data ?? []) : [],
+    failed: searching && Boolean(results[index]?.isError),
+    retry: () => void results[index]?.refetch(),
   }))
   const loading = searching && results.some((result) => result.isFetching)
   const showTheme = matches(THEME_ENTRY, query)
@@ -109,6 +111,9 @@ export function CommandPaletteDialog({
     ...groups.flatMap(({ source, hits }) =>
       hits.map((hit) => `${source.heading}-${hit.id}`)
     ),
+    ...groups
+      .filter(({ failed }) => failed)
+      .map(({ source }) => `retry-${source.heading}`),
     ...pages.map((entry) => `page-${entry.url}`),
     ...create.map((entry) => `create-${entry.url}`),
     ...(showTheme ? ["toggle-theme"] : []),
@@ -152,6 +157,24 @@ export function CommandPaletteDialog({
                       </span>
                     </CommandItem>
                   ))}
+                </CommandGroup>
+              )
+          )}
+          {groups.map(
+            ({ source, failed, retry }) =>
+              failed && (
+                <CommandGroup key={source.heading} heading={source.heading}>
+                  <CommandItem
+                    className="data-selected:bg-brand-muted data-selected:text-brand-text data-selected:*:[svg]:text-brand-text"
+                    value={`retry-${source.heading}`}
+                    onSelect={retry}
+                  >
+                    <RotateCw />
+                    Couldn&apos;t search {source.heading.toLowerCase()}
+                    <span className="ms-auto text-xs text-muted-foreground">
+                      Try again
+                    </span>
+                  </CommandItem>
                 </CommandGroup>
               )
           )}
