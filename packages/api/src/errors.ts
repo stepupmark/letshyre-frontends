@@ -63,7 +63,10 @@ function fieldErrorsOf(body: unknown): Record<string, string> | undefined {
   const source = [body.errors, body.data].find(isRecord) ?? body
   const errors: Record<string, string> = {}
   for (const [field, value] of Object.entries(source)) {
+    // as a list, `code` is a form field (a coupon's) and not an error code
+    const isCodeField = field === "code" && Array.isArray(value)
     if (
+      !isCodeField &&
       ["code", "error_code", "message", "detail", "error", "success"].includes(
         field
       )
