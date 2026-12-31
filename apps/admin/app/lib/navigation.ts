@@ -35,7 +35,7 @@ export const navigation: NavGroup[] = [
   },
   {
     label: "Review",
-    items: [{ title: "KYC", url: "/dashboard/kyc", icon: BadgeCheck }],
+    items: [{ title: "KYC requests", url: "/dashboard/kyc", icon: BadgeCheck }],
   },
   {
     label: "Directory",

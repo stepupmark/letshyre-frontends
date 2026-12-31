@@ -1,4 +1,3 @@
-import { DocumentList } from "@/components/document-list"
 import { ExternalLink } from "@/components/external-link"
 import { SectionCard } from "@/components/section-card"
 import { TagList } from "@/components/tag-list"
@@ -17,18 +16,27 @@ function period(duration: string | null | undefined, start: Year, end: Year) {
 }
 
 export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
-  const documents = [
-    { label: "Resume", url: profile.resume },
-    { label: "Resignation letter", url: profile.resignation_letter },
-    { label: "Experience letter", url: profile.experience_letter },
-    { label: "Current offer letter", url: profile.present_offer },
-    { label: "Notice period proof", url: profile.notice_period_prof },
-  ]
+  const empty =
+    !profile.cover_letter &&
+    [
+      profile.experience,
+      profile.education,
+      profile.certifications,
+      profile.projects,
+      profile.skills,
+    ].every((items) => !items.length)
+
+  if (empty)
+    return (
+      <SectionCard title="Background">
+        <Empty>No experience, education or skills added yet.</Empty>
+      </SectionCard>
+    )
 
   return (
     <>
-      <SectionCard title="Experience">
-        {profile.experience.length ? (
+      {profile.experience.length > 0 && (
+        <SectionCard title="Experience">
           <Timeline
             items={profile.experience.map((job, index) => ({
               key: `${job.company}-${index}`,
@@ -41,13 +49,11 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
               body: job.description,
             }))}
           />
-        ) : (
-          <Empty>No work experience added.</Empty>
-        )}
-      </SectionCard>
+        </SectionCard>
+      )}
 
-      <SectionCard title="Education">
-        {profile.education.length ? (
+      {profile.education.length > 0 && (
+        <SectionCard title="Education">
           <Timeline
             items={profile.education.map((school, index) => ({
               key: `${school.institution}-${index}`,
@@ -63,25 +69,21 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
                 .join(" · "),
             }))}
           />
-        ) : (
-          <Empty>No education added.</Empty>
-        )}
-      </SectionCard>
+        </SectionCard>
+      )}
 
-      <SectionCard title="Certifications">
-        {profile.certifications.length ? (
+      {profile.certifications.length > 0 && (
+        <SectionCard title="Certifications">
           <ul className="list-disc space-y-1 ps-5 text-sm">
             {profile.certifications.map((name, index) => (
               <li key={index}>{name}</li>
             ))}
           </ul>
-        ) : (
-          <Empty>No certifications added.</Empty>
-        )}
-      </SectionCard>
+        </SectionCard>
+      )}
 
-      <SectionCard title="Projects">
-        {profile.projects.length ? (
+      {profile.projects.length > 0 && (
+        <SectionCard title="Projects">
           <Timeline
             items={profile.projects.map((project, index) => ({
               key: `${project.title}-${index}`,
@@ -106,10 +108,8 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
               body: project.description,
             }))}
           />
-        ) : (
-          <Empty>No projects added.</Empty>
-        )}
-      </SectionCard>
+        </SectionCard>
+      )}
 
       {profile.cover_letter && (
         <SectionCard title="Cover letter">
@@ -117,17 +117,11 @@ export function CandidateHistory({ profile }: { profile: CandidateProfile }) {
         </SectionCard>
       )}
 
-      <SectionCard title="Skills">
-        {profile.skills.length ? (
+      {profile.skills.length > 0 && (
+        <SectionCard title="Skills">
           <TagList items={profile.skills} />
-        ) : (
-          <Empty>No skills added.</Empty>
-        )}
-      </SectionCard>
-
-      <SectionCard title="Documents">
-        <DocumentList documents={documents} className="sm:grid-cols-2" />
-      </SectionCard>
+        </SectionCard>
+      )}
     </>
   )
 }

@@ -37,6 +37,12 @@ export const companyKycSchema = z.object({
 
 export type CompanyKyc = z.infer<typeof companyKycSchema>
 
+/** Who decided the request; a bare id says nothing to a reader, so it's left out. */
+export function reviewerName(kyc: CompanyKyc | undefined) {
+  const name = kyc?.verified_by?.trim()
+  return name && !/^(\d+|[\da-f]{8}-[\da-f-]{27})$/i.test(name) ? name : null
+}
+
 const INCORPORATION = "Certificate of incorporation"
 const GST = "GST certificate"
 

@@ -50,7 +50,7 @@ export function DocumentRow({
           </span>
         </button>
       ) : (
-        <div className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+        <div className="flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-sm">
           {name}
           <span className="text-xs text-muted-foreground">
             {doc.url ? "Invalid link" : "Not uploaded"}

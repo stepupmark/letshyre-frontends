@@ -42,7 +42,7 @@ function JobCount({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col-reverse">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-2xl font-semibold text-brand-text tabular-nums">
+      <dd className="text-2xl font-semibold tracking-tight text-brand-text">
         {formatNumber(value)}
       </dd>
     </div>
@@ -62,7 +62,6 @@ export function EmployerProfilePage() {
 
   return (
     <DetailPage
-      back={{ to: "/dashboard/employers", label: "Employers" }}
       query={employer}
       ready={Boolean(data)}
       title={kyc?.company_name || data?.user_name || "Employer"}

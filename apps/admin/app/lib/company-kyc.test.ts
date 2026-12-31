@@ -5,6 +5,7 @@ import {
   hasKycProof,
   kycDocuments,
   kycDocumentType,
+  reviewerName,
   type CompanyKyc,
 } from "./company-kyc"
 
@@ -71,4 +72,13 @@ test("an application with no chosen proof shows what it has", () => {
   expect(labels(kyc({ address_proof: FILE }))).toEqual(["Address proof"])
   expect(hasKycProof(kyc({ pan_number: "AABCN1234F" }))).toBe(true)
   expect(hasKycProof(kyc({}))).toBe(false)
+})
+
+test("names the reviewer, but not by a bare id", () => {
+  const by = (verified_by: string | null) => reviewerName(kyc({ verified_by }))
+  expect(by("Asha Rao")).toBe("Asha Rao")
+  expect(by("asha@letshyre.ai")).toBe("asha@letshyre.ai")
+  expect(by("42")).toBeNull()
+  expect(by("8d1f6c2e-0000-4000-8000-000000000001")).toBeNull()
+  expect(by(null)).toBeNull()
 })

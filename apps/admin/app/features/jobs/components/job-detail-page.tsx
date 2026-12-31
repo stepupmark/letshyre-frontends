@@ -14,17 +14,8 @@ import { formatDate } from "@/lib/format"
 
 import { jobsQueries } from "../queries/jobs.queries"
 import type { JobDetail } from "../schemas/jobs.schema"
+import { between } from "../utils/between"
 import { CodeLabel, JobStatusBadge } from "./job-badges"
-
-function between(
-  min: number | null | undefined,
-  max: number | null | undefined,
-  unit: string
-) {
-  if (min == null && max == null) return null
-  if (min != null && max != null) return `${min}–${max} ${unit}`
-  return `${min ?? max} ${unit}`
-}
 
 function Details({ job }: { job: JobDetail }) {
   const place =
@@ -145,7 +136,6 @@ export function JobDetailPage() {
 
   return (
     <DetailPage
-      back={{ to: "/dashboard/jobs", label: "Jobs" }}
       query={job}
       ready={Boolean(data)}
       title={data?.title || "Untitled job"}

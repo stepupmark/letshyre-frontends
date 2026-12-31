@@ -46,7 +46,10 @@ export function Copyable({
 
   return (
     <span
-      className={cn("group/copy inline-flex items-center gap-1", className)}
+      className={cn(
+        "group/copy inline-flex items-center gap-1 align-top",
+        className
+      )}
     >
       <span className="min-w-0 break-all">{children ?? value}</span>
       <Button
@@ -58,7 +61,7 @@ export function Copyable({
           void copy()
         }}
         className={cn(
-          "shrink-0 text-muted-foreground",
+          "-my-0.5 shrink-0 text-muted-foreground",
           !pinned &&
             "opacity-0 group-hover/copy:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
         )}

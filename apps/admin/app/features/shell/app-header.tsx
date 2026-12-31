@@ -23,7 +23,7 @@ export function AppHeader({
         className="me-2 data-vertical:h-4 data-vertical:self-center"
       />
       <Breadcrumbs />
-      <div className="ms-auto flex items-center gap-1">
+      <div className="ms-auto flex shrink-0 items-center gap-1">
         <CommandPalette sources={searches} />
         <ThemeToggle />
         {account}

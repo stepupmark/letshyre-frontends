@@ -11,8 +11,8 @@ import { ConfirmDialog } from "@/components/feedback/confirm-dialog"
 import { DetailPage } from "@/components/detail-page"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 import { useDocumentTitle } from "@/hooks/use-document-title"
-import { hasKycProof } from "@/lib/company-kyc"
-import { formatDate, formatRelative } from "@/lib/format"
+import { hasKycProof, reviewerName } from "@/lib/company-kyc"
+import { formatDate, waitingText } from "@/lib/format"
 
 import { useApproveKyc } from "../mutations/use-review-kyc"
 import { kycQueries } from "../queries/kyc.queries"
@@ -46,10 +46,10 @@ function KycReview({ id }: { id: string }) {
   const record = kyc.data
   const name = record?.company_name || "this company"
   const status = record?.kyc_status ?? "Pending"
+  const reviewer = status === "Pending" ? null : reviewerName(record)
 
   return (
     <DetailPage
-      back={{ to: "/dashboard/kyc", label: "KYC requests" }}
       query={kyc}
       ready={Boolean(record)}
       title={record?.company_name || "Unnamed company"}
@@ -67,7 +67,9 @@ function KycReview({ id }: { id: string }) {
             Submitted {formatDate(record?.created_at)}
             {status === "Pending" &&
               record?.created_at &&
-              ` · ${formatRelative(record.created_at)}`}
+              ` · ${waitingText(record.created_at)}`}
+            {reviewer &&
+              ` · ${status === "Verified" ? "Approved" : "Rejected"} by ${reviewer}`}
           </span>
         </>
       }

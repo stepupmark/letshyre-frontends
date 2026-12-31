@@ -11,10 +11,10 @@ export function clientLoader({ request }: Route.ClientLoaderArgs) {
 }
 
 export const meta: Route.MetaFunction = () => [
-  { title: "KYC verification · LetsHyre Admin" },
+  { title: "KYC requests · LetsHyre Admin" },
 ]
 
-export const handle = { breadcrumb: "KYC" }
+export const handle = { breadcrumb: "KYC requests" }
 
 export { RouteErrorBoundary as ErrorBoundary } from "@/components/feedback/route-error-boundary"
 

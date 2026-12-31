@@ -14,7 +14,7 @@ export const meta: Route.MetaFunction = () => [
 
 export const handle = {
   breadcrumb: "KYC review",
-  parent: { label: "KYC", path: "/dashboard/kyc" },
+  parent: { label: "KYC requests", path: "/dashboard/kyc" },
 }
 
 export { RouteErrorBoundary as ErrorBoundary } from "@/components/feedback/route-error-boundary"

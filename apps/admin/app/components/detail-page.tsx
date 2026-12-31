@@ -1,14 +1,9 @@
 import type { ReactNode } from "react"
-import { Link } from "react-router"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@workspace/ui/components/button"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { ErrorState } from "@/components/feedback/error-state"
-import { useListSearch } from "@/hooks/use-list-search"
 
 interface DetailPageProps {
-  back?: { to: string; label: string }
   title?: ReactNode
   media?: ReactNode
   meta?: ReactNode
@@ -20,7 +15,6 @@ interface DetailPageProps {
 }
 
 export function DetailPage({
-  back,
   title,
   media,
   meta,
@@ -29,41 +23,21 @@ export function DetailPage({
   ready = true,
   children,
 }: DetailPageProps) {
-  const listSearch = useListSearch()
-  const backLink = back && (
-    <Button
-      variant="ghost"
-      size="sm"
-      className="-ms-2 mb-4 text-brand-text hover:text-brand-text"
-      nativeButton={false}
-      render={<Link to={`${back.to}${listSearch}`} />}
-    >
-      <ArrowLeft className="rtl:-scale-x-100" /> {back.label}
-    </Button>
-  )
-
   if (query?.isError)
     return (
-      <>
-        {backLink}
-        <ErrorState error={query.error} onRetry={() => void query.refetch()} />
-      </>
+      <ErrorState error={query.error} onRetry={() => void query.refetch()} />
     )
 
   if (!ready)
     return (
-      <>
-        {backLink}
-        <div className="space-y-4" aria-busy>
-          <Skeleton className="h-16 w-full max-w-md rounded-lg" />
-          <Skeleton className="h-80 w-full rounded-xl" />
-        </div>
-      </>
+      <div className="space-y-4" aria-busy>
+        <Skeleton className="h-16 w-full max-w-md rounded-lg" />
+        <Skeleton className="h-80 w-full rounded-xl" />
+      </div>
     )
 
   return (
     <>
-      {backLink}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           {media}

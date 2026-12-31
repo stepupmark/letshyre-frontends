@@ -15,11 +15,12 @@ export function SensitiveValue({
   if (!value) return <span className="text-muted-foreground">—</span>
 
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex items-center gap-1 align-top">
       <span className="font-mono">{visible ? value : maskId(value)}</span>
       <Button
         variant="ghost"
         size="icon-xs"
+        className="-my-0.5"
         aria-label={visible ? `Hide ${label}` : `Show ${label}`}
         onClick={() => {
           setVisible((current) => !current)
