@@ -36,7 +36,7 @@
     "@vitest/coverage-v8": "catalog:",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
-    "axe-core": "^4.14.0",
+    "axe-core": "^4.14.1",
     "eslint": "catalog:",
     "jsdom": "catalog:",
     "react": "catalog:",
