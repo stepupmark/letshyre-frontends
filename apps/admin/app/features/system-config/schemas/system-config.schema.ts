@@ -9,7 +9,6 @@ const systemConfigSchema = z.object({
   max_file_upload_size_mb: z.number(),
   api_rate_limit_per_min: z.number(),
   default_video_retention_days: z.number(),
-  celery_task_default_queue: z.string().nullish(),
   updated_at: z.string().nullish(),
 })
 

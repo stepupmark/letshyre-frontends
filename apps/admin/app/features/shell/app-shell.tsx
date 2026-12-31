@@ -28,10 +28,13 @@ const startsOpen = () =>
 
 export function AppShell({
   account,
+  notice,
   searches,
   badges,
 }: {
   account: ReactNode
+  /** Platform-wide state every page should show. */
+  notice?: ReactNode
   searches: SearchSource[]
   badges: NavBadges
 }) {
@@ -55,6 +58,7 @@ export function AppShell({
         {/* SidebarInset is the <main> landmark */}
         <SidebarInset className="min-w-0">
           <AppHeader account={account} searches={searches} />
+          {notice}
           <div
             id="main"
             tabIndex={-1}

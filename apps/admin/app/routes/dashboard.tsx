@@ -5,6 +5,7 @@ import { candidateSearch } from "@/features/candidates"
 import { jobSearch } from "@/features/jobs"
 import { kycQueries } from "@/features/kyc"
 import { AppShell } from "@/features/shell"
+import { MaintenanceNotice } from "@/features/system-config"
 
 import type { Route } from "./+types/dashboard"
 
@@ -20,6 +21,7 @@ export default function Dashboard() {
   return (
     <AppShell
       account={<UserMenu />}
+      notice={<MaintenanceNotice />}
       searches={searches}
       badges={{ "/dashboard/kyc": kyc.data }}
     />

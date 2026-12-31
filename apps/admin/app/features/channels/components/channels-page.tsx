@@ -24,6 +24,8 @@ interface Channel {
   icon: LucideIcon
   label: string
   description: string
+  /** What nobody receives while the channel is off. */
+  stops: string
 }
 
 const CHANNELS = [
@@ -33,18 +35,21 @@ const CHANNELS = [
     label: "Email",
     description:
       "Transactional and marketing emails to candidates and employers.",
+    stops: "No emails go out, including OTP codes.",
   },
   {
     key: "sms_enabled",
     icon: MessageSquare,
     label: "SMS",
     description: "OTPs, alerts and interview reminders over SMS.",
+    stops: "No texts go out, including OTP codes and interview reminders.",
   },
   {
     key: "push_enabled",
     icon: Smartphone,
     label: "Push",
     description: "In-app and device push notifications.",
+    stops: "No in-app or device notifications go out.",
   },
 ] as const satisfies readonly Channel[]
 
@@ -75,7 +80,7 @@ export function ChannelsPage() {
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CHANNELS.map((channel) => {
-          const { key, icon: Icon, label, description } = channel
+          const { key, icon: Icon, label, description, stops } = channel
           return (
             <Card key={key}>
               <CardHeader>
@@ -104,8 +109,8 @@ export function ChannelsPage() {
               <CardContent className="text-xs text-muted-foreground">
                 {settings.data
                   ? settings.data[key]
-                    ? "Active"
-                    : "Inactive"
+                    ? "On"
+                    : `Off. ${stops}`
                   : "Loading…"}
               </CardContent>
             </Card>
@@ -117,7 +122,7 @@ export function ChannelsPage() {
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title={`Turn off ${disabling.label} notifications?`}
-        description="Users stop receiving messages on this channel right away, including OTPs if they depend on it."
+        description={`${disabling.stops} This takes effect right away.`}
         confirmLabel="Turn off"
         destructive
         pending={update.isPending}

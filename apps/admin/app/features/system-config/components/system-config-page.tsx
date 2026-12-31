@@ -75,16 +75,6 @@ export function SystemConfigPage() {
           </Card>
 
           <LimitsForm config={settings} />
-
-          {settings.celery_task_default_queue && (
-            <p className="text-sm text-muted-foreground">
-              Background tasks run on the{" "}
-              <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
-                {settings.celery_task_default_queue}
-              </code>{" "}
-              queue.
-            </p>
-          )}
         </div>
       )}
 

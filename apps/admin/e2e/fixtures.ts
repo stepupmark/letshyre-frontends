@@ -26,6 +26,18 @@ export const CREDIT = {
   data: { id: "1", credit_value: "50.00", is_active: true },
 }
 
+const SYSTEM_CONFIG = {
+  success: true,
+  data: {
+    id: 1,
+    maintenance_mode: false,
+    max_file_upload_size_mb: 25,
+    api_rate_limit_per_min: 600,
+    default_video_retention_days: 180,
+    updated_at: "2026-11-18T09:00:00Z",
+  },
+}
+
 export const signedIn = (user: Record<string, unknown>) => ({
   success: true,
   message: "Login successful",
@@ -60,6 +72,8 @@ const DEFAULTS: Handlers = {
     success: true,
     data: { id: ADMIN.id, name: "Asha Rao", email: ADMIN.email },
   },
+  // the maintenance notice loads on every page
+  "GET /commonapp/v1/admin/settings/system-config/": SYSTEM_CONFIG,
   // the sidebar's pending count loads on every page
   "GET /user/v1/admin_kyc_management/": NOTHING,
 }

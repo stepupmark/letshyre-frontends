@@ -561,18 +561,6 @@ export const MOCKS: Handlers = {
   "GET /finances/v1/credits_managment/": CREDIT,
   "GET /user/v1/admin/coupon/management/": page(COUPONS),
 
-  "GET /commonapp/v1/admin/settings/system-config/": {
-    success: true,
-    data: {
-      id: 1,
-      maintenance_mode: false,
-      max_file_upload_size_mb: 25,
-      api_rate_limit_per_min: 600,
-      default_video_retention_days: 180,
-      celery_task_default_queue: "default",
-      updated_at: "2026-11-18T09:00:00Z",
-    },
-  },
   "GET /commonapp/v1/admin/settings/channels/": {
     id: 1,
     email_enabled: true,
