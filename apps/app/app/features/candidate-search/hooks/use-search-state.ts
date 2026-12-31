@@ -1,4 +1,4 @@
-import { useUrlParams } from "@/hooks/use-url-params"
+import { useUrlParams } from "@workspace/blocks/use-url-params"
 
 import { NO_FILTERS, readParams, writeParams } from "../lib/params"
 import type { SearchChange } from "../types"

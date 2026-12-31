@@ -1,6 +1,5 @@
 import { useState } from "react"
-
-import { useUrlParams } from "@/hooks/use-url-params"
+import { useUrlParams } from "@workspace/blocks/use-url-params"
 
 import {
   EMPTY_SEARCH,

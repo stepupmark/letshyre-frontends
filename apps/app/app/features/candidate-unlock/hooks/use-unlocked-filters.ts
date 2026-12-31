@@ -1,6 +1,5 @@
 import { readTableParams } from "@workspace/api/table-params"
-
-import { useUrlParams } from "@/hooks/use-url-params"
+import { useUrlParams } from "@workspace/blocks/use-url-params"
 
 import { NO_FILTERS, readFilters, writeFilters } from "../lib/filters"
 import type { FilterChange } from "../types"
