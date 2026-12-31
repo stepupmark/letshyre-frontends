@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { Users } from "lucide-react"
 
+import { ActiveFilters } from "@/components/active-filters"
 import { DataTable } from "@/components/data-table/data-table"
 import { FilterBar, FilterField } from "@/components/filter-bar"
 import { FilterSelect } from "@/components/filter-select"
@@ -8,12 +9,10 @@ import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
 import { KpiStrip } from "@/components/kpi-strip"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { formatNumber } from "@/lib/format"
 import { useSearchState } from "@/lib/search-params"
 
-import { candidatesService } from "../services/candidates.service"
 import { candidatesQueries } from "../queries/candidates.queries"
 import { GENDERS } from "../schemas/candidates.schema"
 import { readCandidatesParams, toCandidateFilters } from "../search-params"
@@ -56,10 +55,19 @@ export function CandidatesPage() {
   const q = useDebouncedValue(params.q)
   const filters = toCandidateFilters({ ...params, q })
   const candidates = useQuery(candidatesQueries.list(filters))
-  const activeCount = [params.gender, params.industry, params.profile].filter(
-    Boolean
-  ).length
-  const hasFilters = Boolean(params.q) || activeCount > 0
+  const activeFilters = [
+    { key: "gender", label: "Gender", value: params.gender },
+    { key: "industry", label: "Industry", value: params.industry },
+    { key: "profile", label: "Profile", value: params.profile },
+  ]
+    .filter(({ value }) => value)
+    .map(({ key, label, value }) => ({
+      label: `${label}: ${value}`,
+      onRemove: () => {
+        setParams({ [key]: null })
+      },
+    }))
+  const hasFilters = Boolean(params.q) || activeFilters.length > 0
 
   return (
     <>
@@ -70,27 +78,18 @@ export function CandidatesPage() {
       <Summary />
 
       <DataTable
-        exportName="candidates"
-        exportPersonal
-        exportRows={() =>
-          fetchAllPages((page) => candidatesService.list({ ...filters, page }))
-        }
         filters={
           <FilterBar
             search={
               <SearchInput
                 value={params.q}
                 placeholder="Search name, email or phone"
-                onChange={(value) => {
-                  setParams({ q: value || null, page: null })
+                onChange={(q) => {
+                  setParams({ q }, { replace: true })
                 }}
               />
             }
-            activeCount={activeCount}
-            canClear={hasFilters}
-            onClear={() => {
-              setParams(null)
-            }}
+            activeCount={activeFilters.length}
           >
             <FilterField label="Gender">
               <FilterSelect
@@ -99,7 +98,7 @@ export function CandidatesPage() {
                 value={params.gender}
                 options={GENDERS}
                 onChange={(gender) => {
-                  setParams({ gender, page: null })
+                  setParams({ gender })
                 }}
                 className="w-full"
               />
@@ -108,7 +107,7 @@ export function CandidatesPage() {
               <IndustryFilter
                 value={params.industry}
                 onChange={(industry) => {
-                  setParams({ industry, page: null })
+                  setParams({ industry })
                 }}
               />
             </FilterField>
@@ -122,25 +121,28 @@ export function CandidatesPage() {
                   { value: "incomplete", label: "Incomplete" },
                 ]}
                 onChange={(profile) => {
-                  setParams({ profile, page: null })
+                  setParams({ profile })
                 }}
                 className="w-full"
               />
             </FilterField>
           </FilterBar>
         }
+        activeFilters={
+          <ActiveFilters
+            filters={activeFilters}
+            onClear={() => {
+              setParams(null)
+            }}
+          />
+        }
         columns={columns}
-        data={candidates.data?.results}
+        query={candidates}
         getRowId={(row) => row.id}
         page={params.page}
-        pageCount={candidates.data?.total_pages ?? 1}
-        totalCount={candidates.data?.count}
-        onPageChange={(page) => {
-          setParams({ page })
+        onPageChange={(page, options) => {
+          setParams({ page }, options)
         }}
-        isLoading={candidates.isPending}
-        error={candidates.error}
-        onRetry={() => void candidates.refetch()}
         empty={
           <ListEmptyState
             noun="candidates"

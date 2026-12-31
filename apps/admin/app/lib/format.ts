@@ -101,6 +101,38 @@ export function formatCurrency(
   }
 }
 
+/** Headline amounts: ₹5,000 rather than ₹5,000.00, but ₹1,530.50 keeps its paise. */
+export function formatAmount(value: number | string | null | undefined) {
+  return formatCurrency(value).replace(/\.00$/, "")
+}
+
+/** For a filter with either end left open. */
+export function formatRange(from: string, to: string) {
+  if (from && to) return `${from} – ${to}`
+  return from ? `from ${from}` : `up to ${to}`
+}
+
+/** A date input's value, read as that day here and not as midnight UTC. */
+export const formatDay = (value: string) =>
+  value ? formatDate(`${value}T00:00`) : ""
+
+/** Whole days since the value, for things that wait on someone. */
+export function daysSince(value: string | null | undefined, now = new Date()) {
+  const date = toDate(value)
+  if (!date) return null
+  const midnight = (day: Date) =>
+    Date.UTC(day.getFullYear(), day.getMonth(), day.getDate())
+  return Math.max(0, (midnight(now) - midnight(date)) / 86_400_000)
+}
+
+/** "Waiting 34 days", for a request nobody has decided yet. */
+export function waitingText(value: string | null | undefined) {
+  const days = daysSince(value)
+  if (days === null) return null
+  if (days === 0) return "Today"
+  return `Waiting ${formatNumber(days)} ${days === 1 ? "day" : "days"}`
+}
+
 export function formatCompactCurrency(value: number) {
   return compactCurrencyFormat.format(value)
 }
@@ -121,8 +153,10 @@ export function formatLpa(value: number | string | null | undefined) {
   return Number.isNaN(lakhs) ? null : `₹${lakhFormat.format(lakhs)} LPA`
 }
 
-export function percentChange(current: number, previous: number) {
-  return previous > 0 ? ((current - previous) / previous) * 100 : null
+export function percentChange(current: number | null, previous: number | null) {
+  return current !== null && previous !== null && previous > 0
+    ? ((current - previous) / previous) * 100
+    : null
 }
 
 export function formatNumber(value: number | string | null | undefined) {

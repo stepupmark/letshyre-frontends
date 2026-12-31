@@ -179,16 +179,11 @@ export function CouponsPage() {
       />
       <DataTable
         columns={columns}
-        data={coupons.data?.results}
-        pageCount={coupons.data?.total_pages ?? 1}
-        totalCount={coupons.data?.count}
-        isLoading={coupons.isPending}
-        error={coupons.error}
-        onRetry={() => void coupons.refetch()}
+        query={coupons}
         getRowId={(row) => row.id}
         page={page}
-        onPageChange={(next) => {
-          setPage({ page: next })
+        onPageChange={(next, options) => {
+          setPage({ page: next }, options)
         }}
         empty={
           <ListEmptyState

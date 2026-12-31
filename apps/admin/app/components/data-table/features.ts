@@ -9,8 +9,6 @@ import {
   type TableFeatures,
 } from "@tanstack/react-table"
 
-import type { CsvCell } from "@/lib/csv"
-
 /* eslint-disable @typescript-eslint/no-unused-vars -- must match the library's signature */
 declare module "@tanstack/react-table" {
   interface ColumnMeta<
@@ -19,13 +17,11 @@ declare module "@tanstack/react-table" {
     TValue extends CellData = CellData,
   > {
     align?: "end"
-    /** "low" hides the column below the `lg` breakpoint; it stays in the CSV. */
+    /** "low" hides the column below the `lg` breakpoint. */
     priority?: "low"
     width?: number
-    /** Column name for the view menu and CSV header when `header` isn't text. */
+    /** Column name for the view menu when `header` isn't text. */
     label?: string
-    /** CSV fields for this column, keyed by header; columns without it are left out. */
-    csv?: (row: TData) => Record<string, CsvCell>
   }
 }
 /* eslint-enable @typescript-eslint/no-unused-vars */

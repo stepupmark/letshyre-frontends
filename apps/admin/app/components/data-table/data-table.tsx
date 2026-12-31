@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import { useLocation } from "react-router"
 import {
   FlexRender,
@@ -7,6 +13,7 @@ import {
   type RowData,
   type ColumnVisibilityState,
 } from "@tanstack/react-table"
+import { HttpError } from "@workspace/api"
 import { cn } from "@workspace/ui/lib/utils"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import {
@@ -23,56 +30,73 @@ import { useHotkey } from "@/hooks/use-hotkey"
 import { useStoredState } from "@/hooks/use-stored-state"
 
 import { DataTableCell, DataTableHead } from "./data-table-cell"
-import { DataTableExport, type ExportRows } from "./data-table-export"
 import { DataTablePagination } from "./data-table-pagination"
 import { DataTableViewOptions, type Density } from "./data-table-view-options"
 import { dataTableFeatures, type DataTableColumn } from "./features"
 import { SavedViews } from "./saved-views"
 
+/** The parts of a paged list query the table draws. */
+interface ListQuery<TData> {
+  data:
+    | {
+        results: TData[]
+        count: number
+        total_pages: number
+        current_page: number
+      }
+    | undefined
+  isPending: boolean
+  isPlaceholderData: boolean
+  error: unknown
+  refetch: () => unknown
+}
+
 interface DataTableProps<TData extends RowData> {
   columns: DataTableColumn<TData>[]
-  data: TData[] | undefined
+  query: ListQuery<TData>
   getRowId?: (row: TData) => string
   /** 1-based, matches the API. */
   page: number
-  pageCount: number
-  totalCount?: number
-  onPageChange: (page: number) => void
-  isLoading?: boolean
-  error?: unknown
-  onRetry?: () => void
+  onPageChange: (page: number, options?: { replace: boolean }) => void
   empty?: ReactNode
   /** Search and filter controls; also turns on saved views. */
   filters?: ReactNode
-  /** CSV file name, without the date or extension. */
-  exportName?: string
-  /** Fetches every row matching the filters; defaults to the loaded page. */
-  exportRows?: ExportRows<TData>
-  /** The export holds contact details and asks before downloading. */
-  exportPersonal?: boolean
+  /** The filters in force, shown under the controls. */
+  activeFilters?: ReactNode
 }
 
 const SKELETON_ROWS = 8
 
 const EMPTY: never[] = []
 
+/** The page to show instead when `page` has no rows left, or null when it's fine. */
+function pageToShow(page: number, query: ListQuery<unknown>) {
+  if (page <= 1 || query.isPlaceholderData) return null
+  if (query.error instanceof HttpError && query.error.status === 404)
+    return query.data ? page - 1 : 1
+  if (query.data && !query.data.results.length)
+    return Math.max(1, Math.min(page - 1, query.data.total_pages))
+  return null
+}
+
 export function DataTable<TData extends RowData>({
   columns,
-  data,
+  query,
   getRowId,
   page,
-  pageCount,
-  totalCount,
   onPageChange,
-  isLoading = false,
-  error,
-  onRetry,
   empty,
   filters,
-  exportName,
-  exportRows,
-  exportPersonal,
+  activeFilters,
 }: DataTableProps<TData>) {
+  const { error, isPlaceholderData } = query
+  const data = query.data?.results
+  const redirect = pageToShow(page, query)
+  const goTo = useEffectEvent(onPageChange)
+  useEffect(() => {
+    if (redirect !== null) goTo(redirect, { replace: true })
+  }, [redirect])
+
   const { pathname } = useLocation()
   const storageKey = `table:${pathname}:${columns.map((column) => column.id).join(",")}`
   const [columnVisibility, setColumnVisibility] =
@@ -130,15 +154,6 @@ export function DataTable<TData extends RowData>({
       {filters}
       <div className="ms-auto flex items-center gap-2">
         {filters && <SavedViews />}
-        {exportName && (
-          <DataTableExport
-            table={table}
-            filename={exportName}
-            exportRows={exportRows}
-            personal={exportPersonal}
-            totalCount={totalCount}
-          />
-        )}
         <DataTableViewOptions
           table={table}
           density={density}
@@ -148,13 +163,14 @@ export function DataTable<TData extends RowData>({
     </div>
   )
 
-  if (error && !data)
+  if (error && !data && redirect === null)
     return (
       <div className="space-y-3">
         {toolbar}
+        {activeFilters}
         <ErrorState
           error={error}
-          onRetry={onRetry}
+          onRetry={() => void query.refetch()}
           className="rounded-lg border"
         />
       </div>
@@ -167,11 +183,12 @@ export function DataTable<TData extends RowData>({
     />
   )
 
-  const loading = isLoading && !data
+  const loading = redirect !== null || (query.isPending && !data)
 
   return (
     <div className="space-y-3">
       {toolbar}
+      {activeFilters}
       <div className="overflow-hidden rounded-lg border">
         <Table
           className={cn(
@@ -196,7 +213,11 @@ export function DataTable<TData extends RowData>({
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody ref={bodyRef}>
+          <TableBody
+            ref={bodyRef}
+            aria-busy={isPlaceholderData}
+            className="aria-busy:opacity-50"
+          >
             {loading ? (
               Array.from({ length: SKELETON_ROWS }, (_, index) => (
                 <TableRow key={index}>
@@ -241,8 +262,9 @@ export function DataTable<TData extends RowData>({
       </div>
       <DataTablePagination
         page={page}
-        pageCount={pageCount}
-        totalCount={totalCount}
+        shownPage={query.data?.current_page ?? page}
+        pageCount={query.data?.total_pages ?? 1}
+        totalCount={query.data?.count}
         rowCount={rows.length}
         onPageChange={onPageChange}
       />

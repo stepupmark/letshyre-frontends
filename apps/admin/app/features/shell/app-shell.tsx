@@ -21,6 +21,11 @@ const IDLE_TIMEOUT_MS = 30 * 60_000
 // below this the sidebar starts as icons so tables keep their width
 const WIDE_SCREEN = "(min-width: 1280px)"
 
+// SidebarProvider writes this cookie on every toggle but never reads it
+const startsOpen = () =>
+  window.matchMedia(WIDE_SCREEN).matches &&
+  !document.cookie.split("; ").includes("sidebar_state=false")
+
 export function AppShell({
   account,
   searches,
@@ -43,7 +48,7 @@ export function AppShell({
 
   return (
     <TooltipProvider>
-      <SidebarProvider defaultOpen={window.matchMedia(WIDE_SCREEN).matches}>
+      <SidebarProvider defaultOpen={startsOpen()}>
         <SkipLink>Skip to content</SkipLink>
         <NavigationProgress label="Loading page" />
         <AppSidebar badges={badges} />

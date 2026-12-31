@@ -8,26 +8,35 @@ import { DataTable } from "@/components/data-table/data-table"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { ListLink } from "@/components/list-link"
 import { PageHeader } from "@/components/page-header"
-import { RelativeTime } from "@/components/relative-time"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
 import {
   KYC_STATUSES,
   type CompanyKyc,
   type KycStatus,
 } from "@/lib/company-kyc"
+import { formatDate, waitingText } from "@/lib/format"
 import { useSearchState } from "@/lib/search-params"
 import { CompanyAvatar, KycStatusBadge } from "@/components/kyc-status-badge"
 
-import { kycService } from "../services/kyc.service"
 import { kycQueries } from "../queries/kyc.queries"
 import { readKycParams } from "../search-params"
+
+function Submitted({ kyc }: { kyc: CompanyKyc }) {
+  const waiting =
+    kyc.kyc_status === "Pending" ? waitingText(kyc.created_at) : null
+
+  return (
+    <div className="flex flex-col whitespace-nowrap">
+      <span>{formatDate(kyc.created_at)}</span>
+      {waiting && (
+        <span className="text-xs text-muted-foreground">{waiting}</span>
+      )}
+    </div>
+  )
+}
 
 const columns: DataTableColumn<CompanyKyc>[] = [
   {
     id: "company",
-    meta: {
-      csv: (row) => ({ Company: row.company_name, Email: row.official_email }),
-    },
     header: "Company",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
@@ -37,9 +46,12 @@ const columns: DataTableColumn<CompanyKyc>[] = [
           className="size-8"
         />
         <div className="flex min-w-0 flex-col">
-          <span className="truncate font-medium">
+          <ListLink
+            to={`/dashboard/kyc/${row.original.id}`}
+            className="truncate font-medium text-brand-text underline-offset-4 hover:underline"
+          >
             {row.original.company_name || "Unnamed company"}
-          </span>
+          </ListLink>
           <span className="truncate text-xs text-muted-foreground">
             {row.original.official_email}
           </span>
@@ -49,24 +61,22 @@ const columns: DataTableColumn<CompanyKyc>[] = [
   },
   {
     id: "industry",
-    meta: { csv: (row) => ({ Industry: row.company_industry }) },
     header: "Industry",
     cell: ({ row }) => row.original.company_industry || "—",
   },
   {
     id: "submitted",
-    meta: { csv: (row) => ({ Submitted: row.created_at }) },
     header: "Submitted",
-    cell: ({ row }) => <RelativeTime value={row.original.created_at} />,
+    cell: ({ row }) => <Submitted kyc={row.original} />,
   },
   {
     id: "status",
-    meta: { csv: (row) => ({ Status: row.kyc_status }) },
     header: "Status",
     cell: ({ row }) => <KycStatusBadge status={row.original.kyc_status} />,
   },
   {
     id: "actions",
+    meta: { align: "end" },
     header: () => <span className="sr-only">Review</span>,
     cell: ({ row }) => (
       <Button
@@ -88,20 +98,15 @@ export function KycListPage() {
   return (
     <>
       <PageHeader
-        title="KYC verification"
+        title="KYC requests"
         description="Review the company documents employers submit before they can hire."
       />
       <DataTable
-        exportPersonal
-        exportName={`kyc-${status.toLowerCase()}`}
-        exportRows={() =>
-          fetchAllPages((next) => kycService.list(next, status))
-        }
         filters={
           <Tabs
             value={status}
             onValueChange={(value) => {
-              setParams({ status: value as KycStatus, page: null })
+              setParams({ status: value as KycStatus })
             }}
           >
             <TabsList>
@@ -114,17 +119,12 @@ export function KycListPage() {
           </Tabs>
         }
         columns={columns}
-        data={kyc.data?.results}
+        query={kyc}
         getRowId={(row) => row.id}
         page={page}
-        pageCount={kyc.data?.total_pages ?? 1}
-        totalCount={kyc.data?.count}
-        onPageChange={(next) => {
-          setParams({ page: next })
+        onPageChange={(next, options) => {
+          setParams({ page: next }, options)
         }}
-        isLoading={kyc.isPending}
-        error={kyc.error}
-        onRetry={() => void kyc.refetch()}
         empty={
           <ListEmptyState
             noun={`${status.toLowerCase()} requests`}

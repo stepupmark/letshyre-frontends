@@ -1,5 +1,6 @@
 import { readTableParams, writeTableParams } from "@workspace/api/table-params"
-import { useSearchParams, type ShouldRevalidateFunction } from "react-router"
+import { useUrlParams } from "@workspace/blocks/use-url-params"
+import type { ShouldRevalidateFunction } from "react-router"
 
 type Change = Record<string, string | number | null>
 
@@ -29,30 +30,30 @@ export function oneOf<T extends string>(
   return options.find((option) => option === value) ?? null
 }
 
-/** URL-backed page state; any change but `page` starts again at page 1. */
+/**
+ * URL-backed page state; any change but `page` starts again at page 1. Each change is a step for the
+ * Back button; pass `replace` for typing, where every letter would be one.
+ */
 export function useSearchState<T>(read: (params: URLSearchParams) => T) {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [params, setParams] = useUrlParams()
 
-  const update = (change: Change | null) => {
-    setSearchParams(
-      (current) => {
-        if (!change) return new URLSearchParams()
-        const { page, ...rest } = change
-        return writeTableParams(current, {
-          ...(typeof page === "number" && { page }),
-          filters: Object.fromEntries(
-            Object.entries(rest).map(([key, value]) => [
-              key,
-              value === null || value === "" ? null : String(value),
-            ])
-          ),
-        })
-      },
-      { replace: true, preventScrollReset: true }
-    )
+  const update = (change: Change | null, options?: { replace?: boolean }) => {
+    setParams((current) => {
+      if (!change) return new URLSearchParams()
+      const { page, ...rest } = change
+      return writeTableParams(current, {
+        ...(typeof page === "number" && { page }),
+        filters: Object.fromEntries(
+          Object.entries(rest).map(([key, value]) => [
+            key,
+            value === null || value === "" ? null : String(value),
+          ])
+        ),
+      })
+    }, options)
   }
 
-  return [read(searchParams), update] as const
+  return [read(params), update] as const
 }
 
 // the page's own queries refetch on filter changes, so loaders only run on arrival

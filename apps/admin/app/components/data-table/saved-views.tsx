@@ -64,7 +64,7 @@ export function SavedViews() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button variant="outline" />}>
-          <Bookmark /> Views
+          <Bookmark /> Saved views
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           {views.length > 0 && (
@@ -72,32 +72,29 @@ export function SavedViews() {
               <DropdownMenuGroup>
                 <DropdownMenuLabel>Saved views</DropdownMenuLabel>
                 {views.map((view) => (
-                  <DropdownMenuItem
-                    key={view.name}
-                    onClick={() => void navigate(`${pathname}${view.search}`)}
-                    className="group/view"
-                  >
-                    <Check
-                      className={
-                        view.search === current ? "opacity-100" : "opacity-0"
-                      }
-                    />
-                    <span className="flex-1 truncate">{view.name}</span>
-                    <button
-                      type="button"
+                  <div key={view.name} className="flex items-center">
+                    <DropdownMenuItem
+                      onClick={() => void navigate(`${pathname}${view.search}`)}
+                      className="min-w-0 flex-1"
+                    >
+                      <Check
+                        className={
+                          view.search === current ? "opacity-100" : "opacity-0"
+                        }
+                      />
+                      <span className="flex-1 truncate">{view.name}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                       aria-label={`Delete ${view.name}`}
-                      className="rounded-sm p-0.5 text-muted-foreground opacity-0 group-hover/view:opacity-100 group-focus/view:opacity-100 hover:text-foreground"
-                      onClick={(event) => {
-                        event.stopPropagation()
+                      closeOnClick={false}
+                      className="shrink-0"
+                      onClick={() => {
                         setViews(views.filter((item) => item !== view))
                       }}
-                      onPointerDown={(event) => {
-                        event.stopPropagation()
-                      }}
                     >
-                      <X className="size-3.5" />
-                    </button>
-                  </DropdownMenuItem>
+                      <X />
+                    </DropdownMenuItem>
+                  </div>
                 ))}
               </DropdownMenuGroup>
               <DropdownMenuSeparator />

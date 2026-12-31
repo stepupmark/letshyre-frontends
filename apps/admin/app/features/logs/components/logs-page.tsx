@@ -6,11 +6,9 @@ import type { DataTableColumn } from "@/components/data-table/features"
 import { DataTable } from "@/components/data-table/data-table"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
-import { RelativeTime } from "@/components/relative-time"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
+import { ExactTime } from "@/components/relative-time"
 import { useSearchState } from "@/lib/search-params"
 
-import { logsService } from "../services/logs.service"
 import { logsQueries } from "../queries/logs.queries"
 import type { EmailLog, SmsLog } from "../schemas/logs.schema"
 import { readLogsParams } from "../search-params"
@@ -20,23 +18,20 @@ function statusColumns<T extends EmailLog | SmsLog>(): DataTableColumn<T>[] {
   return [
     {
       id: "status",
-      meta: { csv: (row) => ({ Status: row.otp_status }) },
       header: "Status",
       cell: ({ row }) => <OtpStatusBadge status={row.original.otp_status} />,
     },
     {
       id: "verified",
-      meta: { csv: (row) => ({ Verified: row.is_verified }) },
       header: "Verified",
       cell: ({ row }) => <VerifiedBadge verified={row.original.is_verified} />,
     },
     {
       id: "sent",
-      meta: { csv: (row) => ({ "Sent at": row.created_at }) },
       header: "Sent at",
       cell: ({ row }) => (
         <span className="text-muted-foreground">
-          <RelativeTime value={row.original.created_at} />
+          <ExactTime value={row.original.created_at} />
         </span>
       ),
     },
@@ -46,7 +41,6 @@ function statusColumns<T extends EmailLog | SmsLog>(): DataTableColumn<T>[] {
 const emailColumns: DataTableColumn<EmailLog>[] = [
   {
     id: "recipient",
-    meta: { csv: (row) => ({ Email: row.email }) },
     header: "Recipient",
     cell: ({ row }) => (
       <span className="font-medium">{row.original.email}</span>
@@ -54,7 +48,6 @@ const emailColumns: DataTableColumn<EmailLog>[] = [
   },
   {
     id: "type",
-    meta: { csv: (row) => ({ "OTP type": row.otp_type }) },
     header: "OTP type",
     cell: ({ row }) => row.original.otp_type ?? "—",
   },
@@ -64,7 +57,6 @@ const emailColumns: DataTableColumn<EmailLog>[] = [
 const smsColumns: DataTableColumn<SmsLog>[] = [
   {
     id: "phone",
-    meta: { csv: (row) => ({ Phone: row.phone_number }) },
     header: "Phone number",
     cell: ({ row }) => (
       <span className="font-medium tabular-nums">
@@ -85,18 +77,12 @@ export function LogsPage() {
     ...logsQueries.sms(page),
     enabled: channel === "sms",
   })
-  const logs = channel === "email" ? email : sms
 
   const tableProps = {
     page,
-    pageCount: logs.data?.total_pages ?? 1,
-    totalCount: logs.data?.count,
-    onPageChange: (next: number) => {
-      setParams({ page: next })
+    onPageChange: (next: number, options?: { replace: boolean }) => {
+      setParams({ page: next }, options)
     },
-    isLoading: logs.isPending,
-    error: logs.error,
-    onRetry: () => void logs.refetch(),
     empty: (
       <ListEmptyState
         noun="logs"
@@ -108,7 +94,7 @@ export function LogsPage() {
       <Tabs
         value={channel}
         onValueChange={(value) => {
-          setParams({ channel: value as typeof channel, page: null })
+          setParams({ channel: value as typeof channel })
         }}
       >
         <TabsList>
@@ -128,20 +114,14 @@ export function LogsPage() {
       {channel === "email" ? (
         <DataTable
           columns={emailColumns}
-          exportName="email-logs"
-          exportPersonal
-          exportRows={() => fetchAllPages((next) => logsService.email(next))}
-          data={email.data?.results}
+          query={email}
           getRowId={(row) => row.id}
           {...tableProps}
         />
       ) : (
         <DataTable
           columns={smsColumns}
-          exportName="sms-logs"
-          exportPersonal
-          exportRows={() => fetchAllPages((next) => logsService.sms(next))}
-          data={sms.data?.results}
+          query={sms}
           getRowId={(row) => row.id}
           {...tableProps}
         />

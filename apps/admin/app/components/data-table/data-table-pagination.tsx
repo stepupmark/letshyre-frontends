@@ -25,6 +25,8 @@ function rangeLabel(
 
 interface DataTablePaginationProps {
   page: number
+  /** The page the rows came from, which trails `page` while the next one loads. */
+  shownPage: number
   pageCount: number
   totalCount?: number
   rowCount: number
@@ -33,6 +35,7 @@ interface DataTablePaginationProps {
 
 export function DataTablePagination({
   page,
+  shownPage,
   pageCount,
   totalCount,
   rowCount,
@@ -45,7 +48,7 @@ export function DataTablePagination({
   return (
     <div className="flex items-center justify-between gap-4 text-sm">
       <p className="text-muted-foreground tabular-nums">
-        {rangeLabel(page, lastPage, rowCount, totalCount)}
+        {rangeLabel(shownPage, lastPage, rowCount, totalCount)}
       </p>
       <div className="flex items-center gap-1">
         <span className="me-2 hidden text-muted-foreground tabular-nums sm:inline">

@@ -1,10 +1,9 @@
 import { Link } from "react-router"
-import { Button } from "@workspace/ui/components/button"
 
 import type { DataTableColumn } from "@/components/data-table/features"
 import { StatusBadge, type StatusTone } from "@/components/status-badge"
 import { Copyable } from "@/components/copyable"
-import { RelativeTime } from "@/components/relative-time"
+import { ExactTime } from "@/components/relative-time"
 import { formatCurrency, formatNumber } from "@/lib/format"
 
 import { type Payment } from "../schemas/payments.schema"
@@ -19,12 +18,20 @@ const statusTone: Record<string, StatusTone> = {
 export const columns: DataTableColumn<Payment>[] = [
   {
     id: "employer",
-    meta: { csv: (row) => ({ Employer: row.employeer, Company: row.company }) },
     header: "Employer",
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="font-medium">{row.original.employeer ?? "—"}</span>
-        <span className="text-xs text-muted-foreground">
+        {row.original.employeer_id ? (
+          <Link
+            to={`/dashboard/employers/${row.original.employeer_id}`}
+            className="font-medium text-brand-text underline-offset-4 hover:underline"
+          >
+            {row.original.employeer || "Unnamed"}
+          </Link>
+        ) : (
+          <span className="font-medium">{row.original.employeer ?? "—"}</span>
+        )}
+        <span className="text-xs text-muted-foreground max-lg:whitespace-normal">
           {row.original.company}
         </span>
       </div>
@@ -34,12 +41,23 @@ export const columns: DataTableColumn<Payment>[] = [
     id: "amount",
     meta: {
       align: "end",
-      csv: (row) => ({ Amount: row.amount_paid, Currency: row.currency }),
     },
-    header: "Amount",
+    header: "Without GST",
     cell: ({ row }) => (
       <span className="font-medium tabular-nums">
         {formatCurrency(row.original.amount_paid, row.original.currency)}
+      </span>
+    ),
+  },
+  {
+    id: "total",
+    meta: {
+      align: "end",
+    },
+    header: "With GST",
+    cell: ({ row }) => (
+      <span className="tabular-nums">
+        {formatCurrency(row.original.total_with_gst, row.original.currency)}
       </span>
     ),
   },
@@ -48,14 +66,12 @@ export const columns: DataTableColumn<Payment>[] = [
     meta: {
       align: "end",
       priority: "low",
-      csv: (row) => ({ Credits: row.tokens_credited }),
     },
     header: "Credits",
     cell: ({ row }) => formatNumber(row.original.tokens_credited),
   },
   {
     id: "status",
-    meta: { csv: (row) => ({ Status: row.payment_status }) },
     header: "Status",
     cell: ({ row }) => (
       <StatusBadge
@@ -73,7 +89,6 @@ export const columns: DataTableColumn<Payment>[] = [
     id: "order",
     meta: {
       priority: "low",
-      csv: (row) => ({ "Order ID": row.payment_order_id }),
     },
     header: "Order ID",
     cell: ({ row }) => (
@@ -86,25 +101,7 @@ export const columns: DataTableColumn<Payment>[] = [
   },
   {
     id: "date",
-    meta: { csv: (row) => ({ Date: row.created_at }) },
     header: "Date",
-    cell: ({ row }) => <RelativeTime value={row.original.created_at} />,
-  },
-  {
-    id: "actions",
-    header: () => <span className="sr-only">Employer profile</span>,
-    cell: ({ row }) =>
-      row.original.employeer_id ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          nativeButton={false}
-          render={
-            <Link to={`/dashboard/employers/${row.original.employeer_id}`} />
-          }
-        >
-          View employer
-        </Button>
-      ) : null,
+    cell: ({ row }) => <ExactTime value={row.original.created_at} />,
   },
 ]

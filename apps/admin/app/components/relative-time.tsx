@@ -11,6 +11,15 @@ import {
   isDateOnly,
 } from "@/lib/format"
 
+export function ExactTime({ value }: { value: string | null | undefined }) {
+  if (!value) return <>—</>
+  return (
+    <time dateTime={value} className="whitespace-nowrap">
+      {isDateOnly(value) ? formatDate(value) : formatDateTime(value)}
+    </time>
+  )
+}
+
 export function RelativeTime({ value }: { value: string | null | undefined }) {
   const relative = formatRelative(value)
   if (!value || relative === "—") return <>—</>

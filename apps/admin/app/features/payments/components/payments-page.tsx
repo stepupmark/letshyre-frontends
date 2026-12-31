@@ -2,28 +2,28 @@ import { useQuery } from "@tanstack/react-query"
 import { History } from "lucide-react"
 import { Input } from "@workspace/ui/components/input"
 
+import { ActiveFilters } from "@/components/active-filters"
 import { DataTable } from "@/components/data-table/data-table"
-import { DateRangeFilter } from "@/components/date-range-filter"
 import { FilterBar, FilterField } from "@/components/filter-bar"
 import { FilterSelect } from "@/components/filter-select"
+import { AmountRangeFilter, DateRangeFilter } from "@/components/range-filter"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { KpiStrip } from "@/components/kpi-strip"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
-import { formatNumber } from "@/lib/format"
+import {
+  formatAmount,
+  formatDay,
+  formatNumber,
+  formatRange,
+} from "@/lib/format"
 import { useSearchState } from "@/lib/search-params"
 
-import { paymentsService } from "../services/payments.service"
 import { paymentsQueries } from "../queries/payments.queries"
 import { PAYMENT_STATUSES } from "../schemas/payments.schema"
 import { readPaymentsParams, toPaymentFilters } from "../search-params"
 import { columns } from "./payment-columns"
-
-type ParamsUpdate = Partial<
-  Record<keyof ReturnType<typeof readPaymentsParams>, string | null>
->
 
 function Summary() {
   const summary = useQuery(paymentsQueries.summary())
@@ -70,21 +70,47 @@ export function PaymentsPage() {
   const filters = toPaymentFilters({ ...params, q, company, min, max })
   const payments = useQuery(paymentsQueries.list(filters))
 
-  const activeCount = [
-    params.status,
-    params.company,
-    params.min || params.max,
-    params.from || params.to,
-  ].filter(Boolean).length
-  const hasFilters = Boolean(params.q) || activeCount > 0
-
   const clearFilters = () => {
     setParams(null)
   }
 
-  const update = (next: ParamsUpdate) => {
-    setParams({ ...next, page: null })
-  }
+  const activeFilters = [
+    ...(params.company
+      ? [
+          {
+            label: `Company: ${params.company}`,
+            onRemove: () => {
+              setParams({ company: null })
+            },
+          },
+        ]
+      : []),
+    ...(params.min || params.max
+      ? [
+          {
+            label: `Amount: ${formatRange(
+              params.min && formatAmount(params.min),
+              params.max && formatAmount(params.max)
+            )}`,
+            onRemove: () => {
+              setParams({ min: null, max: null })
+            },
+          },
+        ]
+      : []),
+    ...(params.from || params.to
+      ? [
+          {
+            label: `Date: ${formatRange(formatDay(params.from), formatDay(params.to))}`,
+            onRemove: () => {
+              setParams({ from: null, to: null })
+            },
+          },
+        ]
+      : []),
+  ]
+  const hasFilters =
+    Boolean(params.q || params.status) || activeFilters.length > 0
 
   return (
     <>
@@ -95,96 +121,69 @@ export function PaymentsPage() {
       <Summary />
 
       <DataTable
-        exportName="payments"
-        exportRows={() =>
-          fetchAllPages((page) => paymentsService.list({ ...filters, page }))
-        }
         filters={
           <FilterBar
             search={
-              <SearchInput
-                value={params.q}
-                placeholder="Search order ID or keyword"
-                onChange={(value) => {
-                  update({ q: value || null })
-                }}
-              />
+              <>
+                <SearchInput
+                  value={params.q}
+                  placeholder="Search order ID or keyword"
+                  onChange={(q) => {
+                    setParams({ q }, { replace: true })
+                  }}
+                />
+                <FilterSelect
+                  label="Status"
+                  allLabel="All statuses"
+                  value={params.status}
+                  options={PAYMENT_STATUSES}
+                  onChange={(status) => {
+                    setParams({ status })
+                  }}
+                />
+              </>
             }
-            activeCount={activeCount}
-            canClear={hasFilters}
-            onClear={clearFilters}
+            activeCount={activeFilters.length}
           >
-            <FilterField label="Status">
-              <FilterSelect
-                label="Status"
-                allLabel="All statuses"
-                value={params.status}
-                options={PAYMENT_STATUSES}
-                onChange={(status) => {
-                  update({ status })
-                }}
-                className="w-full"
-              />
-            </FilterField>
             <FilterField label="Company">
               <Input
                 aria-label="Company"
                 value={params.company}
                 onChange={(event) => {
-                  update({ company: event.target.value || null })
+                  setParams({ company: event.target.value }, { replace: true })
                 }}
               />
             </FilterField>
             <FilterField label="Amount (₹)">
-              <div className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  min={0}
-                  placeholder="Min"
-                  aria-label="Minimum amount"
-                  value={params.min}
-                  onChange={(event) => {
-                    update({ min: event.target.value || null })
-                  }}
-                />
-                <span className="shrink-0 text-sm text-muted-foreground">
-                  to
-                </span>
-                <Input
-                  type="number"
-                  min={0}
-                  placeholder="Max"
-                  aria-label="Maximum amount"
-                  value={params.max}
-                  onChange={(event) => {
-                    update({ max: event.target.value || null })
-                  }}
-                />
-              </div>
+              <AmountRangeFilter
+                from={params.min}
+                to={params.max}
+                onChange={({ from, to }) => {
+                  setParams({ min: from, max: to }, { replace: true })
+                }}
+              />
             </FilterField>
             <FilterField label="Date">
               <DateRangeFilter
                 from={params.from}
                 to={params.to}
-                onChange={({ from, to }) => {
-                  update({ from: from || null, to: to || null })
+                onChange={(range) => {
+                  setParams({ ...range })
                 }}
               />
             </FilterField>
           </FilterBar>
         }
+        activeFilters={
+          <ActiveFilters filters={activeFilters} onClear={clearFilters} />
+        }
         columns={columns}
-        data={payments.data?.results}
+        query={payments}
         getRowId={(row) => row.id}
         page={params.page}
-        pageCount={payments.data?.total_pages ?? 1}
-        totalCount={payments.data?.count}
-        onPageChange={(page) => {
-          setParams({ page })
+        onPageChange={(page, options) => {
+          setParams({ page }, options)
         }}
-        isLoading={payments.isPending}
-        error={payments.error}
-        onRetry={() => void payments.refetch()}
         empty={
           <ListEmptyState
             noun="payments"

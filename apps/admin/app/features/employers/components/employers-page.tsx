@@ -5,11 +5,9 @@ import { DataTable } from "@/components/data-table/data-table"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { KpiStrip } from "@/components/kpi-strip"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
 import { formatNumber } from "@/lib/format"
 import { pageOf, useSearchState } from "@/lib/search-params"
 
-import { employersService } from "../services/employers.service"
 import { employersQueries } from "../queries/employers.queries"
 import { columns } from "./employer-columns"
 
@@ -56,21 +54,13 @@ export function EmployersPage() {
       />
       <Summary />
       <DataTable
-        exportName="employers"
-        exportPersonal
-        exportRows={() => fetchAllPages((page) => employersService.list(page))}
         columns={columns}
-        data={employers.data?.results}
+        query={employers}
         getRowId={(row) => row.id}
         page={page}
-        pageCount={employers.data?.total_pages ?? 1}
-        totalCount={employers.data?.count}
-        onPageChange={(next) => {
-          setPage({ page: next })
+        onPageChange={(next, options) => {
+          setPage({ page: next }, options)
         }}
-        isLoading={employers.isPending}
-        error={employers.error}
-        onRetry={() => void employers.refetch()}
         empty={
           <ListEmptyState
             noun="employers"

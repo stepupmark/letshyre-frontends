@@ -1,26 +1,27 @@
+import { Link } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { safeUrl } from "@workspace/api"
 import { FileText, Unlock } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
+import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import type { DataTableColumn } from "@/components/data-table/features"
+import { ActiveFilters } from "@/components/active-filters"
 import { DataTable } from "@/components/data-table/data-table"
-import { DateRangeFilter } from "@/components/date-range-filter"
 import { ExternalLink } from "@/components/external-link"
 import { FilterBar, FilterField } from "@/components/filter-bar"
 import { ErrorState } from "@/components/feedback/error-state"
+import { DateRangeFilter } from "@/components/range-filter"
 import { ListEmptyState } from "@/components/feedback/list-empty-state"
 import { PageHeader } from "@/components/page-header"
 import { SearchInput } from "@/components/search-input"
 import { KpiStrip } from "@/components/kpi-strip"
 import { StatusBadge } from "@/components/status-badge"
-import { RelativeTime } from "@/components/relative-time"
-import { fetchAllPages } from "@/lib/fetch-all-pages"
+import { ExactTime } from "@/components/relative-time"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
-import { formatNumber } from "@/lib/format"
+import { formatDay, formatNumber, formatRange } from "@/lib/format"
 import { useSearchState } from "@/lib/search-params"
 
-import { unlocksService } from "../services/unlocks.service"
 import { unlocksQueries } from "../queries/unlocks.queries"
 import type { UnlockedProfile } from "../schemas/unlocks.schema"
 import { toUnlocksFilters, readUnlocksParams } from "../search-params"
@@ -42,28 +43,31 @@ function ScoreBadge({ score }: { score: number | string | null | undefined }) {
 const columns: DataTableColumn<UnlockedProfile>[] = [
   {
     id: "employer",
-    meta: { csv: (row) => ({ Employer: row.employer }) },
     header: "Employer",
     cell: ({ row }) => (
-      <span className="font-medium">{row.original.employer ?? "—"}</span>
+      <span className="font-medium max-lg:whitespace-normal">
+        {row.original.employer ?? "—"}
+      </span>
     ),
   },
   {
     id: "candidate",
-    meta: {
-      csv: (row) => ({
-        Candidate: row.candidate_name,
-        Email: row.candidate_email,
-        Phone: row.candidate_phone,
-      }),
-    },
     header: "Candidate",
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="font-medium">
-          {row.original.candidate_name || "Unknown"}
-        </span>
-        <span className="text-xs text-muted-foreground">
+        {row.original.candidate ? (
+          <Link
+            to={`/dashboard/candidates/${row.original.candidate}`}
+            className="font-medium text-brand-text underline-offset-4 hover:underline"
+          >
+            {row.original.candidate_name || "Unknown"}
+          </Link>
+        ) : (
+          <span className="font-medium">
+            {row.original.candidate_name || "Unknown"}
+          </span>
+        )}
+        <span className="text-xs text-muted-foreground max-lg:whitespace-normal">
           {[row.original.candidate_email, row.original.candidate_phone]
             .filter(Boolean)
             .join(" · ")}
@@ -73,18 +77,17 @@ const columns: DataTableColumn<UnlockedProfile>[] = [
   },
   {
     id: "unlocked",
-    meta: { csv: (row) => ({ Unlocked: row.unlocked_date }) },
     header: "Unlocked",
-    cell: ({ row }) => <RelativeTime value={row.original.unlocked_date} />,
+    cell: ({ row }) => <ExactTime value={row.original.unlocked_date} />,
   },
   {
     id: "score",
-    meta: { csv: (row) => ({ "AI score": row.ai_overall_score }) },
     header: "AI score",
     cell: ({ row }) => <ScoreBadge score={row.original.ai_overall_score} />,
   },
   {
     id: "resume",
+    meta: { align: "end" },
     header: () => <span className="sr-only">Resume</span>,
     cell: ({ row }) => (
       <Button
@@ -118,22 +121,28 @@ function Overview() {
     )
 
   const data = overview.data
-  const loading = overview.isPending
+  const engagement = data?.engagement
   const top = data?.top_performer?.top_employer
+  const facts = [
+    engagement?.unique_employers != null &&
+      `${formatNumber(engagement.unique_employers)} employers`,
+    engagement?.unique_candidates != null &&
+      `${formatNumber(engagement.unique_candidates)} candidates`,
+    engagement?.avg_ai_score != null &&
+      `Average AI score ${engagement.avg_ai_score}`,
+    top?.employer__user__name &&
+      `Most unlocks: ${top.employer__user__name} (${formatNumber(top.total)})`,
+  ].filter(Boolean)
 
   return (
-    <div className="mb-6 space-y-3">
+    <div className="mb-6 space-y-2">
       <KpiStrip
-        loading={loading}
+        loading={overview.isPending}
         items={[
           {
-            label: "Total unlocks",
-            value: formatNumber(data?.summary.total_unlocks),
-          },
-          {
-            label: "Today",
-            value: formatNumber(data?.summary.today_unlocks),
-            hint: growthHint(data?.growth?.today_vs_yesterday, "yesterday"),
+            label: "This month",
+            value: formatNumber(data?.summary.month_unlocks),
+            hint: growthHint(data?.growth?.month_vs_last_month, "last month"),
           },
           {
             label: "This week",
@@ -141,49 +150,21 @@ function Overview() {
             hint: growthHint(data?.growth?.week_vs_last_week, "last week"),
           },
           {
-            label: "This month",
-            value: formatNumber(data?.summary.month_unlocks),
-            hint: growthHint(data?.growth?.month_vs_last_month, "last month"),
+            label: "Today",
+            value: formatNumber(data?.summary.today_unlocks),
+            hint: growthHint(data?.growth?.today_vs_yesterday, "yesterday"),
+          },
+          {
+            label: "All time",
+            value: formatNumber(data?.summary.total_unlocks),
           },
         ]}
       />
-      <KpiStrip
-        loading={loading}
-        items={[
-          {
-            label: "Unique employers",
-            value: formatNumber(data?.engagement.unique_employers),
-          },
-          {
-            label: "Unique candidates",
-            value: formatNumber(data?.engagement.unique_candidates),
-          },
-          {
-            label: "Average AI score",
-            value:
-              data?.engagement.avg_ai_score == null ? (
-                "—"
-              ) : (
-                <>
-                  {data.engagement.avg_ai_score}
-                  <span className="text-sm font-normal text-muted-foreground">
-                    {" "}
-                    / 100
-                  </span>
-                </>
-              ),
-          },
-          {
-            label: "Top employer",
-            value: (
-              <span className="block truncate text-base">
-                {top?.employer__user__name ?? "—"}
-              </span>
-            ),
-            hint: top ? `${formatNumber(top.total)} unlocks` : undefined,
-          },
-        ]}
-      />
+      {overview.isPending ? (
+        <Skeleton className="h-5 w-96" />
+      ) : (
+        <p className="text-sm text-muted-foreground">{facts.join(" · ")}</p>
+      )}
     </div>
   )
 }
@@ -193,8 +174,19 @@ export function UnlocksPage() {
   const search = useDebouncedValue(params.q)
   const filters = toUnlocksFilters({ ...params, q: search })
   const profiles = useQuery(unlocksQueries.list(filters))
-  const activeCount = params.from || params.to ? 1 : 0
-  const hasFilters = Boolean(params.q) || activeCount > 0
+  const activeFilters = [
+    ...(params.from || params.to
+      ? [
+          {
+            label: `Unlocked: ${formatRange(formatDay(params.from), formatDay(params.to))}`,
+            onRemove: () => {
+              setParams({ from: null, to: null })
+            },
+          },
+        ]
+      : []),
+  ]
+  const hasFilters = Boolean(params.q) || activeFilters.length > 0
 
   return (
     <>
@@ -204,11 +196,6 @@ export function UnlocksPage() {
       />
       <Overview />
       <DataTable
-        exportName="unlocks"
-        exportPersonal
-        exportRows={() =>
-          fetchAllPages((page) => unlocksService.list({ ...filters, page }))
-        }
         filters={
           <FilterBar
             search={
@@ -216,42 +203,37 @@ export function UnlocksPage() {
                 value={params.q}
                 placeholder="Search candidates"
                 onChange={(q) => {
-                  setParams({ q: q || null, page: null })
+                  setParams({ q }, { replace: true })
                 }}
               />
             }
-            activeCount={activeCount}
-            canClear={hasFilters}
-            onClear={() => {
-              setParams(null)
-            }}
+            activeCount={activeFilters.length}
           >
             <FilterField label="Unlocked">
               <DateRangeFilter
                 from={params.from}
                 to={params.to}
-                onChange={({ from, to }) => {
-                  setParams({
-                    from: from || null,
-                    to: to || null,
-                    page: null,
-                  })
+                onChange={(range) => {
+                  setParams({ ...range })
                 }}
               />
             </FilterField>
           </FilterBar>
         }
+        activeFilters={
+          <ActiveFilters
+            filters={activeFilters}
+            onClear={() => {
+              setParams(null)
+            }}
+          />
+        }
         columns={columns}
-        data={profiles.data?.results}
+        query={profiles}
         page={params.page}
-        pageCount={profiles.data?.total_pages ?? 1}
-        totalCount={profiles.data?.count}
-        onPageChange={(page) => {
-          setParams({ page })
+        onPageChange={(page, options) => {
+          setParams({ page }, options)
         }}
-        isLoading={profiles.isPending}
-        error={profiles.error}
-        onRetry={() => void profiles.refetch()}
         empty={
           <ListEmptyState
             noun="unlocked profiles"

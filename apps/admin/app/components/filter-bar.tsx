@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { SlidersHorizontal, X } from "lucide-react"
+import { SlidersHorizontal } from "lucide-react"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -11,17 +11,14 @@ import {
 interface FilterBarProps {
   search?: ReactNode
   children?: ReactNode
+  /** How many of the filters inside the popover are set. */
   activeCount?: number
-  onClear?: () => void
-  canClear?: boolean
 }
 
 export function FilterBar({
   search,
   children,
   activeCount = 0,
-  onClear,
-  canClear = false,
 }: FilterBarProps) {
   return (
     <>
@@ -41,11 +38,6 @@ export function FilterBar({
             {children}
           </PopoverContent>
         </Popover>
-      )}
-      {canClear && onClear && (
-        <Button variant="ghost" onClick={onClear}>
-          <X /> Clear
-        </Button>
       )}
     </>
   )
