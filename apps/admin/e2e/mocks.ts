@@ -625,7 +625,4 @@ export const ROUTES = [
   "/dashboard/settings",
   "/dashboard/settings/channels",
   "/dashboard/settings/logs",
-  "/dashboard/ai-interview",
-  "/dashboard/matching",
-  "/dashboard/notifications",
 ]

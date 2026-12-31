@@ -41,9 +41,7 @@ Open after checking the November 2026 audit against the code on 2026-11-30.
   as "keep"; then drop the field from `payment-gateways.schema.ts:21` and offer "Replace secret".
 - **Medium: PDFs load in an unsandboxed iframe.** Ask the backend to serve uploads with the right
   `Content-Type`, `nosniff` and `Content-Disposition`. `components/document-preview.tsx:24`
-- **Decide:** keep or delete the coming-soon routes `dashboard.ai-interview`, `dashboard.matching`
-  and `dashboard.notifications`.
-- **Code.** No e2e for payment gateways; add it once the secrets fix above changes the form.
+- **Code.** No e2e for adding or deleting a payment gateway; add it once the secrets fix above changes the form.
 
 ## Marketing (`apps/marketing`)
 
