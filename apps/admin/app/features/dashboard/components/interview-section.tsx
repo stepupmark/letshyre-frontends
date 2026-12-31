@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query"
-import { Suspense } from "react"
 import {
   Card,
   CardContent,
@@ -15,8 +14,10 @@ import { EmptyState } from "@/components/feedback/empty-state"
 import { formatNumber } from "@/lib/format"
 
 import { dashboardQueries } from "../queries/dashboard.queries"
-import { RoleScoreChart } from "./lazy-charts"
+import { topRoles } from "../utils/roles"
 import { DashboardSection } from "./section"
+
+const ROLES_SHOWN = 8
 
 export function InterviewSection() {
   const insights = useQuery(dashboardQueries.interview())
@@ -46,16 +47,41 @@ export function InterviewSection() {
           <CardHeader>
             <CardTitle>Score by role</CardTitle>
             <CardDescription>
-              Average AI interview score, out of 100.
+              Average AI interview score out of 100, highest first
+              {roles.length > ROLES_SHOWN &&
+                `. Top ${ROLES_SHOWN} of ${formatNumber(roles.length)} roles`}
+              .
             </CardDescription>
           </CardHeader>
           <CardContent>
             {roles.length ? (
-              <Suspense
-                fallback={<Skeleton className="aspect-2/1 min-h-56 w-full" />}
-              >
-                <RoleScoreChart data={roles} />
-              </Suspense>
+              <ul className="space-y-3">
+                {topRoles(roles, ROLES_SHOWN).map((role, index) => (
+                  <li key={index} className="space-y-1.5">
+                    <div className="flex justify-between gap-3 text-sm">
+                      <span className="truncate">{role.role}</span>
+                      <span className="shrink-0 text-muted-foreground">
+                        <span className="font-medium text-foreground tabular-nums">
+                          {role.avg_score === null
+                            ? "—"
+                            : Math.round(role.avg_score)}
+                        </span>
+                        {" · "}
+                        {formatNumber(role.total_candidates)}{" "}
+                        {role.total_candidates === 1
+                          ? "candidate"
+                          : "candidates"}
+                      </span>
+                    </div>
+                    {role.avg_score !== null && (
+                      <Progress
+                        value={Math.min(role.avg_score, 100)}
+                        aria-label={`${role.role}, average score`}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
             ) : (
               <EmptyState
                 title="No interviews yet"
@@ -72,13 +98,17 @@ export function InterviewSection() {
           <CardContent className="space-y-6">
             {ratio ? (
               <>
-                <p className="text-4xl font-semibold text-brand-text tabular-nums">
-                  {ratio.pass_percentage}%
+                <p className="text-4xl font-semibold tracking-tight text-brand-text">
+                  {ratio.pass_percentage === null
+                    ? "—"
+                    : `${Math.round(ratio.pass_percentage)}%`}
                 </p>
-                <Progress
-                  value={ratio.pass_percentage}
-                  aria-label="Pass rate"
-                />
+                {ratio.pass_percentage !== null && (
+                  <Progress
+                    value={ratio.pass_percentage}
+                    aria-label="Pass rate"
+                  />
+                )}
                 <dl className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <dt className="text-muted-foreground">Passed</dt>
@@ -106,12 +136,5 @@ export function InterviewSection() {
     )
   }
 
-  return (
-    <DashboardSection
-      title="AI interviews"
-      description="How candidates perform in AI-led interviews."
-    >
-      {content}
-    </DashboardSection>
-  )
+  return <DashboardSection title="AI interviews">{content}</DashboardSection>
 }

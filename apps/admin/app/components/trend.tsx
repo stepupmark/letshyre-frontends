@@ -15,7 +15,7 @@ export function Trend({
   const Icon = up ? ArrowUpRight : ArrowDownRight
 
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex items-center gap-1 align-top">
       <span
         className={cn(
           "inline-flex items-center font-medium tabular-nums",

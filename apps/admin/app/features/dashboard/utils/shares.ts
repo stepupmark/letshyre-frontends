@@ -1,4 +1,5 @@
 import type { Share } from "../schemas/dashboard.schema"
+import { total } from "./total"
 
 function titleCase(value: string) {
   return value
@@ -18,7 +19,7 @@ const keyOf = (name: string) =>
 
 /** Merges near-duplicates like "React" / "react" / "Reacts" and sorts by count. */
 export function toShares(
-  items: { name: string; count: number; percentage: number }[]
+  items: { name: string; count: number | null; percentage: number | null }[]
 ): Share[] {
   const names = new Set(items.map((item) => keyOf(item.name)))
   const merged = new Map<string, Share>()
@@ -29,8 +30,8 @@ export function toShares(
     const key = names.has(singular) ? singular : name
     const existing = merged.get(key)
     if (existing) {
-      existing.count += item.count
-      existing.percentage += item.percentage
+      existing.count = total([existing.count, item.count])
+      existing.percentage = total([existing.percentage, item.percentage])
     } else {
       merged.set(key, {
         label: titleCase(item.name),
@@ -42,7 +43,10 @@ export function toShares(
   return [...merged.values()]
     .map((share) => ({
       ...share,
-      percentage: Math.round(share.percentage * 10) / 10,
+      percentage:
+        share.percentage === null
+          ? null
+          : Math.round(share.percentage * 10) / 10,
     }))
-    .sort((a, b) => b.count - a.count)
+    .sort((a, b) => (b.count ?? -1) - (a.count ?? -1))
 }

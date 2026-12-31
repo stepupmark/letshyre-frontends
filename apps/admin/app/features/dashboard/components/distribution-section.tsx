@@ -34,7 +34,7 @@ function ShareCard({
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>
-          {top
+          {top && top.percentage !== null
             ? `${top.label} leads with ${top.percentage}% of candidates.`
             : "Share of candidates."}
         </CardDescription>
@@ -63,13 +63,16 @@ function ShareCard({
                 <div className="flex justify-between gap-3 text-sm">
                   <span className="truncate">{share.label}</span>
                   <span className="text-muted-foreground tabular-nums">
-                    {share.percentage}% · {formatNumber(share.count)}
+                    {share.percentage === null ? "—" : `${share.percentage}%`} ·{" "}
+                    {formatNumber(share.count)}
                   </span>
                 </div>
-                <Progress
-                  value={Math.min(share.percentage, 100)}
-                  aria-label={`${share.label}, ${share.percentage}% of candidates`}
-                />
+                {share.percentage !== null && (
+                  <Progress
+                    value={Math.min(share.percentage, 100)}
+                    aria-label={`${share.label}, ${share.percentage}% of candidates`}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -84,10 +87,7 @@ export function DistributionSection() {
   const technologies = useQuery(dashboardQueries.technologies())
 
   return (
-    <DashboardSection
-      title="Candidates"
-      description="What candidates on the platform know and work with."
-    >
+    <DashboardSection title="Skills">
       <div className="grid gap-4 lg:grid-cols-2">
         <ShareCard title="Top skills" query={skills} />
         <ShareCard title="Top technologies" query={technologies} />

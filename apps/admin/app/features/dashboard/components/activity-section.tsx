@@ -37,39 +37,39 @@ export function ActivitySection({
   // twice the range: the chart shows the latest half, the trend compares it with the first
   const daily = useQuery(dashboardQueries.dailyActivity(range * 2))
   const loading = summary.isPending
-  const activity = daily.data ? splitActivity(daily.data, range) : null
+  const activity = daily.data
+    ? splitActivity(daily.data.rows, daily.data.days / 2)
+    : null
   const change = activity?.change ?? null
 
   return (
-    <DashboardSection
-      title="Candidate activity"
-      description="Candidates who used the platform."
-    >
-      {!summary.isError && (
-        <KpiStrip
-          loading={loading}
-          items={[
-            {
-              label: "Active today",
-              value: formatNumber(summary.data?.today_active),
-            },
-            {
-              label: "This week",
-              value: formatNumber(summary.data?.weekly_active),
-            },
-            {
-              label: "This month",
-              value: formatNumber(summary.data?.monthly_active),
-            },
-          ]}
-        />
-      )}
+    <DashboardSection title="Candidate activity">
+      <KpiStrip
+        lead
+        loading={loading}
+        error={summary.error}
+        onRetry={() => void summary.refetch()}
+        items={[
+          {
+            label: "Active today",
+            value: formatNumber(summary.data?.today_active),
+          },
+          {
+            label: "This week",
+            value: formatNumber(summary.data?.weekly_active),
+          },
+          {
+            label: "This month",
+            value: formatNumber(summary.data?.monthly_active),
+          },
+        ]}
+      />
       <Card>
         <CardHeader>
           <CardTitle>Daily active candidates</CardTitle>
           <CardDescription>
             Over the last {days} days
-            {change !== null && (
+            {change !== null && !daily.isPlaceholderData && (
               <>
                 {" · "}
                 <Trend change={change} label={`on the previous ${days} days`} />
@@ -100,12 +100,15 @@ export function ActivitySection({
               onRetry={() => void daily.refetch()}
             />
           ) : !activity ? (
-            <Skeleton className="aspect-3/1 min-h-56 w-full" />
+            <Skeleton className="h-60 w-full" />
           ) : (
-            <Suspense
-              fallback={<Skeleton className="aspect-3/1 min-h-56 w-full" />}
-            >
-              <ActivityChart data={activity.shown} />
+            <Suspense fallback={<Skeleton className="h-60 w-full" />}>
+              <div
+                aria-busy={daily.isPlaceholderData}
+                className="aria-busy:opacity-50"
+              >
+                <ActivityChart data={activity.shown} />
+              </div>
             </Suspense>
           )}
         </CardContent>

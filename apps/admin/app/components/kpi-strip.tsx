@@ -17,12 +17,15 @@ export interface Kpi {
 // under the strip's border, so a second row still divides cleanly
 export function KpiStrip({
   items,
+  lead = false,
   loading = false,
   error,
   onRetry,
   className,
 }: {
   items: Kpi[]
+  /** Makes the first figure larger and wider than the rest. */
+  lead?: boolean
   loading?: boolean
   error?: unknown
   onRetry?: () => void
@@ -43,18 +46,19 @@ export function KpiStrip({
       className={cn(
         "grid overflow-hidden rounded-lg border",
         items.length === 2 && "grid-cols-2",
-        items.length === 3 && "grid-cols-3",
+        items.length === 3 && (lead ? "grid-cols-4" : "grid-cols-3"),
         items.length === 4 && "grid-cols-4",
         items.length === 5 && "grid-cols-5",
-        items.length >= 6 && "grid-cols-3 2xl:grid-cols-6",
+        items.length >= 6 && "grid-cols-3",
         className
       )}
     >
-      {items.map((kpi) => (
+      {items.map((kpi, index) => (
         <div
           key={kpi.label}
           className={cn(
-            "relative -ms-px -mt-px min-w-0 border-s border-t px-4 py-3",
+            "relative -ms-px -mt-px flex min-w-0 flex-col border-s border-t px-4 py-3",
+            lead && (index === 0 ? "col-span-2" : "justify-end"),
             kpi.href && "focus-within:bg-muted/50 hover:bg-muted/50"
           )}
         >
@@ -70,7 +74,13 @@ export function KpiStrip({
               kpi.label
             )}
           </dt>
-          <dd className="mt-1 text-2xl font-semibold text-brand-text tabular-nums">
+          <dd
+            className={cn(
+              "mt-1 font-semibold tracking-tight text-brand-text",
+              !lead && "text-2xl",
+              lead && (index === 0 ? "text-3xl" : "text-xl")
+            )}
+          >
             {loading ? <Skeleton className="h-8 w-20" /> : kpi.value}
           </dd>
           {kpi.hint && !loading && (

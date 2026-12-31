@@ -9,6 +9,3 @@ export const RevenueChart = lazy(() =>
 export const ActivityChart = lazy(() =>
   charts().then((m) => ({ default: m.ActivityChart }))
 )
-export const RoleScoreChart = lazy(() =>
-  charts().then((m) => ({ default: m.RoleScoreChart }))
-)

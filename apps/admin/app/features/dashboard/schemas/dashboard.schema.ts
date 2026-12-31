@@ -2,7 +2,16 @@ import { z } from "zod"
 
 import { envelope } from "@/lib/schemas"
 
-const amount = z.coerce.number().catch(0)
+// null when the API leaves a figure out, so the page can say "—" instead of 0
+const amount = z
+  .union([z.number(), z.string()])
+  .nullish()
+  .transform((value) => {
+    if (value === null || value === undefined || value === "") return null
+    const number = Number(value)
+    return Number.isFinite(number) ? number : null
+  })
+  .catch(null)
 
 const revenueSummarySchema = z.object({
   total_revenue: amount,
@@ -13,6 +22,8 @@ const revenueSummarySchema = z.object({
   avg_order_value: amount,
   total_credits_sold: amount,
 })
+
+export type RevenueSummary = z.infer<typeof revenueSummarySchema>
 
 // this endpoint has answered both wrapped and bare over time
 export const revenueSummaryResponseSchema = z.union([
@@ -74,6 +85,6 @@ export type ActivityRange = (typeof ACTIVITY_RANGES)[number]
 
 export interface Share {
   label: string
-  count: number
-  percentage: number
+  count: number | null
+  percentage: number | null
 }

@@ -29,7 +29,16 @@ export { RouteErrorBoundary as ErrorBoundary } from "@/components/feedback/route
 export default function Dashboard() {
   const kyc = useQuery(kycQueries.pendingCount())
 
-  return <DashboardPage pending={{ kyc: kyc.data, loading: kyc.isPending }} />
+  return (
+    <DashboardPage
+      pending={{
+        kyc: kyc.data,
+        loading: kyc.isPending,
+        error: kyc.error,
+        onRetry: () => void kyc.refetch(),
+      }}
+    />
+  )
 }
 
 export { shouldRevalidate } from "@/lib/search-params"

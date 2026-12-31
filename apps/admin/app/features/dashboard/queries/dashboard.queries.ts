@@ -27,7 +27,10 @@ export const dashboardQueries = {
   monthlyRevenue: (year: number) =>
     queryOptions({
       queryKey: dashboardKeys.monthlyRevenue(year),
-      queryFn: ({ signal }) => dashboardService.monthlyRevenue(year, signal),
+      queryFn: async ({ signal }) => ({
+        year,
+        rows: await dashboardService.monthlyRevenue(year, signal),
+      }),
       staleTime: FIVE_MINUTES,
       placeholderData: keepPreviousData,
     }),
@@ -58,7 +61,10 @@ export const dashboardQueries = {
   dailyActivity: (days: number) =>
     queryOptions({
       queryKey: dashboardKeys.dailyActivity(days),
-      queryFn: ({ signal }) => dashboardService.dailyActivity(days, signal),
+      queryFn: async ({ signal }) => ({
+        days,
+        rows: await dashboardService.dailyActivity(days, signal),
+      }),
       staleTime: FIVE_MINUTES,
       placeholderData: keepPreviousData,
     }),

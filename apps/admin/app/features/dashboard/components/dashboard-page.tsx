@@ -28,8 +28,8 @@ export function DashboardPage({ pending }: { pending: PendingReview }) {
             setParams({ days: next })
           }}
         />
-        <DistributionSection />
         <InterviewSection />
+        <DistributionSection />
       </div>
     </>
   )

@@ -16,7 +16,7 @@ import {
 
 import {
   formatCompactCurrency,
-  formatCurrency,
+  formatAmount,
   formatShortDate,
 } from "@/lib/format"
 
@@ -28,22 +28,15 @@ const activityConfig = {
   active_count: { label: "Active candidates", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
-const scoreConfig = {
-  avg_score: { label: "Average score", color: "var(--chart-1)" },
-} satisfies ChartConfig
-
 export function RevenueChart({
   data,
   onMonthClick,
 }: {
-  data: { month: string; revenue: number }[]
+  data: { month: string; revenue: number | null }[]
   onMonthClick?: (month: number) => void
 }) {
   return (
-    <ChartContainer
-      config={revenueConfig}
-      className="aspect-3/1 min-h-56 w-full"
-    >
+    <ChartContainer config={revenueConfig} className="aspect-auto h-60 w-full">
       <BarChart data={data} margin={{ left: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -61,7 +54,9 @@ export function RevenueChart({
         <ChartTooltip
           content={
             <ChartTooltipContent
-              formatter={(value) => formatCurrency(Number(value))}
+              formatter={(value) =>
+                formatAmount(typeof value === "number" ? value : null)
+              }
             />
           }
         />
@@ -80,13 +75,10 @@ export function RevenueChart({
 export function ActivityChart({
   data,
 }: {
-  data: { date: string; active_count: number }[]
+  data: { date: string; active_count: number | null }[]
 }) {
   return (
-    <ChartContainer
-      config={activityConfig}
-      className="aspect-3/1 min-h-56 w-full"
-    >
+    <ChartContainer config={activityConfig} className="aspect-auto h-60 w-full">
       <AreaChart data={data} margin={{ left: 8, right: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis
@@ -119,32 +111,6 @@ export function ActivityChart({
           stroke="var(--color-active_count)"
         />
       </AreaChart>
-    </ChartContainer>
-  )
-}
-
-export function RoleScoreChart({
-  data,
-}: {
-  data: { role: string; avg_score: number }[]
-}) {
-  // recharts spreads each row onto its bar, and a `role` field becomes an invalid ARIA role
-  const rows = data.map(({ role, avg_score }) => ({ name: role, avg_score }))
-  return (
-    <ChartContainer config={scoreConfig} className="aspect-2/1 min-h-56 w-full">
-      <BarChart data={rows} layout="vertical" margin={{ left: 8 }}>
-        <CartesianGrid horizontal={false} />
-        <XAxis type="number" domain={[0, 100]} hide />
-        <YAxis
-          type="category"
-          dataKey="name"
-          tickLine={false}
-          axisLine={false}
-          width={120}
-        />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="avg_score" fill="var(--color-avg_score)" radius={4} />
-      </BarChart>
     </ChartContainer>
   )
 }
