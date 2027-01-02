@@ -1,3 +1,4 @@
+import { testGuide } from "./localized-guides.ts"
 import { expect, test } from "./fixtures.ts"
 
 const URL = "/en/employer-guide"
@@ -24,20 +25,14 @@ test("chapter list jumps to a chapter and marks it", async ({ page }) => {
   }
 })
 
-test("ships FAQ JSON-LD and is published in English only", async ({
-  request,
-}) => {
-  const html = await (await request.get(URL)).text()
-  expect(html).toContain('"@type":"FAQPage"')
-  expect(html).not.toMatch(/hreflang="hi"/)
-})
+testGuide("employerGuide")
 
-test("footer links the guide only where it is published", async ({ page }) => {
+test("footer links the guide in the current language", async ({ page }) => {
   const footer = page.getByRole("contentinfo")
   await page.goto("/en/pricing")
   await expect(
     footer.getByRole("link", { name: "Employer guide" })
   ).toBeVisible()
   await page.goto("/hi/about")
-  await expect(footer.locator('a[href$="/employer-guide"]')).toHaveCount(0)
+  await expect(footer.locator('a[href="/hi/employer-guide"]')).toBeVisible()
 })

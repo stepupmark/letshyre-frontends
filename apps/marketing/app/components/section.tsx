@@ -96,7 +96,7 @@ export function PageHeader({
             "flex flex-col gap-4",
             centered && "items-center text-center",
             masthead && "gap-5",
-            guide && "gap-3 sm:gap-4"
+            guide && "gap-3 wrap-anywhere sm:gap-4"
           )}
         >
           {eyebrow && (
@@ -115,7 +115,7 @@ export function PageHeader({
               art ? "max-w-xl" : "max-w-3xl",
               centered && "lg:max-w-none",
               guide &&
-                "text-[clamp(2rem,9vw,2.25rem)]/display lg:text-[3.5rem]/[1.08] max-sm:[&>span]:block"
+                "text-[clamp(2rem,9vw,2.25rem)]/display long-words:max-sm:text-3xl long-words:max-sm:[&>span]:text-brand-text lg:text-[3.5rem]/display max-sm:max-w-full max-sm:[&>span]:block"
             )}
           >
             {title}

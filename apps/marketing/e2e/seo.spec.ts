@@ -23,7 +23,6 @@ const baseline = JSON.parse(
 // pages the old site served under another path, compared under their new one
 const RENAMED: Readonly<Record<string, string>> = {
   "/policy": "/privacy-policy",
-  "/how-it-works-interview": "/interview-guide",
 }
 
 const before = new Map(

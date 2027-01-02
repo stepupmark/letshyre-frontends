@@ -32,7 +32,7 @@ export function NewsletterForm() {
   return (
     <div
       ref={box}
-      className="grid gap-4 rounded-xl border bg-muted/30 p-4 sm:p-6 md:grid-cols-2 md:items-center md:gap-8"
+      className="grid grid-cols-1 gap-4 rounded-xl border bg-muted/30 p-4 wrap-anywhere sm:p-6 md:grid-cols-2 md:items-center md:gap-8"
     >
       <div className="flex flex-col gap-1">
         <h2 id={`${id}-title`} className="text-lg font-semibold tracking-tight">

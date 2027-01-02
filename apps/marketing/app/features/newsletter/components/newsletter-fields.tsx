@@ -53,7 +53,7 @@ export function NewsletterFields({
           <Button
             type="submit"
             size="lg"
-            className="site-action"
+            className="site-action h-auto max-w-full py-2 whitespace-normal"
             disabled={!onSubmit || pending}
           >
             {pending && <Spinner aria-hidden />}

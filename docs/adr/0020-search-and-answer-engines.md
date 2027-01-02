@@ -56,7 +56,7 @@ what crawlers get (most AI crawlers don't run JS), found what was still wrong:
 - The Organization carries `legalName`, `foundingDate`, `founder`, `address` and `telephone`. They
   come from `app/lib/company.ts`, which the About page and `llms.txt` also read, so the markup
   matches the page. Names and the address aren't translated. Added 2026-12-23.
-- Pages in `UNLISTED_PAGES` (previews and retiring pages) and pages in locales not yet reviewed are
+- Pages in locales not yet reviewed are
   `noindex` and stay out of the sitemap, hreflang and `llms.txt` (ADR 0007).
 - The app's shell carries a title and a link preview with no personal data. App pages stay
   `noindex` and crawlable, since crawlers must fetch a page to see its `noindex`; they have no

@@ -2,10 +2,8 @@
   "skipToContent": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
   "copyright": "© {{year}} LetsHyre. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
   "nav": {
-    "interviewGuide": "ಸಂದರ್ಶನ ಮಾರ್ಗದರ್ಶಿ",
     "employerGuide": "ಉದ್ಯೋಗದಾತರಿಗೆ ಮಾರ್ಗದರ್ಶಿ",
     "candidateGuide": "ಅಭ್ಯರ್ಥಿಗಳಿಗೆ ಮಾರ್ಗದರ್ಶಿ",
-    "interviewGuideDesc": "AI ಸಂದರ್ಶನದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಹಂತ ಹಂತದ ಮಾರ್ಗದರ್ಶಿ",
     "employerGuideDesc": "ನೋಂದಣಿಯಿಂದ ಕಿರುಪಟ್ಟಿ ಸಿದ್ಧಪಡಿಸುವವರೆಗೆ LetsHyre ನಲ್ಲಿ ನೇಮಕಾತಿ ಹೇಗೆ ನಡೆಯುತ್ತದೆ",
     "candidateGuideDesc": "ನೋಂದಣಿಯಿಂದ ಸಂದರ್ಶನದ ದಿನದವರೆಗೆ LetsHyre ನಿಮಗೆ ಹೇಗೆ ನೆರವಾಗುತ್ತದೆ",
     "pricing": "ಬೆಲೆಗಳು",
@@ -41,7 +39,6 @@
       "youtube": "YouTube ನಲ್ಲಿ LetsHyre"
     },
     "links": {
-      "interviewGuide": "ಸಂದರ್ಶನ ಮಾರ್ಗದರ್ಶಿ",
       "employerGuide": "ಉದ್ಯೋಗದಾತರಿಗೆ ಮಾರ್ಗದರ್ಶಿ",
       "candidateGuide": "ಅಭ್ಯರ್ಥಿಗಳಿಗೆ ಮಾರ್ಗದರ್ಶಿ",
       "downloadApp": "ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
@@ -80,7 +77,6 @@
     "goHome": "ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",
     "goBack": "ಹಿಂದಕ್ಕೆ ಹೋಗಿ",
     "inEnglish": "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಓದಿ",
-    "moved": "ಅದರ ಹೊಸ ಪುಟಕ್ಕೆ ಹೋಗಿ",
     "report": "ಈ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡಬೇಕು ಎಂದು ಅನಿಸುತ್ತದೆಯೇ? <report>ನಮಗೆ ತಿಳಿಸಿ</report>.",
     "reportSubject": "letshyre.ai ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸದ ಲಿಂಕ್"
   },

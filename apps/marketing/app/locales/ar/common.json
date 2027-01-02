@@ -2,10 +2,8 @@
   "skipToContent": "الانتقال إلى المحتوى الرئيسي",
   "copyright": "© {{year}} LetsHyre. جميع الحقوق محفوظة.",
   "nav": {
-    "interviewGuide": "دليل المقابلة",
     "employerGuide": "دليل صاحب العمل",
     "candidateGuide": "دليل المرشح",
-    "interviewGuideDesc": "كيف تجري مقابلة الذكاء الاصطناعي خطوة بخطوة",
     "employerGuideDesc": "خطوات التوظيف على LetsHyre، من التسجيل إلى القائمة المختصرة",
     "candidateGuideDesc": "كيف تستفيد من LetsHyre، من التسجيل إلى يوم المقابلة",
     "pricing": "الأسعار",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre على YouTube"
     },
     "links": {
-      "interviewGuide": "دليل المقابلة",
       "employerGuide": "دليل صاحب العمل",
       "candidateGuide": "دليل المرشح",
       "downloadApp": "تنزيل التطبيق",
@@ -80,7 +77,6 @@
     "goHome": "الذهاب إلى الصفحة الرئيسية",
     "goBack": "رجوع",
     "inEnglish": "اقرأها بالإنجليزية",
-    "moved": "انتقل إلى صفحتها الجديدة",
     "report": "هل تعتقد أن هذا الرابط يجب أن يعمل؟ <report>أخبرنا</report>.",
     "reportSubject": "رابط معطّل على letshyre.ai"
   },

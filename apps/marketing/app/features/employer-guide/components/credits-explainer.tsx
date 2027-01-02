@@ -60,7 +60,9 @@ export function CreditsExplainer() {
               className="flex items-baseline justify-between gap-4 border-b border-dashed py-2"
             >
               <dt className="text-muted-foreground">{row.label}</dt>
-              <dd className="font-medium tabular-nums">{row.value}</dd>
+              <dd dir="ltr" className="shrink-0 font-medium tabular-nums">
+                {row.value}
+              </dd>
             </div>
           ))}
           <div className="flex items-baseline justify-between gap-4 pt-3">

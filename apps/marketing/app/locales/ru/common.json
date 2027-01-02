@@ -2,10 +2,8 @@
   "skipToContent": "Перейти к основному содержимому",
   "copyright": "© {{year}} LetsHyre. Все права защищены.",
   "nav": {
-    "interviewGuide": "Гид по интервью",
     "employerGuide": "Руководство для работодателей",
     "candidateGuide": "Руководство для кандидатов",
-    "interviewGuideDesc": "Как пройти ИИ-интервью, шаг за шагом",
     "employerGuideDesc": "Как нанимать в LetsHyre: от регистрации до шорт-листа",
     "candidateGuideDesc": "Как LetsHyre работает для вас: от регистрации до дня интервью",
     "pricing": "Цены",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre на YouTube"
     },
     "links": {
-      "interviewGuide": "Гид по интервью",
       "employerGuide": "Руководство для работодателей",
       "candidateGuide": "Руководство для кандидатов",
       "downloadApp": "Скачать приложение",
@@ -80,7 +77,6 @@
     "goHome": "На главную",
     "goBack": "Назад",
     "inEnglish": "Читать на английском",
-    "moved": "Перейти на новую страницу",
     "report": "Считаете, что ссылка должна работать? <report>Сообщите нам</report>.",
     "reportSubject": "Нерабочая ссылка на letshyre.ai"
   },

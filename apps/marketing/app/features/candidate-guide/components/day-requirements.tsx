@@ -15,7 +15,7 @@ export function DayRequirements() {
       <h3 className="text-lg font-semibold tracking-tight text-brand-text">
         {t("requirements.title")}
       </h3>
-      <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm">
             <span

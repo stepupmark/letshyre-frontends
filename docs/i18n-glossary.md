@@ -33,13 +33,13 @@ Write digits as 0–9 in every language, including Bengali.
 | Profile, resume, shortlist       | Distinguish account details, the candidate's document and the employer's saved selection.            |
 | Address, email address           | Use the general postal address label unless the field specifically asks for email or street details. |
 | Terms and conditions             | Match the document heading in the footer, page title and breadcrumb.                                 |
-| Download the app                 | Use the same action in the footer and interview guide.                                               |
+| Download the app                 | Use the same action in the footer and candidate guide.                                               |
 
 ## Checking a change
 
 Run `pnpm i18n:check` for blocking checks and `node tooling/i18n/quality.ts` for the JSON report. Pass `app` or `marketing` to report on one project. Use a full Git checkout for history. CI publishes the report as `i18n-quality`.
 
-- **ready** describes a namespace's structural completeness. The two marketing audience guides are intentionally English-only.
+- **ready** describes a namespace's structural completeness.
 - **stale** lists keys whose English changed more recently than the translation. Check meaning in context. Keep a correct translation even when the history flag remains.
 - **possibleEnglish** identifies identical strings for inspection. Shared words and example names can be valid.
 - **review** tracks the project's release approval separately. English is the source.
@@ -50,7 +50,7 @@ Keep interpolation variables and their occurrence counts. Tags such as `<0>` and
 
 After native review, update the project's existing list in `apps/app/app/locales/reviewed.json` or `apps/marketing/app/lib/pages.ts`. In the same change add a record under the project and language code in `tooling/i18n/reviews.json`. Copy the locale's `revisions` from the report. Include `reviewer` and `date` (YYYY-MM-DD).
 
-The revisions cover every namespace except the two English-only guides. When the English or the translation of a namespace changes, CI's report shows the review as `expired` and deployment stops, naming the namespaces. Have a native speaker check those, then copy their new revisions and update the reviewer and date. The other revisions stay as they are.
+The revisions cover every namespace. When the English or the translation of a namespace changes, CI's report shows the review as `expired` and deployment stops, naming the namespaces. Have a native speaker check those, then copy their new revisions and update the reviewer and date. The other revisions stay as they are.
 
 Run `node tooling/i18n/quality.ts --verify` to check the records. Never refresh a record solely to clear a failed check.
 

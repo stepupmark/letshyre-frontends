@@ -2,10 +2,8 @@
   "skipToContent": "Skip to main content",
   "copyright": "© {{year}} LetsHyre. All rights reserved.",
   "nav": {
-    "interviewGuide": "Interview Guide",
     "employerGuide": "Employer Guide",
     "candidateGuide": "Candidate Guide",
-    "interviewGuideDesc": "How to take your AI interview, step by step",
     "employerGuideDesc": "How hiring on LetsHyre works, from sign-up to shortlist",
     "candidateGuideDesc": "How LetsHyre works for you, from sign-up to interview day",
     "pricing": "Pricing",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre on YouTube"
     },
     "links": {
-      "interviewGuide": "Interview guide",
       "employerGuide": "Employer guide",
       "candidateGuide": "Candidate guide",
       "downloadApp": "Download the app",
@@ -80,7 +77,6 @@
     "goHome": "Go to home",
     "goBack": "Go back",
     "inEnglish": "Read it in English",
-    "moved": "Go to its new page",
     "report": "Think this link should work? <report>Tell us</report>.",
     "reportSubject": "Broken link on letshyre.ai"
   },

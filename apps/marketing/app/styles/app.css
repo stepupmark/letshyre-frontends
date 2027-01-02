@@ -460,13 +460,6 @@
   }
 }
 
-/* face scan line, a few passes */
-@utility scan {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: scan 1.8s ease-in-out 3 alternate;
-  }
-}
-
 /* a step's panel arriving: a short fade and lift, so the change reads as a swap */
 @utility swap-in {
   @media (prefers-reduced-motion: no-preference) {
@@ -662,15 +655,6 @@
   to {
     opacity: 0.6;
     translate: 0 2.5rem;
-  }
-}
-
-@keyframes scan {
-  from {
-    translate: 0 -34px;
-  }
-  to {
-    translate: 0 34px;
   }
 }
 

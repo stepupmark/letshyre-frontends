@@ -2,10 +2,8 @@
   "skipToContent": "मुख्य सामग्री पर जाएँ",
   "copyright": "© {{year}} LetsHyre. सर्वाधिकार सुरक्षित।",
   "nav": {
-    "interviewGuide": "इंटरव्यू गाइड",
     "employerGuide": "नियोक्ता गाइड",
     "candidateGuide": "उम्मीदवार गाइड",
-    "interviewGuideDesc": "AI इंटरव्यू देने की चरणबद्ध जानकारी",
     "employerGuideDesc": "साइन-अप से शॉर्टलिस्ट तक, LetsHyre पर भर्ती कैसे होती है",
     "candidateGuideDesc": "साइन-अप से इंटरव्यू के दिन तक, LetsHyre आपके लिए कैसे काम करता है",
     "pricing": "कीमतें",
@@ -41,7 +39,6 @@
       "youtube": "YouTube पर LetsHyre"
     },
     "links": {
-      "interviewGuide": "इंटरव्यू गाइड",
       "employerGuide": "नियोक्ता गाइड",
       "candidateGuide": "उम्मीदवार गाइड",
       "downloadApp": "ऐप डाउनलोड करें",
@@ -80,7 +77,6 @@
     "goHome": "होम पर जाएँ",
     "goBack": "वापस जाएँ",
     "inEnglish": "इसे अंग्रेज़ी में पढ़ें",
-    "moved": "इसके नए पेज पर जाएँ",
     "report": "लगता है यह लिंक काम करना चाहिए? <report>हमें बताएँ</report>।",
     "reportSubject": "letshyre.ai पर काम न करने वाला लिंक"
   },

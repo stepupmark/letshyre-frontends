@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Gids voor kandidaten – LetsHyre | letshyre.ai",
+    "description": "Lees hoe u bij LetsHyre een profiel maakt, documenten toevoegt, de desktopapp installeert en de controles voor uw AI-interview doorloopt.",
+    "name": "Gids voor kandidaten · LetsHyre",
+    "schemaDescription": "Lees hoe u bij LetsHyre een profiel maakt, documenten toevoegt, de desktopapp installeert en de controles voor uw AI-interview doorloopt.",
+    "crumb": "Gids voor kandidaten",
+    "audience": "Kandidaten"
+  },
+  "title": "Bereid u voor op uw <hl>AI-interview</hl>",
+  "intro": "Stel uw profiel en de Windows-app in. Test camera en microfoon en lees hoe het interview verloopt en wat werkgevers daarna zien.",
+  "readTime": "8 hoofdstukken · 12 min leestijd",
+  "beforeStart": "Voordat u begint",
+  "register": "Kandidatenaccount aanmaken",
+  "download": "Downloaden voor Windows",
+  "toc": {
+    "label": "In deze gids",
+    "backToTop": "Terug naar boven",
+    "faq": "Vragen"
+  },
+  "phases": {
+    "join": "Aanmelden bij LetsHyre",
+    "prepare": "Voorbereiding",
+    "interview": "Tijdens en na het interview"
+  },
+  "ready": {
+    "title": "Wat u alvast kunt klaarleggen",
+    "description": "Met deze gegevens rondt u de aanmelding en uw profiel in ongeveer 10 minuten af.",
+    "items": {
+      "contact": {
+        "title": "E-mail en mobiel",
+        "desc": "Een e-mailadres dat u vaak bekijkt en een Indiaas mobiel nummer van 10 cijfers. We sturen naar beide een code."
+      },
+      "aadhaar": {
+        "title": "Aadhaar-nummer",
+        "desc": "De 12 cijfers op uw kaart dienen voor de identiteitscontrole. Werkgevers zien ze nooit."
+      },
+      "photo": {
+        "title": "Duidelijke portretfoto",
+        "desc": "Maak een foto of upload een recente, goed belichte foto als JPG, PNG of WebP tot 5 MB."
+      },
+      "letters": {
+        "title": "Documenten (optioneel)",
+        "desc": "Ontslagbrief, werkervaringsverklaring en bevestiging van uitdiensttreding of aanbod. PDF of Word, elk maximaal 5 MB."
+      },
+      "resume": {
+        "title": "Uw cv",
+        "desc": "Een PDF- of Word-bestand tot 5 MB. Scans en beveiligde bestanden zijn vaak onleesbaar."
+      },
+      "computer": {
+        "title": "Een Windows-computer",
+        "desc": "Zorg voor een camera, microfoon en stabiele verbinding. <reqs>Bekijk de volledige checklist</reqs>."
+      }
+    }
+  },
+  "chapter": "Hoofdstuk {{number}}",
+  "important": "Belangrijk",
+  "goodToKnow": "Goed om te weten",
+  "chapters": {
+    "account": {
+      "title": "Maak uw kandidatenaccount",
+      "lead": "Aanmelden duurt ongeveer 2 minuten. We controleren het e-mailadres en mobiele nummer waarmee LetsHyre en werkgevers u bereiken.",
+      "note": "Bewaar uw inloggegevens veilig. U gebruikt ze op de dag van het interview in de desktopapp."
+    },
+    "profile": {
+      "title": "Stel uw profiel in",
+      "lead": "Werkgevers zien uw profiel naast uw scorekaart. De 6 stappen duren ongeveer 8 minuten. Hier volgen de eerste 3.",
+      "note": "Uw antwoorden worden op dit apparaat bewaard. U kunt later doorgaan. Uw Aadhaar-nummer blijft privé."
+    },
+    "documents": {
+      "title": "Documenten · Cv",
+      "lead": "Onderbouw uw werkervaring en geef de gewenste functie aan de AI door. Alleen werkgevers die uw profiel ontgrendelen kunnen uw documenten openen.",
+      "note": "Lukt het niet met een gescand of beveiligd cv? Exporteer een PDF uit Word of Google Docs."
+    },
+    "app": {
+      "title": "Download de desktopapp",
+      "lead": "Het interview vindt plaats in de desktopapp van LetsHyre. Die beveiligt de hele sessie en houdt toezicht. Een browser volstaat niet.",
+      "note": "U hebt in totaal 3 pogingen. Elke poging telt. Kies een rustig moment en een ruimte met stabiel internet."
+    },
+    "checks": {
+      "title": "Controles doorlopen",
+      "lead": "Bij het starten volgen 4 korte controles van uw identiteit en de voorwaarden voor een eerlijk interview.",
+      "note": "Gebruik voor de stemopname dezelfde kamer en microfoon. Lawaai of een andere headset bemoeilijkt de vergelijking."
+    },
+    "role": {
+      "title": "Kies uw functie",
+      "lead": "Kies voor elk interview één functie.",
+      "note": "U hebt in totaal 3 pogingen, ongeacht de functie. Elke poging telt. Begin pas als u er klaar voor bent."
+    },
+    "interview": {
+      "title": "Rond uw AI-interview af",
+      "lead": "Het interview opent op volledig scherm. Via de camera en het scherm wordt voortdurend toezicht gehouden.",
+      "note": "Blijf in het venster. Het verlaten ervan, wisselen van tabblad of afsluiten van volledig scherm is een overtreding. <rules>Bekijk alle regels</rules>."
+    },
+    "after": {
+      "title": "Wat er nu gebeurt",
+      "lead": "Werkgevers vinden u via uw scorekaart. U kunt ook zelf solliciteren.",
+      "note": "U krijgt nog geen melding als iemand uw profiel ontgrendelt. Werkgevers nemen rechtstreeks contact op. Houd uw telefoon en e-mail in de gaten."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Vul naam en e-mail in",
+      "body": "Open de <reg>registratie voor kandidaten</reg>. Vul uw volledige naam en vaste e-mailadres in. Bevestig het adres met de 6-cijferige code uit de e-mail."
+    },
+    "mobile": {
+      "title": "Bevestig uw mobiele nummer",
+      "body": "Voer uw Indiase mobiele nummer van 10 cijfers en de sms-code in. We gebruiken dit nummer alleen voor belangrijke accountberichten."
+    },
+    "password": {
+      "title": "Kies een wachtwoord",
+      "body": "Kies een wachtwoord en accepteer de voorwaarden en het privacybeleid om uw account te maken."
+    },
+    "onboard": {
+      "title": "Ga naar uw profiel",
+      "body": "Het instellen van uw profiel begint meteen. Rond dit voor het interview af zodat de app uw gezicht met de foto kan vergelijken."
+    },
+    "about": {
+      "title": "Over u",
+      "body": "Vul geslacht, geboortedatum, Aadhaar-nummer, adres, plaats, deelstaat en 6-cijferige postcode in. Solliciteren kan vanaf 18 jaar."
+    },
+    "photo": {
+      "title": "Voeg een duidelijke foto toe",
+      "body": "Maak een foto of upload een JPG, PNG of WebP tot 5 MB. De foto staat naast de scorekaart en wordt vergeleken met een livefoto."
+    },
+    "work": {
+      "title": "Werk en salaris",
+      "body": "Vul uw huidige, gewenste en ideale jaarsalaris in lakh roepies (LPA) in. Uw gewenste salaris moet minstens gelijk zijn aan uw huidige salaris. Uw ideale salaris moet hoger zijn dan uw gewenste salaris. Uw huidige of vorige werkgever en uw laatste werkdag zijn optioneel."
+    },
+    "places": {
+      "title": "Waar u wilt werken",
+      "body": "Kies de sector. Typ elke gewenste werkplaats en druk op Enter. U kunt zoveel plaatsen toevoegen als u wilt."
+    },
+    "letters": {
+      "title": "Ontslagbrief / Getuigschrift",
+      "body": "Beide stukken zijn optioneel. Upload per document een PDF of Word-bestand tot 5 MB. Vervang of verwijder een verkeerd document na de controle."
+    },
+    "proof": {
+      "title": "Bewijs van opzegtermijn",
+      "body": "Ook dit bewijs is optioneel. Kiest u een bevestiging van uitdiensttreding of een aanbod, upload dit dan of kies opnieuw ‘Geen’."
+    },
+    "resume": {
+      "title": "Upload uw cv",
+      "body": "Onze AI haalt uw vaardigheden, ervaring en opleiding uit uw cv en stelt passende functies voor. Dit duurt meestal minder dan een minuut. Klopt er iets niet, upload dan een gecorrigeerd bestand."
+    },
+    "pick": {
+      "title": "Kies de gewenste functie",
+      "body": "Kies een voorstel of licht uw eigen functie kort toe. U ziet welke vaardigheden in het interview aan bod komen."
+    },
+    "review": {
+      "title": "Controleren en afronden",
+      "body": "Controleer alles, pas zo nodig een stap aan en sla uw profiel op."
+    },
+    "computer": {
+      "title": "Een Windows-computer",
+      "body": "Interviews zijn alleen mogelijk in de desktopapp voor Windows. Telefoons en tablets worden niet ondersteund. Een Mac-versie is gepland."
+    },
+    "download": {
+      "title": "Download en installeer",
+      "body": "<dl>Download het installatiebestand</dl>, open het en volg de instructies. Windows kan om bevestiging vragen."
+    },
+    "signIn": {
+      "title": "Log in bij de app",
+      "body": "Meld u bij LetsHyre aan met de gegevens uit hoofdstuk 1. Op het dashboard ziet u uw profiel en resterende pogingen."
+    },
+    "take": {
+      "title": "Begin bij uw dashboard",
+      "body": "Klik op ‘Take Interview’. De app controleert uw computer voordat er iets anders opent."
+    },
+    "security": {
+      "title": "Sluit andere apps",
+      "body": "De beveiligingscontrole zoekt naar apps die een eerlijk interview kunnen verstoren, zoals webbrowsers, schermrecorders, AI-assistenten en videobeltools. Sluit alles wat wordt gemarkeerd om verder te gaan."
+    },
+    "permissions": {
+      "title": "Geef toegang tot camera, microfoon en scherm",
+      "body": "De app vraagt toegang tot uw microfoon, camera en scherm. Alle drie zijn nodig om toezicht te houden op het interview, dus geef toegang wanneer uw computer erom vraagt."
+    },
+    "face": {
+      "title": "Bevestig uw identiteit",
+      "body": "Kijk bij goed licht in de camera. De app vergelijkt een livefoto met uw profielfoto."
+    },
+    "voice": {
+      "title": "Neem uw stem op",
+      "body": "Lees de zin hardop. Elk antwoord wordt vergeleken met deze opname. Bij een afwijkende stem kunt u niet verder."
+    },
+    "keep": {
+      "title": "Behoud de gekozen functie",
+      "body": "De functie uit uw profiel is al gekozen. Ga door als deze nog past."
+    },
+    "change": {
+      "title": "Of kies een andere",
+      "body": "Kies eventueel een andere functie voordat u begint."
+    },
+    "commit": {
+      "title": "Begin uw interview",
+      "body": "De scorekaart geldt voor de gekozen functie. Werkgevers bij wie u solliciteert zien de nieuwste versie."
+    },
+    "rules": {
+      "title": "Lees de regels",
+      "body": "Lees de toezichtregels, bevestig dat u ze hebt gelezen en begrepen en start het interview."
+    },
+    "timer": {
+      "title": "De tijd loopt meteen",
+      "body": "De timer start meteen op volledig scherm. Camera, microfoon en scherm worden opgenomen."
+    },
+    "answer": {
+      "title": "Beantwoord elke vraag",
+      "body": "Het interview opent schermvullend en de schermopname staat aan. Beantwoord elke vraag binnen de tijdslimiet. U kunt tussen vragen wisselen tot de sessietimer afloopt."
+    },
+    "finish": {
+      "title": "Rond af en dien in",
+      "body": "Dien uw antwoorden na afloop in. Houd de verbinding stabiel terwijl de antwoorden en opname voortdurend worden geüpload."
+    },
+    "scorecard": {
+      "title": "Uw scorekaart is klaar",
+      "body": "Na enkele minuten staat uw AI-scorekaart op het dashboard bij de scorekaarten."
+    },
+    "matched": {
+      "title": "AI zoekt passende vacatures",
+      "body": "We koppelen u doorgaans binnen een dag aan nieuwe vacatures. Werkgevers vinden u in hun kandidatenbestand."
+    },
+    "apply": {
+      "title": "Solliciteer op vacatures",
+      "body": "Bij vacatures kunt u in één stap solliciteren en uw sollicitatie volgen tot en met de voorselectie en selectie."
+    },
+    "unlocked": {
+      "title": "Een werkgever ontgrendelt uw profiel",
+      "body": "Een werkgever die uw profiel ontgrendelt, krijgt toegang tot uw contactgegevens, documenten en de opname van het interview en kan rechtstreeks contact met u opnemen."
+    }
+  },
+  "rules": {
+    "title": "Wanneer het interview kan stoppen",
+    "lead": "U ziet dezelfde regels voor de start.",
+    "strikes": "Dit telt als overtreding",
+    "strikeItems": [
+      "Het venster verlaten, van tabblad wisselen of volledig scherm afsluiten",
+      "Iemand anders of niemand in beeld",
+      "Een telefoon of verboden apparaat in beeld",
+      "Door de app geblokkeerde programma’s, schermdeling of extra beeldschermen"
+    ],
+    "warnings": "Alleen een waarschuwing",
+    "warningItems": [
+      "Uw gezicht even buiten beeld",
+      "Slecht licht of onduidelijk beeld van uw gezicht",
+      "Korte cameraonderbreking"
+    ],
+    "meter": "Na 3 overtredingen stopt het interview",
+    "strike": "Overtreding {{number}}",
+    "ends": "Interview stopt",
+    "limits": "Limieten",
+    "limitItems": {
+      "strikes": "Na 3 overtredingen stopt het interview en worden uw antwoorden ingediend.",
+      "repeat": "Blijft een apparaat in beeld of de camera uitgeschakeld, dan telt dat elke 30 seconden als een nieuwe overtreding.",
+      "face": "Het interview stopt als uw gezicht 2 keer achter elkaar of in totaal 3 keer niet overeenkomt met uw foto.",
+      "internet": "Als de verbinding 3 keer wegvalt, wordt het interview ingediend. Verbindingsproblemen tellen niet als overtredingen."
+    }
+  },
+  "requirements": {
+    "title": "Op de dag van het interview",
+    "items": [
+      "Een Windows-computer, geen telefoon of tablet",
+      "Werkende camera en microfoon",
+      "Een stabiele internetverbinding",
+      "Een rustige, lichte kamer voor u alleen",
+      "Geen telefoon of tweede scherm in beeld"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Frontendontwikkelaar",
+    "roleB": "UI-ontwikkelaar",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Uw code",
+      "code": "482913",
+      "enter": "Voer uw code in"
+    },
+    "profile": {
+      "photo": "Uw foto",
+      "seen": "Zichtbaar voor werkgevers",
+      "aadhaar": "Aadhaar-nummer",
+      "masked": "•••• 4821",
+      "private": "Altijd privé"
+    },
+    "documents": {
+      "resume": "Cv",
+      "experience": {
+        "label": "Ervaring",
+        "value": "Frontendontwikkelaar, 7 jaar"
+      },
+      "skills": {
+        "label": "Vaardigheden",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Opleiding",
+        "value": "B.Tech informatica"
+      },
+      "suggested": "Passende functies zoeken"
+    },
+    "app": {
+      "left": "Nog 3 interviews",
+      "take": "Take Interview",
+      "windows": "Een Windows-computer",
+      "phone": "Telefoon of tablet"
+    },
+    "checks": {
+      "profile": "Uw profielfoto",
+      "live": "Livefoto",
+      "match": "Herkend",
+      "apps": "Andere apps gesloten",
+      "permissions": "Camera, microfoon en scherm toegestaan",
+      "voice": "Stemopname gemaakt"
+    },
+    "role": {
+      "question": "Voor welke functie is dit interview?",
+      "onboarding": "Profiel",
+      "count": "U gebruikt 1 van uw 3 pogingen"
+    },
+    "interview": {
+      "recording": "Opname",
+      "timer": "24:10",
+      "number": "Vraag 2",
+      "question": "Wanneer gebruikt u useMemo in React?",
+      "answer": "Als een berekening traag is en de invoer zelden verandert"
+    },
+    "after": {
+      "sample": "Voorbeeldscorekaart",
+      "score": "82",
+      "scoreLabel": "Interviewscore",
+      "unlockedBy": "Ontgrendeld door een werkgever",
+      "contact": "Contactgegevens",
+      "documents": "Documenten",
+      "recording": "Interviewopname"
+    }
+  },
+  "faq": {
+    "title": "Vragen van kandidaten",
+    "items": {
+      "age": {
+        "q": "Is er een leeftijdsgrens?",
+        "a": "Solliciteren kan vanaf 18 jaar. We controleren uw geboortedatum bij het instellen van uw profiel."
+      },
+      "aadhaar": {
+        "q": "Wie ziet mijn Aadhaar-nummer?",
+        "a": "Geen enkele werkgever ziet uw Aadhaar-nummer. Het blijft privé en wordt alleen gebruikt om uw identiteit te controleren."
+      },
+      "documents": {
+        "q": "Wie kan mijn documenten openen?",
+        "a": "Alleen werkgevers die uw profiel ontgrendelen. Daarvoor kunnen werkgevers met vacatures die bij u passen uw naam, foto, ervaring, vaardigheden en scores zien, maar niet uw documenten, contactgegevens of de volledige scorekaart."
+      },
+      "attempts": {
+        "q": "Hoeveel interviews kan ik doen?",
+        "a": "U hebt in totaal 3 pogingen, ongeacht de functie. Elke poging telt. Begin pas als u er klaar voor bent."
+      },
+      "device": {
+        "q": "Kan ik een Mac of telefoon gebruiken?",
+        "a": "Interviews zijn alleen mogelijk in de desktopapp voor Windows. Telefoons en tablets worden niet ondersteund. Een Mac-versie is gepland."
+      },
+      "voice": {
+        "q": "Wat als mijn stem afwijkt van de opname?",
+        "a": "We vergelijken uw stem bij elk antwoord met de stemopname. Komt uw stem niet overeen, dan kunt u niet naar de volgende vraag. Maak de opname zelf in dezelfde ruimte met dezelfde microfoon."
+      },
+      "strikes": {
+        "q": "Wat is het verschil tussen een overtreding en een waarschuwing?",
+        "a": "Een waarschuwing vraagt u iets te herstellen, bijvoorbeeld weer in beeld te komen. Het venster verlaten of een andere persoon in beeld laten komen is een overtreding. Na 3 overtredingen stopt het interview. <rules>Bekijk alle regels</rules>"
+      },
+      "internet": {
+        "q": "Wat als de verbinding wegvalt?",
+        "a": "Als de verbinding 3 keer wegvalt, wordt het interview ingediend. Verbindingsproblemen tellen niet als overtredingen."
+      },
+      "role": {
+        "q": "Kan ik van functie wisselen?",
+        "a": "Ja. Voor elk interview kunt u de functie uit uw profiel behouden of een andere kiezen."
+      },
+      "edit": {
+        "q": "Kan ik mijn profiel later aanpassen?",
+        "a": "Nog niet via de profielpagina. Voor het opslaan kunt u terug naar elke stap."
+      },
+      "unlock": {
+        "q": "Krijg ik een melding als een werkgever mijn profiel ontgrendelt?",
+        "a": "Nog niet. Werkgevers nemen rechtstreeks contact met u op per telefoon of e-mail. In het <pp>privacybeleid</pp> leest u wat ze kunnen zien."
+      }
+    }
+  },
+  "cta": {
+    "title": "Uw volgende baan begint met één interview",
+    "desc": "Maak uw account en profiel aan en doe het AI-interview in de desktopapp. Zo zien werkgevers naast uw cv ook wat u kunt.",
+    "button": "Kandidatenaccount aanmaken",
+    "secondary": "App downloaden"
+  }
+}

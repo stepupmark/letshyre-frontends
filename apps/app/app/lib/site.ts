@@ -18,12 +18,8 @@ const GUIDE_CHAPTERS = {
 
 export type GuideChapter = keyof typeof GUIDE_CHAPTERS
 
-// the guides marketing publishes in more than English; add a locale here once it ships there
-const GUIDE_LOCALES: readonly Locale[] = ["en"]
-
-/** A chapter of a marketing guide, in English where the reader's language has no guide. */
+/** A chapter of a marketing guide, in the reader's language. */
 export const guideChapter = (locale: Locale, chapter: GuideChapter) => {
   const [path, anchor] = GUIDE_CHAPTERS[chapter]
-  const lang = GUIDE_LOCALES.includes(locale) ? locale : "en"
-  return `${sitePage(lang, path)}#${anchor}`
+  return `${sitePage(locale, path)}#${anchor}`
 }

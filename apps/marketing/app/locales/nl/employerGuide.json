@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "title": "Gids voor werkgevers – LetsHyre | letshyre.ai",
+    "description": "Lees hoe u via LetsHyre uw bedrijf verifieert, vacatures plaatst, kandidaten ontgrendelt en scorekaarten deelt met uw team.",
+    "name": "Gids voor werkgevers · LetsHyre",
+    "schemaDescription": "Maak uw werkgeversaccount aan · Bedrijf instellen en verifiëren · Vacature plaatsen · Kandidatenpool · Zo werken credits · Kandidaten beoordelen · Betrek uw team",
+    "crumb": "Gids voor werkgevers",
+    "audience": "Werkgevers en recruiters"
+  },
+  "title": "Maak uw <hl>eerste shortlist</hl>",
+  "intro": "Laat uw bedrijf verifiëren, plaats een vacature en vergelijk kandidaten die al een gesprek hebben gehad. Lees hoe u credits gebruikt en scorekaarten deelt met uw team.",
+  "readTime": "7 hoofdstukken · 10 min leestijd",
+  "beforeStart": "Voordat u begint",
+  "register": "Werkgeversaccount aanmaken",
+  "pricing": "Bekijk prijzen",
+  "toc": {
+    "label": "In deze gids",
+    "backToTop": "Terug naar boven",
+    "chapters": "Hoofdstukken",
+    "faq": "Vragen"
+  },
+  "ready": {
+    "title": "Wat u alvast kunt klaarleggen",
+    "description": "Met deze gegevens kunt u in één keer uw account aanmaken en uw bedrijf aanmelden.",
+    "items": {
+      "email": {
+        "title": "Zakelijk e-mailadres",
+        "desc": "Log in met het adres waarmee u werft. U krijgt een code van 6 cijfers."
+      },
+      "mobile": {
+        "title": "Indiaas mobiel nummer",
+        "desc": "Bevestig het 10-cijferige nummer per sms-code. We gebruiken het alleen voor belangrijke accountberichten."
+      },
+      "address": {
+        "title": "Statutair adres",
+        "desc": "Straat en huisnummer · Plaats · Deelstaat · Postcode (PIN)"
+      },
+      "proof": {
+        "title": "Bedrijfsbewijs",
+        "desc": "GST- of oprichtingscertificaat als pdf of Word-bestand tot 5 MB of uw Udyam-registratienummer."
+      },
+      "logo": {
+        "title": "Vierkant logo",
+        "desc": "Een PNG, JPG of WebP tot 5 MB. Het logo wordt volledig getoond, dus een vierkant logo past het best."
+      },
+      "jd": {
+        "title": "Eerste functieomschrijving",
+        "desc": "Pdf of Word tot 5 MB. <jd>Bekijk wat erin hoort</jd>."
+      }
+    }
+  },
+  "chapter": "Hoofdstuk {{number}}",
+  "important": "Belangrijk",
+  "tip": "Tip",
+  "goodToKnow": "Goed om te weten",
+  "chapters": {
+    "account": {
+      "title": "Maak uw werkgeversaccount aan",
+      "lead": "In ongeveer 2 minuten controleren we uw e-mailadres en mobiele nummer. Vacatures, ontgrendelingen en facturen horen bij dit account.",
+      "note": "Eén persoon meldt zich aan. Voeg anderen toe via ‘Team’, zie <team>hoofdstuk 7</team>."
+    },
+    "company": {
+      "title": "Bedrijf instellen en verifiëren",
+      "lead": "Beschrijf uw bedrijf en lever één bewijs aan. De 3 stappen duren circa 5 minuten. Uw voortgang wordt op dit apparaat bewaard zodat u later verder kunt.",
+      "note": "Kandidaten zien het bewijs nooit. Ze zien naam, logo, sector, website en beschrijving."
+    },
+    "post": {
+      "title": "Vacature plaatsen",
+      "lead": "Upload uw functieomschrijving en wij vullen het formulier in. U controleert het en plaatst dan de vacature.",
+      "note": "Concept en bestand blijven op dit apparaat bewaard als u het tabblad sluit of de verbinding wegvalt."
+    },
+    "pool": {
+      "title": "Kandidatenpool",
+      "lead": "Iedereen in de pool heeft al een AI-interview gehad. Zo vergelijkt u naast cv’s ook prestaties.",
+      "note": "Onze AI blijft matches zoeken terwijl kandidaten interviews afronden. Kijk binnenkort opnieuw."
+    },
+    "unlock": {
+      "title": "Kandidaten ontgrendelen",
+      "lead": "Ontgrendel een kandidaat om contact te leggen. Alleen hiervoor gebruikt u credits op LetsHyre.",
+      "note": "Te weinig credits? Kies bij het ontgrendelen ‘Credits toevoegen’ om de aankoopopties onder Facturatie te bekijken. Na betaling gaat u terug naar de kandidaat die u bekeek."
+    },
+    "review": {
+      "title": "Kandidaten beoordelen",
+      "lead": "Op de scorekaart staan de prestaties en in het profiel de achtergrond. Samen dekken ze de meeste vragen uit een eerste gesprek.",
+      "profileTitle": "Profiel",
+      "profile": [
+        "Volledige naam · E-mail · Telefoon",
+        "Locatie · Adres",
+        "Jaren ervaring",
+        "Huidig salaris (LPA) · Gewenst salaris (LPA) · Ideaal salaris (LPA)",
+        "Opzegtermijn",
+        "Opleiding",
+        "Vaardigheden",
+        "Projecten",
+        "Eerdere functies",
+        "Certificaten",
+        "Voorkeurslocaties",
+        "Cv en bewijs van werkervaring"
+      ],
+      "note": "U kunt scorekaarten afdrukken voor de selectiecommissie."
+    },
+    "team": {
+      "title": "Betrek uw team",
+      "lead": "Voeg collega’s toe aan het account of deel één scorekaart.",
+      "note": "Iedereen met de link kan hem openen zolang hij geldig is. Stuur hem alleen naar de bedoelde persoon."
+    }
+  },
+  "steps": {
+    "email": {
+      "title": "Zakelijk e-mailadres",
+      "body": "Open de <reg>werkgeversregistratie</reg>, vul uw werkadres in, bijvoorbeeld name@yourcompany.com, en voer de 6 cijfers uit de e-mail in."
+    },
+    "mobile": {
+      "title": "Bevestig uw mobiele nummer",
+      "body": "Indiaas mobiel nummer — Bevestig het 10-cijferige nummer per sms-code. We gebruiken het alleen voor belangrijke accountberichten."
+    },
+    "password": {
+      "title": "Kies een wachtwoord",
+      "body": "Kies een wachtwoord en accepteer de voorwaarden. Log op elk apparaat in met e-mail en wachtwoord."
+    },
+    "dashboard": {
+      "title": "Bedrijf instellen",
+      "body": "U bent meteen ingelogd en stelt uw bedrijf in. Na verzending opent uw dashboard. Meer in het volgende hoofdstuk."
+    },
+    "details": {
+      "title": "Bedrijfsgegevens",
+      "body": "Vul naam, sector, logo, website, openbare LinkedIn-pagina en officieel e-mailadres in. Beschrijf voor kandidaten in 150 tot 500 tekens wat u doet. Kies een vierkant logo."
+    },
+    "kyc": {
+      "title": "KYC",
+      "body": "Upload het GST- of oprichtingscertificaat als pdf of Word-bestand tot 5 MB of vul het Udyam-nummer in. Voeg het vestigingsadres toe."
+    },
+    "submit": {
+      "title": "Controleer en verstuur",
+      "body": "Bekijk beide onderdelen in het overzicht, verbeter fouten en stuur alles ter controle op."
+    },
+    "verification": {
+      "title": "We controleren uw gegevens",
+      "body": "We controleren het bewijs. Bij vragen of ontbrekende informatie mailen we het officiële adres met instructies. Intussen kunt u vacatures plaatsen en kandidaten bekijken."
+    },
+    "upload": {
+      "title": "Upload de omschrijving en benoem de functie",
+      "body": "Upload het bestand (.pdf, .doc, .docx, maximaal 5 MB) en vul de functie in, bijvoorbeeld ‘Senior frontend engineer’."
+    },
+    "read": {
+      "title": "AI leest de tekst",
+      "body": "De AI vult functie, werkvorm, vaardigheden, ervaring, salaris, locatie en beschrijving in. U kunt altijd annuleren en een ander bestand kiezen."
+    },
+    "check": {
+      "title": "Controleer de velden",
+      "body": "‘Uit uw omschrijving’ markeert automatisch ingevulde velden totdat u ze wijzigt. Vul aan, verbeter fouten en controleer de voorvertoning voor kandidaten."
+    },
+    "publish": {
+      "title": "Vacature plaatsen",
+      "body": "Klik op ‘Vacature plaatsen’. De vacature is direct zichtbaar en blijft bewerkbaar."
+    },
+    "manage": {
+      "title": "Houd de vacature actueel",
+      "body": "Geplaatste vacatures staan open. Pauzeer ze om ze tot heropening uit de pool te halen. Werk wijzigingen bij en sluit vervulde vacatures."
+    },
+    "pickJob": {
+      "title": "Kies een vacature",
+      "body": "De pool toont één open vacature tegelijk, te beginnen met de eerste. Wissel via het menu."
+    },
+    "list": {
+      "title": "Beste match eerst",
+      "body": "De beste matches staan bovenaan. Kies ‘Alle’ voor de hele lijst of filter op het matchpercentage met ‘70%+’, ‘40%–69%’ of ‘Onder de 40%’."
+    },
+    "peek": {
+      "title": "Bekijk eerst de details",
+      "body": "Bekijk de AI-uitleg, geschiktheid voor de functie, aanwezige en ontbrekende vaardigheden, ervaring en AI-interviews. Contactgegevens, opname en volledige scorekaart blijven vergrendeld."
+    },
+    "choose": {
+      "title": "Kies interviews",
+      "body": "Selecteer per kandidaat de AI-interviews voor 1 credit per stuk. De beste match met de functie is gemarkeerd."
+    },
+    "confirm": {
+      "title": "Bevestig",
+      "body": "Controleer kosten en resterend saldo. Ontgrendelen is definitief."
+    },
+    "unlocked": {
+      "title": "Bekijk alles",
+      "body": "Contactgegevens, volledige scorekaart, opname en cv blijven beschikbaar in uw account."
+    },
+    "findAgain": {
+      "title": "Ontgrendelde kandidaten",
+      "body": "Bij ‘Ontgrendelde kandidaten’ staan de nieuwste bovenaan, met ervaring, locatie, salaris, opzegtermijn en interview."
+    },
+    "summary": {
+      "title": "Begin bij de samenvatting",
+      "body": "Bekijk naam, functie, interviewdatum, score op 100 en aantal beoordeelde antwoorden. De AI licht de totale match, functie en vaardigheden toe."
+    },
+    "communication": {
+      "title": "Beoordeel communicatie",
+      "body": "Helderheid, relevantie, zelfvertrouwen, diepgang en kernbegrippen laten zien of een juist antwoord ook overtuigt."
+    },
+    "recording": {
+      "title": "Bekijk de opname",
+      "body": "Ga in de volledige opname op de scorekaart direct naar belangrijke vragen."
+    },
+    "answers": {
+      "title": "Lees de antwoorden",
+      "body": "Elke vraag toont antwoord en AI-beoordeling per type (meerkeuze, pseudocode, programmeren, schriftelijk en mondeling). Daarna volgen sterke punten, verbeterpunten en advies."
+    },
+    "addMembers": {
+      "title": "Teamlid toevoegen",
+      "body": "Vul bij ‘Team’ naam en werkadres in en deel het wachtwoord privé. Voeg recruiters toe, zodat ze op dit account vacatures kunnen plaatsen en kandidaten kunnen beoordelen."
+    },
+    "access": {
+      "title": "Pauzeer of verwijder toegang",
+      "body": "Gepauzeerde leden kunnen pas weer inloggen als u ze activeert. Hun vacatures blijven zoals ze zijn. Verwijderen stopt de toegang direct. Vacatures blijven bij uw bedrijf."
+    },
+    "share": {
+      "title": "Deel één scorekaart",
+      "body": "Stel voor een manager zonder account de geldigheid (maximaal 30 dagen), het aantal weergaven en eventueel de vacature in."
+    },
+    "links": {
+      "title": "Gedeelde links",
+      "body": "De link toont scorekaart en profiel zonder contactgegevens tot de einddatum of weergavelimiet. Bekijk alle links bij ‘Gedeelde links’."
+    }
+  },
+  "jd": {
+    "title": "Een goede functieomschrijving",
+    "lead": "De AI gebruikt alleen de inhoud van uw bestand. Met deze gegevens hoeft u weinig aan te vullen.",
+    "file": "senior-frontend-developer.pdf",
+    "groups": {
+      "role": {
+        "title": "De functie",
+        "items": [
+          "Functietitel",
+          "Werkvorm · Op locatie · Hybride · Op afstand",
+          "Soort dienstverband · Voltijd · Deeltijd · Tijdelijk",
+          "Aantal plekken"
+        ]
+      },
+      "person": {
+        "title": "Wie u zoekt",
+        "items": [
+          "Vereiste vaardigheden",
+          "Ervaring (jaren)",
+          "Minimale opleiding (B.Tech, MBA)",
+          "Specialisatie (CSE, ECE)"
+        ]
+      },
+      "place": {
+        "title": "Salaris en locatie",
+        "items": [
+          "Salarisbereik",
+          "Land · Deelstaat · Stad",
+          "Gebied of kantoor"
+        ]
+      },
+      "work": {
+        "title": "Omschrijving",
+        "items": ["Over de functie", "Eén taak per regel", "Solliciteren t/m"]
+      }
+    },
+    "tip": "Gebruik overzichtelijke tekst. Tabellen, tekst in afbeeldingen en twee kolommen zijn lastiger te lezen."
+  },
+  "score": {
+    "title": "Resultaten begrijpen",
+    "lead": "Elk cijfer beantwoordt een andere vraag. Bekijk ze samen.",
+    "sample": {
+      "name": "Voorbeeldkandidaat",
+      "role": "Frontend-developer",
+      "band": "70%+",
+      "experience": "6 jaar",
+      "interview": "82",
+      "match": "91%",
+      "roleFit": "Sterk",
+      "skills": "7 van 8",
+      "interviews": "3"
+    },
+    "items": {
+      "experience": {
+        "term": "Ervaring",
+        "body": "Werkjaren uit het profiel. Zonder werkervaring bent u starter."
+      },
+      "interview": {
+        "term": "Interviewscore",
+        "body": "De AI beoordeelt antwoorden op functie, helderheid, relevantie en diepgang. De score op 100 meet de interviewprestatie los van uw vacature."
+      },
+      "match": {
+        "term": "match",
+        "body": "Totale overeenkomst op basis van interview en cv. Bepaalt de volgorde."
+      },
+      "roleFit": {
+        "term": "Functiematch",
+        "body": "Hoe goed de interviewfunctie en achtergrond bij uw vacature passen."
+      },
+      "skills": {
+        "term": "Vaardighedenmatch",
+        "body": "Welke vereiste vaardigheden aanwezig zijn en welke ontbreken."
+      },
+      "interviews": {
+        "term": "Interviews",
+        "body": "Aantal AI-interviews. Elk geeft extra informatie en wordt apart ontgrendeld."
+      }
+    },
+    "note": "Een sterke match met een matige score kan wijzen op een slechte dag. Lees eerst de scorekaart."
+  },
+  "credits": {
+    "title": "Zo werken credits",
+    "lead": "Met credits ontgrendelt u de AI-interviews van kandidaten. U betaalt eenmalig zonder abonnement.",
+    "ledger": "Voorbeeldsaldo",
+    "rows": [
+      {
+        "label": "Gratis credits bij registratie",
+        "value": "+10"
+      },
+      {
+        "label": "Priya · 1 interview ontgrendeld",
+        "value": "−1"
+      },
+      {
+        "label": "Arjun · 2 interviews ontgrendeld",
+        "value": "−2"
+      },
+      {
+        "label": "Meera · 1 interview ontgrendeld",
+        "value": "−1"
+      }
+    ],
+    "balance": "Saldo",
+    "balanceValue": "6",
+    "points": [
+      "Credits verlopen nooit",
+      "Met Pro of Business kunt u pakketten van 10, 25, 50 of 100 credits bijkopen.",
+      "GST komt erbij bij betaling. U krijgt per aankoop een factuur."
+    ],
+    "link": "Pakketten en prijzen"
+  },
+  "scenes": {
+    "account": {
+      "label": "Zakelijk e-mailadres",
+      "user": "name@",
+      "domain": "yourcompany.com",
+      "hint": "Gebruik uw wervingsadres.",
+      "email": "E-mail bevestigd",
+      "mobile": "Mobiel bevestigd"
+    },
+    "company": {
+      "document": "GST-certificaat",
+      "name": {
+        "label": "Bedrijfsnaam",
+        "value": "Uw bedrijf"
+      },
+      "number": {
+        "label": "GSTIN",
+        "value": "36•••••••••1Z5"
+      },
+      "address": {
+        "label": "Gevestigd in",
+        "value": "Hyderabad"
+      },
+      "checked": "Door ons team gecontroleerd",
+      "private": "Kandidaten zien het bewijs nooit."
+    },
+    "post": {
+      "file": "Functieomschrijving",
+      "title": "Senior frontend engineer",
+      "example": "U hebt <exp>minstens vijf jaar</exp> ervaring en werkt dagelijks met <tech>React en TypeScript</tech>.",
+      "experienceLabel": "Ervaring",
+      "experienceValue": "5+ jaar",
+      "skillsLabel": "Vaardigheden",
+      "skillsValue": "React, TypeScript",
+      "fromJd": "Uit uw omschrijving",
+      "payLabel": "Salaris",
+      "payValue": "Ontbreekt, vul zelf in"
+    },
+    "pool": {
+      "job": "Senior frontend engineer",
+      "sorted": "Beste match eerst",
+      "vyshnavi": {
+        "name": "Vyshnavi Rao",
+        "band": "70%+",
+        "match": "86%"
+      },
+      "arjun": {
+        "name": "Arjun Mehta",
+        "band": "70%+",
+        "match": "74%"
+      },
+      "meera": {
+        "name": "Meera Shah",
+        "band": "40%–69%",
+        "match": "68%"
+      }
+    },
+    "unlock": {
+      "title": "Kies een interview",
+      "first": "Frontendontwikkelaar",
+      "jobRole": "De functie van deze vacature",
+      "second": "UI-ontwikkelaar",
+      "cost": "Eén interview ontgrendelen",
+      "credit": "1 credit",
+      "balance": "Saldo",
+      "before": "10",
+      "after": "9"
+    },
+    "review": {
+      "time": "08:24",
+      "person": "Vyshnavi Rao",
+      "scoreLabel": "Score op 100",
+      "score": "82",
+      "strengthLabel": "Sterk punt",
+      "strength": "Licht voor- en nadelen toe vóór de keuze.",
+      "improveLabel": "Verbeterpunt",
+      "improve": "Kan tests uitgebreider bespreken."
+    },
+    "team": {
+      "account": "Op uw account",
+      "member": "Priya Nair",
+      "role": "Recruiter",
+      "link": "Via link",
+      "scorecard": "Scorekaart en profiel",
+      "expires": "7 dagen geldig",
+      "views": "3 weergaven",
+      "hidden": "Contactgegevens verborgen"
+    }
+  },
+  "faq": {
+    "title": "Vragen van werkgevers",
+    "items": {
+      "documents": {
+        "q": "Wat gebeurt er na het indienen van mijn bedrijfsgegevens?",
+        "a": "We controleren het bewijs. Bij vragen of ontbrekende informatie mailen we het officiële adres met instructies. Intussen kunt u vacatures plaatsen en kandidaten bekijken."
+      },
+      "jd": {
+        "q": "Waarom is een bestand verplicht?",
+        "a": "De functieomschrijving is leidend. De AI vult alles consistent in en zoekt kandidaten op basis van uw tekst."
+      },
+      "live": {
+        "q": "Wanneer is mijn vacature zichtbaar?",
+        "a": "Direct na plaatsing. U kunt altijd wijzigingen aanbrengen."
+      },
+      "beforeUnlock": {
+        "q": "Wat zie ik vóór ontgrendeling?",
+        "a": "Bekijk de AI-uitleg, geschiktheid voor de functie, aanwezige en ontbrekende vaardigheden, ervaring en AI-interviews. Contactgegevens, opname en volledige scorekaart blijven vergrendeld. Na het ontgrendelen ziet u de contactgegevens, de volledige scorecard, de opname en het cv. Elk interview kost één credit."
+      },
+      "expiry": {
+        "q": "Verlopen credits?",
+        "a": "Nee. Credits blijven in uw account tot u ze gebruikt, of ze nu uit uw pakket of uit een opwaardering komen. U krijgt 10 gratis credits. Prijzen zijn in Indiase roepies, exclusief GST, die bij het afrekenen wordt toegevoegd."
+      },
+      "refund": {
+        "q": "Kan ik geld terugkrijgen voor credits?",
+        "a": "Bekijk de voorwaarden en aanvraagprocedure in ons <refund>terugbetalingsbeleid</refund>."
+      },
+      "sharing": {
+        "q": "Kunnen buitenstaanders een scorekaart zien?",
+        "a": "Alleen als u die deelt. De link toont scorekaart en profiel zonder contactgegevens tot de einddatum of weergavelimiet."
+      }
+    }
+  },
+  "cta": {
+    "title": "Uw volgende collega heeft het gesprek al gehad",
+    "desc": "Maak een werkgeversaccount aan, verifieer uw bedrijf en plaats uw eerste vacature vanuit de functieomschrijving. U krijgt 10 gratis credits.",
+    "button": "Werkgeversaccount aanmaken",
+    "secondary": "Bekijk prijzen"
+  }
+}

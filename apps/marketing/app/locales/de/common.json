@@ -2,10 +2,8 @@
   "skipToContent": "Zum Hauptinhalt springen",
   "copyright": "© {{year}} LetsHyre. Alle Rechte vorbehalten.",
   "nav": {
-    "interviewGuide": "Interview-Leitfaden",
     "employerGuide": "Leitfaden für Arbeitgeber",
     "candidateGuide": "Leitfaden für Kandidaten",
-    "interviewGuideDesc": "So absolvieren Sie Ihr KI-Interview, Schritt für Schritt",
     "employerGuideDesc": "So funktioniert Recruiting mit LetsHyre, von der Registrierung bis zur engeren Wahl",
     "candidateGuideDesc": "So funktioniert LetsHyre für Sie, von der Registrierung bis zum Interviewtag",
     "pricing": "Preise",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre auf YouTube"
     },
     "links": {
-      "interviewGuide": "Interview-Leitfaden",
       "employerGuide": "Leitfaden für Arbeitgeber",
       "candidateGuide": "Leitfaden für Kandidaten",
       "downloadApp": "App herunterladen",
@@ -80,7 +77,6 @@
     "goHome": "Zur Startseite",
     "goBack": "Zurück",
     "inEnglish": "Auf Englisch lesen",
-    "moved": "Zur neuen Seite",
     "report": "Müsste dieser Link funktionieren? <report>Sagen Sie es uns</report>.",
     "reportSubject": "Defekter Link auf letshyre.ai"
   },

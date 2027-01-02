@@ -8,6 +8,7 @@ import { revisions, unreviewed } from "./review.ts"
 const english = new Map([
   ["auth", { title: "Sign in" }],
   ["home", { title: "Hire faster" }],
+  ["candidateGuide", { title: "Candidate guide" }],
   ["employerGuide", { title: "Guide" }],
 ])
 const hindi = new Map([
@@ -21,8 +22,13 @@ const review = {
   revisions: current,
 }
 
-it("accepts a review of the text as it stands, leaving out English-only guides", () => {
-  assert.deepEqual(Object.keys(current), ["auth", "home"])
+it("accepts a review of the text as it stands including both guides", () => {
+  assert.deepEqual(Object.keys(current), [
+    "auth",
+    "home",
+    "candidateGuide",
+    "employerGuide",
+  ])
   assert.deepEqual(unreviewed(review, current), [])
 })
 
@@ -47,5 +53,10 @@ it("rejects a missing record, reviewer or real past date", () => {
     { ...review, date: "2999-01-01" },
     { ...review, date: "" },
   ])
-    assert.deepEqual(unreviewed(bad, current), ["auth", "home"])
+    assert.deepEqual(unreviewed(bad, current), [
+      "auth",
+      "home",
+      "candidateGuide",
+      "employerGuide",
+    ])
 })

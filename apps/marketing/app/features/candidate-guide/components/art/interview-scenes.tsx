@@ -20,7 +20,7 @@ export function InterviewScene() {
         </span>
         <span className="flex items-center gap-1 tabular-nums">
           <TimerIcon className="size-3.5" />
-          {t("scenes.interview.timer")}
+          <bdi dir="ltr">{t("scenes.interview.timer")}</bdi>
         </span>
       </div>
       <div className="p-4">
@@ -59,7 +59,7 @@ export function AfterScene() {
             {t("scenes.person")}
           </p>
           <p className="text-xs text-muted-foreground">{t("scenes.roleA")}</p>
-          <p className="ms-2 mt-4 flex items-center gap-4 text-brand-text">
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-brand-text">
             <span className="text-3xl leading-none font-semibold tracking-tighter">
               <PenCircle>{t("scenes.after.score")}</PenCircle>
             </span>

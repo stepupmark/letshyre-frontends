@@ -2,10 +2,8 @@
   "skipToContent": "Saltar al contenido principal",
   "copyright": "© {{year}} LetsHyre. Todos los derechos reservados.",
   "nav": {
-    "interviewGuide": "Guía de la entrevista",
     "employerGuide": "Guía para empresas",
     "candidateGuide": "Guía para candidatos",
-    "interviewGuideDesc": "Cómo hacer tu entrevista con IA, paso a paso",
     "employerGuideDesc": "Cómo se contrata en LetsHyre, del registro a la preselección",
     "candidateGuideDesc": "Cómo funciona LetsHyre para ti, del registro al día de la entrevista",
     "pricing": "Precios",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre en YouTube"
     },
     "links": {
-      "interviewGuide": "Guía de la entrevista",
       "employerGuide": "Guía para empresas",
       "candidateGuide": "Guía para candidatos",
       "downloadApp": "Descargar la aplicación",
@@ -80,7 +77,6 @@
     "goHome": "Ir al inicio",
     "goBack": "Volver",
     "inEnglish": "Leer en inglés",
-    "moved": "Ir a la nueva página",
     "report": "¿Crees que este enlace debería funcionar? <report>Avísanos</report>.",
     "reportSubject": "Enlace roto en letshyre.ai"
   },

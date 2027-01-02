@@ -1,4 +1,4 @@
-import { ArrowUpIcon, ChevronDownIcon } from "lucide-react"
+import { ArrowUpIcon, ChevronDownIcon, ListIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import { ReadProgress } from "@/components/read-progress"
@@ -100,7 +100,8 @@ export function ChapterToc({
   const items = groups.flatMap((group) => group.items)
   const active = useActiveSection(
     items.map((item) => item.anchor),
-    144
+    // Allow for 5.5rem of page scroll padding and the 4rem chapter margin.
+    10
   )
   const current = items.find((item) => item.anchor === active)
   const menu = useRef<HTMLDetailsElement>(null)
@@ -122,7 +123,7 @@ export function ChapterToc({
     const dismiss = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || !details.open) return
       details.open = false
-      details.querySelector("summary")?.focus()
+      details.querySelector("summary")?.focus({ preventScroll: true })
     }
     const leave = (event: FocusEvent) => {
       if (!(
@@ -145,7 +146,7 @@ export function ChapterToc({
       <ReadProgress />
       <nav
         aria-label={label}
-        className="sticky top-16 z-20 flex items-center self-start border-b bg-background lg:top-22 lg:block lg:border-0 print:hidden [&_a[aria-current]]:border-brand [&_a[aria-current]]:text-brand-text [&_li>a]:border-s-3 [&_li>a]:border-transparent [&_li>a]:font-medium"
+        className="@container sticky top-16 z-20 flex min-w-0 items-center self-start border-b bg-background lg:top-22 lg:block lg:border-0 print:hidden [&_a[aria-current]]:border-brand [&_a[aria-current]]:text-brand-text [&_li>a]:border-s-3 [&_li>a]:border-transparent [&_li>a]:font-medium"
       >
         <details
           ref={menu}
@@ -155,8 +156,13 @@ export function ChapterToc({
               revealCurrentChapter(mobileList.current)
           }}
         >
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-semibold focus-visible:ring-2 [&::-webkit-details-marker]:hidden">
-            <span className="truncate">
+          {/* The sticky bar sits 1.5rem above the page scroll padding. Keep focus from moving the chapter. */}
+          <summary className="flex min-h-12 cursor-pointer -scroll-mt-6 list-none items-center gap-2 rounded-sm py-1 text-sm font-semibold focus-visible:ring-2 [&::-webkit-details-marker]:hidden">
+            <ListIcon
+              aria-hidden
+              className="hidden size-5 @max-[14rem]:block"
+            />
+            <span className="min-w-0 wrap-anywhere @max-[14rem]:sr-only">
               {current && current !== items[0] ? current.label : label}
             </span>
             <ChevronDownIcon
@@ -166,7 +172,7 @@ export function ChapterToc({
           </summary>
           <div
             ref={mobileList}
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-b-xl border bg-background p-2 shadow-lg [&_a]:flex [&_a]:min-h-11 [&_a]:items-center"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem-100%)] overflow-y-auto overscroll-contain rounded-b-xl border bg-background p-2 shadow-lg [&_a]:flex [&_a]:min-h-11 [&_a]:items-center"
           >
             <TocLinks groups={groups} active={active} onNavigate={close} />
           </div>
@@ -188,40 +194,5 @@ export function ChapterToc({
         </a>
       </nav>
     </>
-  )
-}
-
-export function GuideToc({
-  label,
-  groups,
-  active,
-}: {
-  label: string
-  groups: readonly TocGroup[]
-  active?: string
-}) {
-  return (
-    <div className="lg:sticky lg:top-24 lg:self-start">
-      <nav aria-label={label} className="lg:hidden">
-        <details className="group rounded-xl border">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-xl p-4 text-sm font-medium focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-            {label}
-            <ChevronDownIcon
-              aria-hidden
-              className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <div className="border-t p-2">
-            <TocLinks groups={groups} active={active} />
-          </div>
-        </details>
-      </nav>
-      <nav aria-label={label} className="hidden lg:block">
-        <p className="px-2 text-sm font-medium">{label}</p>
-        <div className="mt-3">
-          <TocLinks groups={groups} active={active} />
-        </div>
-      </nav>
-    </div>
   )
 }

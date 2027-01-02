@@ -21,7 +21,6 @@ const LLMS_SECTIONS: Record<PageId, Section | null> = {
   pricing: "Employers",
   employerGuide: "Employers",
   candidateGuide: "Professionals",
-  interview: "Professionals",
   download: "Professionals",
   about: "Company",
   contact: "Company",

@@ -62,7 +62,6 @@ export function CandidateGuidePage({
         description={t("intro")}
       >
         <GuideMeta
-          centered
           icon={BookOpenIcon}
           detail={t("readTime")}
           anchor={READY_ANCHOR}
@@ -75,13 +74,13 @@ export function CandidateGuidePage({
         />
       </PageHeader>
       <KeepReady />
-      <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
+      <Container className="grid gap-8 py-12 wrap-anywhere sm:py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
         <ChapterToc
           label={t("toc.label")}
           groups={toc}
           backToTop={t("toc.backToTop")}
         />
-        <div className="flex min-w-0 flex-col gap-10 sm:gap-14 max-lg:**:[[id]]:scroll-mt-12">
+        <div className="flex min-w-0 flex-col gap-10 sm:gap-14 max-lg:**:[[id]]:scroll-mt-16">
           {CHAPTERS.map((id) => {
             const Extra = EXTRAS[id]
             return (

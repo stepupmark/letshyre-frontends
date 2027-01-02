@@ -2,10 +2,8 @@
   "skipToContent": "본문 바로가기",
   "copyright": "© {{year}} LetsHyre. 모든 권리 보유.",
   "nav": {
-    "interviewGuide": "면접 가이드",
     "employerGuide": "기업 가이드",
     "candidateGuide": "구직자 가이드",
-    "interviewGuideDesc": "AI 면접을 보는 방법을 단계별로 안내해요",
     "employerGuideDesc": "가입부터 후보자 선정까지, LetsHyre에서 채용하는 방법",
     "candidateGuideDesc": "가입부터 면접 당일까지, LetsHyre 이용 방법",
     "pricing": "요금",
@@ -41,7 +39,6 @@
       "youtube": "YouTube의 LetsHyre"
     },
     "links": {
-      "interviewGuide": "면접 가이드",
       "employerGuide": "기업 가이드",
       "candidateGuide": "구직자 가이드",
       "downloadApp": "앱 다운로드",
@@ -80,7 +77,6 @@
     "goHome": "홈으로 가기",
     "goBack": "뒤로 가기",
     "inEnglish": "영어로 읽기",
-    "moved": "새 페이지로 이동",
     "report": "정상적인 링크인데 열리지 않나요? <report>알려 주세요</report>.",
     "reportSubject": "letshyre.ai에서 열리지 않는 링크"
   },

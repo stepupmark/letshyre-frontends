@@ -19,10 +19,6 @@ export const FOOTER_COLUMNS = [
     title: "footer.candidates",
     links: [
       {
-        label: "footer.links.interviewGuide",
-        page: "interview",
-      },
-      {
         label: "footer.links.candidateGuide",
         page: "candidateGuide",
       },

@@ -18,7 +18,7 @@ import { SITE } from "@/lib/seo/site"
 
 const LINKS = [
   { id: "employers", icon: BriefcaseIcon, page: "pricing" },
-  { id: "candidates", icon: GraduationCapIcon, page: "interview" },
+  { id: "candidates", icon: GraduationCapIcon, page: "candidateGuide" },
 ] as const
 
 function CopyEmail() {

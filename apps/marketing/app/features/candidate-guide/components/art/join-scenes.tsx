@@ -23,14 +23,17 @@ export function AccountScene() {
             {t("scenes.account.from")}
           </p>
           <p className="mt-2">
-            {t("scenes.account.message")} <Marked>{code}</Marked>
+            {t("scenes.account.message")}{" "}
+            <Marked>
+              <bdi dir="ltr">{code}</bdi>
+            </Marked>
           </p>
         </div>
       </div>
       <div className="relative px-4 pt-7 pb-5">
         <PenArrow className="absolute inset-e-8 -top-7" />
         <p className="font-semibold">{t("scenes.account.enter")}</p>
-        <div className="mt-3 grid grid-cols-6 gap-1.5">
+        <div dir="ltr" className="mt-3 grid grid-cols-6 gap-1.5">
           {Array.from(code, (digit, i) => (
             <span
               key={i}
@@ -78,7 +81,7 @@ export function ProfileScene() {
         <div className="py-3">
           <dt className="flex flex-wrap justify-between gap-x-2 font-semibold">
             {t("scenes.profile.aadhaar")}
-            <span className="font-medium tabular-nums">
+            <span dir="ltr" className="font-medium tabular-nums">
               {t("scenes.profile.masked")}
             </span>
           </dt>

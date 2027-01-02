@@ -15,7 +15,6 @@ import type { JsonLd } from "./schema"
 interface PageData {
   messages?: Messages
   locales?: Locale[]
-  unlisted?: boolean
   prices?: PriceSnapshot
 }
 
@@ -83,8 +82,10 @@ export function pageMeta(
       title: t("meta.title"),
       description: t("meta.description"),
       locales,
-      og: page.og,
-      robots: data?.unlisted ? "noindex, nofollow" : undefined,
+      og:
+        (id === "candidateGuide" || id === "employerGuide") && lang !== "en"
+          ? "guide-global"
+          : page.og,
       // no breadcrumb: these pages sit one level under home and show no trail
       jsonLd:
         jsonLd?.({

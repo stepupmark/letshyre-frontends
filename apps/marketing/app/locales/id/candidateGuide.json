@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Panduan kandidat – LetsHyre | letshyre.ai",
+    "description": "Pelajari cara mendaftar di LetsHyre, mengisi profil, mengunggah dokumen, memasang aplikasi, dan melewati pemeriksaan untuk wawancara AI.",
+    "name": "Panduan kandidat · LetsHyre",
+    "schemaDescription": "Pelajari cara mendaftar di LetsHyre, mengisi profil, mengunggah dokumen, memasang aplikasi, dan melewati pemeriksaan untuk wawancara AI.",
+    "crumb": "Panduan kandidat",
+    "audience": "Kandidat kerja"
+  },
+  "title": "Persiapkan diri untuk <hl>wawancara AI</hl>",
+  "intro": "Siapkan profil dan aplikasi Windows, lalu uji kamera dan mikrofon. Kenali proses wawancara dan informasi yang bisa dilihat pemberi kerja setelahnya.",
+  "readTime": "8 bab · 12 menit baca",
+  "beforeStart": "Sebelum memulai",
+  "register": "Buat akun kandidat",
+  "download": "Unduh untuk Windows",
+  "toc": {
+    "label": "Dalam panduan ini",
+    "backToTop": "Kembali ke atas",
+    "faq": "Pertanyaan"
+  },
+  "phases": {
+    "join": "Bergabung dengan LetsHyre",
+    "prepare": "Persiapan",
+    "interview": "Saat dan setelah wawancara"
+  },
+  "ready": {
+    "title": "Yang perlu disiapkan",
+    "description": "Dengan semua ini, Anda bisa mendaftar dan melengkapi profil dalam sekitar 10 menit.",
+    "items": {
+      "contact": {
+        "title": "Email dan ponsel",
+        "desc": "Email yang sering Anda cek dan nomor ponsel India 10 digit. Kami mengirim kode ke keduanya."
+      },
+      "aadhaar": {
+        "title": "Nomor Aadhaar",
+        "desc": "Gunakan 12 digit pada kartu untuk verifikasi identitas. Pemberi kerja tidak pernah melihatnya."
+      },
+      "photo": {
+        "title": "Foto wajah yang jelas",
+        "desc": "Ambil foto atau unggah foto terbaru dengan pencahayaan baik dalam format JPG, PNG, atau WebP hingga 5 MB."
+      },
+      "letters": {
+        "title": "Dokumen (opsional)",
+        "desc": "Surat pengunduran diri, pengalaman kerja, dan keterangan berhenti kerja atau penawaran kerja. PDF atau Word, maksimal 5 MB per berkas."
+      },
+      "resume": {
+        "title": "CV Anda",
+        "desc": "PDF atau Word hingga 5 MB. Pindaian dan berkas bersandi sering gagal dibaca."
+      },
+      "computer": {
+        "title": "Komputer Windows",
+        "desc": "Siapkan kamera, mikrofon, dan koneksi stabil. <reqs>Lihat daftar lengkap</reqs>."
+      }
+    }
+  },
+  "chapter": "Bab {{number}}",
+  "important": "Penting",
+  "goodToKnow": "Perlu diketahui",
+  "chapters": {
+    "account": {
+      "title": "Buat akun kandidat",
+      "lead": "Pendaftaran memakan waktu sekitar 2 menit. Kami memverifikasi email dan nomor ponsel yang akan digunakan LetsHyre dan pemberi kerja untuk menghubungi Anda.",
+      "note": "Simpan email dan kata sandi dengan aman untuk masuk ke aplikasi pada hari wawancara."
+    },
+    "profile": {
+      "title": "Siapkan profil Anda",
+      "lead": "Profil tampil di samping kartu penilaian. Ada 6 langkah yang memakan waktu sekitar 8 menit. Bab ini membahas 3 langkah pertama.",
+      "note": "Jawaban tersimpan di perangkat ini sehingga Anda dapat melanjutkan nanti. Nomor Aadhaar tetap rahasia."
+    },
+    "documents": {
+      "title": "Dokumen · CV",
+      "lead": "Lengkapi bukti pengalaman dan beri tahu AI posisi yang Anda inginkan. Hanya pemberi kerja yang membuka kunci profil yang dapat membuka dokumen.",
+      "note": "Jika CV hasil pindai atau bersandi gagal diunggah, coba PDF yang diekspor dari Word atau Google Docs."
+    },
+    "app": {
+      "title": "Unduh aplikasi desktop",
+      "lead": "Wawancara berlangsung di aplikasi desktop LetsHyre yang menjaga keamanan dan mengawasi seluruh sesi. Wawancara tidak dapat dilakukan di peramban.",
+      "note": "Anda punya 3 kesempatan. Setiap percobaan dihitung. Sediakan waktu, ruangan tenang, dan koneksi stabil."
+    },
+    "checks": {
+      "title": "Selesaikan pemeriksaan",
+      "lead": "Saat Anda memilih wawancara, 4 pemeriksaan singkat dimulai untuk memastikan identitas dan keadilan proses.",
+      "note": "Rekam sampel di ruangan yang sama dengan mikrofon yang sama. Kebisingan atau headset berbeda bisa mengganggu pencocokan."
+    },
+    "role": {
+      "title": "Pilih posisi Anda",
+      "lead": "Pilih satu posisi sebelum setiap wawancara.",
+      "note": "Anda punya total 3 kesempatan untuk semua posisi. Setiap percobaan dihitung, jadi mulailah saat Anda siap."
+    },
+    "interview": {
+      "title": "Selesaikan wawancara AI Anda",
+      "lead": "Wawancara dibuka dalam layar penuh dan diawasi melalui kamera dan layar sepanjang sesi.",
+      "note": "Tetap di jendela wawancara. Meninggalkan jendela, berpindah tab, atau keluar dari layar penuh termasuk pelanggaran. <rules>Lihat semua aturan</rules>."
+    },
+    "after": {
+      "title": "Langkah selanjutnya",
+      "lead": "Pemberi kerja menemukan Anda lewat kartu penilaian. Anda juga bisa melamar sendiri.",
+      "note": "Belum ada pemberitahuan saat kunci profil dibuka. Pemberi kerja menghubungi Anda langsung. Pantau ponsel dan email."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Masukkan nama dan email",
+      "body": "Buka <reg>pendaftaran kandidat</reg>. Masukkan nama lengkap dan alamat email utama. Konfirmasikan dengan kode 6 digit yang dikirim lewat email."
+    },
+    "mobile": {
+      "title": "Konfirmasi nomor ponsel",
+      "body": "Masukkan nomor ponsel India 10 digit dan kode SMS. Nomor ini hanya untuk pesan penting terkait akun."
+    },
+    "password": {
+      "title": "Buat kata sandi",
+      "body": "Pilih kata sandi dan setujui ketentuan serta kebijakan privasi untuk membuat akun."
+    },
+    "onboard": {
+      "title": "Buka profil",
+      "body": "Pengaturan profil langsung terbuka. Selesaikan sebelum wawancara agar aplikasi dapat mencocokkan wajah dengan foto Anda."
+    },
+    "about": {
+      "title": "Tentang Anda",
+      "body": "Isi jenis kelamin, tanggal lahir, nomor Aadhaar, alamat, kota, negara bagian, dan kode pos 6 digit. Usia minimal untuk melamar adalah 18 tahun."
+    },
+    "photo": {
+      "title": "Tambahkan foto yang jelas",
+      "body": "Ambil foto atau unggah JPG, PNG, atau WebP hingga 5 MB. Foto tampil di samping penilaian dan dibandingkan dengan foto langsung."
+    },
+    "work": {
+      "title": "Pekerjaan dan gaji",
+      "body": "Masukkan gaji tahunan saat ini, yang diharapkan, dan yang diinginkan dalam lakh rupee (LPA). Gaji yang diharapkan minimal sama dengan gaji saat ini. Gaji yang diinginkan harus lebih tinggi dari yang diharapkan. Nama perusahaan saat ini atau terakhir dan hari kerja terakhir bersifat opsional."
+    },
+    "places": {
+      "title": "Tempat Anda ingin bekerja",
+      "body": "Pilih industri dan ketik kota yang diinginkan. Tekan Enter untuk setiap kota. Tambahkan sebanyak yang Anda mau."
+    },
+    "letters": {
+      "title": "Surat pengunduran diri / Surat keterangan kerja",
+      "body": "Keduanya opsional. Unggah PDF atau Word hingga 5 MB per berkas. Jika pemeriksaan menemukan jenis dokumen yang salah, ganti atau hapus."
+    },
+    "proof": {
+      "title": "Bukti masa pemberitahuan",
+      "body": "Bukti ini juga opsional. Jika memilih surat keterangan berhenti atau penawaran kerja, unggah surat itu atau pilih kembali “Tidak ada”."
+    },
+    "resume": {
+      "title": "Unggah CV Anda",
+      "body": "AI kami mengambil data keterampilan, pengalaman, dan pendidikan dari CV Anda lalu menyarankan posisi yang sesuai. Biasanya proses ini kurang dari satu menit. Jika ada kesalahan, unggah berkas yang sudah diperbaiki."
+    },
+    "pick": {
+      "title": "Pilih posisi",
+      "body": "Pilih saran atau ketik posisi lain dan jelaskan alasannya. Anda akan melihat keahlian yang dinilai untuk posisi itu."
+    },
+    "review": {
+      "title": "Periksa dan selesaikan",
+      "body": "Periksa semua data, ubah langkah yang perlu, lalu simpan profil."
+    },
+    "computer": {
+      "title": "Komputer Windows",
+      "body": "Wawancara hanya tersedia di aplikasi desktop Windows. Ponsel dan tablet belum didukung. Versi Mac sedang direncanakan."
+    },
+    "download": {
+      "title": "Unduh dan instal",
+      "body": "<dl>Unduh penginstal</dl>, buka, lalu ikuti petunjuk. Windows mungkin meminta konfirmasi."
+    },
+    "signIn": {
+      "title": "Masuk ke aplikasi",
+      "body": "Masuk ke LetsHyre dengan email dan kata sandi dari bab 1. Dasbor menampilkan profil dan sisa kesempatan."
+    },
+    "take": {
+      "title": "Mulai dari dasbor Anda",
+      "body": "Pilih “Take Interview”. Aplikasi memeriksa komputer Anda sebelum membuka hal lain."
+    },
+    "security": {
+      "title": "Tutup aplikasi lain",
+      "body": "Pemeriksaan keamanan mencari aplikasi yang dapat mengganggu keadilan wawancara, seperti browser web, perekam layar, asisten AI, dan alat panggilan video. Tutup semua yang ditandai untuk melanjutkan."
+    },
+    "permissions": {
+      "title": "Izinkan akses kamera, mikrofon, dan layar",
+      "body": "Aplikasi meminta akses ke mikrofon, kamera, dan layar Anda. Ketiganya diperlukan untuk mengawasi wawancara, jadi izinkan masing-masing saat komputer Anda memintanya."
+    },
+    "face": {
+      "title": "Verifikasi identitas Anda",
+      "body": "Tatap kamera dalam cahaya yang baik. Foto yang diambil langsung dibandingkan dengan foto profil."
+    },
+    "voice": {
+      "title": "Rekam sampel suara",
+      "body": "Baca kalimat dengan lantang. Suara di setiap jawaban dibandingkan dengan sampel. Jika tidak cocok, Anda tidak bisa lanjut."
+    },
+    "keep": {
+      "title": "Pertahankan posisi awal",
+      "body": "Posisi dari profil sudah dipilih. Lanjutkan jika masih sesuai."
+    },
+    "change": {
+      "title": "Atau pilih yang lain",
+      "body": "Anda dapat memilih posisi lain sebelum mulai."
+    },
+    "commit": {
+      "title": "Mulai wawancara Anda",
+      "body": "Kartu penilaian sesuai dengan posisi wawancara. Pemberi kerja yang menerima lamaran melihat kartu terbaru."
+    },
+    "rules": {
+      "title": "Baca aturan",
+      "body": "Baca aturan pengawasan, centang pernyataan bahwa Anda sudah membaca dan memahaminya, lalu mulai wawancara."
+    },
+    "timer": {
+      "title": "Waktu langsung berjalan",
+      "body": "Pengatur waktu langsung berjalan dalam layar penuh. Kamera, mikrofon, dan layar direkam."
+    },
+    "answer": {
+      "title": "Jawab setiap pertanyaan",
+      "body": "Wawancara terbuka dalam layar penuh dengan perekaman layar aktif. Jawab setiap pertanyaan dalam batas waktunya. Anda bisa berpindah antarpertanyaan sampai waktu sesi habis."
+    },
+    "finish": {
+      "title": "Selesaikan dan kirim",
+      "body": "Kirim setelah selesai. Jawaban dan rekaman diunggah selama sesi, jadi jaga koneksi hingga akhir."
+    },
+    "scorecard": {
+      "title": "Kartu penilaian siap",
+      "body": "Beberapa menit kemudian, kartu penilaian AI muncul di bagian kartu penilaian pada dasbor."
+    },
+    "matched": {
+      "title": "AI mencarikan lowongan",
+      "body": "Kami mencocokkan profil dengan lowongan baru, biasanya dalam sehari. Pemberi kerja terkait menemukan Anda dalam daftar kandidat."
+    },
+    "apply": {
+      "title": "Lamar lowongan",
+      "body": "Di pencarian kerja, lamar dalam satu langkah dan pantau status dari pengajuan hingga seleksi awal dan terpilih."
+    },
+    "unlocked": {
+      "title": "Pemberi kerja membuka kunci profil",
+      "body": "Setelah membuka kunci profil, pemberi kerja dapat melihat detail kontak, dokumen, dan rekaman wawancara Anda serta menghubungi Anda langsung."
+    }
+  },
+  "rules": {
+    "title": "Kapan wawancara bisa berakhir lebih awal",
+    "lead": "Aturan ini juga tampil sebelum mulai.",
+    "strikes": "Pelanggaran",
+    "strikeItems": [
+      "Meninggalkan jendela, pindah tab, atau keluar dari layar penuh",
+      "Orang lain terlihat atau tidak ada orang terlihat",
+      "Ponsel atau perangkat terlarang terlihat",
+      "Aplikasi, berbagi layar, atau monitor tambahan yang diblokir aplikasi"
+    ],
+    "warnings": "Hanya peringatan",
+    "warningItems": [
+      "Wajah sebentar keluar dari bingkai",
+      "Cahaya redup atau wajah kurang jelas",
+      "Kamera berhenti sebentar"
+    ],
+    "meter": "Wawancara berakhir setelah 3 pelanggaran",
+    "strike": "Pelanggaran ke-{{number}}",
+    "ends": "Wawancara berakhir",
+    "limits": "Batas",
+    "limitItems": {
+      "strikes": "Setelah 3 pelanggaran, wawancara berakhir dan jawaban Anda dikirim.",
+      "repeat": "Jika perangkat tetap terlihat atau kamera tetap mati, pelanggaran tambahan dicatat setiap 30 detik.",
+      "face": "Wawancara berakhir jika wajah Anda tidak cocok dengan foto 2 kali berturut-turut atau 3 kali secara keseluruhan.",
+      "internet": "Jika koneksi internet terputus 3 kali, wawancara akan dikirim. Koneksi terputus tidak dihitung sebagai pelanggaran."
+    }
+  },
+  "requirements": {
+    "title": "Pada hari wawancara",
+    "items": [
+      "Komputer Windows, bukan ponsel atau tablet",
+      "Kamera dan mikrofon yang berfungsi",
+      "Koneksi internet yang stabil",
+      "Ruangan tenang dan terang untuk Anda sendiri",
+      "Tidak ada ponsel atau layar kedua yang terlihat"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Teknisi frontend",
+    "roleB": "Teknisi UI",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Kode Anda",
+      "code": "482913",
+      "enter": "Masukkan kode Anda"
+    },
+    "profile": {
+      "photo": "Foto Anda",
+      "seen": "Terlihat oleh pemberi kerja",
+      "aadhaar": "Nomor Aadhaar",
+      "masked": "•••• 4821",
+      "private": "Selalu rahasia"
+    },
+    "documents": {
+      "resume": "CV",
+      "experience": {
+        "label": "Pengalaman",
+        "value": "Teknisi frontend, 7 tahun"
+      },
+      "skills": {
+        "label": "Keahlian",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Pendidikan",
+        "value": "B.Tech, Ilmu Komputer"
+      },
+      "suggested": "Mencari posisi yang cocok"
+    },
+    "app": {
+      "left": "Tersisa 3 wawancara",
+      "take": "Take Interview",
+      "windows": "Komputer Windows",
+      "phone": "Ponsel atau tablet"
+    },
+    "checks": {
+      "profile": "Foto profil Anda",
+      "live": "Foto langsung",
+      "match": "Cocok",
+      "apps": "Aplikasi lain ditutup",
+      "permissions": "Kamera, mikrofon, dan layar diizinkan",
+      "voice": "Sampel suara direkam"
+    },
+    "role": {
+      "question": "Untuk posisi apa wawancara ini?",
+      "onboarding": "Profil",
+      "count": "Menggunakan 1 dari 3 kesempatan"
+    },
+    "interview": {
+      "recording": "Merekam",
+      "timer": "24:10",
+      "number": "Pertanyaan 2",
+      "question": "Kapan Anda menggunakan useMemo di React?",
+      "answer": "Saat perhitungan lambat dan masukannya jarang berubah"
+    },
+    "after": {
+      "sample": "Contoh kartu penilaian",
+      "score": "82",
+      "scoreLabel": "Nilai wawancara",
+      "unlockedBy": "Kunci profil dibuka oleh pemberi kerja",
+      "contact": "Detail kontak",
+      "documents": "Dokumen",
+      "recording": "Rekaman wawancara"
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan kandidat",
+    "items": {
+      "age": {
+        "q": "Apakah ada batas usia?",
+        "a": "Usia minimal untuk melamar adalah 18 tahun. Kami memeriksa tanggal lahir saat penyiapan profil."
+      },
+      "aadhaar": {
+        "q": "Siapa yang melihat nomor Aadhaar saya?",
+        "a": "Tidak ada pemberi kerja yang dapat melihat nomor Aadhaar Anda. Nomor ini bersifat pribadi dan hanya digunakan untuk memverifikasi identitas Anda."
+      },
+      "documents": {
+        "q": "Siapa yang bisa membuka dokumen saya?",
+        "a": "Hanya pemberi kerja yang membuka kunci profil Anda. Sebelum itu, pemberi kerja yang lowongannya cocok dengan Anda dapat melihat nama, foto, pengalaman, keterampilan, dan skor Anda, tetapi tidak dokumen, detail kontak, atau kartu skor lengkap."
+      },
+      "attempts": {
+        "q": "Berapa kali saya bisa wawancara?",
+        "a": "Anda punya total 3 kesempatan untuk semua posisi. Setiap percobaan dihitung, jadi mulailah saat Anda siap."
+      },
+      "device": {
+        "q": "Bisakah saya memakai Mac atau ponsel?",
+        "a": "Wawancara hanya tersedia di aplikasi desktop Windows. Ponsel dan tablet belum didukung. Versi Mac sedang direncanakan."
+      },
+      "voice": {
+        "q": "Bagaimana jika suara tidak cocok?",
+        "a": "Suara Anda dalam setiap jawaban dibandingkan dengan sampel. Jika tidak cocok, Anda tidak dapat melanjutkan ke pertanyaan berikutnya. Rekam suara Anda sendiri di ruangan yang sama dengan mikrofon yang sama."
+      },
+      "strikes": {
+        "q": "Apa beda pelanggaran dan peringatan?",
+        "a": "Peringatan meminta Anda memperbaiki masalah, misalnya saat wajah keluar sebentar dari bingkai. Meninggalkan jendela atau munculnya orang lain dihitung sebagai pelanggaran. Wawancara berakhir setelah 3 pelanggaran. <rules>Lihat semua aturan</rules>"
+      },
+      "internet": {
+        "q": "Bagaimana jika internet terputus?",
+        "a": "Jika koneksi internet terputus 3 kali, wawancara akan dikirim. Koneksi terputus tidak dihitung sebagai pelanggaran."
+      },
+      "role": {
+        "q": "Bisakah saya mengganti posisi?",
+        "a": "Ya. Sebelum setiap wawancara, pertahankan posisi dari profil atau pilih yang lain."
+      },
+      "edit": {
+        "q": "Bisakah saya mengubah profil nanti?",
+        "a": "Belum bisa dari halaman profil. Anda dapat kembali ke setiap langkah sebelum menyimpan."
+      },
+      "unlock": {
+        "q": "Apakah saya akan diberi tahu saat pemberi kerja membuka kunci profil saya?",
+        "a": "Belum. Pemberi kerja menghubungi Anda langsung melalui telepon atau email. <pp>Kebijakan privasi</pp> menjelaskan informasi yang dapat mereka lihat."
+      }
+    }
+  },
+  "cta": {
+    "title": "Pekerjaan Anda berikutnya dimulai dengan satu wawancara",
+    "desc": "Buat akun, lengkapi profil, dan ikuti wawancara AI di aplikasi desktop. Tunjukkan kemampuan Anda selain CV.",
+    "button": "Buat akun kandidat",
+    "secondary": "Unduh aplikasinya"
+  }
+}

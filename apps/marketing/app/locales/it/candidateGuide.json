@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Guida per i candidati – LetsHyre | letshyre.ai",
+    "description": "Scopri come registrarti su LetsHyre, creare il profilo, caricare i documenti, installare l’app e superare i controlli per il colloquio con l’IA.",
+    "name": "Guida per i candidati · LetsHyre",
+    "schemaDescription": "Scopri come registrarti su LetsHyre, creare il profilo, caricare i documenti, installare l’app e superare i controlli per il colloquio con l’IA.",
+    "crumb": "Guida per i candidati",
+    "audience": "Candidati"
+  },
+  "title": "Preparati al tuo <hl>colloquio con l’IA</hl>",
+  "intro": "Prepara il profilo e l’app per Windows e prova videocamera e microfono. Scopri come si svolge il colloquio e cosa vedranno poi i datori di lavoro.",
+  "readTime": "8 capitoli · 12 min di lettura",
+  "beforeStart": "Prima di iniziare",
+  "register": "Crea un account candidato",
+  "download": "Scarica per Windows",
+  "toc": {
+    "label": "In questa guida",
+    "backToTop": "Torna all'inizio",
+    "faq": "Domande"
+  },
+  "phases": {
+    "join": "Iscriviti a LetsHyre",
+    "prepare": "Preparati",
+    "interview": "Durante e dopo"
+  },
+  "ready": {
+    "title": "Cosa tenere a portata di mano",
+    "description": "Con tutto pronto bastano circa 10 minuti per registrarti e completare il profilo.",
+    "items": {
+      "contact": {
+        "title": "Email e cellulare",
+        "desc": "Un’email che controlli e un numero di cellulare indiano di 10 cifre. Inviamo un codice a entrambi."
+      },
+      "aadhaar": {
+        "title": "Numero Aadhaar",
+        "desc": "Le 12 cifre sulla tessera servono a verificare la tua identità. I datori di lavoro non le vedono mai."
+      },
+      "photo": {
+        "title": "Foto nitida del volto",
+        "desc": "Scatta una foto o caricane una recente e ben illuminata in JPG, PNG o WebP, massimo 5 MB."
+      },
+      "letters": {
+        "title": "Documenti (facoltativo)",
+        "desc": "Lettera di dimissioni, attestato di esperienza e lettera di fine rapporto o offerta di lavoro. PDF o Word, massimo 5 MB ciascuno."
+      },
+      "resume": {
+        "title": "Il tuo curriculum",
+        "desc": "PDF o Word fino a 5 MB. Le scansioni e i file protetti da password possono risultare illeggibili."
+      },
+      "computer": {
+        "title": "Un computer Windows",
+        "desc": "Servono videocamera, microfono e connessione stabile. <reqs>Consulta l’elenco completo</reqs>."
+      }
+    }
+  },
+  "chapter": "Capitolo {{number}}",
+  "important": "Importante",
+  "goodToKnow": "Da sapere",
+  "chapters": {
+    "account": {
+      "title": "Crea un account candidato",
+      "lead": "La registrazione richiede circa 2 minuti. Verifichiamo l’email e il cellulare che LetsHyre e le aziende useranno per contattarti.",
+      "note": "Conserva le credenziali al sicuro. Le userai nell’app il giorno del colloquio."
+    },
+    "profile": {
+      "title": "Configura il tuo profilo",
+      "lead": "Le aziende vedono il profilo accanto alla scheda di valutazione. I 6 passaggi richiedono circa 8 minuti. Qui trovi i primi 3.",
+      "note": "Le risposte vengono salvate su questo dispositivo per riprendere più tardi. Il numero Aadhaar resta privato."
+    },
+    "documents": {
+      "title": "Documenti · Curriculum",
+      "lead": "Documenta la tua esperienza e indica all’IA il ruolo desiderato. Solo chi sblocca il profilo può aprire i documenti.",
+      "note": "Se il CV scansionato o protetto non si carica, prova un PDF esportato da Word o Google Docs."
+    },
+    "app": {
+      "title": "Scarica l'app desktop",
+      "lead": "Il colloquio si svolge nell’app desktop LetsHyre, che protegge e supervisiona l’intera sessione. Non funziona nel browser.",
+      "note": "Hai 3 tentativi in tutto. Ogni tentativo conta. Assicurati di avere tempo, tranquillità e una connessione stabile."
+    },
+    "checks": {
+      "title": "Supera i controlli",
+      "lead": "Avviando il colloquio partono 4 rapidi controlli per verificare la tua identità e garantire condizioni eque.",
+      "note": "Registra il campione nella stessa stanza e con lo stesso microfono. Rumori o cuffie diverse possono ostacolare il confronto."
+    },
+    "role": {
+      "title": "Scegli il ruolo",
+      "lead": "Prima di ogni colloquio scegli un solo ruolo.",
+      "note": "Hai 3 tentativi in totale per tutte le posizioni. Ogni tentativo conta, quindi inizia quando sei pronto."
+    },
+    "interview": {
+      "title": "Completa il colloquio con l'IA",
+      "lead": "Il colloquio si apre a schermo intero con monitoraggio continuo tramite videocamera e schermo.",
+      "note": "Resta nella finestra. Uscire, cambiare scheda o lasciare lo schermo intero conta come infrazione. <rules>Vedi tutte le regole</rules>."
+    },
+    "after": {
+      "title": "Cosa succede ora",
+      "lead": "Le aziende ti trovano tramite la scheda. Puoi anche candidarti direttamente.",
+      "note": "Non inviamo ancora notifiche di sblocco. Le aziende ti contattano direttamente. Tieni il telefono acceso e controlla l’email."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Inserisci nome ed email",
+      "body": "Apri la <reg>registrazione dei candidati</reg>. Inserisci nome completo ed email abituale. Conferma con il codice di 6 cifre ricevuto via email."
+    },
+    "mobile": {
+      "title": "Conferma il cellulare",
+      "body": "Inserisci il cellulare indiano di 10 cifre e il codice SMS. Usiamo il numero solo per messaggi importanti sull’account."
+    },
+    "password": {
+      "title": "Scegli la password",
+      "body": "Scegli una password e accetta le condizioni e l’informativa sulla privacy per creare l’account."
+    },
+    "onboard": {
+      "title": "Vai al profilo",
+      "body": "Si apre la configurazione del profilo. Completala prima del colloquio perché l’app confronterà il tuo volto con la foto."
+    },
+    "about": {
+      "title": "Su di te",
+      "body": "Indica genere, data di nascita, numero Aadhaar, indirizzo, città, stato e codice postale di 6 cifre. Per candidarti devi avere almeno 18 anni."
+    },
+    "photo": {
+      "title": "Aggiungi una foto nitida",
+      "body": "Scatta una foto o carica un JPG, PNG o WebP fino a 5 MB. Apparirà accanto alla valutazione e sarà confrontata con una foto dal vivo."
+    },
+    "work": {
+      "title": "Lavoro e retribuzione",
+      "body": "Indica la retribuzione annua attuale, prevista e desiderata in lakh di rupie (LPA). Quella prevista deve essere almeno pari a quella attuale e quella desiderata deve superare quella prevista. L’azienda attuale o precedente e l’ultimo giorno di lavoro sono facoltativi."
+    },
+    "places": {
+      "title": "Dove vorresti lavorare",
+      "body": "Scegli il settore e digita le città in cui vuoi lavorare. Premi Invio dopo ciascuna e aggiungine quante vuoi."
+    },
+    "letters": {
+      "title": "Lettera di dimissioni / Attestato di servizio",
+      "body": "Entrambi i documenti sono facoltativi. PDF o Word fino a 5 MB ciascuno. Se il controllo rileva un documento diverso, sostituiscilo o rimuovilo."
+    },
+    "proof": {
+      "title": "Prova del preavviso",
+      "body": "Anche questa prova è facoltativa. Se scegli una lettera di fine rapporto o un’offerta, caricala o torna a «Nessuna»."
+    },
+    "resume": {
+      "title": "Carica il curriculum",
+      "body": "La nostra IA ricava dal curriculum competenze, esperienza e formazione e suggerisce ruoli adatti a te. Di solito basta meno di un minuto. Se trovi errori, carica il file corretto."
+    },
+    "pick": {
+      "title": "Scegli il ruolo",
+      "body": "Scegli un suggerimento o proponi un ruolo spiegando il motivo. Vedrai le competenze valutate per quel ruolo."
+    },
+    "review": {
+      "title": "Controlla e concludi",
+      "body": "Verifica i dati, correggi i passaggi necessari e salva il profilo."
+    },
+    "computer": {
+      "title": "Un computer Windows",
+      "body": "I colloqui si svolgono solo nell’app desktop per Windows. Telefoni e tablet non sono supportati. È prevista una versione per Mac."
+    },
+    "download": {
+      "title": "Scarica e installa",
+      "body": "<dl>Scarica il programma di installazione</dl>, aprilo e segui le istruzioni. Windows potrebbe chiederti conferma."
+    },
+    "signIn": {
+      "title": "Accedi all'app",
+      "body": "Accedi a LetsHyre con email e password del capitolo 1. Nella dashboard trovi profilo e tentativi rimasti."
+    },
+    "take": {
+      "title": "Parti dalla dashboard",
+      "body": "Fai clic su «Take Interview». L'app controlla il computer prima di aprire qualsiasi altra cosa."
+    },
+    "security": {
+      "title": "Chiudi le altre app",
+      "body": "Il controllo di sicurezza cerca le app che potrebbero compromettere la correttezza del colloquio, come browser web, registratori dello schermo, assistenti IA e strumenti per videochiamate. Chiudi tutto ciò che segnala per continuare."
+    },
+    "permissions": {
+      "title": "Consenti l'accesso a fotocamera, microfono e schermo",
+      "body": "L'app chiede l'accesso a microfono, fotocamera e schermo. Servono tutti e tre per monitorare il colloquio, quindi consenti ciascuno quando il computer lo chiede."
+    },
+    "face": {
+      "title": "Verifica la tua identità",
+      "body": "Guarda la videocamera con una buona illuminazione. La foto dal vivo viene confrontata con quella del profilo."
+    },
+    "voice": {
+      "title": "Registra la tua voce",
+      "body": "Leggi la frase ad alta voce. Ogni risposta viene confrontata con il campione. Se la voce non corrisponde non puoi proseguire."
+    },
+    "keep": {
+      "title": "Mantieni il ruolo del profilo",
+      "body": "Il ruolo del profilo è già selezionato. Prosegui se ti interessa ancora."
+    },
+    "change": {
+      "title": "Oppure scegline un altro",
+      "body": "Puoi scegliere un altro ruolo prima di iniziare."
+    },
+    "commit": {
+      "title": "Inizia il colloquio",
+      "body": "La scheda riguarda il ruolo scelto. Le aziende a cui ti candidi vedono la più recente."
+    },
+    "rules": {
+      "title": "Leggi le regole",
+      "body": "Leggi le regole di supervisione, conferma di averle lette e comprese e avvia il colloquio."
+    },
+    "timer": {
+      "title": "Il timer parte subito",
+      "body": "Il timer parte subito a schermo intero. Vengono registrati videocamera, microfono e schermo."
+    },
+    "answer": {
+      "title": "Rispondi a ogni domanda",
+      "body": "Il colloquio si apre a schermo intero con la registrazione dello schermo attiva. Rispondi a ogni domanda entro il tempo previsto. Puoi spostarti tra le domande finché il timer della sessione non scade."
+    },
+    "finish": {
+      "title": "Concludi e invia",
+      "body": "Invia le risposte alla fine. Il caricamento delle risposte e della registrazione è continuo, quindi mantieni stabile la connessione."
+    },
+    "scorecard": {
+      "title": "La scheda è pronta",
+      "body": "Dopo pochi minuti trovi la scheda dell’IA nella sezione valutazioni della dashboard."
+    },
+    "matched": {
+      "title": "L’IA trova offerte adatte",
+      "body": "Abbiniamo il profilo alle nuove offerte, di norma entro un giorno. Le aziende interessate ti trovano tra i candidati."
+    },
+    "apply": {
+      "title": "Candidati alle offerte",
+      "body": "Nella ricerca di lavoro puoi candidarti in un passaggio e seguire la domanda fino alla preselezione e alla selezione."
+    },
+    "unlocked": {
+      "title": "Un datore di lavoro sblocca il profilo",
+      "body": "Chi sblocca il tuo profilo può vedere i tuoi recapiti, i documenti e la registrazione del colloquio e contattarti direttamente."
+    }
+  },
+  "rules": {
+    "title": "Cosa può interrompere il colloquio",
+    "lead": "Queste regole compaiono anche prima di iniziare.",
+    "strikes": "Infrazioni",
+    "strikeItems": [
+      "Uscire dalla finestra, cambiare scheda o uscire dallo schermo intero",
+      "Un’altra persona o nessuno nell’inquadratura",
+      "Telefono o dispositivo vietato visibile",
+      "Programmi, condivisione dello schermo o monitor aggiuntivi bloccati dall’app"
+    ],
+    "warnings": "Solo avvisi",
+    "warningItems": [
+      "Volto brevemente fuori campo",
+      "Luce scarsa o volto poco visibile",
+      "Breve pausa della videocamera"
+    ],
+    "meter": "Il colloquio termina dopo 3 infrazioni",
+    "strike": "Infrazione n. {{number}}",
+    "ends": "Fine colloquio",
+    "limits": "Limiti",
+    "limitItems": {
+      "strikes": "Dopo 3 infrazioni il colloquio termina e le tue risposte vengono inviate.",
+      "repeat": "Se un dispositivo resta visibile o la videocamera rimane spenta, viene registrata un’altra infrazione ogni 30 secondi.",
+      "face": "Il colloquio termina se il tuo volto non corrisponde alla foto per 2 volte consecutive o 3 in totale.",
+      "internet": "Se perdi la connessione 3 volte, il colloquio viene inviato. Le disconnessioni non sono infrazioni."
+    }
+  },
+  "requirements": {
+    "title": "Il giorno del colloquio",
+    "items": [
+      "Computer Windows, non telefono o tablet",
+      "Videocamera e microfono funzionanti",
+      "Una connessione internet stabile",
+      "Stanza tranquilla e luminosa solo per te",
+      "Nessun telefono o secondo schermo visibile"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Ingegnera frontend",
+    "roleB": "Ingegnera UI",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Il tuo codice",
+      "code": "482913",
+      "enter": "Inserisci il codice"
+    },
+    "profile": {
+      "photo": "La tua foto",
+      "seen": "Visibile alle aziende",
+      "aadhaar": "Numero Aadhaar",
+      "masked": "•••• 4821",
+      "private": "Sempre privato"
+    },
+    "documents": {
+      "resume": "Curriculum",
+      "experience": {
+        "label": "Esperienza",
+        "value": "Ingegnera frontend, 7 anni"
+      },
+      "skills": {
+        "label": "Competenze",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Formazione",
+        "value": "B.Tech in informatica"
+      },
+      "suggested": "Ricerca dei ruoli adatti"
+    },
+    "app": {
+      "left": "Ti restano 3 colloqui",
+      "take": "Take Interview",
+      "windows": "Un computer Windows",
+      "phone": "Telefono o tablet"
+    },
+    "checks": {
+      "profile": "La tua foto profilo",
+      "live": "Foto dal vivo",
+      "match": "Corrisponde",
+      "apps": "Altre app chiuse",
+      "permissions": "Fotocamera, microfono e schermo consentiti",
+      "voice": "Campione vocale registrato"
+    },
+    "role": {
+      "question": "Per quale ruolo è il colloquio?",
+      "onboarding": "Profilo",
+      "count": "Usi 1 dei tuoi 3 tentativi"
+    },
+    "interview": {
+      "recording": "Registrazione",
+      "timer": "24:10",
+      "number": "Domanda 2",
+      "question": "Quando useresti useMemo in React?",
+      "answer": "Quando un calcolo è lento e i suoi input cambiano raramente"
+    },
+    "after": {
+      "sample": "Esempio di scheda",
+      "score": "82",
+      "scoreLabel": "Punteggio",
+      "unlockedBy": "Profilo sbloccato da un datore di lavoro",
+      "contact": "Contatti",
+      "documents": "Documenti",
+      "recording": "Registrazione del colloquio"
+    }
+  },
+  "faq": {
+    "title": "Domande dei candidati",
+    "items": {
+      "age": {
+        "q": "C’è un limite di età?",
+        "a": "Per candidarti devi avere almeno 18 anni. Controlliamo la data di nascita durante la configurazione."
+      },
+      "aadhaar": {
+        "q": "Chi vede il numero Aadhaar?",
+        "a": "Nessun datore di lavoro vede il tuo numero Aadhaar. Rimane privato e serve solo a verificare la tua identità."
+      },
+      "documents": {
+        "q": "Chi può aprire i miei documenti?",
+        "a": "Solo le aziende che sbloccano il tuo profilo. Prima, le aziende con offerte compatibili con te possono vedere nome, foto, esperienza, competenze e punteggi, ma non i documenti, i recapiti o la scheda di valutazione completa."
+      },
+      "attempts": {
+        "q": "Quanti colloqui posso fare?",
+        "a": "Hai 3 tentativi in totale per tutte le posizioni. Ogni tentativo conta, quindi inizia quando sei pronto."
+      },
+      "device": {
+        "q": "Posso usare un Mac o il telefono?",
+        "a": "I colloqui si svolgono solo nell’app desktop per Windows. Telefoni e tablet non sono supportati. È prevista una versione per Mac."
+      },
+      "voice": {
+        "q": "E se la voce non corrisponde al campione?",
+        "a": "Confrontiamo la voce di ogni risposta con il campione. Se non corrisponde, non puoi passare alla domanda successiva. Registra la tua voce nella stessa stanza e con lo stesso microfono."
+      },
+      "strikes": {
+        "q": "Che differenza c’è tra infrazione e avviso?",
+        "a": "Un avviso ti invita a correggere un problema, ad esempio a rientrare nell’inquadratura. Uscire dalla finestra o far comparire un’altra persona è un’infrazione. Dopo 3 infrazioni il colloquio termina. <rules>Vedi tutte le regole</rules>"
+      },
+      "internet": {
+        "q": "E se cade la connessione?",
+        "a": "Se perdi la connessione 3 volte, il colloquio viene inviato. Le disconnessioni non sono infrazioni."
+      },
+      "role": {
+        "q": "Posso cambiare ruolo?",
+        "a": "Sì. Prima di ogni colloquio puoi mantenere il ruolo del profilo o cambiarlo."
+      },
+      "edit": {
+        "q": "Posso modificare il profilo in seguito?",
+        "a": "Non ancora dalla pagina del profilo. Prima di salvare puoi tornare a qualsiasi passaggio."
+      },
+      "unlock": {
+        "q": "Riceverò una notifica quando un datore di lavoro sblocca il mio profilo?",
+        "a": "Non ancora. I datori di lavoro ti contattano direttamente per telefono o email. L’<pp>informativa sulla privacy</pp> spiega cosa possono vedere."
+      }
+    }
+  },
+  "cta": {
+    "title": "Il tuo prossimo lavoro inizia con un colloquio",
+    "desc": "Crea l’account, completa il profilo e fai il colloquio con l’IA nell’app desktop. Mostra le tue capacità oltre al CV.",
+    "button": "Crea un account candidato",
+    "secondary": "Scarica l'app"
+  }
+}

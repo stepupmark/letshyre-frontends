@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Guía para candidatos – LetsHyre | letshyre.ai",
+    "description": "Aprende a registrarte en LetsHyre, crear tu perfil, añadir documentos, instalar la aplicación y superar las comprobaciones para tu entrevista con IA.",
+    "name": "Guía para candidatos · LetsHyre",
+    "schemaDescription": "Aprende a registrarte en LetsHyre, crear tu perfil, añadir documentos, instalar la aplicación y superar las comprobaciones para tu entrevista con IA.",
+    "crumb": "Guía para candidatos",
+    "audience": "Candidatos a empleo"
+  },
+  "title": "Prepárate para tu <hl>entrevista con IA</hl>",
+  "intro": "Prepara tu perfil y la aplicación de Windows y prueba la cámara y el micrófono. Descubre cómo será la entrevista y qué verán después los empleadores.",
+  "readTime": "8 capítulos · 12 min de lectura",
+  "beforeStart": "Antes de empezar",
+  "register": "Crear cuenta de candidato",
+  "download": "Descargar para Windows",
+  "toc": {
+    "label": "En esta guía",
+    "backToTop": "Volver arriba",
+    "faq": "Preguntas"
+  },
+  "phases": {
+    "join": "Únete a LetsHyre",
+    "prepare": "Preparación",
+    "interview": "Durante y después"
+  },
+  "ready": {
+    "title": "Qué tener a mano",
+    "description": "Con todo listo, podrás registrarte y completar tu perfil en unos 10 minutos.",
+    "items": {
+      "contact": {
+        "title": "Correo y móvil",
+        "desc": "Un correo que consultes y un móvil de la India de 10 dígitos. Enviaremos un código a cada uno."
+      },
+      "aadhaar": {
+        "title": "Número de Aadhaar",
+        "desc": "Los 12 dígitos de la tarjeta sirven para verificar tu identidad. Los empleadores nunca los ven."
+      },
+      "photo": {
+        "title": "Foto clara de tu cara",
+        "desc": "Haz una foto o sube una reciente y bien iluminada en JPG, PNG o WebP de hasta 5 MB."
+      },
+      "letters": {
+        "title": "Documentos (opcional)",
+        "desc": "Carta de renuncia, certificado de experiencia y carta de fin de relación laboral u oferta. PDF o Word de hasta 5 MB cada uno."
+      },
+      "resume": {
+        "title": "Tu currículum",
+        "desc": "PDF o Word de hasta 5 MB. Los archivos escaneados o con contraseña suelen dar problemas."
+      },
+      "computer": {
+        "title": "Un ordenador con Windows",
+        "desc": "Necesitas cámara, micrófono y conexión estable. <reqs>Consulta la lista completa</reqs>."
+      }
+    }
+  },
+  "chapter": "Capítulo {{number}}",
+  "important": "Importante",
+  "goodToKnow": "Conviene saber",
+  "chapters": {
+    "account": {
+      "title": "Crea tu cuenta de candidato",
+      "lead": "El registro tarda unos 2 minutos. Verificamos el correo y el móvil que LetsHyre y los empleadores usarán para contactar contigo.",
+      "note": "Guarda tus credenciales en un lugar seguro. Las usarás en la aplicación el día de la entrevista."
+    },
+    "profile": {
+      "title": "Configura tu perfil",
+      "lead": "Los empleadores ven tu perfil junto a tu evaluación. Completar los 6 pasos lleva unos 8 minutos. Aquí verás los 3 primeros.",
+      "note": "Guardamos tus respuestas en este dispositivo para que puedas volver. Tu número de Aadhaar es privado."
+    },
+    "documents": {
+      "title": "Documentos · Currículum",
+      "lead": "Acredita tu experiencia e indica a la IA qué puesto buscas. Solo los empleadores que desbloqueen tu perfil podrán abrir tus documentos.",
+      "note": "Si falla la carga de un currículo escaneado o protegido, prueba con un PDF exportado desde Word o Google Docs."
+    },
+    "app": {
+      "title": "Descarga la aplicación de escritorio",
+      "lead": "La entrevista se realiza en la aplicación de escritorio de LetsHyre, que protege y supervisa toda la sesión. No funciona en el navegador.",
+      "note": "Tienes 3 intentos en total. Cada uno cuenta. Reserva tiempo, busca un lugar tranquilo y comprueba la conexión."
+    },
+    "checks": {
+      "title": "Supera las comprobaciones",
+      "lead": "Al iniciar la entrevista se activan 4 comprobaciones rápidas para verificar tu identidad y garantizar la igualdad de condiciones.",
+      "note": "Graba la muestra en la misma habitación y con el mismo micrófono. El ruido o cambiar de auriculares dificulta la comparación."
+    },
+    "role": {
+      "title": "Elige tu puesto",
+      "lead": "Elige un puesto antes de cada entrevista.",
+      "note": "Tienes 3 intentos en total entre todos los puestos. Cada intento cuenta, así que empieza cuando estés listo."
+    },
+    "interview": {
+      "title": "Completa tu entrevista con IA",
+      "lead": "La entrevista se abre a pantalla completa y se supervisa mediante la cámara y la pantalla de principio a fin.",
+      "note": "Permanece en la ventana. Salir de ella, cambiar de pestaña o salir de pantalla completa cuenta como infracción. <rules>Ver todas las reglas</rules>."
+    },
+    "after": {
+      "title": "Qué pasa ahora",
+      "lead": "Los empleadores te encuentran por tu evaluación. También puedes solicitar vacantes directamente.",
+      "note": "Aún no avisamos cuando desbloquean tu perfil. Ten el teléfono a mano y revisa tu correo."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Introduce tu nombre y correo",
+      "body": "Abre el <reg>registro de candidatos</reg>. Escribe tu nombre completo y correo habitual y confirma la dirección con el código de 6 dígitos que recibirás."
+    },
+    "mobile": {
+      "title": "Confirma tu móvil",
+      "body": "Añade tu móvil indio de 10 dígitos y el código del SMS. Solo lo usamos para mensajes importantes de la cuenta."
+    },
+    "password": {
+      "title": "Elige una contraseña",
+      "body": "Elige una contraseña y acepta las condiciones y la política de privacidad para crear la cuenta."
+    },
+    "onboard": {
+      "title": "Ve a tu perfil",
+      "body": "Se abrirá la configuración del perfil. Complétala antes de la entrevista para que la aplicación pueda comparar tu cara con la foto."
+    },
+    "about": {
+      "title": "Sobre ti",
+      "body": "Indica género, fecha de nacimiento, número de Aadhaar, domicilio, ciudad, estado y código postal de 6 dígitos. Para solicitar empleo debes tener al menos 18 años."
+    },
+    "photo": {
+      "title": "Añade una foto clara",
+      "body": "Haz una foto o sube un JPG, PNG o WebP de hasta 5 MB. Aparecerá junto a tu evaluación y se comparará con una foto en directo."
+    },
+    "work": {
+      "title": "Empleo y salario",
+      "body": "Indica tu salario anual actual, esperado y deseado en lakhs de rupias (LPA). El esperado debe ser igual o superior al actual y el deseado debe superar al esperado. La empresa actual o anterior y el último día de trabajo son opcionales."
+    },
+    "places": {
+      "title": "Dónde te gustaría trabajar",
+      "body": "Elige el sector y escribe cada ciudad donde quieras trabajar. Pulsa Intro después de cada una. Puedes añadir tantas como quieras."
+    },
+    "letters": {
+      "title": "Carta de renuncia / Carta de experiencia",
+      "body": "Ambos documentos son opcionales. Sube cada PDF o Word de hasta 5 MB. Si la revisión detecta un documento distinto, sustitúyelo o elimínalo."
+    },
+    "proof": {
+      "title": "Justificante de preaviso",
+      "body": "También es opcional. Si eliges carta de fin de relación laboral u oferta, sube el archivo o vuelve a «Ninguna»."
+    },
+    "resume": {
+      "title": "Sube tu currículum",
+      "body": "Nuestra IA extrae de tu currículum tus habilidades, experiencia y formación y te sugiere puestos adecuados. Suele tardar menos de un minuto. Si hay errores, sube un archivo corregido."
+    },
+    "pick": {
+      "title": "Elige el puesto",
+      "body": "Elige una sugerencia o escribe otro puesto y explica por qué encaja. Verás las habilidades que evaluará la entrevista."
+    },
+    "review": {
+      "title": "Revisar y terminar",
+      "body": "Revisa los datos, corrige cualquier paso y guarda tu perfil."
+    },
+    "computer": {
+      "title": "Un ordenador con Windows",
+      "body": "Las entrevistas solo se hacen en la aplicación de escritorio para Windows. No se admiten teléfonos ni tabletas. Está prevista una versión para Mac."
+    },
+    "download": {
+      "title": "Descarga e instala",
+      "body": "<dl>Descarga el instalador</dl>, ábrelo y sigue los pasos. Windows puede pedirte confirmación."
+    },
+    "signIn": {
+      "title": "Inicia sesión en la aplicación",
+      "body": "Accede a LetsHyre con el correo y la contraseña del capítulo 1. El panel muestra tu perfil y los intentos restantes."
+    },
+    "take": {
+      "title": "Empieza desde tu panel",
+      "body": "Selecciona «Take Interview». La aplicación revisa tu ordenador antes de abrir nada más."
+    },
+    "security": {
+      "title": "Cierra las demás aplicaciones",
+      "body": "La comprobación de seguridad busca aplicaciones que puedan impedir una entrevista justa, como navegadores web, grabadores de pantalla, asistentes de IA y herramientas de videollamada. Cierra todo lo que señale para continuar."
+    },
+    "permissions": {
+      "title": "Permite el acceso a la cámara, el micrófono y la pantalla",
+      "body": "La aplicación pide acceso a tu micrófono, tu cámara y tu pantalla. Necesita los tres para supervisar la entrevista, así que permite cada uno cuando tu ordenador lo pida."
+    },
+    "face": {
+      "title": "Verifica tu identidad",
+      "body": "Mira a la cámara con buena luz. Se comparará la foto en directo con la de tu perfil."
+    },
+    "voice": {
+      "title": "Graba tu voz",
+      "body": "Lee el texto en voz alta. Cada respuesta se compara con esa muestra. Si la voz no coincide, no podrás avanzar."
+    },
+    "keep": {
+      "title": "Mantén el puesto del perfil",
+      "body": "El puesto que elegiste al crear el perfil ya está seleccionado. Continúa si te interesa."
+    },
+    "change": {
+      "title": "O elige otro",
+      "body": "Puedes elegir otro antes de empezar."
+    },
+    "commit": {
+      "title": "Empieza tu entrevista",
+      "body": "La evaluación corresponde al puesto elegido. Los empleadores a los que envíes solicitudes verán la más reciente."
+    },
+    "rules": {
+      "title": "Lee las reglas",
+      "body": "Lee las reglas de supervisión, confirma que las has leído y entendido e inicia la entrevista."
+    },
+    "timer": {
+      "title": "El tiempo empieza a correr",
+      "body": "El temporizador arranca de inmediato a pantalla completa. Se graban la cámara, el micrófono y la pantalla."
+    },
+    "answer": {
+      "title": "Responde a cada pregunta",
+      "body": "La entrevista se abre a pantalla completa con la grabación de pantalla activa. Responde cada pregunta dentro de su tiempo. Puedes moverte entre preguntas hasta que termine el temporizador de la sesión."
+    },
+    "finish": {
+      "title": "Termina y envía",
+      "body": "Envía las respuestas al terminar. Mantén la conexión estable hasta el final porque las respuestas y la grabación se suben durante la sesión."
+    },
+    "scorecard": {
+      "title": "Tu evaluación está lista",
+      "body": "En unos minutos verás la evaluación de la IA en la sección de evaluaciones del panel."
+    },
+    "matched": {
+      "title": "La IA busca vacantes para ti",
+      "body": "Comparamos tu perfil con las nuevas vacantes, normalmente en un día. Los empleadores te verán entre sus candidatos."
+    },
+    "apply": {
+      "title": "Postúlate a empleos",
+      "body": "En la búsqueda de empleo puedes solicitar una vacante en un paso y seguir tu candidatura desde la solicitud hasta la preselección y la selección."
+    },
+    "unlocked": {
+      "title": "Un empleador desbloquea tu perfil",
+      "body": "Cuando un empleador desbloquea tu perfil, puede ver tus datos de contacto, tus documentos y la grabación de la entrevista para ponerse en contacto contigo directamente."
+    }
+  },
+  "rules": {
+    "title": "Qué puede interrumpir la entrevista",
+    "lead": "Estas reglas también aparecen antes de empezar.",
+    "strikes": "Infracciones",
+    "strikeItems": [
+      "Salir de la ventana, cambiar de pestaña o salir de pantalla completa",
+      "Que aparezca otra persona o no se vea a nadie",
+      "Que se vea un teléfono u otro dispositivo prohibido",
+      "Aplicaciones, pantalla compartida o monitores adicionales bloqueados por la aplicación"
+    ],
+    "warnings": "Solo avisos",
+    "warningItems": [
+      "Tu cara sale brevemente del encuadre",
+      "Poca luz o cara poco visible",
+      "Pausa breve de la cámara"
+    ],
+    "meter": "La entrevista termina tras 3 infracciones",
+    "strike": "Infracción {{number}}",
+    "ends": "Fin de la entrevista",
+    "limits": "Límites",
+    "limitItems": {
+      "strikes": "Tras 3 infracciones, la entrevista termina y se envían tus respuestas.",
+      "repeat": "Si un dispositivo sigue a la vista o la cámara sigue apagada, se registra otra infracción cada 30 segundos.",
+      "face": "La entrevista termina si tu rostro no coincide con tu foto 2 veces seguidas o 3 en total.",
+      "internet": "Si pierdes la conexión 3 veces, se envía la entrevista. Las desconexiones no cuentan como infracciones."
+    }
+  },
+  "requirements": {
+    "title": "El día de la entrevista",
+    "items": [
+      "Ordenador con Windows, no teléfono ni tableta",
+      "Cámara y micrófono que funcionen",
+      "Una conexión a internet estable",
+      "Una habitación tranquila y bien iluminada para ti",
+      "Ningún teléfono ni segunda pantalla a la vista"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Ingeniera frontend",
+    "roleB": "Ingeniera de interfaces",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Tu código",
+      "code": "482913",
+      "enter": "Introduce tu código"
+    },
+    "profile": {
+      "photo": "Tu foto",
+      "seen": "Visible para empleadores",
+      "aadhaar": "Número de Aadhaar",
+      "masked": "•••• 4821",
+      "private": "Siempre privado"
+    },
+    "documents": {
+      "resume": "Currículum",
+      "experience": {
+        "label": "Experiencia",
+        "value": "Ingeniera frontend, 7 años"
+      },
+      "skills": {
+        "label": "Habilidades",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Formación",
+        "value": "B.Tech en Informática"
+      },
+      "suggested": "Buscando puestos que encajen contigo"
+    },
+    "app": {
+      "left": "Te quedan 3 entrevistas",
+      "take": "Take Interview",
+      "windows": "Un ordenador con Windows",
+      "phone": "Teléfono o tableta"
+    },
+    "checks": {
+      "profile": "Tu foto de perfil",
+      "live": "Foto en directo",
+      "match": "Coincide",
+      "apps": "Otras apps cerradas",
+      "permissions": "Cámara, micrófono y pantalla permitidos",
+      "voice": "Muestra de voz grabada"
+    },
+    "role": {
+      "question": "¿Para qué puesto es la entrevista?",
+      "onboarding": "Perfil",
+      "count": "Usas 1 de tus 3 intentos"
+    },
+    "interview": {
+      "recording": "Grabando",
+      "timer": "24:10",
+      "number": "Pregunta 2",
+      "question": "¿Cuándo usarías useMemo en React?",
+      "answer": "Cuando un cálculo es lento y sus entradas apenas cambian"
+    },
+    "after": {
+      "sample": "Ejemplo de evaluación",
+      "score": "82",
+      "scoreLabel": "Puntuación",
+      "unlockedBy": "Perfil desbloqueado por un empleador",
+      "contact": "Datos de contacto",
+      "documents": "Documentos",
+      "recording": "Grabación de la entrevista"
+    }
+  },
+  "faq": {
+    "title": "Preguntas de candidatos",
+    "items": {
+      "age": {
+        "q": "¿Hay una edad mínima?",
+        "a": "Debes tener al menos 18 años para solicitar empleo. Verificamos tu fecha de nacimiento al configurar el perfil."
+      },
+      "aadhaar": {
+        "q": "¿Quién ve mi número de Aadhaar?",
+        "a": "Ningún empleador ve tu número de Aadhaar. Es privado y solo lo usamos para verificar tu identidad."
+      },
+      "documents": {
+        "q": "¿Quién puede abrir mis documentos?",
+        "a": "Solo los empleadores que desbloqueen tu perfil. Antes de eso, los empleadores con cuyas ofertas encajas pueden ver tu nombre, foto, experiencia, habilidades y puntuaciones, pero no tus documentos, tus datos de contacto ni el informe completo."
+      },
+      "attempts": {
+        "q": "¿Cuántas entrevistas puedo hacer?",
+        "a": "Tienes 3 intentos en total entre todos los puestos. Cada intento cuenta, así que empieza cuando estés listo."
+      },
+      "device": {
+        "q": "¿Puedo usar un Mac o mi móvil?",
+        "a": "Las entrevistas solo se hacen en la aplicación de escritorio para Windows. No se admiten teléfonos ni tabletas. Está prevista una versión para Mac."
+      },
+      "voice": {
+        "q": "¿Y si mi voz no coincide con la muestra?",
+        "a": "Comparamos tu voz con la muestra en cada respuesta. Si no coincide, no podrás pasar a la siguiente pregunta. Graba tú mismo la muestra en la misma habitación y con el mismo micrófono."
+      },
+      "strikes": {
+        "q": "¿En qué se diferencian infracciones y avisos?",
+        "a": "Un aviso te pide que corrijas algo, como volver al encuadre. Salir de la ventana o que aparezca otra persona cuenta como infracción. La entrevista termina tras 3 infracciones. <rules>Ver todas las reglas</rules>"
+      },
+      "internet": {
+        "q": "¿Qué pasa si pierdo la conexión?",
+        "a": "Si pierdes la conexión 3 veces, se envía la entrevista. Las desconexiones no cuentan como infracciones."
+      },
+      "role": {
+        "q": "¿Puedo cambiar de puesto?",
+        "a": "Sí. Antes de cada entrevista puedes mantener el puesto del perfil o elegir otro."
+      },
+      "edit": {
+        "q": "¿Puedo editar mi perfil después?",
+        "a": "Aún no desde la página del perfil. Antes de guardar puedes volver a cualquier paso."
+      },
+      "unlock": {
+        "q": "¿Me avisarán cuando un empleador desbloquee mi perfil?",
+        "a": "Todavía no. Los empleadores te contactan directamente por teléfono o correo. La <pp>política de privacidad</pp> explica qué pueden ver."
+      }
+    }
+  },
+  "cta": {
+    "title": "Tu próximo empleo empieza con una entrevista",
+    "desc": "Crea tu cuenta, completa tu perfil y haz la entrevista con IA en la aplicación de escritorio. Muestra lo que sabes hacer además de tu currículo.",
+    "button": "Crear cuenta de candidato",
+    "secondary": "Descargar la aplicación"
+  }
+}

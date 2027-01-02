@@ -29,7 +29,7 @@ function ActionLink({
           variant: outline ? "outline" : "default",
           size: "lg",
         }),
-        "site-action h-auto max-w-full px-4 py-2 text-center whitespace-normal max-sm:w-full",
+        "site-action h-auto max-w-full px-4 py-2 text-center wrap-anywhere whitespace-normal max-sm:w-full",
         outline && "border-foreground/20 hover:border-brand",
         outline &&
           hero === "guide" &&
@@ -89,6 +89,7 @@ export function CtaBand({
       <div className="flex flex-col items-start gap-6">
         <SectionHeader
           id={titleId}
+          className="w-full wrap-anywhere"
           eyebrow={eyebrow}
           title={title}
           description={description}

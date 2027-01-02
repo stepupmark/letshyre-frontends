@@ -1,4 +1,4 @@
-import { useTranslation } from "@workspace/i18n/react"
+import { Trans, useTranslation } from "@workspace/i18n/react"
 import { CheckIcon, PencilIcon } from "lucide-react"
 
 import {
@@ -21,7 +21,10 @@ export function AccountScene() {
         <p className="text-xs font-semibold text-brand-text">
           {t("scenes.account.label")}
         </p>
-        <p className="mt-2 rounded-lg border border-brand/30 bg-card p-3 font-medium">
+        <p
+          dir="ltr"
+          className="mt-2 rounded-lg border border-brand/30 bg-card p-3 font-medium"
+        >
           {t("scenes.account.user")}
           <PenUnderline>{t("scenes.account.domain")}</PenUnderline>
         </p>
@@ -48,7 +51,7 @@ export function CompanyScene() {
   return (
     <GuideArt>
       <div className="bg-brand-muted px-5 pt-5">
-        <Paper className="relative rounded-b-none border-b-0 pb-5">
+        <Paper className="rounded-b-none border-b-0 pb-5">
           <p className="font-semibold">{t("scenes.company.document")}</p>
           <dl className="mt-3 flex flex-col gap-2 text-xs">
             {CERTIFICATE_ROWS.map((row) => (
@@ -57,14 +60,11 @@ export function CompanyScene() {
                   {t(`scenes.company.${row}.label`)}
                 </dt>
                 <dd className="font-medium">
-                  {t(`scenes.company.${row}.value`)}
+                  <bdi>{t(`scenes.company.${row}.value`)}</bdi>
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="pop-in absolute inset-e-3 bottom-4 -rotate-12 rounded-md border-2 border-success px-2 py-1 text-sm font-semibold text-success">
-            {t("scenes.company.stamp")}
-          </p>
         </Paper>
       </div>
       <div className="border-t p-4">
@@ -91,10 +91,14 @@ export function PostScene() {
           </p>
           <p className="mt-1 font-semibold">{t("scenes.post.title")}</p>
           <p className="mt-2 text-xs/relaxed text-pretty">
-            {t("scenes.post.before")}{" "}
-            <Marked>{t("scenes.post.experience")}</Marked>{" "}
-            {t("scenes.post.between")}{" "}
-            <Marked>{t("scenes.post.skills")}</Marked>.
+            <Trans
+              t={t}
+              i18nKey="scenes.post.example"
+              components={{
+                exp: <Marked>{null}</Marked>,
+                tech: <Marked>{null}</Marked>,
+              }}
+            />
           </p>
         </Paper>
       </div>

@@ -2,10 +2,8 @@
   "skipToContent": "メインコンテンツへスキップ",
   "copyright": "© {{year}} LetsHyre. All rights reserved.",
   "nav": {
-    "interviewGuide": "面接ガイド",
     "employerGuide": "企業向けガイド",
     "candidateGuide": "候補者向けガイド",
-    "interviewGuideDesc": "AI面接の受け方をステップごとに解説",
     "employerGuideDesc": "LetsHyreでの採用の流れを、登録から候補者の絞り込みまで解説",
     "candidateGuideDesc": "登録から面接当日まで、LetsHyreの使い方を解説",
     "pricing": "料金",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyreのYouTube"
     },
     "links": {
-      "interviewGuide": "面接ガイド",
       "employerGuide": "企業向けガイド",
       "candidateGuide": "候補者向けガイド",
       "downloadApp": "アプリをダウンロード",
@@ -80,7 +77,6 @@
     "goHome": "ホームへ",
     "goBack": "戻る",
     "inEnglish": "英語で読む",
-    "moved": "新しいページへ移動",
     "report": "リンクに問題がある場合は<report>お知らせください</report>。",
     "reportSubject": "letshyre.aiのリンク切れ"
   },

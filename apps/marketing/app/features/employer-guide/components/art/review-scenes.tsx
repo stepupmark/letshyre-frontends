@@ -83,8 +83,8 @@ export function TeamScene() {
       </div>
       <div className="border-t bg-brand-muted p-4">
         <p className="text-xs text-brand-text">{t("scenes.team.link")}</p>
-        <div className="mt-3 rounded-xl border border-brand/30 bg-card">
-          <div className="flex items-end gap-3 border-b px-3 pt-3">
+        <div className="@container mt-3 rounded-xl border border-brand/30 bg-card">
+          <div className="flex items-end gap-3 border-b px-3 pt-3 @max-[10rem]:flex-col @max-[10rem]:items-center">
             <Portrait of="vyshnavi" className="w-14 shrink-0" />
             <p className="self-center pb-3">
               <span className="block font-semibold">

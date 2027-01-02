@@ -25,7 +25,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t print:hidden [&:lang(ko)]:break-keep">
       <Container className="flex flex-col gap-8 pt-10 pb-24 sm:gap-10 sm:pt-14">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 wrap-anywhere lg:grid-cols-12 lg:gap-8">
           <div className="flex max-w-sm flex-col gap-3 lg:col-span-4">
             <Link
               to={pagePath("home")}
@@ -96,7 +96,7 @@ export function SiteFooter() {
         <NewsletterForm />
 
         <div className="flex flex-col-reverse gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 wrap-anywhere">
             <p className="text-sm text-muted-foreground">
               {t("copyright", { year: new Date().getFullYear() })}
             </p>
@@ -105,7 +105,10 @@ export function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {env.VITE_LANGUAGE_SWITCHER && (
               <>
-                <SiteLanguageSwitcher side="top" className="-ms-2.5" />
+                <SiteLanguageSwitcher
+                  side="top"
+                  className="-ms-2.5 h-auto max-w-full py-2 wrap-anywhere whitespace-normal"
+                />
                 <span
                   aria-hidden
                   className="hidden h-5 w-px bg-border sm:block"

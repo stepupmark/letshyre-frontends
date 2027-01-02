@@ -8,7 +8,6 @@ Hosting is S3 and CloudFront (docs/deployment.md, ADR 0022). "Staging" below is 
 - [ ] Translation batch done. A locale is published once its namespaces are complete, but stays
       `noindex` until a native reviewer signs it off and it is added to `REVIEWED_LOCALES` in
       `apps/marketing/app/lib/pages.ts`.
-- [ ] The employer and candidate pages are final, or still in `UNLISTED_PAGES` (noindex).
 - [ ] Beta env set: `VITE_ENV=production`, `VITE_INDEXABLE=false`,
       `VITE_SITE_URL=https://beta.letshyre.ai`, `VITE_APP_URL=https://app.letshyre.ai`,
       `VITE_COOKIE_DOMAIN=.letshyre.ai` (docs/deployment.md §6).

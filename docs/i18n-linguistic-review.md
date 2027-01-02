@@ -63,7 +63,7 @@ None. While reviewing, replace this line with the locale, starting commit, exter
 1. Read applicable `AGENTS.md` files, [the translation glossary](i18n-glossary.md), localization documentation and relevant project scripts. Inspect `git status -sb`, `git branch --show-current` and `git log -1 --oneline`. Confirm the existing branch. Do not create or switch branches, merge, rebase, reset, discard user work or push.
 2. Read the tracker and check the selected locale's Git history for a completed review. If already completed, skip it. If the tracker and history disagree, reconcile the record before editing. Never repeat a completed review.
 3. Limit changes to this tracker and the selected locale under `apps/app/app/locales/<code>/` and `apps/marketing/app/locales/<code>/`. Preserve unrelated work. Never run two editors against the same working tree concurrently. Keep scripts, checkpoints and packets outside the repository.
-4. Compare each project with its sibling `en/` catalog. Enumerate all files and flattened keys, including arrays and plural variants. The repository exports `flatten` from `packages/i18n/src/node/checks.ts`. Count each target value once per key. Plural forms vary by locale. Match locale-specific forms to the corresponding English meaning. Respect the existing English-only marketing guides policy.
+4. Compare each project with its sibling `en/` catalog. Enumerate all files and flattened keys, including arrays and plural variants. The repository exports `flatten` from `packages/i18n/src/node/checks.ts`. Count each target value once per key. Plural forms vary by locale. Match locale-specific forms to the corresponding English meaning.
 5. Change only the selected row to **In progress**. Record the baseline commit and actual counts. Update the summary. For a resumed review, retain the original baseline and reconcile saved work with the current files.
 6. Keep a coverage checklist by project, namespace and key outside the repo. Save progress after each namespace. On interruption or context compaction, record the next unfinished key here and resume from it. Leave partial work **In progress**. Never claim coverage for skipped entries.
 
@@ -100,11 +100,11 @@ Preserve the existing regional variant. Use established technical terms where ap
 
 ## 3. Validate only the affected work
 
-Run these read-only catalog checks from the repository root. Inspect the current scripts first. The second command excludes the English-only guides.
+Run these read-only catalog checks from the repository root. Inspect the current scripts first.
 
 ```sh
 node packages/i18n/src/cli.ts check --complete --locales apps/app/app/locales
-node packages/i18n/src/cli.ts check --complete --skip candidateGuide,employerGuide --locales apps/marketing/app/locales
+node packages/i18n/src/cli.ts check --complete --locales apps/marketing/app/locales
 node tooling/i18n/quality.ts --verify
 git diff --check
 ```
@@ -114,7 +114,7 @@ Use `node tooling/i18n/quality.ts` for the report. Inspect selected-locale issue
 Use existing local preview and relevant Playwright cases in `apps/app/e2e/locales.spec.ts` and `apps/marketing/e2e/smoke.spec.ts`. Filter by exact locale and affected route or test title. Confirm the filter selected the intended cases. Never run a full suite. Use local preview for unapproved locales and verify the actual document language to catch English fallback.
 
 - Check affected app screens such as employer and candidate sign-in, dashboard, billing, invitations, onboarding, job posting and scorecards.
-- Check affected marketing pages such as Home, About, Pricing, Contact, Download, Interview Guide, Terms, Privacy and Refund Policy.
+- Check affected marketing pages such as Home, About, Pricing, Contact, Download, Candidate Guide, Employer Guide, Terms, Privacy and Refund Policy.
 - Verify rendered headings, buttons, linked sentences and mobile wrapping at 360px. Check RTL where applicable. Fix wording-related overflow with natural phrasing and retest the affected pages. Report any unavailable checks honestly.
 - Avoid permanent tests for copy-only edits. Only add critical regression coverage when truly needed and authorized. Remove only clearly redundant tests within scope. Avoid unrelated cleanup and unnecessary comments. Keep essential comments short and human-written.
 

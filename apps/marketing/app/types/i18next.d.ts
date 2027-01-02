@@ -10,7 +10,6 @@ import type contact from "../locales/en/contact.json"
 import type download from "../locales/en/download.json"
 import type employerGuide from "../locales/en/employerGuide.json"
 import type home from "../locales/en/home.json"
-import type interview from "../locales/en/interview.json"
 import type legalPolicy from "../locales/en/legalPolicy.json"
 import type legalRefund from "../locales/en/legalRefund.json"
 import type legalTerms from "../locales/en/legalTerms.json"
@@ -31,7 +30,6 @@ declare module "i18next" {
       download: typeof download
       employerGuide: typeof employerGuide
       home: typeof home
-      interview: typeof interview
       legalPolicy: typeof legalPolicy
       legalRefund: typeof legalRefund
       legalTerms: typeof legalTerms

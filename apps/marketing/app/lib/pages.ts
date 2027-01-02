@@ -9,11 +9,6 @@ export interface PageDef {
 export const PAGES = {
   home: { path: "", namespaces: ["home"], og: "home" },
   pricing: { path: "/pricing", namespaces: ["pricing"], og: "pricing" },
-  interview: {
-    path: "/interview-guide",
-    namespaces: ["interview"],
-    og: "download",
-  },
   employerGuide: {
     path: "/employer-guide",
     namespaces: ["employerGuide"],
@@ -62,14 +57,6 @@ export const FURTHER_READING: Partial<Record<PageId, readonly string[]>> = {
   ],
 }
 
-/** A retiring page and its successor. Each locale drops the old page once the successor ships there. */
-export const REPLACED_BY: Partial<Record<PageId, PageId>> = {
-  interview: "candidateGuide",
-}
-
-/** Never indexed or in the sitemap: retiring pages, which 404 once replaced. */
-export const UNLISTED_PAGES: readonly PageId[] = ["interview"]
-
 // Unreviewed pages stay readable but out of search results (ADR 0007).
 export const REVIEWED_LOCALES: readonly string[] = ["en"]
 
@@ -80,17 +67,6 @@ export const listedLocales = <L extends string>(
   lang: L,
   published: readonly L[]
 ): L[] => (isReviewed(lang) ? published.filter(isReviewed) : [])
-
-/** Drops each retiring page from the locales its successor already ships in. */
-export function withoutReplaced<L>(ready: Map<PageId, L[]>): Map<PageId, L[]> {
-  return new Map(
-    [...ready].map(([id, locales]) => {
-      const next = REPLACED_BY[id]
-      const taken = next ? (ready.get(next) ?? []) : []
-      return [id, locales.filter((lang) => !taken.includes(lang))]
-    })
-  )
-}
 
 export const LAYOUT_NAMESPACES = ["common", "seo"] as const
 

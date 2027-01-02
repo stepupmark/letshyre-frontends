@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "title": "Guía para empresas – LetsHyre | letshyre.ai",
+    "description": "LetsHyre — Verifica tu empresa, publica una oferta y compara a quienes ya hicieron la entrevista. Aprende a usar créditos y compartir informes con tu equipo.",
+    "name": "Guía para empresas · LetsHyre",
+    "schemaDescription": "Crea tu cuenta de empresa · Configura y verifica tu empresa · Publicar una oferta · Reserva de candidatos · Cómo funcionan los créditos · Evalúa a cada candidato · Incorpora a tu equipo",
+    "crumb": "Guía para empresas",
+    "audience": "Empresas y equipos de selección"
+  },
+  "title": "Crea tu <hl>primera preselección</hl>",
+  "intro": "Verifica tu empresa, publica una oferta y compara a quienes ya hicieron la entrevista. Aprende a usar créditos y compartir informes con tu equipo.",
+  "readTime": "7 capítulos · 10 min de lectura",
+  "beforeStart": "Antes de empezar",
+  "register": "Crear cuenta de empresa",
+  "pricing": "Ver precios",
+  "toc": {
+    "label": "En esta guía",
+    "backToTop": "Volver arriba",
+    "chapters": "Capítulos",
+    "faq": "Preguntas"
+  },
+  "ready": {
+    "title": "Qué tener a mano",
+    "description": "Con esto a mano podrás registrar tu cuenta y enviar los datos de tu empresa de una vez.",
+    "items": {
+      "email": {
+        "title": "Correo del trabajo",
+        "desc": "Usa el correo con el que contratas para iniciar sesión. Te enviaremos un código de 6 dígitos."
+      },
+      "mobile": {
+        "title": "Móvil de la India",
+        "desc": "Confirma los 10 dígitos con el código por SMS. Solo lo usaremos para avisos importantes de la cuenta."
+      },
+      "address": {
+        "title": "Domicilio social",
+        "desc": "Dirección · Ciudad · Estado · Código postal (PIN)"
+      },
+      "proof": {
+        "title": "Justificante empresarial",
+        "desc": "Certificado de GST o de constitución en PDF o Word de hasta 5 MB, o número de registro Udyam."
+      },
+      "logo": {
+        "title": "Logo cuadrado",
+        "desc": "Un PNG, JPG o WebP de hasta 5 MB. Se muestra completo, así que un logo cuadrado queda mejor."
+      },
+      "jd": {
+        "title": "Descripción del primer puesto",
+        "desc": "PDF o Word de hasta 5 MB. <jd>Consulta qué incluir</jd>."
+      }
+    }
+  },
+  "chapter": "Capítulo {{number}}",
+  "important": "Importante",
+  "tip": "Consejo",
+  "goodToKnow": "Conviene saber",
+  "chapters": {
+    "account": {
+      "title": "Crea tu cuenta de empresa",
+      "lead": "En unos 2 minutos verificamos tu correo y móvil. Todas las ofertas, los desbloqueos y las facturas se asocian a esta cuenta.",
+      "note": "Solo se registra una persona. Invita al resto desde «Equipo», como explica el <team>capítulo 7</team>."
+    },
+    "company": {
+      "title": "Configura y verifica tu empresa",
+      "lead": "Describe tu empresa y aporta un justificante. Son 3 pasos y unos 5 minutos. El progreso se guarda en este dispositivo para que puedas continuar luego.",
+      "note": "Los candidatos nunca ven el justificante. Ven el nombre, logo, sector, web y descripción."
+    },
+    "post": {
+      "title": "Publicar una oferta",
+      "lead": "Sube la descripción del puesto y rellenaremos el formulario. Tú lo revisas y luego lo publicas.",
+      "note": "El borrador y el archivo se guardan en este dispositivo aunque cierres la pestaña o pierdas la conexión."
+    },
+    "pool": {
+      "title": "Reserva de candidatos",
+      "lead": "Todos han hecho una entrevista con IA. Así podrás comparar resultados además de currículos.",
+      "note": "Nuestra IA sigue buscando coincidencias a medida que los candidatos terminan entrevistas. Vuelve pronto."
+    },
+    "unlock": {
+      "title": "Desbloquea candidatos",
+      "lead": "El desbloqueo te permite contactar con ellos y es la única acción que consume créditos en LetsHyre.",
+      "note": "Si te faltan créditos, elige «Añadir créditos» en el panel de desbloqueo para ver las opciones de compra en Facturación. Cuando hayas pagado, te llevaremos de vuelta al candidato que estabas viendo."
+    },
+    "review": {
+      "title": "Evalúa a cada candidato",
+      "lead": "El informe muestra su desempeño y el perfil su trayectoria. Juntos cubren lo habitual en una primera llamada.",
+      "profileTitle": "Perfil",
+      "profile": [
+        "Nombre completo · Correo electrónico · Teléfono",
+        "Ubicación · Dirección",
+        "Años de experiencia",
+        "Salario actual (LPA) · Salario esperado (LPA) · Salario deseado (LPA)",
+        "Plazo de preaviso",
+        "Formación",
+        "Habilidades",
+        "Proyectos",
+        "Puestos anteriores",
+        "Certificaciones",
+        "Ubicaciones preferidas",
+        "Currículo y justificantes de experiencia"
+      ],
+      "note": "Puedes imprimir los informes para el comité de selección."
+    },
+    "team": {
+      "title": "Incorpora a tu equipo",
+      "lead": "Añade compañeros a la cuenta o comparte un informe individual.",
+      "note": "Cualquiera que tenga el enlace puede abrirlo mientras siga vigente. Envíalo solo a la persona indicada."
+    }
+  },
+  "steps": {
+    "email": {
+      "title": "Correo del trabajo",
+      "body": "Abre el <reg>registro de empresas</reg>, introduce tu correo de trabajo, por ejemplo name@yourcompany.com, y escribe el código de 6 dígitos que recibirás."
+    },
+    "mobile": {
+      "title": "Confirma tu móvil",
+      "body": "Móvil de la India — Confirma los 10 dígitos con el código por SMS. Solo lo usaremos para avisos importantes de la cuenta."
+    },
+    "password": {
+      "title": "Elige una contraseña",
+      "body": "Elige una contraseña y acepta las condiciones. Usa el correo y la contraseña en cualquier dispositivo."
+    },
+    "dashboard": {
+      "title": "Configuración de la empresa",
+      "body": "Entrarás directamente en la configuración. Al enviarla verás el panel. Sigue con el próximo capítulo."
+    },
+    "details": {
+      "title": "Datos de la empresa",
+      "body": "Indica nombre, sector, logo, web, página pública de LinkedIn y correo oficial. Describe tu actividad para los candidatos en 150 a 500 caracteres. Mejor un logo cuadrado."
+    },
+    "kyc": {
+      "title": "KYC",
+      "body": "Sube el certificado de GST o de constitución en PDF o Word de hasta 5 MB o introduce el número Udyam. Añade el domicilio social."
+    },
+    "submit": {
+      "title": "Revisa y envía",
+      "body": "Revisa las dos secciones en el resumen, corrige errores y envíalas a verificación."
+    },
+    "verification": {
+      "title": "Verificamos los datos",
+      "body": "Revisamos el justificante. Si falta algo o hay dudas, enviamos instrucciones al correo oficial. Mientras tanto puedes publicar ofertas y ver candidatos."
+    },
+    "upload": {
+      "title": "Sube la descripción e indica el puesto",
+      "body": "Sube el archivo (.pdf, .doc, .docx, hasta 5 MB) e indica el puesto, por ejemplo «Ingeniero/a frontend sénior»."
+    },
+    "read": {
+      "title": "La IA la lee",
+      "body": "La IA extrae puesto, modalidad, competencias, experiencia, salario, ubicación y descripción. Puedes cancelar y cambiar el archivo en cualquier momento."
+    },
+    "check": {
+      "title": "Revisa los campos",
+      "body": "La marca «De tu descripción» identifica los campos rellenados por la IA hasta que los edites. Completa los huecos, corrige errores y revisa la vista previa para candidatos."
+    },
+    "publish": {
+      "title": "Publicar oferta",
+      "body": "Pulsa «Publicar oferta». La oferta se publica de inmediato y puedes editarla después."
+    },
+    "manage": {
+      "title": "Mantén la oferta al día",
+      "body": "La oferta se abre al publicarla. Al pausarla desaparece del grupo hasta que la reabras. Actualízala cuando cambie y ciérrala al cubrir el puesto."
+    },
+    "pickJob": {
+      "title": "Elige una oferta",
+      "body": "Verás una oferta abierta a la vez, empezando por la primera. Cambia de oferta en el menú."
+    },
+    "list": {
+      "title": "Primero, quienes mejor encajan",
+      "body": "Los mejores resultados aparecen primero. Elige «Todos» para ver la lista completa o filtra por porcentaje de coincidencia con «70 % o más», «40 % – 69 %» o «Menos del 40 %»."
+    },
+    "peek": {
+      "title": "Revisa antes de gastar",
+      "body": "Abre la ficha para ver los motivos de la IA, afinidad con el puesto, competencias presentes y ausentes, experiencia y entrevistas con IA. El contacto, la grabación y el informe completo siguen bloqueados."
+    },
+    "choose": {
+      "title": "Elige entrevistas",
+      "body": "Elige las entrevistas con IA de cada candidato por 1 crédito cada una. Destacamos la más cercana al puesto."
+    },
+    "confirm": {
+      "title": "Confirma",
+      "body": "Comprueba el coste y el saldo restante. El desbloqueo es irreversible."
+    },
+    "unlocked": {
+      "title": "Ver todos los datos",
+      "body": "El contacto, informe completo, grabación y currículo quedan desbloqueados en tu cuenta."
+    },
+    "findAgain": {
+      "title": "Candidatos desbloqueados",
+      "body": "En «Candidatos desbloqueados» aparecen los más recientes primero, con experiencia, ubicación, salario, preaviso y entrevista."
+    },
+    "summary": {
+      "title": "Empieza por el resumen",
+      "body": "Verás nombre, puesto, fecha de entrevista, puntuación sobre 100 y número de respuestas evaluadas. La IA explica la afinidad general, con el puesto y con las competencias."
+    },
+    "communication": {
+      "title": "Evalúa la comunicación",
+      "body": "La claridad, pertinencia, seguridad, profundidad y conceptos clave indican si una respuesta correcta también convence."
+    },
+    "recording": {
+      "title": "Mira la grabación",
+      "body": "En la grabación completa del informe puedes saltar a las preguntas que te interesen."
+    },
+    "answers": {
+      "title": "Lee las respuestas",
+      "body": "Cada pregunta incluye respuesta y evaluación de la IA por tipo, desde opción múltiple, pseudocódigo y programación hasta respuestas escritas y orales. Al final verás fortalezas, mejoras y recomendaciones."
+    },
+    "addMembers": {
+      "title": "Añadir un miembro del equipo",
+      "body": "En «Equipo», indica nombre y correo laboral y comparte la contraseña en privado. Añade reclutadores para que publiquen ofertas y revisen candidatos en esta cuenta."
+    },
+    "access": {
+      "title": "Suspende o retira el acceso",
+      "body": "Los miembros suspendidos no pueden iniciar sesión hasta que los reactives. Sus ofertas se quedan como están. Al eliminar a alguien pierde el acceso de inmediato. Sus ofertas siguen en la empresa."
+    },
+    "share": {
+      "title": "Comparte un informe",
+      "body": "Para responsables sin cuenta, limita la vigencia del enlace (hasta 30 días) y las visitas. Puedes indicar el puesto."
+    },
+    "links": {
+      "title": "Enlaces compartidos",
+      "body": "Los enlaces muestran informe y perfil sin contacto hasta caducar o agotar las visitas. Consúltalos en «Enlaces compartidos»."
+    }
+  },
+  "jd": {
+    "title": "Qué incluir en la descripción",
+    "lead": "La IA solo extrae lo que figura en el archivo. Con estos datos apenas tendrás que añadir nada.",
+    "file": "senior-frontend-developer.pdf",
+    "groups": {
+      "role": {
+        "title": "El puesto",
+        "items": [
+          "Título del puesto",
+          "Modalidad de trabajo · Presencial · Híbrido · Remoto",
+          "Tipo de empleo · Jornada completa · Media jornada · Temporal",
+          "Vacantes"
+        ]
+      },
+      "person": {
+        "title": "A quién buscas",
+        "items": [
+          "Habilidades imprescindibles",
+          "Experiencia (años)",
+          "Formación mínima (B.Tech, MBA)",
+          "Especialización (CSE, ECE)"
+        ]
+      },
+      "place": {
+        "title": "Salario y ubicación",
+        "items": ["Rango salarial", "País · Estado · Ciudad", "Zona u oficina"]
+      },
+      "work": {
+        "title": "Descripción",
+        "items": [
+          "Sobre el puesto",
+          "Una responsabilidad por línea",
+          "Fecha límite"
+        ]
+      }
+    },
+    "tip": "Usa texto sencillo y ordenado. Las tablas, imágenes con texto y columnas dificultan la lectura."
+  },
+  "score": {
+    "title": "Cómo interpretar los resultados",
+    "lead": "Cada cifra responde a una pregunta. Valóralas en conjunto.",
+    "sample": {
+      "name": "Candidato de ejemplo",
+      "role": "Desarrollador frontend",
+      "band": "70 % o más",
+      "experience": "6 años",
+      "interview": "82",
+      "match": "91 %",
+      "roleFit": "Sólida",
+      "skills": "7 de 8",
+      "interviews": "3"
+    },
+    "items": {
+      "experience": {
+        "term": "Experiencia",
+        "body": "Años trabajados según el perfil. Sin experiencia se considera principiante."
+      },
+      "interview": {
+        "term": "Puntuación",
+        "body": "La IA puntúa las respuestas según el puesto, claridad, pertinencia y profundidad. La nota sobre 100 mide el desempeño en la entrevista, independientemente de tu oferta."
+      },
+      "match": {
+        "term": "afinidad",
+        "body": "Afinidad global según entrevista y currículo. Determina el orden de la lista."
+      },
+      "roleFit": {
+        "term": "Encaje con el puesto",
+        "body": "En qué medida la trayectoria y el puesto de la entrevista coinciden con tu oferta."
+      },
+      "skills": {
+        "term": "Afinidad de competencias",
+        "body": "Qué competencias requeridas tiene y cuáles le faltan."
+      },
+      "interviews": {
+        "term": "Entrevistas",
+        "body": "Número de entrevistas con IA. Cada una aporta más información y se desbloquea por separado."
+      }
+    },
+    "note": "Una afinidad alta con nota modesta puede indicar un mal día. Lee el informe antes de decidir."
+  },
+  "credits": {
+    "title": "Cómo funcionan los créditos",
+    "lead": "Los créditos desbloquean las entrevistas con IA de los candidatos. Pagas una vez, sin suscripción.",
+    "ledger": "Ejemplo de saldo",
+    "rows": [
+      {
+        "label": "Créditos gratis al registrarte",
+        "value": "+10"
+      },
+      {
+        "label": "Priya · desbloquear 1 entrevista",
+        "value": "−1"
+      },
+      {
+        "label": "Arjun · desbloquear 2 entrevistas",
+        "value": "−2"
+      },
+      {
+        "label": "Meera · desbloquear 1 entrevista",
+        "value": "−1"
+      }
+    ],
+    "balance": "Saldo",
+    "balanceValue": "6",
+    "points": [
+      "Los créditos no caducan",
+      "Con Pro o Business puedes recargar con paquetes de 10, 25, 50 o 100 créditos.",
+      "Se añade GST al pagar y recibes una factura por compra."
+    ],
+    "link": "Ver planes y precios"
+  },
+  "scenes": {
+    "account": {
+      "label": "Correo del trabajo",
+      "user": "name@",
+      "domain": "yourcompany.com",
+      "hint": "Usa tu correo de selección.",
+      "email": "Correo confirmado",
+      "mobile": "Móvil confirmado"
+    },
+    "company": {
+      "document": "Certificado de GST",
+      "name": {
+        "label": "Nombre de la empresa",
+        "value": "Tu empresa"
+      },
+      "number": {
+        "label": "GSTIN",
+        "value": "36•••••••••1Z5"
+      },
+      "address": {
+        "label": "Sede social",
+        "value": "Hyderabad"
+      },
+      "checked": "Revisado por nuestro equipo",
+      "private": "Los candidatos nunca ven el justificante."
+    },
+    "post": {
+      "file": "Descripción del puesto",
+      "title": "Ingeniero/a frontend sénior",
+      "example": "Tienes <exp>cinco años o más</exp> de experiencia y trabajas a diario con <tech>React y TypeScript</tech>.",
+      "experienceLabel": "Experiencia",
+      "experienceValue": "5+ años",
+      "skillsLabel": "Habilidades",
+      "skillsValue": "React, TypeScript",
+      "fromJd": "De tu descripción",
+      "payLabel": "Salario",
+      "payValue": "Falta en la descripción. Añádelo."
+    },
+    "pool": {
+      "job": "Ingeniero/a frontend sénior",
+      "sorted": "Primero, quienes mejor encajan",
+      "vyshnavi": {
+        "name": "Vyshnavi Rao",
+        "band": "70 % o más",
+        "match": "86 %"
+      },
+      "arjun": {
+        "name": "Arjun Mehta",
+        "band": "70 % o más",
+        "match": "74 %"
+      },
+      "meera": {
+        "name": "Meera Shah",
+        "band": "40 % – 69 %",
+        "match": "68 %"
+      }
+    },
+    "unlock": {
+      "title": "Elige una entrevista",
+      "first": "Ingeniera frontend",
+      "jobRole": "El puesto de esta oferta",
+      "second": "Ingeniera de interfaces",
+      "cost": "Desbloquear una entrevista",
+      "credit": "1 crédito",
+      "balance": "Saldo",
+      "before": "10",
+      "after": "9"
+    },
+    "review": {
+      "time": "08:24",
+      "person": "Vyshnavi Rao",
+      "scoreLabel": "Nota sobre 100",
+      "score": "82",
+      "strengthLabel": "Fortaleza",
+      "strength": "Explica las ventajas y desventajas antes de decidir.",
+      "improveLabel": "Por mejorar",
+      "improve": "Podría explicar mejor las pruebas."
+    },
+    "team": {
+      "account": "En tu cuenta",
+      "member": "Priya Nair",
+      "role": "Reclutadora",
+      "link": "Por enlace",
+      "scorecard": "Informe y perfil",
+      "expires": "Válido 7 días",
+      "views": "3 visitas",
+      "hidden": "Datos de contacto ocultos"
+    }
+  },
+  "faq": {
+    "title": "Preguntas de las empresas",
+    "items": {
+      "documents": {
+        "q": "¿Qué pasa al enviar los datos de mi empresa?",
+        "a": "Revisamos el justificante. Si falta algo o hay dudas, enviamos instrucciones al correo oficial. Mientras tanto puedes publicar ofertas y ver candidatos."
+      },
+      "jd": {
+        "q": "¿Por qué necesito un archivo para cada oferta?",
+        "a": "La descripción es la referencia. La IA completa el formulario de forma coherente y busca candidatos según lo que escribiste."
+      },
+      "live": {
+        "q": "¿Cuándo se verá mi oferta?",
+        "a": "En cuanto la publiques. Puedes editarla cuando quieras."
+      },
+      "beforeUnlock": {
+        "q": "¿Qué puedo ver antes de desbloquear?",
+        "a": "Abre la ficha para ver los motivos de la IA, afinidad con el puesto, competencias presentes y ausentes, experiencia y entrevistas con IA. El contacto, la grabación y el informe completo siguen bloqueados. Al desbloquear verás los datos de contacto, la ficha de evaluación completa, la grabación y el currículum. Cada entrevista cuesta un crédito."
+      },
+      "expiry": {
+        "q": "¿Caducan los créditos?",
+        "a": "No. Los créditos se quedan en tu cuenta hasta que los uses, tanto si vienen de tu plan como de una recarga. Empiezas con 10 créditos gratis. Los precios están en rupias indias y no incluyen el GST, que se añade al pagar."
+      },
+      "refund": {
+        "q": "¿Puedo pedir el reembolso de créditos?",
+        "a": "Consulta requisitos y pasos en la <refund>política de reembolsos</refund>."
+      },
+      "sharing": {
+        "q": "¿Alguien externo puede ver el informe?",
+        "a": "Solo si lo compartes. El enlace muestra informe y perfil sin contacto hasta caducar o agotar las visitas."
+      }
+    }
+  },
+  "cta": {
+    "title": "Tu próxima incorporación ya hizo la entrevista",
+    "desc": "Crea tu cuenta de empresa, verifica la empresa y publica tu primera oferta a partir de la descripción. Empiezas con 10 créditos gratis.",
+    "button": "Crear cuenta de empresa",
+    "secondary": "Ver precios"
+  }
+}

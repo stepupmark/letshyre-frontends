@@ -56,6 +56,7 @@ test.describe("url contract", () => {
     for (const path of [
       "/en/policy",
       "/hi/how-it-works-interview",
+      "/en/interview-guide",
       "/en/home-v2",
     ]) {
       const res = await request.get(path, { maxRedirects: 0 })

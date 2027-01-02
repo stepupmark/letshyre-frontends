@@ -40,12 +40,15 @@ export function ScoreExplainer() {
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <div aria-hidden className="reveal rounded-2xl border bg-card p-4">
-          <div className="flex items-center gap-3">
+        <div
+          aria-hidden
+          className="reveal @container rounded-2xl border bg-card p-4 wrap-anywhere"
+        >
+          <div className="flex flex-wrap items-center gap-3">
             <span className="grid size-10 place-items-center rounded-full bg-brand-muted text-brand-text">
               <UserRoundIcon className="size-5" />
             </span>
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-w-0 flex-1 flex-col @max-[13rem]:basis-full">
               <span className="font-medium">{t("score.sample.name")}</span>
               <span className="text-sm text-muted-foreground">
                 {t("score.sample.role")}
@@ -55,13 +58,13 @@ export function ScoreExplainer() {
               {t("score.sample.band")}
             </span>
           </div>
-          <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+          <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 @max-[13rem]:grid-cols-1">
             {METRICS.map((metric, i) => (
               <div
                 key={metric}
                 className="flex flex-col gap-1 rounded-xl bg-muted/50 p-2.5"
               >
-                <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <dt className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                   <Marker>{i + 1}</Marker>
                   {t(`score.items.${metric}.term`)}
                 </dt>

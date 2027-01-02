@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router"
 import { StatusPage } from "@/components/status-page"
 import { useHydrated } from "@/hooks/use-hydrated"
 import { usePagePath } from "@/hooks/use-page-path"
-import { PAGES, type PageId, REPLACED_BY } from "@/lib/pages"
+import { PAGES } from "@/lib/pages"
 import { reportHref } from "@/lib/report-href"
 
 import { NotFoundArt } from "./not-found-art"
@@ -40,10 +40,10 @@ export function NotFound() {
           </Link>
           {elsewhere && (
             <Link
-              to={elsewhere.to}
+              to={elsewhere}
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
-              {t(elsewhere.label)}
+              {t("notFound.inEnglish")}
             </Link>
           )}
           {canGoBack && (
@@ -77,17 +77,10 @@ export function NotFound() {
   )
 }
 
-// a page this language doesn't have yet, or one that was replaced, still has somewhere to go
+// a page this language doesn't have yet can still be read in English
 function elsewhereOf(pathname: string) {
   const [, lang, ...rest] = pathname.replace(/\/$/, "").split("/")
   const path = `/${rest.join("/")}`
-  const id = (Object.keys(PAGES) as PageId[]).find(
-    (page) => PAGES[page].path === path
-  )
-  if (!id) return null
-  const next = REPLACED_BY[id]
-  if (next)
-    return { to: `/en${PAGES[next].path}`, label: "notFound.moved" } as const
-  if (lang === "en") return null
-  return { to: `/en${path}`, label: "notFound.inEnglish" } as const
+  const known = Object.values(PAGES).some((page) => page.path === path)
+  return known && lang !== "en" ? `/en${path}` : null
 }

@@ -77,7 +77,7 @@
     "unlock": {
       "title": "Unlock the candidates you want",
       "lead": "Unlocking takes you from a promising card to a real conversation. It's the only thing on LetsHyre that uses credits.",
-      "note": "Short on credits? Add some from the unlock panel. Once you've paid, we bring you back to the candidate you were looking at."
+      "note": "Short on credits? Select “Add credits” in the unlock panel to open Billing and see your purchase options. Once you've paid, we'll take you back to the candidate you were looking at."
     },
     "review": {
       "title": "Review an unlocked candidate",
@@ -164,7 +164,7 @@
     },
     "list": {
       "title": "Read the list",
-      "body": "Candidates are sorted best match first. Filter by match strength, Strong, Partial or Low, to focus where it counts."
+      "body": "The best matches appear first. Choose “All” to see everyone or filter by match percentage using “70%+”, “40%–69%” or “Under 40%”."
     },
     "peek": {
       "title": "Look closer before you spend",
@@ -267,7 +267,7 @@
     "sample": {
       "name": "Sample candidate",
       "role": "Frontend developer",
-      "band": "Strong",
+      "band": "70%+",
       "experience": "6 yrs",
       "interview": "82",
       "match": "91%",
@@ -305,7 +305,7 @@
   },
   "credits": {
     "title": "How credits work",
-    "lead": "Credits are bought once, not by subscription, and every credit costs the same whichever plan you choose.",
+    "lead": "Credits unlock candidates' AI interviews. Pay once, no subscription.",
     "ledger": "A sample balance",
     "rows": [
       {
@@ -329,7 +329,7 @@
     "balanceValue": "6",
     "points": [
       "Credits never expire.",
-      "Top up whenever you run low.",
+      "On Pro or Business, you can top up with a pack of 10, 25, 50 or 100 credits.",
       "GST is added at checkout, and every purchase has an invoice."
     ],
     "link": "See plans and prices"
@@ -357,17 +357,13 @@
         "label": "Registered in",
         "value": "Hyderabad"
       },
-      "stamp": "Verified",
       "checked": "Checked by our team",
       "private": "Candidates never see your proof of business."
     },
     "post": {
       "file": "Your JD",
       "title": "Senior frontend engineer",
-      "before": "You have",
-      "experience": "five or more years",
-      "between": "of experience and work daily in",
-      "skills": "React and TypeScript",
+      "example": "You have <exp>five or more years</exp> of experience and work daily in <tech>React and TypeScript</tech>.",
       "experienceLabel": "Experience",
       "experienceValue": "5+ years",
       "skillsLabel": "Skills",
@@ -381,17 +377,17 @@
       "sorted": "Best match first",
       "vyshnavi": {
         "name": "Vyshnavi Rao",
-        "band": "Strong match",
+        "band": "70%+",
         "match": "86%"
       },
       "arjun": {
         "name": "Arjun Mehta",
-        "band": "Strong match",
+        "band": "70%+",
         "match": "74%"
       },
       "meera": {
         "name": "Meera Shah",
-        "band": "Partial match",
+        "band": "40%–69%",
         "match": "68%"
       }
     },

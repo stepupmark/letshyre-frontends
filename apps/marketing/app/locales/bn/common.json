@@ -2,10 +2,8 @@
   "skipToContent": "মূল বিষয়বস্তুতে যান",
   "copyright": "© {{year}} LetsHyre. সর্বস্বত্ব সংরক্ষিত।",
   "nav": {
-    "interviewGuide": "ইন্টারভিউ গাইড",
     "employerGuide": "নিয়োগকর্তাদের গাইড",
     "candidateGuide": "প্রার্থীদের গাইড",
-    "interviewGuideDesc": "কীভাবে AI ইন্টারভিউ দেবেন, ধাপে ধাপে জানুন",
     "employerGuideDesc": "LetsHyre-এ নিয়োগ কীভাবে হয়, সাইন-আপ থেকে শর্টলিস্ট পর্যন্ত",
     "candidateGuideDesc": "সাইন-আপ থেকে ইন্টারভিউয়ের দিন পর্যন্ত, LetsHyre আপনার জন্য কীভাবে কাজ করে",
     "pricing": "মূল্য",
@@ -41,7 +39,6 @@
       "youtube": "YouTube-এ LetsHyre"
     },
     "links": {
-      "interviewGuide": "ইন্টারভিউ গাইড",
       "employerGuide": "নিয়োগকর্তাদের গাইড",
       "candidateGuide": "প্রার্থীদের গাইড",
       "downloadApp": "অ্যাপ ডাউনলোড করুন",
@@ -80,7 +77,6 @@
     "goHome": "হোমে যান",
     "goBack": "ফিরে যান",
     "inEnglish": "ইংরেজিতে পড়ুন",
-    "moved": "এর নতুন পেজে যান",
     "report": "আপনার কি মনে হয় লিংকটি কাজ করার কথা? <report>আমাদের জানান</report>।",
     "reportSubject": "letshyre.ai-এর লিংক কাজ করছে না"
   },

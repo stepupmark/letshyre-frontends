@@ -74,7 +74,7 @@ export function ProctoringRules() {
 
       <StrikeMeter />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="reveal flex flex-col gap-3 rounded-2xl border p-5">
           <h4 className="flex items-center gap-2.5 font-semibold tracking-tight text-danger">
             <span
@@ -123,7 +123,7 @@ export function ProctoringRules() {
 
       <div className="flex flex-col gap-4 rounded-2xl border bg-muted/40 p-5 sm:p-6">
         <h4 className="font-semibold tracking-tight">{t("rules.limits")}</h4>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {LIMITS.map(({ id, icon: Icon }) => (
             <li key={id} className="flex items-start gap-3 text-sm">
               <span

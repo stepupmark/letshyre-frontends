@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Guide candidat – LetsHyre | letshyre.ai",
+    "description": "Inscrivez-vous sur LetsHyre, complétez votre profil, ajoutez vos documents et préparez l’application et les contrôles avant l’entretien avec l’IA.",
+    "name": "Guide candidat · LetsHyre",
+    "schemaDescription": "Inscrivez-vous sur LetsHyre, complétez votre profil, ajoutez vos documents et préparez l’application et les contrôles avant l’entretien avec l’IA.",
+    "crumb": "Guide candidat",
+    "audience": "Candidats à l'emploi"
+  },
+  "title": "Préparez votre <hl>entretien avec l’IA</hl>",
+  "intro": "Préparez votre profil et l’application Windows, puis testez la caméra et le micro. Voici comment se déroule l’entretien et ce que les employeurs verront ensuite.",
+  "readTime": "8 chapitres · 12 min de lecture",
+  "beforeStart": "Avant de commencer",
+  "register": "Créer un compte candidat",
+  "download": "Télécharger pour Windows",
+  "toc": {
+    "label": "Dans ce guide",
+    "backToTop": "Retour en haut",
+    "faq": "Questions"
+  },
+  "phases": {
+    "join": "Rejoindre LetsHyre",
+    "prepare": "Se préparer",
+    "interview": "Pendant et après l’entretien"
+  },
+  "ready": {
+    "title": "À préparer",
+    "description": "Avec ces éléments, comptez environ 10 minutes pour vous inscrire et compléter votre profil.",
+    "items": {
+      "contact": {
+        "title": "E-mail et mobile",
+        "desc": "Une adresse e-mail consultée régulièrement et un numéro de mobile indien à 10 chiffres. Un code sera envoyé à chacun."
+      },
+      "aadhaar": {
+        "title": "Numéro Aadhaar",
+        "desc": "Les 12 chiffres de votre carte servent à vérifier votre identité. Les employeurs ne les voient jamais."
+      },
+      "photo": {
+        "title": "Photo nette de votre visage",
+        "desc": "Prenez une photo ou importez un cliché récent et bien éclairé au format JPG, PNG ou WebP, 5 Mo maximum."
+      },
+      "letters": {
+        "title": "Documents (facultatif)",
+        "desc": "Lettre de démission, certificat de travail et attestation de départ ou offre d’emploi. PDF ou Word, 5 Mo par fichier."
+      },
+      "resume": {
+        "title": "Votre CV",
+        "desc": "PDF ou Word de 5 Mo maximum. Les scans et fichiers protégés par mot de passe sont parfois illisibles."
+      },
+      "computer": {
+        "title": "Un ordinateur Windows",
+        "desc": "Prévoyez une caméra, un micro et une connexion stable. <reqs>Consulter la liste complète</reqs>."
+      }
+    }
+  },
+  "chapter": "Chapitre {{number}}",
+  "important": "Important",
+  "goodToKnow": "Bon à savoir",
+  "chapters": {
+    "account": {
+      "title": "Créer votre compte candidat",
+      "lead": "L’inscription prend environ 2 minutes. Nous vérifions l’adresse et le numéro que LetsHyre et les employeurs utiliseront pour vous joindre.",
+      "note": "Conservez vos identifiants en lieu sûr. Vous en aurez besoin pour ouvrir l’application le jour de l’entretien."
+    },
+    "profile": {
+      "title": "Configurer votre profil",
+      "lead": "Votre profil accompagne votre fiche d’évaluation. Sa création prend environ 8 minutes en 6 étapes. Voici les 3 premières.",
+      "note": "Vos réponses sont enregistrées sur cet appareil pour reprendre plus tard. Votre numéro Aadhaar reste confidentiel."
+    },
+    "documents": {
+      "title": "Documents · CV",
+      "lead": "Justifiez votre parcours et indiquez à l’IA le poste souhaité. Seuls les employeurs qui débloquent votre profil peuvent ouvrir vos documents.",
+      "note": "Si votre CV scanné ou protégé ne passe pas, essayez un PDF exporté depuis Word ou Google Docs."
+    },
+    "app": {
+      "title": "Téléchargez l'application de bureau",
+      "lead": "L’entretien se déroule dans l’application de bureau LetsHyre, qui sécurise et surveille la séance de bout en bout. Le navigateur ne suffit pas.",
+      "note": "Vous avez 3 essais en tout. Chaque essai compte. Prévoyez du temps, du calme et une connexion stable."
+    },
+    "checks": {
+      "title": "Passez les vérifications",
+      "lead": "Le bouton d’entretien lance 4 contrôles rapides pour vérifier votre identité et garantir l’équité.",
+      "note": "Enregistrez votre voix dans la même pièce avec le même micro. Le bruit ou un autre casque peut perturber la comparaison."
+    },
+    "role": {
+      "title": "Choisissez votre poste",
+      "lead": "Choisissez un seul poste avant chaque entretien.",
+      "note": "Vous disposez de 3 essais au total, tous postes confondus. Chaque tentative compte. Commencez quand vous êtes prêt."
+    },
+    "interview": {
+      "title": "Passez votre entretien IA",
+      "lead": "L’entretien s’ouvre en plein écran. La surveillance par caméra et capture d’écran reste active tout au long de la séance.",
+      "note": "Restez dans la fenêtre. La quitter, changer d’onglet ou sortir du plein écran constitue une infraction. <rules>Voir toutes les règles</rules>."
+    },
+    "after": {
+      "title": "La suite",
+      "lead": "Les employeurs vous trouvent grâce à votre fiche. Vous pouvez aussi postuler directement.",
+      "note": "Vous ne recevez pas encore d’alerte en cas de déblocage. Gardez votre téléphone à portée de main et consultez vos e-mails."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Indiquer votre nom et votre e-mail",
+      "body": "Ouvrez l’<reg>inscription des candidats</reg>. Indiquez votre nom complet et votre adresse habituelle, puis saisissez le code à 6 chiffres reçu par e-mail."
+    },
+    "mobile": {
+      "title": "Confirmer votre numéro",
+      "body": "Indiquez votre numéro indien à 10 chiffres et le code reçu par SMS. Nous réservons ce numéro aux messages importants sur votre compte."
+    },
+    "password": {
+      "title": "Choisir un mot de passe",
+      "body": "Choisissez un mot de passe et acceptez les conditions et la politique de confidentialité pour créer votre compte."
+    },
+    "onboard": {
+      "title": "Accéder au profil",
+      "body": "La configuration s’ouvre aussitôt. Terminez-la avant l’entretien pour permettre la comparaison avec votre photo."
+    },
+    "about": {
+      "title": "À propos de vous",
+      "body": "Indiquez genre, date de naissance, numéro Aadhaar, adresse, ville, État et code postal à 6 chiffres. Il faut avoir au moins 18 ans pour postuler."
+    },
+    "photo": {
+      "title": "Ajouter une photo nette",
+      "body": "Prenez une photo ou importez un fichier JPG, PNG ou WebP de 5 Mo maximum. La photo apparaît à côté de votre évaluation et sera comparée à un cliché en direct."
+    },
+    "work": {
+      "title": "Emploi et rémunération",
+      "body": "Indiquez vos salaires annuels actuel, souhaité et idéal en lakhs de roupies (LPA). Le salaire souhaité doit être au moins égal au salaire actuel et le salaire idéal doit dépasser le salaire souhaité. Vous pouvez préciser votre employeur actuel ou précédent et votre dernier jour de travail, mais ces champs sont facultatifs."
+    },
+    "places": {
+      "title": "Où vous aimeriez travailler",
+      "body": "Choisissez le secteur et saisissez chaque ville souhaitée en validant avec Entrée. Ajoutez-en autant que nécessaire."
+    },
+    "letters": {
+      "title": "Lettre de démission / Certificat de travail",
+      "body": "Ces deux pièces sont facultatives. PDF ou Word, 5 Mo maximum par pièce. Si le contrôle détecte un autre document, remplacez-le ou supprimez-le."
+    },
+    "proof": {
+      "title": "Justificatif de préavis",
+      "body": "Cette preuve est facultative. Si vous choisissez une attestation de départ ou une offre, ajoutez le fichier ou revenez à « Aucun »."
+    },
+    "resume": {
+      "title": "Importez votre CV",
+      "body": "Notre IA extrait de votre CV vos compétences, votre expérience et votre formation, puis propose des postes adaptés. Cela prend généralement moins d’une minute. En cas d’erreur, importez un fichier corrigé."
+    },
+    "pick": {
+      "title": "Choisir le poste souhaité",
+      "body": "Sélectionnez une suggestion ou proposez un poste en précisant pourquoi. Les compétences évaluées pour ce poste s’affichent."
+    },
+    "review": {
+      "title": "Vérifier et terminer",
+      "body": "Vérifiez et corrigez chaque étape avant d’enregistrer le profil."
+    },
+    "computer": {
+      "title": "Un ordinateur Windows",
+      "body": "Les entretiens se déroulent uniquement dans l’application de bureau pour Windows. Les téléphones et tablettes ne sont pas pris en charge. Une version Mac est prévue."
+    },
+    "download": {
+      "title": "Télécharger et installer",
+      "body": "<dl>Téléchargez le programme d’installation</dl>, ouvrez-le et suivez les instructions. Windows peut demander confirmation."
+    },
+    "signIn": {
+      "title": "Se connecter à l'application",
+      "body": "Connectez-vous à LetsHyre avec les identifiants du chapitre 1. Le tableau de bord affiche le profil et les essais restants."
+    },
+    "take": {
+      "title": "Commencer depuis votre tableau de bord",
+      "body": "Sélectionnez « Take Interview ». L'application vérifie votre ordinateur avant que quoi que ce soit d'autre ne s'ouvre."
+    },
+    "security": {
+      "title": "Fermer les autres applications",
+      "body": "La vérification de sécurité recherche les applications qui pourraient nuire à l'équité de l'entretien, comme les navigateurs web, les enregistreurs d'écran, les assistants IA et les outils d'appel vidéo. Fermez tout ce qu'elle signale pour continuer."
+    },
+    "permissions": {
+      "title": "Autorisez l'accès à la caméra, au micro et à l'écran",
+      "body": "L'application demande l'accès à votre micro, votre caméra et votre écran. Les trois sont nécessaires pour surveiller l'entretien : autorisez chaque accès lorsque votre ordinateur le demande."
+    },
+    "face": {
+      "title": "Vérifiez votre identité",
+      "body": "Regardez la caméra dans un endroit bien éclairé. L’application compare le cliché pris en direct à la photo du profil."
+    },
+    "voice": {
+      "title": "Enregistrer votre voix",
+      "body": "Lisez la phrase à voix haute. Chaque réponse est comparée à cet échantillon. Une voix différente empêche de passer à la suite."
+    },
+    "keep": {
+      "title": "Garder le poste du profil",
+      "body": "Le poste du profil est présélectionné. Continuez si ce choix vous convient."
+    },
+    "change": {
+      "title": "Ou changer de poste",
+      "body": "Vous pouvez changer de poste avant de commencer."
+    },
+    "commit": {
+      "title": "Commencez votre entretien",
+      "body": "Votre fiche correspond au poste choisi. Les employeurs auxquels vous postulez voient la plus récente."
+    },
+    "rules": {
+      "title": "Lire les règles",
+      "body": "Lisez les règles de surveillance, confirmez les avoir comprises et lancez l’entretien."
+    },
+    "timer": {
+      "title": "Le temps démarre aussitôt",
+      "body": "Le compte à rebours démarre immédiatement en plein écran. La caméra, le micro et l’écran sont enregistrés."
+    },
+    "answer": {
+      "title": "Répondre à chaque question",
+      "body": "L'entretien s'ouvre en plein écran avec l'enregistrement de l'écran activé. Répondez à chaque question dans le temps imparti. Vous pouvez passer d'une question à l'autre jusqu'à la fin du minuteur de la session."
+    },
+    "finish": {
+      "title": "Terminer et envoyer",
+      "body": "Envoyez vos réponses à la fin. Gardez une connexion stable pendant le transfert continu des réponses et de l’enregistrement."
+    },
+    "scorecard": {
+      "title": "Votre fiche est prête",
+      "body": "Quelques minutes après, votre fiche d’évaluation par IA apparaît dans le tableau de bord."
+    },
+    "matched": {
+      "title": "L’IA repère les offres adaptées",
+      "body": "L’IA rapproche votre profil des nouvelles offres, généralement sous un jour. Les employeurs concernés vous retrouvent dans leur vivier."
+    },
+    "apply": {
+      "title": "Postulez aux offres",
+      "body": "Dans la recherche d’emploi, postulez en une étape et suivez votre candidature jusqu’à la présélection puis à la sélection."
+    },
+    "unlocked": {
+      "title": "Un employeur débloque votre profil",
+      "body": "Lorsqu’un employeur débloque votre profil, il accède à vos coordonnées, à vos documents et à l’enregistrement de votre entretien. Il peut alors vous contacter directement."
+    }
+  },
+  "rules": {
+    "title": "Ce qui peut interrompre l’entretien",
+    "lead": "Ces règles s’affichent aussi avant de commencer.",
+    "strikes": "Infractions",
+    "strikeItems": [
+      "Quitter la fenêtre, changer d’onglet ou sortir du plein écran",
+      "Une autre personne ou personne à l’image",
+      "Téléphone ou appareil interdit visible",
+      "Logiciels, partage d’écran ou écrans supplémentaires bloqués par l’application"
+    ],
+    "warnings": "Simples avertissements",
+    "warningItems": [
+      "Visage brièvement hors champ",
+      "Éclairage insuffisant ou visage peu visible",
+      "Brève interruption de la caméra"
+    ],
+    "meter": "L’entretien prend fin après 3 infractions",
+    "strike": "Infraction n° {{number}}",
+    "ends": "Fin de l’entretien",
+    "limits": "Limites",
+    "limitItems": {
+      "strikes": "Après 3 infractions, l’entretien prend fin et vos réponses sont envoyées.",
+      "repeat": "Si un appareil reste visible ou si la caméra reste éteinte, une infraction supplémentaire est comptée toutes les 30 secondes.",
+      "face": "L’entretien prend fin si votre visage ne correspond pas à votre photo 2 fois de suite ou 3 fois au total.",
+      "internet": "Après 3 coupures de connexion, l’entretien est envoyé. Une coupure ne constitue pas une infraction."
+    }
+  },
+  "requirements": {
+    "title": "Le jour de l’entretien",
+    "items": [
+      "Un ordinateur Windows, pas de téléphone ni de tablette",
+      "Une caméra et un micro en état de marche",
+      "Une connexion internet stable",
+      "Une pièce calme et lumineuse pour vous seul",
+      "Aucun téléphone ni deuxième écran visible"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Ingénieure front-end",
+    "roleB": "Ingénieure UI",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Votre code",
+      "code": "482913",
+      "enter": "Saisissez votre code"
+    },
+    "profile": {
+      "photo": "Votre photo",
+      "seen": "Visible par les employeurs",
+      "aadhaar": "Numéro Aadhaar",
+      "masked": "•••• 4821",
+      "private": "Toujours confidentiel"
+    },
+    "documents": {
+      "resume": "CV",
+      "experience": {
+        "label": "Expérience",
+        "value": "Ingénieure front-end, 7 ans"
+      },
+      "skills": {
+        "label": "Compétences",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Formation",
+        "value": "B.Tech en informatique"
+      },
+      "suggested": "Recherche des postes qui vous correspondent"
+    },
+    "app": {
+      "left": "Il vous reste 3 entretiens",
+      "take": "Take Interview",
+      "windows": "Un ordinateur Windows",
+      "phone": "Téléphone ou tablette"
+    },
+    "checks": {
+      "profile": "Votre photo de profil",
+      "live": "Photo en direct",
+      "match": "Vérifié",
+      "apps": "Autres applications fermées",
+      "permissions": "Caméra, micro et écran autorisés",
+      "voice": "Échantillon de voix enregistré"
+    },
+    "role": {
+      "question": "Pour quel poste passez-vous cet entretien ?",
+      "onboarding": "Profil",
+      "count": "Vous utilisez 1 de vos 3 essais"
+    },
+    "interview": {
+      "recording": "Enregistrement",
+      "timer": "24:10",
+      "number": "Question 2",
+      "question": "Quand utiliseriez-vous useMemo dans React ?",
+      "answer": "Pour un calcul lent dont les entrées changent rarement"
+    },
+    "after": {
+      "sample": "Exemple de fiche",
+      "score": "82",
+      "scoreLabel": "Note de l’entretien",
+      "unlockedBy": "Profil débloqué par un employeur",
+      "contact": "Coordonnées",
+      "documents": "Documents",
+      "recording": "Enregistrement de l'entretien"
+    }
+  },
+  "faq": {
+    "title": "Questions des candidats",
+    "items": {
+      "age": {
+        "q": "Y a-t-il un âge minimum ?",
+        "a": "Il faut avoir au moins 18 ans pour postuler. Nous vérifions la date de naissance à la création du profil."
+      },
+      "aadhaar": {
+        "q": "Qui voit mon numéro Aadhaar ?",
+        "a": "Aucun employeur ne voit votre numéro Aadhaar. Il reste confidentiel et sert uniquement à vérifier votre identité."
+      },
+      "documents": {
+        "q": "Qui peut ouvrir mes documents ?",
+        "a": "Seuls les employeurs qui débloquent votre profil. Avant cela, les employeurs dont les offres vous correspondent peuvent voir votre nom, votre photo, votre expérience, vos compétences et vos scores, mais pas vos documents, vos coordonnées ni la fiche d’évaluation complète."
+      },
+      "attempts": {
+        "q": "Combien d’entretiens puis-je passer ?",
+        "a": "Vous disposez de 3 essais au total, tous postes confondus. Chaque tentative compte. Commencez quand vous êtes prêt."
+      },
+      "device": {
+        "q": "Puis-je utiliser un Mac ou mon téléphone ?",
+        "a": "Les entretiens se déroulent uniquement dans l’application de bureau pour Windows. Les téléphones et tablettes ne sont pas pris en charge. Une version Mac est prévue."
+      },
+      "voice": {
+        "q": "Et si ma voix diffère de l’échantillon ?",
+        "a": "Nous comparons votre voix à votre échantillon à chaque réponse. Si elle ne correspond pas, vous ne pouvez pas passer à la question suivante. Enregistrez vous-même l’échantillon dans la même pièce avec le même micro."
+      },
+      "strikes": {
+        "q": "Quelle différence entre infraction et avertissement ?",
+        "a": "Un avertissement vous invite à corriger un problème, par exemple à revenir dans le cadre. Quitter la fenêtre ou laisser une autre personne apparaître à l’écran constitue une infraction. L’entretien prend fin après 3 infractions. <rules>Voir toutes les règles</rules>"
+      },
+      "internet": {
+        "q": "Et si je perds la connexion ?",
+        "a": "Après 3 coupures de connexion, l’entretien est envoyé. Une coupure ne constitue pas une infraction."
+      },
+      "role": {
+        "q": "Puis-je changer de poste ?",
+        "a": "Oui. Avant chaque entretien, gardez le poste du profil ou choisissez-en un autre."
+      },
+      "edit": {
+        "q": "Puis-je modifier mon profil plus tard ?",
+        "a": "Pas encore depuis la page du profil. Vous pouvez revenir à chaque étape avant d’enregistrer."
+      },
+      "unlock": {
+        "q": "Suis-je averti lorsqu’un employeur débloque mon profil ?",
+        "a": "Pas encore. Les employeurs vous contactent directement par téléphone ou par e-mail. La <pp>politique de confidentialité</pp> précise ce qu’ils peuvent consulter."
+      }
+    }
+  },
+  "cta": {
+    "title": "Votre prochain emploi commence par un entretien",
+    "desc": "Créez votre compte et votre profil, puis passez l’entretien avec l’IA dans l’application de bureau. Montrez vos compétences au-delà du CV.",
+    "button": "Créer un compte candidat",
+    "secondary": "Télécharger l'application"
+  }
+}

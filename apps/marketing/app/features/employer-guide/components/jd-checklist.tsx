@@ -13,7 +13,7 @@ export function JdChecklist() {
   return (
     <div
       id={JD_ANCHOR}
-      className="mt-10 grid gap-6 rounded-2xl border p-5 sm:p-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-8"
+      className="mt-10 grid grid-cols-1 gap-6 rounded-2xl border p-5 sm:p-6 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-8"
     >
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold tracking-tight text-balance text-brand-text">
@@ -25,12 +25,12 @@ export function JdChecklist() {
         <GuideNote label={t("tip")}>{t("jd.tip")}</GuideNote>
       </div>
 
-      <div className="reveal overflow-hidden rounded-xl border bg-background">
+      <div className="reveal @container overflow-hidden rounded-xl border bg-background">
         <p className="flex items-center gap-2 border-b bg-muted/40 px-4 py-2.5 font-mono text-xs text-muted-foreground">
           <FileTextIcon aria-hidden className="size-4 text-brand-text" />
           {t("jd.file")}
         </p>
-        <div className="grid gap-6 p-4 sm:grid-cols-2 sm:p-5">
+        <div className="grid grid-cols-1 gap-6 p-4 sm:grid-cols-2 sm:p-5 @max-[10rem]:p-2">
           {GROUPS.map((group) => {
             const items = t(`jd.groups.${group}.items`, {
               returnObjects: true,

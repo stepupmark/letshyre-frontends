@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "title": "Leitfaden für Arbeitgeber – LetsHyre | letshyre.ai",
+    "description": "So stellen Sie mit LetsHyre ein. Unternehmen prüfen lassen, Stelle veröffentlichen, Kandidaten freischalten und Scorecards im Team teilen.",
+    "name": "Leitfaden für Arbeitgeber · LetsHyre",
+    "schemaDescription": "Arbeitgeberkonto erstellen · Unternehmen einrichten und prüfen lassen · Stelle veröffentlichen · Kandidatenpool · So funktionieren Credits · Freigeschaltete Personen beurteilen · Team einbinden",
+    "crumb": "Leitfaden für Arbeitgeber",
+    "audience": "Arbeitgeber und Recruiting-Teams"
+  },
+  "title": "Treffen Sie Ihre <hl>erste Vorauswahl</hl>",
+  "intro": "Lassen Sie Ihr Unternehmen prüfen, veröffentlichen Sie eine Stelle und vergleichen Sie bereits interviewte Personen. Erfahren Sie, wie Sie Credits einsetzen und Scorecards im Team teilen.",
+  "readTime": "7 Kapitel · 10 Min. Lesezeit",
+  "beforeStart": "Bevor Sie beginnen",
+  "register": "Arbeitgeberkonto erstellen",
+  "pricing": "Preise ansehen",
+  "toc": {
+    "label": "In diesem Leitfaden",
+    "backToTop": "Nach oben",
+    "chapters": "Kapitel",
+    "faq": "Fragen"
+  },
+  "ready": {
+    "title": "Was Sie bereithalten sollten",
+    "description": "Mit diesen Unterlagen können Sie direkt nach der Anmeldung Ihre Firmendaten zur Prüfung einreichen.",
+    "items": {
+      "email": {
+        "title": "Geschäftliche E-Mail",
+        "desc": "Ihre geschäftliche Anmeldeadresse. Wir senden Ihnen zur Bestätigung einen 6-stelligen Code."
+      },
+      "mobile": {
+        "title": "Indische Mobilnummer",
+        "desc": "Bestätigen Sie die 10-stellige Nummer per SMS-Code. Wir nutzen sie nur für wichtige Kontomitteilungen."
+      },
+      "address": {
+        "title": "Eingetragene Adresse",
+        "desc": "Straße und Hausnummer · Stadt · Bundesstaat · Postleitzahl (PIN)"
+      },
+      "proof": {
+        "title": "Unternehmensnachweis",
+        "desc": "GST- oder Gründungsurkunde als PDF oder Word-Datei bis 5 MB oder Ihre Udyam-Registrierungsnummer."
+      },
+      "logo": {
+        "title": "Quadratisches Logo",
+        "desc": "PNG, JPG oder WebP bis 5 MB. Das Logo wird vollständig angezeigt, daher passt ein quadratisches am besten."
+      },
+      "jd": {
+        "title": "Ihre erste Stellenbeschreibung",
+        "desc": "PDF oder Word-Datei bis 5 MB. <jd>Was gehört hinein?</jd>"
+      }
+    }
+  },
+  "chapter": "Kapitel {{number}}",
+  "important": "Wichtig",
+  "tip": "Tipp",
+  "goodToKnow": "Gut zu wissen",
+  "chapters": {
+    "account": {
+      "title": "Arbeitgeberkonto erstellen",
+      "lead": "Die Anmeldung dauert etwa 2 Minuten. Wir prüfen E-Mail und Mobilnummer, da alle Stellen, Freischaltungen und Rechnungen zu diesem Konto gehören.",
+      "note": "Nur eine Person registriert sich. Weitere Mitglieder kommen über „Team“ hinzu, siehe <team>Kapitel 7</team>."
+    },
+    "company": {
+      "title": "Unternehmen einrichten und prüfen lassen",
+      "lead": "Beschreiben Sie Ihr Unternehmen und legen Sie einen Nachweis vor. Die 3 Schritte dauern etwa 5 Minuten. Ihr Fortschritt wird auf diesem Gerät gespeichert.",
+      "note": "Bewerber sehen den Nachweis nie. Sie sehen Firmenname, Logo, Branche, Website und Beschreibung."
+    },
+    "post": {
+      "title": "Stelle veröffentlichen",
+      "lead": "Laden Sie Ihre Stellenbeschreibung hoch, dann füllen wir das Formular aus. Sie prüfen es und veröffentlichen die Stelle.",
+      "note": "Entwurf und Datei bleiben auf diesem Gerät gespeichert, auch wenn Sie den Tab schließen oder die Verbindung abbricht."
+    },
+    "pool": {
+      "title": "Kandidatenpool",
+      "lead": "Alle im Pool haben ein KI-Interview absolviert. So vergleichen Sie von Anfang an mehr als nur Lebensläufe.",
+      "note": "Unsere KI sucht laufend weiter, während Kandidaten ihre Interviews abschließen. Schauen Sie bald wieder vorbei."
+    },
+    "unlock": {
+      "title": "Kandidaten freischalten",
+      "lead": "Erst die Freischaltung für den direkten Kontakt kostet Credits. Alles andere auf LetsHyre verbraucht keine.",
+      "note": "Zu wenig Credits? Wählen Sie beim Freischalten „Credits hinzufügen“, um die Kaufoptionen unter „Abrechnung“ zu sehen. Nach der Zahlung bringen wir Sie zurück zu dem Kandidaten, den Sie angesehen haben."
+    },
+    "review": {
+      "title": "Freigeschaltete Personen beurteilen",
+      "lead": "Die Scorecard zeigt die Interviewleistung, das Profil den Hintergrund. Beide Seiten zusammen beantworten die meisten Fragen eines Erstgesprächs.",
+      "profileTitle": "Profil",
+      "profile": [
+        "Vollständiger Name · E-Mail · Telefon",
+        "Ort · Adresse",
+        "Jahre Erfahrung",
+        "Aktuelles Gehalt (LPA) · Erwartetes Gehalt (LPA) · Wunschgehalt (LPA)",
+        "Kündigungsfrist",
+        "Ausbildung",
+        "Fähigkeiten",
+        "Projekte",
+        "Frühere Stellen",
+        "Zertifikate",
+        "Bevorzugte Standorte",
+        "Lebenslauf und Tätigkeitsnachweise"
+      ],
+      "note": "Für die Auswahlrunde können Sie Scorecards auch ausdrucken."
+    },
+    "team": {
+      "title": "Team einbinden",
+      "lead": "Fügen Sie Kollegen zum Konto hinzu oder teilen Sie eine einzelne Scorecard.",
+      "note": "Jeder mit dem Link kann ihn bis zum Ablauf öffnen. Senden Sie ihn nur an die vorgesehene Person."
+    }
+  },
+  "steps": {
+    "email": {
+      "title": "Geschäftliche E-Mail",
+      "body": "Geben Sie bei der <reg>Registrierung als Arbeitgeber</reg> Ihre Geschäftsadresse ein, etwa name@yourcompany.com. Bestätigen Sie sie mit dem 6-stelligen Code aus der E-Mail."
+    },
+    "mobile": {
+      "title": "Mobilnummer bestätigen",
+      "body": "Indische Mobilnummer — Bestätigen Sie die 10-stellige Nummer per SMS-Code. Wir nutzen sie nur für wichtige Kontomitteilungen."
+    },
+    "password": {
+      "title": "Passwort festlegen",
+      "body": "Wählen Sie ein Passwort und akzeptieren Sie die Bedingungen. Mit E-Mail und Passwort melden Sie sich auf jedem Gerät an."
+    },
+    "dashboard": {
+      "title": "Unternehmen einrichten",
+      "body": "Sie sind sofort angemeldet und richten Ihr Unternehmen ein. Nach dem Absenden öffnet sich das Dashboard. Mehr dazu im nächsten Kapitel."
+    },
+    "details": {
+      "title": "Unternehmensdaten",
+      "body": "Ergänzen Sie Name, Branche, Logo, Website, öffentliche LinkedIn-Seite und offizielle E-Mail. Beschreiben Sie Ihre Tätigkeit für Bewerber in 150 bis 500 Zeichen. Ein quadratisches Logo passt am besten."
+    },
+    "kyc": {
+      "title": "KYC",
+      "body": "Laden Sie die GST- oder Gründungsurkunde als PDF oder Word-Datei bis 5 MB hoch oder geben Sie die Udyam-Nummer ein. Ergänzen Sie den Firmensitz."
+    },
+    "submit": {
+      "title": "Prüfen und absenden",
+      "body": "Kontrollieren Sie beide Bereiche in der Übersicht, korrigieren Sie Fehler und reichen Sie die Angaben ein."
+    },
+    "verification": {
+      "title": "Wir prüfen Ihre Angaben",
+      "body": "Unser Team prüft den Nachweis und meldet sich bei Unklarheiten per E-Mail an Ihre offizielle Adresse. Bis dahin können Sie Stellen veröffentlichen und Kandidaten ansehen."
+    },
+    "upload": {
+      "title": "Datei hochladen und Stelle benennen",
+      "body": "Laden Sie die Stellenbeschreibung hoch (.pdf, .doc, .docx, bis 5 MB) und nennen Sie die Position, etwa „Senior-Frontend-Entwickler“."
+    },
+    "read": {
+      "title": "KI liest aus",
+      "body": "Die KI übernimmt Position, Arbeitsmodell, Fähigkeiten, Erfahrung, Gehalt, Ort und Beschreibung. Sie können jederzeit abbrechen und eine andere Datei wählen."
+    },
+    "check": {
+      "title": "Einträge prüfen",
+      "body": "„Aus Ihrer Stellenbeschreibung“ markiert automatisch übernommene Felder, bis Sie sie ändern. Ergänzen und korrigieren Sie die Angaben und prüfen Sie die Vorschau aus Bewerbersicht."
+    },
+    "publish": {
+      "title": "Stelle veröffentlichen",
+      "body": "Mit „Stelle veröffentlichen“ wird die Stelle sofort sichtbar. Sie können sie weiterhin bearbeiten."
+    },
+    "manage": {
+      "title": "Anzeige aktuell halten",
+      "body": "Neue Stellen sind offen. Pausierte Stellen verschwinden bis zur Wiedereröffnung aus dem Pool. Aktualisieren Sie Änderungen und schließen Sie besetzte Stellen."
+    },
+    "pickJob": {
+      "title": "Stelle wählen",
+      "body": "Der Pool zeigt jeweils eine offene Stelle, anfangs die erste. Wechseln Sie über das Stellenmenü."
+    },
+    "list": {
+      "title": "Beste Übereinstimmung zuerst",
+      "body": "Die besten Treffer stehen oben. Wählen Sie „Alle“ für die gesamte Liste oder filtern Sie nach Übereinstimmung mit „Ab 70 %“, „40–69 %“ oder „Unter 40 %“."
+    },
+    "peek": {
+      "title": "Vorab genauer hinsehen",
+      "body": "Öffnen Sie einen Eintrag für die KI-Begründung, Rollenpassung, vorhandene und fehlende Fähigkeiten, Erfahrung und KI-Interviews. Kontakt, Aufnahme und vollständige Scorecard bleiben gesperrt."
+    },
+    "choose": {
+      "title": "Interviews wählen",
+      "body": "Wählen Sie die gewünschten KI-Interviews pro Person für je 1 Credit. Das passendste zur Stelle ist markiert."
+    },
+    "confirm": {
+      "title": "Bestätigen",
+      "body": "Prüfen Sie Kosten und Restguthaben. Die Freischaltung ist endgültig."
+    },
+    "unlocked": {
+      "title": "Alle Details ansehen",
+      "body": "Kontaktdaten, Scorecard, Aufnahme und Lebenslauf bleiben in Ihrem Konto freigeschaltet."
+    },
+    "findAgain": {
+      "title": "Freigeschaltete Kandidaten",
+      "body": "Unter „Freigeschaltete Kandidaten“ sehen Sie die neuesten zuerst, mit Erfahrung, Ort, Gehalt, Kündigungsfrist und Interview."
+    },
+    "summary": {
+      "title": "Überblick gewinnen",
+      "body": "Oben stehen Name, Interviewrolle, Datum, Punktzahl von 100 und Anzahl der gewerteten Antworten. Die Passung umfasst Gesamtwert, Rolle, Fähigkeiten und KI-Begründung."
+    },
+    "communication": {
+      "title": "Kommunikation beurteilen",
+      "body": "Klarheit, Relevanz, Sicherheit, Tiefgang und Schlüsselbegriffe zeigen, wie überzeugend eine richtige Antwort ist."
+    },
+    "recording": {
+      "title": "Aufnahme ansehen",
+      "body": "Springen Sie in der vollständigen Aufnahme auf der Scorecard direkt zu den entscheidenden Fragen."
+    },
+    "answers": {
+      "title": "Antworten lesen",
+      "body": "Zu jeder Frage sehen Sie Antwort und KI-Bewertung, getrennt nach Multiple Choice, Pseudocode, Code, schriftlich und mündlich. Stärken, Verbesserungspotenzial und Empfehlungen runden die Auswertung ab."
+    },
+    "addMembers": {
+      "title": "Teammitglied hinzufügen",
+      "body": "Tragen Sie unter „Team“ Namen und geschäftliche E-Mail ein und geben Sie das neue Passwort vertraulich weiter. Fügen Sie Recruiter hinzu, damit sie in diesem Konto Stellen veröffentlichen und Kandidaten prüfen können."
+    },
+    "access": {
+      "title": "Zugang aussetzen oder entziehen",
+      "body": "Pausierte Mitglieder können sich erst wieder anmelden, wenn Sie sie aktivieren. Ihre Stellen bleiben unverändert. Beim Entfernen endet der Zugriff sofort. Die Stellen bleiben beim Unternehmen."
+    },
+    "share": {
+      "title": "Scorecard teilen",
+      "body": "Für Entscheider ohne Konto legen Sie Gültigkeit (bis 30 Tage), Anzahl der Aufrufe und optional die Stelle fest."
+    },
+    "links": {
+      "title": "Geteilte Links",
+      "body": "Links zeigen Scorecard und Profil ohne Kontaktdaten. Sie enden bei Ablauf oder Erreichen des Aufruflimits. Unter „Geteilte Links“ finden Sie alle Links."
+    }
+  },
+  "jd": {
+    "title": "Eine gute Stellenbeschreibung",
+    "lead": "Die KI übernimmt nur Angaben aus der Datei. Mit diesen Details sparen Sie sich die meisten Ergänzungen.",
+    "file": "senior-frontend-developer.pdf",
+    "groups": {
+      "role": {
+        "title": "Die Rolle",
+        "items": [
+          "Jobtitel",
+          "Arbeitsmodell · Vor Ort · Hybrid · Remote",
+          "Anstellungsart · Vollzeit · Teilzeit · Befristet",
+          "Offene Stellen"
+        ]
+      },
+      "person": {
+        "title": "Wen Sie suchen",
+        "items": [
+          "Erforderliche Fähigkeiten",
+          "Erfahrung (Jahre)",
+          "Mindestabschluss (B.Tech, MBA)",
+          "Fachrichtung (CSE, ECE)"
+        ]
+      },
+      "place": {
+        "title": "Gehalt und Ort",
+        "items": [
+          "Gehaltsspanne",
+          "Land · Bundesstaat · Stadt",
+          "Stadtteil oder Büro"
+        ]
+      },
+      "work": {
+        "title": "Beschreibung",
+        "items": [
+          "Über die Stelle",
+          "Eine Aufgabe pro Zeile",
+          "Bewerbungsfrist"
+        ]
+      }
+    },
+    "tip": "Klar gegliederter Text funktioniert besser als Tabellen, Text in Bildern oder zwei Spalten."
+  },
+  "score": {
+    "title": "Kennzahlen verstehen",
+    "lead": "Jede Zahl beleuchtet einen anderen Aspekt. Betrachten Sie alle zusammen.",
+    "sample": {
+      "name": "Beispielprofil",
+      "role": "Frontend-Entwickler",
+      "band": "Ab 70 %",
+      "experience": "6 J.",
+      "interview": "82",
+      "match": "91 %",
+      "roleFit": "Stark",
+      "skills": "7 von 8",
+      "interviews": "3"
+    },
+    "items": {
+      "experience": {
+        "term": "Erfahrung",
+        "body": "Berufsjahre laut Profil. Ohne Berufserfahrung gilt man als Berufseinsteiger."
+      },
+      "interview": {
+        "term": "Interviewpunktzahl",
+        "body": "Die KI bewertet jede Antwort nach Rolle, Klarheit, Relevanz und Tiefgang. Die 100-Punkte-Skala zeigt die Interviewleistung unabhängig von Ihrer Stelle."
+      },
+      "match": {
+        "term": "Passung",
+        "body": "Gesamtpassung aus Interview und Lebenslauf. Sie bestimmt die Reihenfolge."
+      },
+      "roleFit": {
+        "term": "Rollenpassung",
+        "body": "Wie gut Interviewrolle und Hintergrund zu Ihrer Stelle passen."
+      },
+      "skills": {
+        "term": "Fachliche Passung",
+        "body": "Welche geforderten Fähigkeiten vorhanden sind und welche fehlen."
+      },
+      "interviews": {
+        "term": "Interviews",
+        "body": "Anzahl der KI-Interviews. Jedes liefert weitere Anhaltspunkte und wird einzeln freigeschaltet."
+      }
+    },
+    "note": "Hohe Passung bei mäßiger Punktzahl kann auf einen schlechten Tag hindeuten. Lesen Sie vor der Entscheidung die Scorecard."
+  },
+  "credits": {
+    "title": "So funktionieren Credits",
+    "lead": "Mit Credits schalten Sie die KI-Interviews von Kandidaten frei. Einmal zahlen, kein Abo.",
+    "ledger": "Beispielrechnung",
+    "rows": [
+      {
+        "label": "Gratis-Credits zur Anmeldung",
+        "value": "+10"
+      },
+      {
+        "label": "Priya · 1 Interview freischalten",
+        "value": "−1"
+      },
+      {
+        "label": "Arjun · 2 Interviews freischalten",
+        "value": "−2"
+      },
+      {
+        "label": "Meera · 1 Interview freischalten",
+        "value": "−1"
+      }
+    ],
+    "balance": "Guthaben",
+    "balanceValue": "6",
+    "points": [
+      "Credits verfallen nie",
+      "Mit Pro oder Business können Sie Pakete mit 10, 25, 50 oder 100 Credits nachkaufen.",
+      "Beim Bezahlen kommt GST hinzu. Sie erhalten für jeden Kauf eine Rechnung."
+    ],
+    "link": "Tarife und Preise"
+  },
+  "scenes": {
+    "account": {
+      "label": "Geschäftliche E-Mail",
+      "user": "name@",
+      "domain": "yourcompany.com",
+      "hint": "Verwenden Sie Ihre Recruiting-Adresse.",
+      "email": "E-Mail bestätigt",
+      "mobile": "Mobilnummer bestätigt"
+    },
+    "company": {
+      "document": "GST-Bescheinigung",
+      "name": {
+        "label": "Name des Unternehmens",
+        "value": "Ihr Unternehmen"
+      },
+      "number": {
+        "label": "GSTIN",
+        "value": "36•••••••••1Z5"
+      },
+      "address": {
+        "label": "Firmensitz",
+        "value": "Hyderabad"
+      },
+      "checked": "Von unserem Team geprüft",
+      "private": "Bewerber sehen den Nachweis nie."
+    },
+    "post": {
+      "file": "Stellenbeschreibung",
+      "title": "Senior-Frontend-Entwickler",
+      "example": "Sie haben <exp>mindestens fünf Jahre</exp> Erfahrung und arbeiten täglich mit <tech>React und TypeScript</tech>.",
+      "experienceLabel": "Erfahrung",
+      "experienceValue": "5+ Jahre",
+      "skillsLabel": "Fähigkeiten",
+      "skillsValue": "React, TypeScript",
+      "fromJd": "Aus Ihrer Stellenbeschreibung",
+      "payLabel": "Gehalt",
+      "payValue": "Fehlt im Dokument, bitte ergänzen"
+    },
+    "pool": {
+      "job": "Senior-Frontend-Entwickler",
+      "sorted": "Beste Übereinstimmung zuerst",
+      "vyshnavi": {
+        "name": "Vyshnavi Rao",
+        "band": "Ab 70 %",
+        "match": "86 %"
+      },
+      "arjun": {
+        "name": "Arjun Mehta",
+        "band": "Ab 70 %",
+        "match": "74 %"
+      },
+      "meera": {
+        "name": "Meera Shah",
+        "band": "40–69 %",
+        "match": "68 %"
+      }
+    },
+    "unlock": {
+      "title": "Interview auswählen",
+      "first": "Frontend-Entwicklerin",
+      "jobRole": "Rolle dieser Stelle",
+      "second": "UI-Entwicklerin",
+      "cost": "Ein Interview freischalten",
+      "credit": "1 Credit",
+      "balance": "Guthaben",
+      "before": "10",
+      "after": "9"
+    },
+    "review": {
+      "time": "08:24",
+      "person": "Vyshnavi Rao",
+      "scoreLabel": "Punkte von 100",
+      "score": "82",
+      "strengthLabel": "Stärke",
+      "strength": "Wägt vor Entscheidungen Vor- und Nachteile ab.",
+      "improveLabel": "Verbesserungspotenzial",
+      "improve": "Könnte Tests genauer erläutern."
+    },
+    "team": {
+      "account": "In Ihrem Konto",
+      "member": "Priya Nair",
+      "role": "Recruiterin",
+      "link": "Per Link",
+      "scorecard": "Scorecard und Profil",
+      "expires": "7 Tage gültig",
+      "views": "3 Aufrufe",
+      "hidden": "Kontaktdaten verborgen"
+    }
+  },
+  "faq": {
+    "title": "Fragen von Arbeitgebern",
+    "items": {
+      "documents": {
+        "q": "Was passiert nach dem Absenden der Firmendaten?",
+        "a": "Unser Team prüft den Nachweis und meldet sich bei Unklarheiten per E-Mail an Ihre offizielle Adresse. Bis dahin können Sie Stellen veröffentlichen und Kandidaten ansehen."
+      },
+      "jd": {
+        "q": "Warum braucht jede Stelle eine Datei?",
+        "a": "Die Stellenbeschreibung ist die verbindliche Grundlage. Die KI übernimmt Ihre Angaben einheitlich und sucht genau danach passende Personen."
+      },
+      "live": {
+        "q": "Wann ist meine Stelle sichtbar?",
+        "a": "Sofort nach der Veröffentlichung. Änderungen sind jederzeit möglich."
+      },
+      "beforeUnlock": {
+        "q": "Was sehe ich vor der Freischaltung?",
+        "a": "Öffnen Sie einen Eintrag für die KI-Begründung, Rollenpassung, vorhandene und fehlende Fähigkeiten, Erfahrung und KI-Interviews. Kontakt, Aufnahme und vollständige Scorecard bleiben gesperrt. Nach dem Freischalten sehen Sie Kontaktdaten, die vollständige Scorecard, die Aufzeichnung und den Lebenslauf. Jedes Interview kostet einen Credit."
+      },
+      "expiry": {
+        "q": "Verfallen Credits?",
+        "a": "Nein. Credits bleiben in Ihrem Konto, bis Sie sie nutzen, egal ob sie aus Ihrem Tarif oder einer Aufladung stammen. Sie starten mit 10 Gratis-Credits. Preise in indischen Rupien, ohne GST. Die GST wird an der Kasse hinzugerechnet."
+      },
+      "refund": {
+        "q": "Kann ich Credits erstatten lassen?",
+        "a": "Unsere <refund>Erstattungsrichtlinie</refund> erklärt Voraussetzungen und Antrag."
+      },
+      "sharing": {
+        "q": "Können Externe eine Scorecard sehen?",
+        "a": "Nur über Ihren Link. Er zeigt Scorecard und Profil ohne Kontaktdaten bis zum Ablauf oder Aufruflimit."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ihr nächstes Teammitglied war schon im Interview",
+    "desc": "Erstellen Sie ein Arbeitgeberkonto, lassen Sie Ihr Unternehmen prüfen und veröffentlichen Sie Ihre erste Stellenbeschreibung. Sie starten mit 10 Gratis-Credits.",
+    "button": "Arbeitgeberkonto erstellen",
+    "secondary": "Preise ansehen"
+  }
+}

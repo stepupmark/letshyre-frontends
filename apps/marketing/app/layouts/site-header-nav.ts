@@ -8,13 +8,6 @@ import { PAGES } from "@/lib/pages"
 
 const PRODUCT_ITEMS = [
   {
-    id: "interviewGuide",
-    label: "nav.interviewGuide",
-    description: "nav.interviewGuideDesc",
-    icon: BotMessageSquareIcon,
-    page: "interview",
-  },
-  {
     id: "candidateGuide",
     label: "nav.candidateGuide",
     description: "nav.candidateGuideDesc",

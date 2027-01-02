@@ -49,16 +49,22 @@ export function GuideChapter({
         </p>
       </header>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <ol className="flex flex-col">
+      <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <ol className="@container flex flex-col">
           {steps.map((step, i) => (
-            <li key={step.id} className="group flex gap-3 sm:gap-4">
-              <div aria-hidden className="flex flex-col items-center">
+            <li
+              key={step.id}
+              className="group flex gap-3 sm:gap-4 @max-[14rem]:flex-col"
+            >
+              <div
+                aria-hidden
+                className="flex flex-col items-center @max-[14rem]:items-start"
+              >
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-muted text-xs font-semibold text-brand-text tabular-nums">
                   {i + 1}
                 </span>
                 {i < steps.length - 1 && (
-                  <span className="mt-1.5 w-px flex-1 bg-border" />
+                  <span className="mt-1.5 w-px flex-1 bg-border @max-[14rem]:hidden" />
                 )}
               </div>
               <div className="flex max-w-prose flex-col gap-1.5 pb-7 group-last:pb-0">

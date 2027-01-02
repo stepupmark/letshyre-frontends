@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "title": "Panduan pemberi kerja – LetsHyre | letshyre.ai",
+    "description": "Pelajari cara memverifikasi perusahaan di LetsHyre, memasang lowongan, membuka akses kandidat, dan membagikan kartu skor kepada tim.",
+    "name": "Panduan pemberi kerja · LetsHyre",
+    "schemaDescription": "Buat akun pemberi kerja · Siapkan dan verifikasi perusahaan · Pasang lowongan · Kumpulan kandidat · Cara kerja kredit · Tinjau kandidat setelah akses dibuka · Libatkan tim",
+    "crumb": "Panduan pemberi kerja",
+    "audience": "Perusahaan dan perekrut"
+  },
+  "title": "Susun <hl>daftar kandidat pilihan</hl> pertama Anda",
+  "intro": "Verifikasi perusahaan, pasang lowongan, dan bandingkan kandidat yang sudah diwawancarai. Pelajari cara memakai kredit dan membagikan hasil penilaian kepada tim.",
+  "readTime": "7 bab · 10 menit baca",
+  "beforeStart": "Sebelum memulai",
+  "register": "Buat akun pemberi kerja",
+  "pricing": "Lihat harga",
+  "toc": {
+    "label": "Dalam panduan ini",
+    "backToTop": "Kembali ke atas",
+    "chapters": "Bab",
+    "faq": "Pertanyaan"
+  },
+  "ready": {
+    "title": "Yang perlu disiapkan",
+    "description": "Siapkan semua ini agar Anda bisa mendaftar dan mengirim data perusahaan sekaligus.",
+    "items": {
+      "email": {
+        "title": "Email kantor",
+        "desc": "Gunakan email rekrutmen untuk masuk. Kami akan mengirim kode 6 digit."
+      },
+      "mobile": {
+        "title": "Nomor ponsel India",
+        "desc": "Konfirmasi nomor 10 digit dengan kode SMS. Nomor hanya digunakan untuk pesan penting terkait akun."
+      },
+      "address": {
+        "title": "Alamat terdaftar",
+        "desc": "Alamat · Kota · Negara bagian · Kode pos"
+      },
+      "proof": {
+        "title": "Bukti usaha",
+        "desc": "Sertifikat GST atau akta pendirian dalam PDF atau Word maksimal 5 MB, atau nomor registrasi Udyam."
+      },
+      "logo": {
+        "title": "Logo persegi",
+        "desc": "PNG, JPG, atau WebP hingga 5 MB. Ditampilkan utuh, jadi logo persegi paling pas."
+      },
+      "jd": {
+        "title": "Deskripsi pekerjaan pertama",
+        "desc": "PDF atau Word maksimal 5 MB. <jd>Lihat isinya</jd>."
+      }
+    }
+  },
+  "chapter": "Bab {{number}}",
+  "important": "Penting",
+  "tip": "Tips",
+  "goodToKnow": "Perlu diketahui",
+  "chapters": {
+    "account": {
+      "title": "Buat akun pemberi kerja",
+      "lead": "Pendaftaran sekitar 2 menit. Kami memeriksa email dan ponsel karena semua lowongan, pembukaan akses, dan faktur terkait akun ini.",
+      "note": "Cukup satu orang mendaftar. Tambahkan yang lain lewat “Tim” sesuai <team>bab 7</team>."
+    },
+    "company": {
+      "title": "Siapkan dan verifikasi perusahaan",
+      "lead": "Jelaskan perusahaan dan berikan satu bukti usaha. Ada 3 langkah sekitar 5 menit. Progres tersimpan di perangkat ini agar bisa dilanjutkan nanti.",
+      "note": "Kandidat tidak pernah melihat bukti usaha. Mereka melihat nama, logo, industri, situs, dan deskripsi."
+    },
+    "post": {
+      "title": "Pasang lowongan",
+      "lead": "Unggah deskripsi pekerjaan Anda dan kami akan mengisi formulirnya. Anda memeriksanya, lalu memasang lowongan.",
+      "note": "Draf dan berkas tersimpan di perangkat ini meski tab ditutup atau koneksi terputus."
+    },
+    "pool": {
+      "title": "Kumpulan kandidat",
+      "lead": "Semua kandidat sudah menjalani wawancara AI. Anda bisa membandingkan hasil nyata selain CV.",
+      "note": "AI kami terus mencocokkan seiring kandidat menyelesaikan wawancara. Kembali lagi nanti."
+    },
+    "unlock": {
+      "title": "Buka akses kandidat",
+      "lead": "Buka akses untuk menghubungi kandidat. Hanya tindakan ini yang memakai kredit di LetsHyre.",
+      "note": "Jika kredit kurang, pilih “Tambah kredit” di panel pembukaan akses untuk melihat opsi pembelian di Tagihan. Setelah membayar, kami akan membawa Anda kembali ke kandidat yang tadi Anda lihat."
+    },
+    "review": {
+      "title": "Tinjau kandidat setelah akses dibuka",
+      "lead": "Kartu skor menunjukkan performa wawancara dan profil menjelaskan latar belakang. Keduanya mencakup materi percakapan awal.",
+      "profileTitle": "Profil",
+      "profile": [
+        "Nama lengkap · Email · Telepon",
+        "Lokasi · Alamat",
+        "Tahun pengalaman",
+        "Gaji saat ini (LPA) · Gaji yang diharapkan (LPA) · Gaji yang diinginkan (LPA)",
+        "Masa pemberitahuan",
+        "Pendidikan",
+        "Keahlian",
+        "Proyek",
+        "Posisi sebelumnya",
+        "Sertifikasi",
+        "Lokasi pilihan",
+        "CV dan bukti pengalaman"
+      ],
+      "note": "Kartu skor bisa dicetak untuk tim seleksi."
+    },
+    "team": {
+      "title": "Libatkan tim",
+      "lead": "Tambahkan rekan ke akun atau bagikan satu kartu skor.",
+      "note": "Siapa saja yang memiliki tautan dapat membukanya selama berlaku. Kirim hanya kepada yang memerlukan."
+    }
+  },
+  "steps": {
+    "email": {
+      "title": "Email kantor",
+      "body": "Buka <reg>pendaftaran perusahaan</reg>, masukkan email kerja seperti name@yourcompany.com, lalu ketik kode 6 digit yang diterima."
+    },
+    "mobile": {
+      "title": "Konfirmasi nomor ponsel",
+      "body": "Nomor ponsel India — Konfirmasi nomor 10 digit dengan kode SMS. Nomor hanya digunakan untuk pesan penting terkait akun."
+    },
+    "password": {
+      "title": "Buat kata sandi",
+      "body": "Buat kata sandi dan setujui ketentuan. Gunakan email dan kata sandi di perangkat mana pun."
+    },
+    "dashboard": {
+      "title": "Penyiapan perusahaan",
+      "body": "Anda langsung masuk ke pengaturan perusahaan. Dasbor terbuka setelah pengiriman. Lihat bab berikutnya."
+    },
+    "details": {
+      "title": "Detail perusahaan",
+      "body": "Masukkan nama, industri, logo, situs, halaman LinkedIn publik, dan email resmi. Jelaskan usaha Anda kepada kandidat dalam 150 hingga 500 karakter. Gunakan logo persegi."
+    },
+    "kyc": {
+      "title": "KYC",
+      "body": "Unggah sertifikat GST atau akta pendirian dalam PDF atau Word maksimal 5 MB atau masukkan nomor Udyam. Tambahkan alamat terdaftar."
+    },
+    "submit": {
+      "title": "Periksa dan kirim",
+      "body": "Periksa kedua bagian di ringkasan, perbaiki kesalahan, lalu kirim untuk verifikasi."
+    },
+    "verification": {
+      "title": "Kami memeriksa data",
+      "body": "Kami memeriksa bukti usaha. Jika kurang atau tidak jelas, kami mengirim petunjuk ke email resmi. Sambil menunggu, Anda bisa memasang lowongan dan melihat kandidat."
+    },
+    "upload": {
+      "title": "Unggah deskripsi dan sebutkan posisi",
+      "body": "Unggah berkas (.pdf, .doc, .docx, maksimal 5 MB) lalu tulis posisi, misalnya “Senior frontend engineer”."
+    },
+    "read": {
+      "title": "AI membacanya",
+      "body": "AI mengisi posisi, cara kerja, keterampilan, pengalaman, gaji, lokasi, dan deskripsi. Anda dapat membatalkan dan mengganti berkas kapan saja."
+    },
+    "check": {
+      "title": "Periksa isian",
+      "body": "Tanda “Dari deskripsi Anda” muncul pada isian AI sampai Anda mengubahnya. Lengkapi, koreksi, lalu periksa pratinjau untuk kandidat."
+    },
+    "publish": {
+      "title": "Pasang lowongan",
+      "body": "Tekan “Pasang lowongan”. Lowongan langsung terlihat dan tetap bisa diedit."
+    },
+    "manage": {
+      "title": "Perbarui lowongan",
+      "body": "Lowongan yang dipasang berstatus terbuka. Jeda untuk mengeluarkannya dari kumpulan hingga dibuka kembali. Edit bila berubah dan tutup setelah terisi."
+    },
+    "pickJob": {
+      "title": "Pilih lowongan",
+      "body": "Satu lowongan terbuka ditampilkan setiap kali, mulai dari yang pertama. Pilih lainnya melalui menu."
+    },
+    "list": {
+      "title": "Kecocokan terbaik dulu",
+      "body": "Kandidat yang paling sesuai muncul lebih dulu. Pilih “Semua” untuk melihat seluruh daftar atau saring berdasarkan persentase kecocokan dengan “70%+”, “40%–69%”, atau “Di bawah 40%”."
+    },
+    "peek": {
+      "title": "Periksa sebelum memakai kredit",
+      "body": "Lihat alasan AI, kecocokan posisi, keterampilan yang dimiliki dan kurang, pengalaman, serta wawancara AI. Kontak, rekaman, dan kartu skor lengkap masih terkunci."
+    },
+    "choose": {
+      "title": "Pilih wawancara",
+      "body": "Pilih wawancara AI kandidat seharga 1 kredit per wawancara. Yang paling sesuai dengan posisi ditandai."
+    },
+    "confirm": {
+      "title": "Konfirmasi",
+      "body": "Periksa biaya dan sisa saldo. Pembukaan akses tidak dapat dibatalkan."
+    },
+    "unlocked": {
+      "title": "Lihat semua",
+      "body": "Kontak, kartu skor lengkap, rekaman, dan CV tetap tersedia di akun Anda."
+    },
+    "findAgain": {
+      "title": "Kandidat yang dibuka",
+      "body": "Di “Kandidat yang dibuka”, yang terbaru muncul dahulu beserta pengalaman, lokasi, gaji, masa pemberitahuan, dan wawancara."
+    },
+    "summary": {
+      "title": "Mulai dari ringkasan",
+      "body": "Lihat nama, posisi, tanggal wawancara, skor dari 100, dan jumlah jawaban yang dinilai. AI menjelaskan kecocokan keseluruhan, posisi, dan keterampilan."
+    },
+    "communication": {
+      "title": "Nilai komunikasi",
+      "body": "Kejelasan, relevansi, keyakinan, kedalaman, dan konsep utama menunjukkan apakah jawaban yang benar juga meyakinkan."
+    },
+    "recording": {
+      "title": "Tonton rekaman",
+      "body": "Di rekaman lengkap pada kartu skor, langsung buka pertanyaan yang penting bagi Anda."
+    },
+    "answers": {
+      "title": "Baca jawaban",
+      "body": "Setiap pertanyaan memuat jawaban dan penilaian AI menurut jenis (pilihan ganda, pseudokode, pemrograman, tulisan, dan lisan). Ringkasan berisi kelebihan, perbaikan, dan saran."
+    },
+    "addMembers": {
+      "title": "Tambah anggota tim",
+      "body": "Di “Tim”, masukkan nama dan email kerja lalu berikan kata sandi secara pribadi. Tambahkan perekrut agar mereka bisa memasang lowongan dan meninjau kandidat di akun ini."
+    },
+    "access": {
+      "title": "Jeda atau cabut akses",
+      "body": "Anggota yang ditangguhkan tidak bisa masuk sampai Anda mengaktifkannya lagi. Lowongan mereka tetap seperti semula. Penghapusan langsung menghentikan akses. Lowongan tetap milik perusahaan."
+    },
+    "share": {
+      "title": "Bagikan kartu skor",
+      "body": "Untuk manajer tanpa akun, atur masa berlaku tautan (maksimal 30 hari), batas kunjungan, dan bila perlu nama posisi."
+    },
+    "links": {
+      "title": "Tautan yang dibagikan",
+      "body": "Tautan menampilkan kartu skor dan profil tanpa kontak sampai kedaluwarsa atau batas kunjungan tercapai. Lihat semuanya di “Tautan yang dibagikan”."
+    }
+  },
+  "jd": {
+    "title": "Isi deskripsi pekerjaan yang baik",
+    "lead": "AI hanya membaca isi berkas. Dengan rincian ini, sedikit saja yang perlu ditambahkan.",
+    "file": "senior-frontend-developer.pdf",
+    "groups": {
+      "role": {
+        "title": "Posisi",
+        "items": [
+          "Jabatan",
+          "Mode kerja · Di kantor · Hibrida · Jarak jauh",
+          "Jenis pekerjaan · Penuh waktu · Paruh waktu · Kontrak",
+          "Jumlah posisi"
+        ]
+      },
+      "person": {
+        "title": "Siapa yang Anda cari",
+        "items": [
+          "Keahlian wajib",
+          "Pengalaman (tahun)",
+          "Pendidikan minimum (B.Tech, MBA)",
+          "Spesialisasi (CSE, ECE)"
+        ]
+      },
+      "place": {
+        "title": "Gaji dan lokasi",
+        "items": [
+          "Rentang gaji",
+          "Negara · Negara bagian · Kota",
+          "Area atau kantor"
+        ]
+      },
+      "work": {
+        "title": "Deskripsi",
+        "items": [
+          "Tentang pekerjaan",
+          "Satu tanggung jawab per baris",
+          "Batas lamaran"
+        ]
+      }
+    },
+    "tip": "Gunakan teks yang terstruktur. Tabel, teks dalam gambar, dan dua kolom lebih sulit dibaca."
+  },
+  "score": {
+    "title": "Memahami hasil",
+    "lead": "Setiap angka menjawab pertanyaan berbeda. Pertimbangkan semuanya bersama.",
+    "sample": {
+      "name": "Contoh kandidat",
+      "role": "Frontend developer",
+      "band": "70%+",
+      "experience": "6 thn",
+      "interview": "82",
+      "match": "91%",
+      "roleFit": "Kuat",
+      "skills": "7 dari 8",
+      "interviews": "3"
+    },
+    "items": {
+      "experience": {
+        "term": "Pengalaman",
+        "body": "Lama bekerja sesuai profil. Tanpa pengalaman kerja, kandidat ditandai sebagai pemula."
+      },
+      "interview": {
+        "term": "Nilai wawancara",
+        "body": "AI menilai setiap jawaban berdasarkan posisi, kejelasan, relevansi, dan kedalaman. Skor hingga 100 mengukur performa wawancara terlepas dari kecocokan lowongan."
+      },
+      "match": {
+        "term": "cocok",
+        "body": "Kecocokan total dari wawancara dan CV. Menentukan urutan daftar."
+      },
+      "roleFit": {
+        "term": "Kesesuaian posisi",
+        "body": "Kesesuaian posisi wawancara dan latar belakang dengan lowongan."
+      },
+      "skills": {
+        "term": "Kecocokan keterampilan",
+        "body": "Keterampilan wajib yang sudah dimiliki dan yang kurang."
+      },
+      "interviews": {
+        "term": "Wawancara",
+        "body": "Jumlah wawancara AI. Setiap wawancara menambah informasi dan aksesnya dibuka terpisah."
+      }
+    },
+    "note": "Kecocokan tinggi dengan skor sedang bisa berarti hari yang kurang baik. Baca kartu skor sebelum memutuskan."
+  },
+  "credits": {
+    "title": "Cara kerja kredit",
+    "lead": "Kredit membuka akses ke wawancara AI kandidat. Bayar sekali, tanpa langganan.",
+    "ledger": "Contoh saldo",
+    "rows": [
+      {
+        "label": "Kredit gratis saat mendaftar",
+        "value": "+10"
+      },
+      {
+        "label": "Priya · buka 1 wawancara",
+        "value": "−1"
+      },
+      {
+        "label": "Arjun · buka 2 wawancara",
+        "value": "−2"
+      },
+      {
+        "label": "Meera · buka 1 wawancara",
+        "value": "−1"
+      }
+    ],
+    "balance": "Saldo",
+    "balanceValue": "6",
+    "points": [
+      "Kredit tidak pernah kedaluwarsa",
+      "Dengan Pro atau Business, Anda bisa mengisi ulang dengan paket 10, 25, 50, atau 100 kredit.",
+      "GST ditambahkan saat pembayaran. Setiap pembelian mendapat faktur."
+    ],
+    "link": "Lihat paket dan harga"
+  },
+  "scenes": {
+    "account": {
+      "label": "Email kantor",
+      "user": "name@",
+      "domain": "yourcompany.com",
+      "hint": "Gunakan email rekrutmen.",
+      "email": "Email terkonfirmasi",
+      "mobile": "Ponsel terkonfirmasi"
+    },
+    "company": {
+      "document": "Sertifikat GST",
+      "name": {
+        "label": "Nama perusahaan",
+        "value": "Perusahaan Anda"
+      },
+      "number": {
+        "label": "GSTIN",
+        "value": "36•••••••••1Z5"
+      },
+      "address": {
+        "label": "Terdaftar di",
+        "value": "Hyderabad"
+      },
+      "checked": "Diperiksa tim kami",
+      "private": "Kandidat tidak pernah melihat bukti usaha."
+    },
+    "post": {
+      "file": "Deskripsi pekerjaan",
+      "title": "Senior frontend engineer",
+      "example": "Anda berpengalaman <exp>minimal lima tahun</exp> dan menggunakan <tech>React dan TypeScript</tech> setiap hari.",
+      "experienceLabel": "Pengalaman",
+      "experienceValue": "5+ tahun",
+      "skillsLabel": "Keahlian",
+      "skillsValue": "React, TypeScript",
+      "fromJd": "Dari deskripsi Anda",
+      "payLabel": "Gaji",
+      "payValue": "Belum tercantum, tambahkan"
+    },
+    "pool": {
+      "job": "Senior frontend engineer",
+      "sorted": "Kecocokan terbaik dulu",
+      "vyshnavi": {
+        "name": "Vyshnavi Rao",
+        "band": "70%+",
+        "match": "86%"
+      },
+      "arjun": {
+        "name": "Arjun Mehta",
+        "band": "70%+",
+        "match": "74%"
+      },
+      "meera": {
+        "name": "Meera Shah",
+        "band": "40%–69%",
+        "match": "68%"
+      }
+    },
+    "unlock": {
+      "title": "Pilih wawancara",
+      "first": "Teknisi frontend",
+      "jobRole": "Posisi lowongan ini",
+      "second": "Teknisi UI",
+      "cost": "Buka satu wawancara",
+      "credit": "1 kredit",
+      "balance": "Saldo",
+      "before": "10",
+      "after": "9"
+    },
+    "review": {
+      "time": "08:24",
+      "person": "Vyshnavi Rao",
+      "scoreLabel": "Skor dari 100",
+      "score": "82",
+      "strengthLabel": "Kelebihan",
+      "strength": "Menjelaskan untung rugi sebelum memilih.",
+      "improveLabel": "Perlu ditingkatkan",
+      "improve": "Bisa lebih rinci membahas pengujian."
+    },
+    "team": {
+      "account": "Di akun Anda",
+      "member": "Priya Nair",
+      "role": "Perekrut",
+      "link": "Melalui tautan",
+      "scorecard": "Kartu skor dan profil",
+      "expires": "Berlaku 7 hari",
+      "views": "3 kali dibuka",
+      "hidden": "Kontak disembunyikan"
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan perusahaan",
+    "items": {
+      "documents": {
+        "q": "Apa yang terjadi setelah data perusahaan dikirim?",
+        "a": "Kami memeriksa bukti usaha. Jika kurang atau tidak jelas, kami mengirim petunjuk ke email resmi. Sambil menunggu, Anda bisa memasang lowongan dan melihat kandidat."
+      },
+      "jd": {
+        "q": "Mengapa setiap lowongan memerlukan berkas?",
+        "a": "Deskripsi menjadi acuan. AI mengisi formulir secara konsisten dan mencari kandidat sesuai tulisan Anda."
+      },
+      "live": {
+        "q": "Kapan lowongan terlihat?",
+        "a": "Segera setelah dipasang. Edit kapan saja."
+      },
+      "beforeUnlock": {
+        "q": "Apa yang terlihat sebelum akses dibuka?",
+        "a": "Lihat alasan AI, kecocokan posisi, keterampilan yang dimiliki dan kurang, pengalaman, serta wawancara AI. Kontak, rekaman, dan kartu skor lengkap masih terkunci. Dengan membuka akses, Anda bisa melihat detail kontak, kartu skor lengkap, rekaman, dan CV. Setiap wawancara memakai satu kredit."
+      },
+      "expiry": {
+        "q": "Apakah kredit bisa kedaluwarsa?",
+        "a": "Tidak. Kredit tetap di akun Anda sampai dipakai, baik dari paket maupun dari isi ulang. Anda mendapat 10 kredit gratis. Harga dalam rupee India dan belum termasuk GST, yang ditambahkan saat pembayaran."
+      },
+      "refund": {
+        "q": "Bisakah kredit dikembalikan dananya?",
+        "a": "Lihat syarat dan cara pengajuan dalam <refund>kebijakan pengembalian dana</refund>."
+      },
+      "sharing": {
+        "q": "Bisakah orang luar melihat kartu skor?",
+        "a": "Hanya jika Anda membagikannya. Tautan menunjukkan kartu skor dan profil tanpa kontak sampai kedaluwarsa atau batas kunjungan tercapai."
+      }
+    }
+  },
+  "cta": {
+    "title": "Calon anggota tim Anda sudah diwawancarai",
+    "desc": "Buat akun perusahaan, verifikasi perusahaan, dan pasang lowongan pertama dari deskripsinya. Anda mendapat 10 kredit gratis.",
+    "button": "Buat akun pemberi kerja",
+    "secondary": "Lihat harga"
+  }
+}

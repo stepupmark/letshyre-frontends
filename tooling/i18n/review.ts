@@ -10,23 +10,18 @@ export interface Review {
   revisions: Record<string, string>
 }
 
-// published in English only, so there is nothing to review
-const ENGLISH_ONLY = new Set(["candidateGuide", "employerGuide"])
-
 /** A hash per namespace of the English and its translation, so a change to either one shows. */
 export function revisions(
   english: Map<string, Catalog>,
   target: Map<string, Catalog>
 ): Record<string, string> {
   return Object.fromEntries(
-    [...english]
-      .filter(([ns]) => !ENGLISH_ONLY.has(ns))
-      .map(([ns, source]) => [
-        ns,
-        createHash("sha256")
-          .update(JSON.stringify([source, target.get(ns) ?? null]))
-          .digest("hex"),
-      ])
+    [...english].map(([ns, source]) => [
+      ns,
+      createHash("sha256")
+        .update(JSON.stringify([source, target.get(ns) ?? null]))
+        .digest("hex"),
+    ])
   )
 }
 

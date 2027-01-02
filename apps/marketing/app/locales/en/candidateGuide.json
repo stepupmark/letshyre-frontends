@@ -79,7 +79,7 @@
     },
     "checks": {
       "title": "Pass the checks",
-      "lead": "Clicking Take Interview starts four quick checks. They make sure the interview is fair and that the person answering is you.",
+      "lead": "Clicking Take interview starts four quick checks. They make sure the interview is fair and that the person answering is you.",
       "note": "Record your voice sample in the same room, with the same microphone, that you'll answer in. A noisy room or a different headset can make your answers harder to match."
     },
     "role": {
@@ -125,7 +125,7 @@
     },
     "work": {
       "title": "Your work and pay",
-      "body": "Your current, expected and desired pay in lakhs per year (LPA). Expected pay can't be lower than current, and desired pay must be higher than expected. Your current or last company and last working day are optional."
+      "body": "Enter your current, expected and desired annual pay in lakhs of rupees (LPA). Expected pay must be at least your current pay, and desired pay must exceed expected pay. Your current or last employer and last working day are optional."
     },
     "places": {
       "title": "Where you want to work",
@@ -141,7 +141,7 @@
     },
     "resume": {
       "title": "Upload your resume",
-      "body": "Our AI reads it, fills in your skills, experience and education, and suggests the roles that fit you. It usually takes under a minute. If something's wrong, upload a corrected file."
+      "body": "Our AI extracts your skills, experience and education from your resume and suggests suitable roles. This usually takes less than a minute. If anything is wrong, upload a corrected file."
     },
     "pick": {
       "title": "Pick the role you want",
@@ -164,8 +164,8 @@
       "body": "Open LetsHyre and sign in with the email and password from chapter 1. Your dashboard shows your profile and how many interviews you have left."
     },
     "take": {
-      "title": "Click Take Interview",
-      "body": "When you're ready, click Take Interview on your dashboard. The checks in the next chapter start straight away."
+      "title": "Click Take interview",
+      "body": "When you're ready, click Take interview on your dashboard. The checks in the next chapter start straight away."
     },
     "security": {
       "title": "Close other apps",
@@ -300,7 +300,7 @@
     },
     "app": {
       "left": "3 interviews left",
-      "take": "Take Interview",
+      "take": "Take interview",
       "windows": "Windows computer",
       "phone": "Phone or tablet"
     },
@@ -347,7 +347,7 @@
       },
       "documents": {
         "q": "Who can open my documents?",
-        "a": "Only employers who unlock your profile. Until then they see your photo, pay, industry, skills and scorecard, but not your letters."
+        "a": "Only employers who unlock you. Before that, employers you match with can see your name, photo, experience, skills and scores, but not your documents, contact details or full scorecard."
       },
       "attempts": {
         "q": "How many interviews can I take?",

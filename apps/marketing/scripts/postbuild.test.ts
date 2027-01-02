@@ -74,13 +74,13 @@ describe("checkPage", () => {
   })
 
   it("flags links that would go through a redirect", () => {
-    const body = `<h1>Pricing</h1><a href="/en">Home</a><a href="/en/pricing#faq">FAQ</a><a href="/hi">Hindi</a><a href="/en/interview-guide?x=1">Guide</a><a href="/og/pricing.jpg">Card</a><a href="https://letshyre.ai/employer/register">Join</a>`
+    const body = `<h1>Pricing</h1><a href="/en">Home</a><a href="/en/pricing#faq">FAQ</a><a href="/hi">Hindi</a><a href="/en/no-such-page?x=1">Guide</a><a href="/og/pricing.jpg">Card</a><a href="https://letshyre.ai/employer/register">Join</a>`
     const problems = checkPage(
       { ...input, html: page(goodHead, body) },
       options
     )
     expect(problems).toEqual([
-      "links to pages that aren't published here: /hi, /en/interview-guide",
+      "links to pages that aren't published here: /hi, /en/no-such-page",
     ])
   })
 

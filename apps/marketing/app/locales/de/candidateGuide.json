@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "title": "Leitfaden für Kandidaten – LetsHyre | letshyre.ai",
+    "description": "So richten Sie Ihr LetsHyre-Profil ein, laden Unterlagen hoch, installieren die Desktop-App und absolvieren nach den Prüfungen Ihr KI-Interview.",
+    "name": "Leitfaden für Kandidaten · LetsHyre",
+    "schemaDescription": "So richten Sie Ihr LetsHyre-Profil ein, laden Unterlagen hoch, installieren die Desktop-App und absolvieren nach den Prüfungen Ihr KI-Interview.",
+    "crumb": "Leitfaden für Kandidaten",
+    "audience": "Kandidaten"
+  },
+  "title": "Bereiten Sie sich auf Ihr <hl>KI-Interview</hl> vor",
+  "intro": "Erstellen Sie Ihr Profil, richten Sie die Windows-App ein und testen Sie Kamera und Mikrofon. Erfahren Sie, wie das Interview abläuft und was Arbeitgeber anschließend sehen.",
+  "readTime": "8 Kapitel · 12 Min. Lesezeit",
+  "beforeStart": "Bevor Sie beginnen",
+  "register": "Kandidatenkonto erstellen",
+  "download": "Für Windows herunterladen",
+  "toc": {
+    "label": "In diesem Leitfaden",
+    "backToTop": "Nach oben",
+    "faq": "Fragen"
+  },
+  "phases": {
+    "join": "Bei LetsHyre anmelden",
+    "prepare": "Vorbereitung",
+    "interview": "Interview und nächste Schritte"
+  },
+  "ready": {
+    "title": "Was Sie bereithalten sollten",
+    "description": "Mit diesen Unterlagen können Sie Anmeldung und Profil in etwa 10 Minuten abschließen.",
+    "items": {
+      "contact": {
+        "title": "E-Mail und Mobilnummer",
+        "desc": "Eine regelmäßig genutzte E-Mail-Adresse und eine 10-stellige indische Mobilnummer. Wir senden an beide einen Bestätigungscode."
+      },
+      "aadhaar": {
+        "title": "Aadhaar-Nummer",
+        "desc": "Die 12 Ziffern auf Ihrer Karte dienen zur Identitätsprüfung. Arbeitgeber sehen sie nie."
+      },
+      "photo": {
+        "title": "Gut erkennbares Porträt",
+        "desc": "Nehmen Sie ein Foto auf oder laden Sie ein aktuelles, gut ausgeleuchtetes Bild hoch. JPG, PNG oder WebP, maximal 5 MB."
+      },
+      "letters": {
+        "title": "Dokumente (optional)",
+        "desc": "Kündigungsschreiben, Arbeitszeugnis und Austrittsbestätigung oder Stellenangebot. PDF oder Word, jeweils bis 5 MB."
+      },
+      "resume": {
+        "title": "Ihr Lebenslauf",
+        "desc": "PDF oder Word, maximal 5 MB. Scans und passwortgeschützte Dateien lassen sich oft nicht lesen."
+      },
+      "computer": {
+        "title": "Ein Windows-Computer",
+        "desc": "Sie brauchen Kamera, Mikrofon und eine stabile Verbindung. <reqs>Zur vollständigen Checkliste</reqs>"
+      }
+    }
+  },
+  "chapter": "Kapitel {{number}}",
+  "important": "Wichtig",
+  "goodToKnow": "Gut zu wissen",
+  "chapters": {
+    "account": {
+      "title": "Kandidatenkonto erstellen",
+      "lead": "Die Anmeldung dauert etwa 2 Minuten. Wir prüfen Ihre E-Mail-Adresse und Mobilnummer, damit LetsHyre und Arbeitgeber Sie erreichen können.",
+      "note": "Bewahren Sie Ihre Zugangsdaten sicher auf. Am Interviewtag melden Sie sich damit in der Desktop-App an."
+    },
+    "profile": {
+      "title": "Profil einrichten",
+      "lead": "Arbeitgeber sehen Ihr Profil neben Ihrer Scorecard. Die 6 Schritte dauern rund 8 Minuten. Hier geht es um die ersten 3.",
+      "note": "Ihre Eingaben werden auf diesem Gerät gespeichert. Sie können später fortfahren. Ihre Aadhaar-Nummer bleibt für Arbeitgeber unsichtbar."
+    },
+    "documents": {
+      "title": "Dokumente · Lebenslauf",
+      "lead": "Belegen Sie Ihren Werdegang und nennen Sie der KI Ihre Wunschposition. Nur Arbeitgeber, die Ihr Profil freischalten, können Ihre Unterlagen öffnen.",
+      "note": "Bei Scans oder geschützten Lebensläufen kann das Einlesen fehlschlagen. Exportieren Sie in diesem Fall eine PDF aus Word oder Google Docs."
+    },
+    "app": {
+      "title": "Desktop-App herunterladen",
+      "lead": "Das Interview läuft in der LetsHyre-Desktop-App. Sie schützt und überwacht die Sitzung von der ersten bis zur letzten Frage. Im Browser ist das nicht möglich.",
+      "note": "Sie haben insgesamt 3 Versuche. Jeder zählt. Planen Sie genug Zeit ein und sorgen Sie für Ruhe und eine stabile Verbindung."
+    },
+    "checks": {
+      "title": "Prüfungen bestehen",
+      "lead": "Beim Start des Interviews prüfen wir in 4 kurzen Schritten Ihre Identität und die Bedingungen für ein faires Interview.",
+      "note": "Nehmen Sie die Sprachprobe im selben Raum mit demselben Mikrofon auf. Lärm oder ein anderes Headset erschweren den Abgleich."
+    },
+    "role": {
+      "title": "Rolle wählen",
+      "lead": "Sie entscheiden vor jedem Interview, für welche Position Sie es führen.",
+      "note": "Sie haben insgesamt 3 Versuche für alle Stellen zusammen. Jeder Versuch zählt. Beginnen Sie erst, wenn Sie bereit sind."
+    },
+    "interview": {
+      "title": "KI-Interview absolvieren",
+      "lead": "Das Interview öffnet sich im Vollbild. Kamera und Bildschirm werden durchgehend überwacht.",
+      "note": "Bleiben Sie im Interviewfenster. Fenster- oder Tabwechsel und das Beenden des Vollbildmodus zählen als Verstoß. <rules>Alle Regeln ansehen</rules>"
+    },
+    "after": {
+      "title": "Wie es weitergeht",
+      "lead": "Arbeitgeber finden Sie über Ihre Scorecard. Sie können sich auch selbst auf offene Stellen bewerben.",
+      "note": "Sie erhalten noch keine Benachrichtigung bei einer Freischaltung. Arbeitgeber melden sich direkt. Prüfen Sie Ihre E-Mails und bleiben Sie telefonisch erreichbar."
+    }
+  },
+  "steps": {
+    "start": {
+      "title": "Namen und E-Mail eingeben",
+      "body": "Öffnen Sie die <reg>Registrierung für Kandidaten</reg>. Geben Sie Ihren vollständigen Namen und Ihre E-Mail-Adresse ein. Bestätigen Sie diese mit dem 6-stelligen Code aus der E-Mail."
+    },
+    "mobile": {
+      "title": "Mobilnummer bestätigen",
+      "body": "Geben Sie Ihre 10-stellige indische Mobilnummer und den SMS-Code ein. Wir nutzen die Nummer nur für wichtige Kontomitteilungen."
+    },
+    "password": {
+      "title": "Passwort festlegen",
+      "body": "Wählen Sie ein Passwort und akzeptieren Sie die Bedingungen und die Datenschutzerklärung. Damit ist Ihr Konto erstellt."
+    },
+    "onboard": {
+      "title": "Profil einrichten",
+      "body": "Die Profileinrichtung öffnet sich automatisch. Schließen Sie sie vor dem Interview ab. Die App gleicht Ihr Gesicht mit Ihrem Foto ab."
+    },
+    "about": {
+      "title": "Über Sie",
+      "body": "Geben Sie Geschlecht, Geburtsdatum, Aadhaar-Nummer, Anschrift, Stadt, Bundesstaat und 6-stellige Postleitzahl an. Für Bewerbungen müssen Sie mindestens 18 Jahre alt sein."
+    },
+    "photo": {
+      "title": "Porträt hinzufügen",
+      "body": "Nehmen Sie ein Foto auf oder laden Sie ein JPG, PNG oder WebP bis 5 MB hoch. Es erscheint neben der Scorecard und wird mit einem Livefoto verglichen."
+    },
+    "work": {
+      "title": "Beruf und Gehalt",
+      "body": "Geben Sie Ihr aktuelles, erwartetes und gewünschtes Jahresgehalt in Lakh Rupien (LPA) an. Das erwartete Gehalt darf nicht unter dem aktuellen liegen. Das Wunschgehalt muss höher sein als das erwartete. Angaben zum aktuellen oder letzten Arbeitgeber und zum letzten Arbeitstag sind freiwillig."
+    },
+    "places": {
+      "title": "Wo Sie arbeiten möchten",
+      "body": "Wählen Sie Ihre Branche. Geben Sie jeden gewünschten Arbeitsort ein und drücken Sie jeweils die Eingabetaste."
+    },
+    "letters": {
+      "title": "Kündigungsschreiben / Arbeitszeugnis",
+      "body": "Beide Nachweise sind optional. Laden Sie je eine PDF- oder Word-Datei bis 5 MB hoch. Ersetzen oder entfernen Sie falsch zugeordnete Dokumente nach der Prüfung."
+    },
+    "proof": {
+      "title": "Nachweis zur Kündigungsfrist",
+      "body": "Auch dieser Nachweis ist freiwillig. Wählen Sie Austrittsbestätigung oder Stellenangebot und laden Sie die Datei hoch. Andernfalls wählen Sie wieder „Keine“."
+    },
+    "resume": {
+      "title": "Laden Sie Ihren Lebenslauf hoch",
+      "body": "Unsere KI übernimmt Fähigkeiten, Berufserfahrung und Ausbildung aus Ihrem Lebenslauf und schlägt passende Stellen vor. Das dauert meist weniger als eine Minute. Bei Fehlern laden Sie eine korrigierte Datei hoch."
+    },
+    "pick": {
+      "title": "Wunschposition wählen",
+      "body": "Wählen Sie einen Vorschlag oder nennen und begründen Sie Ihre eigene Wahl. Die App zeigt die im Interview geprüften Fähigkeiten."
+    },
+    "review": {
+      "title": "Prüfen und abschließen",
+      "body": "Prüfen Sie die Angaben, bearbeiten Sie bei Bedarf einzelne Schritte und speichern Sie Ihr Profil."
+    },
+    "computer": {
+      "title": "Ein Windows-Computer",
+      "body": "Interviews sind derzeit nur in der Desktop-App für Windows möglich, nicht auf Smartphones oder Tablets. Eine Version für den Mac ist geplant."
+    },
+    "download": {
+      "title": "Herunterladen und installieren",
+      "body": "<dl>Installationsdatei herunterladen</dl>. Öffnen Sie die Datei und folgen Sie den Anweisungen. Windows fordert eventuell eine Bestätigung an."
+    },
+    "signIn": {
+      "title": "In der App anmelden",
+      "body": "Öffnen Sie LetsHyre und melden Sie sich mit E-Mail-Adresse und Passwort aus Kapitel 1 an. Im Dashboard sehen Sie Ihr Profil und die verbleibenden Versuche."
+    },
+    "take": {
+      "title": "Im Dashboard starten",
+      "body": "Klicken Sie auf „Take Interview“. Die App prüft Ihren Computer, bevor sich etwas anderes öffnet."
+    },
+    "security": {
+      "title": "Andere Apps schließen",
+      "body": "Die Sicherheitsprüfung sucht nach Apps, die ein faires Interview beeinträchtigen könnten, etwa Webbrowser, Bildschirmrekorder, KI-Assistenten und Videoanruf-Apps. Schließen Sie alles, was gemeldet wird, um fortzufahren."
+    },
+    "permissions": {
+      "title": "Kamera, Mikrofon und Bildschirm erlauben",
+      "body": "Die App fragt nach Zugriff auf Mikrofon, Kamera und Bildschirm. Sie braucht alle drei, um das Interview zu beaufsichtigen. Erlauben Sie daher jeden Zugriff, wenn Ihr Computer danach fragt."
+    },
+    "face": {
+      "title": "Identität bestätigen",
+      "body": "Schauen Sie bei guter Beleuchtung in die Kamera. Die App vergleicht ein Livefoto mit dem Profilbild."
+    },
+    "voice": {
+      "title": "Sprachprobe aufnehmen",
+      "body": "Lesen Sie den kurzen Text laut vor. Die App vergleicht jede Antwort mit der Aufnahme. Ohne Übereinstimmung können Sie nicht zur nächsten Frage wechseln."
+    },
+    "keep": {
+      "title": "Position aus dem Profil übernehmen",
+      "body": "Die im Profil gewählte Position ist vorausgewählt. Fahren Sie fort, wenn sie noch passt."
+    },
+    "change": {
+      "title": "Andere Position wählen",
+      "body": "Sie können vor Beginn auch eine andere Position wählen."
+    },
+    "commit": {
+      "title": "Interview beginnen",
+      "body": "Die Scorecard gilt für diese Position. Arbeitgeber, bei denen Sie sich bewerben, sehen die neueste Version."
+    },
+    "rules": {
+      "title": "Regeln lesen",
+      "body": "Lesen Sie die Überwachungsregeln, bestätigen Sie, dass Sie sie verstanden haben, und starten Sie das Interview."
+    },
+    "timer": {
+      "title": "Die Zeit läuft sofort",
+      "body": "Der Timer startet sofort im Vollbildmodus. Kamera, Mikrofon und Bildschirm werden aufgezeichnet."
+    },
+    "answer": {
+      "title": "Jede Frage beantworten",
+      "body": "Das Interview öffnet sich im Vollbild und der Bildschirm wird aufgezeichnet. Beantworten Sie jede Frage innerhalb ihres Zeitlimits. Bis der Sitzungstimer abläuft, können Sie zwischen den Fragen wechseln."
+    },
+    "finish": {
+      "title": "Abschließen und absenden",
+      "body": "Senden Sie Ihre Antworten zum Schluss ab. Antworten und Aufnahme werden laufend hochgeladen. Halten Sie die Verbindung bis zum Ende stabil."
+    },
+    "scorecard": {
+      "title": "Ihre Scorecard ist fertig",
+      "body": "Nach wenigen Minuten erscheint Ihre KI-Scorecard im Dashboard unter „Scorecards“."
+    },
+    "matched": {
+      "title": "Die KI findet passende Stellen",
+      "body": "Wir gleichen neue Stellen meist innerhalb eines Tages mit Ihrem Profil ab. Passende Arbeitgeber finden Sie in ihrem Kandidatenpool."
+    },
+    "apply": {
+      "title": "Auf Jobs bewerben",
+      "body": "Unter „Jobs finden“ bewerben Sie sich in einem Schritt und verfolgen den Status von der Bewerbung über die engere Auswahl bis zur Auswahl."
+    },
+    "unlocked": {
+      "title": "Ein Arbeitgeber schaltet Ihr Profil frei",
+      "body": "Wer Ihr Profil freischaltet, erhält Zugriff auf Ihre Kontaktdaten, Unterlagen und die Interviewaufzeichnung und kann Sie direkt kontaktieren."
+    }
+  },
+  "rules": {
+    "title": "Wann das Interview vorzeitig endet",
+    "lead": "Diese Regeln sehen Sie auch direkt vor dem Start.",
+    "strikes": "Das gilt als Verstoß",
+    "strikeItems": [
+      "Interviewfenster verlassen, Tab wechseln oder Vollbild beenden",
+      "Eine weitere Person oder niemand ist zu sehen",
+      "Ein Telefon oder anderes verbotenes Gerät ist zu sehen",
+      "Von der App blockierte Programme, Bildschirmfreigaben oder zusätzliche Monitore"
+    ],
+    "warnings": "Hier erhalten Sie nur eine Warnung",
+    "warningItems": [
+      "Ihr Gesicht ist kurz außerhalb des Bildes",
+      "Schlechte Beleuchtung oder undeutliches Gesicht",
+      "Die Kamera setzt kurz aus"
+    ],
+    "meter": "Nach 3 Verstößen endet das Interview",
+    "strike": "Verstoß Nr. {{number}}",
+    "ends": "Interview endet",
+    "limits": "Grenzwerte",
+    "limitItems": {
+      "strikes": "Nach 3 Verstößen endet das Interview und Ihre Antworten werden übermittelt.",
+      "repeat": "Bleibt ein Gerät im Bild oder die Kamera ausgeschaltet, zählt das alle 30 Sekunden als weiterer Verstoß.",
+      "face": "Stimmt Ihr Gesicht 2 Mal in Folge oder insgesamt 3 Mal nicht mit Ihrem Foto überein, endet das Interview.",
+      "internet": "Bricht die Verbindung 3 Mal ab, wird das Interview eingereicht. Verbindungsabbrüche zählen nicht als Verstöße."
+    }
+  },
+  "requirements": {
+    "title": "Das brauchen Sie am Interviewtag",
+    "items": [
+      "Einen Windows-PC, kein Smartphone oder Tablet",
+      "Funktionierende Kamera und Mikrofon",
+      "Eine stabile Internetverbindung",
+      "Einen ruhigen, hellen Raum für sich allein",
+      "Kein Telefon oder zweiter Bildschirm im Bild"
+    ]
+  },
+  "scenes": {
+    "person": "Vyshnavi Rao",
+    "roleA": "Frontend-Entwicklerin",
+    "roleB": "UI-Entwicklerin",
+    "account": {
+      "from": "LetsHyre",
+      "message": "Ihr Code",
+      "code": "482913",
+      "enter": "Geben Sie Ihren Code ein"
+    },
+    "profile": {
+      "photo": "Ihr Foto",
+      "seen": "Für Arbeitgeber sichtbar",
+      "aadhaar": "Aadhaar-Nummer",
+      "masked": "•••• 4821",
+      "private": "Für Arbeitgeber unsichtbar"
+    },
+    "documents": {
+      "resume": "Lebenslauf",
+      "experience": {
+        "label": "Erfahrung",
+        "value": "Frontend-Entwicklerin, 7 Jahre"
+      },
+      "skills": {
+        "label": "Fähigkeiten",
+        "value": "React, TypeScript"
+      },
+      "education": {
+        "label": "Ausbildung",
+        "value": "B.Tech, Informatik"
+      },
+      "suggested": "Passende Rollen werden gesucht"
+    },
+    "app": {
+      "left": "Noch 3 Interviews",
+      "take": "Take Interview",
+      "windows": "Ein Windows-Computer",
+      "phone": "Smartphone oder Tablet"
+    },
+    "checks": {
+      "profile": "Ihr Profilfoto",
+      "live": "Livefoto",
+      "match": "Bestätigt",
+      "apps": "Andere Apps geschlossen",
+      "permissions": "Kamera, Mikrofon und Bildschirm erlaubt",
+      "voice": "Stimmprobe aufgenommen"
+    },
+    "role": {
+      "question": "Für welche Position führen Sie das Interview?",
+      "onboarding": "Profil",
+      "count": "Sie nutzen 1 von 3 Versuchen"
+    },
+    "interview": {
+      "recording": "Aufzeichnung",
+      "timer": "24:10",
+      "number": "Frage 2",
+      "question": "Wann würden Sie useMemo in React einsetzen?",
+      "answer": "Bei aufwendigen Berechnungen, deren Eingaben sich selten ändern"
+    },
+    "after": {
+      "sample": "Beispiel-Scorecard",
+      "score": "82",
+      "scoreLabel": "Interviewpunktzahl",
+      "unlockedBy": "Von einem Arbeitgeber freigeschaltet",
+      "contact": "Kontaktdaten",
+      "documents": "Dokumente",
+      "recording": "Interviewaufzeichnung"
+    }
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "items": {
+      "age": {
+        "q": "Gibt es eine Altersgrenze?",
+        "a": "Für Bewerbungen müssen Sie mindestens 18 Jahre alt sein. Wir prüfen Ihr Geburtsdatum bei der Profileinrichtung."
+      },
+      "aadhaar": {
+        "q": "Wer sieht meine Aadhaar-Nummer?",
+        "a": "Kein Arbeitgeber sieht Ihre Aadhaar-Nummer. Sie bleibt privat und dient nur zur Bestätigung Ihrer Identität."
+      },
+      "documents": {
+        "q": "Wer kann meine Dokumente öffnen?",
+        "a": "Nur Arbeitgeber, die Ihr Profil freischalten. Vorher sehen Arbeitgeber, zu deren Stellen Sie passen, Ihren Namen, Ihr Foto, Ihre Erfahrung, Fähigkeiten und Ergebnisse, aber nicht Ihre Unterlagen, Kontaktdaten oder die vollständige Scorecard."
+      },
+      "attempts": {
+        "q": "Wie viele Interviews kann ich führen?",
+        "a": "Sie haben insgesamt 3 Versuche für alle Stellen zusammen. Jeder Versuch zählt. Beginnen Sie erst, wenn Sie bereit sind."
+      },
+      "device": {
+        "q": "Kann ich einen Mac oder ein Smartphone verwenden?",
+        "a": "Interviews sind derzeit nur in der Desktop-App für Windows möglich, nicht auf Smartphones oder Tablets. Eine Version für den Mac ist geplant."
+      },
+      "voice": {
+        "q": "Was passiert, wenn meine Stimme nicht zur Probe passt?",
+        "a": "Ihre Stimme wird bei jeder Antwort mit Ihrer Sprachprobe verglichen. Stimmen sie nicht überein, können Sie nicht zur nächsten Frage wechseln. Nehmen Sie die Probe selbst im selben Raum und mit demselben Mikrofon auf."
+      },
+      "strikes": {
+        "q": "Wie unterscheiden sich Warnungen und Verstöße?",
+        "a": "Eine Warnung fordert Sie zur Korrektur auf, etwa wenn Sie kurz aus dem Bild geraten. Verlassen Sie das Interviewfenster oder erscheint eine andere Person im Bild, zählt das als Verstoß. Nach 3 Verstößen endet das Interview. <rules>Alle Regeln ansehen</rules>"
+      },
+      "internet": {
+        "q": "Was passiert bei Verbindungsabbrüchen?",
+        "a": "Bricht die Verbindung 3 Mal ab, wird das Interview eingereicht. Verbindungsabbrüche zählen nicht als Verstöße."
+      },
+      "role": {
+        "q": "Kann ich die Position wechseln?",
+        "a": "Ja. Vor jedem Interview können Sie die Position aus dem Profil übernehmen oder eine andere wählen."
+      },
+      "edit": {
+        "q": "Kann ich mein Profil später ändern?",
+        "a": "Noch nicht auf der Profilseite. Vor dem Speichern können Sie zu jedem Schritt zurückkehren und Ihre Angaben ändern."
+      },
+      "unlock": {
+        "q": "Erfahre ich, wenn ein Arbeitgeber mein Profil freischaltet?",
+        "a": "Derzeit nicht. Arbeitgeber melden sich direkt per Telefon oder E-Mail. Was sie sehen können, erfahren Sie in der <pp>Datenschutzerklärung</pp>."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ihr nächster Job beginnt mit einem Interview",
+    "desc": "Erstellen Sie Ihr Konto und Profil und absolvieren Sie das KI-Interview in der Desktop-App. So sehen Arbeitgeber neben Ihrem Lebenslauf auch, was Sie können.",
+    "button": "Kandidatenkonto erstellen",
+    "secondary": "App herunterladen"
+  }
+}

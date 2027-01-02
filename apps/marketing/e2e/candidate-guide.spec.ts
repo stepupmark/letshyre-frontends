@@ -1,6 +1,7 @@
+import { testGuide } from "./localized-guides.ts"
 import { expect, test } from "./fixtures.ts"
 
-const URL = "/en/candidate-guide"
+const GUIDE = "/en/candidate-guide"
 
 test.use({ hasTouch: true })
 
@@ -10,7 +11,7 @@ test("chapter list jumps to a chapter and marks it", async ({
 }) => {
   if (browserName === "webkit")
     await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto(URL)
+  await page.goto(GUIDE)
   const toc = page.getByRole("navigation", { name: "In this guide" })
   const toggle = toc.locator("summary")
   const link = toc.getByRole("link", { name: "Pass the checks" })
@@ -32,21 +33,4 @@ test("chapter list jumps to a chapter and marks it", async ({
   }
 })
 
-test("ships FAQ JSON-LD and is published in English only", async ({
-  request,
-}) => {
-  const html = await (await request.get(URL)).text()
-  expect(html).toContain('"@type":"FAQPage"')
-  expect(html).not.toMatch(/hreflang="hi"/)
-})
-
-test("retires the interview guide only where it's replaced", async ({
-  request,
-}) => {
-  const en = await request.get("/en/interview-guide", { maxRedirects: 0 })
-  expect(en.status()).toBe(404)
-
-  const hi = await request.get("/hi/interview-guide", { maxRedirects: 0 })
-  expect(hi.status()).toBe(200)
-  expect(await hi.text()).not.toMatch(/hreflang="(en|x-default)"/)
-})
+testGuide("candidateGuide")

@@ -2,10 +2,8 @@
   "skipToContent": "Lewati ke konten utama",
   "copyright": "© {{year}} LetsHyre. Hak cipta dilindungi.",
   "nav": {
-    "interviewGuide": "Panduan wawancara",
     "employerGuide": "Panduan pemberi kerja",
     "candidateGuide": "Panduan kandidat",
-    "interviewGuideDesc": "Cara mengikuti wawancara AI, langkah demi langkah",
     "employerGuideDesc": "Cara merekrut di LetsHyre, dari pendaftaran hingga daftar pendek",
     "candidateGuideDesc": "Cara LetsHyre bekerja untuk Anda, dari pendaftaran hingga hari wawancara",
     "pricing": "Harga",
@@ -41,7 +39,6 @@
       "youtube": "LetsHyre di YouTube"
     },
     "links": {
-      "interviewGuide": "Panduan wawancara",
       "employerGuide": "Panduan pemberi kerja",
       "candidateGuide": "Panduan kandidat",
       "downloadApp": "Unduh aplikasi",
@@ -80,7 +77,6 @@
     "goHome": "Ke beranda",
     "goBack": "Kembali",
     "inEnglish": "Baca dalam bahasa Inggris",
-    "moved": "Buka halaman barunya",
     "report": "Menurut Anda tautan ini seharusnya berfungsi? <report>Beri tahu kami</report>.",
     "reportSubject": "Tautan rusak di letshyre.ai"
   },

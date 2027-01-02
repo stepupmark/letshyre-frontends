@@ -12,7 +12,6 @@ import {
   listedLocales,
   PAGES,
   type PageId,
-  UNLISTED_PAGES,
 } from "../app/lib/pages.ts"
 import { resumeBlogBuild } from "../app/lib/blog/build.ts"
 import { previewsOn } from "../app/lib/blog/list.ts"
@@ -124,13 +123,11 @@ const blogSitemap = (glossary: boolean) =>
     route ? blogLastmod(route) : today
   ).map((page) => ({ ...page, locales: page.locales.filter(isReviewed) }))
 const sitemaps = Object.entries({
-  "sitemap-pages.xml": [...ready]
-    .filter(([id]) => !UNLISTED_PAGES.includes(id))
-    .map(([id, locales]) => ({
-      path: PAGES[id].path,
-      locales: locales.filter(isReviewed),
-      lastmod: lastmod(id),
-    })),
+  "sitemap-pages.xml": [...ready].map(([id, locales]) => ({
+    path: PAGES[id].path,
+    locales: locales.filter(isReviewed),
+    lastmod: lastmod(id),
+  })),
   "sitemap-blog.xml": blogSitemap(false),
   "sitemap-glossary.xml": blogSitemap(true),
 }).filter(([, pages]) => pages.some((page) => page.locales.length))
@@ -159,9 +156,7 @@ const englishMeta = (id: PageId) =>
     }
   ).meta
 const llmsPages: LlmsPage[] = [...ready]
-  .filter(
-    ([id, locales]) => locales.includes("en") && !UNLISTED_PAGES.includes(id)
-  )
+  .filter(([, locales]) => locales.includes("en"))
   .map(([id]) => ({ id, path: PAGES[id].path, ...englishMeta(id) }))
 writeFileSync(
   join(CLIENT, "llms.txt"),
@@ -183,14 +178,12 @@ const routes = [
       lang,
       path: PAGES[id].path,
       locales,
-      unlisted: UNLISTED_PAGES.includes(id),
     }))
   ),
   ...blogRoutes.map(({ lang, path, locales }) => ({
     lang,
     path,
     locales,
-    unlisted: false,
   })),
 ]
 
@@ -229,7 +222,7 @@ for (const page of routes) {
     { ...page, locales: listedLocales(page.lang, page.locales), html },
     {
       site,
-      indexable: indexable && !page.unlisted && isReviewed(page.lang),
+      indexable: indexable && isReviewed(page.lang),
       fileExists: (path) => existsSync(join(CLIENT, path)),
       isPage: (path) => pagePaths.has(path),
     }

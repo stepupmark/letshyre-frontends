@@ -2,10 +2,8 @@
   "skipToContent": "مرکزی مواد پر جائیں",
   "copyright": "© {{year}} LetsHyre۔ جملہ حقوق محفوظ ہیں۔",
   "nav": {
-    "interviewGuide": "انٹرویو گائیڈ",
     "employerGuide": "آجر گائیڈ",
     "candidateGuide": "امیدوار گائیڈ",
-    "interviewGuideDesc": "اپنا AI انٹرویو کیسے دیں، قدم بہ قدم",
     "employerGuideDesc": "LetsHyre پر بھرتی کیسے ہوتی ہے، سائن اپ سے شارٹ لسٹ تک",
     "candidateGuideDesc": "سائن اپ سے انٹرویو کے دن تک، LetsHyre آپ کے لیے کیسے کام کرتا ہے",
     "pricing": "قیمتیں",
@@ -41,7 +39,6 @@
       "youtube": "YouTube پر LetsHyre"
     },
     "links": {
-      "interviewGuide": "انٹرویو گائیڈ",
       "employerGuide": "آجر گائیڈ",
       "candidateGuide": "امیدوار گائیڈ",
       "downloadApp": "ایپ ڈاؤن لوڈ کریں",
@@ -80,7 +77,6 @@
     "goHome": "ہوم پیج پر جائیں",
     "goBack": "واپس جائیں",
     "inEnglish": "اسے انگریزی میں پڑھیں",
-    "moved": "اس کے نئے صفحے پر جائیں",
     "report": "کیا آپ کے خیال میں اس لنک کو کام کرنا چاہیے؟ <report>ہمیں بتائیں</report>۔",
     "reportSubject": "letshyre.ai پر خراب لنک"
   },

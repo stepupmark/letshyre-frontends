@@ -58,7 +58,7 @@ export function SocialLinks({ className }: { className?: string }) {
   return (
     <ul
       aria-label={t("footer.social")}
-      className={cn("flex items-center gap-1", className)}
+      className={cn("flex flex-wrap items-center gap-1", className)}
     >
       {SITE.sameAs.map((url) => {
         const network = socialNetwork(url)

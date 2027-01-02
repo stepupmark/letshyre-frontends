@@ -17,7 +17,6 @@ The sites launch without redirects ([ADR 0022](../adr/0022-hosting-s3-cloudfront
 | `/en/pricing/index.html`, `/en/index.html`  | 301 → `/en/pricing`, `/en`     | Same as above                                         |
 | `/en`                                       | **200**                        |                                                       |
 | `/`, `/index.html`                          | 302 → saved home or `/en`      | `private, no-store` for every root redirect            |
-| `/hi/candidate-guide` (English only)        | **404**                        | No fallback redirect; links only offer published ones |
 | `/xx/anything`, `/en/does-not-exist`        | **404** (prerendered 404 page) |                                                       |
 | `/en/policy`, `/en/home-v2` (old paths)     | **404**                        | Not redirected (ADR 0022)                             |
 | `/assets/<missing>`                         | 404                            | Never the HTML shell                                  |
@@ -25,10 +24,12 @@ The sites launch without redirects ([ADR 0022](../adr/0022-hosting-s3-cloudfront
 | `/og/*.jpg`, favicons, `site.webmanifest`   | 200                            |                                                       |
 | Any host but the canonical one              | 301 → same path on it          | `www.`, the `cloudfront.net` name, later `beta.`      |
 
+`/:lang/interview-guide` was removed once the Candidate Guide shipped in every locale; it returns 404.
+
 The query string is kept on every redirect.
 
-Pages: `/:lang`, `/:lang/about`, `/:lang/contact`, `/:lang/download`, `/:lang/interview-guide`,
-`/:lang/employer-guide`, `/:lang/candidate-guide`, `/:lang/employers` and `/:lang/candidates`
+Pages: `/:lang`, `/:lang/about`, `/:lang/contact`, `/:lang/download`, `/:lang/candidate-guide`,
+`/:lang/employer-guide`, `/:lang/employers` and `/:lang/candidates`
 (English only for now), `/:lang/pricing`,
 `/:lang/terms`, `/:lang/privacy-policy`, `/:lang/refund-policy`.
 `/:lang/blogs` and `/:lang/blogs/:slug` ship only in locales with a published post; today that's `en`
@@ -39,10 +40,6 @@ posts a page. A tag with three or more posts has `/:lang/blogs/tags/:tag`.
 The glossary is `/:lang/blogs/glossary`, one page per entry at `/:lang/blogs/glossary/:term`, in
 locales with an entry. Saved posts are a view of the index, `/:lang/blogs?saved=1`, kept in the
 reader's browser.
-`/:lang/interview-guide` is dropped in each locale the candidate guide ships in; today that's `en`
-only (`REPLACED_BY` in `app/lib/pages.ts`), so `/en/interview-guide` is a 404. Where it is still
-served it is `noindex` and not in the sitemap (`UNLISTED_PAGES`), so no URL that will 404 later
-is ever indexed.
 
 The blog's URLs (`e2e/url-contract.spec.ts` checks each):
 
@@ -105,8 +102,7 @@ Both sites share `lh_locale` on `.letshyre.ai`.
 
 The dashboards link to marketing with absolute URLs from `apps/app/app/lib/site.ts`, built from
 `VITE_SITE_URL`, in the reader's language: pricing, terms, privacy policy, refund policy, contact
-and download, which ship in every locale. The guides ship in English only, so guide links go to
-the English guide until a locale is added to `GUIDE_LOCALES` there.
+and download, which ship in every locale. Both guides keep the reader’s locale and chapter anchor.
 
 ## 5. Host requirements
 

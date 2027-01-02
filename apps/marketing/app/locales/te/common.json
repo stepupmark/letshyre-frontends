@@ -2,10 +2,8 @@
   "skipToContent": "ముఖ్య విషయానికి వెళ్ళండి",
   "copyright": "© {{year}} LetsHyre. అన్ని హక్కులు ప్రత్యేకించబడ్డాయి.",
   "nav": {
-    "interviewGuide": "ఇంటర్వ్యూ గైడ్",
     "employerGuide": "యజమానుల గైడ్",
     "candidateGuide": "అభ్యర్థుల గైడ్",
-    "interviewGuideDesc": "AI ఇంటర్వ్యూలో పాల్గొనే విధానం దశలవారీగా",
     "employerGuideDesc": "LetsHyre లో నియామకం ఎలా జరుగుతుంది, సైన్-అప్ నుండి షార్ట్‌లిస్ట్ వరకు",
     "candidateGuideDesc": "సైన్-అప్ నుండి ఇంటర్వ్యూ రోజు వరకు, LetsHyre మీ కోసం ఎలా పనిచేస్తుంది",
     "pricing": "ధరలు",
@@ -41,7 +39,6 @@
       "youtube": "YouTubeలో LetsHyre"
     },
     "links": {
-      "interviewGuide": "ఇంటర్వ్యూ గైడ్",
       "employerGuide": "యజమానుల గైడ్",
       "candidateGuide": "అభ్యర్థుల గైడ్",
       "downloadApp": "యాప్ డౌన్‌లోడ్ చేయండి",
@@ -80,7 +77,6 @@
     "goHome": "హోమ్‌కు వెళ్లండి",
     "goBack": "వెనక్కి వెళ్లండి",
     "inEnglish": "ఇంగ్లీష్‌లో చదవండి",
-    "moved": "దాని కొత్త పేజీకి వెళ్లండి",
     "report": "ఈ లింక్ పని చేయాలని అనుకుంటున్నారా? <report>మాకు చెప్పండి</report>.",
     "reportSubject": "letshyre.aiలో పనిచేయని లింక్"
   },
